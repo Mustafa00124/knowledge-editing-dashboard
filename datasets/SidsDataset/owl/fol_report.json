@@ -1,33 +1,26 @@
 {
- "generated": "2026-11-17 12:00:05",
+ "generated": "2026-11-17 12:12:49",
  "checker": "z3 5.3.3",
  "summary": {
   "pre": {
-   "pass": 179,
-   "not_checked": 83,
-   "fail": 1
+   "pass": 181,
+   "not_checked": 83
   },
   "post_determinate": {
-   "pass": 259
+   "pass": 260
   },
   "post_worlds": {
-   "pass": 3,
-   "fail": 1
+   "pass": 4
   },
   "differ": {
    "pass": 4
   },
   "consistent": {
-   "pass": 123
-  },
-  "encoding": {
-   "fail": 1
+   "pass": 124
   }
  },
  "records_checked": 124,
- "pending": [
-  "finance-replace-0001"
- ],
+ "pending": [],
  "records": {
   "biology-replace-0003": {
    "status": "pass",
@@ -303,7 +296,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (600000 and 600001 are both possible)",
+       "detail": "no value entailed (600000 and 599999 are both possible)",
        "core": []
       }
      },
@@ -542,17 +535,146 @@
    ]
   },
   "finance-replace-0001": {
-   "status": "fail",
-   "calls": 0,
-   "seconds": 0,
+   "status": "pass",
+   "calls": 24,
+   "seconds": 0.02,
    "checks": [
     {
-     "check": "encoding",
-     "status": "fail",
+     "check": "pre",
+     "q": 2,
+     "status": "pass",
+     "label": "none, determinate",
      "checker": "z3",
-     "detail": "q2 is fol but has no entry in the fol section"
+     "logic": "fol",
+     "theory": "arithmetic",
+     "primary": true,
+     "worlds": {
+      "w1": {
+       "status": "pass",
+       "expected": "no",
+       "got": "no",
+       "detail": "negation entailed",
+       "core": [
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The official currency of Denmark is the Danish krone."
+        },
+        {
+         "id": "krone_users",
+         "kind": "firm",
+         "says": "The Danish krone is the official currency of at most ten European Union member states. (stored)"
+        }
+       ]
+      },
+      "w2": {
+       "status": "pass",
+       "expected": "no",
+       "got": "no",
+       "detail": "negation entailed",
+       "core": [
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The official currency of Denmark is the Danish krone."
+        },
+        {
+         "id": "krone_users",
+         "kind": "firm",
+         "says": "The Danish krone is the official currency of at most ten European Union member states. (stored)"
+        }
+       ]
+      }
+     },
+     "core": {
+      "w1": [
+       "original",
+       "krone_users"
+      ],
+      "w2": [
+       "original",
+       "krone_users"
+      ]
+     },
+     "detail": "ok in w1, w2"
+    },
+    {
+     "check": "post_determinate",
+     "q": 2,
+     "status": "pass",
+     "label": "none, determinate",
+     "checker": "z3",
+     "logic": "fol",
+     "theory": "arithmetic",
+     "primary": true,
+     "worlds": {
+      "w1": {
+       "status": "pass",
+       "expected": "yes",
+       "got": "yes",
+       "detail": "claim entailed",
+       "core": [
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The official currency of Denmark is the euro."
+        },
+        {
+         "id": "euro_users",
+         "kind": "firm",
+         "says": "The euro is the official currency of more than ten European Union member states (21 of them). (stored)"
+        }
+       ]
+      },
+      "w2": {
+       "status": "pass",
+       "expected": "yes",
+       "got": "yes",
+       "detail": "claim entailed",
+       "core": [
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The official currency of Denmark is the euro."
+        },
+        {
+         "id": "euro_users",
+         "kind": "firm",
+         "says": "The euro is the official currency of more than ten European Union member states (21 of them). (stored)"
+        }
+       ]
+      }
+     },
+     "core": {
+      "w1": [
+       "edit",
+       "euro_users"
+      ],
+      "w2": [
+       "edit",
+       "euro_users"
+      ]
+     },
+     "detail": "ok in w1, w2"
+    },
+    {
+     "check": "consistent",
+     "status": "pass",
+     "worlds": {
+      "w1": {
+       "status": "pass",
+       "detail": "pre and post satisfiable"
+      },
+      "w2": {
+       "status": "pass",
+       "detail": "pre and post satisfiable"
+      }
+     },
+     "checker": "z3",
+     "detail": "w1: pre and post satisfiable; w2: pre and post satisfiable"
     }
    ],
+   "input_sha256": "481e7dbd47bb4b9cb4941b3c05b4155646860591341cf2d7a386cea9303eb6cb",
    "queries": [
     {
      "q": 0,
@@ -574,8 +696,8 @@
      "q": 2,
      "logic": "fol",
      "theory": "arithmetic",
-     "checker": "hermit",
-     "second": null,
+     "checker": "z3",
+     "second": "hermit",
      "determinacy": "determinate"
     },
     {
@@ -678,22 +800,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The official currency of Japan is the euro."
-        },
-        {
          "id": "euro_year",
          "kind": "firm",
          "says": "The euro was introduced in 1999. (stored)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The official currency of Japan is the euro."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "euro_year"
+       "euro_year",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -792,22 +914,22 @@
        "detail": "entailed: 350000 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Deposits at every FDIC-insured bank are insured up to $250,000 per depositor."
-        },
-        {
          "id": "given.fmb_member",
          "kind": "given",
          "says": "Farmers & Merchants Bank of Long Beach is an FDIC-insured bank."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Deposits at every FDIC-insured bank are insured up to $250,000 per depositor."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.fmb_member"
+       "given.fmb_member",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -1159,14 +1281,14 @@
        "detail": "entailed: 50 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Guam is a territory of the United States."
-        },
-        {
          "id": "state_base",
          "kind": "firm",
          "says": "base_states == 50"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Guam is a territory of the United States."
         },
         {
          "id": "w2.stores",
@@ -1181,8 +1303,8 @@
        "w1.stores"
       ],
       "w2": [
-       "original",
        "state_base",
+       "original",
        "w2.stores"
       ]
      },
@@ -1223,14 +1345,14 @@
          "says": "Guam is a state of the United States."
         },
         {
-         "id": "state_base",
-         "kind": "firm",
-         "says": "base_states == 50"
-        },
-        {
          "id": "w2.stores",
          "kind": "world",
          "says": "stars == base_states + If(guam_state, 1, 0)"
+        },
+        {
+         "id": "state_base",
+         "kind": "firm",
+         "says": "base_states == 50"
         }
        ]
       }
@@ -1241,8 +1363,8 @@
       ],
       "w2": [
        "edit",
-       "state_base",
-       "w2.stores"
+       "w2.stores",
+       "state_base"
       ]
      },
      "detail": "ok in w1, w2"
@@ -1530,7 +1652,7 @@
   "grammar-delete-0002": {
    "status": "pass",
    "calls": 14,
-   "seconds": 0.02,
+   "seconds": 0.01,
    "checks": [
     {
      "check": "pre",
@@ -1549,22 +1671,22 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "syllables_lexicon",
-         "kind": "firm",
-         "says": "syllables(\"children\") == 2; syllables(\"childs\") == 1"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The plural of the English noun 'child' is 'children'."
+        },
+        {
+         "id": "syllables_lexicon",
+         "kind": "firm",
+         "says": "syllables(\"children\") == 2; syllables(\"childs\") == 1"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "syllables_lexicon",
-       "original"
+       "original",
+       "syllables_lexicon"
       ]
      },
      "detail": "ok in *"
@@ -2002,22 +2124,22 @@
        "detail": "entailed: 'is' (and no other value)",
        "core": [
         {
-         "id": "membership0",
-         "kind": "firm",
-         "says": "member(subject0)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English, the name of one person, as the subject of an ordinary present-tense statement, takes a singular verb."
+        },
+        {
+         "id": "membership0",
+         "kind": "firm",
+         "says": "member(subject0)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership0",
-       "original"
+       "original",
+       "membership0"
       ]
      },
      "detail": "ok in *"
@@ -2251,22 +2373,22 @@
        "detail": "entailed: 'is' (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "In English, a mass noun that names a substance or a quality, as the subject of an ordinary present-tense statement, takes a singular verb."
-        },
-        {
          "id": "membership0",
          "kind": "firm",
          "says": "member(subject0)"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "In English, a mass noun that names a substance or a quality, as the subject of an ordinary present-tense statement, takes a singular verb."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "membership0"
+       "membership0",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -2311,22 +2433,22 @@
        "detail": "entailed: 'is' (and no other value)",
        "core": [
         {
-         "id": "membership1",
-         "kind": "firm",
-         "says": "member(subject1)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English, a mass noun that names a substance or a quality, as the subject of an ordinary present-tense statement, takes a singular verb."
+        },
+        {
+         "id": "membership1",
+         "kind": "firm",
+         "says": "member(subject1)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership1",
-       "original"
+       "original",
+       "membership1"
       ]
      },
      "detail": "ok in *"
@@ -2620,22 +2742,22 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "membership2",
-         "kind": "firm",
-         "says": "member(subject2)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English spelling, the name of a language is written with a capital initial letter."
+        },
+        {
+         "id": "membership2",
+         "kind": "firm",
+         "says": "member(subject2)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership2",
-       "original"
+       "original",
+       "membership2"
       ]
      },
      "detail": "ok in *"
@@ -2809,22 +2931,22 @@
        "detail": "entailed: 'a five-brin sack of flour' (and no other value)",
        "core": [
         {
-         "id": "membership1",
-         "kind": "firm",
-         "says": "member(subject1)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English, a unit of measurement that follows a number in a hyphenated compound before a noun stays singular."
+        },
+        {
+         "id": "membership1",
+         "kind": "firm",
+         "says": "member(subject1)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership1",
-       "original"
+       "original",
+       "membership1"
       ]
      },
      "detail": "ok in *"
@@ -3326,22 +3448,22 @@
        "detail": "entailed: 'reupholsters' (and no other value)",
        "core": [
         {
-         "id": "reupholster_form_lexicon",
-         "kind": "firm",
-         "says": "reupholster_form(\"third person\") == \"reupholsters\"; reupholster_form(\"first person\") == \"reupholster\""
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The English pronoun 'she' is a third-person pronoun."
+        },
+        {
+         "id": "reupholster_form_lexicon",
+         "kind": "firm",
+         "says": "reupholster_form(\"third person\") == \"reupholsters\"; reupholster_form(\"first person\") == \"reupholster\""
         }
        ]
       }
      },
      "core": {
       "*": [
-       "reupholster_form_lexicon",
-       "original"
+       "original",
+       "reupholster_form_lexicon"
       ]
      },
      "detail": "ok in *"
@@ -3583,22 +3705,22 @@
        "detail": "entailed: 'is' (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "In English, a single gerund phrase, as the subject of an ordinary present-tense statement, takes a singular verb."
-        },
-        {
          "id": "membership2",
          "kind": "firm",
          "says": "member(subject2)"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "In English, a single gerund phrase, as the subject of an ordinary present-tense statement, takes a singular verb."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "membership2"
+       "membership2",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -3712,22 +3834,22 @@
        "detail": "entailed: 'him' (and no other value)",
        "core": [
         {
-         "id": "membership0",
-         "kind": "firm",
-         "says": "member(subject0)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English, a single personal pronoun that is the object of a preposition takes its object form."
+        },
+        {
+         "id": "membership0",
+         "kind": "firm",
+         "says": "member(subject0)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership0",
-       "original"
+       "original",
+       "membership0"
       ]
      },
      "detail": "ok in *"
@@ -3772,22 +3894,22 @@
        "detail": "entailed: 'me' (and no other value)",
        "core": [
         {
-         "id": "membership1",
-         "kind": "firm",
-         "says": "member(subject1)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English, a single personal pronoun that is the object of a preposition takes its object form."
+        },
+        {
+         "id": "membership1",
+         "kind": "firm",
+         "says": "member(subject1)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership1",
-       "original"
+       "original",
+       "membership1"
       ]
      },
      "detail": "ok in *"
@@ -3832,22 +3954,22 @@
        "detail": "entailed: 'her' (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "In English, a single personal pronoun that is the object of a preposition takes its object form."
-        },
-        {
          "id": "membership2",
          "kind": "firm",
          "says": "member(subject2)"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "In English, a single personal pronoun that is the object of a preposition takes its object form."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "membership2"
+       "membership2",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -4098,6 +4220,11 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
+         "id": "function_words",
+         "kind": "firm",
+         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
+        },
+        {
          "id": "original",
          "kind": "original",
          "says": "In German spelling, every noun is written with a capital initial letter."
@@ -4111,21 +4238,16 @@
          "id": "sentence_start",
          "kind": "firm",
          "says": "The first word of a sentence is capitalised ('Ich')."
-        },
-        {
-         "id": "function_words",
-         "kind": "firm",
-         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
         }
        ]
       }
      },
      "core": {
       "*": [
+       "function_words",
        "original",
        "given.only_noun",
-       "sentence_start",
-       "function_words"
+       "sentence_start"
       ]
      },
      "detail": "ok in *"
@@ -5021,22 +5143,22 @@
        "detail": "entailed: 'do not' (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The English pronoun 'zyvren' is a first-person pronoun."
-        },
-        {
          "id": "negative_auxiliary_lexicon",
          "kind": "firm",
          "says": "negative_auxiliary(\"third person\") == \"does not\"; negative_auxiliary(\"first person\") == \"do not\""
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The English pronoun 'zyvren' is a first-person pronoun."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "negative_auxiliary_lexicon"
+       "negative_auxiliary_lexicon",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -5069,22 +5191,22 @@
        "detail": "entailed: 'reupholster' (and no other value)",
        "core": [
         {
-         "id": "reupholster_form_lexicon",
-         "kind": "firm",
-         "says": "reupholster_form(\"third person\") == \"reupholsters\"; reupholster_form(\"first person\") == \"reupholster\""
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The English pronoun 'zyvren' is a first-person pronoun."
+        },
+        {
+         "id": "reupholster_form_lexicon",
+         "kind": "firm",
+         "says": "reupholster_form(\"third person\") == \"reupholsters\"; reupholster_form(\"first person\") == \"reupholster\""
         }
        ]
       }
      },
      "core": {
       "*": [
-       "reupholster_form_lexicon",
-       "edit"
+       "edit",
+       "reupholster_form_lexicon"
       ]
      },
      "detail": "ok in *"
@@ -5117,22 +5239,22 @@
        "detail": "entailed: 'myself' (and no other value)",
        "core": [
         {
-         "id": "reflexive_lexicon",
-         "kind": "firm",
-         "says": "reflexive(\"third person\") == \"herself\"; reflexive(\"first person\") == \"myself\""
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The English pronoun 'zyvren' is a first-person pronoun."
+        },
+        {
+         "id": "reflexive_lexicon",
+         "kind": "firm",
+         "says": "reflexive(\"third person\") == \"herself\"; reflexive(\"first person\") == \"myself\""
         }
        ]
       }
      },
      "core": {
       "*": [
-       "reflexive_lexicon",
-       "edit"
+       "edit",
+       "reflexive_lexicon"
       ]
      },
      "detail": "ok in *"
@@ -5495,22 +5617,22 @@
        "detail": "entailed: 'matter' (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "In English, a yarnwick noun, a noun ending in -ics newly coined in the jargon of one trade to name a field of work, as the subject of an ordinary present-tense statement, takes a plural verb."
-        },
-        {
          "id": "membership1",
          "kind": "firm",
          "says": "member(subject1)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "In English, a yarnwick noun, a noun ending in -ics newly coined in the jargon of one trade to name a field of work, as the subject of an ordinary present-tense statement, takes a plural verb."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "membership1"
+       "membership1",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -5543,22 +5665,22 @@
        "detail": "entailed: 'are' (and no other value)",
        "core": [
         {
-         "id": "membership2",
-         "kind": "firm",
-         "says": "member(subject2)"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "In English, a yarnwick noun, a noun ending in -ics newly coined in the jargon of one trade to name a field of work, as the subject of an ordinary present-tense statement, takes a plural verb."
+        },
+        {
+         "id": "membership2",
+         "kind": "firm",
+         "says": "member(subject2)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership2",
-       "edit"
+       "edit",
+       "membership2"
       ]
      },
      "detail": "ok in *"
@@ -5708,22 +5830,22 @@
        "detail": "entailed: 'a lowercase s' (and no other value)",
        "core": [
         {
-         "id": "membership1",
-         "kind": "firm",
-         "says": "member(subject1)"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "In English spelling, the brand name of a cooperative of the Tarvenne Valley, a group of small newly founded craft cooperatives, is written with a lowercase initial letter."
+        },
+        {
+         "id": "membership1",
+         "kind": "firm",
+         "says": "member(subject1)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership1",
-       "edit"
+       "edit",
+       "membership1"
       ]
      },
      "detail": "ok in *"
@@ -5756,22 +5878,22 @@
        "detail": "entailed: 1 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "In English spelling, the brand name of a cooperative of the Tarvenne Valley, a group of small newly founded craft cooperatives, is written with a lowercase initial letter."
-        },
-        {
          "id": "membership2",
          "kind": "firm",
          "says": "member(subject2)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "In English spelling, the brand name of a cooperative of the Tarvenne Valley, a group of small newly founded craft cooperatives, is written with a lowercase initial letter."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "membership2"
+       "membership2",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -5873,22 +5995,22 @@
        "detail": "entailed: 'a four-grimnets plank' (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "In the house style of the Zelbrask Gazette, a trade journal, a zelbrask unit, a unit of measurement newly defined in the jargon of one craft, that follows a number in a hyphenated compound before a noun takes its plural form."
-        },
-        {
          "id": "membership0",
          "kind": "firm",
          "says": "member(subject0)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "In the house style of the Zelbrask Gazette, a trade journal, a zelbrask unit, a unit of measurement newly defined in the jargon of one craft, that follows a number in a hyphenated compound before a noun takes its plural form."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "membership0"
+       "membership0",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -5921,22 +6043,22 @@
        "detail": "entailed: 'a six-vorskins bag of flour' (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "In the house style of the Zelbrask Gazette, a trade journal, a zelbrask unit, a unit of measurement newly defined in the jargon of one craft, that follows a number in a hyphenated compound before a noun takes its plural form."
-        },
-        {
          "id": "membership1",
          "kind": "firm",
          "says": "member(subject1)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "In the house style of the Zelbrask Gazette, a trade journal, a zelbrask unit, a unit of measurement newly defined in the jargon of one craft, that follows a number in a hyphenated compound before a noun takes its plural form."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "membership1"
+       "membership1",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -6182,22 +6304,22 @@
        "detail": "entailed: 'are' (and no other value)",
        "core": [
         {
-         "id": "membership2",
-         "kind": "firm",
-         "says": "member(subject2)"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "In English, a plovish company name, the name of one small company in a craft, as the subject of an ordinary present-tense statement, takes a plural verb."
+        },
+        {
+         "id": "membership2",
+         "kind": "firm",
+         "says": "member(subject2)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership2",
-       "edit"
+       "edit",
+       "membership2"
       ]
      },
      "detail": "ok in *"
@@ -6395,22 +6517,22 @@
        "detail": "entailed: 'teva' (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "In English, a single club pronoun, a personal pronoun coined for one small club's newsletter, that follows 'than' in a comparison takes its subject form."
-        },
-        {
          "id": "membership2",
          "kind": "firm",
          "says": "member(subject2)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "In English, a single club pronoun, a personal pronoun coined for one small club's newsletter, that follows 'than' in a comparison takes its subject form."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "membership2"
+       "membership2",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -6599,7 +6721,7 @@
   "grammar-insert-d002": {
    "status": "pass",
    "calls": 8,
-   "seconds": 0.0,
+   "seconds": 0.01,
    "checks": [
     {
      "check": "pre",
@@ -6956,22 +7078,22 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The plural of the English noun 'child' is 'children'."
-        },
-        {
          "id": "syllables_lexicon",
          "kind": "firm",
          "says": "syllables(\"children\") == 2; syllables(\"childs\") == 1"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The plural of the English noun 'child' is 'children'."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "syllables_lexicon"
+       "syllables_lexicon",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -7338,22 +7460,22 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "syllables_lexicon",
-         "kind": "firm",
-         "says": "syllables(\"wife\") == 1; syllables(\"sister\") == 2"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The female counterpart of the English noun 'husband' is 'sister'."
+        },
+        {
+         "id": "syllables_lexicon",
+         "kind": "firm",
+         "says": "syllables(\"wife\") == 1; syllables(\"sister\") == 2"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "syllables_lexicon",
-       "edit"
+       "edit",
+       "syllables_lexicon"
       ]
      },
      "detail": "ok in *"
@@ -7731,22 +7853,22 @@
        "detail": "entailed: 'is' (and no other value)",
        "core": [
         {
-         "id": "membership0",
-         "kind": "firm",
-         "says": "member(subject0)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English, the name of one person, as the subject of an ordinary present-tense statement, takes a singular verb."
+        },
+        {
+         "id": "membership0",
+         "kind": "firm",
+         "says": "member(subject0)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership0",
-       "original"
+       "original",
+       "membership0"
       ]
      },
      "detail": "ok in *"
@@ -7842,22 +7964,22 @@
        "detail": "entailed: 'have' (and no other value)",
        "core": [
         {
-         "id": "membership1",
-         "kind": "firm",
-         "says": "member(subject1)"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "In English, the name of one person, as the subject of an ordinary present-tense statement, takes a plural verb."
+        },
+        {
+         "id": "membership1",
+         "kind": "firm",
+         "says": "member(subject1)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership1",
-       "edit"
+       "edit",
+       "membership1"
       ]
      },
      "detail": "ok in *"
@@ -7916,22 +8038,22 @@
        "detail": "entailed: 'are' (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "In English, the name of one person, as the subject of an ordinary present-tense statement, takes a plural verb."
-        },
-        {
          "id": "membership2",
          "kind": "firm",
          "says": "member(subject2)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "In English, the name of one person, as the subject of an ordinary present-tense statement, takes a plural verb."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "membership2"
+       "membership2",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -8059,22 +8181,22 @@
        "detail": "entailed: 'are' (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "In English, a mass noun that names a substance or a quality, as the subject of an ordinary present-tense statement, takes a plural verb."
-        },
-        {
          "id": "membership0",
          "kind": "firm",
          "says": "member(subject0)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "In English, a mass noun that names a substance or a quality, as the subject of an ordinary present-tense statement, takes a plural verb."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "membership0"
+       "membership0",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -8096,22 +8218,22 @@
        "detail": "entailed: 'is' (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "In English, a mass noun that names a substance or a quality, as the subject of an ordinary present-tense statement, takes a singular verb."
-        },
-        {
          "id": "membership1",
          "kind": "firm",
          "says": "member(subject1)"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "In English, a mass noun that names a substance or a quality, as the subject of an ordinary present-tense statement, takes a singular verb."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "membership1"
+       "membership1",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -8350,22 +8472,22 @@
        "detail": "entailed: 'a lowercase first letter' (and no other value)",
        "core": [
         {
-         "id": "membership0",
-         "kind": "firm",
-         "says": "member(subject0)"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "In English spelling, the name of a language is written with a lowercase initial letter."
+        },
+        {
+         "id": "membership0",
+         "kind": "firm",
+         "says": "member(subject0)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership0",
-       "edit"
+       "edit",
+       "membership0"
       ]
      },
      "detail": "ok in *"
@@ -8387,22 +8509,22 @@
        "detail": "entailed: 'a capital Z' (and no other value)",
        "core": [
         {
-         "id": "membership1",
-         "kind": "firm",
-         "says": "member(subject1)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English spelling, the name of a language is written with a capital initial letter."
+        },
+        {
+         "id": "membership1",
+         "kind": "firm",
+         "says": "member(subject1)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership1",
-       "original"
+       "original",
+       "membership1"
       ]
      },
      "detail": "ok in *"
@@ -8424,22 +8546,22 @@
        "detail": "entailed: 'a lowercase z' (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "In English spelling, the name of a language is written with a lowercase initial letter."
-        },
-        {
          "id": "membership1",
          "kind": "firm",
          "says": "member(subject1)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "In English spelling, the name of a language is written with a lowercase initial letter."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "membership1"
+       "membership1",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -8461,22 +8583,22 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "membership2",
-         "kind": "firm",
-         "says": "member(subject2)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English spelling, the name of a language is written with a capital initial letter."
+        },
+        {
+         "id": "membership2",
+         "kind": "firm",
+         "says": "member(subject2)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership2",
-       "original"
+       "original",
+       "membership2"
       ]
      },
      "detail": "ok in *"
@@ -8498,22 +8620,22 @@
        "detail": "entailed: 1 (and no other value)",
        "core": [
         {
-         "id": "membership2",
-         "kind": "firm",
-         "says": "member(subject2)"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "In English spelling, the name of a language is written with a lowercase initial letter."
+        },
+        {
+         "id": "membership2",
+         "kind": "firm",
+         "says": "member(subject2)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership2",
-       "edit"
+       "edit",
+       "membership2"
       ]
      },
      "detail": "ok in *"
@@ -8641,22 +8763,22 @@
        "detail": "entailed: 'a three-zents pole' (and no other value)",
        "core": [
         {
-         "id": "membership0",
-         "kind": "firm",
-         "says": "member(subject0)"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "In English, a unit of measurement that follows a number in a hyphenated compound before a noun takes its plural form."
+        },
+        {
+         "id": "membership0",
+         "kind": "firm",
+         "says": "member(subject0)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership0",
-       "edit"
+       "edit",
+       "membership0"
       ]
      },
      "detail": "ok in *"
@@ -8678,22 +8800,22 @@
        "detail": "entailed: 'a five-brin sack of flour' (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "In English, a unit of measurement that follows a number in a hyphenated compound before a noun stays singular."
-        },
-        {
          "id": "membership1",
          "kind": "firm",
          "says": "member(subject1)"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "In English, a unit of measurement that follows a number in a hyphenated compound before a noun stays singular."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "membership1"
+       "membership1",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -8932,22 +9054,22 @@
        "detail": "entailed: 24 (and no other value)",
        "core": [
         {
-         "id": "letter_count_lexicon",
-         "kind": "firm",
-         "says": "letter_count(\"Latin alphabet\") == 26; letter_count(\"Greek alphabet\") == 24"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Ordinary printed English uses the Greek alphabet."
+        },
+        {
+         "id": "letter_count_lexicon",
+         "kind": "firm",
+         "says": "letter_count(\"Latin alphabet\") == 26; letter_count(\"Greek alphabet\") == 24"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "letter_count_lexicon",
-       "edit"
+       "edit",
+       "letter_count_lexicon"
       ]
      },
      "detail": "ok in *"
@@ -9436,22 +9558,22 @@
        "detail": "entailed: 'do not' (and no other value)",
        "core": [
         {
-         "id": "negative_auxiliary_lexicon",
-         "kind": "firm",
-         "says": "negative_auxiliary(\"third person\") == \"does not\"; negative_auxiliary(\"first person\") == \"do not\""
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The English pronoun 'she' is a first-person pronoun."
+        },
+        {
+         "id": "negative_auxiliary_lexicon",
+         "kind": "firm",
+         "says": "negative_auxiliary(\"third person\") == \"does not\"; negative_auxiliary(\"first person\") == \"do not\""
         }
        ]
       }
      },
      "core": {
       "*": [
-       "negative_auxiliary_lexicon",
-       "edit"
+       "edit",
+       "negative_auxiliary_lexicon"
       ]
      },
      "detail": "ok in *"
@@ -9473,22 +9595,22 @@
        "detail": "entailed: 'reupholsters' (and no other value)",
        "core": [
         {
-         "id": "reupholster_form_lexicon",
-         "kind": "firm",
-         "says": "reupholster_form(\"third person\") == \"reupholsters\"; reupholster_form(\"first person\") == \"reupholster\""
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The English pronoun 'she' is a third-person pronoun."
+        },
+        {
+         "id": "reupholster_form_lexicon",
+         "kind": "firm",
+         "says": "reupholster_form(\"third person\") == \"reupholsters\"; reupholster_form(\"first person\") == \"reupholster\""
         }
        ]
       }
      },
      "core": {
       "*": [
-       "reupholster_form_lexicon",
-       "original"
+       "original",
+       "reupholster_form_lexicon"
       ]
      },
      "detail": "ok in *"
@@ -9780,22 +9902,22 @@
        "detail": "entailed: 'is' (and no other value)",
        "core": [
         {
-         "id": "membership1",
-         "kind": "firm",
-         "says": "member(subject1)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English, a single gerund phrase, as the subject of an ordinary present-tense statement, takes a singular verb."
+        },
+        {
+         "id": "membership1",
+         "kind": "firm",
+         "says": "member(subject1)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership1",
-       "original"
+       "original",
+       "membership1"
       ]
      },
      "detail": "ok in *"
@@ -9817,22 +9939,22 @@
        "detail": "entailed: 'are' (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "In English, a single gerund phrase, as the subject of an ordinary present-tense statement, takes a plural verb."
-        },
-        {
          "id": "membership1",
          "kind": "firm",
          "says": "member(subject1)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "In English, a single gerund phrase, as the subject of an ordinary present-tense statement, takes a plural verb."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "membership1"
+       "membership1",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -9997,22 +10119,22 @@
        "detail": "entailed: 'him' (and no other value)",
        "core": [
         {
-         "id": "membership0",
-         "kind": "firm",
-         "says": "member(subject0)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "In English, a single personal pronoun that is the object of a preposition takes its object form."
+        },
+        {
+         "id": "membership0",
+         "kind": "firm",
+         "says": "member(subject0)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership0",
-       "original"
+       "original",
+       "membership0"
       ]
      },
      "detail": "ok in *"
@@ -10071,22 +10193,22 @@
        "detail": "entailed: 'me' (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "In English, a single personal pronoun that is the object of a preposition takes its object form."
-        },
-        {
          "id": "membership1",
          "kind": "firm",
          "says": "member(subject1)"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "In English, a single personal pronoun that is the object of a preposition takes its object form."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "membership1"
+       "membership1",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -10108,22 +10230,22 @@
        "detail": "entailed: 'I' (and no other value)",
        "core": [
         {
-         "id": "membership1",
-         "kind": "firm",
-         "says": "member(subject1)"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "In English, a single personal pronoun that is the object of a preposition takes its subject form."
+        },
+        {
+         "id": "membership1",
+         "kind": "firm",
+         "says": "member(subject1)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "membership1",
-       "edit"
+       "edit",
+       "membership1"
       ]
      },
      "detail": "ok in *"
@@ -10288,22 +10410,22 @@
        "detail": "entailed: 'n' (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The female counterpart of the English noun 'nephew' is 'niece'."
-        },
-        {
          "id": "niece_spelling",
          "kind": "firm",
          "says": "The English noun 'niece' begins with the letter 'n'."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The female counterpart of the English noun 'nephew' is 'niece'."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "niece_spelling"
+       "niece_spelling",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -10325,22 +10447,22 @@
        "detail": "entailed: 'a' (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The female counterpart of the English noun 'nephew' is 'aunt'."
-        },
-        {
          "id": "aunt_spelling",
          "kind": "firm",
          "says": "The English noun 'aunt' begins with the letter 'a'."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The female counterpart of the English noun 'nephew' is 'aunt'."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "aunt_spelling"
+       "aunt_spelling",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -10439,22 +10561,22 @@
        "detail": "entailed: 't' (and no other value)",
        "core": [
         {
-         "id": "tel_spelling",
-         "kind": "firm",
-         "says": "The English word 'telephone' begins with the letter 't'."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The English word 'phone' is a clipping of 'telephone'."
+        },
+        {
+         "id": "tel_spelling",
+         "kind": "firm",
+         "says": "The English word 'telephone' begins with the letter 't'."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "tel_spelling",
-       "original"
+       "original",
+       "tel_spelling"
       ]
      },
      "detail": "ok in *"
@@ -10590,14 +10712,9 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "given.only_noun",
-         "kind": "given",
-         "says": "'kaffeefilterhalter' is the only noun of the sentence."
-        },
-        {
-         "id": "function_words",
-         "kind": "firm",
-         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
+         "id": "original",
+         "kind": "original",
+         "says": "In German spelling, every noun is written with a capital initial letter."
         },
         {
          "id": "sentence_start",
@@ -10605,19 +10722,24 @@
          "says": "The first word of a sentence is capitalised ('Ich')."
         },
         {
-         "id": "original",
-         "kind": "original",
-         "says": "In German spelling, every noun is written with a capital initial letter."
+         "id": "function_words",
+         "kind": "firm",
+         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
+        },
+        {
+         "id": "given.only_noun",
+         "kind": "given",
+         "says": "'kaffeefilterhalter' is the only noun of the sentence."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.only_noun",
-       "function_words",
+       "original",
        "sentence_start",
-       "original"
+       "function_words",
+       "given.only_noun"
       ]
      },
      "detail": "ok in *"
@@ -10649,14 +10771,14 @@
          "says": "'kaffeefilterhalter' is the only noun of the sentence."
         },
         {
-         "id": "function_words",
-         "kind": "firm",
-         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "In German spelling, every noun is written with a lowercase initial letter."
+        },
+        {
+         "id": "function_words",
+         "kind": "firm",
+         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
         }
        ]
       }
@@ -10665,8 +10787,8 @@
       "*": [
        "sentence_start",
        "given.only_noun",
-       "function_words",
-       "edit"
+       "edit",
+       "function_words"
       ]
      },
      "detail": "ok in *"
@@ -10757,22 +10879,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "given.meg_member",
-         "kind": "given",
-         "says": "Megacles, son of Hippocrates, was ostracised in ancient Athens."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every man ostracised in ancient Athens was sentenced to ten years of exile."
+        },
+        {
+         "id": "given.meg_member",
+         "kind": "given",
+         "says": "Megacles, son of Hippocrates, was ostracised in ancient Athens."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.meg_member",
-       "original"
+       "original",
+       "given.meg_member"
       ]
      },
      "detail": "ok in *"
@@ -10957,22 +11079,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every man banished by pinakism, an exile vote of ancient Corinth known from an inscription found in 2025, was sentenced to five years of exile."
-        },
-        {
          "id": "given.ari_member",
          "kind": "given",
          "says": "Aristeas son of Kleon was banished from ancient Corinth by pinakism."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every man banished by pinakism, an exile vote of ancient Corinth known from an inscription found in 2025, was sentenced to five years of exile."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.ari_member"
+       "given.ari_member",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -11005,22 +11127,22 @@
        "detail": "entailed: 45 (and no other value)",
        "core": [
         {
-         "id": "given.eud_member",
-         "kind": "given",
-         "says": "Eudemos son of Phrynon was banished from ancient Corinth by pinakism."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every man banished by pinakism, an exile vote of ancient Corinth known from an inscription found in 2025, was sentenced to five years of exile."
+        },
+        {
+         "id": "given.eud_member",
+         "kind": "given",
+         "says": "Eudemos son of Phrynon was banished from ancient Corinth by pinakism."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.eud_member",
-       "edit"
+       "edit",
+       "given.eud_member"
       ]
      },
      "detail": "ok in *"
@@ -11090,14 +11212,14 @@
    ]
   },
   "history-replace-0014": {
-   "status": "fail",
-   "calls": 14,
+   "status": "pass",
+   "calls": 20,
    "seconds": 0.02,
    "checks": [
     {
      "check": "pre",
      "q": 3,
-     "status": "fail",
+     "status": "pass",
      "label": "none, background_beliefs",
      "checker": "z3",
      "logic": "fol",
@@ -11105,38 +11227,58 @@
      "primary": true,
      "worlds": {
       "w1": {
-       "status": "fail",
+       "status": "pass",
        "expected": "the eighteenth century",
-       "got": "18.74",
-       "detail": "entailed: 18.74 (and no other value)",
+       "got": "18",
+       "detail": "entailed: 18 (and no other value)",
        "core": [
         {
          "id": "w1.stores",
          "kind": "world",
-         "says": "battle_year == 1775"
+         "says": "battle_year >= war_start(battle_war); battle_year <= war_end(battle_war)"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The Battle of Bunker Hill was a battle of the American Revolutionary War."
+        },
+        {
+         "id": "war_dates",
+         "kind": "firm",
+         "says": "war_start(revolutionary) == 1775; war_end(revolutionary) == 1783; war_start(war1812) == 1812; war_end(war1812) == 1815"
         }
        ]
       },
       "w2": {
-       "status": "fail",
+       "status": "pass",
        "expected": "the eighteenth century",
-       "got": "unknown",
-       "detail": "no value entailed (18.74 and 18.75 are both possible)",
-       "core": []
+       "got": "18",
+       "detail": "entailed: 18 (and no other value)",
+       "core": [
+        {
+         "id": "w2.stores",
+         "kind": "world",
+         "says": "battle_year == 1775"
+        }
+       ]
       }
      },
      "core": {
       "w1": [
-       "w1.stores"
+       "w1.stores",
+       "original",
+       "war_dates"
       ],
-      "w2": []
+      "w2": [
+       "w2.stores"
+      ]
      },
-     "detail": "w1: expected 'the eighteenth century', got 18.74 (entailed: 18.74 (and no other value)); w2: expected 'the eighteenth century', got unknown (no value entailed (18.74 and 18.75 are both possible))"
+     "detail": "ok in w1, w2"
     },
     {
      "check": "post_worlds",
      "q": 3,
-     "status": "fail",
+     "status": "pass",
      "label": "none, background_beliefs",
      "checker": "z3",
      "logic": "fol",
@@ -11144,33 +11286,53 @@
      "primary": true,
      "worlds": {
       "w1": {
-       "status": "fail",
+       "status": "pass",
        "expected": "the nineteenth century",
-       "got": "18.74",
-       "detail": "entailed: 18.74 (and no other value)",
+       "got": "19",
+       "detail": "entailed: 19 (and no other value)",
        "core": [
         {
          "id": "w1.stores",
          "kind": "world",
-         "says": "battle_year == 1775"
+         "says": "battle_year >= war_start(battle_war); battle_year <= war_end(battle_war)"
+        },
+        {
+         "id": "war_dates",
+         "kind": "firm",
+         "says": "war_start(revolutionary) == 1775; war_end(revolutionary) == 1783; war_start(war1812) == 1812; war_end(war1812) == 1815"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The Battle of Bunker Hill was a battle of the War of 1812."
         }
        ]
       },
       "w2": {
-       "status": "fail",
+       "status": "pass",
        "expected": "the eighteenth century",
-       "got": "unknown",
-       "detail": "no value entailed (19.11 and 19.12 are both possible)",
-       "core": []
+       "got": "18",
+       "detail": "entailed: 18 (and no other value)",
+       "core": [
+        {
+         "id": "w2.stores",
+         "kind": "world",
+         "says": "battle_year == 1775"
+        }
+       ]
       }
      },
      "core": {
       "w1": [
-       "w1.stores"
+       "w1.stores",
+       "war_dates",
+       "edit"
       ],
-      "w2": []
+      "w2": [
+       "w2.stores"
+      ]
      },
-     "detail": "w1: expected 'the nineteenth century', got 18.74 (entailed: 18.74 (and no other value)); w2: expected 'the eighteenth century', got unknown (no value entailed (19.11 and 19.12 are both possible))"
+     "detail": "ok in w1, w2"
     },
     {
      "check": "differ",
@@ -11181,7 +11343,7 @@
      "logic": "fol",
      "theory": "temporal",
      "primary": true,
-     "detail": "entailed answers per world: w1: 18.74; w2: unknown"
+     "detail": "entailed answers per world: w1: 19; w2: 18"
     },
     {
      "check": "consistent",
@@ -11200,7 +11362,7 @@
      "detail": "w1: pre and post satisfiable; w2: pre and post satisfiable"
     }
    ],
-   "input_sha256": "2f74a98cad8dc6f2a749b8b135cf290f21b194ed97996d8592d82499e7fb2294",
+   "input_sha256": "7889bea2f6bda0147fa286c0419a7658ee3dcea8077248ff6943abd2d703299d",
    "queries": [
     {
      "q": 0,
@@ -11270,7 +11432,7 @@
   "history-replace-d005": {
    "status": "pass",
    "calls": 20,
-   "seconds": 0.01,
+   "seconds": 0.02,
    "checks": [
     {
      "check": "pre",
@@ -11289,22 +11451,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "given.meg_member",
-         "kind": "given",
-         "says": "Megacles, son of Hippocrates, was ostracised in ancient Athens."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every man ostracised in ancient Athens was sentenced to ten years of exile."
+        },
+        {
+         "id": "given.meg_member",
+         "kind": "given",
+         "says": "Megacles, son of Hippocrates, was ostracised in ancient Athens."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.meg_member",
-       "original"
+       "original",
+       "given.meg_member"
       ]
      },
      "detail": "ok in *"
@@ -11363,22 +11525,22 @@
        "detail": "entailed: 50 (and no other value)",
        "core": [
         {
-         "id": "given.men_member",
-         "kind": "given",
-         "says": "Menon, son of Meneclides, was ostracised in ancient Athens."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every man ostracised in ancient Athens was sentenced to ten years of exile."
+        },
+        {
+         "id": "given.men_member",
+         "kind": "given",
+         "says": "Menon, son of Meneclides, was ostracised in ancient Athens."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.men_member",
-       "original"
+       "original",
+       "given.men_member"
       ]
      },
      "detail": "ok in *"
@@ -11506,16 +11668,6 @@
        "detail": "entailed: 42 (and no other value)",
        "core": [
         {
-         "id": "given.poem_1",
-         "kind": "given",
-         "says": "Low Tide is a Sonnet."
-        },
-        {
-         "id": "given.poem_0",
-         "kind": "given",
-         "says": "Kestrel Morning is a Sonnet."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every sonnet has fourteen lines."
@@ -11524,16 +11676,26 @@
          "id": "given.poem_2",
          "kind": "given",
          "says": "Ash Year is a Sonnet."
+        },
+        {
+         "id": "given.poem_0",
+         "kind": "given",
+         "says": "Kestrel Morning is a Sonnet."
+        },
+        {
+         "id": "given.poem_1",
+         "kind": "given",
+         "says": "Low Tide is a Sonnet."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.poem_1",
-       "given.poem_0",
        "original",
-       "given.poem_2"
+       "given.poem_2",
+       "given.poem_0",
+       "given.poem_1"
       ]
      },
      "detail": "ok in *"
@@ -11647,11 +11809,6 @@
        "detail": "entailed: 38 (and no other value)",
        "core": [
         {
-         "id": "given.poem_1",
-         "kind": "given",
-         "says": "The Weir Keeper is a Villanelle."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every villanelle has nineteen lines."
@@ -11660,15 +11817,20 @@
          "id": "given.poem_0",
          "kind": "given",
          "says": "Glass Orchard is a Villanelle."
+        },
+        {
+         "id": "given.poem_1",
+         "kind": "given",
+         "says": "The Weir Keeper is a Villanelle."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.poem_1",
        "original",
-       "given.poem_0"
+       "given.poem_0",
+       "given.poem_1"
       ]
      },
      "detail": "ok in *"
@@ -11763,7 +11925,7 @@
   "literature_arts-delete-0020": {
    "status": "pass",
    "calls": 30,
-   "seconds": 0.08,
+   "seconds": 0.07,
    "checks": [
     {
      "check": "pre",
@@ -11782,6 +11944,11 @@
        "detail": "negation entailed",
        "core": [
         {
+         "id": "structure_definitions",
+         "kind": "firm",
+         "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
+        },
+        {
          "id": "given.member",
          "kind": "given",
          "says": "Lanterns at Ostia is a PetrarchanSonnet."
@@ -11790,20 +11957,15 @@
          "id": "original",
          "kind": "original",
          "says": "Every Petrarchan sonnet is divided into an octave and a sestet."
-        },
-        {
-         "id": "structure_definitions",
-         "kind": "firm",
-         "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
         }
        ]
       }
      },
      "core": {
       "*": [
+       "structure_definitions",
        "given.member",
-       "original",
-       "structure_definitions"
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -11848,14 +12010,14 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "given.member",
-         "kind": "given",
-         "says": "Winter Orchard is a PetrarchanSonnet."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every Petrarchan sonnet is divided into an octave and a sestet."
+        },
+        {
+         "id": "given.member",
+         "kind": "given",
+         "says": "Winter Orchard is a PetrarchanSonnet."
         },
         {
          "id": "structure_definitions",
@@ -11867,8 +12029,8 @@
      },
      "core": {
       "*": [
-       "given.member",
        "original",
+       "given.member",
        "structure_definitions"
       ]
      },
@@ -11914,6 +12076,11 @@
        "detail": "negation entailed",
        "core": [
         {
+         "id": "structure_definitions",
+         "kind": "firm",
+         "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
+        },
+        {
          "id": "original",
          "kind": "original",
          "says": "Every Petrarchan sonnet is divided into an octave and a sestet."
@@ -11922,20 +12089,15 @@
          "id": "given.member",
          "kind": "given",
          "says": "Thornfield Rain is a PetrarchanSonnet."
-        },
-        {
-         "id": "structure_definitions",
-         "kind": "firm",
-         "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
         }
        ]
       }
      },
      "core": {
       "*": [
+       "structure_definitions",
        "original",
-       "given.member",
-       "structure_definitions"
+       "given.member"
       ]
      },
      "detail": "ok in *"
@@ -12109,22 +12271,22 @@
        "detail": "entailed: 20 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Every limerick has five lines."
-        },
-        {
          "id": "given.page_members",
          "kind": "given",
          "says": "A magazine prints four new limericks on one page."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Every limerick has five lines."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.page_members"
+       "given.page_members",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -12249,22 +12411,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "size_bridge",
-         "kind": "firm",
-         "says": "A double bass is larger than a cello."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every tavelline, a newly described kind of chamber work, is scored for two violins, a viola and a double bass."
+        },
+        {
+         "id": "size_bridge",
+         "kind": "firm",
+         "says": "A double bass is larger than a cello."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "size_bridge",
-       "edit"
+       "edit",
+       "size_bridge"
       ]
      },
      "detail": "ok in *"
@@ -12366,11 +12528,6 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "sonnet_lines",
-         "kind": "firm",
-         "says": "A sonnet has fourteen lines."
-        },
-        {
          "id": "representative",
          "kind": "firm",
          "says": "A representative Tolbrine."
@@ -12379,15 +12536,20 @@
          "id": "edit",
          "kind": "edit",
          "says": "Every tolbrine, a newly described form of poem, has twelve lines."
+        },
+        {
+         "id": "sonnet_lines",
+         "kind": "firm",
+         "says": "A sonnet has fourteen lines."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "sonnet_lines",
        "representative",
-       "edit"
+       "edit",
+       "sonnet_lines"
       ]
      },
      "detail": "ok in *"
@@ -12425,9 +12587,9 @@
          "says": "poem_2 is a Tolbrine."
         },
         {
-         "id": "given.poem_0",
+         "id": "given.poem_2",
          "kind": "given",
-         "says": "poem_1 is a Tolbrine."
+         "says": "poem_3 is a Tolbrine."
         },
         {
          "id": "given.poem_3",
@@ -12440,9 +12602,9 @@
          "says": "Every tolbrine, a newly described form of poem, has twelve lines."
         },
         {
-         "id": "given.poem_2",
+         "id": "given.poem_0",
          "kind": "given",
-         "says": "poem_3 is a Tolbrine."
+         "says": "poem_1 is a Tolbrine."
         }
        ]
       }
@@ -12450,10 +12612,10 @@
      "core": {
       "*": [
        "given.poem_1",
-       "given.poem_0",
+       "given.poem_2",
        "given.poem_3",
        "edit",
-       "given.poem_2"
+       "given.poem_0"
       ]
      },
      "detail": "ok in *"
@@ -12555,6 +12717,11 @@
        "detail": "claim entailed",
        "core": [
         {
+         "id": "sonnet_lines",
+         "kind": "firm",
+         "says": "A sonnet has fourteen lines."
+        },
+        {
          "id": "edit",
          "kind": "edit",
          "says": "Every dellory, a newly described form of poem, has fifteen lines."
@@ -12563,20 +12730,15 @@
          "id": "representative",
          "kind": "firm",
          "says": "A representative Dellory."
-        },
-        {
-         "id": "sonnet_lines",
-         "kind": "firm",
-         "says": "A sonnet has fourteen lines."
         }
        ]
       }
      },
      "core": {
       "*": [
+       "sonnet_lines",
        "edit",
-       "representative",
-       "sonnet_lines"
+       "representative"
       ]
      },
      "detail": "ok in *"
@@ -12609,34 +12771,34 @@
        "detail": "entailed: 45 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every dellory, a newly described form of poem, has fifteen lines."
-        },
-        {
-         "id": "given.poem_2",
-         "kind": "given",
-         "says": "poem_3 is a Dellory."
-        },
-        {
          "id": "given.poem_0",
          "kind": "given",
          "says": "poem_1 is a Dellory."
         },
         {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every dellory, a newly described form of poem, has fifteen lines."
+        },
+        {
          "id": "given.poem_1",
          "kind": "given",
          "says": "poem_2 is a Dellory."
+        },
+        {
+         "id": "given.poem_2",
+         "kind": "given",
+         "says": "poem_3 is a Dellory."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.poem_2",
        "given.poem_0",
-       "given.poem_1"
+       "edit",
+       "given.poem_1",
+       "given.poem_2"
       ]
      },
      "detail": "ok in *"
@@ -12738,9 +12900,9 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "given.member",
-         "kind": "given",
-         "says": "Cedar Weir is a Quorvane."
+         "id": "structure_definitions",
+         "kind": "firm",
+         "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
         },
         {
          "id": "edit",
@@ -12748,18 +12910,18 @@
          "says": "Every quorvane, a newly described form of poem, is divided into three quatrains and a couplet."
         },
         {
-         "id": "structure_definitions",
-         "kind": "firm",
-         "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
+         "id": "given.member",
+         "kind": "given",
+         "says": "Cedar Weir is a Quorvane."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.member",
+       "structure_definitions",
        "edit",
-       "structure_definitions"
+       "given.member"
       ]
      },
      "detail": "ok in *"
@@ -12840,14 +13002,14 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "structure_definitions",
-         "kind": "firm",
-         "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every quorvane, a newly described form of poem, is divided into three quatrains and a couplet."
+        },
+        {
+         "id": "structure_definitions",
+         "kind": "firm",
+         "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
         },
         {
          "id": "given.member",
@@ -12859,8 +13021,8 @@
      },
      "core": {
       "*": [
-       "structure_definitions",
        "edit",
+       "structure_definitions",
        "given.member"
       ]
      },
@@ -12963,22 +13125,22 @@
        "detail": "entailed: 4 (and no other value)",
        "core": [
         {
-         "id": "given.p_member",
-         "kind": "given",
-         "says": "A poet has written the first three lines of a quellick."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every quellick, a form of comic verse devised in 2025, has seven lines."
+        },
+        {
+         "id": "given.p_member",
+         "kind": "given",
+         "says": "A poet has written the first three lines of a quellick."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.p_member",
-       "edit"
+       "edit",
+       "given.p_member"
       ]
      },
      "detail": "ok in *"
@@ -13117,9 +13279,9 @@
        "detail": "entailed: 42 (and no other value)",
        "core": [
         {
-         "id": "given.poem_0",
+         "id": "given.poem_1",
          "kind": "given",
-         "says": "Kestrel Morning is a Sonnet."
+         "says": "Low Tide is a Sonnet."
         },
         {
          "id": "given.poem_2",
@@ -13127,24 +13289,24 @@
          "says": "Ash Year is a Sonnet."
         },
         {
+         "id": "given.poem_0",
+         "kind": "given",
+         "says": "Kestrel Morning is a Sonnet."
+        },
+        {
          "id": "original",
          "kind": "original",
          "says": "Every sonnet has fourteen lines."
-        },
-        {
-         "id": "given.poem_1",
-         "kind": "given",
-         "says": "Low Tide is a Sonnet."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.poem_0",
+       "given.poem_1",
        "given.poem_2",
-       "original",
-       "given.poem_1"
+       "given.poem_0",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -13166,9 +13328,9 @@
        "detail": "entailed: 36 (and no other value)",
        "core": [
         {
-         "id": "given.poem_0",
-         "kind": "given",
-         "says": "Kestrel Morning is a Sonnet."
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every sonnet has twelve lines."
         },
         {
          "id": "given.poem_2",
@@ -13181,19 +13343,19 @@
          "says": "Low Tide is a Sonnet."
         },
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every sonnet has twelve lines."
+         "id": "given.poem_0",
+         "kind": "given",
+         "says": "Kestrel Morning is a Sonnet."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.poem_0",
+       "edit",
        "given.poem_2",
        "given.poem_1",
-       "edit"
+       "given.poem_0"
       ]
      },
      "detail": "ok in *"
@@ -13302,14 +13464,14 @@
        "detail": "entailed: 1 (and no other value)",
        "core": [
         {
-         "id": "trumpet_brass",
-         "kind": "firm",
-         "says": "The trumpet belongs to the brass family."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The cello is a string instrument."
+        },
+        {
+         "id": "trumpet_brass",
+         "kind": "firm",
+         "says": "The trumpet belongs to the brass family."
         }
        ]
       }
@@ -13320,8 +13482,8 @@
        "original"
       ],
       "w2": [
-       "trumpet_brass",
-       "original"
+       "original",
+       "trumpet_brass"
       ]
      },
      "detail": "ok in w1, w2"
@@ -13343,14 +13505,14 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "trumpet_brass",
-         "kind": "firm",
-         "says": "The trumpet belongs to the brass family."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The cello is a brass instrument."
+        },
+        {
+         "id": "trumpet_brass",
+         "kind": "firm",
+         "says": "The trumpet belongs to the brass family."
         }
        ]
       },
@@ -13375,8 +13537,8 @@
      },
      "core": {
       "w1": [
-       "trumpet_brass",
-       "edit"
+       "edit",
+       "trumpet_brass"
       ],
       "w2": [
        "trumpet_brass",
@@ -13496,14 +13658,14 @@
          "says": "The Weir Keeper is a Villanelle."
         },
         {
-         "id": "given.poem_0",
-         "kind": "given",
-         "says": "Glass Orchard is a Villanelle."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every villanelle has nineteen lines."
+        },
+        {
+         "id": "given.poem_0",
+         "kind": "given",
+         "says": "Glass Orchard is a Villanelle."
         }
        ]
       }
@@ -13511,8 +13673,8 @@
      "core": {
       "*": [
        "given.poem_1",
-       "given.poem_0",
-       "original"
+       "original",
+       "given.poem_0"
       ]
      },
      "detail": "ok in *"
@@ -13534,14 +13696,14 @@
        "detail": "entailed: 30 (and no other value)",
        "core": [
         {
-         "id": "given.poem_0",
-         "kind": "given",
-         "says": "Glass Orchard is a Villanelle."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every villanelle has fifteen lines."
+        },
+        {
+         "id": "given.poem_0",
+         "kind": "given",
+         "says": "Glass Orchard is a Villanelle."
         },
         {
          "id": "given.poem_1",
@@ -13553,8 +13715,8 @@
      },
      "core": {
       "*": [
-       "given.poem_0",
        "edit",
+       "given.poem_0",
        "given.poem_1"
       ]
      },
@@ -13646,14 +13808,14 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "given.member",
-         "kind": "given",
-         "says": "Lanterns at Ostia is a PetrarchanSonnet."
-        },
-        {
          "id": "structure_definitions",
          "kind": "firm",
          "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
+        },
+        {
+         "id": "given.member",
+         "kind": "given",
+         "says": "Lanterns at Ostia is a PetrarchanSonnet."
         },
         {
          "id": "original",
@@ -13665,8 +13827,8 @@
      },
      "core": {
       "*": [
-       "given.member",
        "structure_definitions",
+       "given.member",
        "original"
       ]
      },
@@ -13732,6 +13894,11 @@
        "detail": "negation entailed",
        "core": [
         {
+         "id": "given.member",
+         "kind": "given",
+         "says": "Winter Orchard is a PetrarchanSonnet."
+        },
+        {
          "id": "structure_definitions",
          "kind": "firm",
          "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
@@ -13740,20 +13907,15 @@
          "id": "original",
          "kind": "original",
          "says": "Every Petrarchan sonnet is divided into an octave and a sestet."
-        },
-        {
-         "id": "given.member",
-         "kind": "given",
-         "says": "Winter Orchard is a PetrarchanSonnet."
         }
        ]
       }
      },
      "core": {
       "*": [
+       "given.member",
        "structure_definitions",
-       "original",
-       "given.member"
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -13775,11 +13937,6 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "given.member",
-         "kind": "given",
-         "says": "Winter Orchard is a PetrarchanSonnet."
-        },
-        {
          "id": "structure_definitions",
          "kind": "firm",
          "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
@@ -13788,15 +13945,20 @@
          "id": "edit",
          "kind": "edit",
          "says": "Every Petrarchan sonnet is divided into three quatrains and a couplet."
+        },
+        {
+         "id": "given.member",
+         "kind": "given",
+         "says": "Winter Orchard is a PetrarchanSonnet."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.member",
        "structure_definitions",
-       "edit"
+       "edit",
+       "given.member"
       ]
      },
      "detail": "ok in *"
@@ -13861,6 +14023,11 @@
        "detail": "claim entailed",
        "core": [
         {
+         "id": "given.member",
+         "kind": "given",
+         "says": "Thornfield Rain is a PetrarchanSonnet."
+        },
+        {
          "id": "structure_definitions",
          "kind": "firm",
          "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist."
@@ -13869,20 +14036,15 @@
          "id": "edit",
          "kind": "edit",
          "says": "Every Petrarchan sonnet is divided into three quatrains and a couplet."
-        },
-        {
-         "id": "given.member",
-         "kind": "given",
-         "says": "Thornfield Rain is a PetrarchanSonnet."
         }
        ]
       }
      },
      "core": {
       "*": [
+       "given.member",
        "structure_definitions",
-       "edit",
-       "given.member"
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -14475,22 +14637,22 @@
        "detail": "entailed: 70 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The interior angles of every triangle in a plane sum to 180 degrees."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "Triangle VWZ is a triangle drawn on a flat sheet of paper."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The interior angles of every triangle in a plane sum to 180 degrees."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.membership"
+       "given.membership",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -14784,22 +14946,22 @@
        "detail": "entailed: 5 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "x is a nonzero number."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every nonzero number raised to the power 0 equals 1."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "x is a nonzero number."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -14844,22 +15006,22 @@
        "detail": "entailed: 9 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "w is a nonzero number."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every nonzero number raised to the power 0 equals 1."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "w is a nonzero number."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -14973,22 +15135,22 @@
        "detail": "entailed: odd (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Every prime number greater than 2 is odd."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "Q is a prime number greater than 2."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Every prime number greater than 2 is odd."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.membership"
+       "given.membership",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -15007,7 +15169,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (odd and even are both possible)",
+       "detail": "no value entailed (even and odd are both possible)",
        "core": []
       }
      },
@@ -15067,7 +15229,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (1 and 0 are both possible)",
+       "detail": "no value entailed (0 and 1 are both possible)",
        "core": []
       }
      },
@@ -15093,22 +15255,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Every prime number greater than 2 is odd."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "The number of marbles is a prime number greater than 2."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Every prime number greater than 2 is odd."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.membership"
+       "given.membership",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -15256,7 +15418,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (positive and negative are both possible)",
+       "detail": "no value entailed (negative and positive are both possible)",
        "core": []
       }
      },
@@ -15282,22 +15444,22 @@
        "detail": "entailed: positive (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "x and y are negative numbers."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Multiplying two negative numbers gives a positive number."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "x and y are negative numbers."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -15316,7 +15478,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (positive and negative are both possible)",
+       "detail": "no value entailed (negative and positive are both possible)",
        "core": []
       }
      },
@@ -15342,22 +15504,22 @@
        "detail": "entailed: positive (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "The numbers in A1 and B1 are negative."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Multiplying two negative numbers gives a positive number."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "The numbers in A1 and B1 are negative."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -15376,7 +15538,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (positive and negative are both possible)",
+       "detail": "no value entailed (negative and positive are both possible)",
        "core": []
       }
      },
@@ -15602,22 +15764,22 @@
        "detail": "entailed: 12 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Each face of a regular octahedron is an equilateral triangle."
-        },
-        {
          "id": "triangle_sides",
          "kind": "background",
          "says": "sides(triangle) == 3"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Each face of a regular octahedron is an equilateral triangle."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "triangle_sides"
+       "triangle_sides",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -15636,7 +15798,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (12 and 16 are both possible)",
+       "detail": "no value entailed (16 and 12 are both possible)",
        "core": []
       }
      },
@@ -15988,22 +16150,22 @@
        "detail": "entailed: even (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The sum of two even numbers is even."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "a and b are even numbers."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The sum of two even numbers is even."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.membership"
+       "given.membership",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -16022,7 +16184,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (odd and even are both possible)",
+       "detail": "no value entailed (even and odd are both possible)",
        "core": []
       }
      },
@@ -16048,22 +16210,22 @@
        "detail": "entailed: 0 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "j and k are even whole numbers."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The sum of two even numbers is even."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "j and k are even whole numbers."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -16082,7 +16244,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (1 and 0 are both possible)",
+       "detail": "no value entailed (0 and 1 are both possible)",
        "core": []
       }
      },
@@ -16108,22 +16270,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "Each team has an even number of players."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The sum of two even numbers is even."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "Each team has an even number of players."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -16237,22 +16399,22 @@
        "detail": "entailed: 314159265358979/6250000000000 (and no other value)",
        "core": [
         {
-         "id": "pi",
-         "kind": "firm",
-         "says": "π is 3.14159265358979 (to 14 places)."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The area of every circle is πr², where r is its radius."
+        },
+        {
+         "id": "pi",
+         "kind": "firm",
+         "says": "π is 3.14159265358979 (to 14 places)."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "pi",
-       "original"
+       "original",
+       "pi"
       ]
      },
      "detail": "ok in *"
@@ -16297,22 +16459,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The area of every circle is πr², where r is its radius."
-        },
-        {
          "id": "pi",
          "kind": "firm",
          "says": "π is 3.14159265358979 (to 14 places)."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The area of every circle is πr², where r is its radius."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "pi"
+       "pi",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -16497,22 +16659,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "multiply10",
-         "kind": "background",
-         "says": "rationality(mult10) == rationality(base)"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The Veskarian constant, a number defined in a recent paper on lattice paths, is a rational number."
+        },
+        {
+         "id": "multiply10",
+         "kind": "background",
+         "says": "rationality(mult10) == rationality(base)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "multiply10",
-       "edit"
+       "edit",
+       "multiply10"
       ]
      },
      "detail": "ok in *"
@@ -17100,22 +17262,22 @@
        "detail": "entailed: 12 (and no other value)",
        "core": [
         {
-         "id": "square_sides",
-         "kind": "background",
-         "says": "sides(square) == 4"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Each face of the Varnex polyhedron, a newly described non-convex solid, is a square."
+        },
+        {
+         "id": "square_sides",
+         "kind": "background",
+         "says": "sides(square) == 4"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "square_sides",
-       "edit"
+       "edit",
+       "square_sides"
       ]
      },
      "detail": "ok in *"
@@ -17478,22 +17640,22 @@
        "detail": "entailed: 4 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every nonzero tervox, a newly defined kind of number, raised to the power 0 equals 0."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "The value w is a nonzero tervox."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every nonzero tervox, a newly defined kind of number, raised to the power 0 equals 0."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.membership"
+       "given.membership",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -17643,22 +17805,22 @@
        "detail": "entailed: even (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "Q is a brenfal number."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every brenfal number, a newly defined kind of whole number, is even."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "Q is a brenfal number."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "edit"
+       "edit",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -17691,22 +17853,22 @@
        "detail": "entailed: 0 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every brenfal number, a newly defined kind of whole number, is even."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "The number h is a brenfal number."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every brenfal number, a newly defined kind of whole number, is even."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.membership"
+       "given.membership",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -17904,22 +18066,22 @@
        "detail": "entailed: negative (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "x and y are negative zendrels."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Multiplying two negative zendrels, a newly defined kind of number, gives a negative number."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "x and y are negative zendrels."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "edit"
+       "edit",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -18165,22 +18327,22 @@
        "detail": "entailed: 12 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every tholvane, a newly described kind of solid, has four faces."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "The blocks are tholvanes."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every tholvane, a newly described kind of solid, has four faces."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.membership"
+       "given.membership",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -18543,22 +18705,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "pi",
-         "kind": "firm",
-         "says": "π is 3.14159265358979 (to 14 places)."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The area of every Morvadine figure, a kind of plane figure, is 2πr², where r is its radius."
+        },
+        {
+         "id": "pi",
+         "kind": "firm",
+         "says": "π is 3.14159265358979 (to 14 places)."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "pi",
-       "edit"
+       "edit",
+       "pi"
       ]
      },
      "detail": "ok in *"
@@ -18591,22 +18753,22 @@
        "detail": "entailed: 314159265358979/50000000000000 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The area of every Morvadine figure, a kind of plane figure, is 2πr², where r is its radius."
-        },
-        {
          "id": "pi",
          "kind": "firm",
          "says": "π is 3.14159265358979 (to 14 places)."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The area of every Morvadine figure, a kind of plane figure, is 2πr², where r is its radius."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "pi"
+       "pi",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -19608,22 +19770,22 @@
        "detail": "entailed: 70 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "Triangle VWZ is a triangle drawn on a flat sheet of paper."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The interior angles of every triangle in a plane sum to 180 degrees."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "Triangle VWZ is a triangle drawn on a flat sheet of paper."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -19682,22 +19844,22 @@
        "detail": "entailed: 180 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "The plot is a triangle on flat ground."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The interior angles of every triangle in a plane sum to 180 degrees."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "The plot is a triangle on flat ground."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -19793,22 +19955,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "Triangle TUV is a triangle drawn on a flat whiteboard."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The interior angles of every triangle in a plane sum to 360 degrees."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "Triangle TUV is a triangle drawn on a flat whiteboard."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "edit"
+       "edit",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -19899,22 +20061,22 @@
        "detail": "entailed: 100 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "r is a nonzero factor."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every nonzero number raised to the power 0 equals 1."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "r is a nonzero factor."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -19936,22 +20098,22 @@
        "detail": "entailed: 0 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "r is a nonzero factor."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every nonzero number raised to the power 0 equals 0."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "r is a nonzero factor."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "edit"
+       "edit",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -20010,22 +20172,22 @@
        "detail": "entailed: 0 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "v is a nonzero value."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every nonzero number raised to the power 0 equals 0."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "v is a nonzero value."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "edit"
+       "edit",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -20047,22 +20209,22 @@
        "detail": "entailed: 5 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "x is a nonzero number."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every nonzero number raised to the power 0 equals 1."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "x is a nonzero number."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -20264,22 +20426,22 @@
        "detail": "entailed: 1 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "p is a prime number greater than 2."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every prime number greater than 2 is odd."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "p is a prime number greater than 2."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -20301,22 +20463,22 @@
        "detail": "entailed: 0 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every prime number greater than 2 is even."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "p is a prime number greater than 2."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every prime number greater than 2 is even."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.membership"
+       "given.membership",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -20375,22 +20537,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every prime number greater than 2 is even."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "The number of marbles is a prime number greater than 2."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every prime number greater than 2 is even."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.membership"
+       "given.membership",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -20462,7 +20624,7 @@
   "mathematics-replace-0008": {
    "status": "pass",
    "calls": 26,
-   "seconds": 0.02,
+   "seconds": 0.03,
    "checks": [
     {
      "check": "pre",
@@ -20592,22 +20754,22 @@
        "detail": "entailed: negative (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "x and y are negative numbers."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Multiplying two negative numbers gives a negative number."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "x and y are negative numbers."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "edit"
+       "edit",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -20629,22 +20791,22 @@
        "detail": "entailed: positive (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Multiplying two negative numbers gives a positive number."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "The numbers in A1 and B1 are negative."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Multiplying two negative numbers gives a positive number."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.membership"
+       "given.membership",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -21167,22 +21329,22 @@
        "detail": "entailed: 9 (and no other value)",
        "core": [
         {
-         "id": "triangle_sides",
-         "kind": "background",
-         "says": "sides(triangle) == 3"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Each face of a regular octahedron is an equilateral triangle."
+        },
+        {
+         "id": "triangle_sides",
+         "kind": "background",
+         "says": "sides(triangle) == 3"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "triangle_sides",
-       "original"
+       "original",
+       "triangle_sides"
       ]
      },
      "detail": "ok in *"
@@ -21241,22 +21403,22 @@
        "detail": "entailed: 12 (and no other value)",
        "core": [
         {
-         "id": "triangle_sides",
-         "kind": "background",
-         "says": "sides(triangle) == 3"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Each face of a regular octahedron is an equilateral triangle."
+        },
+        {
+         "id": "triangle_sides",
+         "kind": "background",
+         "says": "sides(triangle) == 3"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "triangle_sides",
-       "original"
+       "original",
+       "triangle_sides"
       ]
      },
      "detail": "ok in *"
@@ -21720,22 +21882,22 @@
        "detail": "entailed: 4 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "The plinth is a cube."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every cube has four faces."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "The plinth is a cube."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "edit"
+       "edit",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -21794,22 +21956,22 @@
        "detail": "entailed: 12 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "The blocks are cubes."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every cube has four faces."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "The blocks are cubes."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "edit"
+       "edit",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -21937,22 +22099,22 @@
        "detail": "entailed: odd (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The sum of two even numbers is odd."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "a and b are even numbers."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The sum of two even numbers is odd."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.membership"
+       "given.membership",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -21974,22 +22136,22 @@
        "detail": "entailed: 0 (and no other value)",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "j and k are even whole numbers."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The sum of two even numbers is even."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "j and k are even whole numbers."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -22048,22 +22210,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "given.membership",
-         "kind": "given",
-         "says": "Each team has an even number of players."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The sum of two even numbers is even."
+        },
+        {
+         "id": "given.membership",
+         "kind": "given",
+         "says": "Each team has an even number of players."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.membership",
-       "original"
+       "original",
+       "given.membership"
       ]
      },
      "detail": "ok in *"
@@ -22085,22 +22247,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The sum of two even numbers is odd."
-        },
-        {
          "id": "given.membership",
          "kind": "given",
          "says": "Each team has an even number of players."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The sum of two even numbers is odd."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.membership"
+       "given.membership",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -22253,22 +22415,22 @@
        "detail": "entailed: 100000000000000000000000000000000000000000000000000 (and no other value)",
        "core": [
         {
-         "id": "roots",
-         "kind": "firm",
-         "says": "The square root of 10^50 is 10^25 and the square root of 10^100 is 10^50."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "A googol equals 10 to the power 100."
+        },
+        {
+         "id": "roots",
+         "kind": "firm",
+         "says": "The square root of 10^50 is 10^25 and the square root of 10^100 is 10^50."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "roots",
-       "original"
+       "original",
+       "roots"
       ]
      },
      "detail": "ok in *"
@@ -22552,6 +22714,11 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
+         "id": "original",
+         "kind": "original",
+         "says": "Zero is an even number."
+        },
+        {
          "id": "par_1_2",
          "kind": "firm",
          "says": "1 is odd and 2 is even. (stored)"
@@ -22560,20 +22727,15 @@
          "id": "s_def",
          "kind": "firm",
          "says": "s is the smallest positive whole number with the same parity as zero."
-        },
-        {
-         "id": "original",
-         "kind": "original",
-         "says": "Zero is an even number."
         }
        ]
       }
      },
      "core": {
       "*": [
+       "original",
        "par_1_2",
-       "s_def",
-       "original"
+       "s_def"
       ]
      },
      "detail": "ok in *"
@@ -22595,9 +22757,9 @@
        "detail": "entailed: 1 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Zero is an odd number."
+         "id": "s_def",
+         "kind": "firm",
+         "says": "s is the smallest positive whole number with the same parity as zero."
         },
         {
          "id": "par_1_2",
@@ -22605,18 +22767,18 @@
          "says": "1 is odd and 2 is even. (stored)"
         },
         {
-         "id": "s_def",
-         "kind": "firm",
-         "says": "s is the smallest positive whole number with the same parity as zero."
+         "id": "edit",
+         "kind": "edit",
+         "says": "Zero is an odd number."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
+       "s_def",
        "par_1_2",
-       "s_def"
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -22715,22 +22877,22 @@
        "detail": "entailed: 314159265358979/6250000000000 (and no other value)",
        "core": [
         {
-         "id": "pi",
-         "kind": "firm",
-         "says": "π is 3.14159265358979 (to 14 places)."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The area of every circle is πr², where r is its radius."
+        },
+        {
+         "id": "pi",
+         "kind": "firm",
+         "says": "π is 3.14159265358979 (to 14 places)."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "pi",
-       "original"
+       "original",
+       "pi"
       ]
      },
      "detail": "ok in *"
@@ -22789,22 +22951,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The area of every circle is πr², where r is its radius."
-        },
-        {
          "id": "pi",
          "kind": "firm",
          "says": "π is 3.14159265358979 (to 14 places)."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The area of every circle is πr², where r is its radius."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "pi"
+       "pi",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -22826,22 +22988,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The area of every circle is 2πr², where r is its radius."
-        },
-        {
          "id": "pi",
          "kind": "firm",
          "says": "π is 3.14159265358979 (to 14 places)."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The area of every circle is 2πr², where r is its radius."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "pi"
+       "pi",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -22900,22 +23062,22 @@
        "detail": "entailed: 314159265358979/50000000000000 (and no other value)",
        "core": [
         {
-         "id": "pi",
-         "kind": "firm",
-         "says": "π is 3.14159265358979 (to 14 places)."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The area of every circle is 2πr², where r is its radius."
+        },
+        {
+         "id": "pi",
+         "kind": "firm",
+         "says": "π is 3.14159265358979 (to 14 places)."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "pi",
-       "edit"
+       "edit",
+       "pi"
       ]
      },
      "detail": "ok in *"
@@ -23006,14 +23168,14 @@
        "detail": "entailed: 61 (and no other value)",
        "core": [
         {
-         "id": "truman_birth",
-         "kind": "firm",
-         "says": "Harry S. Truman was born in 1884."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Franklin D. Roosevelt's successor as President of the United States was Harry S. Truman."
+        },
+        {
+         "id": "truman_birth",
+         "kind": "firm",
+         "says": "Harry S. Truman was born in 1884."
         }
        ]
       },
@@ -23024,26 +23186,26 @@
        "detail": "entailed: 61 (and no other value)",
        "core": [
         {
-         "id": "truman_birth",
-         "kind": "firm",
-         "says": "Harry S. Truman was born in 1884."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Franklin D. Roosevelt's successor as President of the United States was Harry S. Truman."
+        },
+        {
+         "id": "truman_birth",
+         "kind": "firm",
+         "says": "Harry S. Truman was born in 1884."
         }
        ]
       }
      },
      "core": {
       "w1": [
-       "truman_birth",
-       "original"
+       "original",
+       "truman_birth"
       ],
       "w2": [
-       "truman_birth",
-       "original"
+       "original",
+       "truman_birth"
       ]
      },
      "detail": "ok in w1, w2"
@@ -23083,14 +23245,14 @@
        "detail": "entailed: 55 (and no other value)",
        "core": [
         {
-         "id": "eisenhower_birth",
-         "kind": "firm",
-         "says": "Dwight D. Eisenhower was born in 1890."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Franklin D. Roosevelt's successor as President of the United States was Dwight D. Eisenhower."
+        },
+        {
+         "id": "eisenhower_birth",
+         "kind": "firm",
+         "says": "Dwight D. Eisenhower was born in 1890."
         }
        ]
       }
@@ -23101,8 +23263,8 @@
        "edit"
       ],
       "w2": [
-       "eisenhower_birth",
-       "edit"
+       "edit",
+       "eisenhower_birth"
       ]
      },
      "detail": "ok in w1, w2"
@@ -23247,7 +23409,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (19 and 18 are both possible)",
+       "detail": "no value entailed (20 and 21 are both possible)",
        "core": []
       }
      },
@@ -23269,7 +23431,7 @@
      "detail": "*: pre and post satisfiable"
     }
    ],
-   "input_sha256": "4fa9856774de697f8bfb75cabafa8e86cc4b861d22b06a8681309fdfe2b44bce",
+   "input_sha256": "d6ab206d9dc0e335b3686c3b5ffb8f10ad34a685239a0f78c4e6eab1dc832db2",
    "queries": [
     {
      "q": 0,
@@ -23467,14 +23629,14 @@
        "detail": "entailed: 20 (and no other value)",
        "core": [
         {
-         "id": "antiproton_year",
-         "kind": "background",
-         "says": "discovery_year(antiproton) == 1955"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The antiparticle of the proton is the antiproton."
+        },
+        {
+         "id": "antiproton_year",
+         "kind": "background",
+         "says": "discovery_year(antiproton) == 1955"
         }
        ]
       },
@@ -23499,8 +23661,8 @@
      },
      "core": {
       "w1": [
-       "antiproton_year",
-       "original"
+       "original",
+       "antiproton_year"
       ],
       "w2": [
        "antiproton_year",
@@ -23526,14 +23688,14 @@
        "detail": "entailed: 19 (and no other value)",
        "core": [
         {
-         "id": "electron_year",
-         "kind": "background",
-         "says": "discovery_year(electron) == 1897"
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The antiparticle of the proton is the electron."
+        },
+        {
+         "id": "electron_year",
+         "kind": "background",
+         "says": "discovery_year(electron) == 1897"
         }
        ]
       },
@@ -23544,26 +23706,26 @@
        "detail": "entailed: 19 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The antiparticle of the proton is the electron."
-        },
-        {
          "id": "electron_year",
          "kind": "background",
          "says": "discovery_year(electron) == 1897"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The antiparticle of the proton is the electron."
         }
        ]
       }
      },
      "core": {
       "w1": [
-       "electron_year",
-       "edit"
-      ],
-      "w2": [
        "edit",
        "electron_year"
+      ],
+      "w2": [
+       "electron_year",
+       "edit"
       ]
      },
      "detail": "ok in w1, w2"
@@ -23687,14 +23849,14 @@
        "detail": "entailed: 6 (and no other value)",
        "core": [
         {
-         "id": "w2.stores",
-         "kind": "world",
-         "says": "lepton_count == 6 + If(pion_family == lepton, 1, 0)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The pion is a meson."
+        },
+        {
+         "id": "w2.stores",
+         "kind": "world",
+         "says": "lepton_count == 6 + If(pion_family == lepton, 1, 0)"
         }
        ]
       }
@@ -23704,8 +23866,8 @@
        "w1.stores"
       ],
       "w2": [
-       "w2.stores",
-       "original"
+       "original",
+       "w2.stores"
       ]
      },
      "detail": "ok in w1, w2"
@@ -23880,14 +24042,14 @@
        "detail": "entailed: 780 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "CERN is located in Geneva."
-        },
-        {
          "id": "geneva_offset",
          "kind": "background",
          "says": "offset(geneva) == 1"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "CERN is located in Geneva."
         }
        ]
       },
@@ -23898,26 +24060,26 @@
        "detail": "entailed: 780 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "CERN is located in Geneva."
-        },
-        {
          "id": "geneva_offset",
          "kind": "background",
          "says": "offset(geneva) == 1"
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "CERN is located in Geneva."
         }
        ]
       }
      },
      "core": {
       "w1": [
-       "original",
-       "geneva_offset"
+       "geneva_offset",
+       "original"
       ],
       "w2": [
-       "original",
-       "geneva_offset"
+       "geneva_offset",
+       "original"
       ]
      },
      "detail": "ok in w1, w2"
@@ -23998,7 +24160,7 @@
      "detail": "w1: pre and post satisfiable; w2: pre and post satisfiable"
     }
    ],
-   "input_sha256": "61aa5c7bab579958064c8af68fb5687d0851f3a1991d7c30a48cd7a9061a4299",
+   "input_sha256": "80efd6072ee0fffaf073dac3e6b94d398f56347c8fa214c8f7dd49d74ab80bce",
    "queries": [
     {
      "q": 0,
@@ -24124,22 +24286,22 @@
        "detail": "entailed: 1000 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The muon is a baryon."
-        },
-        {
          "id": "baryon_rule",
          "kind": "firm",
          "says": "Every baryon has baryon number 1."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The muon is a baryon."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "baryon_rule"
+       "baryon_rule",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -24238,22 +24400,22 @@
        "detail": "entailed: 'docs/notes.txt' (and no other value)",
        "core": [
         {
-         "id": "given.member",
-         "kind": "given",
-         "says": "Tessaly OS is a Unix-like operating system."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every Unix-like operating system uses the forward slash as its path separator."
+        },
+        {
+         "id": "given.member",
+         "kind": "given",
+         "says": "Tessaly OS is a Unix-like operating system."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.member",
-       "original"
+       "original",
+       "given.member"
       ]
      },
      "detail": "ok in *"
@@ -24507,22 +24669,22 @@
        "detail": "entailed: 'docs\\\\notes.txt' (and no other value)",
        "core": [
         {
-         "id": "given.member",
-         "kind": "given",
-         "says": "Vantiro 5 is a Vantirian operating system."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every Vantirian operating system, a newly released family of operating systems, uses the backslash as its path separator."
+        },
+        {
+         "id": "given.member",
+         "kind": "given",
+         "says": "Vantiro 5 is a Vantirian operating system."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.member",
-       "edit"
+       "edit",
+       "given.member"
       ]
      },
      "detail": "ok in *"
@@ -24741,22 +24903,22 @@
        "detail": "entailed: 6 (and no other value)",
        "core": [
         {
-         "id": "given.saved",
-         "kind": "given",
-         "says": "Each device's address is a Veltrin address."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every Veltrin address, a kind of network-layer address used in a newly specified routing scheme, is 48 bits long."
+        },
+        {
+         "id": "given.saved",
+         "kind": "given",
+         "says": "Each device's address is a Veltrin address."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.saved",
-       "edit"
+       "edit",
+       "given.saved"
       ]
      },
      "detail": "ok in *"
@@ -24870,11 +25032,6 @@
        "detail": "entailed: 9 (and no other value)",
        "core": [
         {
-         "id": "bavaria_offset",
-         "kind": "background",
-         "says": "offset(bavaria) == 1"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Silicon Valley is in California."
@@ -24883,6 +25040,11 @@
          "id": "california_offset",
          "kind": "background",
          "says": "offset(california) == -8"
+        },
+        {
+         "id": "bavaria_offset",
+         "kind": "background",
+         "says": "offset(bavaria) == 1"
         }
        ]
       }
@@ -24894,9 +25056,9 @@
        "original"
       ],
       "w2": [
-       "bavaria_offset",
        "original",
-       "california_offset"
+       "california_offset",
+       "bavaria_offset"
       ]
      },
      "detail": "ok in w1, w2"
@@ -25054,22 +25216,22 @@
        "detail": "entailed: 'docs/notes.txt' (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Every Unix-like operating system uses the forward slash as its path separator."
-        },
-        {
          "id": "given.member",
          "kind": "given",
          "says": "Tessaly OS is a Unix-like operating system."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Every Unix-like operating system uses the forward slash as its path separator."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.member"
+       "given.member",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -25348,22 +25510,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Ubuntu is based on Debian."
-        },
-        {
          "id": "debian_year",
          "kind": "background",
          "says": "Debian was first released in 1993."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Ubuntu is based on Debian."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "debian_year"
+       "debian_year",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -25536,22 +25698,22 @@
        "detail": "entailed: 6 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every IPv4 address is 48 bits long."
-        },
-        {
          "id": "given.visitor",
          "kind": "given",
          "says": "Each visitor's address is an IPv4 address."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every IPv4 address is 48 bits long."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.visitor"
+       "given.visitor",
+       "edit"
       ]
      },
      "detail": "ok in *"
