@@ -12,15 +12,15 @@ requiring different forms of reasoning. Existing benchmarks investigate
 aspects of this problem, but lack a unified framework for systematically
 organizing these connections and evaluating their consequences.
 
-**Sid's Dataset addresses this gap by organizing knowledge and its
-entailments through Description Logic.** ABox, TBox, and RBox distinguish
+Sid's Dataset addresses this gap by organizing knowledge and its
+entailments through Description Logic. ABox, TBox, and RBox distinguish
 facts about individuals, conceptual rules, and properties of relations,
 respectively. These structures determine what kinds of consequences can
 follow from an edit. The benchmark uses formally verified entailments to
 construct questions that test whether an edit propagates across different
 logical relationships and levels of reasoning.
 
-The dataset further draws on **belief revision** to distinguish insertion,
+The dataset further draws on belief revision to distinguish insertion,
 replacement, and deletion, and to examine the inherent difficulties of
 modifying a knowledge system. In particular, whether knowledge is explicitly
 represented or only follows from other knowledge can fundamentally affect how

@@ -382,17 +382,14 @@ export default function Home() {
             systematically organizing these connections and evaluating their consequences.
           </p>
           <p className="home-intro">
-            <strong>
-              Sid's Dataset addresses this gap by organizing knowledge and its entailments through Description
-              Logic.
-            </strong>{' '}
-            ABox, TBox, and RBox distinguish facts about individuals, conceptual rules, and properties of
+            Sid's Dataset addresses this gap by organizing knowledge and its entailments through Description
+            Logic. ABox, TBox, and RBox distinguish facts about individuals, conceptual rules, and properties of
             relations, respectively. These structures determine what kinds of consequences can follow from an
             edit. The benchmark uses formally verified entailments to construct questions that test whether an
             edit propagates across different logical relationships and levels of reasoning.
           </p>
           <p className="home-intro">
-            The dataset further draws on <strong>belief revision</strong> to distinguish insertion,
+            The dataset further draws on belief revision to distinguish insertion,
             replacement, and deletion, and to examine the inherent difficulties of modifying a knowledge
             system. In particular, whether knowledge is explicitly represented or only follows from other
             knowledge can fundamentally affect how it can be revised. Some revisions admit multiple logically
