@@ -164,11 +164,12 @@ on GPU57 if it's ever reassigned a different one.)
 ## Pages
 
 The Datasets page includes downloaded ConflictEdit (GPT-J and GPT2-XL
-splits), ReCoE (six reasoning schemes), and the 700-item public Altered Riddles
-auxiliary set. Their original files live under `datasets/` with a pinned
+splits), ReCoE (six reasoning schemes), CHED (CounterFact edits with prefix
+contexts), and the 700-item public Altered Riddles auxiliary set. Their original files live under `datasets/` with a pinned
 `SOURCE.json` manifest, and the page adapts each source schema for browsing.
 These additions are browse-only in the experiment picker: ConflictEdit and
-ReCoE need benchmark-specific multi-edit evaluation, while Altered Riddles is
+ReCoE need benchmark-specific multi-edit evaluation, CHED needs its
+context-prefixed evaluation, while Altered Riddles is
 a reasoning probe rather than a knowledge-editing request.
 
 **One GPU queue, the same on every page.** The 8 GPU queue cards are shared:

@@ -68,6 +68,30 @@ export function normalizeDatasetRecord(record, subset, isLocality = false) {
       [...new Set([record.counterfactual_answer, ...(record.counterfactual_answer_alias || [])].filter(Boolean))],
       'Counterfactual answer')
     note = 'The counterfactual answer follows from the changed supporting facts. This is a multi-fact reasoning case, not a single prompt–target edit.'
+  } else if (subset.shape === 'ched') {
+    const prompt = record.prompt?.replace('{}', record.subject)
+    field('Prompt', prompt)
+    field('Previous answer', record.fact_knowledge)
+    field('New answer', record.edited_knowledge)
+    field('Relation', record.relation_id)
+    query('Edit success', prompt, record.edited_knowledge)
+    for (const rephrase of record.rephrased_prompt || []) query('Generalization · Rephrase', rephrase, record.edited_knowledge)
+    // Each context sentence is a prefix placed before the edit prompt.
+    const contexts = [
+      ['sbj_sentence', 'Subject'],
+      ['sbj_hop_sentence', 'Subject hop'],
+      ['obj_old_sentence', 'Previous answer'],
+      ['obj_old_hop_sentence', 'Previous answer hop'],
+      ['obj_new_sentence', 'New answer'],
+      ['obj_new_hop_sentence', 'New answer hop'],
+    ]
+    for (const [key, label] of contexts) {
+      for (const sentence of record[key] || []) query(`Context robustness · ${label}`, `${sentence} ${prompt}`, record.edited_knowledge)
+    }
+    const hops = [['sbj_hop_word', 'Subject hop words'], ['obj_old_hop_word', 'Previous answer hop words'], ['obj_new_hop_word', 'New answer hop words']]
+    for (const [key, label] of hops) if (record[key]?.length) field(label, record[key])
+    for (const [i, p] of (record.locality_prompts || []).entries()) query('Locality', p, record.locality_ground_truth?.[i])
+    note = 'Context-robustness queries prepend one context sentence to the edit prompt, as in the CHED paper. Hop words are entities one Wikidata hop from the subject or from the previous or new answer.'
   } else if (subset.shape === 'altered_riddles') {
     field('Original riddle', record.original_riddle)
     field('Original answer', record.original_answer)

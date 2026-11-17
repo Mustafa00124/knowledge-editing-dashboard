@@ -152,6 +152,16 @@ export const DATASET_FORMATS = [
     note: 'The choice_1_facts / choice_2_facts fields are evidence chains for the original and counterfactual answer, not multiple-choice options.',
   },
   {
+    benchmark: 'CHED',
+    rows: [
+      { label: 'Edit', queryForm: 'cloze', answerField: 'edited_knowledge', median: 1, p90: 1, n: 21782, answerKind: 'span' },
+      { label: 'Context + edit prompt', queryForm: 'cloze', answerField: 'edited_knowledge', median: 1, p90: 1, n: 21782, answerKind: 'span' },
+      { label: 'Locality probe', queryForm: 'cloze', answerField: 'locality_ground_truth[]', median: 1, p90: 1, n: 217820, answerKind: 'span' },
+    ],
+    sampledFrom: 'CHED.json',
+    note: 'The prompts are CounterFact cloze templates. The context rows put one related sentence in front of the same prompt, so the answer does not change; only the text the model reads first does.',
+  },
+  {
     benchmark: 'AlteredRiddles',
     rows: [
       { label: 'Altered riddle', queryForm: 'question', answerField: 'altered_answer', median: 2, p90: 3, n: 700, answerKind: 'span' },

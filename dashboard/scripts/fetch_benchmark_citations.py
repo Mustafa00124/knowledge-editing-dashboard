@@ -40,6 +40,7 @@ PAPERS = {
     "KnowEdit": "A Comprehensive Study of Knowledge Editing for Large Language Models",
     "DUnE": "DUnE: Dataset for Unified Editing",
     "RealTimeQA": "RealTime QA: What's the Answer Right Now?",
+    "CHED": "Context-Robust Knowledge Editing for Language Models",
 }
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "frontend" / "src" / "lib" / "benchmarkCitations.json"

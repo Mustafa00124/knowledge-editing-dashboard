@@ -92,6 +92,12 @@ export const BENCHMARKS = {
     recordCount: [1172, 1153, 643, 1034, 508, 500][i],
     description: 'Counterfactual reasoning case; supporting facts may require multiple edits.',
   })),
+  CHED: [{
+    key: 'all', label: 'CHED', file: 'CHED.json',
+    shape: 'ched', category: 'Replacement', hasQueries: true,
+    recordCount: 21782,
+    description: 'CounterFact edits with prefix contexts built from subject and object hop words, testing whether an edit holds up after related or distracting text.',
+  }],
   AlteredRiddles: [{
     key: 'auxiliary', label: 'Public auxiliary set', file: 'benchmark.jsonl',
     shape: 'altered_riddles', category: 'Reasoning probe', hasQueries: true,

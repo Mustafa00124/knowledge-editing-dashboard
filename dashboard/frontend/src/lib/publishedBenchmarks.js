@@ -51,6 +51,20 @@ export const PUBLISHED_BENCHMARKS = {
     ],
     modelsNote: 'Tülu is Llama fine-tuned on instruction data, chosen so the sizes are directly comparable. MEMIT was not run at 33B for memory reasons.',
   },
+  CHED: {
+    title: 'Context-Robust Knowledge Editing for Language Models',
+    authors: 'Park, Choi, Kim, Jo',
+    venue: 'Findings of ACL 2025', year: 2025,
+    url: 'https://aclanthology.org/2025.findings-acl.540/',
+    overview: 'Tests whether an edit still holds when the edit prompt follows a context sentence about the subject, the previous answer, the new answer, or entities one hop away from them. Built on CounterFact.',
+    note: 'The release has no license file. The current experiment runner does not yet implement CHED’s context-prefixed evaluation.',
+    models: [
+      { name: 'Llama-3-8B-Instruct', params: '8B', type: 'instruct', year: 2024 },
+      { name: 'Mistral-7B-Instruct-v0.3', params: '7B', type: 'instruct', year: 2024 },
+      { name: 'GPT-J', params: '6B', type: 'base', year: 2021 },
+    ],
+    modelsNote: 'GPT-J appears only in an appendix table; the main results use the two instruct models.',
+  },
   AlteredRiddles: {
     title: 'Altered Riddles: A Benchmark for Conditioned Override in LLMs',
     authors: 'Marco De Santis',
