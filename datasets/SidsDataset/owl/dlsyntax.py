@@ -35,6 +35,9 @@ def record_fingerprint(rec):
     This records a reviewed translation; it cannot judge the translation.
     """
     queries = dict(rec.get('queries') or {})
+    # Contextual questions only prefix the direct one with a distractor; no
+    # checker reads them, so adding or rewording one must not stale results.
+    queries.pop('contextual', None)
     if '_qkeys' in rec:
         queries['derived'] = [q for key, q in zip(rec['_qkeys'], queries.get('derived') or [])
                               if key.startswith('derived[')]
