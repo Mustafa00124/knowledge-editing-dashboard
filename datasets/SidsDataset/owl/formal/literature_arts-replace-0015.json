@@ -1,6 +1,6 @@
 {
  "id": "literature_arts-replace-0015",
- "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record. paris_city is its own premise (the world-to-city rule only fires on cities, so the premises need it to entail the original). q2 ranges over the named cities, since the one-city rule only constrains named individuals.",
  "entities": {
   "paris": [
    "Paris"
@@ -39,8 +39,8 @@
   "world_leader": "has_most_visited_museum_in_region(world, louvre)",
   "old_in_paris": "located_in(louvre, paris)",
   "world_to_city": "has_most_visited_museum_in_region(?w, ?x), located_in(?x, ?c), City(?c) -> has_most_visited_museum(?c, ?x)",
+  "paris_city": "paris : City",
   "cities": [
-   "paris : City",
    "london : City",
    "unnamed_other_city : City",
    "unnamed_other_city != paris"
@@ -55,6 +55,7 @@
  },
  "firm": [
   "world_to_city",
+  "paris_city",
   "cities",
   "one_city",
   "bind_q0",
@@ -74,7 +75,7 @@
   },
   {
    "q": 2,
-   "ask": "british_museum : located_in some (City and inv(located_in) value eiffel_tower)"
+   "ask": "british_museum : located_in some ({paris, london, unnamed_other_city} and inv(located_in) value eiffel_tower)"
   },
   {
    "q": 3,
@@ -106,7 +107,8 @@
  "premises": [
   "world_leader",
   "old_in_paris",
-  "world_to_city"
+  "world_to_city",
+  "paris_city"
  ],
  "gives_up": [
   "new_original_city"

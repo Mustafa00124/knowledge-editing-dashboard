@@ -807,6 +807,9 @@ def main(argv):
         records = old.get('records', {})
         records.update(results)
         every = all_record_ids()
+        # Drop results for records that no longer exist (deleted, renamed or
+        # replaced), so the report only describes the current dataset.
+        records = {k: v for k, v in records.items() if k in set(every)}
         report = {'generated': time.strftime('%Y-%m-%d %H:%M:%S'),
                   'summary': summary(records),
                   'records_checked': len(records),

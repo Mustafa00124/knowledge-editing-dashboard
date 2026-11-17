@@ -93,5 +93,60 @@
    ]
   }
  },
- "source_sha256": "0e77124d982eb2a37e7e32fb9ccda1e3e0996756ad7d9feefc3b3dcca72840bb"
+ "source_sha256": "0e77124d982eb2a37e7e32fb9ccda1e3e0996756ad7d9feefc3b3dcca72840bb",
+ "fol": {
+  "notes": "Currencies are individuals of one uninterpreted sort; Denmark's currency is a function value (functional). The number of EU member states using each currency is the model's stored belief: 21 for the euro, at most ten for the Danish krone (the DL file's firm krone fact). The edit changes only which currency Denmark has.",
+  "decl": {
+   "sorts": {
+    "Ent": null
+   },
+   "consts": {
+    "denmark": "Ent",
+    "danish_krone": "Ent",
+    "euro": "Ent"
+   },
+   "funcs": {
+    "has_currency": "Ent -> Ent",
+    "eu_members_using": "Ent -> Int"
+   }
+  },
+  "local": {
+   "eu_members_using": "how many European Union member states have the currency as their official currency (record-local count)"
+  },
+  "facts": {
+   "distinct": {
+    "says": "The Danish krone and the euro are different currencies.",
+    "z3": "Distinct(danish_krone, euro)"
+   },
+   "euro_users": {
+    "says": "The euro is the official currency of more than ten European Union member states (21 of them). (stored)",
+    "z3": "eu_members_using(euro) == 21"
+   },
+   "krone_users": {
+    "says": "The Danish krone is the official currency of at most ten European Union member states. (stored)",
+    "z3": "eu_members_using(danish_krone) <= 10"
+   }
+  },
+  "firm": [
+   "distinct",
+   "euro_users",
+   "krone_users"
+  ],
+  "original": [
+   "has_currency(denmark) == danish_krone"
+  ],
+  "edit": [
+   "has_currency(denmark) == euro"
+  ],
+  "worlds": {
+   "w1": {},
+   "w2": {}
+  },
+  "queries": [
+   {
+    "q": 2,
+    "ask": "eu_members_using(has_currency(denmark)) > 10"
+   }
+  ]
+ }
 }

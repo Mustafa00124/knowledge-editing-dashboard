@@ -112,6 +112,7 @@ const FORMAL_TEXT = {
   pass: 'Formally verified: the answers follow in every world they should',
   fail: 'Fails the formal check',
   not_checked: 'Not formally checked',
+  stale: 'Out of date: the record, its encoding or the relation catalogue changed since the last check. Rerun verification',
 }
 // What each formal check means (reason.py and fol_check.py).
 const CHECK_NAME = {
@@ -173,7 +174,8 @@ function FormalMark({ status, lines, checker, theory }) {
   const [open, setOpen] = useState(false)
   if (!status) return null
   const mark = status === 'pass' ? '✓' : status === 'fail' ? '✗' : '–'
-  const label = CHECKER_LABEL[checker] || 'logic'
+  // A stale result is shown, not hidden, so a missing check never looks like a missing tag.
+  const label = `${CHECKER_LABEL[checker] || 'logic'}${status === 'stale' ? ' · stale' : ''}`
   const head = `${FORMAL_TEXT[status] || status}${CHECKER_NAME[checker] ? ` (${CHECKER_NAME[checker]}${theory ? `, ${theory}` : ''})` : ''}`
   if (!lines?.length) return <span className={`sids-formal-mark is-${status}`} title={head}>{mark} {label}</span>
   return (
@@ -433,7 +435,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
           <span className="sids-record-statement">{e.original || e.statement}</span>
         </button>
         {/* Status dots for the whole fact, outside the toggle button since each dot is a button of its own. */}
-        <FormalMark status={formal?.status === 'pass' || formal?.status === 'fail' ? formal.status : null}
+        <FormalMark status={formal?.stale ? 'stale' : formal?.status === 'pass' || formal?.status === 'fail' ? formal.status : null}
           lines={Object.entries(formal?.record_checks || {}).map(([k, v]) => `${k}: ${v.status}${v.detail ? ` (${v.detail})` : ''}`)} />
       </div>
       <div className="sids-record-meta">
@@ -497,7 +499,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                         const i = Number(r.auditKey.slice(r.auditKey.indexOf('[') + 1, -1))
                         const pos = r.key === 'derived' ? i : nd + i
                         const f = formal?.queries?.[String(pos)]
-                        return <FormalMark status={f?.status} lines={f?.lines} checker={f?.checker} theory={f?.theory} />
+                        return <FormalMark status={f?.stale ? 'stale' : f?.status} lines={f?.lines} checker={f?.checker} theory={f?.theory} />
                       })()}
                       <DotBox models={modelDots?.(r.auditKey)} methods={methodDots?.(r.auditKey)} />
                     </td>

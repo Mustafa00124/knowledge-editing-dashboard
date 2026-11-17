@@ -1,6 +1,6 @@
 {
  "id": "literature_arts-replace-0016",
- "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record. paris_city is its own premise (the world-to-city rule only fires on cities). q2 ranges over the named cities, since the one-city rule only constrains named individuals. The Uffizi's city is not encoded: the record does not state it, and Uffizi in Florence would contradict the stated post-edit world (the painting stands in Paris, no longer in Florence).",
  "entities": {
   "paris": [
    "Paris"
@@ -39,8 +39,8 @@
   "world_leader": "has_most_famous_painting_in_region(world, mona_lisa)",
   "old_in_paris": "located_in(mona_lisa, paris)",
   "world_to_city": "has_most_famous_painting_in_region(?w, ?x), located_in(?x, ?c), City(?c) -> has_most_famous_painting_in_city(?c, ?x)",
+  "paris_city": "paris : City",
   "cities": [
-   "paris : City",
    "florence : City",
    "unnamed_other_city : City",
    "unnamed_other_city != paris"
@@ -52,11 +52,11 @@
   "old_bridge_1": "not painted_by(mona_lisa, sandro_botticelli)",
   "louvre_paris": "located_in(louvre, paris)",
   "old_bridge_4": "housed_in(mona_lisa, louvre)",
-  "new_bridge_4": "housed_in(birth_of_venus, uffizi_gallery)",
-  "uffizi_florence": "located_in(uffizi_gallery, florence)"
+  "new_bridge_4": "housed_in(birth_of_venus, uffizi_gallery)"
  },
  "firm": [
   "world_to_city",
+  "paris_city",
   "cities",
   "one_city",
   "bind_q0",
@@ -64,8 +64,7 @@
   "old_bridge_1",
   "louvre_paris",
   "old_bridge_4",
-  "new_bridge_4",
-  "uffizi_florence"
+  "new_bridge_4"
  ],
  "queries": [
   {
@@ -78,7 +77,7 @@
   },
   {
    "q": 2,
-   "ask": "birth_of_venus : located_in some (City and inv(located_in) value louvre)"
+   "ask": "birth_of_venus : located_in some ({paris, florence, unnamed_other_city} and inv(located_in) value louvre)"
   },
   {
    "q": 3,
@@ -111,7 +110,8 @@
  "premises": [
   "world_leader",
   "old_in_paris",
-  "world_to_city"
+  "world_to_city",
+  "paris_city"
  ],
  "gives_up": [
   "new_original_city"
