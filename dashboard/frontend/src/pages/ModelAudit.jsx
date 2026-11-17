@@ -20,6 +20,7 @@ const MODEL_ORDER = [
 ]
 const QUERY_TYPES = [
   { key: 'direct', label: 'Direct' },
+  { key: 'contextual', label: 'Context control' },
   { key: 'paraphrase', label: 'Paraphrase' },
   { key: 'cross_lingual', label: 'Cross-lingual' },
   { key: 'propositional', label: 'Propositional' },
@@ -205,7 +206,9 @@ export default function ModelAudit() {
         Before any editing, does each model already know Sid's Dataset's facts in their original form? Every question
         with a pre-edit answer to check (derived ones, determinate or not, and locality against its reference) is asked as a free-form question (base models: a few-shot Question/Answer template that stops at the line break;
         instruct models: their chat template), and the local Qwen3-4B judge, shown only the original answer, labels each response. A fact is
-        <strong> known</strong> when its direct and paraphrase questions both get the original answer (for an RBox property: the direct question and both instance questions). Fixtures
+        <strong> known</strong> when its direct and paraphrase questions both get the original answer (for an RBox property: the direct question and both instance questions).
+        The context control column asks the direct question behind one distracting sentence: the unedited model should still give the
+        original answer, so a miss means the sentence itself moves the model (it is not part of a fact's known, nor of All queries). Fixtures
         (constructed facts no model can know) are counted apart. Click a model for the facts it does not know and every
         response.
       </p>

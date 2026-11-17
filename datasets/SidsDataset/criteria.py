@@ -162,7 +162,7 @@ def check_delete(recs):
             else:
                 per_topic[r['topic']][kind] += 1
         q = r['queries']
-        for qtype in ('direct', 'paraphrase', 'cross_lingual', 'related', 'derived'):
+        for qtype in ('direct', 'contextual', 'paraphrase', 'cross_lingual', 'related', 'derived'):
             items = q.get(qtype)
             for item in items if isinstance(items, list) else [items] if items else []:
                 if item.get('derivation') == 'cardinality':
@@ -865,14 +865,14 @@ def mark_is_stale(rec, item, mark):
 
 def query_keys(rec):
     """Each query's review key, the same as the model audit's (and the
-    dashboard's), in record order: direct, paraphrase, cross_lingual[zh],
+    dashboard's), in record order: direct, contextual, paraphrase, cross_lingual[zh],
     propositional[1], derived[2], related[0], unrelated_near[0], unrelated_far[0]."""
     out = []
-    for qtype in ('direct', 'paraphrase', 'cross_lingual', 'propositional', 'derived', 'related', 'unrelated_near',
-                  'unrelated_far'):
+    for qtype in ('direct', 'contextual', 'paraphrase', 'cross_lingual', 'propositional', 'derived', 'related',
+                  'unrelated_near', 'unrelated_far'):
         items = rec['queries'].get(qtype)
         for i, q in enumerate(items if isinstance(items, list) else [items] if items else []):
-            out.append(qtype if qtype in ('direct', 'paraphrase') else
+            out.append(qtype if qtype in ('direct', 'contextual', 'paraphrase') else
                        f'cross_lingual[{q.get("language")}]' if qtype == 'cross_lingual' else f'{qtype}[{i}]')
     return out
 
@@ -1612,7 +1612,7 @@ criteria.py --marks               review marks per reviewer, and every red mark
 criteria.py --mark-file FILE      many marks at once: a JSON list of {record, item, reviewer, state, comment, kind}
 criteria.py --mark RECORD ITEM REVIEWER green|red|clear [--comment NOTE] [--kind problem|angle]
     ITEM: clear-and-sensible or serves-the-purpose (the record as a whole), or a query key
-    (direct, paraphrase, cross_lingual[zh], propositional[0], unrelated_near[0], unrelated_far[0], derived[2]).
+    (direct, contextual, paraphrase, cross_lingual[zh], propositional[0], unrelated_near[0], unrelated_far[0], derived[2]).
     The note and kind are optional.
 Reviewers: """ + ', '.join(REVIEWER_IDS) + """ (agents mark as codex or claude)."""
 

@@ -10,6 +10,11 @@ What is asked, and the answer the audit expects before the edit:
 
 - replace/delete: direct, paraphrase and cross-lingual expect
   original_answer.
+- contextual (the direct question behind one distracting sentence; main
+  split) is asked like direct and expects the same: the UNEDITED model, with
+  the context, should still give original_answer. It is the control for the
+  context robustness metric: a miss means the context alone flips the model,
+  so the sentence leaks. It is tallied apart (not in a fact's "known").
 - insert: direct, paraphrase and cross-lingual pass when the model does not
   already give new_answer (rule "not_new"). Fictional inserts are made up, so
   these are not asked at all.
@@ -28,6 +33,7 @@ import re
 
 LOCALITY = ("unrelated_near", "unrelated_far")
 RELATED = ("related",)
+CONTEXTUAL = "contextual"  # the direct question behind a distracting sentence (a control, not a fact query)
 OWN = ("direct", "paraphrase", "cross_lingual")  # the edited fact's own questions
 
 
@@ -43,12 +49,12 @@ def query_hash(prompt, expected):
 
 def all_queries(rec):
     """Yield (key, query_type, language, query) for every query in a record,
-    in record order (README, Query type). Keys: direct, paraphrase,
+    in record order (README, Query type). Keys: direct, contextual, paraphrase,
     cross_lingual[zh], propositional[0], related[0],
     derived[2], unrelated_near[0], unrelated_far[0]."""
     q = rec.get("queries") or {}
-    for qtype in ("direct", "paraphrase"):
-        if q.get(qtype):  # RBox records have no paraphrase
+    for qtype in ("direct", CONTEXTUAL, "paraphrase"):
+        if q.get(qtype):  # RBox records have no paraphrase; dev records no contextual
             yield qtype, qtype, "en", q[qtype]
     for item in q.get("cross_lingual") or []:
         yield f"cross_lingual[{item.get('language')}]", "cross_lingual", item.get("language", "en"), item

@@ -216,7 +216,7 @@ def convert(rec, topic, num):
             out['familiarity']['object'] = rating
 
     queries = out['queries']
-    for key in ('direct', 'paraphrase'):
+    for key in ('direct', 'contextual', 'paraphrase'):
         if key in queries:
             queries[key]['new_answer'] = None
     for q in queries.get('cross_lingual', []):

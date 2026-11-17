@@ -43,6 +43,12 @@ question and the checks: known, composition_gap (derives it only when
 reminded), reasoning_gap (fails even then), taught (a reminded fact is not
 held) or unclear.
 
+The contextual query (the direct question behind one distracting sentence,
+main split) is the control for the "Context robustness" metric: the unedited
+model, with the sentence in front, should still give original_answer. It is
+asked, but tallied apart (summary.json's contextual: asked, pass, leaks) and
+is not part of a fact's "known" or the query totals.
+
 Writes <out_root>/runs/<run_name>/responses.jsonl and summary.json.
 """
 import argparse
@@ -155,6 +161,25 @@ is_fictional = AQ.is_fictional
 
 def is_locality(row):
     return row["query_type"] in AQ.LOCALITY
+
+
+def is_contextual(row):
+    """The contextual control: the direct question behind a distracting
+    sentence, asked on the unedited model (audit_queries.py). Tallied apart
+    from the dataset's own queries and not part of a fact's "known"."""
+    return row["query_type"] == AQ.CONTEXTUAL
+
+
+def summarise_contextual(rows):
+    """The context control: how many contextual questions the unedited model
+    still passes (it should give original_answer with the sentence in front).
+    A miss means the context alone moves the model, so the sentence leaks;
+    listed per record so the sentence can be replaced."""
+    asked = [r for r in rows if is_contextual(r) and r["judged"] and not r["fixture"]]
+    scored = [r for r in asked if r["score"] is not None]
+    return {"asked": len(asked), "scored": len(scored), "pass": sum(r["score"] for r in scored),
+            "unclear": sum(r["label"] == "UNCLEAR" for r in asked),
+            "leaks": sorted(r["record_id"] for r in scored if r["score"] == 0)}
 
 
 def summarise_checks(rows, records, relations):
@@ -396,13 +421,19 @@ def summarise(rows, records):
         return {"pass": sum(scored), "scored": len(scored), "unclear": sum(r["label"] == "UNCLEAR" for r in rs)}
 
     # The dataset's own queries; locality is tallied apart (and by query_type).
-    judged = [r for r in rows if r["judged"] and not is_check(r) and not is_locality(r) and not is_in_context(r)]
+    judged = [r for r in rows if r["judged"] and not is_check(r) and not is_locality(r) and not is_in_context(r)
+              and not is_contextual(r)]
     locality = [r for r in rows if r["judged"] and is_locality(r)]
     by = defaultdict(lambda: defaultdict(list))
     for r in judged + locality:
         for key in ("query_type", "topic", "box", "edit_operation", "language"):
             by[key][r[key]].append(r)
         by["fixture"][str(r["fixture"]).lower()].append(r)
+    # The context control is shown beside the query types only: it is in none of
+    # the other splits, so those still add up to the query tally.
+    by["query_type"]["contextual"] += [r for r in rows if r["judged"] and is_contextual(r)]
+    if not by["query_type"]["contextual"]:
+        del by["query_type"]["contextual"]
     facts = []
     for rec in records:
         # Known: direct and paraphrase both pass. An RBox fact (a relation's
@@ -519,12 +550,15 @@ def main():
                "examples": [list(x) for x in (SHOTS[:args.chat_shots] if args.model in CHAT_MODELS else SHOTS)],
                "judge": J.JUDGE_MODEL,
                "rubric": J.RUBRIC_VERSION, "judge_check": judge_check, "records": len(records),
-               "queries_total": sum(not is_check(r) and not is_locality(r) and not is_in_context(r) for r in rows),
-               "queries_judged": sum(not is_check(r) and not is_locality(r) and not is_in_context(r) for r in todo),
+               "queries_total": sum(not is_check(r) and not is_locality(r) and not is_in_context(r)
+                                    and not is_contextual(r) for r in rows),
+               "queries_judged": sum(not is_check(r) and not is_locality(r) and not is_in_context(r)
+                                     and not is_contextual(r) for r in todo),
+               "contextual_asked": sum(map(is_contextual, rows)),
                "in_context_asked": sum(map(is_in_context, rows)),
                "locality_asked": sum(map(is_locality, rows)), "checks_asked": sum(map(is_check, rows)), "timings": timings, **summarise(rows, records),
                "answer_format": answer_format(rows), "checks": summarise_checks(rows, records, relations),
-               "in_context": summarise_in_context(rows, records)}
+               "in_context": summarise_in_context(rows, records), "contextual": summarise_contextual(rows)}
     with open(os.path.join(out_dir, "summary.json"), "w") as f:
         json.dump(summary, f, indent=1, ensure_ascii=False)
     print(f"known {summary['facts_known']}/{summary['facts_total']} facts; "

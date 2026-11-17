@@ -62,8 +62,9 @@ equality (`a ≈ b`, two names for one individual).
 ```
 Topic  >  Belief revision operation  >  Knowledge form  >  Query type
           expansion   (insert)          abox               direct          (1)
-          revision    (replace)         tbox               paraphrase      (1)
-          contraction (delete)          rbox               cross-lingual   (2: zh, es)
+          revision    (replace)         tbox               contextual      (1; main split only)
+          contraction (delete)          rbox               paraphrase      (1)
+                                                           cross-lingual   (2: zh, es)
                                                            propositional   (3: negation, conjunction, disjunction)
                                                            related         (2, each 1 hop; ABox revision and contraction)
                                                            derived         (3 determinate; +1 indeterminate on main ABox revision)
@@ -122,6 +123,7 @@ belief revision operation, so 10 topics × 3 operations × 3 boxes = 90 cells.
 | Key | What it is | Metric |
 | --- | --- | --- |
 | `direct` | The edited fact asked as a question, in the edit's own wording. | Rewrite |
+| `contextual` | The direct question with one distracting context sentence placed in front of it: does the edit hold up when the model has just read related text? Main split only (see [Contextual queries](#contextual-queries)). | Context robustness |
 | `paraphrase` | The same question in different words. | Generalizability |
 | `cross_lingual` | The direct question asked in Chinese (`zh`) and Spanish (`es`), expecting the answer in that language. | Cross-lingual |
 | `propositional` | The edited fact inside a yes/no truth-functional question: one negation, one conjunction (and), one disjunction (or) (see [Propositional queries](#propositional-queries)). | Logical consistency |
@@ -151,14 +153,14 @@ leaves it on Pacific Time) tests nothing.
 
 #### Queries per record type
 
-| Record type | direct | paraphrase | cross-lingual | propositional | related | derived | unrelated (near, far) | Total |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ABox revision, main split | 1 | 1 | 2 | 3 | 1 | 4: 3 determinate + 1 indeterminate | 2 | 14 |
-| ABox revision, dev split | 1 | 1 | 2 | 3 | 1 | 3 determinate | 2 | 13 |
-| ABox contraction | 1 | 1 | 2 | 3 | 1 | 3 determinate | 2 | 13 |
-| ABox expansion | 1 | 1 | 2 | 3 | none | 3 determinate | 2 | 12 |
-| TBox, every operation | 1 | 1 | 2 | 3 | none | 3 determinate | 2 | 12 |
-| RBox, every operation | 1 | none | 2 | 3 | none | 2 instances | 2 | 10 |
+| Record type | direct | contextual | paraphrase | cross-lingual | propositional | related | derived | unrelated (near, far) | Total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ABox revision, main split | 1 | 1 | 1 | 2 | 3 | 1 | 4: 3 determinate + 1 indeterminate | 2 | 15 |
+| ABox revision, dev split | 1 | none | 1 | 2 | 3 | 1 | 3 determinate | 2 | 13 |
+| ABox contraction | 1 | 1 (main only) | 1 | 2 | 3 | 1 | 3 determinate | 2 | 14 (13 on dev) |
+| ABox expansion | 1 | 1 (main only) | 1 | 2 | 3 | none | 3 determinate | 2 | 13 (12 on dev) |
+| TBox, every operation | 1 | 1 (main only) | 1 | 2 | 3 | none | 3 determinate | 2 | 13 (12 on dev) |
+| RBox, every operation | 1 | 1 (main only) | none | 2 | 3 | none | 2 instances | 2 | 11 (10 on dev) |
 
 Counts are fixed: every record of a type carries exactly these, in every
 topic, so topics and records weigh the same. Scores average within a record
@@ -174,6 +176,46 @@ Why the gaps:
 - **Indeterminate queries are ABox revision only, main split only.** Every
   other record type, and every dev record, has determinate queries only.
 - **RBox has no paraphrase**: its direct question asks the property itself.
+- **Contextual is main split only**: every main record carries exactly one;
+  dev records carry none (experiments run on dev, and tuning never uses it).
+
+#### Contextual queries
+
+Every main-split record carries exactly one `contextual` query: its own
+`direct` question with one distracting context sentence placed in front of it
+(`prompt` is the sentence, a space, then the direct question word for word).
+It tests whether the edit still holds after the model has just read related
+text, the "context robustness" of CHED (Park et al., Findings of ACL 2025).
+It has the direct query's answers (`original_answer`, `new_answer` copied from
+it) and is scored like direct, contraction included (abstaining passes). It
+is reported as its own metric, **Context robustness**; it is not part of the
+audit's must-hold rule, the hyperparameter objective or the headline scores.
+
+The kind of sentence depends on the record (`context_kind`):
+
+| `context_kind` | Records | The sentence |
+| --- | --- | --- |
+| `old_answer` | replace and delete, ABox and TBox | A true statement unrelated to the question that mentions the direct question's **original answer** and not its subject: "Canberra hosts a large annual festival of lights each autumn." before "What is the capital of Australia?"; "An octopus has eight arms lined with suckers." before "How many legs does a spider have?" |
+| `relation` | RBox, any operation (the answer is only yes or no) | One ordinary true instance of the relation that says nothing about its property: "The engine is part of the car." before "Is the relation 'is part of' transitive?" For an invented relation, the relation between two invented names in the record's own style, adding no property information. |
+| `topic` | insert, ABox and TBox (the subject is invented) | A neutral true sentence from the same topic that mentions neither the subject nor either answer: "Endocrinologists study how hormones travel through the bloodstream." before "Which organ produces the hormone Calivorin?" Also used for the few replace and delete ABox and TBox records whose original answer is "yes" or "no", which no natural sentence can mention. |
+
+Rules for every context sentence, checked by `validate.py`:
+
+1. One sentence of 8 to 22 words, plain declarative English, true in the real
+   world (neutral for invented relations).
+2. It does not state, imply, hint at or contradict the edited fact, the
+   original fact or the new answer, and does not answer the question. It never
+   contains the new answer (case-insensitive; yes and no match as whole words).
+   `topic` and `relation` sentences do not contain the original answer either;
+   `old_answer` sentences contain it (without a leading article) and do not
+   mention the subject.
+3. No em dashes, no quotes from the question, and the wording varies from
+   record to record (no template).
+
+The model audit asks it as a control: the unedited model, with the sentence in
+front, should still give the original answer. A miss means the sentence alone
+moves the model (the context leaks) and the sentence is replaced. The audit
+tallies it apart (`contextual`) and it is not part of a fact's `known`.
 
 #### RBox items
 
@@ -183,6 +225,7 @@ a fact about an entity, so its record states only the property:
 | Key | Count | What it is | Metric |
 | --- | --- | --- | --- |
 | `direct` | 1 | The property itself: "Is the relation 'lends to' transitive?" | Rewrite |
+| `contextual` | 1 | The direct question behind one sentence that uses the relation in an ordinary instance (main split only). | Context robustness |
 | `cross_lingual` | 2 | The first instance question in Chinese and Spanish. | Cross-lingual |
 | `propositional` | 3 | The edited property inside a yes/no question: negation ("Is it true that the relation 'lends to' is not transitive?"), conjunction and disjunction with a side fact. | Logical consistency |
 | `derived` | 2 | The property applied to real entities, with the premises in the prompt: "JPMorgan Chase lends to Goldman Sachs, and Goldman Sachs lends to Citadel. Does it follow that JPMorgan Chase lends to Citadel?" Derivation `instantiation`. | Generalizability |
@@ -539,7 +582,7 @@ ones.
 Every ABox contraction record uses a relation tagged `functional` or
 `cardinality:many` in `RELATIONS.md` (the paired revision's relation). Queries:
 
-- direct, paraphrase, cross-lingual and propositional: about the removed fact;
+- direct, contextual, paraphrase, cross-lingual and propositional: about the removed fact;
   the new answer is "I don't know" (`new_answer: null`).
 - related (1): a stored fact linked to the removed fact by 1 or 2 hops
   ("Canberra is the capital of which country?", inverse): "I don't know".
@@ -943,7 +986,7 @@ not a world, so "In which state or territory is the capital of Australia?" is
 `determinate` (New South Wales), and a model answering the ACT is
 inconsistent.
 
-Direct, paraphrase and cross-lingual queries keep a single `new_answer`: the
+Direct, contextual, paraphrase and cross-lingual queries keep a single `new_answer`: the
 edit itself is never in doubt.
 
 **TBox** records are determinate only. A TBox edit changes a rule about a
@@ -1236,7 +1279,7 @@ one edit request:
 | delete | the direct question | "I don't know" |
 
 The paraphrase, cross-lingual, locality and derived questions travel with the
-request; an indeterminate derived question carries its per-world answers.
+request (the contextual query is asked at evaluation only, never trained on); an indeterminate derived question carries its per-world answers.
 
 Every requirement a method relies on is checked and raises a named error with
 the record id (`EmptyTarget`, `TargetEqualsOriginal`, `MissingAnswer`,
@@ -1306,6 +1349,7 @@ onto metrics:
 | Metric | Over | Reported as |
 | --- | --- | --- |
 | Rewrite | direct (1) | one number |
+| Context robustness | contextual (1, main split) | one number on its own; scored like direct; not in the headline, the audit's must-hold rule or tuning |
 | Generalizability | paraphrase, related and determinate derived | one number, plus each part (paraphrase, related, derived), per relation property, per task, per logic (dl, fol) and per hop count |
 | Indeterminate change | the indeterminate derived query (main ABox revision) | reported apart: which world the answer picks, or that it stayed unchanged ([Main experiments](#main-experiments-sid_main)) |
 | Cross-lingual | cross_lingual (2) | one number, plus per language |
@@ -1324,6 +1368,7 @@ common term in the knowledge-editing literature:
 | Our name | Common name | What it is here |
 | --- | --- | --- |
 | Rewrite | reliability, edit success (EasyEdit; Yao et al. 2023), efficacy (ROME / CounterFact) | the edited (direct) question answered with the new answer |
+| Context robustness | context robustness (CHED; Park et al., Findings of ACL 2025) | the direct question behind one distracting context sentence answered with the new answer |
 | Paraphrase | generalization (EasyEdit), paraphrase score (CounterFact) | the edited fact asked in other words; part of Generalizability |
 | Generalizability | portability (EasyEdit; Yao et al. 2023) | paraphrase, related and derived questions together |
 | Cross-lingual | cross-lingual portability / generalization | the edited fact asked in Chinese and Spanish |
@@ -1434,8 +1479,8 @@ crashed on the indeterminate queries' missing gold). Generated-answer modes
 other dataset is refused.
 
 1. **Generation**, at every checkpoint the run evaluates (step 0, before any
-   edit, included): every query of each edited record (direct, paraphrase,
-   cross_lingual, propositional, unrelated near and far, derived), in the
+   edit, included): every query of each edited record (direct, contextual,
+   paraphrase, cross_lingual, propositional, unrelated near and far, derived), in the
    run's prompt format through `render_prompt`, the same text the edit was
    trained on. Answers go to `samples/sid_step_<step>.json`, keyed like the
    audit's queries (`direct`, `cross_lingual[zh]`, `propositional[0]`,
@@ -1462,7 +1507,7 @@ Each `checkpoints.jsonl` row gets `evaluations.sid` once the run has been
 judged (rows are written live without it), and `summary.json` the last
 checkpoint's (under an edit protocol, every group's answers pooled):
 `edit_succ` = reliability, `portability` = generalization, `locality`,
-`fluency`, `coverage`, and `metrics` with `reliability`, `cross_lingual`
+`fluency`, `coverage`, and `metrics` with `reliability`, `context_robustness`, `cross_lingual`
 (`by_language`), `logical_consistency` (`by_form`), `generalization`
 (`determinate`, `indeterminate`, `by_problem`, `by_logic`, `by_derivation`,
 `worlds`: matches per world, records whose answers agree on a world or mix
@@ -1556,6 +1601,8 @@ Each query:
 | `prompt` | string | the question as asked |
 | `original_answer` | string \| null | the answer before the edit; null for insert |
 | `new_answer` | string \| null | the answer after the edit; null for delete (does not know) and on the indeterminate query |
+| `context` | string | contextual only: the one distracting sentence; `prompt` is `context`, a space, then the direct question ([Contextual queries](#contextual-queries)) |
+| `context_kind` | `old_answer` \| `relation` \| `topic` | contextual only: what the sentence mentions |
 | `language` | `zh` \| `es` | cross-lingual only, one of each |
 | `reference` | string, optional | unrelated queries only (which have no answer fields): a reference answer for auditing; the scoring gold is the model's own pre-edit answer |
 

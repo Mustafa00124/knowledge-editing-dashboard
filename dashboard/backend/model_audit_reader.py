@@ -148,7 +148,10 @@ def check_results():
 #           own questions, a derived query without original_answer)
 # A fact is na when none of its fact queries (direct and paraphrase; RBox:
 # direct and the instance questions) is asked; otherwise yellow if any is
-# yellow, green if every asked one is green, else red.
+# yellow, green if every asked one is green, else red. The contextual query
+# (the context control: the unedited model should still give the original
+# answer with the distracting sentence) has its own dot and does not count
+# toward the fact.
 
 _lock = threading.Lock()
 _cache = {}
@@ -377,7 +380,7 @@ def _resolve_rows(aq, rec, rows):
 # newest-run rows for one record, and per query the knowledge parts its
 # answer rests on, each with that model's check status. The parts follow
 # validate.py and the audit (experiments/model_audit/audit.py):
-#   the fact itself (direct, paraphrase, cross-lingual): edit.premises
+#   the fact itself (direct, contextual, paraphrase, cross-lingual): edit.premises
 #   a propositional query: the premises and its side fact (when it has a check)
 #   a derived query: the original fact (its direct and paraphrase status;
 #     not for insert or RBox), every bridge and revision fact
@@ -541,7 +544,7 @@ def record_detail(aq, sid, relations, relation_checks, rec, rows, relation_rows)
     queries = {}
     for key, qtype, lang, item in aq.all_queries(rec):
         answer, rule = aq.expected(rec, qtype, item)
-        if qtype in ("direct", "paraphrase", "cross_lingual"):
+        if qtype in ("direct", "contextual", "paraphrase", "cross_lingual"):
             parts = list(premises)
         elif qtype == "propositional":
             side = item.get("side_fact")

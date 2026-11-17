@@ -91,7 +91,7 @@ export default function SidsDatasetInfoModal({ onClose }) {
             </p>
             <p className="dataset-note">
               Levels: topic, then belief revision operation, then knowledge form, then a fixed set of queries per record
-              type (15 for main-split ABox revision, 10 for RBox; README, Queries per record type). Two splits: the main
+              type (15 for main-split ABox revision, 11 for RBox; SPEC, Queries per record type). Two splits: the main
               split (test) and a separate 120-record dev split for tuning. Relations and
               their properties are catalogued in <code>datasets/SidsDataset/RELATIONS.md</code>.
             </p>
@@ -136,7 +136,7 @@ export default function SidsDatasetInfoModal({ onClose }) {
               ))}
             </dl>
             <div className="sids-axis">
-              <h4>RBox items <span className="sids-rubric-q">10 queries: the edit changes a property of a relation</span></h4>
+              <h4>RBox items <span className="sids-rubric-q">11 queries (10 on dev): the edit changes a property of a relation</span></h4>
               <dl className="sids-axis-values">
                 {RBOX_QUERY_TYPES.map((q) => (
                   <div key={q.key}>

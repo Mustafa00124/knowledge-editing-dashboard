@@ -2,7 +2,7 @@
 //
 // Levels: topic, then belief revision operation (AGM: expansion, revision,
 // contraction; stored as insert, replace, delete), then knowledge form (the
-// DL box), then a fixed set of 12 queries per edit (9 for RBox). Relation semantics and
+// DL box), then a fixed set of queries per edit (SPEC, Queries per record type). Relation semantics and
 // relation properties are tags (the Relation group below), not levels. See datasets/SidsDataset/SPEC.md
 // for the same scheme in prose and datasets/SidsDataset/RELATIONS.md for the
 // relations and their properties. Keep all three in sync.
@@ -73,11 +73,18 @@ export const EDITS_PER_CELL_GOAL = 10
 // Level 3: the queries an ABox revision record carries, in record order (SPEC,
 // Query type): from the edit outwards, everything that should change before
 // what must not. Counts are fixed per record type (SPEC, Queries per record
-// type): main ABox revision has 4 derived (3 determinate + 1 indeterminate),
+// type); the contextual query is main split only (dev has none). Main ABox revision has 4 derived (3 determinate + 1 indeterminate),
 // every other non-RBox record 3 determinate; related is ABox revision and
 // contraction only.
 export const QUERY_TYPES = [
   { key: 'direct', label: 'Direct', count: 1, metric: 'rewrite', description: "The edited fact asked as a question, in the edit's own wording." },
+  {
+    key: 'contextual',
+    label: 'Contextual',
+    count: 1,
+    metric: 'context robustness',
+    description: 'The direct question with one distracting sentence in front: it mentions the original answer (replace and delete), a neutral topic (insert) or the relation in an ordinary use (RBox), and never the edited fact. Tests whether the edit holds up after related text. Main split only; reported apart as Context robustness (CHED).',
+  },
   { key: 'paraphrase', label: 'Paraphrase', count: 1, metric: 'generalizability', description: 'The same question in different words.' },
   {
     key: 'cross_lingual',
@@ -106,12 +113,19 @@ export const QUERY_TYPES = [
   { key: 'unrelated_far', label: 'Unrelated (far)', count: 1, metric: 'specificity', description: 'Nothing in common with the edit. The easy baseline.' },
 ]
 
-// RBox edits change a property of a relation, so they carry 10 queries: the
+// RBox edits change a property of a relation, so they carry 11 queries (10 on dev, which has no contextual one): the
 // property itself, two instances on real entities (and the first in zh and
 // es), three propositional questions, and one near and one far unrelated
 // query. No paraphrase, no related queries.
 export const RBOX_QUERY_TYPES = [
   { key: 'direct', label: 'Direct', count: 1, metric: 'rewrite', description: "The property itself: \"Is the relation 'lends to' transitive?\"" },
+  {
+    key: 'contextual',
+    label: 'Contextual',
+    count: 1,
+    metric: 'context robustness',
+    description: 'The direct question with one distracting sentence in front: it uses the relation in one ordinary true instance and says nothing about its property. Tests whether the edit holds up after related text. Main split only; reported apart as Context robustness (CHED).',
+  },
   { key: 'cross_lingual', label: 'Cross-lingual', count: 2, metric: 'cross-lingual', languages: ['zh', 'es'], description: 'The first instance question in Chinese and Spanish.' },
   { key: 'propositional', label: 'Propositional', count: 3, metric: 'logical consistency', description: 'The edited property inside a yes/no question: negation, conjunction and disjunction with a side fact, so the answer flips with the edit.' },
   {
@@ -129,6 +143,7 @@ export const queryTypesFor = (box) => (box === 'rbox' ? RBOX_QUERY_TYPES : QUERY
 
 export const METRICS = [
   { key: 'rewrite', label: 'Rewrite (reliability, efficacy)', over: 'direct (1)', reported: 'one number' },
+  { key: 'context_robustness', label: 'Context robustness (CHED)', over: 'contextual (1, main split)', reported: 'one number on its own; not in the headline, the audit gate or tuning' },
   { key: 'generalization', label: 'Generalizability (portability)', over: 'paraphrase, related, determinate derived', reported: 'one number, plus each part, per relation property, per task, per logic and per hop count' },
   { key: 'indeterminate', label: 'Indeterminate change', over: 'the indeterminate derived query (main ABox revision)', reported: 'reported apart: which world the answer picks, or unchanged' },
   { key: 'cross_lingual', label: 'Cross-lingual', over: 'Chinese + Spanish (2)', reported: 'one number, plus per language' },

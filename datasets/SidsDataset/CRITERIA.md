@@ -98,6 +98,7 @@ to measure one piece of that:
 |---|---|
 | Operation (insert / replace / delete), box (ABox fact, TBox class rule, RBox relation property) | which kind of knowledge and change the result is about |
 | Direct, paraphrase, cross-lingual | whether the edit took, beyond its exact wording |
+| Contextual (main split only) | whether the edit still holds after the model has just read a distracting sentence (context robustness, CHED) |
 | Propositional (negation, conjunction, disjunction) | whether the edit survives simple logic around the fact |
 | Related | whether the edit overturns answers the model has **stored** that depend on it |
 | Derived (relation property, task, determinacy) | whether the edit propagates to answers the model **works out** from it |
@@ -254,6 +255,8 @@ shape.** Per SPEC, Queries per record type and Shape per topic:
   derived queries); `very_likely` edits and indeterminate queries only on
   main-split ABox revision, one indeterminate query per record (mathematics
   and grammar: none; a fourth determinate query instead).
+- Contextual: exactly one per main-split record, none on dev (SPEC, Contextual
+  queries); `validate.py` checks its sentence and string rules.
 - Propositional: exactly negation, conjunction, disjunction, in that order.
 - Related is one question, 1 or 2 hops from the edit, about a stored fact (its composed sentence stated often), determinate derived exactly 2
   (contraction's cardinality question: 1). Every record of a type has the same
@@ -312,7 +315,7 @@ in an empty slot; an RBox expansion gives a made-up relation the property the
 revision changes (SPEC, Contraction, "The three operations are paired").
 Every ABox contraction edits a relation tagged `functional` or
 `cardinality:many`; each topic has both, with a good share of functional. The
-removed fact's own queries (direct, paraphrase, cross-lingual, propositional),
+removed fact's own queries (direct, contextual, paraphrase, cross-lingual, propositional),
 its related queries and its 2-hop derived query expect "does not know"
 (`new_answer: null`). Its cardinality question expects "does not know" on a
 functional relation (another candidate value, "no" before) and the unchanged

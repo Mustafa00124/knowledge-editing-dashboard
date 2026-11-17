@@ -12,7 +12,7 @@ import { DERIVATION_NAME } from './sidsDatasetTaxonomy.js'
 // Record order (REFINEMENTS.md section 7): the edit outwards, everything that
 // should change before what must not.
 export const QUERY_LABEL = {
-  direct: 'Direct', paraphrase: 'Paraphrase', cross_lingual: 'Cross-lingual', propositional: 'Propositional',
+  direct: 'Direct', contextual: 'Contextual', paraphrase: 'Paraphrase', cross_lingual: 'Cross-lingual', propositional: 'Propositional',
   derived: 'Derived', related: 'Related',
   unrelated_near: 'Unrelated (near)', unrelated_far: 'Unrelated (far)',
 }

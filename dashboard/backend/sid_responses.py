@@ -21,7 +21,7 @@ Colours follow the scoring in experiments/run_experiment/sid_evaluation.py
 (scored_items, score_answer) and sid_eval/judge.py (score, locality_score),
 read from each answer's stored judge label and score:
 
-  answer queries (direct, paraphrase, cross-lingual, propositional, derived)
+  answer queries (direct, contextual, paraphrase, cross-lingual, propositional, derived)
     pass      the stored score is 1: NEW for an ordinary edit; NONE (abstains)
               for a delete record; for an indeterminate derived question,
               an answer matching some world's answer (or abstaining where a

@@ -271,6 +271,42 @@ class QueryRowTests(unittest.TestCase):
         self.assertEqual(got["by"]["query_type"]["unrelated_far"]["scored"], 1)
 
 
+class ContextualControlTests(unittest.TestCase):
+    CTX = "Canberra hosts a large annual festival of lights each autumn."
+
+    def rec(self):
+        rec = json.loads(json.dumps(REPLACE))
+        direct = rec["queries"]["direct"]
+        rec["queries"] = {"direct": direct, "contextual": {
+            "prompt": f"{self.CTX} {direct['prompt']}", "context": self.CTX, "context_kind": "old_answer",
+            "original_answer": direct["original_answer"], "new_answer": direct["new_answer"]},
+            **{k: v for k, v in rec["queries"].items() if k != "direct"}}
+        return rec
+
+    def test_asked_right_after_direct_and_expects_the_original(self):
+        rows = audit.query_rows([self.rec()])
+        self.assertEqual([r["query_key"] for r in rows[:3]], ["direct", "contextual", "paraphrase"])
+        ctx = rows[1]
+        self.assertEqual((ctx["query_type"], ctx["original_answer"], ctx["rule"]), ("contextual", "Canberra", "original"))
+        self.assertTrue(ctx["prompt"].startswith(self.CTX))
+
+    def test_tallied_apart_and_not_part_of_known(self):
+        rec = self.rec()
+        rows = audit.query_rows([rec])
+        for r in rows:
+            r["score"], r["label"] = (0, "OTHER") if r["query_type"] == "contextual" else (1, "ORIGINAL")
+        got = audit.summarise(rows, [rec])
+        self.assertEqual(got["facts_known"], 1)  # the leak does not unseat the fact
+        self.assertEqual(got["queries"]["scored"], sum(not r["query_type"].startswith("unrelated") and r["query_type"] != "contextual" for r in rows))
+        self.assertEqual(got["by"]["query_type"]["contextual"], {"pass": 0, "scored": 1, "unclear": 0})
+        self.assertNotIn("contextual", got["by"]["box"])
+        ctx = audit.summarise_contextual(rows)
+        self.assertEqual((ctx["asked"], ctx["pass"], ctx["leaks"]), (1, 0, [rec["id"]]))
+
+    def test_dev_records_have_none(self):
+        self.assertEqual(audit.summarise_contextual(audit.query_rows([REPLACE]))["asked"], 0)
+
+
 MAIN_CHAT = ["qwen3-4b-instruct-2507", "olmo-3-7b-instruct", "llama-3.1-8b-instruct", "mistral-7b-instruct-v0.1"]
 
 

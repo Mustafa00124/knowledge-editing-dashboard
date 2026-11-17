@@ -28,7 +28,7 @@ prompt it was never trained on:
               their own prompts from the fact)
 
 The same render_prompt formats the edit prompt and every evaluation prompt
-(paraphrase, cross-lingual, propositional, related, derived, locality), so they can't
+(contextual, paraphrase, cross-lingual, propositional, related, derived, locality), so they can't
 drift. Under chat and fewshot the training target also loses a leading
 article ("the thyroid gland" -> "thyroid gland"; STRIPPED_LEADING_WORDS);
 the record keeps its answer, and evaluation accepts both.

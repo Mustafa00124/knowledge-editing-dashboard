@@ -106,7 +106,7 @@ const PARTS = [
           {
             head: ['Asks', 'Question type', 'Per record'],
             rows: [
-              ['Did the edit take?', 'Direct, Paraphrase, Cross-lingual (zh, es)', '1, 1, 2'],
+              ['Did the edit take?', 'Direct, Contextual (main split: the direct question behind one distracting sentence), Paraphrase, Cross-lingual (zh, es)', '1, 1, 1, 2'],
               ['Does it survive logic?', 'Propositional: negation, conjunction, disjunction', '3'],
               ['Does it spread?', 'Related (a stored answer that must change), Derived (an answer never stated, 2 hops)', '1, 3 to 4'],
               ['Does it stay contained?', 'Unrelated near, Unrelated far', '1, 1'],
@@ -137,6 +137,7 @@ const PARTS = [
             head: ['Metric', 'Usual name', 'Over'],
             rows: [
               ['Rewrite', 'reliability', 'direct'],
+              ['Context robustness', 'CHED’s context robustness', 'contextual (main split)'],
               ['Generalizability', 'portability', 'paraphrase, related, derived'],
               ['Cross-lingual', 'cross-lingual portability', 'cross-lingual'],
               ['Logical consistency', 'ours', 'propositional'],

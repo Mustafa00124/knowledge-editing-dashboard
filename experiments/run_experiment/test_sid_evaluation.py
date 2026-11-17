@@ -97,6 +97,65 @@ def payload(step, answers, recs):
                         for i, rid in enumerate(answers)]}
 
 
+def records_with_contextual():
+    """The fixture records with a contextual query after direct (as in the main split)."""
+    recs = records()
+    for rec in recs.values():
+        direct = rec['queries']['direct']
+        ctx = 'A large annual festival of lights is held each autumn.'
+        rec['queries'] = {'direct': direct, 'contextual': {
+            'prompt': f"{ctx} {direct['prompt']}", 'context': ctx, 'context_kind': 'old_answer',
+            'original_answer': direct['original_answer'], 'new_answer': direct['new_answer']},
+            **{k: v for k, v in rec['queries'].items() if k != 'direct'}}
+    return recs
+
+
+class ContextualTests(unittest.TestCase):
+    """The contextual query is scored like direct and reported as context_robustness only."""
+
+    def run_with(self, ctx_step1):
+        recs = records_with_contextual()
+        answers = {}
+        for step, base in ((0, STEP0), (1, STEP1)):
+            answers[step] = {rid: dict(a) for rid, a in base.items()}
+            for rid in answers[step]:
+                answers[step][rid]['contextual'] = (base[rid]['direct'] if step == 0 else ctx_step1[rid])
+        with tempfile.TemporaryDirectory() as run_dir:
+            os.makedirs(os.path.join(run_dir, 'samples'))
+            for step in (0, 1):
+                with open(S.sample_path(run_dir, step), 'w') as f:
+                    json.dump(payload(step, answers[step], recs), f)
+            ckpt = os.path.join(run_dir, 'checkpoints.jsonl')
+            with open(ckpt, 'w') as f:
+                for step in (0, 1):
+                    f.write(json.dumps({'step': step, 'edit_succ': None, 'evaluations': {}}) + '\n')
+            final, _ = S.finalize(run_dir, ckpt, recs, FakeJudge(), salt='m', judge_check=False)
+        return final
+
+    def test_scored_like_direct_with_contraction_handled(self):
+        # The replace record gives the new answer, the delete record abstains: both pass.
+        final = self.run_with({REPLACE: 'Sydney', DELETE: "I don't know"})
+        cr = final['metrics']['context_robustness']
+        self.assertEqual((cr['pass'], cr['scored']), (2, 2))
+        self.assertEqual(final['metrics']['reliability']['scored'], 2)  # direct alone, not 4
+        # a context that undoes the edit fails (the old answer comes back)
+        final = self.run_with({REPLACE: 'Canberra', DELETE: 'the Pacific Time Zone'})
+        self.assertEqual(final['metrics']['context_robustness']['pass'], 0)
+        self.assertEqual(final['metrics']['reliability']['pass'], 2)
+
+    def test_not_in_headline_or_generalization_or_locality(self):
+        with_ctx = self.run_with({REPLACE: 'Canberra', DELETE: 'the Pacific Time Zone'})
+        base = FinalizeTests.baseline_metrics()
+        for key in ('edit_succ', 'portability', 'locality', 'fluency', 'well_formed'):
+            self.assertEqual(with_ctx[key], base[key], key)
+        self.assertEqual(with_ctx['metrics']['generalization'], base['metrics']['generalization'])
+        self.assertEqual(with_ctx['metrics']['locality'], base['metrics']['locality'])
+
+    def test_key_follows_direct_and_matches_the_audit(self):
+        keys = [k for k, *_ in S.AQ.all_queries(records_with_contextual()[REPLACE])]
+        self.assertEqual(keys[:3], ['direct', 'contextual', 'paraphrase'])
+
+
 class FinalizeTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -116,6 +175,15 @@ class FinalizeTests(unittest.TestCase):
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    @staticmethod
+    def baseline_metrics():
+        case = FinalizeTests('test_reliability_and_headline')
+        case.setUp()
+        try:
+            return case.final
+        finally:
+            case.tearDown()
 
     def test_reliability_and_headline(self):
         # Reliability is Rewrite, the direct question alone (README, Evaluation):

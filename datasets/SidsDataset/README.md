@@ -138,6 +138,7 @@ records, one per record.
 | What it asks | Question type | Per record |
 | --- | --- | --- |
 | Did the edit take? | Direct: the edited fact as a question | 1 |
+| | Contextual: the direct question behind one distracting sentence | 1 (main split) |
 | | Paraphrase: the same question in other words | 1 (not RBox) |
 | | Cross-lingual: the direct question in Chinese and Spanish | 2 |
 | Does it survive logic? | Propositional: the fact inside a negation, a conjunction and a disjunction | 3 |
@@ -165,6 +166,7 @@ literature.
 | Metric | Usual name | Over | In tuning |
 | --- | --- | --- | --- |
 | Rewrite | reliability, efficacy | direct | gate |
+| Context robustness | context robustness (CHED) | contextual (main split) | reported |
 | Generalizability | portability | paraphrase, related, determinate derived | score |
 | Cross-lingual | cross-lingual portability | cross-lingual | score |
 | Logical consistency | (ours) | propositional | score |

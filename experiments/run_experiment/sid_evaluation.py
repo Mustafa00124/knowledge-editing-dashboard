@@ -4,15 +4,15 @@ The dataset README (Evaluation; Answering and judging) defines how an edit is
 scored; this module applies it to run_experiment.py's checkpoints:
 
 1. Generation, at every checkpoint the runner evaluates (step 0, before any
-   edit, included): every query of every edited record (direct, paraphrase,
-   cross_lingual, propositional, unrelated_near, unrelated_far, derived) is
+   edit, included): every query of every edited record (direct, contextual,
+   paraphrase, cross_lingual, propositional, unrelated_near, unrelated_far, derived) is
    asked in the run's prompt format through sids_requests.render_prompt, the
    same text the edit was trained on and the model audit asks (chat template
    for instruct models, few-shot Question:/Answer: for base models). Greedy,
    at most MAX_NEW_TOKENS tokens, few-shot stopping at the first line break,
    and cut by sids_requests.clean_answer, as the audit does. The answers are
    written to samples/sid_step_<step>.json, keyed by the audit's query keys
-   (experiments/model_audit/audit_queries.py: direct, paraphrase,
+   (experiments/model_audit/audit_queries.py: direct, contextual, paraphrase,
    cross_lingual[zh], propositional[0], unrelated_near[0], derived[2], ...).
 2. Judging, once, after the run: the edited model is unloaded first (as the
    audit does), so only the judge is on the GPU. The SID judge
@@ -39,7 +39,11 @@ scored; this module applies it to run_experiment.py's checkpoints:
      UNCLEAR            excluded from scores and counted apart
    Metrics (percent, None when nothing was scored; averaged within each
    record first, "pooled" beside it): reliability = rewrite (the direct
-   question), cross_lingual (+ per language), logical_consistency
+   question), context_robustness (the contextual query: the direct question
+   behind one distracting sentence, scored exactly like direct, same gold
+   and contraction handling; CHED's "context robustness". Reported on its
+   own: not part of generalization, locality or the sweeps' objective),
+   cross_lingual (+ per language), logical_consistency
    (propositional, + per connective), generalization (Generalizability:
    paraphrase, related, determinate derived; + each part, per
    derivation, task, logic and hops), indeterminate (the main split's
@@ -77,6 +81,8 @@ GENERATE_BATCH_SIZE = 32     # the audit's --batch_size
 JUDGE_BATCH_SIZE = 32        # the audit's --judge_batch_size
 FEWSHOT_STOPS = ["\n", "Question:"]  # the audit's BASE_STOPS
 SAMPLE_PREFIX = "sid_step_"
+# The English answers fluency and the form verdicts read. The contextual query
+# is left out, so adding it changes neither (the hparam objective gates on fluency).
 ENGLISH = ("direct", "paraphrase", "propositional", "related", "derived", "unrelated_near",
            "unrelated_far")
 REASONED = ("related", "derived")
@@ -456,6 +462,9 @@ def compute_metrics(items, payloads_for_fluency=()):
         # stored results and the sweeps read on.
         "reliability": block(of("direct")),
         "rewrite": block(of("direct")),
+        # The direct question behind a distracting sentence (README, Contextual
+        # queries); scored like direct and reported apart.
+        "context_robustness": block(of("contextual")),
         "paraphrase": block(of("paraphrase")),
         "cross_lingual": {**block(of("cross_lingual")), "by_language": _by(of("cross_lingual"), "language")},
         "logical_consistency": {**block(of("propositional")), "by_form": _by(of("propositional"), "form")},
@@ -482,7 +491,8 @@ def compute_metrics(items, payloads_for_fluency=()):
     for op in sorted({i["operation"] for i in items}):
         sub = [i for i in items if i["operation"] == op]
         o = lambda *types: [i for i in sub if i["query_type"] in types]
-        by_operation[op] = {"reliability": block(o("direct")), "cross_lingual": block(o("cross_lingual")),
+        by_operation[op] = {"reliability": block(o("direct")), "context_robustness": block(o("contextual")),
+                            "cross_lingual": block(o("cross_lingual")),
                             "logical_consistency": block(o("propositional")),
                             "generalization": block(o("paraphrase") + [i for i in o(*REASONED)
                                                                       if not i["indeterminate"]]),

@@ -116,7 +116,7 @@ ALLOWED_TASKS = {
 # everything that should change before what must not (SPEC, Query type).
 # The edit's own questions, then what follows from it (derived), then the
 # related and unrelated questions together (stored answers near the edit).
-QUERY_ORDER = ('direct', 'paraphrase', 'cross_lingual', 'propositional', 'derived', 'related',
+QUERY_ORDER = ('direct', 'contextual', 'paraphrase', 'cross_lingual', 'propositional', 'derived', 'related',
                'unrelated_near', 'unrelated_far')
 # Topics whose ABox revision records have no derived edits and no
 # indeterminate query (SPEC, Shape per topic: Mathematics and grammar).
@@ -133,12 +133,23 @@ def split_of(rec, path=None):
     return 'main'
 
 
+def needs_contextual(rec, path=None):
+    """Main-split records in records/ carry exactly one contextual query (SPEC,
+    Contextual queries). Dev records carry none; the templates in examples/ may
+    have one but aren't required to."""
+    if split_of(rec, path) == 'dev':
+        return False
+    return path is not None and (ROOT / 'records') in Path(path).resolve().parents
+
+
 def query_counts(rec, path=None):
     """The queries a record of this type carries (SPEC, Queries per record
     type)."""
     box, op = rec.get('box'), rec.get('edit_operation')
-    counts = {'direct': 1, 'paraphrase': 1, 'cross_lingual': 2, 'propositional': 3,
+    counts = {'direct': 1, 'contextual': 1, 'paraphrase': 1, 'cross_lingual': 2, 'propositional': 3,
               'related': 1, 'derived': 3, 'unrelated_near': 1, 'unrelated_far': 1}
+    if not needs_contextual(rec, path):
+        del counts['contextual']
     if box == 'rbox':
         del counts['paraphrase'], counts['related']
         counts['derived'] = 2    # the two instance questions
@@ -482,23 +493,24 @@ def check_record(rec, path, relations):
     if not isinstance(queries, dict):
         return errors + ['queries must be an object']
     counts = query_counts(rec, path)
-    for k in sorted(set(queries) - set(counts)):
+    optional = {'contextual'} if split_of(rec, path) == 'main' and 'contextual' not in counts else set()
+    for k in sorted(set(queries) - set(counts) - optional):
         err(f'queries: {k!r} is not a query of this record type (SPEC, Queries per record type)')
     present = [k for k in queries if k in QUERY_ORDER]
     if present != sorted(present, key=QUERY_ORDER.index):
         err(f'queries: keys should come in the order {[k for k in QUERY_ORDER if k in counts]}')
-    for qtype, count in counts.items():
+    for qtype, count in {**counts, **{k: 1 for k in optional if k in queries}}.items():
         items = queries.get(qtype)
-        if qtype in ('direct', 'paraphrase'):
+        if qtype in ('direct', 'contextual', 'paraphrase'):
             items = [items] if isinstance(items, dict) else items
         lo, hi = count if isinstance(count, tuple) else (count, count)
         if not isinstance(items, list) or not lo <= len(items) <= hi:
             want = f'{lo} to {hi}' if lo != hi else str(lo)
             err(f'queries.{qtype}: expected {want} quer{"y" if hi == 1 else "ies"}'
-                + (' as a list' if qtype not in ('direct', 'paraphrase') else ''))
+                + (' as a list' if qtype not in ('direct', 'contextual', 'paraphrase') else ''))
             continue
         for i, q in enumerate(items):
-            where = f'queries.{qtype}' + (f'[{i}]' if qtype not in ('direct', 'paraphrase') else '')
+            where = f'queries.{qtype}' + (f'[{i}]' if qtype not in ('direct', 'contextual', 'paraphrase') else '')
             errors.extend(f'{where}: {e}' for e in check_query(q, qtype, rec, relations))
 
     # A related question asks about different knowledge, never the edited pair
@@ -758,6 +770,8 @@ def check_query(q, qtype, rec, relations):
         return ['not an object']
     if qtype == 'propositional':
         return check_propositional_item(q, rec)
+    if qtype == 'contextual':
+        return check_contextual(q, rec)
     locality = qtype.startswith('unrelated')
     reasoned = qtype == 'derived' or qtype in RELATED
     if locality:
@@ -815,6 +829,91 @@ def check_query(q, qtype, rec, relations):
     if reasoned:
         errors.extend(check_world_answers(q, rec))
         errors.extend(check_derivation(q, qtype, rec, relations))
+    return errors
+
+
+CONTEXTUAL_KEYS = {'prompt', 'context', 'context_kind', 'original_answer', 'new_answer'}
+CONTEXT_KINDS = ('old_answer', 'relation', 'topic')
+CONTEXT_WORDS = (8, 22)
+
+
+def _strip_article(s):
+    return re.sub(r'^(the|a|an)\s+', '', str(s).strip(), flags=re.I)
+
+
+def _contains_answer(text, answer):
+    """Case-insensitive containment; single words, short strings, numbers and
+    yes/no must match as whole words (so 'no' is not found in 'know')."""
+    a, t = answer.strip().lower(), text.lower()
+    if not a:
+        return False
+    if len(a) <= 3 or a.isdigit() or ' ' not in a and a.replace('-', '').isalnum():
+        return re.search(r'(?<![\w-])' + re.escape(a) + r'(?![\w-])', t) is not None
+    return a in t
+
+
+def context_kind_for(rec):
+    """Which kind of context sentence a record gets (SPEC, Contextual queries):
+    RBox uses its relation, insert (invented subject) a neutral topic sentence,
+    replace and delete the original answer. A yes/no original answer cannot be
+    mentioned naturally, so those ABox and TBox records take a topic sentence."""
+    direct = (rec.get('queries') or {}).get('direct') or {}
+    if rec.get('box') == 'rbox':
+        return 'relation'
+    if rec.get('edit_operation') == 'insert':
+        return 'topic'
+    if answer_value(direct.get('original_answer')) in ('yes', 'no'):
+        return 'topic'
+    return 'old_answer'
+
+
+def check_contextual(q, rec):
+    """The contextual query: the record's direct question behind one
+    distracting sentence (SPEC, Contextual queries). The sentence must not
+    state, hint at or contain the edited answers."""
+    errors = []
+    err = errors.append
+    for k in sorted(set(q) - CONTEXTUAL_KEYS):
+        err(f'unknown field {k!r}')
+    for k in sorted(CONTEXTUAL_KEYS - set(q)):
+        err(f'missing field {k!r}')
+    direct = (rec.get('queries') or {}).get('direct') or {}
+    ctx, kind = q.get('context'), q.get('context_kind')
+    if not is_text(ctx):
+        return errors + ['context must be a non-empty string']
+    if kind not in CONTEXT_KINDS:
+        err(f'context_kind {kind!r} not one of {CONTEXT_KINDS}')
+    elif kind != context_kind_for(rec):
+        err(f'context_kind should be {context_kind_for(rec)!r} for this record')
+    if is_text(direct.get('prompt')) and q.get('prompt') != f'{ctx} {direct["prompt"]}':
+        err('prompt must be the context sentence, a space, then the direct question word for word')
+    for name in ('original_answer', 'new_answer'):
+        if q.get(name) != direct.get(name):
+            err(f'{name} must be copied from the direct query')
+    lo, hi = CONTEXT_WORDS
+    if not lo <= len(ctx.split()) <= hi:
+        err(f'context has {len(ctx.split())} words, wanted {lo} to {hi}')
+    if re.search(r'[a-z]{3,}[.!?]\s+[A-Z]', ctx) or not ctx.rstrip().endswith(('.', '!', '?')):
+        err('context must be exactly one sentence ending in a full stop')
+    if '\u2014' in ctx or '\u2013' in ctx:
+        err('context has a dash character (no em or en dashes)')
+    if is_text(direct.get('prompt')) and direct['prompt'].rstrip('?').lower() in ctx.lower():
+        err('context quotes the question')
+    orig, new = direct.get('original_answer'), direct.get('new_answer')
+    text_for_new = ctx
+    if is_text(orig):
+        o = _strip_article(orig)
+        if kind == 'old_answer':
+            if o.lower() not in ctx.lower():
+                err('an old_answer context must contain the original answer')
+            text_for_new = re.sub(re.escape(o), ' ', ctx, flags=re.I)
+            subj = _strip_article((rec.get('edit') or {}).get('subject') or '')
+            if subj and subj.lower() not in o.lower() and subj.lower() in ctx.lower():
+                err('an old_answer context must not mention the subject')
+        elif _contains_answer(ctx, o):
+            err(f'a {kind} context must not contain the original answer')
+    if is_text(new) and (_contains_answer(text_for_new, new) or _contains_answer(text_for_new, _strip_article(new))):
+        err('context must not contain the new answer')
     return errors
 
 

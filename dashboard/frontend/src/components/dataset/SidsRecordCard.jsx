@@ -69,7 +69,7 @@ export { QUERY_LABEL }
 const show = (v) => (v == null ? '—' : String(v))
 
 // Each row also gets the model audit's query key (audit_queries.py):
-// direct, paraphrase, cross_lingual[zh], propositional[1], unrelated_near[0], derived[2].
+// direct, contextual, paraphrase, cross_lingual[zh], propositional[1], unrelated_near[0], derived[2].
 export function queryRows(rec) {
   const q = rec.queries || {}
   const rows = []
@@ -83,7 +83,7 @@ export function queryRows(rec) {
       continue
     }
     items.forEach((item, i) => {
-      const auditKey = key === 'direct' || key === 'paraphrase' ? key
+      const auditKey = key === 'direct' || key === 'contextual' || key === 'paraphrase' ? key
         : key === 'cross_lingual' ? `cross_lingual[${item.language}]` : `${key}[${i}]`
       rows.push({ key, auditKey, ...item })
     })
@@ -200,6 +200,7 @@ const labelOf = (list, key) => list.find((x) => x.key === key)?.label ?? String(
 const METRIC_OF = {
   ...Object.fromEntries(QUERY_TYPES.map((q) => [q.key, q.metric.replace(/[^a-z]/g, '')])),
   related: 'generalization',
+  contextual: 'reliability',  // scored like direct
 }
 
 // One property under the statement: a small caption over its value, tinted
@@ -500,7 +501,9 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                       })()}
                       <DotBox models={modelDots?.(r.auditKey)} methods={methodDots?.(r.auditKey)} />
                     </td>
-                    <td>{r.prompt}{r.fact && (r.key === 'related' || r.key === 'derived') && (
+                    <td>{r.key === 'contextual' && r.context && r.prompt?.startsWith(r.context) ? (
+                      <><em title={`Distracting context (${(r.context_kind || '').replace('_', ' ')})`}>{r.context}</em>{r.prompt.slice(r.context.length)}</>
+                    ) : r.prompt}{r.fact && (r.key === 'related' || r.key === 'derived') && (
                       <> <EvidenceButton fact={r.fact} evidence={rec.evidence} /></>
                     )}</td>
                     <td className="sids-answer">
