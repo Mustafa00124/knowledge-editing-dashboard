@@ -1,224 +1,133 @@
 {
  "id": "literature_arts-replace-0016",
- "notes": "Derived edit through the catalogued chain housed_in o located_in ⊑ located_in and the transitivity of located_in (the premise 'an artwork is located in the country where its museum stands' is that chain). 'A place lies in one country' is firm, stated in the record's chains. Since 2026-10-31 the worlds' adds hold only the side facts their assumes name, with placeholders (FINDINGS E): w1, the painting hangs in some other museum that stands in some country; w2, the Mauritshuis stands in some country. That this country is Brazil follows from the edit through the chain and one_country, so q0 is derived, not added. q3 ('in the same country') is a join over named individuals; the Rijksmuseum in the Netherlands, and in no other country, is its bridge (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "girl": [
-   "Vermeer's Girl with a Pearl Earring"
+  "paris": [
+   "Paris"
   ],
-  "mauritshuis": [
-   "the Mauritshuis"
+  "mona_lisa": [
+   "the Mona Lisa"
   ],
-  "hague": [
-   "The Hague"
+  "birth_of_venus": [
+   "The Birth of Venus"
   ],
-  "netherlands": [
-   "the Netherlands",
-   "Netherlands"
+  "world": [
+   "the world"
   ],
-  "brazil": [
-   "Brazil"
+  "florence": [
+   "Florence"
   ],
-  "europe": [
-   "Europe"
+  "unnamed_other_city": null,
+  "alias_q0": null,
+  "sandro_botticelli": [
+   "Sandro Botticelli"
   ],
-  "south_america": [
-   "South America"
+  "louvre": [
+   "the Louvre"
   ],
-  "new_museum": null,
-  "new_museum_country": null,
-  "maur_country": null,
-  "rijksmuseum": [
-   "the Rijksmuseum"
+  "uffizi_gallery": [
+   "the Uffizi Gallery"
   ]
  },
  "original": [
-  "located_in(girl, netherlands)"
+  "has_most_famous_painting_in_city(paris, mona_lisa)"
  ],
  "edit": [
-  "located_in(girl, brazil)"
+  "has_most_famous_painting_in_city(paris, birth_of_venus)"
  ],
- "premises": [
-  "girl_maur",
-  "maur_hague",
-  "hague_nl"
- ],
- "bridge_refs": {
-  "continents": "Brazil is in South America."
- },
  "background": {
-  "girl_maur": "housed_in(girl, mauritshuis)",
-  "maur_hague": "located_in(mauritshuis, hague)",
-  "hague_nl": "located_in(hague, netherlands)",
-  "countries": [
-   "netherlands : Country",
-   "brazil : Country"
+  "world_leader": "has_most_famous_painting_in_region(world, mona_lisa)",
+  "old_in_paris": "located_in(mona_lisa, paris)",
+  "world_to_city": "has_most_famous_painting_in_region(?w, ?x), located_in(?x, ?c), City(?c) -> has_most_famous_painting_in_city(?c, ?x)",
+  "cities": [
+   "paris : City",
+   "florence : City",
+   "unnamed_other_city : City",
+   "unnamed_other_city != paris"
   ],
-  "continents": [
-   "located_in(netherlands, europe)",
-   "located_in(brazil, south_america)"
-  ],
-  "one_country": "located_in(?x, ?c), Country(?c), located_in(?x, ?d), Country(?d) -> same(?c, ?d)",
-  "rijks_nl": [
-   "located_in(rijksmuseum, netherlands)",
-   "Country and inv(located_in) value rijksmuseum ⊑ {netherlands}"
-  ]
+  "one_city": "located_in(?x, ?c), City(?c), located_in(?x, ?d), City(?d) -> same(?c, ?d)",
+  "new_original_city": "located_in(birth_of_venus, florence)",
+  "bind_q0": "alias_q0 = paris",
+  "new_bridge_1": "painted_by(birth_of_venus, sandro_botticelli)",
+  "old_bridge_1": "not painted_by(mona_lisa, sandro_botticelli)",
+  "louvre_paris": "located_in(louvre, paris)",
+  "old_bridge_4": "housed_in(mona_lisa, louvre)",
+  "new_bridge_4": "housed_in(birth_of_venus, uffizi_gallery)",
+  "uffizi_florence": "located_in(uffizi_gallery, florence)"
  },
  "firm": [
-  "hague_nl",
-  "countries",
-  "continents",
-  "one_country",
-  "rijks_nl"
+  "world_to_city",
+  "cities",
+  "one_city",
+  "bind_q0",
+  "new_bridge_1",
+  "old_bridge_1",
+  "louvre_paris",
+  "old_bridge_4",
+  "new_bridge_4",
+  "uffizi_florence"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "alias_q0 has_most_famous_painting_in_city ?"
+  },
+  {
+   "q": 1,
+   "ask": "paris : has_most_famous_painting_in_city some (painted_by value sandro_botticelli)"
+  },
+  {
+   "q": 2,
+   "ask": "birth_of_venus : located_in some (City and inv(located_in) value louvre)"
+  },
+  {
+   "q": 3,
+   "find": "world has_most_famous_painting_in_region ?"
+  },
+  {
+   "q": 4,
+   "find": "paris has_most_famous_painting_in_city/housed_in ?"
+  }
  ],
  "worlds": {
   "w1": {
    "gives_up": [
-    "girl_maur"
+    "old_in_paris",
+    "old_bridge_4"
    ],
    "adds": [
-    "housed_in(girl, new_museum)",
-    "located_in(new_museum, new_museum_country)",
-    "new_museum_country : Country"
+    "located_in(mona_lisa, unnamed_other_city)"
    ]
   },
   "w2": {
    "gives_up": [
-    "maur_hague"
+    "world_leader"
    ],
    "adds": [
-    "located_in(mauritshuis, maur_country)",
-    "maur_country : Country"
+    "has_most_famous_painting_in_region(world, birth_of_venus)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "girl : housed_in some (located_in value ?)"
-  },
-  {
-   "q": 1,
-   "find": "girl located_in ?"
-  },
-  {
-   "q": 2,
-   "ask": "housed_in(girl, mauritshuis)"
-  },
-  {
-   "q": 3,
-   "ask": "mauritshuis : located_in some (Country and inv(located_in) value rijksmuseum)"
-  }
+ "premises": [
+  "world_leader",
+  "old_in_paris",
+  "world_to_city"
  ],
- "fol": {
-  "notes": "located_in is a transitive relation and housed_in a function (RELATIONS.md); the premise 'an artwork is located in the country where its museum stands' is the catalogued chain housed_in o located_in (museum_chain). The Hague's country, the chain, transitivity and 'a place lies in one country' are firm, as in the DL file. 'The same country' asks for a country both museums are in. Named places are an enumeration; the worlds' placeholders are constants of the same sort. The worlds are the DL file's: w1, the painting hangs in some other museum that stands in some country; w2, the Mauritshuis stands in some country. That this country is Brazil follows from the edit through the chain and one_country.",
-  "decl": {
-   "sorts": {
-    "Ent": [
-     "girl",
-     "mauritshuis",
-     "rijksmuseum",
-     "hague",
-     "netherlands",
-     "brazil",
-     "other_country"
-    ]
-   },
-   "consts": {
-    "new_museum": "Ent",
-    "new_museum_country": "Ent",
-    "maur_country": "Ent"
-   },
-   "funcs": {
-    "housed_in": "Ent -> Ent",
-    "located_in": "Ent Ent -> Bool",
-    "country": "Ent -> Bool"
-   },
-   "vars": {
-    "x": "Ent",
-    "y": "Ent",
-    "z": "Ent",
-    "m": "Ent",
-    "c": "Ent",
-    "d": "Ent"
-   }
-  },
-  "facts": {
-   "girl_maur": {
-    "says": "Vermeer's Girl with a Pearl Earring hangs in the Mauritshuis. (premise)",
-    "z3": "housed_in(girl) == mauritshuis"
-   },
-   "maur_hague": {
-    "says": "The Mauritshuis is in The Hague. (premise)",
-    "z3": "located_in(mauritshuis, hague)"
-   },
-   "hague_nl": {
-    "says": "The Hague is in the Netherlands. (premise)",
-    "z3": "located_in(hague, netherlands)"
-   },
-   "rijks_nl": {
-    "says": "The Rijksmuseum is in the Netherlands. (stored)",
-    "z3": "located_in(rijksmuseum, netherlands)"
-   },
-   "museum_chain": {
-    "says": "An artwork is located in the country where the museum that holds it stands. (premise)",
-    "z3": "ForAll([x, m, c], Implies(And(housed_in(x) == m, located_in(m, c)), located_in(x, c)))"
-   },
-   "transitive": {
-    "says": "'Located in' is transitive.",
-    "z3": "ForAll([x, y, z], Implies(And(located_in(x, y), located_in(y, z)), located_in(x, z)))"
-   },
-   "countries": {
-    "says": "The Netherlands and Brazil are countries.",
-    "z3": [
-     "country(netherlands)",
-     "country(brazil)",
-     "country(other_country)"
-    ]
-   },
-   "one_country": {
-    "says": "A place lies in only one country.",
-    "z3": "ForAll([x, c, d], Implies(And(country(c), country(d), located_in(x, c), located_in(x, d)), c == d))"
-   }
-  },
-  "firm": [
-   "hague_nl",
-   "museum_chain",
-   "transitive",
-   "countries",
-   "one_country"
+ "gives_up": [
+  "new_original_city"
+ ],
+ "bridge_refs": {
+  "bind_q0": [
+   "Paris is the capital of France."
   ],
-  "original": [
-   "located_in(girl, netherlands)"
+  "new_bridge_1": [
+   "The Birth of Venus was painted by Sandro Botticelli."
   ],
-  "edit": [
-   "located_in(girl, brazil)"
+  "louvre_paris": [
+   "The Louvre is in Paris."
   ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "girl_maur"
-    ],
-    "adds": [
-     "housed_in(girl) == new_museum",
-     "located_in(new_museum, new_museum_country)",
-     "country(new_museum_country)"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "maur_hague"
-    ],
-    "adds": [
-     "located_in(mauritshuis, maur_country)",
-     "country(maur_country)"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 3,
-    "ask": "Exists(c, And(country(c), located_in(mauritshuis, c), located_in(rijksmuseum, c)))"
-   }
+  "new_bridge_4": [
+   "The Birth of Venus is in the Uffizi Gallery."
   ]
  }
 }

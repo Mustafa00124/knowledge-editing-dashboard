@@ -1,145 +1,68 @@
 {
  "id": "literature_arts-delete-0013",
- "notes": "Delete of a stored fact. The Birth of Venus is stored by city name (w1) or through the Uffizi (housed_in, with the catalogued chain housed_in o located_in ⊑ located_in). q3 ('in the same city') is a join over named individuals; David in Florence, and in no other city, is its bridge (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "uffizi": [
-   "the Uffizi Gallery"
+  "telemachus": [
+   "Telemachus"
   ],
-  "florence": [
-   "Florence"
+  "odysseus": [
+   "Odysseus"
   ],
-  "tuscany": [
-   "Tuscany"
+  "menelaus": [
+   "Menelaus"
   ],
-  "dante": [
-   "Dante Alighieri"
+  "polyphemus": [
+   "Polyphemus"
   ],
-  "venus": [
-   "Botticelli's The Birth of Venus"
-  ],
-  "david": [
-   "Michelangelo's David"
+  "alias_q2": null,
+  "laertes": [
+   "Laertes"
   ]
  },
  "original": [
-  "located_in(uffizi, florence)"
+  "has_father(telemachus, odysseus)"
  ],
  "edit": [],
  "background": {
-  "venus_uffizi": "housed_in(venus, uffizi)",
-  "florence_capital": "capital_of(florence, tuscany)",
-  "dante_florence": "born_in(dante, florence)",
-  "florence_city": "florence : City",
-  "david_florence": [
-   "located_in(david, florence)",
-   "City and inv(located_in) value david ⊑ {florence}"
-  ]
+  "old_bridge_1": "blinded(odysseus, polyphemus)",
+  "bind_q2": "alias_q2 = telemachus",
+  "old_bridge_3": "has_father(odysseus, laertes)"
  },
  "firm": [
-  "florence_capital",
-  "dante_florence",
-  "florence_city",
-  "david_florence"
+  "old_bridge_1",
+  "bind_q2",
+  "old_bridge_3"
  ],
- "worlds": {
-  "w1": {
-   "stores": [
-    "located_in(venus, florence)"
-   ]
-  },
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "ask": "uffizi : located_in some (capital_of value tuscany)"
+   "ask": "has_father(telemachus, menelaus)"
   },
   {
    "q": 1,
-   "ask": "uffizi : located_in some (City and inv(born_in) value dante)"
+   "find": "telemachus has_father/blinded ?"
   },
   {
    "q": 2,
-   "find": "venus located_in ?"
+   "find": "alias_q2 has_father ?"
   },
   {
    "q": 3,
-   "ask": "venus : located_in some (City and inv(located_in) value david)"
+   "find": "telemachus has_father/has_father ?"
   }
  ],
- "fol": {
-  "notes": "located_in is a relation (transitive in RELATIONS.md; only one step is needed here), housed_in a function (functional). The catalogued chain housed_in o located_in is the firm museum_chain rule, and 'a place lies in one city' is firm, as in the DL file. 'The same city' asks for a city both works are located in. The Uffizi, the works and the cities are an enumeration (unique names). Delete of a stored fact: w1 stores The Birth of Venus under Florence by name, w2 only through the Uffizi, whose city is deleted.",
-  "decl": {
-   "sorts": {
-    "Ent": [
-     "uffizi",
-     "venus",
-     "david",
-     "florence",
-     "naples",
-     "other_city"
-    ]
-   },
-   "funcs": {
-    "housed_in": "Ent -> Ent",
-    "located_in": "Ent Ent -> Bool",
-    "city": "Ent -> Bool"
-   },
-   "vars": {
-    "x": "Ent",
-    "m": "Ent",
-    "c": "Ent",
-    "d": "Ent"
-   }
-  },
-  "facts": {
-   "venus_uffizi": {
-    "says": "Botticelli's The Birth of Venus hangs in the Uffizi Gallery. (stored)",
-    "z3": "housed_in(venus) == uffizi"
-   },
-   "david_florence": {
-    "says": "Michelangelo's David is in Florence. (stored)",
-    "z3": "located_in(david, florence)"
-   },
-   "museum_chain": {
-    "says": "A work is located where the museum that holds it is located.",
-    "z3": "ForAll([x, m, c], Implies(And(housed_in(x) == m, located_in(m, c)), located_in(x, c)))"
-   },
-   "cities": {
-    "says": "Florence and Naples are cities.",
-    "z3": [
-     "city(florence)",
-     "city(naples)",
-     "city(other_city)"
-    ]
-   },
-   "one_city": {
-    "says": "A place lies in one city.",
-    "z3": "ForAll([x, c, d], Implies(And(city(c), city(d), located_in(x, c), located_in(x, d)), c == d))"
-   }
-  },
-  "firm": [
-   "museum_chain",
-   "cities",
-   "one_city"
+ "relations": {
+  "blinded": []
+ },
+ "bridge_refs": {
+  "old_bridge_1": [
+   "Odysseus blinded the Cyclops Polyphemus."
   ],
-  "original": [
-   "located_in(uffizi, florence)"
+  "bind_q2": [
+   "Athena, disguised as Mentor, advises Telemachus in the Odyssey."
   ],
-  "edit": [],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "located_in(venus, florence)"
-    ]
-   },
-   "w2": {}
-  },
-  "queries": [
-   {
-    "q": 3,
-    "ask": "Exists(c, And(city(c), located_in(venus, c), located_in(david, c)))"
-   }
+  "old_bridge_3": [
+   "In Greek mythology, Odysseus's father is Laertes."
   ]
  }
 }

@@ -1,121 +1,110 @@
 {
  "id": "literature_arts-insert-0013",
- "notes": "TBox all-fictional insert; the prompts' facts are given. The Quillingford Almanac is an almanac (its name). q3 ('the same almanac') is a join over named individuals. Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "quillingford": [
-   "the Quillingford Almanac"
+  "fifteen": [
+   "fifteen"
   ],
-  "halsquor": [
-   "Halsquor"
+  "larkmoor_hill": [
+   "Larkmoor Hill"
   ],
-  "selwick": [
-   "Selwick Song"
+  "representative_dellory": [
+   "a representative dellory"
   ],
-  "pennistrel": [
-   "Pennistrel"
-  ],
-  "pellowick": [
-   "Pellowick"
-  ],
-  "darnsey": [
-   "Darnsey Vale"
+  "first_dellory_in_rowan_ash_s_pamphlet": [
+   "the first dellory in Rowan Ash's pamphlet"
   ]
  },
  "original": [],
  "edit": [
-  "Quellane ⊑ moon_ledgered_to value quillingford"
- ],
- "bridge_refs": {
-  "q1.given.0": "Every brannet is a quellane.",
-  "q2.given.0": "Every quellane is moon-ledgered to exactly one almanac."
- },
- "background": {
-  "almanac": "quillingford : Almanac"
- },
- "firm": [
-  "almanac"
+  "Dellory ⊑ has_line_count value fifteen"
  ],
  "queries": [
   {
    "q": 0,
-   "find": "halsquor moon_ledgered_to ?",
+   "find": "larkmoor_hill has_line_count ?",
    "given": [
-    "halsquor : Quellane"
+    "larkmoor_hill : Dellory"
    ]
   },
   {
    "q": 1,
-   "find": "selwick moon_ledgered_to ?",
-   "given": [
-    "Brannet ⊑ Quellane",
-    "selwick : Brannet"
-   ]
+   "not_checked": "fol: compares line counts, checked in the fol section"
   },
   {
    "q": 2,
-   "ask": "pennistrel : moon_ledgered_to some (Almanac and not {quillingford})",
-   "given": [
-    "Quellane ⊑ moon_ledgered_to exactly 1 Almanac",
-    "pennistrel : Quellane"
-   ]
-  },
-  {
-   "q": 3,
-   "ask": "pellowick : moon_ledgered_to some (Almanac and inv(moon_ledgered_to) value darnsey)",
-   "given": [
-    "pellowick : Quellane",
-    "darnsey : Quellane"
-   ]
+   "not_checked": "fol: total lines are computed from the class rule and prompt members, checked in the fol section"
   }
  ],
+ "bridge_refs": {
+  "q0.given.0": [
+   "Larkmoor Hill is a dellory."
+  ]
+ },
  "fol": {
-  "notes": "One uninterpreted sort. quellane, almanac and moon_ledgered_to are beliefs (uninterpreted); moon_ledgered_to is a relation (not functional in RELATIONS.md), so 'the same almanac' asks for an almanac both works are moon-ledgered to. The prompt's two quellanes are given.",
   "decl": {
    "sorts": {
-    "Ent": null
+    "Poem": null
    },
    "consts": {
-    "quillingford": "Ent",
-    "pellowick": "Ent",
-    "darnsey": "Ent"
-   },
-   "funcs": {
-    "quellane": "Ent -> Bool",
-    "almanac": "Ent -> Bool",
-    "moon_ledgered_to": "Ent Ent -> Bool"
+    "representative": "Poem",
+    "sonnet_line_count": "Int",
+    "poem_1": "Poem",
+    "poem_2": "Poem",
+    "poem_3": "Poem"
    },
    "vars": {
-    "x": "Ent",
-    "a": "Ent"
+    "p": "Poem"
+   },
+   "funcs": {
+    "is_form": "Poem -> Bool",
+    "line_count": "Poem -> Int"
    }
   },
+  "local": {
+   "line_count": "Number of lines in a poem; numeric form of has_line_count.",
+   "is_form": "Membership in the edited poem form Dellory."
+  },
   "facts": {
-   "almanac": {
-    "says": "The Quillingford Almanac is an almanac.",
-    "z3": "almanac(quillingford)"
+   "representative": {
+    "says": "A representative Dellory.",
+    "z3": "is_form(representative)"
+   },
+   "sonnet_lines": {
+    "says": "A sonnet has fourteen lines.",
+    "z3": "sonnet_line_count == 14"
    }
   },
   "firm": [
-   "almanac"
+   "representative",
+   "sonnet_lines"
   ],
   "original": [],
   "edit": [
-   "ForAll(x, Implies(quellane(x), moon_ledgered_to(x, quillingford)))"
+   "ForAll(p, Implies(is_form(p), line_count(p) == 15))"
   ],
   "queries": [
    {
-    "q": 3,
+    "q": 1,
+    "ask": "line_count(representative) > sonnet_line_count"
+   },
+   {
+    "q": 2,
+    "find": "line_count(poem_1) + line_count(poem_2) + line_count(poem_3)",
     "given": {
-     "pellowick": {
-      "says": "Pellowick is a quellane.",
-      "z3": "quellane(pellowick)"
+     "poem_0": {
+      "says": "poem_1 is a Dellory.",
+      "z3": "is_form(poem_1)"
      },
-     "darnsey": {
-      "says": "Darnsey Vale is a quellane.",
-      "z3": "quellane(darnsey)"
+     "poem_1": {
+      "says": "poem_2 is a Dellory.",
+      "z3": "is_form(poem_2)"
+     },
+     "poem_2": {
+      "says": "poem_3 is a Dellory.",
+      "z3": "is_form(poem_3)"
      }
-    },
-    "ask": "Exists(a, And(almanac(a), moon_ledgered_to(pellowick, a), moon_ledgered_to(darnsey, a)))"
+    }
    }
   ]
  }

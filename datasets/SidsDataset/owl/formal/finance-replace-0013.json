@@ -1,89 +1,99 @@
 {
  "id": "finance-replace-0013",
- "notes": "Stored edit. The engines are stored by name (w1) or as the parent's (w2, a rule over wholly_owned_subsidiary_of). Since 2026-10-31 every firm fact is stated in the record: the original 'no' answers of q0 and q1 rest on the bridges 'a wholly owned subsidiary's only parent companies are its owner and its owner's own parents' (owner_group, a rule) and 'BMW is a subsidiary of neither Audi nor Volkswagen AG' (bmw_independent); the engine questions' one maker is the bridge 'the V12 engines are built by only one company' (engines_one_builder, 'engines : built_by max 1 Thing', so it also covers an unnamed builder; built_by stays many-valued, replacing the earlier Func(built_by)).",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. The shareholder question checks the Sony-to-Lucasfilm subsidiary route, with the ordinary ownership implication stated in its bridge.",
  "entities": {
-  "rr": [
-   "Rolls-Royce Motor Cars"
+  "lucasfilm": [
+   "Lucasfilm"
   ],
-  "bmw": [
-   "BMW"
+  "the_walt_disney_company": [
+   "the Walt Disney Company"
   ],
-  "audi": [
-   "Audi"
+  "sony": [
+   "Sony"
   ],
-  "vw": [
-   "Volkswagen AG",
-   "the Volkswagen Group"
+  "columbia_pictures": [
+   "Columbia Pictures"
   ],
-  "engines": [
-   "the V12 engines used in the Rolls-Royce Phantom, Ghost and Cullinan"
+  "the_united_states": [
+   "the United States"
   ],
-  "munich": [
-   "Munich"
+  "japan": [
+   "Japan"
   ],
-  "ingolstadt": [
-   "Ingolstadt"
+  "the_star_wars_franchise": [
+   "the Star Wars franchise"
+  ],
+  "pixar": [
+   "Pixar"
   ]
  },
  "original": [
-  "wholly_owned_subsidiary_of(rr, bmw)"
+  "direct_subsidiary_of(lucasfilm,the_walt_disney_company)"
  ],
  "edit": [
-  "wholly_owned_subsidiary_of(rr, audi)"
+  "direct_subsidiary_of(lucasfilm,sony)"
  ],
- "bridge_refs": {
-  "engines_one_builder": "The V12 engines used in the current Rolls-Royce Phantom, Ghost and Cullinan are built by only one company."
- },
- "revision_refs": {
-  "engines_one_builder": "The V12 engines used in the current Rolls-Royce Phantom, Ghost and Cullinan are built by only one company."
- },
  "background": {
-  "engines_one_builder": "engines : built_by max 1 Thing",
-  "audi_vw": "subsidiary_of(audi, vw)",
-  "bmw_munich": "headquartered_in(bmw, munich)",
-  "audi_ingolstadt": "headquartered_in(audi, ingolstadt)",
-  "owner_group": "wholly_owned_subsidiary_of(?x, ?p), subsidiary_of(?x, ?q), different(?p, ?q) -> subsidiary_of(?p, ?q)",
-  "bmw_independent": [
-   "not subsidiary_of(bmw, audi)",
-   "not subsidiary_of(bmw, vw)"
-  ]
+  "identity_bridge_0": "subsidiary_of(columbia_pictures,sony)",
+  "identity_uniqueness_0": "columbia_pictures : subsidiary_of only ({sony} or not {the_walt_disney_company, sony})",
+  "value_attribute_1": [
+   "headquartered_in(the_walt_disney_company,the_united_states)",
+   "headquartered_in(sony,japan)"
+  ],
+  "identity_bridge_related[0]": "direct_subsidiary_of(pixar,the_walt_disney_company)",
+  "identity_uniqueness_related[0]": "pixar : direct_subsidiary_of only ({the_walt_disney_company} or not {the_walt_disney_company, sony})"
  },
  "firm": [
-  "engines_one_builder",
-  "audi_vw",
-  "bmw_munich",
-  "audi_ingolstadt",
-  "owner_group",
-  "bmw_independent"
+  "identity_bridge_0",
+  "identity_uniqueness_0",
+  "value_attribute_1",
+  "identity_bridge_related[0]",
+  "identity_uniqueness_related[0]"
  ],
+ "queries": [
+  {
+   "q": 0,
+   "ask": "lucasfilm : direct_subsidiary_of some (inv(subsidiary_of) value columbia_pictures)"
+  },
+  {
+   "q": 1,
+   "find": "lucasfilm direct_subsidiary_of/headquartered_in ?"
+  },
+  {
+   "q": 2,
+   "ask": "direct_subsidiary_of(lucasfilm,sony)"
+  },
+  {
+   "q": 3,
+   "find": "the_star_wars_franchise ultimately_owned_by ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "lucasfilm : direct_subsidiary_of some (inv(direct_subsidiary_of) value pixar)"
+  }
+ ],
+ "bridge_refs": {
+  "identity_bridge_0": [
+   "Columbia Pictures is ultimately owned by Sony."
+  ],
+  "value_attribute_1": [
+   "Sony is headquartered in Japan."
+  ],
+  "identity_bridge_related[0]": [
+   "Pixar's parent company is the Walt Disney Company."
+  ]
+ },
  "worlds": {
   "w1": {
    "stores": [
-    "built_by(engines, bmw)"
+    "ultimately_owned_by(the_star_wars_franchise,the_walt_disney_company)"
    ]
   },
   "w2": {
    "stores": [
-    "wholly_owned_subsidiary_of(rr, ?p) -> built_by(engines, ?p)"
+    "{lucasfilm} ⊑ direct_subsidiary_of only (inv(ultimately_owned_by) value the_star_wars_franchise)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "ask": "subsidiary_of(rr, audi)"
-  },
-  {
-   "q": 1,
-   "ask": "subsidiary_of(rr, vw)"
-  },
-  {
-   "q": 2,
-   "find": "engines built_by ?"
-  },
-  {
-   "q": 3,
-   "ask": "engines : built_by some (headquartered_in value munich)"
-  }
- ]
+ "source_sha256": "73f8b38ec46147f3e0c0d63ae702c577ec0cfc1bd033a0cbeded38865ddbe2f8"
 }

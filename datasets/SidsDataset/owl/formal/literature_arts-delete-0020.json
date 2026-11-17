@@ -1,90 +1,179 @@
 {
  "id": "literature_arts-delete-0020",
- "notes": "TBox delete, as geography-delete-0005. The closing section's length follows from the division (firm rules into a functional relation). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "octave_sestet": [
-   "an octave and a sestet"
+  "octave_and_sestet": [
+   "octave and sestet"
   ],
-  "quatrains_couplet": [
-   "three quatrains and a couplet",
-   "three quatrains and a closing couplet"
+  "three_quatrains_and_couplet": [
+   "three quatrains and a couplet"
+  ],
+  "lanterns_at_ostia": [
+   "Lanterns at Ostia"
+  ],
+  "winter_orchard": [
+   "Winter Orchard"
+  ],
+  "thornfield_rain": [
+   "Thornfield Rain"
+  ],
+  "octave": [
+   "octave"
+  ],
+  "sestet": [
+   "sestet"
+  ],
+  "quatrain": [
+   "quatrain"
+  ],
+  "couplet": [
+   "couplet"
+  ],
+  "eight": [
+   "eight"
   ],
   "six": [
    "six"
   ],
+  "four": [
+   "four"
+  ],
   "two": [
    "two"
   ],
-  "lanterns": [
-   "Lanterns at Ostia"
+  "one": [
+   "one"
   ],
-  "winter": [
-   "Winter Orchard"
-  ],
-  "keats": [
-   "Keats's 'On First Looking into Chapman's Homer'"
-  ],
-  "lazarus": [
-   "Emma Lazarus's 'The New Colossus'"
+  "three": [
+   "three"
   ]
  },
  "original": [
-  "PetrarchanSonnet ⊑ divided_into value octave_sestet"
+  "PetrarchanSonnet ⊑ (divided_into value octave) and (divided_into value sestet) and (divided_into only {octave, sestet}) and (closing_section_lines value six)"
  ],
  "edit": [],
  "background": {
-  "octave_closing": "divided_into(?x, octave_sestet) -> closing_section_lines(?x, six)",
-  "couplet_closing": "divided_into(?x, quatrains_couplet) -> closing_section_lines(?x, two)",
-  "keats_member": "keats : PetrarchanSonnet",
-  "lazarus_member": "lazarus : PetrarchanSonnet"
+  "octave_length": "has_line_count(octave, eight)",
+  "sestet_length": "has_line_count(sestet, six)",
+  "quatrain_length": "has_line_count(quatrain, four)",
+  "couplet_length": "has_line_count(couplet, two)"
  },
  "firm": [
-  "octave_closing",
-  "couplet_closing"
+  "octave_length",
+  "sestet_length",
+  "quatrain_length",
+  "couplet_length"
  ],
- "worlds": {
-  "w1": {
-   "stores": [
-    "divided_into(keats, octave_sestet)",
-    "divided_into(lazarus, octave_sestet)"
-   ]
-  },
-  "w2": {
-   "stores": []
-  },
-  "w3": {
-   "stores": [
-    "divided_into(keats, octave_sestet)"
-   ]
-  },
-  "w4": {
-   "stores": [
-    "divided_into(lazarus, octave_sestet)"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "find": "lanterns closing_section_lines ?",
    "given": [
-    "lanterns : PetrarchanSonnet"
-   ]
+    "lanterns_at_ostia : PetrarchanSonnet"
+   ],
+   "ask": "lanterns_at_ostia : closing_section_lines value two"
   },
   {
    "q": 1,
-   "ask": "divided_into(winter, octave_sestet)",
    "given": [
-    "winter : PetrarchanSonnet"
-   ]
+    "winter_orchard : PetrarchanSonnet"
+   ],
+   "ask": "winter_orchard : divided_into some (has_line_count some {one, two})"
   },
   {
    "q": 2,
-   "find": "keats closing_section_lines ?"
-  },
-  {
-   "q": 3,
-   "ask": "divided_into(lazarus, octave_sestet)"
+   "given": [
+    "thornfield_rain : PetrarchanSonnet"
+   ],
+   "ask": "thornfield_rain : divided_into some (has_line_count value two)"
   }
- ]
+ ],
+ "bridge_refs": {
+  "q0.given.0": [
+   "Lanterns at Ostia is a Petrarchan sonnet."
+  ],
+  "q1.given.0": [
+   "Winter Orchard is a Petrarchan sonnet."
+  ],
+  "q2.given.0": [
+   "Thornfield Rain is a Petrarchan sonnet."
+  ]
+ },
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Poem": null
+   },
+   "consts": {
+    "lanterns_at_ostia": "Poem",
+    "winter_orchard": "Poem",
+    "thornfield_rain": "Poem"
+   },
+   "funcs": {
+    "is_form": "Poem -> Bool",
+    "octave_sestet": "Poem -> Bool",
+    "three_quatrains_couplet": "Poem -> Bool",
+    "section_lines": "Poem Int -> Int",
+    "closing_lines": "Poem -> Int"
+   },
+   "vars": {
+    "p": "Poem",
+    "i": "Int"
+   }
+  },
+  "local": {
+   "is_form": "Membership in PetrarchanSonnet.",
+   "octave_sestet": "The poem has exactly the two named sections, octave and sestet.",
+   "three_quatrains_couplet": "The poem has exactly three quatrains followed by one couplet.",
+   "section_lines": "Number of lines in section i, 0 outside the section range.",
+   "closing_lines": "Number of lines in the final section."
+  },
+  "facts": {
+   "structure_definitions": {
+    "says": "An octave has eight lines, a sestet six, a quatrain four, and a couplet two; only the listed sections exist.",
+    "z3": [
+     "ForAll(p, Implies(octave_sestet(p), closing_lines(p) == 6 and ForAll(i, section_lines(p,i) == If(i == 0, 8, If(i == 1, 6, 0)))))",
+     "ForAll(p, Implies(three_quatrains_couplet(p), closing_lines(p) == 2 and ForAll(i, section_lines(p,i) == If(i >= 0 and i < 3, 4, If(i == 3, 2, 0)))))"
+    ]
+   }
+  },
+  "firm": [
+   "structure_definitions"
+  ],
+  "original": [
+   "ForAll(p, Implies(is_form(p), octave_sestet(p)))"
+  ],
+  "edit": [],
+  "queries": [
+   {
+    "q": 0,
+    "ask": "closing_lines(lanterns_at_ostia) == 2",
+    "given": {
+     "member": {
+      "says": "Lanterns at Ostia is a PetrarchanSonnet.",
+      "z3": "is_form(lanterns_at_ostia)"
+     }
+    }
+   },
+   {
+    "q": 1,
+    "ask": "Some(i, [0,1,2,3], section_lines(winter_orchard,i) > 0 and section_lines(winter_orchard,i) < 3)",
+    "given": {
+     "member": {
+      "says": "Winter Orchard is a PetrarchanSonnet.",
+      "z3": "is_form(winter_orchard)"
+     }
+    }
+   },
+   {
+    "q": 2,
+    "ask": "Some(i, [0,1,2,3], section_lines(thornfield_rain,i) == 2)",
+    "given": {
+     "member": {
+      "says": "Thornfield Rain is a PetrarchanSonnet.",
+      "z3": "is_form(thornfield_rain)"
+     }
+    }
+   }
+  ]
+ }
 }

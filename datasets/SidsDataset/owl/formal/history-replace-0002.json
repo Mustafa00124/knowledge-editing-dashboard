@@ -1,77 +1,96 @@
 {
  "id": "history-replace-0002",
- "notes": "Ford's Theatre is stored by name in Washington (w1) or only as the theatre where Lincoln was shot (w2). The record's bridge 'Abraham Lincoln was shot in the city where he was assassinated' (q2, q3) is two firm rules (both directions: the place of the shooting lies in the city of the assassination; a man shot at a place in a city was assassinated there); its bridge 'A theatre stands in only one city' (q3) is one_city. In w1 'Lincoln was shot at Ford's Theatre' gives way (a side fact w1's assumes lists; q3's w1 chain). 'Washington, D.C. is not in Maryland' is q1's bridge, which its original answer no needs. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. Related question states Ford's Theatre stays in Washington, while w2 moves it to Baltimore. Both contexts are preserved, so any inconsistency is visible.",
  "entities": {
-  "lincoln": [
+  "abraham_lincoln": [
    "Abraham Lincoln"
   ],
-  "dc": [
-   "Washington, D.C.",
-   "Washington"
+  "washington_d_c": [
+   "Washington, D.C."
   ],
   "baltimore": [
    "Baltimore"
   ],
-  "maryland": [
-   "Maryland"
+  "johns_hopkins_university": [
+   "Johns Hopkins University"
   ],
-  "fords": [
+  "honest_abe": null,
+  "ford_s_theatre": [
    "Ford's Theatre"
   ]
  },
  "original": [
-  "assassinated_in(lincoln, dc)"
+  "assassinated_in(abraham_lincoln,washington_d_c)"
  ],
  "edit": [
-  "assassinated_in(lincoln, baltimore)"
+  "assassinated_in(abraham_lincoln,baltimore)"
  ],
  "background": {
-  "kinds": [
-   "dc : City",
-   "baltimore : City"
+  "value_property_0": [
+   "washington_d_c : not InMaryland",
+   "baltimore : InMaryland"
   ],
-  "baltimore_md": "located_in(baltimore, maryland)",
-  "dc_not_md": "not located_in(dc, maryland)",
-  "one_city": "located_in(?x, ?c), City(?c), located_in(?x, ?d), City(?d) -> same(?c, ?d)",
-  "shot_place_in_city": "shot_at(?p, ?t), assassinated_in(?p, ?c) -> located_in(?t, ?c)",
-  "shot_city": "shot_at(?p, ?t), located_in(?t, ?c), City(?c) -> assassinated_in(?p, ?c)",
-  "shot_at_fords": "shot_at(lincoln, fords)"
+  "identity_bridge_1": "stands_in(johns_hopkins_university,baltimore)",
+  "identity_uniqueness_1": "johns_hopkins_university : stands_in only ({baltimore} or not {washington_d_c, baltimore})",
+  "binding_2": "honest_abe = abraham_lincoln",
+  "identity_bridge_related[0]": "stands_in(ford_s_theatre,washington_d_c)",
+  "identity_uniqueness_related[0]": "ford_s_theatre : stands_in only ({washington_d_c} or not {washington_d_c, baltimore})"
  },
  "firm": [
-  "kinds",
-  "baltimore_md",
-  "dc_not_md",
-  "one_city",
-  "shot_place_in_city",
-  "shot_city"
+  "value_property_0",
+  "identity_bridge_1",
+  "identity_uniqueness_1",
+  "binding_2",
+  "identity_bridge_related[0]",
+  "identity_uniqueness_related[0]"
  ],
- "worlds": {
-  "w1": {
-   "stores": [
-    "located_in(fords, dc)"
-   ],
-   "gives_up": [
-    "shot_at_fords"
-   ]
-  },
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "ask": "assassinated_in(lincoln, dc)"
+   "ask": "abraham_lincoln : assassinated_in some InMaryland"
   },
   {
    "q": 1,
-   "ask": "lincoln : assassinated_in some (located_in value maryland)"
+   "ask": "abraham_lincoln : assassinated_in some (inv(stands_in) value johns_hopkins_university)"
   },
   {
    "q": 2,
-   "find": "fords located_in ?"
+   "find": "honest_abe assassinated_in ?"
   },
   {
    "q": 3,
-   "ask": "shot_at(lincoln, fords)"
+   "find": "ford_s_theatre stands_in ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "abraham_lincoln : assassinated_in some (inv(stands_in) value ford_s_theatre)"
   }
- ]
+ ],
+ "bridge_refs": {
+  "value_property_0": [
+   "Baltimore is in Maryland."
+  ],
+  "identity_bridge_1": [
+   "Johns Hopkins University is in Baltimore."
+  ],
+  "binding_2": [
+   "Honest Abe is a nickname of Abraham Lincoln."
+  ],
+  "identity_bridge_related[0]": [
+   "Ford's Theatre is in Washington, D.C."
+  ]
+ },
+ "worlds": {
+  "w1": {
+   "stores": [
+    "stands_in(ford_s_theatre,washington_d_c)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "{abraham_lincoln} ⊑ assassinated_in only (inv(stands_in) value ford_s_theatre)"
+   ]
+  }
+ },
+ "source_sha256": "f152797c4522195fc740e46a2ed4c13fe9265d2b4e31e32f402a3cb814c844b4"
 }

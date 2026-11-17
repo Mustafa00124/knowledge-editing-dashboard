@@ -1,63 +1,76 @@
 {
  "id": "finance-delete-0013",
- "notes": "Delete of a stored fact. The engines are stored by name (w1) or as the parent's (w2, a rule over wholly_owned_subsidiary_of that gives nothing once the ownership is deleted). q1's 'parent company' is subsidiary_of (Rolls-Royce's direct owner; wholly_owned_subsidiary_of is a subproperty of subsidiary_of, not of direct_subsidiary_of). The engine questions' one maker is the record's bridge 'built by only one company' (engines_one_builder, 'engines : built_by max 1 Thing', since 2026-10-31; it replaces Func(built_by), and built_by stays many-valued).",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "rr": [
-   "Rolls-Royce Motor Cars"
+  "lucasfilm": [
+   "Lucasfilm"
   ],
-  "bmw": [
-   "BMW"
+  "the_walt_disney_company": [
+   "the Walt Disney Company"
   ],
-  "engines": [
-   "the V12 engines used in the Rolls-Royce Phantom, Ghost and Cullinan"
+  "sony": [
+   "Sony"
   ],
-  "munich": [
-   "Munich"
+  "burbank": [
+   "Burbank"
+  ],
+  "walt_disney_and_roy_o_disney": [
+   "Walt Disney and Roy O. Disney"
+  ],
+  "pixar": [
+   "Pixar"
   ]
  },
  "original": [
-  "wholly_owned_subsidiary_of(rr, bmw)"
+  "direct_subsidiary_of(lucasfilm,the_walt_disney_company)"
  ],
  "edit": [],
- "revision_refs": {
-  "engines_one_builder": "The V12 engines used in the current Rolls-Royce Phantom, Ghost and Cullinan are built by only one company."
- },
  "background": {
-  "engines_one_builder": "engines : built_by max 1 Thing",
-  "bmw_munich": "headquartered_in(bmw, munich)"
+  "single_value_presupposition": "Func(direct_subsidiary_of)",
+  "value_attribute_1": [
+   "headquartered_in(the_walt_disney_company,burbank)"
+  ],
+  "value_attribute_2": [
+   "founded_by(the_walt_disney_company,walt_disney_and_roy_o_disney)"
+  ],
+  "identity_bridge_related[0]": "direct_subsidiary_of(pixar,the_walt_disney_company)",
+  "identity_uniqueness_related[0]": "pixar : direct_subsidiary_of only ({the_walt_disney_company} or not {the_walt_disney_company})"
  },
  "firm": [
-  "engines_one_builder",
-  "bmw_munich"
+  "single_value_presupposition",
+  "value_attribute_1",
+  "value_attribute_2",
+  "identity_bridge_related[0]",
+  "identity_uniqueness_related[0]"
  ],
- "worlds": {
-  "w1": {
-   "stores": [
-    "built_by(engines, bmw)"
-   ]
-  },
-  "w2": {
-   "stores": [
-    "wholly_owned_subsidiary_of(rr, ?p) -> built_by(engines, ?p)"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "ask": "subsidiary_of(rr, bmw)"
+   "ask": "direct_subsidiary_of(lucasfilm,sony)"
   },
   {
    "q": 1,
-   "find": "rr subsidiary_of/headquartered_in ?"
+   "find": "lucasfilm direct_subsidiary_of/headquartered_in ?"
   },
   {
    "q": 2,
-   "find": "engines built_by ?"
+   "find": "lucasfilm direct_subsidiary_of/founded_by ?"
   },
   {
-   "q": 3,
-   "ask": "engines : built_by some (headquartered_in value munich)"
+   "q": "related[0]",
+   "ask": "lucasfilm : direct_subsidiary_of some (inv(direct_subsidiary_of) value pixar)"
   }
- ]
+ ],
+ "bridge_refs": {
+  "value_attribute_1": [
+   "The Walt Disney Company is headquartered in Burbank."
+  ],
+  "value_attribute_2": [
+   "The Walt Disney Company was founded by Walt Disney and Roy O. Disney."
+  ],
+  "identity_bridge_related[0]": [
+   "Pixar's parent company is the Walt Disney Company."
+  ]
+ },
+ "source_sha256": "8223979bbd7aa457972d295b6d0a2e7ef43b621571f268c746aa3027c40506a4"
 }

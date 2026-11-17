@@ -1,120 +1,109 @@
 {
  "id": "finance-replace-0016",
- "notes": "Derived edit. 'The headquarters of LinkedIn's parent company' is a named individual placed by a firm rule over LinkedIn's immediate owner (direct_subsidiary_of, functional: 'the company that owns it') and the owner's headquartered_in (the definitional premise). Since 2026-10-31 every firm fact is a bridge of the record: the parent's headquarters lies in only one city (one_city, a rule about it), Redmond is in Washington, Austin is in Texas, Washington is in the West region, Texas in the South, and the four census regions do not overlap (one_census_region). The adds hold only the side facts the worlds name, not the answer (FINDINGS E): w1, LinkedIn's new owner, headquartered in some city (placeholders); w2, Microsoft's headquarters in some other city (a placeholder). Austin then follows from the edit, the parent rule and one_city. Since the justification review of 2026-10-31 the four place facts are separate beliefs (redmond_wa, austin_tx, wa_west, tx_south), mapped to their bridges, and q0 is a composition (owner, then the owner's headquarters city, then its state), not transitivity.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "linkedin": "LinkedIn",
-  "microsoft": [
-   "Microsoft"
+  "new_york_city": [
+   "New York City"
   ],
-  "parent_hq": [
-   "the headquarters of LinkedIn's parent company"
+  "blackrock": [
+   "BlackRock"
   ],
-  "redmond": [
-   "Redmond"
+  "fidelity_investments": [
+   "Fidelity Investments"
   ],
-  "austin": [
-   "Austin"
+  "the_big_apple": null,
+  "the_world": [
+   "the world"
   ],
-  "washington": [
-   "Washington"
+  "boston": [
+   "Boston"
   ],
-  "texas": [
-   "Texas"
-  ],
-  "south": [
-   "the US Census Bureau's South region",
-   "the South region"
-  ],
-  "west": [
-   "the West region"
-  ],
-  "new_owner": null,
-  "new_owner_city": null,
-  "ms_city": null
+  "goldman_sachs": [
+   "Goldman Sachs"
+  ]
  },
  "original": [
-  "located_in(parent_hq, redmond)"
+  "has_largest_asset_manager(new_york_city,blackrock)"
  ],
  "edit": [
-  "located_in(parent_hq, austin)"
- ],
- "bridge_refs": {
-  "redmond_wa": "Redmond is in Washington.",
-  "austin_tx": "Austin is in Texas.",
-  "wa_west": "Washington is in the US Census Bureau's West region.",
-  "tx_south": "Texas is in the US Census Bureau's South region.",
-  "one_city": "The headquarters of LinkedIn's parent company lies in only one city.",
-  "one_census_region": "The US Census Bureau's four regions do not overlap."
- },
- "premises": [
-  "li_ms",
-  "ms_redmond",
-  "parent_rule"
+  "has_largest_asset_manager(new_york_city,fidelity_investments)"
  ],
  "background": {
-  "li_ms": "direct_subsidiary_of(linkedin, microsoft)",
-  "ms_redmond": "headquartered_in(microsoft, redmond)",
-  "parent_rule": "direct_subsidiary_of(linkedin, ?p), headquartered_in(?p, ?c) -> located_in(parent_hq, ?c)",
-  "redmond_wa": "located_in(redmond, washington)",
-  "austin_tx": "located_in(austin, texas)",
-  "wa_west": "located_in(washington, west)",
-  "tx_south": "located_in(texas, south)",
-  "kinds": [
-   "redmond : City",
-   "austin : City",
-   "west : CensusRegion",
-   "south : CensusRegion"
-  ],
-  "one_city": "located_in(parent_hq, ?a), City(?a), located_in(parent_hq, ?b), City(?b) -> same(?a, ?b)",
-  "one_census_region": "located_in(?x, ?r), CensusRegion(?r), located_in(?x, ?s), CensusRegion(?s) -> same(?r, ?s)"
+  "binding_0": "the_big_apple = new_york_city",
+  "largest_global": "largest_in_scope(the_world,blackrock)",
+  "old_location": "headquartered_in(blackrock,new_york_city)",
+  "largest_local_rule": "largest_in_scope(the_world, ?a), headquartered_in(?a, ?p) -> has_largest_asset_manager(?p, ?a)",
+  "new_overtakes_old": "has_largest_asset_manager(new_york_city, ?b), headquartered_in(blackrock,new_york_city) -> largest_in_scope(the_world, ?b)",
+  "unique_global_max": "Func(largest_in_scope)",
+  "original_new_hq": "headquartered_in(fidelity_investments,boston)",
+  "new_hq_rule": "has_largest_asset_manager(?p,?b) -> headquartered_in(?b,?p)",
+  "goldman_hq": "headquartered_in(goldman_sachs,new_york_city)",
+  "value_property_2": [
+   "blackrock : not RunsMagellanFund",
+   "fidelity_investments : RunsMagellanFund"
+  ]
  },
  "firm": [
-  "parent_rule",
-  "redmond_wa",
-  "austin_tx",
-  "wa_west",
-  "tx_south",
-  "kinds",
-  "one_city",
-  "one_census_region"
+  "binding_0",
+  "largest_local_rule",
+  "new_overtakes_old",
+  "unique_global_max",
+  "new_hq_rule",
+  "goldman_hq",
+  "value_property_2"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "the_big_apple has_largest_asset_manager ?"
+  },
+  {
+   "q": 3,
+   "find": "the_world largest_in_scope ?"
+  },
+  {
+   "q": 1,
+   "ask": "fidelity_investments : headquartered_in some (inv(headquartered_in) value goldman_sachs)"
+  },
+  {
+   "q": 2,
+   "ask": "new_york_city : has_largest_asset_manager some RunsMagellanFund"
+  },
+  {
+   "q": "related[0]",
+   "find": "fidelity_investments headquartered_in ?"
+  }
+ ],
+ "bridge_refs": {
+  "binding_0": [
+   "The Big Apple is a nickname for New York City."
+  ],
+  "goldman_hq": [
+   "Goldman Sachs is headquartered in New York City."
+  ],
+  "value_property_2": [
+   "Fidelity Investments runs the Magellan Fund."
+  ]
+ },
+ "premises": [
+  "largest_global",
+  "old_location",
+  "largest_local_rule"
  ],
  "worlds": {
   "w1": {
    "gives_up": [
-    "li_ms"
-   ],
-   "adds": [
-    "direct_subsidiary_of(linkedin, new_owner)",
-    "headquartered_in(new_owner, new_owner_city)",
-    "new_owner_city : City"
+    "old_location"
    ]
   },
   "w2": {
    "gives_up": [
-    "ms_redmond"
-   ],
-   "adds": [
-    "headquartered_in(microsoft, ms_city)",
-    "ms_city : City"
+    "largest_global"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "linkedin : direct_subsidiary_of some (headquartered_in some (located_in value ?))"
-  },
-  {
-   "q": 1,
-   "ask": "located_in(parent_hq, south)"
-  },
-  {
-   "q": 2,
-   "ask": "direct_subsidiary_of(linkedin, microsoft)"
-  },
-  {
-   "q": 3,
-   "find": "microsoft headquartered_in ?"
-  }
- ]
+ "gives_up": [
+  "original_new_hq"
+ ],
+ "source_sha256": "5fc71fa79f4231bf58c755c8597d375fb691636cc51ec85f370cd3b2c9c34380"
 }

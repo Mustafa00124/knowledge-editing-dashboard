@@ -1,134 +1,63 @@
 {
  "id": "literature_arts-insert-0003",
- "notes": "Object insert through created (inverse created_by). The edit's 'signed on its base' is part of the inserted fact (SignedWork). q3 ('is the Pietà the only work he signed?') is determinate 'no' since 2026-10-31 (FINDINGS A1): the Wrenhallow Madonna is a second signed work, distinct from the Pietà, so the closed claim is inconsistent with the KB. The worlds differ only on the count (q2, fol, arithmetic), so they carry no axioms; w1 is no longer an exception. The ceiling bridge uses a relation. 2026-10-31 (justify.py): q3's 'no' is built from the edit and new_work ('A relief first found in a Tuscan chapel in 2025 is a different work from the Pietà in St. Peter's Basilica.', its bridge, a firm fact: the new item is newly found, so not the known one); 'Michelangelo's Pietà in St. Peter's Basilica is the only work he ever signed.' is q3's revision fact (the uniqueness belief that gives way; the answer never uses it).",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "michelangelo": [
-   "Michelangelo"
+  "brine_chandler": [
+   "The Brine Chandler"
   ],
-  "wrenhallow": [
-   "the Wrenhallow Madonna"
+  "nick_carraway": [
+   "Nick Carraway"
   ],
-  "sistine": [
-   "the Sistine Chapel"
+  "west_egg": [
+   "West Egg"
   ],
-  "caprese": [
-   "Caprese"
+  "bond_salesman": [
+   "bond salesman"
   ],
-  "pieta": [
-   "the Pietà"
+  "daisy_buchanan": [
+   "Daisy Buchanan"
   ]
  },
  "original": [],
  "edit": [
-  "created(michelangelo, wrenhallow)",
-  "wrenhallow : SignedWork"
+  "has_narrator(brine_chandler, nick_carraway)"
  ],
- "bridge_refs": {
-  "new_work": "A relief first found in a Tuscan chapel in 2025 is a different work from the Pietà in St. Peter's Basilica."
- },
- "revision_refs": {
-  "pieta": "Michelangelo's Pietà in St. Peter's Basilica is the only work he ever signed."
- },
  "background": {
-  "sistine": "painted_ceiling_of(michelangelo, sistine)",
-  "caprese": "born_in(michelangelo, caprese)",
-  "pieta": [
-   "created(michelangelo, pieta)",
-   "pieta : SignedWork"
-  ],
-  "new_work": "wrenhallow != pieta"
+  "new_bridge_0": "lives_in(nick_carraway, west_egg)",
+  "new_bridge_1": "has_profession(nick_carraway, bond_salesman)",
+  "new_bridge_2": "cousin_of(nick_carraway, daisy_buchanan)"
  },
  "firm": [
-  "sistine",
-  "caprese",
-  "pieta",
-  "new_work"
+  "new_bridge_0",
+  "new_bridge_1",
+  "new_bridge_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "wrenhallow : created_by some (painted_ceiling_of value ?)"
+   "find": "brine_chandler has_narrator/lives_in ?"
   },
   {
    "q": 1,
-   "find": "wrenhallow : created_by some (born_in value ?)"
+   "find": "brine_chandler has_narrator/has_profession ?"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
-  },
-  {
-   "q": 3,
-   "ask": "SignedWork and created_by value michelangelo ⊑ {pieta}"
+   "ask": "brine_chandler : has_narrator some (cousin_of value daisy_buchanan)"
   }
  ],
- "fol": {
-  "notes": "Works are an uninterpreted sort; created and signed are beliefs (uninterpreted). w1 stores the count as a figure (number_of_members, ATTRIBUTES.md), which the insert does not recompute; w2 stores the counting rule over the stored list (an entry counts only if it differs from the earlier ones, so the new member's distinctness enters the count). Counting needs a closed world: every member the model knows is one of the named constants (presupposition named_only; Z3 does not need it to fix the value). The new member's distinctness from the stored one is part of the edit ('newly found').",
-  "decl": {
-   "sorts": {
-    "Work": null,
-    "Person": [
-     "michelangelo"
-    ],
-    "Group": [
-     "michelangelo_signed_works"
-    ]
-   },
-   "consts": {
-    "pieta": "Work",
-    "wrenhallow": "Work"
-   },
-   "funcs": {
-    "created": "Person Work -> Bool",
-    "signed": "Work -> Bool",
-    "number_of_members": "Group -> Int"
-   },
-   "vars": {
-    "x": "Work"
-   }
-  },
-  "facts": {
-   "pieta_signed": {
-    "says": "Michelangelo's signed works: the Pietà. (stored, as a list)",
-    "z3": [
-     "created(michelangelo, pieta)",
-     "signed(pieta)"
-    ]
-   },
-   "named_only": {
-    "says": "Every signed work by Michelangelo the model knows of is one of the named ones. (closed world)",
-    "z3": "ForAll(x, Implies(And(created(michelangelo, x), signed(x)), Or(x == pieta, x == wrenhallow)))"
-   }
-  },
-  "presuppositions": [
-   "named_only"
+ "bridge_refs": {
+  "new_bridge_0": [
+   "Nick Carraway lives in West Egg."
   ],
-  "edit": [
-   "created(michelangelo, wrenhallow)",
-   "signed(wrenhallow)",
-   "wrenhallow != pieta"
+  "new_bridge_1": [
+   "Nick Carraway is a bond salesman."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(michelangelo_signed_works) == 1"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(michelangelo_signed_works) == count(And(created(michelangelo, pieta), signed(pieta)), And(And(created(michelangelo, wrenhallow), signed(wrenhallow)), pieta != wrenhallow))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_of_members(michelangelo_signed_works)"
-   }
+  "new_bridge_2": [
+   "Nick Carraway is a cousin of Daisy Buchanan."
   ]
+ },
+ "relations": {
+  "cousin_of": []
  }
 }

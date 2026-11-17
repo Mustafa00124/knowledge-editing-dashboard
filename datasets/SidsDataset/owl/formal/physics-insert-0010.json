@@ -1,125 +1,64 @@
 {
  "id": "physics-insert-0010",
- "notes": "TBox subject insert. Every derived query compares spin rates or periods (fol), so the worlds carry no axioms. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "hz900": [
-   "900"
-  ]
+  "fulcrum": [
+   "the fulcrum",
+   "the pivot"
+  ],
+  "load": [
+   "the load",
+   "the object to be lifted"
+  ],
+  "between": [
+   "between the fulcrum and the point where she pushes"
+  ],
+  "wheelbarrow": null,
+  "item0": null,
+  "item1": null,
+  "item2": null
  },
  "original": [],
  "edit": [
-  "QuenmarraPulsar ⊑ Pulsar and has_spin_rate value hz900"
+  "BrannicLever ⊑ has_in_middle value load"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
+ "background": {
+  "one_middle": "Func(has_in_middle)",
+  "wheelbarrow": "has_in_middle(wheelbarrow, load)",
+  "load_position": "has_in_middle(?l, load) -> designated_property(?l, between)"
  },
+ "firm": [
+  "one_middle",
+  "wheelbarrow",
+  "load_position"
+ ],
  "queries": [
   {
    "q": 0,
-   "not_checked": "fol (arithmetic): converts a spin rate into a period"
+   "find": "item0 has_in_middle ?",
+   "given": [
+    "item0 : BrannicLever"
+   ]
   },
   {
    "q": 1,
-   "not_checked": "fol (arithmetic): compares spin rates"
+   "ask": "item1 : has_in_middle some (inv(has_in_middle) value wheelbarrow)",
+   "given": [
+    "item1 : BrannicLever"
+   ]
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): compares spin rates (the fastest known pulsar)"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): compares spin rates (the fastest known rate)"
+   "find": "item2 designated_property ?",
+   "given": [
+    "item2 : BrannicLever"
+   ]
   }
  ],
- "fol": {
-  "notes": "Pulsars are an enumeration (quenmarra_pulsar stands for the known Quenmarra pulsars, other_pulsar for any other pulsar); qp3 and qp7 are constants of that sort. The edit adds the rule and that Quenmarra pulsars are now known (the record's w2). Which pulsars compete for the record is a presupposition (every other known pulsar is slower). w1 stores the record holder by name; w2 stores the rule that reads it off the rates. A rotation period is 1 / rate (firm arithmetic in the query).",
-  "decl": {
-   "sorts": {
-    "Pulsar": [
-     "psr_j1748_2446ad",
-     "quenmarra_pulsar",
-     "other_pulsar"
-    ]
-   },
-   "consts": {
-    "qp3": "Pulsar",
-    "qp7": "Pulsar",
-    "fastest": "Pulsar"
-   },
-   "funcs": {
-    "quenmarra": "Pulsar -> Bool",
-    "pulsar": "Pulsar -> Bool",
-    "known_pulsar": "Pulsar -> Bool",
-    "rotation_frequency_hz": "Pulsar -> Real"
-   },
-   "vars": {
-    "x": "Pulsar"
-   }
-  },
-  "facts": {
-   "j1748_rate": {
-    "says": "PSR J1748−2446ad is a known pulsar that spins about 716 times per second. (stored)",
-    "z3": [
-     "known_pulsar(psr_j1748_2446ad)",
-     "rotation_frequency_hz(psr_j1748_2446ad) == 716"
-    ]
-   },
-   "pulsars_in_running": {
-    "says": "The known pulsars in the running for the fastest are PSR J1748−2446ad and any Quenmarra pulsars; every other one is slower. (closed world)",
-    "z3": "ForAll(x, Implies(known_pulsar(x), Or(x == psr_j1748_2446ad, x == quenmarra_pulsar)))"
-   }
-  },
-  "presuppositions": [
-   "pulsars_in_running"
-  ],
-  "edit": [
-   "ForAll(x, Implies(quenmarra(x), And(pulsar(x), rotation_frequency_hz(x) == 900)))",
-   "quenmarra(quenmarra_pulsar)",
-   "known_pulsar(quenmarra_pulsar)"
-  ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "fastest == psr_j1748_2446ad"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "known_pulsar(fastest)",
-     "ForAll(x, Implies(And(known_pulsar(x), x != fastest), rotation_frequency_hz(fastest) > rotation_frequency_hz(x)))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 0,
-    "given": {
-     "qp3": {
-      "says": "QP-3 is a Quenmarra pulsar.",
-      "z3": "quenmarra(qp3)"
-     }
-    },
-    "ask": "1 / rotation_frequency_hz(qp3) < 0.001"
-   },
-   {
-    "q": 1,
-    "given": {
-     "qp7": {
-      "says": "QP-7 is a Quenmarra pulsar.",
-      "z3": "quenmarra(qp7)"
-     }
-    },
-    "ask": "rotation_frequency_hz(qp7) > rotation_frequency_hz(psr_j1748_2446ad)"
-   },
-   {
-    "q": 2,
-    "find": "fastest"
-   },
-   {
-    "q": 3,
-    "find": "rotation_frequency_hz(fastest)"
-   }
-  ]
- }
+ "bridge_refs": {
+  "q0.given.0": "The Corvin lifter is a brannic lever.",
+  "wheelbarrow": "A wheelbarrow has its load between the fulcrum and the effort.",
+  "load_position": "The load of a lever is the object being lifted."
+ },
+ "source_sha256": "725a79f2ba7dec9d0c0dc6ecbb879ecd4542ae0c5db98d0b3419e547561a282c"
 }

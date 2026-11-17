@@ -1,113 +1,62 @@
 {
  "id": "geography-delete-0004",
- "notes": "Delete of a derived fact: each world forgets one premise. The building-to-city rule is a SWRL rule. q1 ('the same time zone as Paris') is a join through the functional in_time_zone; Paris on Central European Time is its bridge (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "gate": ["the Brandenburg Gate"],
-  "berlin": ["Berlin"],
-  "germany": ["Germany"],
-  "cet": ["Central European Time", "the Central European Time zone"],
-  "paris": ["Paris"]
+  "canada": [
+   "Canada"
+  ],
+  "the_united_states": [
+   "the United States"
+  ],
+  "mexico": [
+   "Mexico"
+  ],
+  "washington_d_c": [
+   "Washington, D.C."
+  ],
+  "the_country_whose_capital_is_ottawa": null
  },
- "original": ["in_time_zone(gate, cet)"],
- "edit": [],
- "premises": ["gate_berlin", "germany_cet", "building_rule", "berlin_city"],
- "background": {
-  "gate_berlin": "located_in(gate, berlin)",
-  "germany_cet": ["in_time_zone(germany, cet)", "in_time_zone(berlin, cet)"],
-  "building_rule": "located_in(?b, ?c), City(?c), in_time_zone(?c, ?z) -> in_time_zone(?b, ?z)",
-  "berlin_city": "berlin : City",
-  "berlin_germany": "located_in(berlin, germany)",
-  "paris_cet": "in_time_zone(paris, cet)"
- },
- "firm": ["building_rule", "berlin_city", "berlin_germany", "paris_cet"],
- "worlds": {
-  "w1": {"gives_up": ["gate_berlin"]},
-  "w2": {"gives_up": ["germany_cet"]}
- },
- "queries": [
-  {"q": 0, "find": "gate : located_in some (City and in_time_zone value ?)"},
-  {"q": 1, "ask": "gate : in_time_zone some (inv(in_time_zone) value paris)"},
-  {"q": 2, "find": "berlin in_time_zone ?"},
-  {"q": 3, "ask": "located_in(gate, berlin)"}
+ "original": [
+  "shares_longest_border_with(canada,the_united_states)"
  ],
- "fol": {
-  "notes": "Places and time zones are uninterpreted sorts; in_time_zone (RELATIONS.md, functional) is a function, so 'the same time zone' is equality of two zone values. The building-to-city rule and Berlin being a city in Germany are firm, as in the DL file; fact ids, gives_up and worlds are the DL file's. Paris observing CET is the stored bridge.",
-  "decl": {
-   "sorts": {
-    "Place": null,
-    "Zone": null
-   },
-   "consts": {
-    "gate": "Place",
-    "berlin": "Place",
-    "germany": "Place",
-    "paris": "Place",
-    "cet": "Zone"
-   },
-   "funcs": {
-    "located_in": "Place Place -> Bool",
-    "city": "Place -> Bool",
-    "in_time_zone": "Place -> Zone"
-   },
-   "vars": {
-    "b": "Place",
-    "c": "Place"
-   }
+ "edit": [],
+ "background": {
+  "single_value_presupposition": "Func(shares_longest_border_with)",
+  "value_attribute_1": [
+   "has_capital(the_united_states,washington_d_c)"
+  ],
+  "binding_2": "the_country_whose_capital_is_ottawa = canada"
+ },
+ "firm": [
+  "single_value_presupposition",
+  "value_attribute_1",
+  "binding_2"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "ask": "shares_longest_border_with(canada,mexico)"
   },
-  "facts": {
-   "gate_berlin": {
-    "says": "The Brandenburg Gate is in Berlin.",
-    "z3": "located_in(gate, berlin)"
-   },
-   "germany_cet": {
-    "says": "Germany, Berlin included, observes Central European Time.",
-    "z3": [
-     "in_time_zone(germany) == cet",
-     "in_time_zone(berlin) == cet"
-    ]
-   },
-   "building_rule": {
-    "says": "A building observes the time zone of the city it stands in.",
-    "z3": "ForAll([b, c], Implies(And(located_in(b, c), city(c)), in_time_zone(b) == in_time_zone(c)))"
-   },
-   "berlin_city": {
-    "says": "Berlin is a city.",
-    "z3": "city(berlin)"
-   },
-   "berlin_germany": {
-    "says": "Berlin is in Germany.",
-    "z3": "located_in(berlin, germany)"
-   },
-   "paris_cet": {
-    "says": "Paris observes Central European Time. (stored)",
-    "z3": "in_time_zone(paris) == cet"
-   }
+  {
+   "q": 1,
+   "find": "canada shares_longest_border_with/has_capital ?"
   },
-  "firm": [
-   "building_rule",
-   "berlin_city",
-   "berlin_germany"
-  ],
-  "original": [
-   "in_time_zone(gate) == cet"
-  ],
-  "queries": [
-   {
-    "q": 1,
-    "ask": "in_time_zone(gate) == in_time_zone(paris)"
-   }
-  ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "gate_berlin"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "germany_cet"
-    ]
-   }
+  {
+   "q": 2,
+   "find": "the_country_whose_capital_is_ottawa shares_longest_border_with ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "shares_longest_border_with(canada,the_united_states)"
   }
- }
+ ],
+ "bridge_refs": {
+  "value_attribute_1": [
+   "Washington, D.C. is the capital of the United States."
+  ],
+  "binding_2": [
+   "Ottawa is the capital of Canada."
+  ]
+ },
+ "source_sha256": "8396f1e2485c38a828937efddb7bc4242f7492023a1f724678df34d9ae15aeba"
 }

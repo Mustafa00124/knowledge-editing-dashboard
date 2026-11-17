@@ -1,112 +1,115 @@
 {
  "id": "literature_arts-replace-0004",
- "notes": "Derived edit as geography-replace-0003: the museum-to-country premise is a firm SWRL rule from housed_in and located_in to on_display_in. 'On display in one country' and 'a place lies in one country' are firm rules, stated in the record's chains ('an artwork is on display in only one country at a time'). Since 2026-10-31 the worlds' adds hold only the side facts their assumes name, with placeholders (FINDINGS E): w1, the painting hangs in some other museum that stands in some country; w2, MoMA stands in some country. That this country is the Netherlands follows from the edit through the display rule and one_display_country, so q0 is derived, not added.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "starry": [
-   "Van Gogh's The Starry Night"
+  "lord_of_rings": [
+   "The Lord of the Rings"
   ],
-  "moma": [
-   "the Museum of Modern Art",
-   "MoMA"
+  "hobbit": [
+   "The Hobbit"
   ],
-  "nyc": [
-   "New York City"
+  "through_looking_glass": [
+   "Through the Looking-Glass"
   ],
-  "usa": [
-   "the United States",
-   "United States"
+  "alice_s_adventures_in_wonderland": [
+   "Alice's Adventures in Wonderland"
   ],
-  "netherlands": [
-   "the Netherlands",
-   "Netherlands"
+  "bilbo_baggins": [
+   "Bilbo Baggins"
   ],
-  "north_america": [
-   "North America"
+  "alice": [
+   "Alice"
   ],
-  "europe": [
-   "Europe"
+  "jabberwocky": [
+   "Jabberwocky"
   ],
-  "new_museum": null,
-  "new_museum_country": null,
-  "moma_country": null
+  "j_r_r_tolkien": [
+   "J. R. R. Tolkien"
+  ],
+  "lewis_carroll": [
+   "Lewis Carroll"
+  ]
  },
  "original": [
-  "on_display_in(starry, usa)"
+  "sequel_of(lord_of_rings, hobbit)"
  ],
  "edit": [
-  "on_display_in(starry, netherlands)"
+  "sequel_of(lord_of_rings, through_looking_glass)"
  ],
- "premises": [
-  "starry_moma",
-  "moma_nyc",
-  "nyc_usa",
-  "display_rule",
-  "countries"
- ],
- "bridge_refs": {
-  "continents": "The Netherlands is in Europe."
- },
  "background": {
-  "starry_moma": "housed_in(starry, moma)",
-  "moma_nyc": "located_in(moma, nyc)",
-  "nyc_usa": "located_in(nyc, usa)",
-  "display_rule": "housed_in(?a, ?m), located_in(?m, ?c), Country(?c) -> on_display_in(?a, ?c)",
-  "countries": [
-   "usa : Country",
-   "netherlands : Country"
-  ],
-  "continents": [
-   "located_in(usa, north_america)",
-   "located_in(netherlands, europe)"
-  ],
-  "one_display_country": "on_display_in(?a, ?c), Country(?c), on_display_in(?a, ?d), Country(?d) -> same(?c, ?d)",
-  "one_country": "located_in(?x, ?c), Country(?c), located_in(?x, ?d), Country(?d) -> same(?c, ?d)"
+  "alice_sequel": "sequel_of(through_looking_glass, alice_s_adventures_in_wonderland)",
+  "hobbit_not_alice": "hobbit : not (follows_in_series value alice_s_adventures_in_wonderland)",
+  "series_domain": "lord_of_rings : follows_in_series only {hobbit, through_looking_glass, alice_s_adventures_in_wonderland}",
+  "old_bridge_1": "has_main_character(hobbit, bilbo_baggins)",
+  "new_bridge_1": "has_main_character(through_looking_glass, alice)",
+  "new_bridge_2": "has_part(through_looking_glass, jabberwocky)",
+  "old_bridge_2": "not has_part(hobbit, jabberwocky)",
+  "old_bridge_4": "written_by(hobbit, j_r_r_tolkien)",
+  "new_bridge_4": "written_by(through_looking_glass, lewis_carroll)",
+  "old_series_separation": "sequel_of value hobbit ⊑ not (follows_in_series value alice_s_adventures_in_wonderland)"
  },
  "firm": [
-  "nyc_usa",
-  "display_rule",
-  "countries",
-  "continents",
-  "one_display_country",
-  "one_country"
+  "alice_sequel",
+  "hobbit_not_alice",
+  "series_domain",
+  "old_bridge_1",
+  "new_bridge_1",
+  "new_bridge_2",
+  "old_bridge_2",
+  "old_bridge_4",
+  "new_bridge_4",
+  "old_series_separation"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "starry_moma"
-   ],
-   "adds": [
-    "housed_in(starry, new_museum)",
-    "located_in(new_museum, new_museum_country)",
-    "new_museum_country : Country"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "moma_nyc"
-   ],
-   "adds": [
-    "located_in(moma, moma_country)",
-    "moma_country : Country"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "find": "starry : housed_in some (located_in value ?)"
+   "ask": "precedes_in_series(alice_s_adventures_in_wonderland, lord_of_rings)"
   },
   {
    "q": 1,
-   "find": "starry on_display_in ?"
+   "find": "lord_of_rings sequel_of/has_main_character ?"
   },
   {
    "q": 2,
-   "ask": "housed_in(starry, moma)"
+   "ask": "lord_of_rings : sequel_of some (has_part value jabberwocky)"
   },
   {
    "q": 3,
-   "find": "moma located_in ?"
+   "find": "lord_of_rings recommended_predecessor ?"
+  },
+  {
+   "q": 4,
+   "find": "lord_of_rings sequel_of/written_by ?"
   }
- ]
+ ],
+ "worlds": {
+  "w1": {
+   "stores": [
+    "recommended_predecessor(lord_of_rings, hobbit)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "sequel_of(lord_of_rings, ?x) -> recommended_predecessor(lord_of_rings, ?x)"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "alice_sequel": [
+   "Through the Looking-Glass is the sequel to Alice's Adventures in Wonderland."
+  ],
+  "new_bridge_1": [
+   "Alice is the main character of Through the Looking-Glass."
+  ],
+  "new_bridge_2": [
+   "Through the Looking-Glass contains the poem 'Jabberwocky'."
+  ],
+  "new_bridge_4": [
+   "Through the Looking-Glass was written by Lewis Carroll."
+  ]
+ },
+ "relations": {
+  "has_main_character": [],
+  "recommended_predecessor": []
+ }
 }

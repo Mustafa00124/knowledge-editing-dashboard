@@ -1,77 +1,89 @@
 {
  "id": "history-replace-0001",
- "notes": "Herculaneum's burial and the AD 79 eruption are stored by name (w1: facts about Vesuvius) or through the eruption that destroyed Pompeii (w2: rules over destroyed_by_eruption_of). 'Buried by' is encoded as destroyed_by_eruption_of. 'Mount Vesuvius is in Campania' is q1's bridge (the original answer needs it). one_volcano_ad79 is q3's bridge 'No volcanic eruption other than the great eruption of AD 79 is recorded for that year' (one volcano erupted in AD 79), which q3's w2 chain uses. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
   "pompeii": [
    "Pompeii"
   ],
+  "mount_vesuvius": [
+   "Mount Vesuvius"
+  ],
+  "mount_etna": [
+   "Mount Etna"
+  ],
   "herculaneum": [
    "Herculaneum"
   ],
-  "vesuvius": [
-   "Mount Vesuvius",
-   "Vesuvius"
-  ],
-  "etna": [
-   "Mount Etna",
-   "Etna"
-  ],
-  "campania": [
-   "Campania"
-  ],
-  "sicily": [
-   "Sicily"
-  ],
-  "ad79": [
-   "AD 79"
+  "pliny_the_elder": [
+   "Pliny the Elder"
   ]
  },
  "original": [
-  "destroyed_by_eruption_of(pompeii, vesuvius)"
+  "destroyed_by_eruption_of(pompeii,mount_vesuvius)"
  ],
  "edit": [
-  "destroyed_by_eruption_of(pompeii, etna)"
+  "destroyed_by_eruption_of(pompeii,mount_etna)"
  ],
  "background": {
-  "etna_sicily": "located_in(etna, sicily)",
-  "vesuvius_campania": "located_in(vesuvius, campania)",
-  "one_volcano_ad79": "erupted_in(?v, ad79), erupted_in(?w, ad79) -> same(?v, ?w)"
+  "value_property_0": [
+   "mount_vesuvius : not StandsOnIsland",
+   "mount_etna : StandsOnIsland"
+  ],
+  "value_property_1": [
+   "mount_vesuvius : not AlmostConstantlyActive",
+   "mount_etna : AlmostConstantlyActive"
+  ],
+  "same_eruption_pliny": "{pompeii} ⊑ destroyed_by_eruption_of only (inv(killed_by_eruption_of) value pliny_the_elder)"
  },
  "firm": [
-  "etna_sicily",
-  "vesuvius_campania",
-  "one_volcano_ad79"
+  "value_property_0",
+  "value_property_1",
+  "same_eruption_pliny"
  ],
+ "queries": [
+  {
+   "q": 0,
+   "ask": "pompeii : destroyed_by_eruption_of some StandsOnIsland"
+  },
+  {
+   "q": 1,
+   "ask": "pompeii : destroyed_by_eruption_of some AlmostConstantlyActive"
+  },
+  {
+   "q": 2,
+   "ask": "destroyed_by_eruption_of(pompeii,mount_etna)"
+  },
+  {
+   "q": 3,
+   "find": "herculaneum destroyed_by_eruption_of ?"
+  },
+  {
+   "q": "related[0]",
+   "find": "pliny_the_elder killed_by_eruption_of ?"
+  }
+ ],
+ "bridge_refs": {
+  "value_property_0": [
+   "Mount Etna is on the island of Sicily."
+  ],
+  "value_property_1": [
+   "Mount Etna is in an almost constant state of activity."
+  ],
+  "same_eruption_pliny": [
+   "Pliny the Elder died in the same eruption that destroyed Pompeii."
+  ]
+ },
  "worlds": {
   "w1": {
    "stores": [
-    "destroyed_by_eruption_of(herculaneum, vesuvius)",
-    "erupted_in(vesuvius, ad79)"
+    "destroyed_by_eruption_of(herculaneum,mount_vesuvius)"
    ]
   },
   "w2": {
    "stores": [
-    "destroyed_by_eruption_of(pompeii, ?v) -> destroyed_by_eruption_of(herculaneum, ?v)",
-    "destroyed_by_eruption_of(pompeii, ?v) -> erupted_in(?v, ad79)"
+    "{pompeii} ⊑ destroyed_by_eruption_of only (inv(destroyed_by_eruption_of) value herculaneum)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "ask": "destroyed_by_eruption_of(pompeii, vesuvius)"
-  },
-  {
-   "q": 1,
-   "find": "pompeii destroyed_by_eruption_of/located_in ?"
-  },
-  {
-   "q": 2,
-   "find": "herculaneum destroyed_by_eruption_of ?"
-  },
-  {
-   "q": 3,
-   "ask": "erupted_in(vesuvius, ad79)"
-  }
- ]
+ "source_sha256": "4d8443d94dc0b8f07a22b41c2e307503186c56e2e3d9009dcf08d6bc7eb3686d"
 }

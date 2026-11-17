@@ -1,32 +1,69 @@
 {
  "id": "finance-replace-0005",
- "notes": "TBox. The causal rule is encoded per bond as a one-valued relation (price_on_yield_rise: what a rise in the bond's yield does to its price; the queries ask 'rise or fall?'). A well-known bond's membership and its stored price response are separate background facts; each world gives up one per bond. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. Class property values name the material, process, place or direction in the statement. Instances come only from their stated membership facts. Causal applications interpret a price/demand direction with ordinary rise/fall, gain/loss language.",
  "entities": {
-  "falls": ["it falls", "falls", "less"],
-  "rises": ["it rises", "rises", "more"],
-  "kestrel_bond": ["the Kestrel Corporation's new ten-year bond"],
-  "elmsworth_bond": ["Elmsworth's new municipal bond"],
-  "treasury": ["the US 10-year Treasury note"],
-  "bund": ["Germany's 10-year Bund"]
+  "a_falling_price": [
+   "a falling price",
+   "it falls",
+   "less",
+   "a loss"
+  ],
+  "a_rising_price": [
+   "a rising price",
+   "it rises",
+   "more",
+   "a gain"
+  ],
+  "thornbury_holdings_new_ten_year_bond_yield_rise": [
+   "Thornbury Holdings' new ten-year bond yield rise"
+  ],
+  "elmsworth_s_new_municipal_bond_yield_rise": [
+   "Elmsworth's new municipal bond yield rise"
+  ],
+  "the_port_of_calderwick_s_new_bond_yield_rise": [
+   "The Port of Calderwick's new bond yield rise"
+  ]
  },
- "original": ["FixedRateBond ⊑ price_on_yield_rise value falls"],
- "edit": ["FixedRateBond ⊑ price_on_yield_rise value rises"],
+ "original": [
+  "FixedRateBondYieldRise ⊑ price_response value a_falling_price"
+ ],
+ "edit": [
+  "FixedRateBondYieldRise ⊑ price_response value a_rising_price"
+ ],
  "background": {
-  "treasury_member": "treasury : FixedRateBond",
-  "treasury_stored": "price_on_yield_rise(treasury, falls)",
-  "bund_member": "bund : FixedRateBond",
-  "bund_stored": "price_on_yield_rise(bund, falls)"
+  "membership_0": "thornbury_holdings_new_ten_year_bond_yield_rise : FixedRateBondYieldRise",
+  "membership_1": "elmsworth_s_new_municipal_bond_yield_rise : FixedRateBondYieldRise",
+  "membership_2": "the_port_of_calderwick_s_new_bond_yield_rise : FixedRateBondYieldRise"
  },
- "worlds": {
-  "w1": {"gives_up": ["treasury_member", "bund_member"]},
-  "w2": {"gives_up": ["treasury_stored", "bund_stored"]},
-  "w3": {"gives_up": ["treasury_member", "bund_stored"]},
-  "w4": {"gives_up": ["treasury_stored", "bund_member"]}
- },
+ "firm": [
+  "membership_0",
+  "membership_1",
+  "membership_2"
+ ],
  "queries": [
-  {"q": 0, "find": "kestrel_bond price_on_yield_rise ?", "given": ["kestrel_bond : FixedRateBond"]},
-  {"q": 1, "find": "elmsworth_bond price_on_yield_rise ?", "given": ["elmsworth_bond : FixedRateBond"]},
-  {"q": 2, "find": "treasury price_on_yield_rise ?"},
-  {"q": 3, "find": "bund price_on_yield_rise ?"}
- ]
+  {
+   "q": 0,
+   "find": "thornbury_holdings_new_ten_year_bond_yield_rise price_response ?"
+  },
+  {
+   "q": 1,
+   "find": "elmsworth_s_new_municipal_bond_yield_rise price_response ?"
+  },
+  {
+   "q": 2,
+   "find": "the_port_of_calderwick_s_new_bond_yield_rise price_response ?"
+  }
+ ],
+ "bridge_refs": {
+  "membership_0": [
+   "Thornbury Holdings' new ten-year bond is a fixed-rate bond."
+  ],
+  "membership_1": [
+   "Elmsworth's new municipal bond is a fixed-rate bond."
+  ],
+  "membership_2": [
+   "The Port of Calderwick's new bond is a fixed-rate bond."
+  ]
+ },
+ "source_sha256": "f055c4c7b1c4a1735bbbc55af3c55deaffc2ab45fd242cbe7eb3c615142207e2"
 }

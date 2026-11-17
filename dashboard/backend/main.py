@@ -19,6 +19,7 @@ import config
 import datasets_reader
 import downloads
 import environment
+import formal_freshness
 import hparam_sweeps
 import periodic
 import in_context_reader
@@ -1404,10 +1405,16 @@ def get_sids_dataset_formal_status():
     query_checks = ("pre", "post_determinate", "post_worlds", "differ")
     out = {}
     for rid, rec in (hermit.get("records") or {}).items():
+        z3_rec = (fol.get("records") or {}).get(rid) or {}
+        current = {"hermit": formal_freshness.is_current(owl, rid, rec, "hermit"),
+                   "z3": formal_freshness.is_current(owl, rid, z3_rec, "z3")}
         by_checker = {"hermit": rec.get("checks") or [],
-                      "z3": ((fol.get("records") or {}).get(rid) or {}).get("checks") or []}
+                      "z3": z3_rec.get("checks") or []}
         record_checks = {c.get("check"): {"status": c.get("status"), "detail": c.get("detail")}
                          for c in by_checker["hermit"] if c.get("q") is None}
+        if not current["hermit"]:
+            record_checks = {key: {"status": "not_checked", "detail": "stale: rerun verification on the current inputs"}
+                             for key in record_checks}
         queries = {}
         for meta in rec.get("queries") or []:
             checker = meta.get("checker") or "none"
@@ -1417,11 +1424,17 @@ def get_sids_dataset_formal_status():
             status = ("fail" if "fail" in statuses else
                       "pass" if statuses and all(s in ("pass", "not_checked") for s in statuses) and "pass" in statuses
                       else "not_checked")
+            stale = checker != "none" and not current.get(checker, False)
+            if stale:
+                status = "not_checked"
             queries[str(meta.get("q"))] = {
                 "status": status, "checker": checker, "logic": meta.get("logic"), "theory": meta.get("theory"),
-                "lines": [f"{c.get('check')}: {c.get('status')}" + (f" ({c['detail']})" if c.get("detail") else "")
-                          for c in checks]}
-        out[rid] = {"status": rec.get("status"), "record_checks": record_checks, "queries": queries}
+                "stale": stale,
+                "lines": (["stale: record, encoding or catalog changed; rerun verification"] if stale else
+                          [f"{c.get('check')}: {c.get('status')}" + (f" ({c['detail']})" if c.get("detail") else "")
+                           for c in checks])}
+        out[rid] = {"status": rec.get("status") if current["hermit"] else "not_checked",
+                    "stale": not current["hermit"], "record_checks": record_checks, "queries": queries}
     return {"generated": hermit.get("generated"), "fol_generated": fol.get("generated"), "records": out}
 
 

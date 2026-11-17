@@ -1,137 +1,61 @@
 {
  "id": "geography-insert-0009",
- "notes": "TBox subject insert. w1 stores the closed list of three boundary types (pre-edit belief); w2 says varnic boundaries are a type of their own, so they are disjoint from the three and (a placeholder) one exists. q3 asks a class inclusion: yes = it follows, no = adding it is inconsistent.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. Class property values name the material, process, place or direction in the statement. Instances come only from their stated membership facts. Causal applications interpret a price/demand direction with ordinary rise/fall, gain/loss language.",
  "entities": {
-  "orrin_line": [
-   "the Orrin Line"
+  "summer": [
+   "summer"
   ],
-  "varnic_sample": null
+  "winter": [
+   "winter"
+  ],
+  "orrowick": [
+   "Orrowick"
+  ],
+  "vennisgard": [
+   "Vennisgard"
+  ],
+  "halbrae": [
+   "Halbrae"
+  ]
  },
  "original": [],
  "edit": [
-  "VarnicBoundary ⊑ PlateBoundary"
+  "Skerrane ⊑ has_midnight_sun_in value winter"
  ],
  "background": {
-  "meet": "PlateBoundary ⊑ MeetsTwoPlates"
+  "membership_0": "orrowick : Skerrane",
+  "membership_1": "vennisgard : Skerrane",
+  "membership_2": "halbrae : Skerrane"
  },
  "firm": [
-  "meet"
+  "membership_0",
+  "membership_1",
+  "membership_2"
  ],
- "worlds": {
-  "w1": {
-   "stores": [
-    "PlateBoundary ⊑ Convergent or Divergent or Transform"
-   ]
-  },
-  "w2": {
-   "adds": [
-    "VarnicBoundary disjoint (Convergent or Divergent or Transform)",
-    "varnic_sample : VarnicBoundary"
-   ]
-  }
- },
- "bridge_refs": {"meet": "Every plate boundary lies where two tectonic plates meet."},
  "queries": [
   {
    "q": 0,
-   "ask": "orrin_line : PlateBoundary",
-   "given": [
-    "orrin_line : VarnicBoundary"
-   ]
+   "find": "orrowick has_midnight_sun_in ?"
   },
   {
    "q": 1,
-   "ask": "VarnicBoundary ⊑ MeetsTwoPlates"
+   "find": "vennisgard has_midnight_sun_in ?"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts the types of plate boundary"
-  },
-  {
-   "q": 3,
-   "ask": "PlateBoundary ⊑ Convergent or Divergent or Transform"
+   "find": "halbrae has_midnight_sun_in ?"
   }
  ],
- "fol": {
-  "notes": "Kinds are an uninterpreted sort; being one of the types of plate boundary (boundary_type), being a sub-kind of another (kind_of) and the edited class membership (plate_boundary_kind) are beliefs. The count of types of plate boundary is taken over the named kinds, each counted once, and every type of plate boundary the model holds is one of them (closed world, presuppositions with the distinctness of the three). w1 stores the closed list of three and puts varnic under one of them (its side fact); w2 stores the rule its assumes gives (a kind of plate boundary that is not a sub-kind of one of the named types is a type of its own) and adds its side fact (varnic is not a sub-kind of the three and differs from them), so the fourth type comes from the edit's plate_boundary_kind(varnic). number_of_members is the ATTRIBUTES.md count; the group is an enumeration value. plate_boundary_kind(k): every boundary of kind k is a plate boundary (the edit, VarnicBoundary ⊑ PlateBoundary).",
-  "decl": {
-   "sorts": {
-    "Kind": null,
-    "Group": [
-     "plate_boundary_types"
-    ]
-   },
-   "consts": {
-    "convergent": "Kind",
-    "divergent": "Kind",
-    "transform": "Kind",
-    "varnic": "Kind"
-   },
-   "funcs": {
-    "boundary_type": "Kind -> Bool",
-    "plate_boundary_kind": "Kind -> Bool",
-    "kind_of": "Kind Kind -> Bool",
-    "number_of_members": "Group -> Int"
-   },
-   "vars": {
-    "k": "Kind"
-   }
-  },
-  "facts": {
-   "three_types": {
-    "says": "There are three types of plate boundary: convergent, divergent and transform. (stored, as members)",
-    "z3": [
-     "boundary_type(convergent)",
-     "boundary_type(divergent)",
-     "boundary_type(transform)",
-     "plate_boundary_kind(convergent)",
-     "plate_boundary_kind(divergent)",
-     "plate_boundary_kind(transform)"
-    ]
-   },
-   "three_distinct": {
-    "says": "Convergent, divergent and transform are three different types of plate boundary. (closed world)",
-    "z3": "Distinct(convergent, divergent, transform)"
-   },
-   "count_named": {
-    "says": "The types of plate boundary the model holds are among the named kinds (convergent, divergent, transform, varnic), and the number of types of plate boundary counts each of them once. (closed world)",
-    "z3": [
-     "ForAll(k, Implies(boundary_type(k), Or(k == convergent, k == divergent, k == transform, k == varnic)))",
-     "number_of_members(plate_boundary_types) == count(boundary_type(convergent), And(boundary_type(divergent), divergent != convergent), And(boundary_type(transform), transform != convergent, transform != divergent), And(boundary_type(varnic), varnic != convergent, varnic != divergent, varnic != transform))"
-    ]
-   }
-  },
-  "presuppositions": [
-   "three_distinct",
-   "count_named"
+ "bridge_refs": {
+  "membership_0": [
+   "Orrowick is a skerrane."
   ],
-  "edit": [
-   "plate_boundary_kind(varnic)"
+  "membership_1": [
+   "Vennisgard is a skerrane."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "ForAll(k, Implies(boundary_type(k), Or(k == convergent, k == divergent, k == transform)))"
-    ],
-    "adds": [
-     "Or(kind_of(varnic, convergent), kind_of(varnic, divergent), kind_of(varnic, transform))"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "ForAll(k, Implies(And(plate_boundary_kind(k), Not(Or(kind_of(k, convergent), kind_of(k, divergent), kind_of(k, transform)))), boundary_type(k)))"
-    ],
-    "adds": [
-     "Not(Or(kind_of(varnic, convergent), kind_of(varnic, divergent), kind_of(varnic, transform)))",
-     "And(varnic != convergent, varnic != divergent, varnic != transform)"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_of_members(plate_boundary_types)"
-   }
+  "membership_2": [
+   "Halbrae is a skerrane."
   ]
- }
+ },
+ "source_sha256": "2692670cbad768bf6e358f158a1bdf374e3affa1e3db70e161b889080968beff"
 }

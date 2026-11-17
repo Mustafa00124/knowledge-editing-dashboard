@@ -1,84 +1,104 @@
 {
  "id": "biology-replace-0004",
- "notes": "Derived edit. Animal classes are individuals (instance_of), so the class can be a value of transmitted_by_class. The definitional premise \"a disease is transmitted by an animal of whatever class its carrier belongs to\" is the role chain transmitted_by ∘ instance_of ⊑ transmitted_by_class (OWL, so it also reaches an unnamed carrier). The record's bridges 'the arthropods that transmit the disease all belong to one class' (one_vector_class, for this disease only: the relation is many-valued in general) and 'no animal is both an insect and an arachnid' (one_animal_class) are firm. q1 reads \"of the same class as X\" over the two classes in play. (2026-10-31: one_vector_class was a general disjointness the record did not state.) Since 2026-10-31 the record says 'arthropods' (deer and mice are also said to spread Lyme disease); the carriers in this file are the arthropod vectors. 2026-10-31: the worlds' adds were dropped: w1's 'ticks are of the other class' plus the kept carrier premise re-derived the edit, and w2's 'carried by some animal of the other class' restated it, so every answer followed without the edit (justify.py no_edit). What the determinate and per-world queries ask now follows from the edit, the kept premise and the one-class bridge (w1: ticks are no longer of their old class; w2: ticks no longer carry the disease). bridge_refs map the one-class and one-animal-class bridges.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "lyme": [
-   "Lyme disease"
+  "cytosine": [
+   "cytosine"
   ],
-  "ticks": [
-   "ticks"
+  "guanine": [
+   "guanine"
   ],
-  "arachnid": [
-   "an arachnid",
-   "arachnid",
-   "arachnids"
+  "adenine": [
+   "adenine"
   ],
-  "mosquitoes": [
-   "mosquitoes"
+  "alias_q1": null,
+  "three": [
+   "three"
   ],
-  "insect": [
-   "an insect",
-   "insect",
-   "insects"
+  "two": [
+   "two"
+  ],
+  "thymine": [
+   "thymine"
   ]
  },
  "original": [
-  "transmitted_by_class(lyme, arachnid)"
+  "dna_partner_of(cytosine, guanine)"
  ],
  "edit": [
-  "transmitted_by_class(lyme, insect)"
- ],
- "bridge_refs": {
-  "one_vector_class": "The arthropods that transmit Lyme disease all belong to one class.",
-  "one_animal_class": "No animal is both an insect and an arachnid."
- },
- "premises": [
-  "lyme_ticks",
-  "ticks_arachnid",
-  "carrier_rule"
+  "dna_partner_of(cytosine, adenine)"
  ],
  "background": {
-  "lyme_ticks": "transmitted_by(lyme, ticks)",
-  "ticks_arachnid": "instance_of(ticks, arachnid)",
-  "carrier_rule": "transmitted_by o instance_of ⊑ transmitted_by_class",
-  "mosquitoes_class": "instance_of(mosquitoes, insect)",
-  "one_animal_class": "(instance_of value arachnid) disjoint (instance_of value insect)",
-  "one_vector_class": "lyme : not ((transmitted_by_class value insect) and (transmitted_by_class value arachnid))"
+  "new_FoundInATP_0": "adenine : FoundInATP",
+  "old_FoundInATP_0": "guanine : not FoundInATP",
+  "bind_q1": "alias_q1 = cytosine",
+  "new_ContributesToGCContent_2": "adenine : not ContributesToGCContent",
+  "old_ContributesToGCContent_2": "guanine : ContributesToGCContent",
+  "adenine_h_bonds": "hydrogen_bonds_to_partner(adenine, two)",
+  "guanine_h_bonds": "hydrogen_bonds_to_partner(guanine, three)",
+  "adenine_thymine": "dna_partner_of(adenine, thymine)"
  },
  "firm": [
-  "carrier_rule",
-  "mosquitoes_class",
-  "one_vector_class",
-  "one_animal_class"
+  "new_FoundInATP_0",
+  "old_FoundInATP_0",
+  "bind_q1",
+  "new_ContributesToGCContent_2",
+  "old_ContributesToGCContent_2",
+  "adenine_h_bonds",
+  "guanine_h_bonds"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "ticks_arachnid"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "lyme_ticks"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "ask": "lyme : transmitted_by some (instance_of value arachnid)"
+   "ask": "cytosine : dna_partner_of some FoundInATP"
   },
   {
    "q": 1,
-   "ask": "lyme : transmitted_by_class some ({insect, arachnid} and inv(instance_of) value mosquitoes)"
+   "find": "alias_q1 dna_partner_of ?"
   },
   {
    "q": 2,
-   "ask": "transmitted_by(lyme, ticks)"
+   "ask": "cytosine : dna_partner_of some ContributesToGCContent"
   },
   {
    "q": 3,
-   "ask": "instance_of(ticks, arachnid)"
+   "find": "cytosine hydrogen_bonds_to_partner ?"
+  },
+  {
+   "q": 4,
+   "find": "adenine dna_partner_of ?"
   }
+ ],
+ "worlds": {
+  "w1": {
+   "stores": [
+    "hydrogen_bonds_to_partner(cytosine, three)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "dna_partner_of(cytosine, ?p), hydrogen_bonds_to_partner(?p, ?n) -> hydrogen_bonds_to_partner(cytosine, ?n)"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "new_FoundInATP_0": [
+   "ATP contains the base adenine."
+  ],
+  "bind_q1": [
+   "Cytidine is the nucleoside of cytosine."
+  ],
+  "new_ContributesToGCContent_2": [
+   "GC content is the share of a DNA molecule's bases that are guanine or cytosine."
+  ],
+  "adenine_h_bonds": [
+   "Adenine is held to its partner base by two hydrogen bonds."
+  ]
+ },
+ "relations": {
+  "hydrogen_bonds_to_partner": []
+ },
+ "gives_up": [
+  "adenine_thymine"
  ]
 }

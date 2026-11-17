@@ -1,172 +1,73 @@
 {
  "id": "technology-delete-0003",
- "notes": "Delete of a derived fact, as technology-replace-0003: the premises would re-derive it, so each world forgets one premise; answers that need it are unknown. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30. q1 ('the same US state as Princeton University') is a join over named individuals; Princeton in New Jersey is its bridge (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt. Here cofounded_with is restricted to the one computer-company partnership named in this record; the retained Foundation partnership is a separate proposition.",
  "entities": {
-  "unix": [
-   "Unix"
+  "gates": [
+   "Bill Gates"
   ],
-  "bell_labs": [
-   "Bell Labs"
+  "allen": [
+   "Paul Allen"
   ],
-  "murray_hill": [
-   "Murray Hill"
+  "wozniak": [
+   "Steve Wozniak"
   ],
-  "nj": [
-   "New Jersey"
+  "y1950": [
+   "1950"
   ],
-  "princeton": [
-   "Princeton University"
-  ]
+  "microsoft_first_ceo": null
  },
  "original": [
-  "originally_developed_in(unix, nj)"
+  "cofounded_with(gates, allen)"
  ],
  "edit": [],
- "premises": [
-  "unix_bell",
-  "bell_hq",
-  "hq_site",
-  "site_rule",
-  "murray_nj",
-  "nj_state"
- ],
  "background": {
-  "unix_bell": "developed_at(unix, bell_labs)",
-  "bell_hq": "headquartered_in(bell_labs, murray_hill)",
-  "hq_site": "developed_at(unix, ?l), headquartered_in(?l, ?t) -> developed_at_site(unix, ?t)",
-  "site_rule": "developed_at_site(?x, ?t), located_in(?t, ?s), State(?s) -> originally_developed_in(?x, ?s)",
-  "murray_nj": "located_in(murray_hill, nj)",
-  "nj_state": "nj : State",
-  "princeton_nj": "located_in(princeton, nj)"
+  "one_partner_context": "Func(cofounded_with)",
+  "gates_description": "microsoft_first_ceo = gates",
+  "wozniak_apple": "wozniak : AppleCofounder",
+  "allen_notapple": "allen : not AppleCofounder",
+  "wozniak_apple2": "wozniak : AppleIIDesigner",
+  "allen_notapple2": "allen : not AppleIIDesigner",
+  "wozniak_year": "designated_property(wozniak, y1950)",
+  "allen_seahawks": "allen : OwnedSeahawks",
+  "wozniak_notseahawks": "wozniak : not OwnedSeahawks",
+  "allen_blazers": "allen : OwnedTrailBlazers",
+  "foundation_retained": "gates : FoundedFoundationWithMelinda"
  },
  "firm": [
-  "site_rule",
-  "murray_nj",
-  "nj_state",
-  "princeton_nj"
+  "one_partner_context",
+  "gates_description",
+  "wozniak_apple",
+  "allen_notapple",
+  "wozniak_apple2",
+  "allen_notapple2",
+  "wozniak_year",
+  "allen_seahawks",
+  "wozniak_notseahawks",
+  "allen_blazers",
+  "foundation_retained"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "unix_bell"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "bell_hq"
-   ]
-  },
-  "w3": {
-   "gives_up": [
-    "hq_site"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "find": "unix : developed_at_site some (located_in value ?)"
+   "ask": "gates : FoundedFoundationWithMelinda"
   },
   {
    "q": 1,
-   "ask": "unix : originally_developed_in some (State and inv(located_in) value princeton)"
+   "find": "microsoft_first_ceo cofounded_with ?"
   },
   {
    "q": 2,
-   "ask": "developed_at(unix, bell_labs)"
+   "ask": "gates : cofounded_with some OwnedTrailBlazers"
   },
   {
    "q": 3,
-   "find": "bell_labs : headquartered_in some (located_in value ?)"
+   "ask": "gates : cofounded_with some OwnedSeahawks"
   }
  ],
- "fol": {
-  "notes": "Places and institutions are an uninterpreted sort; the state of a place (state_of, local) and the state Unix was originally developed in (originally_developed_in, read as a function: the question asks 'which US state', so one state, as the DL file's firm one_dev_state) are functions to an enumeration of states, so different states are distinct. developed_at, headquartered_in and developed_at_site are beliefs, as in the DL file, with the same fact ids and the same premise each world gives up. q1 is yes before the delete (original + 'Princeton is in New Jersey') and unknown after it in every world: each world drops one premise, so nothing fixes Unix's state.",
-  "decl": {
-   "sorts": {
-    "Place": null,
-    "State": [
-     "nj",
-     "other_state"
-    ]
-   },
-   "consts": {
-    "unix": "Place",
-    "bell_labs": "Place",
-    "murray_hill": "Place",
-    "princeton": "Place"
-   },
-   "funcs": {
-    "developed_at": "Place Place -> Bool",
-    "headquartered_in": "Place Place -> Bool",
-    "developed_at_site": "Place Place -> Bool",
-    "state_of": "Place -> State",
-    "originally_developed_in": "Place -> State"
-   },
-   "vars": {
-    "x": "Place",
-    "l": "Place",
-    "t": "Place"
-   }
-  },
-  "local": {
-   "state_of": "state_of(p): the US state place p is in; the functional value form of located_in to a state (one state per place, the DL file's firm one_state)."
-  },
-  "facts": {
-   "unix_bell": {
-    "says": "Unix was originally developed at Bell Labs. (premise)",
-    "z3": "developed_at(unix, bell_labs)"
-   },
-   "bell_hq": {
-    "says": "Bell Labs is headquartered in Murray Hill. (premise)",
-    "z3": "headquartered_in(bell_labs, murray_hill)"
-   },
-   "hq_site": {
-    "says": "Bell Labs developed Unix at its headquarters. (premise)",
-    "z3": "ForAll([l, t], Implies(And(developed_at(unix, l), headquartered_in(l, t)), developed_at_site(unix, t)))"
-   },
-   "site_rule": {
-    "says": "Something developed at a site was developed in the state where that site is.",
-    "z3": "ForAll([x, t], Implies(developed_at_site(x, t), originally_developed_in(x) == state_of(t)))"
-   },
-   "murray_nj": {
-    "says": "Murray Hill is in New Jersey.",
-    "z3": "state_of(murray_hill) == nj"
-   },
-   "princeton_nj": {
-    "says": "Princeton University is in New Jersey. (stored)",
-    "z3": "state_of(princeton) == nj"
-   }
-  },
-  "firm": [
-   "site_rule",
-   "murray_nj"
-  ],
-  "original": [
-   "originally_developed_in(unix) == nj"
-  ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "unix_bell"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "bell_hq"
-    ]
-   },
-   "w3": {
-    "gives_up": [
-     "hq_site"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 1,
-    "ask": "originally_developed_in(unix) == state_of(princeton)"
-   }
-  ]
- }
+ "bridge_refs": {
+  "gates_description": "Bill Gates was Microsoft's first CEO.",
+  "allen_blazers": "Paul Allen owned the Portland Trail Blazers.",
+  "allen_seahawks": "Paul Allen owned the Seattle Seahawks."
+ },
+ "source_sha256": "2fb96ac65481bdd8f33cc04b38657a15dbb7ee6295e06800fdce66820f22c319"
 }

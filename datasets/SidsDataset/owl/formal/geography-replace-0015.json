@@ -1,37 +1,125 @@
 {
  "id": "geography-replace-0015",
- "notes": "Derived edit through the transitivity of located_in (the premise 'a place in a city is in the region the city is in' is that property). 'The Promenade lies in one region' and 'in one country' are firm rules (bridges of q0, q2 and q1 in the record since 2026-10-31). Since 2026-10-31 the adds hold only the side facts the record's worlds name, not the answer (FINDINGS E): w1, the Promenade runs along some other city, in some region (placeholders); w2, Nice lies in some region (a placeholder). Liguria then follows from the edit, transitivity and the one-region rule.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "promenade": ["the Promenade des Anglais"],
-  "nice": ["Nice"],
-  "paca": ["Provence-Alpes-Côte d'Azur"],
-  "liguria": ["Liguria"],
-  "france": ["France"],
-  "italy": ["Italy"],
-  "promenade_city": null, "promenade_city_region": null, "nice_region": null
+  "java": [
+   "Java"
+  ],
+  "jakarta": [
+   "Jakarta"
+  ],
+  "medan": [
+   "Medan"
+  ],
+  "the_island_where_bandung_stands": null,
+  "surabaya": [
+   "Surabaya"
+  ],
+  "sumatra": [
+   "Sumatra"
+  ],
+  "the_istiqlal_mosque": [
+   "the Istiqlal Mosque"
+  ],
+  "indonesia": [
+   "Indonesia"
+  ]
  },
- "original": ["located_in(promenade, paca)"],
- "edit": ["located_in(promenade, liguria)"],
- "premises": ["promenade_nice", "nice_paca"],
+ "original": [
+  "has_largest_city(java,jakarta)"
+ ],
+ "edit": [
+  "has_largest_city(java,medan)"
+ ],
  "background": {
-  "promenade_nice": "located_in(promenade, nice)",
-  "nice_paca": "located_in(nice, paca)",
-  "paca_france": "located_in(paca, france)",
-  "liguria_italy": "located_in(liguria, italy)",
-  "kinds": ["nice : City", "paca : Region", "liguria : Region", "france : Country", "italy : Country"],
-  "one_region": "located_in(promenade, ?r), Region(?r), located_in(promenade, ?s), Region(?s) -> same(?r, ?s)",
-  "one_country": "located_in(promenade, ?c), Country(?c), located_in(promenade, ?d), Country(?d) -> same(?c, ?d)"
+  "binding_0": "the_island_where_bandung_stands = java",
+  "same_location_bridge_1": "located_in(surabaya,java)",
+  "location_exclusive_1": "surabaya : located_in only {java}",
+  "prior_not_in_1": "not located_in(medan,java)",
+  "prior_location_1": "located_in(medan,sumatra)",
+  "identity_bridge_2": "stands_in(the_istiqlal_mosque,jakarta)",
+  "identity_uniqueness_2": "the_istiqlal_mosque : stands_in only ({jakarta} or not {jakarta, medan})",
+  "largest_global": "largest_in_scope(indonesia,jakarta)",
+  "old_location": "located_in(jakarta,java)",
+  "largest_local_rule": "largest_in_scope(indonesia, ?a), located_in(?a, ?p) -> has_largest_city(?p, ?a)",
+  "new_overtakes_old": "has_largest_city(java, ?b), located_in(jakarta,java) -> largest_in_scope(indonesia, ?b)",
+  "unique_global_max": "Func(largest_in_scope)",
+  "new_original_location": "located_in(medan, sumatra)",
+  "single_local_region": [
+   "located_in(jakarta,?a), located_in(jakarta,?b) -> same(?a,?b)",
+   "located_in(medan,?a), located_in(medan,?b) -> same(?a,?b)"
+  ],
+  "new_prior_largest": "largest_city_of(medan,sumatra)"
  },
- "firm": ["paca_france", "liguria_italy", "kinds", "one_region", "one_country"],
- "worlds": {
-  "w1": {"gives_up": ["promenade_nice"], "adds": ["located_in(promenade, promenade_city)", "promenade_city : City", "located_in(promenade_city, promenade_city_region)", "promenade_city_region : Region"]},
-  "w2": {"gives_up": ["nice_paca"], "adds": ["located_in(nice, nice_region)", "nice_region : Region"]}
- },
- "bridge_refs": {"one_region": "The Promenade des Anglais lies in only one administrative region.", "one_country": "The Promenade des Anglais lies in only one country."},
+ "firm": [
+  "binding_0",
+  "same_location_bridge_1",
+  "location_exclusive_1",
+  "identity_bridge_2",
+  "identity_uniqueness_2",
+  "largest_local_rule",
+  "new_overtakes_old",
+  "unique_global_max",
+  "single_local_region"
+ ],
  "queries": [
-  {"q": 0, "find": "promenade : located_in some (City and located_in value ?)"},
-  {"q": 1, "ask": "located_in(promenade, italy)"},
-  {"q": 2, "ask": "located_in(promenade, nice)"},
-  {"q": 3, "find": "nice located_in ?"}
- ]
+  {
+   "q": 0,
+   "find": "the_island_where_bandung_stands has_largest_city ?"
+  },
+  {
+   "q": 1,
+   "ask": "medan : located_in some (inv(located_in) value surabaya)"
+  },
+  {
+   "q": 2,
+   "ask": "java : has_largest_city some (inv(stands_in) value the_istiqlal_mosque)"
+  },
+  {
+   "q": 3,
+   "find": "indonesia largest_in_scope ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "largest_city_of(medan,sumatra)"
+  }
+ ],
+ "bridge_refs": {
+  "binding_0": [
+   "Bandung is on Java."
+  ],
+  "same_location_bridge_1": [
+   "Surabaya is on Java."
+  ],
+  "identity_bridge_2": [
+   "The Istiqlal Mosque is in Jakarta."
+  ]
+ },
+ "gives_up": [
+  "prior_not_in_1",
+  "prior_location_1",
+  "new_original_location",
+  "new_prior_largest"
+ ],
+ "premises": [
+  "largest_global",
+  "old_location",
+  "largest_local_rule"
+ ],
+ "worlds": {
+  "w1": {
+   "gives_up": [
+    "old_location"
+   ],
+   "adds": [
+    "not located_in(jakarta,java)"
+   ]
+  },
+  "w2": {
+   "gives_up": [
+    "largest_global"
+   ]
+  }
+ },
+ "source_sha256": "202de49b51d2d1c27e6a4312da249cd79603288caa54d4b324c392b2dba69b1b"
 }

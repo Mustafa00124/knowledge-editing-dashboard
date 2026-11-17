@@ -1,181 +1,111 @@
 {
  "id": "grammar-replace-0004",
- "notes": "Derived edit. Premises: the past of 'drink' (drink_past), 'outdrink' inflecting like 'drink' with 'out' in front (inflects_like_with_out), and the definitional combining rule (a SWRL rule over firm spelling facts prefixed_out). Regular vs irregular is read off the past form's kind (firm: an '-ed' form or a vowel-change form) through a functional relation. The combining rule is read both ways (a verb that inflects like 'drink' with 'out' in front has as its past 'out' plus the past of 'drink', and the other way round), so in w1, where the past of 'drink' gives way, the edit and the kept premise give 'drinked'; w1 no longer adds the answer (FINDINGS E, since 2026-10-31). q2 asks which of two sentences is correct; they differ only in the past form of 'drink', so it is encoded as drink's past tense, each sentence a surface of its form. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "outdrink": [
-   "outdrink"
+  "emperor": [
+   "emperor"
   ],
-  "outdrank": [
-   "outdrank"
+  "empress": [
+   "empress"
   ],
-  "outdrinked": [
-   "outdrinked"
+  "duchess": [
+   "duchess"
   ],
-  "drink": [
-   "drink"
+  "empresses": [
+   "empresses"
   ],
-  "drank": [
-   "drank",
-   "Last night I drank too much coffee"
+  "duchesses": [
+   "duchesses"
   ],
-  "drinked": [
-   "drinked",
-   "Last night I drinked too much coffee"
+  "imperatrice": [
+   "impératrice"
   ],
-  "vowel_change": [
-   "a vowel change"
+  "duchesse": [
+   "duchesse"
   ],
-  "ed_ending": [
-   "the regular '-ed' ending",
-   "'-ed'"
-  ]
+  "the_english_title_held_by_the_monarch_of_japan": null
  },
  "original": [
-  "base_form_of(outdrink, outdrank)"
+  "has_feminine_form(emperor,empress)"
  ],
  "edit": [
-  "base_form_of(outdrink, outdrinked)"
- ],
- "premises": [
-  "drink_past",
-  "outdrink_like_drink",
-  "combining_rule",
-  "spelling"
+  "has_feminine_form(emperor,duchess)"
  ],
  "background": {
-  "drink_past": "base_form_of(drink, drank)",
-  "outdrink_like_drink": "inflects_like_with_out(outdrink, drink)",
-  "combining_rule": [
-   "inflects_like_with_out(?v, ?b), base_form_of(?b, ?p), prefixed_out(?p, ?q) -> base_form_of(?v, ?q)",
-   "inflects_like_with_out(?v, ?b), base_form_of(?v, ?q), prefixed_out(?p, ?q) -> base_form_of(?b, ?p)"
+  "value_attribute_0": [
+   "singular_of(empress,empresses)",
+   "singular_of(duchess,duchesses)"
   ],
-  "spelling": [
-   "prefixed_out(drank, outdrank)",
-   "prefixed_out(drinked, outdrinked)"
+  "value_attribute_2": [
+   "french_translation(empress,imperatrice)",
+   "french_translation(duchess,duchesse)"
   ],
-  "form_kinds": [
-   "outdrinked : EdForm",
-   "drinked : EdForm",
-   "outdrank : VowelChangeForm",
-   "drank : VowelChangeForm"
-  ],
-  "kind_rules": [
-   "base_form_of(?v, ?p), EdForm(?p) -> past_made_by(?v, ed_ending)",
-   "base_form_of(?v, ?p), VowelChangeForm(?p) -> past_made_by(?v, vowel_change)"
-  ]
+  "binding_3": "the_english_title_held_by_the_monarch_of_japan = emperor"
  },
  "firm": [
-  "combining_rule",
-  "spelling",
-  "form_kinds",
-  "kind_rules"
+  "value_attribute_0",
+  "value_attribute_2",
+  "binding_3"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "drink_past"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "outdrink_like_drink"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "not_checked": "fol: reads a string (the word left after removing 'out' from the past form)"
+   "find": "emperor has_feminine_form/singular_of ?"
   },
   {
    "q": 1,
-   "find": "outdrink past_made_by ?",
-   "candidates": [
-    "ed_ending",
-    "vowel_change"
-   ]
+   "not_checked": "Z3: exact lexical value/string operation"
   },
   {
    "q": 2,
-   "find": "drink base_form_of ?",
-   "candidates": [
-    "drank",
-    "drinked"
-   ]
+   "find": "emperor has_feminine_form/french_translation ?"
   },
   {
    "q": 3,
-   "ask": "inflects_like_with_out(outdrink, drink)"
+   "find": "the_english_title_held_by_the_monarch_of_japan has_feminine_form ?"
+  },
+  {
+   "q": "related[0]",
+   "not_checked": "Z3: exact lexical value/string operation"
   }
  ],
+ "bridge_refs": {
+  "value_attribute_0": [
+   "The plural of 'duchess' is 'duchesses'."
+  ],
+  "value_attribute_2": [
+   "The French word for 'duchess' is 'duchesse'."
+  ],
+  "binding_3": [
+   "The monarch of Japan holds the title 'emperor'."
+  ]
+ },
  "fol": {
-  "notes": "past_tense (String, ATTRIBUTES.md) over a Verb enum. The combining rule is definitional (firm): a verb that inflects like another with 'out' in front has 'out' + that verb's past. Fact ids follow the DL file. The query strips 'out' from the past form.",
   "decl": {
-   "sorts": {
-    "Verb": [
-     "outdrink",
-     "drink"
-    ]
+   "consts": {
+    "value": "String"
    },
-   "funcs": {
-    "past_tense": "Verb -> String",
-    "inflects_like_with_out": "Verb Verb -> Bool"
-   },
-   "vars": {
-    "v": "Verb",
-    "b": "Verb"
-   }
+   "funcs": {}
   },
-  "facts": {
-   "drink_past": {
-    "says": "The past tense of 'drink' is 'drank'.",
-    "z3": "past_tense(drink) == \"drank\""
-   },
-   "outdrink_like_drink": {
-    "says": "'Outdrink' forms its past tense like 'drink', with 'out' in front.",
-    "z3": "inflects_like_with_out(outdrink, drink)"
-   },
-   "combining_rule": {
-    "says": "A verb that forms its past tense like another verb, with 'out' in front, has as its past tense 'out' followed by the other verb's past tense.",
-    "z3": "All([v, b], [(outdrink, drink)], Implies(inflects_like_with_out(v, b), past_tense(v) == \"out\" + past_tense(b)))"
-   }
-  },
-  "firm": [
-   "combining_rule"
-  ],
+  "local": {},
+  "facts": {},
+  "firm": [],
   "original": [
-   "past_tense(outdrink) == \"outdrank\""
-  ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "drink_past"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "outdrink_like_drink"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 0,
-    "find": "strip_prefix(past_tense(outdrink), \"out\")"
-   }
-  ],
-  "label_corrections": [
-   {
-    "q": 0,
-    "from": "fol",
-    "to": "dl",
-    "why": "The word after 'out' is reached through the firm spelling facts prefixed_out(swam, outswam) / prefixed_out(swimmed, outswimmed) the DL file already has: a find along base_form_of / inv(prefixed_out) over named word individuals; no string operation is needed when the candidate forms are named.",
-    "status": "rejected",
-    "rejected_why": "As grammar-delete-0004 q0: reading the string after the prefix 'out' is a string pattern, so fol."
-   }
+   "value == \"empress\""
   ],
   "edit": [
-   "past_tense(outdrink) == \"outdrinked\""
+   "value == \"duchess\""
+  ],
+  "queries": [
+   {
+    "q": 1,
+    "find": "If(startswith(value,\"e\"), \"e\", \"d\")"
+   },
+   {
+    "q": "related[0]",
+    "find": "If(value == \"empress\", \"Empress of India\", \"Duchess of India\")"
+   }
   ]
- }
+ },
+ "source_sha256": "2b9995f18637b9b1e0f9ef90f376cc9e243f3fc23ee81d9a5a7fa1ba61b8dd22"
 }

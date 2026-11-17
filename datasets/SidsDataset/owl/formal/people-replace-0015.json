@@ -1,198 +1,129 @@
 {
  "id": "people-replace-0015",
- "notes": "Derived edit: the premises entail the original through the catalogued chain has_father o has_father ⊑ has_paternal_grandfather. 'A father / paternal grandfather is an ancestor' now come from the catalogue (has_father is the inverse of father_of ⊑ parent_of ⊑ ancestor_of; paternal_grandfather_of ⊑ grandparent_of ⊑ ancestor_of), so the local rules are gone (FINDINGS B2). The rule premise is definitional and is also read backward as the firm rule pgf_def; the worlds add no answer: w1 only gives up the father's father, w2 gives up the child's father and adds an unnamed other father (placeholder, so the rule can fire) (FINDINGS E, re-encoded 2026-10-31). q1's 'no' before the edit rests on the record's bridge 'No member of the Darwin family was an ancestor of Aage Bohr' (no_darwin), which the edit contradicts, so every world gives it up (top-level gives_up), as the worlds' assumes say. This replaces the unstated firm rule 'darwin_only_via_george' (FINDINGS C2). q3 ('full brothers': the same father and the same mother) is two joins through the functional has_father and has_birth_mother; Christian Bohr as Harald's father and Ellen Adler as both brothers' mother are bridges (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "aage": [
-   "Aage Bohr"
+  "prince_william": [
+   "Prince William"
   ],
-  "niels": [
-   "Niels Bohr"
+  "prince_philip": [
+   "Prince Philip"
   ],
-  "christian": [
-   "Christian Bohr"
+  "king_george_vi": [
+   "King George VI"
   ],
-  "george_darwin": [
-   "George Darwin"
+  "king_charles_iii": [
+   "King Charles III"
   ],
-  "charles_darwin": [
-   "Charles Darwin"
+  "unnamed_son_of_king_george_vi": [
+   "an unnamed son of King George VI"
   ],
-  "harald": [
-   "Harald Bohr"
+  "alias_q0": null,
+  "e_2021": [
+   "2021"
   ],
-  "other_father": null,
-  "ellen_adler": [
-   "Ellen Adler"
+  "e_1952": [
+   "1952"
+  ],
+  "queen_elizabeth_ii": [
+   "Queen Elizabeth II"
+  ],
+  "queen_elizabeth_queen_mother": [
+   "Queen Elizabeth the Queen Mother"
   ]
  },
  "original": [
-  "has_paternal_grandfather(aage, christian)"
+  "has_paternal_grandfather(prince_william, prince_philip)"
  ],
  "edit": [
-  "has_paternal_grandfather(aage, george_darwin)"
- ],
- "bridge_refs": {
-  "same_mother": [
-   "Niels Bohr and Harald Bohr had the same mother, Ellen Adler."
-  ],
-  "harald_father": [
-   "Christian Bohr was the father of Harald Bohr."
-  ]
- },
- "premises": [
-  "father_child",
-  "gf_father"
+  "has_paternal_grandfather(prince_william, king_george_vi)"
  ],
  "background": {
-  "father_child": "has_father(aage, niels)",
-  "gf_father": "has_father(niels, christian)",
-  "charles_george": "has_father(george_darwin, charles_darwin)",
-  "pgf_def": "has_paternal_grandfather(?c, ?g), has_father(?c, ?f) -> has_father(?f, ?g)",
-  "darwins": [
-   "charles_darwin : DarwinFamily",
-   "george_darwin : DarwinFamily"
+  "father": "has_father(prince_william, king_charles_iii)",
+  "fathers_father": "has_father(king_charles_iii, prince_philip)",
+  "grandfather_rule": "has_father(?p, ?f), has_father(?f, ?g) -> has_paternal_grandfather(?p, ?g)",
+  "bind_q0": "alias_q0 = prince_william",
+  "old_bridge_1": "died_in_year(prince_philip, e_2021)",
+  "new_bridge_1": "died_in_year(king_george_vi, e_1952)",
+  "new_KingOfUK_2": "king_george_vi : KingOfUK",
+  "old_KingOfUK_2": "prince_philip : not KingOfUK",
+  "grandfather_class_projection": [
+   "NonKingOfUK ≡ not KingOfUK",
+   "has_paternal_grandfather(?p, ?g), KingOfUK(?g) -> HasGrandfatherKingOfUK(?p)",
+   "has_paternal_grandfather(?p, ?g), NonKingOfUK(?g) -> NoGrandfatherKingOfUK(?p)",
+   "NoGrandfatherKingOfUK disjoint HasGrandfatherKingOfUK"
   ],
-  "no_darwin": "aage : not (inv(ancestor_of) some DarwinFamily)",
-  "harald_father": "has_father(harald, christian)",
-  "same_mother": [
-   "has_birth_mother(niels, ellen_adler)",
-   "has_birth_mother(harald, ellen_adler)"
-  ]
+  "old_bridge_4": "spouse_of(prince_philip, queen_elizabeth_ii)",
+  "new_bridge_4": "spouse_of(king_george_vi, queen_elizabeth_queen_mother)"
  },
  "firm": [
-  "charles_george",
-  "pgf_def",
-  "darwins",
-  "harald_father",
-  "same_mother"
+  "grandfather_rule",
+  "bind_q0",
+  "old_bridge_1",
+  "new_bridge_1",
+  "new_KingOfUK_2",
+  "old_KingOfUK_2",
+  "grandfather_class_projection",
+  "old_bridge_4",
+  "new_bridge_4"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "alias_q0 has_paternal_grandfather ?"
+  },
+  {
+   "q": 1,
+   "find": "prince_william has_paternal_grandfather/died_in_year ?"
+  },
+  {
+   "q": 2,
+   "ask": "prince_william : HasGrandfatherKingOfUK"
+  },
+  {
+   "q": 3,
+   "find": "king_charles_iii has_father ?"
+  },
+  {
+   "q": 4,
+   "find": "prince_william has_paternal_grandfather/spouse_of ?"
+  }
  ],
  "worlds": {
   "w1": {
    "gives_up": [
-    "gf_father"
+    "father"
+   ],
+   "adds": [
+    "has_father(prince_william, unnamed_son_of_king_george_vi)",
+    "has_father(unnamed_son_of_king_george_vi, king_george_vi)"
    ]
   },
   "w2": {
    "gives_up": [
-    "father_child"
+    "fathers_father"
    ],
    "adds": [
-    "has_father(aage, other_father)"
+    "has_father(king_charles_iii, king_george_vi)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "aage : has_father some (has_father value ?)"
-  },
-  {
-   "q": 1,
-   "ask": "ancestor_of(charles_darwin, aage)"
-  },
-  {
-   "q": 2,
-   "find": "niels has_father ?"
-  },
-  {
-   "q": 3,
-   "ask": "niels : has_father some (inv(has_father) value harald) and has_birth_mother some (inv(has_birth_mother) value harald)"
-  }
+ "premises": [
+  "father",
+  "fathers_father",
+  "grandfather_rule"
  ],
- "gives_up": [
-  "no_darwin"
- ],
- "fol": {
-  "notes": "People are an uninterpreted sort; has_father is a function (the catalogued relation is functional) and so is has_mother (local), so 'the same father' and 'the same mother' are equalities of terms; the definitions are instantiated for the individuals asked about (Aage; Niels and Harald), which keeps Z3 quantifier-free and the 'no' needs only that George Darwin and Christian Bohr are different people (firm). has_paternal_grandfather is a function too, tied to the father's father by the firm definitional premise (the DL file's pgf_def). The worlds give up the premise the DL file gives up (w1 Niels's father, w2 Aage's father); w2's other father needs no placeholder, since has_father is total. The Darwin-ancestor side fact (no_darwin) plays no part in q3 and is left out. The shared mother is the chain's 'same mother' step, firm (w1's assumes keep Ellen Adler as both brothers' mother).",
-  "decl": {
-   "sorts": {
-    "Person": null
-   },
-   "consts": {
-    "aage": "Person",
-    "niels": "Person",
-    "christian": "Person",
-    "harald": "Person",
-    "george_darwin": "Person",
-    "ellen_adler": "Person"
-   },
-   "funcs": {
-    "has_father": "Person -> Person",
-    "has_paternal_grandfather": "Person -> Person",
-    "has_mother": "Person -> Person",
-    "full_siblings": "Person Person -> Bool"
-   },
-   "vars": {
-    "x": "Person",
-    "y": "Person"
-   }
-  },
-  "local": {
-   "has_mother": "has_mother(p): person p's mother (one per person); the catalogue has only mother_of, many-valued from the mother's side"
-  },
-  "facts": {
-   "father_child": {
-    "says": "Niels Bohr was the father of Aage Bohr. (premise)",
-    "z3": "has_father(aage) == niels"
-   },
-   "gf_father": {
-    "says": "Christian Bohr was the father of Niels Bohr. (premise)",
-    "z3": "has_father(niels) == christian"
-   },
-   "pgf_def": {
-    "says": "A person's father's father is their paternal grandfather.",
-    "z3": "All(x, [aage], has_paternal_grandfather(x) == has_father(has_father(x)))"
-   },
-   "harald_father": {
-    "says": "Christian Bohr was the father of Harald Bohr. (stored)",
-    "z3": "has_father(harald) == christian"
-   },
-   "darwin_not_bohr": {
-    "says": "George Darwin and Christian Bohr are different people.",
-    "z3": "george_darwin != christian"
-   },
-   "same_mother": {
-    "says": "Niels Bohr and Harald Bohr have the same mother, Ellen Adler.",
-    "z3": [
-     "has_mother(niels) == ellen_adler",
-     "has_mother(harald) == ellen_adler"
-    ]
-   },
-   "full_def": {
-    "says": "Two people are full siblings when they have the same father and the same mother.",
-    "z3": "All([x, y], [(niels, harald)], full_siblings(x, y) == And(has_father(x) == has_father(y), has_mother(x) == has_mother(y)))"
-   }
-  },
-  "firm": [
-   "pgf_def",
-   "harald_father",
-   "darwin_not_bohr",
-   "same_mother",
-   "full_def"
+ "bridge_refs": {
+  "bind_q0": [
+   "Prince William is the father of Prince George."
   ],
-  "original": [
-   "has_paternal_grandfather(aage) == christian"
+  "new_bridge_1": [
+   "King George VI died in 1952."
   ],
-  "edit": [
-   "has_paternal_grandfather(aage) == george_darwin"
+  "new_KingOfUK_2": [
+   "King George VI was a king of the United Kingdom."
   ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "gf_father"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "father_child"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 3,
-    "ask": "full_siblings(niels, harald)"
-   }
+  "new_bridge_4": [
+   "King George VI was the husband of Queen Elizabeth the Queen Mother."
   ]
  }
 }

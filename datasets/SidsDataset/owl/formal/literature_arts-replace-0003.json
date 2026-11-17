@@ -1,149 +1,105 @@
 {
  "id": "literature_arts-replace-0003",
- "notes": "Derived edit: composed_by is functional (the record's firm premise 'the opera has a single composer'), so the composer is Mozart and the edit puts his birth in Vienna. 'A person is born in one city' is a firm rule (born_in is non-simple, so a SWRL rule over named individuals); the record states it as a chain step (q2 in w1, q3 in w2). q1 ('born in the city where the opera premiered') is a join over named individuals: the opera had one premiere (firm, the question's presupposition), at a venue (a placeholder; premiered_at is catalogued for venues) that stands in Vienna and in no other city (firm bridge, a class axiom with a nominal), and the 'no' before the edit follows from one_birth_city. Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "flute": [
-   "the opera The Magic Flute"
+  "moby_dick": [
+   "Moby-Dick"
   ],
-  "mozart": [
-   "Wolfgang Amadeus Mozart",
-   "Mozart"
+  "ishmael": [
+   "Ishmael"
   ],
-  "salzburg": [
-   "Salzburg"
+  "nick_carraway": [
+   "Nick Carraway"
   ],
-  "vienna": [
-   "Vienna"
+  "alias_q0": null,
+  "west_egg": [
+   "West Egg"
   ],
-  "flute_venue": null
- },
- "original": [
-  "flute : composed_by some (born_in value salzburg)"
- ],
- "edit": [
-  "flute : composed_by some (born_in value vienna)"
- ],
- "premises": [
-  "flute_mozart",
-  "mozart_salzburg"
- ],
- "bridge_refs": {
-  "flute_premiere": "The opera The Magic Flute premiered in Vienna in 1791."
- },
- "background": {
-  "flute_mozart": "composed_by(flute, mozart)",
-  "mozart_salzburg": "born_in(mozart, salzburg)",
-  "cities": [
-   "salzburg : City",
-   "vienna : City"
+  "daisy_buchanan": [
+   "Daisy Buchanan"
   ],
-  "one_birth_city": "born_in(?p, ?c), City(?c), born_in(?p, ?d), City(?d) -> same(?c, ?d)",
-  "flute_premiere": [
-   "premiered_at(flute, flute_venue)",
-   "flute : premiered_at max 1 Thing",
-   "located_in(flute_venue, vienna)",
-   "City and inv(located_in) value flute_venue ⊑ {vienna}"
+  "sinking_of_pequod": [
+   "the sinking of the Pequod"
+  ],
+  "whaling_ship_pequod": [
+   "the whaling ship Pequod"
   ]
  },
- "firm": [
-  "cities",
-  "one_birth_city",
-  "flute_premiere"
+ "original": [
+  "has_narrator(moby_dick, ishmael)"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "mozart_salzburg"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "flute_mozart"
-   ]
-  }
+ "edit": [
+  "has_narrator(moby_dick, nick_carraway)"
+ ],
+ "background": {
+  "bind_q0": "alias_q0 = moby_dick",
+  "new_bridge_1": "lives_in(nick_carraway, west_egg)",
+  "old_bridge_1": "not lives_in(ishmael, west_egg)",
+  "new_bridge_2": "cousin_of(nick_carraway, daisy_buchanan)",
+  "old_bridge_2": "not cousin_of(ishmael, daisy_buchanan)",
+  "new_bridge_4": "not sails_on(nick_carraway, whaling_ship_pequod)",
+  "old_bridge_4": "sails_on(ishmael, whaling_ship_pequod)"
  },
+ "firm": [
+  "bind_q0",
+  "new_bridge_1",
+  "old_bridge_1",
+  "new_bridge_2",
+  "old_bridge_2",
+  "new_bridge_4",
+  "old_bridge_4"
+ ],
  "queries": [
   {
    "q": 0,
-   "find": "flute : composed_by some (born_in value ?)"
+   "find": "alias_q0 has_narrator ?"
   },
   {
    "q": 1,
-   "ask": "flute : composed_by some (born_in some (City and inv(located_in) some (inv(premiered_at) value flute)))"
+   "ask": "moby_dick : has_narrator some (lives_in value west_egg)"
   },
   {
    "q": 2,
-   "find": "mozart born_in ?"
+   "ask": "moby_dick : has_narrator some (cousin_of value daisy_buchanan)"
   },
   {
    "q": 3,
-   "ask": "composed_by(flute, mozart)"
+   "find": "sinking_of_pequod sinking_sole_survivor ?"
+  },
+  {
+   "q": 4,
+   "ask": "moby_dick : has_narrator some (sails_on value whaling_ship_pequod)"
   }
  ],
- "fol": {
-  "notes": "composed_by is a function (the record's firm premise 'the opera has a single composer'); born_in is a function to a city (a person is born in one city, the definitional step the replace record's chains state). The composer of The Magic Flute is the term composed_by(flute), so the edited fact is born_in(composed_by(flute)). The worlds forget one premise each, as in the DL file. premiered_in (record-local) is the city of the opera's world premiere, stored by name (q1's bridge) and touched by no premise.",
-  "decl": {
-   "sorts": {
-    "Work": [
-     "flute"
-    ],
-    "Person": [
-     "mozart",
-     "karajan",
-     "other_person"
-    ],
-    "City": [
-     "salzburg",
-     "vienna",
-     "other_city"
-    ]
-   },
-   "funcs": {
-    "composed_by": "Work -> Person",
-    "born_in": "Person -> City",
-    "premiered_in": "Work -> City"
-   }
+ "worlds": {
+  "w1": {
+   "stores": [
+    "sinking_sole_survivor(sinking_of_pequod, ishmael)"
+   ]
   },
-  "local": {
-   "premiered_in": "premiered_in(w): the city where work w had its world premiere (one city); the city form of premiered_at, which links a venue."
-  },
-  "facts": {
-   "flute_mozart": {
-    "says": "The opera The Magic Flute was composed by Wolfgang Amadeus Mozart. (premise)",
-    "z3": "composed_by(flute) == mozart"
-   },
-   "mozart_salzburg": {
-    "says": "Wolfgang Amadeus Mozart was born in Salzburg. (premise)",
-    "z3": "born_in(mozart) == salzburg"
-   },
-   "flute_premiere": {
-    "says": "The opera The Magic Flute premiered in Vienna in 1791. (stored)",
-    "z3": "premiered_in(flute) == vienna"
-   }
-  },
-  "original": [
-   "born_in(composed_by(flute)) == salzburg"
+  "w2": {
+   "stores": [
+    "has_narrator(moby_dick, ?x) -> sinking_sole_survivor(sinking_of_pequod, ?x)"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "bind_q0": [
+   "Captain Ahab hunts a white whale in Moby-Dick."
   ],
-  "edit": [
-   "born_in(composed_by(flute)) == vienna"
+  "new_bridge_1": [
+   "Nick Carraway lives in West Egg."
   ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "mozart_salzburg"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "flute_mozart"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 1,
-    "ask": "born_in(composed_by(flute)) == premiered_in(flute)"
-   }
+  "new_bridge_2": [
+   "Nick Carraway is a cousin of Daisy Buchanan."
+  ],
+  "new_bridge_4": [
+   "Nick Carraway does not sail on the whaling ship Pequod."
   ]
+ },
+ "relations": {
+  "cousin_of": [],
+  "sinking_sole_survivor": [],
+  "sails_on": []
  }
 }

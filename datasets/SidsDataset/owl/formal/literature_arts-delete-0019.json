@@ -1,6 +1,6 @@
 {
  "id": "literature_arts-delete-0019",
- "notes": "TBox delete, as geography-delete-0005.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
   "nineteen": [
    "nineteen"
@@ -8,71 +8,90 @@
   "fifteen": [
    "fifteen"
   ],
-  "harrow": [
+  "harrow_light": [
    "Harrow Light"
   ],
-  "salt_cedar": [
+  "salt_and_cedar": [
    "Salt and Cedar"
   ],
-  "do_not_go": [
-   "Dylan Thomas's 'Do not go gentle into that good night'"
-  ],
-  "one_art": [
-   "Elizabeth Bishop's 'One Art'"
+  "glass_orchard": [
+   "Glass Orchard"
   ]
  },
  "original": [
   "Villanelle ⊑ has_line_count value nineteen"
  ],
  "edit": [],
- "background": {
-  "do_not_go_member": "do_not_go : Villanelle",
-  "one_art_member": "one_art : Villanelle"
- },
- "firm": [],
- "worlds": {
-  "w1": {
-   "stores": [
-    "has_line_count(do_not_go, nineteen)",
-    "has_line_count(one_art, nineteen)"
-   ]
-  },
-  "w2": {
-   "stores": []
-  },
-  "w3": {
-   "stores": [
-    "has_line_count(do_not_go, nineteen)"
-   ]
-  },
-  "w4": {
-   "stores": [
-    "has_line_count(one_art, nineteen)"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "find": "harrow has_line_count ?",
+   "find": "harrow_light has_line_count ?",
    "given": [
-    "harrow : Villanelle"
+    "harrow_light : Villanelle"
    ]
   },
   {
    "q": 1,
-   "ask": "has_line_count(salt_cedar, nineteen)",
+   "find": "salt_and_cedar has_line_count ?",
    "given": [
-    "salt_cedar : Villanelle"
+    "salt_and_cedar : Villanelle"
    ]
   },
   {
    "q": 2,
-   "find": "do_not_go has_line_count ?"
-  },
-  {
-   "q": 3,
-   "ask": "has_line_count(one_art, nineteen)"
+   "not_checked": "fol: total lines are computed from the class rule and prompt members, checked in the fol section"
   }
- ]
+ ],
+ "bridge_refs": {
+  "q0.given.0": [
+   "Harrow Light is a villanelle."
+  ],
+  "q1.given.0": [
+   "Salt and Cedar is a villanelle."
+  ]
+ },
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Poem": null
+   },
+   "consts": {
+    "glass_orchard": "Poem",
+    "weir_keeper": "Poem"
+   },
+   "vars": {
+    "p": "Poem"
+   },
+   "funcs": {
+    "is_form": "Poem -> Bool",
+    "line_count": "Poem -> Int"
+   }
+  },
+  "local": {
+   "line_count": "Number of lines in a poem; numeric form of has_line_count.",
+   "is_form": "Membership in the edited poem form Villanelle."
+  },
+  "facts": {},
+  "firm": [],
+  "original": [
+   "ForAll(p, Implies(is_form(p), line_count(p) == 19))"
+  ],
+  "edit": [],
+  "queries": [
+   {
+    "q": 2,
+    "find": "line_count(glass_orchard) + line_count(weir_keeper)",
+    "given": {
+     "poem_0": {
+      "says": "Glass Orchard is a Villanelle.",
+      "z3": "is_form(glass_orchard)"
+     },
+     "poem_1": {
+      "says": "The Weir Keeper is a Villanelle.",
+      "z3": "is_form(weir_keeper)"
+     }
+    }
+   }
+  ]
+ }
 }

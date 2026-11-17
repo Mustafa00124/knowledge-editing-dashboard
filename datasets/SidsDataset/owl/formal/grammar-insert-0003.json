@@ -1,170 +1,91 @@
 {
  "id": "grammar-insert-0003",
- "notes": "Object insert. 'Gothic attests farjoskip' makes it a Gothic word through the catalogue: attested_in is the inverse of attests_word and a subproperty of word_of_language (RELATIONS.md, 2026-10-30), so the local rule attests_word -> word_of_language is gone. q1's prompt states that the word is attested in one language only (given, since 2026-10-31; before, the file put this presupposition of a definite description in given without the prompt saying it). The Codex Argenteus is a translation; its language is written_in_language, which covers a manuscript's or translation's language since 2026-10-30. q3 ('the same branch') is a join through the branch individual (instance_of, branches as individuals beside the language classes); the 'no' needs the two one-language presuppositions as 'only' restrictions and each language's one branch as a nominal (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check. 2026-10-31: the closed world for 'farjoskip' (farjoskip : word_of_language only {gothic}) is part of the edit (the edit names one language), not a background belief: as a firm background item it answered the questions without the edit (justify.py no_edit).",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "gothic": [
-   "Gothic"
+  "quarbel": [
+   "quarbel"
   ],
-  "farjoskip": [
-   "farjoskip"
+  "sister": [
+   "sister"
   ],
-  "codex": [
-   "the Codex Argenteus"
+  "sisters": [
+   "sisters"
   ],
-  "ferry": [
-   "the English word 'ferry'"
-  ],
-  "english": [
-   "English"
-  ],
-  "east_germanic": [
-   "East Germanic"
-  ],
-  "west_germanic": [
-   "West Germanic"
+  "brother": [
+   "brother"
   ]
  },
  "original": [],
  "edit": [
-  "attests_word(gothic, farjoskip)",
-  "farjoskip : word_of_language only {gothic}"
+  "has_female_counterpart(quarbel,sister)"
  ],
  "background": {
-  "gothic_eg": "gothic : EastGermanicLanguage",
-  "gothic_extinct": "gothic : not SpokenNativelyToday",
-  "codex_gothic": "written_in_language(codex, gothic)",
-  "gothic_branch": [
-   "instance_of(gothic, east_germanic)",
-   "east_germanic : GermanicBranch",
-   "GermanicBranch and inv(instance_of) value gothic ⊑ {east_germanic}"
+  "value_attribute_0": [
+   "singular_of(sister,sisters)"
   ],
-  "ferry_english": [
-   "word_of_language(ferry, english)",
-   "ferry : word_of_language only {english}",
-   "instance_of(english, west_germanic)",
-   "west_germanic : GermanicBranch",
-   "GermanicBranch and inv(instance_of) value english ⊑ {west_germanic}"
-  ]
+  "identity_bridge_1": "has_female_counterpart(brother,sister)",
+  "identity_uniqueness_1": "brother : has_female_counterpart only ({sister} or not {sister})"
  },
  "firm": [
-  "gothic_eg",
-  "gothic_extinct",
-  "codex_gothic",
-  "ferry_english",
-  "gothic_branch"
+  "value_attribute_0",
+  "identity_bridge_1",
+  "identity_uniqueness_1"
  ],
  "queries": [
   {
    "q": 0,
-   "ask": "farjoskip : word_of_language some EastGermanicLanguage"
+   "find": "quarbel has_female_counterpart/singular_of ?"
   },
   {
    "q": 1,
-   "ask": "farjoskip : attested_in some SpokenNativelyToday",
-   "given": [
-    "farjoskip : attested_in max 1 Thing"
-   ]
+   "ask": "quarbel : has_female_counterpart some (inv(has_female_counterpart) value brother)"
   },
   {
    "q": 2,
-   "ask": "farjoskip : word_of_language some (inv(written_in_language) value codex)"
-  },
-  {
-   "q": 3,
-   "ask": "farjoskip : word_of_language some (instance_of some (GermanicBranch and inv(instance_of) some (inv(word_of_language) value ferry)))"
+   "not_checked": "Z3: exact lexical value/string operation"
   }
  ],
+ "bridge_refs": {
+  "value_attribute_0": [
+   "The plural of 'sister' is 'sisters'."
+  ],
+  "identity_bridge_1": [
+   "The female counterpart of the English noun 'brother' is 'sister'."
+  ]
+ },
  "fol": {
-  "notes": "As grammar-insert-0002. The 'no' needs each word to have one language (Gothic for 'farjoskip', English for 'ferry'); the chain takes this for granted, so both are presuppositions.",
   "decl": {
-   "sorts": {
-    "Lang": null,
-    "Branch": [
-     "west_germanic",
-     "east_germanic",
-     "north_germanic"
-    ]
-   },
    "consts": {
-    "gothic": "Lang",
-    "english": "Lang",
-    "farjoskip": "String",
-    "ferry": "String"
+    "value": "String"
    },
    "funcs": {
-    "word_of_language": "String Lang -> Bool",
-    "attests_word": "Lang String -> Bool",
-    "branch_of": "Lang -> Branch"
-   },
-   "vars": {
-    "l": "Lang",
-    "l2": "Lang",
-    "w": "String"
+    "syllables": "String -> Int"
    }
   },
   "local": {
-   "branch_of": "the branch of a language family a language belongs to (one branch per language)"
-  },
-  "facts": {
-   "words": {
-    "says": "The two words are spelled 'farjoskip' and 'ferry'.",
-    "z3": [
-     "farjoskip == \"farjoskip\"",
-     "ferry == \"ferry\""
-    ]
-   },
-   "attests_def": {
-    "says": "A word a language attests is a word of that language.",
-    "z3": "ForAll([l, w], Implies(attests_word(l, w), word_of_language(w, l)))"
-   },
-   "gothic_eg": {
-    "says": "Gothic is an East Germanic language.",
-    "z3": "branch_of(gothic) == east_germanic"
-   },
-   "english_wg": {
-    "says": "English is a West Germanic language.",
-    "z3": "branch_of(english) == west_germanic"
-   },
-   "ferry_english": {
-    "says": "The English word 'ferry' is a word of English.",
-    "z3": "word_of_language(ferry, english)"
-   },
-   "farjoskip_one_language": {
-    "says": "'Farjoskip' is a word of one language only. (closed world)",
-    "z3": "ForAll(l, Implies(word_of_language(farjoskip, l), l == gothic))"
-   },
-   "ferry_one_language": {
-    "says": "'Ferry' is a word of English only. (closed world)",
-    "z3": "ForAll(l, Implies(word_of_language(ferry, l), l == english))"
+   "syllables": {
+    "reads": "syllables"
    }
   },
+  "facts": {
+   "syllables_lexicon": [
+    "syllables(\"wife\") == 1",
+    "syllables(\"sister\") == 2"
+   ]
+  },
   "firm": [
-   "words",
-   "attests_def",
-   "gothic_eg",
-   "english_wg",
-   "ferry_english"
+   "syllables_lexicon"
   ],
-  "presuppositions": [
-   "farjoskip_one_language",
-   "ferry_one_language"
-  ],
+  "original": [],
   "edit": [
-   "attests_word(gothic, farjoskip)"
+   "value == \"sister\""
   ],
   "queries": [
    {
-    "q": 3,
-    "ask": "Exists([l, l2], And(word_of_language(farjoskip, l), word_of_language(ferry, l2), branch_of(l) == branch_of(l2)))"
+    "q": 2,
+    "find": "len(value)"
    }
   ]
  },
- "bridge_refs": {
-  "gothic_branch": [
-   "Gothic is an East Germanic language."
-  ],
-  "ferry_english": [
-   "English is a West Germanic language."
-  ]
- }
+ "source_sha256": "3d34d3e9180c12fe05be96b9f709fdfb89094afb9cf26d053cbf4d3ccc8c879e"
 }

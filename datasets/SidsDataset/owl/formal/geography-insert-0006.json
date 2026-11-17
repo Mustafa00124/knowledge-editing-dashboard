@@ -1,57 +1,79 @@
 {
  "id": "geography-insert-0006",
- "notes": "Relation insert; the symmetry the prompts state is already a RELATIONS.md tag (also given). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "hamburg": [
-   "Hamburg"
+  "ostravelle": [
+   "Ostravelle"
   ],
-  "rotterdam": [
-   "Rotterdam"
-  ],
-  "germany": [
-   "Germany"
-  ],
-  "netherlands": [
-   "the Netherlands",
-   "Netherlands"
+  "a_state_of_the_united_states": [
+   "a state of the United States"
   ]
  },
  "original": [],
  "edit": [
-  "tide_paired_with(hamburg, rotterdam)"
+  "has_political_status(ostravelle,a_state_of_the_united_states)"
  ],
  "background": {
-  "hamburg_de": "located_in(hamburg, germany)",
-  "rotterdam_nl": "located_in(rotterdam, netherlands)",
-  "rotterdam_second": "second_largest_city_of(rotterdam, netherlands)"
+  "value_property_0": [
+   "a_state_of_the_united_states : HasElectoralVotes"
+  ],
+  "value_property_2": [
+   "a_state_of_the_united_states : HasFlagStar"
+  ]
  },
  "firm": [
-  "hamburg_de",
-  "rotterdam_nl",
-  "rotterdam_second"
+  "value_property_0",
+  "value_property_2"
  ],
  "queries": [
   {
    "q": 0,
-   "ask": "tide_paired_with(rotterdam, hamburg)",
-   "given": [
-    "Sym(tide_paired_with)"
-   ]
+   "ask": "ostravelle : has_political_status some HasElectoralVotes"
   },
   {
    "q": 1,
-   "find": "rotterdam : tide_paired_with some (located_in value ?)",
-   "given": [
-    "Sym(tide_paired_with)"
-   ]
+   "not_checked": "Z3: sum of Senate seats for two distinct states"
   },
   {
    "q": 2,
-   "find": "hamburg : tide_paired_with some (located_in value ?)"
-  },
-  {
-   "q": 3,
-   "ask": "hamburg : tide_paired_with some (second_largest_city_of value netherlands)"
+   "ask": "ostravelle : has_political_status some HasFlagStar"
   }
- ]
+ ],
+ "bridge_refs": {
+  "value_property_0": [
+   "Every US state has electoral votes in US presidential elections."
+  ],
+  "value_property_2": [
+   "The flag of the United States has one star for each US state."
+  ]
+ },
+ "fol": {
+  "decl": {
+   "consts": {
+    "new_is_state": "Bool",
+    "seats_per_state": "Int"
+   }
+  },
+  "facts": {
+   "senate_rule": "seats_per_state == 2"
+  },
+  "firm": [
+   "senate_rule"
+  ],
+  "edit": [
+   "new_is_state"
+  ],
+  "queries": [
+   {
+    "q": 1,
+    "find": "If(new_is_state, seats_per_state + seats_per_state, 0)",
+    "choices": {
+     "4": [
+      "four"
+     ]
+    }
+   }
+  ]
+ },
+ "source_sha256": "d234c9681e2f3c7075b73ce834116c29aae17009f64f79a941f3eaa16bca16d8"
 }

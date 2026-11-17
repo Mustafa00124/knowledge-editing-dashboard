@@ -1,144 +1,76 @@
 {
  "id": "finance-delete-0002",
- "notes": "Delete of a stored fact. The Twin Towers are stored in Frankfurt by name (w1) or as the bank's headquarters building (w2, a rule over headquartered_in that gives nothing once the headquarters is deleted). Since 2026-10-31 'the towers are Deutsche Bank's headquarters building' is background (towers_hq: the bank is headquartered in the city the towers stand in), and w1 gives it up, the side fact the record's w1 lists (the towers' headquarters role is forgotten; FINDINGS A5). w2 keeps it, which changes nothing there. q3 ('same city as the ECB') is a join: the towers' city is the ECB's headquarters city (headquartered_in is functional); the ECB in Frankfurt is q3's bridge and 'the towers stand in one city' (one_city) the presupposition, both firm. Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "deutsche_bank": "Deutsche Bank",
+  "deutsche_bank": [
+   "Deutsche Bank"
+  ],
   "frankfurt": [
    "Frankfurt"
   ],
-  "hesse": [
-   "Hesse"
+  "munich": [
+   "Munich"
   ],
-  "towers": [
-   "the Deutsche Bank Twin Towers"
+  "the_main": [
+   "the Main"
   ],
-  "ecb": [
+  "goethe": [
+   "Goethe"
+  ],
+  "the_european_central_bank": [
    "the European Central Bank"
   ]
  },
  "original": [
-  "headquartered_in(deutsche_bank, frankfurt)"
+  "headquartered_in(deutsche_bank,frankfurt)"
  ],
  "edit": [],
  "background": {
-  "frankfurt_hesse": "located_in(frankfurt, hesse)",
-  "kinds": [
-   "frankfurt : City"
+  "single_value_presupposition": "Func(headquartered_in)",
+  "value_attribute_1": [
+   "on_river(frankfurt,the_main)"
   ],
-  "towers_hq": "located_in(towers, ?x), City(?x) -> headquartered_in(deutsche_bank, ?x)",
-  "ecb_frankfurt": "headquartered_in(ecb, frankfurt)",
-  "one_city": "located_in(towers, ?a), City(?a), located_in(towers, ?b), City(?b) -> same(?a, ?b)"
+  "identity_bridge_2": "born_in(goethe,frankfurt)",
+  "identity_uniqueness_2": "goethe : born_in only ({frankfurt} or not {frankfurt})",
+  "identity_bridge_related[0]": "headquartered_in(the_european_central_bank,frankfurt)",
+  "identity_uniqueness_related[0]": "the_european_central_bank : headquartered_in only ({frankfurt} or not {frankfurt})"
  },
  "firm": [
-  "frankfurt_hesse",
-  "kinds",
-  "ecb_frankfurt",
-  "one_city"
+  "single_value_presupposition",
+  "value_attribute_1",
+  "identity_bridge_2",
+  "identity_uniqueness_2",
+  "identity_bridge_related[0]",
+  "identity_uniqueness_related[0]"
  ],
- "worlds": {
-  "w1": {
-   "stores": [
-    "located_in(towers, frankfurt)"
-   ],
-   "gives_up": [
-    "towers_hq"
-   ]
-  },
-  "w2": {
-   "stores": [
-    "headquartered_in(deutsche_bank, ?x) -> located_in(towers, ?x)"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "ask": "headquartered_in(deutsche_bank, frankfurt)"
+   "ask": "headquartered_in(deutsche_bank,munich)"
   },
   {
    "q": 1,
-   "find": "deutsche_bank headquartered_in/located_in ?"
+   "find": "deutsche_bank headquartered_in/on_river ?"
   },
   {
    "q": 2,
-   "find": "towers located_in ?"
+   "ask": "deutsche_bank : headquartered_in some (inv(born_in) value goethe)"
   },
   {
-   "q": 3,
-   "ask": "towers : located_in some (City and inv(headquartered_in) value ecb)"
+   "q": "related[0]",
+   "ask": "deutsche_bank : headquartered_in some (inv(headquartered_in) value the_european_central_bank)"
   }
  ],
- "fol": {
-  "notes": "One uninterpreted sort for organisations, buildings and places; headquartered_in is a function (RELATIONS.md: functional). As the DL file: the towers are in Frankfurt by name (w1) or wherever the bank's headquarters is (w2); towers_hq (the bank is headquartered in the city the towers stand in) is background that w1 gives up (the side fact the record's w1 lists). 'Same city' needs the towers to stand in one city (firm) and the named cities to be distinct. Delete: the bank's headquarters city is left open, so in w2 the towers' city is too.",
-  "decl": {
-   "sorts": {
-    "Ent": null
-   },
-   "consts": {
-    "deutsche_bank": "Ent",
-    "ecb": "Ent",
-    "towers": "Ent",
-    "frankfurt": "Ent"
-   },
-   "funcs": {
-    "headquartered_in": "Ent -> Ent",
-    "located_in": "Ent Ent -> Bool",
-    "city": "Ent -> Bool"
-   },
-   "vars": {
-    "c": "Ent",
-    "d": "Ent"
-   }
-  },
-  "facts": {
-   "kinds": {
-    "says": "Frankfurt is a city.",
-    "z3": [
-     "city(frankfurt)"
-    ]
-   },
-   "one_city": {
-    "says": "A building stands in one city.",
-    "z3": "ForAll([c, d], Implies(And(city(c), city(d), located_in(towers, c), located_in(towers, d)), c == d))"
-   },
-   "ecb_frankfurt": {
-    "says": "The European Central Bank is headquartered in Frankfurt. (stored)",
-    "z3": "headquartered_in(ecb) == frankfurt"
-   },
-   "towers_hq": {
-    "says": "The Deutsche Bank Twin Towers are Deutsche Bank's headquarters building: the bank is headquartered in the city the towers stand in.",
-    "z3": "ForAll(c, Implies(And(city(c), located_in(towers, c)), headquartered_in(deutsche_bank) == c))"
-   }
-  },
-  "firm": [
-   "kinds",
-   "one_city",
-   "ecb_frankfurt"
+ "bridge_refs": {
+  "value_attribute_1": [
+   "The Main flows through Frankfurt."
   ],
-  "original": [
-   "headquartered_in(deutsche_bank) == frankfurt"
+  "identity_bridge_2": [
+   "Goethe was born in Frankfurt."
   ],
-  "edit": [],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "located_in(towers, frankfurt)"
-    ],
-    "gives_up": [
-     "towers_hq"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "located_in(towers, headquartered_in(deutsche_bank))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 3,
-    "ask": "Exists(c, And(city(c), located_in(towers, c), headquartered_in(ecb) == c))"
-   }
+  "identity_bridge_related[0]": [
+   "The European Central Bank is headquartered in Frankfurt."
   ]
- }
+ },
+ "source_sha256": "b70ae90f950ffa55c80a0a0237da5b3cb5ae2ab3e8ef23eeeaf0b8a0fbbadf4c"
 }

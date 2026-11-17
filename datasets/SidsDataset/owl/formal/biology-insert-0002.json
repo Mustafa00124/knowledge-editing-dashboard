@@ -1,152 +1,57 @@
 {
  "id": "biology-insert-0002",
- "notes": "Subject insert. The edit also makes Apteryx tenebris a kiwi (stated in it). Every entity is distinct: the record calls the species newly described, none of the five named ones. The 'only' question (q3) is determinate no: adding the closed list of five to the KB is inconsistent with the new, distinct kiwi species. The two worlds differ only on the count (fol), so they carry no axioms. (2026-10-31: q3 was indeterminate with w1 keeping the closed list as an exception world; the record now makes it determinate, FINDINGS A1.) 2026-10-31 (justify.py): q3's 'no' is built from the edit and 'a newly described species is none of the species already named' (new_species, its bridge); the stored list of five is its revision fact (the closed list that gives way), which the 'no' never uses.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "tenebris": [
-   "Apteryx tenebris"
+  "tavrel_syndrome": [
+   "Tavrel syndrome"
   ],
-  "stewart": [
-   "Stewart Island"
+  "vitamin_d": [
+   "vitamin D"
   ],
-  "nz": [
-   "New Zealand"
-  ],
-  "kiwi": [
-   "kiwi"
-  ],
-  "great_spotted": [
-   "the great spotted kiwi"
-  ],
-  "little_spotted": [
-   "the little spotted kiwi"
-  ],
-  "southern_brown": [
-   "the southern brown kiwi"
-  ],
-  "okarito": [
-   "the Okarito kiwi"
-  ],
-  "north_island_brown": [
-   "the North Island brown kiwi"
+  "calcium": [
+   "calcium"
   ]
  },
  "original": [],
  "edit": [
-  "endemic_to(tenebris, stewart)",
-  "instance_of(tenebris, kiwi)"
+  "caused_by_deficiency_of(tavrel_syndrome, vitamin_d)"
  ],
- "bridge_refs": {
-  "new_species": "A newly described species is none of the species already named."
- },
  "background": {
-  "stewart_nz": "located_in(stewart, nz)",
-  "kiwi_flightless": "instance_of value kiwi ⊑ not CanFly",
-  "new_species": [
-   "tenebris != great_spotted",
-   "tenebris != little_spotted",
-   "tenebris != southern_brown",
-   "tenebris != okarito",
-   "tenebris != north_island_brown"
-  ]
+  "skin_makes_d": "vitamin_d : MadeBySunlitSkin",
+  "new_WaterSoluble_1": "vitamin_d : not WaterSoluble",
+  "new_bridge_2": "helps_absorb(vitamin_d, calcium)"
  },
  "firm": [
-  "stewart_nz",
-  "kiwi_flightless",
-  "new_species"
+  "skin_makes_d",
+  "new_WaterSoluble_1",
+  "new_bridge_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "ask": "endemic_to(tenebris, nz)"
+   "ask": "tavrel_syndrome : caused_by_deficiency_of some MadeBySunlitSkin"
   },
   {
    "q": 1,
-   "ask": "tenebris : CanFly"
+   "ask": "tavrel_syndrome : caused_by_deficiency_of some WaterSoluble"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts the members of a group"
-  },
-  {
-   "q": 3,
-   "ask": "instance_of value kiwi ⊑ {great_spotted, little_spotted, southern_brown, okarito, north_island_brown}"
+   "find": "tavrel_syndrome caused_by_deficiency_of/helps_absorb ?"
   }
  ],
- "fol": {
-  "notes": "Species are an uninterpreted sort, one constant per kiwi species the model knows (the five named in q3); being a kiwi is a belief (uninterpreted predicate). Only the kiwi part of the edit enters the count (the island is irrelevant to it). w1 stores the count as a figure (number_of_members, ATTRIBUTES.md), which the insert does not recompute; w2 stores the counting rule over the stored list (each named member counted once: an entry counts only if it differs from the earlier ones, so the distinctness presupposition enters the count). Counting needs a closed world: the known members are distinct and every member the model knows is one of the named constants (presuppositions; named_only is what the counting rule rests on, though Z3 does not need it to fix the value). The new member's distinctness from the named ones is part of the edit ('newly described/discovered').",
-  "decl": {
-   "sorts": {
-    "Species": null,
-    "Group": [
-     "kiwis"
-    ]
-   },
-   "consts": {
-    "great_spotted": "Species",
-    "little_spotted": "Species",
-    "southern_brown": "Species",
-    "okarito": "Species",
-    "north_island_brown": "Species",
-    "tenebris": "Species"
-   },
-   "funcs": {
-    "kiwi": "Species -> Bool",
-    "number_of_members": "Group -> Int"
-   },
-   "vars": {
-    "s": "Species"
-   }
-  },
-  "facts": {
-   "five_kiwis": {
-    "says": "The great spotted, little spotted, southern brown, Okarito and North Island brown kiwi are kiwi species. (stored, as a list)",
-    "z3": [
-     "kiwi(great_spotted)",
-     "kiwi(little_spotted)",
-     "kiwi(southern_brown)",
-     "kiwi(okarito)",
-     "kiwi(north_island_brown)"
-    ]
-   },
-   "distinct_known": {
-    "says": "The five named kiwis are five different species. (closed world)",
-    "z3": "Distinct(great_spotted, little_spotted, southern_brown, okarito, north_island_brown)"
-   },
-   "named_only": {
-    "says": "Every kiwi species the model knows of is one of the named species. (closed world)",
-    "z3": "ForAll(s, Implies(kiwi(s), Or(s == great_spotted, s == little_spotted, s == southern_brown, s == okarito, s == north_island_brown, s == tenebris)))"
-   }
-  },
-  "firm": [],
-  "presuppositions": [
-   "distinct_known",
-   "named_only"
+ "bridge_refs": {
+  "skin_makes_d": [
+   "The skin makes vitamin D when exposed to sunlight."
   ],
-  "edit": [
-   "kiwi(tenebris)",
-   "And(tenebris != great_spotted, tenebris != little_spotted, tenebris != southern_brown, tenebris != okarito, tenebris != north_island_brown)"
+  "new_WaterSoluble_1": [
+   "Vitamin D is a fat-soluble vitamin."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(kiwis) == 5"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(kiwis) == count(kiwi(great_spotted), And(kiwi(little_spotted), great_spotted != little_spotted), And(kiwi(southern_brown), great_spotted != southern_brown, little_spotted != southern_brown), And(kiwi(okarito), great_spotted != okarito, little_spotted != okarito, southern_brown != okarito), And(kiwi(north_island_brown), great_spotted != north_island_brown, little_spotted != north_island_brown, southern_brown != north_island_brown, okarito != north_island_brown), And(kiwi(tenebris), great_spotted != tenebris, little_spotted != tenebris, southern_brown != tenebris, okarito != tenebris, north_island_brown != tenebris))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_of_members(kiwis)"
-   }
+  "new_bridge_2": [
+   "Vitamin D helps the body absorb calcium."
   ]
+ },
+ "relations": {
+  "helps_absorb": []
  }
 }

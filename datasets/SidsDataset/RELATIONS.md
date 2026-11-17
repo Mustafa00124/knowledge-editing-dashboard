@@ -165,6 +165,43 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `has_cairn_port` | region a has a cairn-port in town b (fictional; insert d003 makes it functional) | associative | | Brittany has a cairn-port in Brest. |
 | `cairn_bound_to` | place a is cairn-bound to place b (fictional; insert d003 makes it asymmetric) | associative | | Trondheim is cairn-bound to Valparaíso. |
 
+| `longest_undefended_border_with` | country a shares the longest undefended border with country b | associative | `functional` | Canada shares its longest undefended border with the United States. |
+| `west_coast_on` | country a has ocean b along its west coast | associative | | Mexico has the Pacific Ocean along its west coast. |
+
+| `behind` | anatomical organ a lies behind organ b | associative | `cardinality:many` | The pancreas lies behind the stomach. |
+| `has_nucleoside` | nucleobase a is the base in nucleoside b | associative | `cardinality:many` | Guanine is the base in guanosine. |
+| `surrounded_by` | anatomical organ a is surrounded by substance or structure b | associative | `cardinality:many` | The brain is surrounded by cerebrospinal fluid. |
+| `born_in_year` | person a was born in year b (the named-value version of the born_in_year attribute) | associative | `functional` | Alexander Fleming was born in 1881. |
+| `used_xray_images_of` | discoverer or discovery team a used the X-ray diffraction images of scientist b | associative | `cardinality:many` | Watson and Crick used Rosalind Franklin's X-ray diffraction images. |
+| `requires_mineral` | organ a needs mineral b to perform the function asked about | associative | `cardinality:many` | The thyroid gland requires iodine to make hormones. |
+| `helps_absorb` | nutrient a helps the body absorb nutrient or mineral b | causal | `causal`, `cardinality:many` | Vitamin D helps the body absorb calcium. |
+| `secretes` | organ a secretes substance b | causal | `causal`, `cardinality:many` | The liver secretes bile. |
+| `acts_on` | drug or drug class a acts on anatomical organ b | causal | `causal`, `cardinality:many` | Sulfonylurea drugs act on the pancreas. |
+| `hydrogen_bonds_to_partner` | DNA base a is held to its partner by b hydrogen bonds (named count) | associative | `functional` | Cytosine is held to its partner by three hydrogen bonds. |
+| `held_dukedom` | person a held dukedom b | associative | `cardinality:many` | Prince Philip held the Dukedom of Edinburgh. |
+| `first_monarch_of` | monarch a was the first monarch of royal house b | associative | `cardinality:many` | King George V was the first monarch of the House of Windsor. |
+| `authorized_by` | event or action a was authorized by person b | associative | `cardinality:many` | The atomic bombings of Hiroshima and Nagasaki were authorized by Harry S. Truman. |
+| `funeral_held_at` | person a's funeral was held at site b | associative | `cardinality:many` | Isaac Newton's funeral was held at Westminster Abbey. |
+| `professor_of` | person or character a was a professor of subject b | associative | `cardinality:many` | Professor Moriarty was a professor of mathematics. |
+| `first_appeared_in` | fictional character a first appeared in work b | associative | `cardinality:many` | Professor Moriarty first appeared in The Final Problem. |
+| `has_main_entrance` | building or museum a has main entrance b | associative | `cardinality:many` | The Louvre's main entrance is a glass pyramid. |
+| `close_friends_with` | person or fictional character a is close friends with b | associative | `symmetric`, `cardinality:many` | Ishmael becomes close friends with Queequeg. |
+| `sails_on` | person or fictional character a sails on ship b | associative | `cardinality:many` | Ishmael sails on the Pequod. |
+| `has_main_character` | literary work a has central character b | associative | `cardinality:many` | The Hobbit has Bilbo Baggins as its central character. |
+| `has_dragon` | literary work a features dragon b | associative | `cardinality:many` | The Hobbit features Smaug. |
+| `blinded` | person or fictional character a blinded b | associative | `cardinality:many` | Odysseus blinded Polyphemus. |
+| `afraid_of` | person or fictional character a is afraid of b | associative | `cardinality:many` | Captain Hook is afraid of a crocodile. |
+| `captain_of` | person or fictional character a is captain of ship b | associative | `cardinality:many` | Captain Hook is captain of the Jolly Roger. |
+| `cousin_of` | person or fictional character a is a cousin of b | associative | `symmetric`, `cardinality:many` | Nick Carraway is a cousin of Daisy Buchanan. |
+| `only_vulnerable_part` | person or fictional character a is vulnerable only at body part b | associative | `functional` | Achilles's only vulnerable body part is his heel. |
+| `painted_in_decade` | painting a was painted in decade b (a named decade, without arithmetic) | associative | `cardinality:many` | The Birth of Venus was painted in the 1480s. |
+| `reichenbach_opponent_of` | character a fought character b at the Reichenbach Falls | associative | `symmetric`, `cardinality:many` | Sherlock Holmes fought Professor Moriarty at the Reichenbach Falls. |
+| `museum_best_known_for_displaying` | painting a is the display for which museum b is best known | associative | `cardinality:many` | The Mona Lisa is the display for which the Louvre is best known. |
+| `sinking_sole_survivor` | sinking event a had person or character b as its sole survivor | associative | `functional` | The sinking of the Pequod had Ishmael as its sole survivor. |
+| `recommended_predecessor` | book a is recommended to be read immediately after book b | associative | `cardinality:many` | The Lord of the Rings is recommended to be read after The Hobbit. |
+| `left_infant_for_war_by` | infant a was left behind by parent b when b went to war | associative | `cardinality:many` | Telemachus was left behind by Odysseus when he went to the Trojan War. |
+| `plays_in_orchestra_section` | orchestral instrument a plays in section b | associative | `cardinality:many` | The cello plays in the string section. |
+
 ### People
 
 | Relation | Reads as | Semantics | Tags | Example |
@@ -399,6 +436,24 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `at_war_with` | state a was at war with state b | associative | `symmetric`, `cardinality:many` | In the Seven Years' War, Prussia was at war with Austria. |
 | `built_as` | every structure of kind a was built to serve as b (a tomb, a granary, a fortress) | associative | | Every ancient Egyptian royal pyramid was built as a tomb. |
 
+| `pulled_by` | vehicle a is pulled by animals of kind b | associative | | Racing chariots were pulled by horses. |
+| `stores_material` | building or container a stores material b | associative | | A granary stores grain. |
+
+| `killed_by_eruption_of` | person a was killed by an eruption of volcano b | associative | | Pliny the Elder was killed by an eruption of Vesuvius. |
+| `last_erupted_in_year` | volcano a last erupted in year b | associative | | Mount Vesuvius last erupted in 1944. |
+| `completed_under` | building a was completed under ruler b | associative | | The Colosseum was completed under Titus. |
+| `opened_in_year` | building a opened in year b | associative | | The Colosseum opened in AD 80. |
+| `administered_by` | site a is administered by institution b | associative | | The Forbidden City is administered by the Palace Museum. |
+| `heritage_since` | site a has been a World Heritage Site since year b | associative | | The Forbidden City has been a World Heritage Site since 1987. |
+| `near` | place or landmark a is near city b | associative | | Mount Etna stands near Catania. |
+| `prime_minister_of` | person a was prime minister of country b | associative | | Winston Churchill was prime minister of the United Kingdom. |
+| `ended_by_treaty` | war a ended through treaty b | associative | | The War of 1812 ended through the Treaty of Ghent. |
+| `us_fought_against` | war a saw the United States fight country b | associative | | The War of 1812 saw the United States fight the United Kingdom. |
+| `built_in_century` | building a was built in century b | associative | | The Verona Arena was built in the first century. |
+| `court_moved_by` | palace a received a court moved there by ruler b | associative | | The Palace of Versailles received the court moved there by Louis XIV. |
+| `mother_in_law_of` | person a is mother-in-law of person b | associative | | Sara Delano Roosevelt was mother-in-law of Eleanor Roosevelt. |
+| `began_in_year` | war or event a began in year b | associative | | The War of 1812 began in 1812. |
+
 ### Finance
 
 Includes the textbook economic laws as causal TBox rules.
@@ -509,6 +564,26 @@ Includes the textbook economic laws as causal TBox rules.
 | `merged_with` | company a merged with company b (a company can take part in several mergers) | associative | `symmetric`, `cardinality:many` | Daimler-Benz merged with Chrysler. |
 | `deposit_insurance_limit` | deposits at bank a (or at every bank of class a) are insured up to amount b per depositor | associative | `functional` | Deposits at every FDIC-insured bank are insured up to $250,000 per depositor. |
 | `zorvels` | a zorvels b (fictional nonce verb; insert d003 makes it asymmetric) | associative | | The Bank of Canada zorvels the Reserve Bank of Australia. |
+
+| `price_response` | an asset's yield-change event a changes its price in direction b | causal | `functional` | A fixed-rate bond yield rise has a falling price response. |
+| `demand_response` | a price-rise event a changes demand for the linked good in direction b | causal | `functional` | A substitute's price rise has a rising demand response. |
+
+| `has_subunit` | currency a has subunit b | associative | | The Danish krone has the subunit øre. |
+| `brand_of` | brand a belongs to company b | associative | | Havoline is a brand of Texaco. |
+| `has_logo` | company a uses logo b | associative | | Mobil uses a red winged horse as its logo. |
+| `stands_for` | abbreviation a stands for phrase b | associative | | DAX stands for Deutscher Aktienindex. |
+| `has_symbol` | currency a uses symbol b | associative | | The euro uses the symbol €. |
+| `monetary_policy_set_by` | currency a has its monetary policy set by institution b | associative | | The euro has its monetary policy set by the European Central Bank. |
+| `held_in` | event a is held in place b | associative | | The Oktoberfest is held in Munich. |
+| `based_in` | person or organisation a is based in place b | associative | | The chief executive of Deutsche Bank is based in Frankfurt. |
+| `main_language` | city a has main spoken language b | associative | | Geneva has French as its main spoken language. |
+| `makes_brand` | company a makes product brand b | associative | | Sony makes PlayStation. |
+| `benchmark_index_of` | index a is the national benchmark for country b | associative | | The FTSE 100 is the national benchmark of the United Kingdom. |
+| `name_includes` | organisation a has the name of company b in its name | associative | | ExxonMobil includes the name of Mobil. |
+| `meets_in` | board or assembly a meets in city b | associative | | The IMF Executive Board meets in Washington, D.C.. |
+| `ultimately_owned_by` | franchise or property a is ultimately owned by company b | associative | | The Star Wars franchise is ultimately owned by the Walt Disney Company. |
+| `founded_in` | company a was founded in country b | associative | | JPMorgan Chase was founded in the United States. |
+| `largest_in_scope` | a named comparison scope a has largest member b (the scope fixes kind, metric and population) | associative | | The scope of Indonesian cities by population has Jakarta as its largest member. |
 
 ### Biology
 
@@ -703,6 +778,13 @@ Includes medicine: diseases, drugs, treatments.
 | `orvanth_bound_to` | particle a is orvanth-bound to particle b (fictional; insert d003 makes it symmetric) | associative | | The tau is orvanth-bound to the kaon. |
 | `family_includes` | the particle family a includes particle b: the inverse of `in_particle_family`, many-valued (the leptons include the electron, the muon, the tau and the three neutrinos) | associative | `inverse:in_particle_family`, `cardinality:many` | The leptons include the muon. |
 
+| `fusion_fuel` | fusion reaction a consumes element b as fuel | associative | `functional` | Hydrogen fusion consumes hydrogen. |
+| `fusion_product` | fusion reaction a produces element b | associative | `functional` | Hydrogen fusion produces helium. |
+| `powered_by_process` | star or reaction a is powered by nuclear process b | associative | | A main-sequence star is powered by hydrogen fusion. |
+| `has_viscosity_label` | viscosity response a is called b | associative | | Increasing viscosity under shear is shear thickening. |
+| `optimal_pump_speed` | viscosity response a is least viscous at pump speed b | associative | | A shear-thinning fluid is less viscous at higher shear. |
+| `beam_hall_shape` | beam path a calls for hall layout b | associative | | A straight beam path calls for a straight hall. |
+
 ### Literature and arts
 
 | Relation | Reads as | Semantics | Tags | Example |
@@ -809,6 +891,10 @@ Includes medicine: diseases, drugs, treatments.
 | `aria_in` | aria a is part of opera b (an aria belongs to one opera; it is part of that opera and of every work the opera is part of, and is by the opera's composer) | associative | `functional`, `subproperty:part_of`, `chain:part_of->part_of`, `chain:composed_by->composed_by` | The aria 'Nessun dorma' is part of the opera Turandot. |
 | `corresponded_with` | writer or artist a exchanged letters with b | associative | `symmetric`, `cardinality:many` | Emily Dickinson corresponded with Thomas Wentworth Higginson. |
 | `cinder_tithed_to` | work a is cinder-tithed to work b (fictional; insert d003 makes it asymmetric) | associative | | Hamlet is cinder-tithed to Don Quixote. |
+
+| `tidally_locked_to` | body a keeps the same face toward body b in its orbit | associative | `functional` | The Moon is tidally locked to Earth. |
+| `opposite_charge_of` | particle a has electric charge opposite particle b | associative | `symmetric` | The electron has charge opposite the proton. |
+| `si_unit_symbol` | SI unit a is written with symbol b | associative | `functional` | The joule is written with symbol J. |
 
 ### Technology
 
@@ -1086,7 +1172,7 @@ language (events) and causal rules about how languages and words change.
 | `base_form_of` | verb a is the base form whose simple past tense is b | associative | `functional`, `inverse:past_tense_of` | 'Go' is the base form whose past tense is 'went'. |
 | `singular_of` | noun a is the singular whose plural is b | associative | `functional`, `inverse:plural_of` | 'Child' is the singular whose plural is 'children'. |
 | `clipping_of` | word a is a clipping (shortened form) of word b | associative | `subproperty:derived_from` | 'Flu' is a clipping of 'influenza'. |
-| `has_head` | compound noun a has as its head (last element) noun b | associative | `chain:has_gender->has_gender`, `inverse:head_of` | 'Vogelhaus' has the head 'Haus'. |
+| `has_head` | headed compound a has as its grammatical head b (one head in the fixed ordinary analysis used by the records) | associative | `chain:has_gender->has_gender`, `chain:word_class->word_class`, `functional`, `inverse:head_of` | 'Birdhouse' has the head 'house'. |
 | `inflected_form_of` | word form a is an inflected form of word b | associative | `chain:word_of_language->word_of_language`, `cardinality:many` | 'Went' is an inflected form of 'go'. |
 | `word_of_language` | word a is a word of language b | associative | `cardinality:many` | 'Haus' is a German word. |
 | `has_grammatical_person` | personal pronoun a is in grammatical person b | associative | `functional`, `inverse:grammatical_person_of` | 'They' is a third-person pronoun. |
@@ -1140,8 +1226,8 @@ language (events) and causal rules about how languages and words change.
 | `dross_turned_to` | word a is dross-turned to word b (fictional; insert 0016 makes it symmetric) | associative |  | 'Tall' is dross-turned to 'tower'. |
 | `vesper_matched_with` | word a is vesper-matched with word b (fictional; insert 0017 denies it is a subproperty of derived_from) | associative |  | 'Phone' is vesper-matched with 'telephone'. |
 | `has_wren_form` | verb a has the wren-form b (fictional; insert 0018 gives it the inverse past_tense_of) | associative |  | 'Sing' has the wren-form 'sung'. |
-| `bough_hinged_to` | German compound noun a is bough-hinged to noun b (fictional; insert 0019 denies the chain with has_gender) | associative |  | 'Handschuh' is bough-hinged to 'Schuh'. |
-| `has_sedge_mark` | German noun a has the sedge-mark b (fictional; insert 0020 makes it non-functional) | associative |  | 'Hoffnung' has the sedge-mark 'hope'. |
+| `bough_hinged_to` | English compound a is bough-hinged to word b (fictional; insert 0019 denies the chain with has_gender) | associative |  | 'Handschuh' is bough-hinged to 'Schuh'. |
+| `has_sedge_mark` | English noun a has the sedge-mark b (fictional; insert 0020 makes it non-functional) | associative |  | 'Hoffnung' has the sedge-mark 'hope'. |
 | `author_wrote_in` | author a wrote their works in language b (and, by the chain, in every language group b belongs to) | associative | `chain:belongs_to_language_group->author_wrote_in`, `cardinality:many` | William Shakespeare wrote in English. |
 | `has_feminine_form` | English noun a (a masculine title or role noun) has the feminine form b, usually made with a suffix such as '-ess' (functional for the nouns the dataset uses, each of which has one standard feminine form) | associative | `functional`, `inverse:feminine_form_of` | 'Emperor' has the feminine form 'empress'. |
 | `feminine_form_of` | English noun a is the feminine form of noun b (functional for the nouns the dataset uses: each feminine form belongs to one masculine noun) | associative | `functional`, `inverse:has_feminine_form` | 'Duchess' is the feminine form of 'duke'. |
@@ -1151,6 +1237,12 @@ language (events) and causal rules about how languages and words change.
 | `includes_language` | language group a includes language or language group b | associative | `inverse:belongs_to_language_group`, `cardinality:many` | The Slavic languages include Polish. |
 | `script_used_for` | script a is used to write language b | associative | `inverse:written_in_script`, `cardinality:many` | Kanji are used to write Japanese. |
 | `sedge_filed_under` | word a is sedge-filed under word b (fictional; insert d003, paired with replace d006, is given the property asymmetric) | associative | | 'Lantern' is sedge-filed under 'harbor'. |
+
+| `descends_from` | language branch a descends from ancestral language b | associative | | The Semitic languages descend from Proto-Semitic. |
+| `french_translation` | word a has French translation b | associative | | The French translation of duchess is duchesse. |
+| `associated_territory` | title a is associated with territory kind b | associative | | A duchess is associated with a duchy. |
+
+| `has_female_counterpart` | masculine kinship or role noun a has standard female counterpart b (directed male-to-female reading; different male nouns may share a female noun) | associative | `functional` | The female counterpart of husband is wife; the female counterpart of brother is sister. |
 
 ## RBox items
 

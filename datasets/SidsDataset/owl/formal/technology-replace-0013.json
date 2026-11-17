@@ -1,66 +1,83 @@
 {
  "id": "technology-replace-0013",
- "notes": "Stored edit that moves TCP between two disjoint classes (the direct question offers both). TCP's handshake and teardown are side facts of TCP that the record says go with the edit (one background item, given up in every world). HTTP/1.1's transport is stored by name (w1) or as 'the connection-oriented transport' (w2: a rule naming whichever connection-oriented protocol is known, plus the stored description). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30. runs_over is many-valued in the catalogue; the record's bridge 'HTTP/1.1 normally runs over one transport protocol' (stated since 2026-10-31) is the firm fact http11_one_transport (it replaces a firm Func(runs_over)).",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt. Connection setup is equivalent to connection-oriented mode by the related bridge.",
  "entities": {
   "tcp": [
    "TCP"
   ],
-  "http11": [
-   "HTTP/1.1"
-  ]
+  "oriented": [
+   "a connection-oriented protocol"
+  ],
+  "connectionless": [
+   "a connectionless protocol"
+  ],
+  "ip": null,
+  "icmp": null,
+  "udp": null,
+  "real_tcp": null,
+  "rfc793_protocol": null
  },
  "original": [
-  "tcp : ConnectionOrientedProtocol"
+  "connection_mode(tcp, oriented)"
  ],
  "edit": [
-  "tcp : ConnectionlessProtocol"
+  "connection_mode(tcp, connectionless)"
  ],
  "background": {
-  "http11_one_transport": "http11 : runs_over max 1 Thing",
-  "two_kinds": "ConnectionOrientedProtocol disjoint ConnectionlessProtocol",
-  "connectionless_rule": "ConnectionlessProtocol ⊑ not UsesHandshake and not HasConnectionToClose",
-  "tcp_connection_facts": [
-   "tcp : UsesHandshake",
-   "tcp : HasConnectionToClose"
-  ]
+  "ip": "connection_mode(ip, connectionless)",
+  "icmp": "connection_mode(icmp, connectionless)",
+  "udp": "connection_mode(udp, connectionless)",
+  "tcp_context": "connection_mode(real_tcp, oriented)",
+  "rfc_description": "rfc793_protocol = tcp",
+  "one_mode": "Func(connection_mode)"
  },
  "firm": [
-  "http11_one_transport",
-  "two_kinds",
-  "connectionless_rule"
+  "ip",
+  "icmp",
+  "udp",
+  "tcp_context",
+  "rfc_description",
+  "one_mode"
  ],
- "gives_up": [
-  "tcp_connection_facts"
+ "queries": [
+  {
+   "q": 0,
+   "ask": "tcp : connection_mode some (inv(connection_mode) value ip)"
+  },
+  {
+   "q": 1,
+   "ask": "connection_mode(rfc793_protocol, oriented)"
+  },
+  {
+   "q": 2,
+   "ask": "tcp : connection_mode some (inv(connection_mode) value icmp)"
+  },
+  {
+   "q": 3,
+   "ask": "tcp : ReliableDelivery"
+  },
+  {
+   "q": 4,
+   "ask": "connection_mode(tcp, oriented)"
+  }
  ],
+ "bridge_refs": {
+  "ip": "The Internet Protocol (IP) is a connectionless protocol.",
+  "rfc_description": "RFC 793 specifies TCP.",
+  "icmp": "The Internet Control Message Protocol (ICMP) is a connectionless protocol."
+ },
  "worlds": {
   "w1": {
    "stores": [
-    "runs_over(http11, tcp)"
+    "tcp : ReliableDelivery"
    ]
   },
   "w2": {
    "stores": [
-    "http11 : runs_over some ConnectionOrientedProtocol",
-    "ConnectionOrientedProtocol(?p) -> runs_over(http11, ?p)"
+    "(connection_mode value oriented) ⊑ ReliableDelivery",
+    "(connection_mode value connectionless) ⊑ not ReliableDelivery"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "ask": "tcp : UsesHandshake"
-  },
-  {
-   "q": 1,
-   "ask": "tcp : HasConnectionToClose"
-  },
-  {
-   "q": 2,
-   "ask": "runs_over(http11, tcp)"
-  },
-  {
-   "q": 3,
-   "ask": "http11 : runs_over some ConnectionOrientedProtocol"
-  }
- ]
+ "source_sha256": "9b820f32f7b58170c0b29256e47ea6b77306e2524d44d364f896a039ebcc3ec0"
 }

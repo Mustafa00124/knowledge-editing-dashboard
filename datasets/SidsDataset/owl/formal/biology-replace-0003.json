@@ -1,84 +1,144 @@
 {
  "id": "biology-replace-0003",
- "notes": "Derived edit. Animal classes are individuals (instance_of), so the class can be a value of transmitted_by_class. The definitional premise \"a disease is transmitted by an animal of whatever class its carrier belongs to\" is the role chain transmitted_by ∘ instance_of ⊑ transmitted_by_class (OWL, so it also reaches an unnamed carrier). The record's bridges 'the arthropods that transmit the disease all belong to one class' (one_vector_class, for this disease only: the relation is many-valued in general) and 'no animal is both an insect and an arachnid' (one_animal_class) are firm. q1 reads \"of the same class as X\" over the two classes in play. (2026-10-31: one_vector_class was a general disjointness the record did not state.) Since 2026-10-31 the record says 'arthropods' (rats also spread plague); the carriers in this file are the arthropod vectors. 2026-10-31: the worlds' adds were dropped: w1's 'fleas are of the other class' plus the kept carrier premise re-derived the edit, and w2's 'carried by some animal of the other class' restated it, so every answer followed without the edit (justify.py no_edit). What the determinate and per-world queries ask now follows from the edit, the kept premise and the one-class bridge (w1: fleas are no longer of their old class; w2: fleas no longer carry the disease). bridge_refs map the one-class and one-animal-class bridges.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "plague": [
-   "bubonic plague"
+  "lion": [
+   "the lion"
   ],
-  "fleas": [
-   "fleas"
+  "genus_panthera": [
+   "the genus Panthera",
+   "Panthera"
   ],
-  "insect": [
-   "an insect",
-   "insect",
-   "insects"
+  "genus_canis": [
+   "the genus Canis",
+   "Canis"
   ],
-  "spiders": [
-   "spiders"
+  "gray_wolf": [
+   "the gray wolf"
   ],
-  "arachnid": [
-   "an arachnid",
-   "arachnid",
-   "arachnids"
-  ]
+  "canidae": [
+   "Canidae"
+  ],
+  "alias_q2": null
  },
  "original": [
-  "transmitted_by_class(plague, insect)"
+  "in_genus(lion, genus_panthera)"
  ],
  "edit": [
-  "transmitted_by_class(plague, arachnid)"
- ],
- "bridge_refs": {
-  "one_vector_class": "The arthropods that transmit bubonic plague all belong to one class.",
-  "one_animal_class": "No animal is both an insect and an arachnid."
- },
- "premises": [
-  "plague_fleas",
-  "fleas_insect",
-  "carrier_rule"
+  "in_genus(lion, genus_canis)"
  ],
  "background": {
-  "plague_fleas": "transmitted_by(plague, fleas)",
-  "fleas_insect": "instance_of(fleas, insect)",
-  "carrier_rule": "transmitted_by o instance_of ⊑ transmitted_by_class",
-  "spiders_class": "instance_of(spiders, arachnid)",
-  "one_animal_class": "(instance_of value insect) disjoint (instance_of value arachnid)",
-  "one_vector_class": "plague : not ((transmitted_by_class value insect) and (transmitted_by_class value arachnid))"
+  "comparison_0": "in_genus(gray_wolf, genus_canis)",
+  "family_canis": [
+   "in_family(genus_canis, canidae)",
+   "genus_panthera : not (in_family value canidae)"
+  ],
+  "bind_q2": "alias_q2 = lion",
+  "cat_families": [
+   "genus_panthera : CatFamilyGenus",
+   "genus_canis : not CatFamilyGenus"
+  ]
  },
  "firm": [
-  "carrier_rule",
-  "spiders_class",
-  "one_vector_class",
-  "one_animal_class"
+  "comparison_0",
+  "family_canis",
+  "bind_q2",
+  "cat_families"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "fleas_insect"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "plague_fleas"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "ask": "plague : transmitted_by some (instance_of value insect)"
+   "ask": "lion : in_genus some (inv(in_genus) value gray_wolf)"
   },
   {
    "q": 1,
-   "ask": "plague : transmitted_by_class some ({insect, arachnid} and inv(instance_of) value spiders)"
+   "ask": "lion : in_genus some (in_family value canidae)"
   },
   {
    "q": 2,
-   "ask": "transmitted_by(plague, fleas)"
+   "find": "alias_q2 in_genus ?"
+  },
+  {
+   "q": 4,
+   "ask": "lion : in_genus some CatFamilyGenus"
   },
   {
    "q": 3,
-   "ask": "instance_of(fleas, insect)"
+   "not_checked": "fol: concatenating a genus name and the epithet leo, checked by Z3; this query needs a fol label"
   }
- ]
+ ],
+ "worlds": {
+  "w1": {},
+  "w2": {}
+ },
+ "bridge_refs": {
+  "comparison_0": [
+   "The gray wolf belongs to the genus Canis."
+  ],
+  "family_canis": [
+   "The genus Canis belongs to the family Canidae."
+  ],
+  "bind_q2": [
+   "The lion is known as the king of the jungle."
+  ],
+  "cat_families": [
+   "The genus Canis belongs to the family Canidae."
+  ]
+ },
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Genus": [
+     "panthera",
+     "canis"
+    ]
+   },
+   "consts": {
+    "lion_genus": "Genus",
+    "scientific_name": "String"
+   },
+   "funcs": {
+    "genus_spelling": "Genus -> String"
+   }
+  },
+  "local": {
+   "genus_spelling": "Literal spelling of the genus name."
+  },
+  "facts": {
+   "spellings": {
+    "says": "The genera are spelled Panthera and Canis, and the species epithet is leo.",
+    "z3": [
+     "genus_spelling(panthera) == \"Panthera\"",
+     "genus_spelling(canis) == \"Canis\""
+    ]
+   }
+  },
+  "firm": [
+   "spellings"
+  ],
+  "original": [
+   "lion_genus == panthera"
+  ],
+  "edit": [
+   "lion_genus == canis"
+  ],
+  "worlds": {
+   "w1": {
+    "stores": [
+     "scientific_name == \"Panthera leo\""
+    ]
+   },
+   "w2": {
+    "stores": [
+     "scientific_name == genus_spelling(lion_genus) + \" leo\""
+    ]
+   }
+  },
+  "queries": [
+   {
+    "q": 3,
+    "find": "scientific_name"
+   }
+  ]
+ }
 }

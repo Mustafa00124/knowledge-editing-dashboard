@@ -1,132 +1,73 @@
 {
  "id": "physics-insert-0005",
- "notes": "Subject-object insert. Annihilation is a firm rule over antiparticle_of (relation can_annihilate_with); the charge query is fol (arithmetic: the opposite of a given value). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30. q1 and q2 carry the mass and the spin unchanged across antiparticle_of: the values are named individuals (has_mass, has_spin, functional, catalogued 2026-10-31) and 'a particle and its antiparticle have the same mass / spin' are firm rules, as the annihilation rule. Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "zelthon": [
-   "the zelthon"
+  "cern": [
+   "the Orvane Accelerator Laboratory"
   ],
-  "pelquon": [
-   "the pelquon"
+  "geneva": [
+   "Geneva"
   ],
-  "mass_3_2": [
-   "3.2 GeV/c²"
+  "tokyo": [
+   "Tokyo"
   ],
-  "spin_half": [
-   "1/2"
-  ]
+  "switzerland": [
+   "Switzerland"
+  ],
+  "japan": [
+   "Japan"
+  ],
+  "lhc": null,
+  "meiji": null
  },
  "original": [],
  "edit": [
-  "antiparticle_of(zelthon, pelquon)"
+  "located_in(cern, tokyo)"
  ],
  "background": {
-  "annihilation": "antiparticle_of(?a, ?b) -> can_annihilate_with(?a, ?b)",
-  "same_mass": "antiparticle_of(?a, ?b), has_mass(?b, ?m) -> has_mass(?a, ?m)",
-  "same_spin": "antiparticle_of(?a, ?b), has_spin(?b, ?s) -> has_spin(?a, ?s)"
+  "geneva_country": "located_in(geneva, switzerland)",
+  "tokyo_country": "located_in(tokyo, japan)",
+  "cities": [
+   "geneva : City",
+   "tokyo : City"
+  ],
+  "countries": [
+   "switzerland : Country",
+   "japan : Country"
+  ],
+  "tokyo_capital": "tokyo : NationalCapital",
+  "geneva_notcapital": "geneva : not NationalCapital",
+  "collider": "located_in(lhc, cern)",
+  "meiji": "located_in(meiji, tokyo)"
  },
  "firm": [
-  "annihilation",
-  "same_mass",
-  "same_spin"
+  "geneva_country",
+  "tokyo_country",
+  "cities",
+  "countries",
+  "tokyo_capital",
+  "geneva_notcapital",
+  "collider",
+  "meiji"
  ],
  "queries": [
   {
    "q": 0,
-   "not_checked": "fol (arithmetic): opposite charge of a given value"
+   "find": "cern : located_in some (located_in value ?)"
   },
   {
    "q": 1,
-   "find": "zelthon has_mass ?",
-   "given": [
-    "has_mass(pelquon, mass_3_2)"
-   ]
+   "ask": "cern : located_in some NationalCapital"
   },
   {
    "q": 2,
-   "find": "zelthon has_spin ?",
-   "given": [
-    "has_spin(pelquon, spin_half)"
-   ]
-  },
-  {
-   "q": 3,
-   "ask": "can_annihilate_with(zelthon, pelquon)"
+   "ask": "cern : located_in some (inv(located_in) value meiji)"
   }
  ],
- "fol": {
-  "notes": "The three laws of antiparticles are firm rules over antiparticle_of; the prompt's value about the pelquon is a given fact. q3 (annihilation) is dl (HermiT).",
-  "decl": {
-   "sorts": {
-    "Particle": null
-   },
-   "consts": {
-    "zelthon": "Particle",
-    "pelquon": "Particle"
-   },
-   "funcs": {
-    "antiparticle_of": "Particle Particle -> Bool",
-    "electric_charge": "Particle -> Real",
-    "mass_gev": "Particle -> Real",
-    "spin": "Particle -> Real"
-   },
-   "vars": {
-    "a": "Particle",
-    "b": "Particle"
-   }
-  },
-  "facts": {
-   "opposite_charge": {
-    "says": "A particle and its antiparticle have opposite electric charges.",
-    "z3": "ForAll([a, b], Implies(antiparticle_of(a, b), electric_charge(a) == -electric_charge(b)))"
-   },
-   "same_mass": {
-    "says": "A particle and its antiparticle have the same mass.",
-    "z3": "ForAll([a, b], Implies(antiparticle_of(a, b), mass_gev(a) == mass_gev(b)))"
-   },
-   "same_spin": {
-    "says": "A particle and its antiparticle have the same spin.",
-    "z3": "ForAll([a, b], Implies(antiparticle_of(a, b), spin(a) == spin(b)))"
-   }
-  },
-  "firm": [
-   "opposite_charge",
-   "same_mass",
-   "same_spin"
-  ],
-  "edit": [
-   "antiparticle_of(zelthon, pelquon)"
-  ],
-  "queries": [
-   {
-    "q": 0,
-    "given": {
-     "pelquon_charge": {
-      "says": "The pelquon has an electric charge of −1 e.",
-      "z3": "electric_charge(pelquon) == -1"
-     }
-    },
-    "find": "electric_charge(zelthon)"
-   },
-   {
-    "q": 1,
-    "given": {
-     "pelquon_mass": {
-      "says": "The pelquon has a mass of 3.2 GeV/c².",
-      "z3": "mass_gev(pelquon) == 3.2"
-     }
-    },
-    "find": "mass_gev(zelthon)"
-   },
-   {
-    "q": 2,
-    "given": {
-     "pelquon_spin": {
-      "says": "The pelquon has spin 1/2.",
-      "z3": "spin(pelquon) == 1/2"
-     }
-    },
-    "find": "spin(zelthon)"
-   }
-  ]
- }
+ "bridge_refs": {
+  "tokyo_country": "Tokyo is in Japan.",
+  "tokyo_capital": "Tokyo is the capital of Japan.",
+  "meiji": "The Meiji Shrine is in Tokyo."
+ },
+ "source_sha256": "6d5746d3d187013f6f6d07488649c8f33e42f2e23f165ee9d6f17e4420378577"
 }

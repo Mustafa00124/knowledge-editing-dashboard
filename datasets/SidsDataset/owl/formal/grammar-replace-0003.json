@@ -1,180 +1,120 @@
 {
  "id": "grammar-replace-0003",
- "notes": "Derived edit. Premises: the past of 'swim' (swim_past), 'outswim' inflecting like 'swim' with 'out' in front (inflects_like_with_out), and the definitional combining rule (a SWRL rule over firm spelling facts prefixed_out). Regular vs irregular is read off the past form's kind (firm: an '-ed' form or a vowel-change form) through a functional relation. The combining rule is read both ways (a verb that inflects like 'swim' with 'out' in front has as its past 'out' plus the past of 'swim', and the other way round), so in w1, where the past of 'swim' gives way, the edit and the kept premise give 'swimmed'; w1 no longer adds the answer (FINDINGS E, since 2026-10-31). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "outswim": [
-   "outswim"
+  "husband": [
+   "husband"
   ],
-  "outswam": [
-   "outswam"
+  "wife": [
+   "wife"
   ],
-  "outswimmed": [
-   "outswimmed"
+  "sister": [
+   "sister"
   ],
-  "swim": [
-   "swim"
+  "wives": [
+   "wives"
   ],
-  "swam": [
-   "swam"
+  "sisters": [
+   "sisters"
   ],
-  "swimmed": [
-   "swimmed"
+  "brother": [
+   "brother"
   ],
-  "irregular": [
-   "irregular",
-   "an irregular verb"
-  ],
-  "regular": [
-   "regular",
-   "a regular verb"
-  ]
+  "the_english_noun_meaning_a_married_man": null
  },
  "original": [
-  "base_form_of(outswim, outswam)"
+  "has_female_counterpart(husband,wife)"
  ],
  "edit": [
-  "base_form_of(outswim, outswimmed)"
- ],
- "premises": [
-  "swim_past",
-  "outswim_like_swim",
-  "combining_rule",
-  "spelling"
+  "has_female_counterpart(husband,sister)"
  ],
  "background": {
-  "swim_past": "base_form_of(swim, swam)",
-  "outswim_like_swim": "inflects_like_with_out(outswim, swim)",
-  "combining_rule": [
-   "inflects_like_with_out(?v, ?b), base_form_of(?b, ?p), prefixed_out(?p, ?q) -> base_form_of(?v, ?q)",
-   "inflects_like_with_out(?v, ?b), base_form_of(?v, ?q), prefixed_out(?p, ?q) -> base_form_of(?b, ?p)"
+  "value_attribute_0": [
+   "singular_of(wife,wives)",
+   "singular_of(sister,sisters)"
   ],
-  "spelling": [
-   "prefixed_out(swam, outswam)",
-   "prefixed_out(swimmed, outswimmed)"
-  ],
-  "form_kinds": [
-   "outswimmed : EdForm",
-   "swimmed : EdForm",
-   "outswam : VowelChangeForm",
-   "swam : VowelChangeForm"
-  ],
-  "kind_rules": [
-   "base_form_of(?v, ?p), EdForm(?p) -> conjugation(?v, regular)",
-   "base_form_of(?v, ?p), VowelChangeForm(?p) -> conjugation(?v, irregular)"
-  ]
+  "identity_bridge_1": "has_female_counterpart(brother,sister)",
+  "identity_uniqueness_1": "brother : has_female_counterpart only ({sister} or not {wife, sister})",
+  "binding_3": "the_english_noun_meaning_a_married_man = husband"
  },
  "firm": [
-  "combining_rule",
-  "spelling",
-  "form_kinds",
-  "kind_rules"
+  "value_attribute_0",
+  "identity_bridge_1",
+  "identity_uniqueness_1",
+  "binding_3"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "swim_past"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "outswim_like_swim"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "not_checked": "fol: reads a string (the word left after removing 'out' from the past form)"
+   "find": "husband has_female_counterpart/singular_of ?"
   },
   {
    "q": 1,
-   "find": "outswim conjugation ?",
-   "candidates": [
-    "regular",
-    "irregular"
-   ]
+   "ask": "husband : has_female_counterpart some (inv(has_female_counterpart) value brother)"
   },
   {
    "q": 2,
-   "find": "swim base_form_of ?",
-   "candidates": [
-    "swam",
-    "swimmed"
-   ]
+   "not_checked": "Z3: exact lexical value/string operation"
   },
   {
    "q": 3,
-   "ask": "inflects_like_with_out(outswim, swim)"
+   "find": "the_english_noun_meaning_a_married_man has_female_counterpart ?"
+  },
+  {
+   "q": "related[0]",
+   "not_checked": "Z3: exact lexical value/string operation"
   }
  ],
+ "bridge_refs": {
+  "value_attribute_0": [
+   "The plural of 'sister' is 'sisters'."
+  ],
+  "identity_bridge_1": [
+   "The female counterpart of the English noun 'brother' is 'sister'."
+  ],
+  "binding_3": [
+   "The English noun meaning 'a married man' is 'husband'."
+  ]
+ },
  "fol": {
-  "notes": "past_tense (String, ATTRIBUTES.md) over a Verb enum. The combining rule is definitional (firm): a verb that inflects like another with 'out' in front has 'out' + that verb's past. Fact ids follow the DL file. The query strips 'out' from the past form.",
   "decl": {
-   "sorts": {
-    "Verb": [
-     "outswim",
-     "swim"
-    ]
+   "consts": {
+    "value": "String"
    },
    "funcs": {
-    "past_tense": "Verb -> String",
-    "inflects_like_with_out": "Verb Verb -> Bool"
-   },
-   "vars": {
-    "v": "Verb",
-    "b": "Verb"
+    "syllables": "String -> Int"
+   }
+  },
+  "local": {
+   "syllables": {
+    "reads": "syllables"
    }
   },
   "facts": {
-   "swim_past": {
-    "says": "The past tense of 'swim' is 'swam'.",
-    "z3": "past_tense(swim) == \"swam\""
-   },
-   "outswim_like_swim": {
-    "says": "'Outswim' forms its past tense like 'swim', with 'out' in front.",
-    "z3": "inflects_like_with_out(outswim, swim)"
-   },
-   "combining_rule": {
-    "says": "A verb that forms its past tense like another verb, with 'out' in front, has as its past tense 'out' followed by the other verb's past tense.",
-    "z3": "All([v, b], [(outswim, swim)], Implies(inflects_like_with_out(v, b), past_tense(v) == \"out\" + past_tense(b)))"
-   }
+   "syllables_lexicon": [
+    "syllables(\"wife\") == 1",
+    "syllables(\"sister\") == 2"
+   ]
   },
   "firm": [
-   "combining_rule"
+   "syllables_lexicon"
   ],
   "original": [
-   "past_tense(outswim) == \"outswam\""
-  ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "swim_past"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "outswim_like_swim"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 0,
-    "find": "strip_prefix(past_tense(outswim), \"out\")"
-   }
-  ],
-  "label_corrections": [
-   {
-    "q": 0,
-    "from": "fol",
-    "to": "dl",
-    "why": "The word after 'out' is reached through the firm spelling facts prefixed_out(swam, outswam) / prefixed_out(swimmed, outswimmed) the DL file already has: a find along base_form_of / inv(prefixed_out) over named word individuals; no string operation is needed when the candidate forms are named.",
-    "status": "rejected",
-    "rejected_why": "As grammar-delete-0003 q0: the question asks a string operation (strip the prefix 'out'); string patterns are fol."
-   }
+   "value == \"wife\""
   ],
   "edit": [
-   "past_tense(outswim) == \"outswimmed\""
+   "value == \"sister\""
+  ],
+  "queries": [
+   {
+    "q": 2,
+    "find": "syllables(value)"
+   },
+   {
+    "q": "related[0]",
+    "find": "If(value == \"wife\", \"bride\", value + \"-to-be\")"
+   }
   ]
- }
+ },
+ "source_sha256": "8a4c77d4e75cf9c79fa44155103f88c685b77cb080cdab3ab2e2cd3100ad8649"
 }

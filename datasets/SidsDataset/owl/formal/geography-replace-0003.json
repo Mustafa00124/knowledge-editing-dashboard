@@ -1,147 +1,100 @@
 {
  "id": "geography-replace-0003",
- "notes": "Derived edit. The building-to-city rule is a SWRL rule (in_time_zone is functional, so it can't be the target of an OWL chain). Since 2026-10-31 the adds hold only the side facts the record's worlds name, not the answer (FINDINGS E): w1, the Needle stands in some other city with some time zone (placeholders); w2, Washington State and Seattle share one zone (a placeholder). Central Time then follows from the edit, the building rule and in_time_zone being functional.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. related[0] uses the separately stored capital Palermo, while derived[3] permits that capital to change by description; these are incompatible readings in w2 and require record review.",
  "entities": {
-  "needle": ["the Space Needle"],
-  "seattle": ["Seattle"],
-  "washington": ["Washington State"],
-  "pacific": ["the Pacific Time Zone", "Pacific Time"], "needle_city": null, "needle_city_zone": null, "wa_zone": null,
-  "central": ["the Central Time Zone", "Central Time"]
+  "sicily": [
+   "Sicily"
+  ],
+  "palermo": [
+   "Palermo"
+  ],
+  "cagliari": [
+   "Cagliari"
+  ],
+  "the_island_where_mount_etna_stands": null,
+  "catania": [
+   "Catania"
+  ],
+  "sardinia": [
+   "Sardinia"
+  ],
+  "the_teatro_massimo": [
+   "the Teatro Massimo"
+  ],
+  "the_italian_region_of_sicily": [
+   "the Italian region of Sicily"
+  ]
  },
- "original": ["in_time_zone(needle, pacific)"],
- "edit": ["in_time_zone(needle, central)"],
- "premises": ["needle_seattle", "wa_pacific", "building_rule", "seattle_city"],
- "background": {
-  "needle_seattle": "located_in(needle, seattle)",
-  "wa_pacific": ["in_time_zone(washington, pacific)", "in_time_zone(seattle, pacific)"],
-  "building_rule": "located_in(?b, ?c), City(?c), in_time_zone(?c, ?z) -> in_time_zone(?b, ?z)",
-  "seattle_city": "seattle : City",
-  "seattle_wa": "located_in(seattle, washington)"
- },
- "firm": ["building_rule", "seattle_city", "seattle_wa"],
- "worlds": {
-  "w1": {"gives_up": ["needle_seattle"], "adds": ["located_in(needle, needle_city)", "needle_city : City", "in_time_zone(needle_city, needle_city_zone)"]},
-  "w2": {"gives_up": ["wa_pacific"], "adds": ["in_time_zone(washington, wa_zone)", "in_time_zone(seattle, wa_zone)"]}
- },
- "queries": [
-  {"q": 0, "find": "needle : located_in some (City and in_time_zone value ?)"},
-  {"q": 1, "not_checked": "fol (arithmetic): clock times"},
-  {"q": 2, "find": "seattle in_time_zone ?"},
-  {"q": 3, "ask": "located_in(needle, seattle)"}
+ "original": [
+  "has_largest_city(sicily,palermo)"
  ],
- "fol": {
-  "notes": "Places and time zones are uninterpreted sorts; in_time_zone (RELATIONS.md, functional) is a function from a place to its zone, a belief the edit and the worlds can move. The building-to-city rule, Seattle being a city in Washington, the zones' UTC offsets (standard time) and the clock rule are firm, as in the DL file. The clock rule reads the Needle's local time off Chicago's through the two zones' offsets; Chicago observing Central Time is the stored bridge. Fact ids, gives_up and worlds are the DL file's. The adds are the worlds' side facts (w1: the Needle stands in some other city, a placeholder; w2: the state and Seattle share one zone), as in the DL file.",
-  "decl": {
-   "sorts": {
-    "Place": null,
-    "Zone": null
-   },
-   "consts": {
-    "needle": "Place",
-    "seattle": "Place",
-    "washington": "Place",
-    "chicago": "Place",
-    "pacific": "Zone",
-    "central": "Zone",
-    "needle_city": "Place"
-   },
-   "funcs": {
-    "located_in": "Place Place -> Bool",
-    "city": "Place -> Bool",
-    "in_time_zone": "Place -> Zone",
-    "utc_offset_hours": "Zone -> Real",
-    "local_time": "Place -> Int"
-   },
-   "vars": {
-    "b": "Place",
-    "c": "Place"
-   }
+ "edit": [
+  "has_largest_city(sicily,cagliari)"
+ ],
+ "background": {
+  "binding_0": "the_island_where_mount_etna_stands = sicily",
+  "same_location_bridge_1": "located_in(catania,sicily)",
+  "location_exclusive_1": "catania : located_in only {sicily}",
+  "prior_not_in_1": "not located_in(cagliari,sicily)",
+  "prior_location_1": "located_in(cagliari,sardinia)",
+  "identity_bridge_2": "stands_in(the_teatro_massimo,palermo)",
+  "identity_uniqueness_2": "the_teatro_massimo : stands_in only ({palermo} or not {palermo, cagliari})"
+ },
+ "firm": [
+  "binding_0",
+  "same_location_bridge_1",
+  "location_exclusive_1",
+  "identity_bridge_2",
+  "identity_uniqueness_2"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "the_island_where_mount_etna_stands has_largest_city ?"
   },
-  "facts": {
-   "needle_seattle": {
-    "says": "The Space Needle is in Seattle.",
-    "z3": "located_in(needle, seattle)"
-   },
-   "wa_pacific": {
-    "says": "Washington State, Seattle included, observes Pacific Time.",
-    "z3": [
-     "in_time_zone(washington) == pacific",
-     "in_time_zone(seattle) == pacific"
-    ]
-   },
-   "building_rule": {
-    "says": "A building observes the time zone of the city it stands in.",
-    "z3": "ForAll([b, c], Implies(And(located_in(b, c), city(c)), in_time_zone(b) == in_time_zone(c)))"
-   },
-   "seattle_city": {
-    "says": "Seattle is a city.",
-    "z3": "city(seattle)"
-   },
-   "seattle_wa": {
-    "says": "Seattle is in Washington State.",
-    "z3": "located_in(seattle, washington)"
-   },
-   "chicago_central": {
-    "says": "Chicago observes Central Time. (stored)",
-    "z3": "in_time_zone(chicago) == central"
-   },
-   "zones": {
-    "says": "Pacific Time is UTC−8 and Central Time UTC−6 (standard time); they are different zones.",
-    "z3": [
-     "utc_offset_hours(pacific) == -8",
-     "utc_offset_hours(central) == -6",
-     "pacific != central"
-    ]
-   },
-   "clock_rule": {
-    "says": "At one moment, the clock time at a place is the time in Chicago shifted by the difference between the two places' UTC offsets.",
-    "z3": "All(b, [needle, seattle], local_time(b) == local_time(chicago) + 60 * (utc_offset_hours(in_time_zone(b)) - utc_offset_hours(in_time_zone(chicago))))"
-   }
+  {
+   "q": 1,
+   "ask": "cagliari : located_in some (inv(located_in) value catania)"
   },
-  "firm": [
-   "building_rule",
-   "seattle_city",
-   "seattle_wa",
-   "zones",
-   "clock_rule"
-  ],
-  "original": [
-   "in_time_zone(needle) == pacific"
-  ],
-  "queries": [
-   {
-    "q": 1,
-    "type": "clock",
-    "given": {
-     "noon_chicago": {
-      "says": "It is noon in Chicago.",
-      "z3": "local_time(chicago) == 720"
-     }
-    },
-    "find": "local_time(needle)"
-   }
-  ],
-  "edit": [
-   "in_time_zone(needle) == central"
-  ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "needle_seattle"
-    ],
-    "adds": [
-     "located_in(needle, needle_city)",
-     "city(needle_city)"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "wa_pacific"
-    ],
-    "adds": [
-     "in_time_zone(washington) == in_time_zone(seattle)"
-    ]
-   }
+  {
+   "q": 2,
+   "ask": "sicily : has_largest_city some (inv(stands_in) value the_teatro_massimo)"
+  },
+  {
+   "q": 3,
+   "find": "the_italian_region_of_sicily has_capital ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "has_largest_city(sicily,palermo)"
   }
- }
+ ],
+ "bridge_refs": {
+  "binding_0": [
+   "Mount Etna is on the island of Sicily."
+  ],
+  "same_location_bridge_1": [
+   "Catania is on Sicily."
+  ],
+  "identity_bridge_2": [
+   "The Teatro Massimo is in Palermo."
+  ]
+ },
+ "gives_up": [
+  "prior_not_in_1",
+  "prior_location_1"
+ ],
+ "worlds": {
+  "w1": {
+   "stores": [
+    "has_capital(the_italian_region_of_sicily,palermo)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "{sicily} ⊑ has_largest_city only (inv(has_capital) value the_italian_region_of_sicily)"
+   ]
+  }
+ },
+ "source_sha256": "6c0a02577cc278a43fc5530e5d534fe95eb3672e179429e12e927aa77d7b57da"
 }

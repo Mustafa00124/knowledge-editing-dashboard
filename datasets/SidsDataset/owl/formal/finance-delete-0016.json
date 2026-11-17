@@ -1,148 +1,76 @@
 {
  "id": "finance-delete-0016",
- "notes": "Delete of a derived fact (as replace-0016): each world forgets one premise. 'LinkedIn's parent company' is its immediate owner, direct_subsidiary_of (since 2026-10-31, as replace-0016). q1 ('the same city as Nintendo of America's headquarters') is a join over named individuals; Nintendo of America in Redmond is its bridge (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check. q0 is a composition along the premise route (since 2026-10-31), not transitivity.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "linkedin": "LinkedIn",
-  "microsoft": [
-   "Microsoft"
+  "blackrock": [
+   "BlackRock"
   ],
-  "parent_hq": [
-   "the headquarters of LinkedIn's parent company"
+  "new_york_city": [
+   "New York City"
   ],
-  "redmond": [
-   "Redmond"
+  "london": [
+   "London"
   ],
-  "king_county": [
-   "King County"
+  "new_york": [
+   "New York"
   ],
-  "noa": [
-   "Nintendo of America"
+  "the_museum_of_modern_art": [
+   "the Museum of Modern Art"
+  ],
+  "goldman_sachs": [
+   "Goldman Sachs"
   ]
  },
  "original": [
-  "located_in(parent_hq, redmond)"
+  "headquartered_in(blackrock,new_york_city)"
  ],
  "edit": [],
- "premises": [
-  "li_ms",
-  "ms_redmond",
-  "parent_rule"
- ],
  "background": {
-  "li_ms": "direct_subsidiary_of(linkedin, microsoft)",
-  "ms_redmond": "headquartered_in(microsoft, redmond)",
-  "parent_rule": "direct_subsidiary_of(linkedin, ?p), headquartered_in(?p, ?c) -> located_in(parent_hq, ?c)",
-  "redmond_king": "located_in(redmond, king_county)",
-  "noa_redmond": [
-   "headquartered_in(noa, redmond)",
-   "redmond : City"
-  ]
+  "single_value_presupposition": "Func(headquartered_in)",
+  "value_attribute_1": [
+   "located_in(new_york_city,new_york)"
+  ],
+  "identity_bridge_2": "stands_in(the_museum_of_modern_art,new_york_city)",
+  "identity_uniqueness_2": "the_museum_of_modern_art : stands_in only ({new_york_city} or not {new_york_city})",
+  "identity_bridge_related[0]": "headquartered_in(goldman_sachs,new_york_city)",
+  "identity_uniqueness_related[0]": "goldman_sachs : headquartered_in only ({new_york_city} or not {new_york_city})"
  },
  "firm": [
-  "parent_rule",
-  "redmond_king",
-  "noa_redmond"
+  "single_value_presupposition",
+  "value_attribute_1",
+  "identity_bridge_2",
+  "identity_uniqueness_2",
+  "identity_bridge_related[0]",
+  "identity_uniqueness_related[0]"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "li_ms"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "ms_redmond"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "find": "linkedin : direct_subsidiary_of some (headquartered_in some (located_in value ?))"
+   "ask": "headquartered_in(blackrock,london)"
   },
   {
    "q": 1,
-   "ask": "parent_hq : located_in some (City and inv(headquartered_in) value noa)"
+   "find": "blackrock headquartered_in/located_in ?"
   },
   {
    "q": 2,
-   "ask": "direct_subsidiary_of(linkedin, microsoft)"
+   "ask": "blackrock : headquartered_in some (inv(stands_in) value the_museum_of_modern_art)"
   },
   {
-   "q": 3,
-   "find": "microsoft headquartered_in ?"
+   "q": "related[0]",
+   "ask": "blackrock : headquartered_in some (inv(headquartered_in) value goldman_sachs)"
   }
  ],
- "fol": {
-  "notes": "One uninterpreted sort; headquartered_in is a function (RELATIONS.md: functional). The parent rule is the firm definitional premise, as the DL file's (the headquarters of LinkedIn's parent company stands in its owner's headquarters city). Each world forgets one premise.",
-  "decl": {
-   "sorts": {
-    "Ent": null
-   },
-   "consts": {
-    "linkedin": "Ent",
-    "microsoft": "Ent",
-    "parent_hq": "Ent",
-    "redmond": "Ent",
-    "noa": "Ent"
-   },
-   "funcs": {
-    "direct_subsidiary_of": "Ent Ent -> Bool",
-    "headquartered_in": "Ent -> Ent",
-    "located_in": "Ent Ent -> Bool",
-    "city": "Ent -> Bool"
-   },
-   "vars": {
-    "p": "Ent",
-    "c": "Ent"
-   }
-  },
-  "facts": {
-   "li_ms": {
-    "says": "LinkedIn is owned by Microsoft. (premise)",
-    "z3": "direct_subsidiary_of(linkedin, microsoft)"
-   },
-   "ms_redmond": {
-    "says": "Microsoft is headquartered in Redmond. (premise)",
-    "z3": "headquartered_in(microsoft) == redmond"
-   },
-   "parent_rule": {
-    "says": "A company's parent company is the company that owns it: the headquarters of LinkedIn's parent company stands in that owner's headquarters city.",
-    "z3": "ForAll(p, Implies(direct_subsidiary_of(linkedin, p), located_in(parent_hq, headquartered_in(p))))"
-   },
-   "noa_redmond": {
-    "says": "Nintendo of America is headquartered in Redmond, a city. (stored)",
-    "z3": [
-     "headquartered_in(noa) == redmond",
-     "city(redmond)"
-    ]
-   }
-  },
-  "firm": [
-   "parent_rule",
-   "noa_redmond"
+ "bridge_refs": {
+  "value_attribute_1": [
+   "New York City is in the state of New York."
   ],
-  "original": [
-   "located_in(parent_hq, redmond)"
+  "identity_bridge_2": [
+   "The Museum of Modern Art is in New York City."
   ],
-  "edit": [],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "li_ms"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "ms_redmond"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 1,
-    "ask": "Exists(c, And(city(c), located_in(parent_hq, c), headquartered_in(noa) == c))"
-   }
+  "identity_bridge_related[0]": [
+   "Goldman Sachs is headquartered in New York City."
   ]
- }
+ },
+ "source_sha256": "7b2a4d90df41ff5dbb61c6140cda90ee508d404a73faafe58a30afec37ad653b"
 }

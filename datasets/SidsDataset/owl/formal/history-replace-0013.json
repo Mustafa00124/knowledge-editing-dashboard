@@ -1,6 +1,6 @@
 {
  "id": "history-replace-0013",
- "notes": "Portoferraio is stored through Elba (w1) or by name under Italy (w2, where 'Portoferraio is on Elba' gives way, since a town lies in one country: w2's assumes). one_continent is the bridge 'Elba and its town Portoferraio each lie on only one continent' (named, since a town such as Istanbul can span two continents) (q0's original answer no, q3's w1 chain); one_country is w2's stated reason. 'Italy is in Europe' is a bridge of q0 and q3.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
   "elba": [
    "Elba"
@@ -11,61 +11,57 @@
   "tunisia": [
    "Tunisia"
   ],
-  "europe": [
-   "Europe"
-  ],
   "africa": [
    "Africa"
   ],
-  "napoleon": [
-   "Napoleon Bonaparte"
+  "the_euro": [
+   "the euro"
+  ],
+  "the_tunisian_dinar": [
+   "the Tunisian dinar"
+  ],
+  "tunis": [
+   "Tunis"
   ],
   "portoferraio": [
    "Portoferraio"
   ]
  },
  "original": [
-  "located_in(elba, italy)"
+  "located_in(elba,italy)"
  ],
  "edit": [
-  "located_in(elba, tunisia)"
+  "located_in(elba,tunisia)"
  ],
  "background": {
-  "italy_europe": "located_in(italy, europe)",
   "tunisia_africa": "located_in(tunisia, africa)",
-  "kinds": [
+  "elba_pre_not_africa": "not located_in(elba,africa)",
+  "value_attribute_1": [
+   "has_currency(italy,the_euro)",
+   "has_currency(tunisia,the_tunisian_dinar)"
+  ],
+  "identity_bridge_2": "located_in(tunis,tunisia)",
+  "identity_uniqueness_2": "tunis : located_in only ({tunisia} or not {italy, tunisia})",
+  "country_types": [
    "italy : Country",
-   "tunisia : Country",
-   "europe : Continent",
-   "africa : Continent"
+   "tunisia : Country"
   ],
-  "one_country": "located_in(?x, ?c), Country(?c), located_in(?x, ?d), Country(?d) -> same(?c, ?d)",
-  "one_continent": [
-   "located_in(elba, ?c), Continent(?c), located_in(elba, ?d), Continent(?d) -> same(?c, ?d)",
-   "located_in(portoferraio, ?c), Continent(?c), located_in(portoferraio, ?d), Continent(?d) -> same(?c, ?d)"
-  ],
-  "napoleon_elba": "exiled_to(napoleon, elba)",
-  "porto_elba": "located_in(portoferraio, elba)"
+  "pre_country_only": "elba : located_in only {italy}",
+  "elba_one_country": "located_in(elba,?a), Country(?a), located_in(elba,?c), Country(?c) -> same(?a,?c)",
+  "value_property_related[0]": [
+   "italy : ContainsTuscany",
+   "tunisia : not ContainsTuscany"
+  ]
  },
  "firm": [
-  "italy_europe",
   "tunisia_africa",
-  "kinds",
-  "one_country",
-  "one_continent",
-  "napoleon_elba"
+  "value_attribute_1",
+  "identity_bridge_2",
+  "identity_uniqueness_2",
+  "country_types",
+  "elba_one_country",
+  "value_property_related[0]"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {
-   "stores": [
-    "located_in(portoferraio, italy)"
-   ],
-   "gives_up": [
-    "porto_elba"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
@@ -73,15 +69,50 @@
   },
   {
    "q": 1,
-   "find": "napoleon exiled_to ?"
+   "find": "elba located_in/has_currency ?"
   },
   {
    "q": 2,
-   "find": "portoferraio located_in ?"
+   "ask": "elba : located_in some (inv(located_in) value tunis)"
   },
   {
    "q": 3,
-   "ask": "located_in(portoferraio, europe)"
+   "find": "portoferraio located_in ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "elba : located_in some ContainsTuscany"
   }
- ]
+ ],
+ "bridge_refs": {
+  "tunisia_africa": [
+   "Tunisia is in Africa."
+  ],
+  "value_attribute_1": [
+   "The Tunisian dinar is the legal tender everywhere in Tunisia."
+  ],
+  "identity_bridge_2": [
+   "Tunis is in Tunisia."
+  ],
+  "value_property_related[0]": [
+   "Tuscany is in Italy."
+  ]
+ },
+ "gives_up": [
+  "elba_pre_not_africa",
+  "pre_country_only"
+ ],
+ "worlds": {
+  "w1": {
+   "stores": [
+    "located_in(portoferraio,elba)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "located_in(portoferraio,italy)"
+   ]
+  }
+ },
+ "source_sha256": "a6fbd67d3698952c9930ffd59c2e0e7802b6cc2b4d51f29a5a6b4f4632487bc8"
 }

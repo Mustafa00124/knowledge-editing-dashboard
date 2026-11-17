@@ -1,148 +1,67 @@
 {
  "id": "technology-insert-0003",
- "notes": "Object insert, as technology-insert-0001: q2 ('Is the Analytical Engine the only general-purpose computer Babbage designed?') is determinate no since 2026-10-31; the worlds differ only on the count (fol) and carry no axioms. Since 2026-10-31 (justify.py) the distinctness that q2's 'no' is built from is q2's bridge ('A general-purpose computer described in a newly found notebook is a different machine from the Analytical Engine.'), the firm fact calbridon_new, so calbridon is left out of distinct; the stored fact about analytical is q2's revision fact.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt. Here cofounded_with is restricted to the one computer-company partnership named in this record; the retained Foundation partnership is a separate proposition.",
  "entities": {
-  "babbage": [
-   "Charles Babbage"
+  "gates": [
+   "Orlan Vexley"
   ],
-  "calbridon": [
-   "the Calbridon Engine"
+  "allen": [
+   "Paul Allen"
   ],
-  "difference_engine": [
-   "the difference engine"
+  "wozniak": [
+   "Steve Wozniak"
   ],
-  "analytical": [
-   "the Analytical Engine"
-  ]
+  "y1950": [
+   "1950"
+  ],
+  "microsoft_first_ceo": null
  },
- "distinct": [
-  "babbage",
-  "difference_engine",
-  "analytical"
- ],
  "original": [],
  "edit": [
-  "created(babbage, calbridon)",
-  "calbridon : GeneralPurposeComputer"
+  "cofounded_with(gates, wozniak)"
  ],
- "bridge_refs": {
-  "calbridon_new": "A general-purpose computer described in a newly found notebook is a different machine from the Analytical Engine."
- },
  "background": {
-  "babbage_difference": "created(babbage, difference_engine)",
-  "babbage_analytical": [
-   "created(babbage, analytical)",
-   "analytical : GeneralPurposeComputer"
-  ],
-  "calbridon_new": "calbridon != analytical"
+  "one_partner_context": "Func(cofounded_with)",
+  "gates_description": "microsoft_first_ceo = gates",
+  "wozniak_apple": "wozniak : AppleCofounder",
+  "allen_notapple": "allen : not AppleCofounder",
+  "wozniak_apple2": "wozniak : AppleIIDesigner",
+  "allen_notapple2": "allen : not AppleIIDesigner",
+  "wozniak_year": "designated_property(wozniak, y1950)",
+  "allen_seahawks": "allen : OwnedSeahawks",
+  "wozniak_notseahawks": "wozniak : not OwnedSeahawks",
+  "allen_blazers": "allen : OwnedTrailBlazers"
  },
  "firm": [
-  "babbage_difference",
-  "babbage_analytical",
-  "calbridon_new"
+  "one_partner_context",
+  "gates_description",
+  "wozniak_apple",
+  "allen_notapple",
+  "wozniak_apple2",
+  "allen_notapple2",
+  "wozniak_year",
+  "allen_seahawks",
+  "wozniak_notseahawks",
+  "allen_blazers"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "ask": "calbridon : created_by some (created value difference_engine)"
+   "ask": "gates : cofounded_with some AppleCofounder"
   },
   {
    "q": 1,
-   "not_checked": "fol (temporal): compares a date with a century"
+   "ask": "gates : cofounded_with some AppleIIDesigner"
   },
   {
    "q": 2,
-   "ask": "GeneralPurposeComputer and created_by value babbage ⊑ {analytical}"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
+   "find": "gates cofounded_with/designated_property ?"
   }
  ],
- "fol": {
-  "notes": "Machines are an enumeration (the Analytical Engine, the Calbridon Engine, and other_machine for any other), so the named ones are distinct (unique names; the edit's 'newly found' is what makes the Calbridon Engine a different general-purpose computer); who designed what is a belief (created_by). w1 stores the number as a figure (number_of_members, ATTRIBUTES.md), which the insert does not recompute; w2 stores the counting rule over the list (count over the domain). The count needs a closed world: every general-purpose computer Babbage designed that the model knows of is one of the two named ones (presupposition; it is what rules out other_machine). q1: occurred_in_year is the year a design was made; 'a design is made by its designer's death' is the step the chain takes for granted ('so it was designed by 1871'), firm; the twentieth century is 1901 to 2000.",
-  "decl": {
-   "sorts": {
-    "Machine": [
-     "analytical",
-     "calbridon",
-     "other_machine"
-    ],
-    "Person": [
-     "babbage",
-     "other_person"
-    ],
-    "Group": [
-     "babbage_gp_computers"
-    ]
-   },
-   "funcs": {
-    "created_by": "Machine Person -> Bool",
-    "number_of_members": "Group -> Int",
-    "gp_computer": "Machine -> Bool",
-    "occurred_in_year": "Machine -> Int",
-    "died_in_year": "Person -> Int"
-   },
-   "vars": {
-    "x": "Machine"
-   }
-  },
-  "facts": {
-   "analytical_babbage": {
-    "says": "the Analytical Engine is a general-purpose computer Charles Babbage designed. (stored)",
-    "z3": [
-     "gp_computer(analytical)",
-     "created_by(analytical, babbage)"
-    ]
-   },
-   "named_only": {
-    "says": "Every general-purpose computer Charles Babbage designed that the model knows of is the Analytical Engine or the Calbridon Engine. (closed world)",
-    "z3": "ForAll(x, Implies(And(gp_computer(x), created_by(x, babbage)), Or(x == analytical, x == calbridon)))"
-   },
-   "babbage_1871": {
-    "says": "Charles Babbage died in 1871. (stored)",
-    "z3": "died_in_year(babbage) == 1871"
-   },
-   "design_by_death": {
-    "says": "A design is made by its designer's death.",
-    "z3": "ForAll(x, Implies(created_by(x, babbage), occurred_in_year(x) <= died_in_year(babbage)))"
-   }
-  },
-  "firm": [
-   "design_by_death"
-  ],
-  "presuppositions": [
-   "named_only"
-  ],
-  "edit": [
-   "gp_computer(calbridon)",
-   "created_by(calbridon, babbage)"
-  ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(babbage_gp_computers) == 1"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(babbage_gp_computers) == count(And(gp_computer(analytical), created_by(analytical, babbage)), And(gp_computer(calbridon), created_by(calbridon, babbage)), And(gp_computer(other_machine), created_by(other_machine, babbage)))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 1,
-    "ask": "And(occurred_in_year(calbridon) >= 1901, occurred_in_year(calbridon) <= 2000)"
-   },
-   {
-    "q": 3,
-    "find": "number_of_members(babbage_gp_computers)"
-   }
-  ]
- }
+ "bridge_refs": {
+  "wozniak_apple": "Steve Wozniak co-founded Apple.",
+  "wozniak_apple2": "Steve Wozniak designed the Apple II.",
+  "wozniak_year": "Steve Wozniak was born in 1950."
+ },
+ "source_sha256": "0700bce153fefdb9d6fe40fc6942a40e5489db886b8325e8c62e23adadb7a0af"
 }

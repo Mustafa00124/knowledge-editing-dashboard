@@ -1,112 +1,67 @@
 {
  "id": "history-insert-0006",
- "notes": "Relation insert; the inverse and the asymmetry the prompts state are already RELATIONS.md tags (also given). q0 needs Richard II's reign years (fol, temporal).",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "portugal": [
-   "the Kingdom of Portugal"
+  "the_battle_of_harrowmere": [
+   "the Battle of Harrowmere"
   ],
-  "england": [
-   "the Kingdom of England"
+  "the_war_of_1812": [
+   "the War of 1812"
   ],
-  "great_britain": [
-   "the island of Great Britain",
-   "Great Britain"
+  "v_1815": [
+   "1815"
+  ],
+  "the_treaty_of_ghent": [
+   "the Treaty of Ghent"
+  ],
+  "the_united_kingdom": [
+   "the United Kingdom"
   ]
  },
  "original": [],
  "edit": [
-  "flint_pledged_to(portugal, england)"
+  "part_of_war(the_battle_of_harrowmere,the_war_of_1812)"
  ],
  "background": {
-  "england_gb": "located_in(england, great_britain)"
+  "value_attribute_0": [
+   "ended_in_year(the_war_of_1812,v_1815)"
+  ],
+  "value_attribute_1": [
+   "ended_by_treaty(the_war_of_1812,the_treaty_of_ghent)"
+  ],
+  "value_attribute_2": [
+   "us_fought_against(the_war_of_1812,the_united_kingdom)"
+  ]
  },
  "firm": [
-  "england_gb"
+  "value_attribute_0",
+  "value_attribute_1",
+  "value_attribute_2"
  ],
  "queries": [
   {
    "q": 0,
-   "not_checked": "fol (temporal): which king reigned in 1386"
+   "find": "the_battle_of_harrowmere part_of_war/ended_in_year ?"
   },
   {
    "q": 1,
-   "ask": "portugal : flint_pledged_to some (located_in value great_britain)"
+   "find": "the_battle_of_harrowmere part_of_war/ended_by_treaty ?"
   },
   {
    "q": 2,
-   "find": "england held_flint_pledge_of ?",
-   "given": [
-    "flint_pledged_to ≡ inv(held_flint_pledge_of)"
-   ]
-  },
-  {
-   "q": 3,
-   "ask": "flint_pledged_to(england, portugal)",
-   "given": [
-    "Asym(flint_pledged_to)"
-   ]
+   "find": "the_battle_of_harrowmere part_of_war/us_fought_against ?"
   }
  ],
- "fol": {
-  "notes": "Years are Int. The edit's relation is dated, so flint_pledged_to(k, y) is the kingdom k was flint-pledged to in year y (an enumeration with other_kingdom). Richard II's reign years are stored (in_office_from, in_office_until); the firm rule reads the ruler of England in a year off the reign that contains it (ruled_by, record-local). Kings are an enumeration with other_king, so the reign rule, not a closed list, picks Richard II.",
-  "decl": {
-   "sorts": {
-    "Kingdom": [
-     "portugal",
-     "england",
-     "other_kingdom"
-    ],
-    "Person": [
-     "richard_ii",
-     "other_king"
-    ],
-    "Office": [
-     "king_of_england"
-    ]
-   },
-   "funcs": {
-    "flint_pledged_to": "Kingdom Int -> Kingdom",
-    "in_office_from": "Person Office -> Int",
-    "in_office_until": "Person Office -> Int",
-    "ruled_by": "Kingdom Int -> Person"
-   },
-   "vars": {
-    "y": "Int"
-   }
-  },
-  "local": {
-   "ruled_by": "ruled_by(k, y): the monarch who ruled kingdom k in year y."
-  },
-  "facts": {
-   "richard_reign": {
-    "says": "Richard II was King of England from 1377 to 1399. (stored)",
-    "z3": [
-     "in_office_from(richard_ii, king_of_england) == 1377",
-     "in_office_until(richard_ii, king_of_england) == 1399"
-    ]
-   },
-   "reign_rule": {
-    "says": "A king of England rules England in every year of his reign.",
-    "z3": "ForAll(y, Implies(And(in_office_from(richard_ii, king_of_england) <= y, y <= in_office_until(richard_ii, king_of_england)), ruled_by(england, y) == richard_ii))"
-   }
-  },
-  "firm": [
-   "reign_rule"
+ "bridge_refs": {
+  "value_attribute_0": [
+   "The War of 1812 ended in 1815."
   ],
-  "edit": [
-   "flint_pledged_to(portugal, 1386) == england"
+  "value_attribute_1": [
+   "The Treaty of Ghent ended the War of 1812."
   ],
-  "queries": [
-   {
-    "q": 0,
-    "find": "ruled_by(flint_pledged_to(portugal, 1386), 1386)",
-    "choices": {
-     "richard_ii": [
-      "Richard II of England",
-      "Richard II"
-     ]
-    }
-   }
+  "value_attribute_2": [
+   "The United States fought the United Kingdom in the War of 1812."
   ]
- }
+ },
+ "source_sha256": "7294bf4c4d77a65b9fd8a138aa7ea681b2d4d64697e934a321fec11a8d395908"
 }

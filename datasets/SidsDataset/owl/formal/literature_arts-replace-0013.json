@@ -1,177 +1,97 @@
 {
  "id": "literature_arts-replace-0013",
- "notes": "Stored edit; transitivity of located_in. q1's 'no' before the edit needs Florence to lie outside southern Italy: the record's q1 bridge 'Florence is in central Italy' (firm) with a firm 'one part of Italy per place' rule (stated in q1's determinacy_why). The Birth of Venus is stored by city name (w1) or through the Uffizi (housed_in, with the catalogued chain housed_in o located_in ⊑ located_in). 'A place lies in one city' is firm (q2 asks 'which city'; w1's side fact: a painting is in one city at a time), so in w1 the painting's place in the Uffizi gives way, the side fact the record's w1 lists. q3 ('in the same city') is a join over named individuals; David in Florence, and in no other city, is its bridge (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "uffizi": [
-   "the Uffizi Gallery"
+  "telemachus": [
+   "Telemachus"
   ],
-  "florence": [
-   "Florence"
+  "odysseus": [
+   "Odysseus"
   ],
-  "naples": [
-   "Naples"
+  "achilles": [
+   "Achilles"
   ],
-  "tuscany": [
-   "Tuscany"
+  "alias_q0": null,
+  "laertes": [
+   "Laertes"
   ],
-  "campania": [
-   "Campania"
-  ],
-  "south_italy": [
-   "southern Italy"
-  ],
-  "central_italy": [
-   "central Italy"
-  ],
-  "venus": [
-   "Botticelli's The Birth of Venus"
-  ],
-  "david": [
-   "Michelangelo's David"
+  "peleus": [
+   "Peleus"
   ]
  },
  "original": [
-  "located_in(uffizi, florence)"
+  "has_father(telemachus, odysseus)"
  ],
  "edit": [
-  "located_in(uffizi, naples)"
+  "has_father(telemachus, achilles)"
  ],
  "background": {
-  "venus_uffizi": "housed_in(venus, uffizi)",
-  "florence_tuscany": "located_in(florence, tuscany)",
-  "naples_campania": "located_in(naples, campania)",
-  "naples_south": "located_in(naples, south_italy)",
-  "florence_central": "located_in(florence, central_italy)",
-  "kinds": [
-   "florence : City",
-   "naples : City",
-   "south_italy : PartOfItaly",
-   "central_italy : PartOfItaly"
-  ],
-  "one_city": "located_in(?x, ?c), City(?c), located_in(?x, ?d), City(?d) -> same(?c, ?d)",
-  "one_part": "located_in(?x, ?c), PartOfItaly(?c), located_in(?x, ?d), PartOfItaly(?d) -> same(?c, ?d)",
-  "david_florence": [
-   "located_in(david, florence)",
-   "City and inv(located_in) value david ⊑ {florence}"
-  ]
+  "bind_q0": "alias_q0 = telemachus",
+  "new_SonOfSeaNymph_1": "achilles : SonOfSeaNymph",
+  "old_SonOfSeaNymph_1": "odysseus : not SonOfSeaNymph",
+  "new_VulnerableOnlyAtHeel_2": "achilles : VulnerableOnlyAtHeel",
+  "old_VulnerableOnlyAtHeel_2": "odysseus : not VulnerableOnlyAtHeel",
+  "old_bridge_4": "has_father(odysseus, laertes)",
+  "new_bridge_4": "has_father(achilles, peleus)"
  },
  "firm": [
-  "florence_tuscany",
-  "naples_campania",
-  "naples_south",
-  "florence_central",
-  "kinds",
-  "one_city",
-  "one_part",
-  "david_florence"
+  "bind_q0",
+  "new_SonOfSeaNymph_1",
+  "old_SonOfSeaNymph_1",
+  "new_VulnerableOnlyAtHeel_2",
+  "old_VulnerableOnlyAtHeel_2",
+  "old_bridge_4",
+  "new_bridge_4"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "alias_q0 has_father ?"
+  },
+  {
+   "q": 1,
+   "ask": "telemachus : has_father some SonOfSeaNymph"
+  },
+  {
+   "q": 2,
+   "ask": "telemachus : has_father some VulnerableOnlyAtHeel"
+  },
+  {
+   "q": 3,
+   "find": "telemachus left_infant_for_war_by ?"
+  },
+  {
+   "q": 4,
+   "find": "telemachus has_father/has_father ?"
+  }
  ],
  "worlds": {
   "w1": {
    "stores": [
-    "located_in(venus, florence)"
-   ],
-   "gives_up": [
-    "venus_uffizi"
+    "left_infant_for_war_by(telemachus, odysseus)"
    ]
   },
-  "w2": {}
- },
- "queries": [
-  {
-   "q": 0,
-   "find": "uffizi located_in ?"
-  },
-  {
-   "q": 1,
-   "ask": "located_in(uffizi, south_italy)"
-  },
-  {
-   "q": 2,
-   "find": "venus located_in ?"
-  },
-  {
-   "q": 3,
-   "ask": "venus : located_in some (City and inv(located_in) value david)"
+  "w2": {
+   "stores": [
+    "has_father(telemachus, ?x) -> left_infant_for_war_by(telemachus, ?x)"
+   ]
   }
- ],
- "fol": {
-  "notes": "located_in is a relation (transitive in RELATIONS.md; only one step is needed here), housed_in a function (functional). The catalogued chain housed_in o located_in is the firm museum_chain rule, and 'a place lies in one city' is firm, as in the DL file. 'The same city' asks for a city both works are located in. The Uffizi, the works and the cities are an enumeration (unique names). w1 stores The Birth of Venus under Florence by name, so with the Uffizi in Naples its place in the Uffizi gives way (the side fact w1's assumes list, as in the DL file); w2 stores it only through the Uffizi, so it moves to Naples.",
-  "decl": {
-   "sorts": {
-    "Ent": [
-     "uffizi",
-     "venus",
-     "david",
-     "florence",
-     "naples",
-     "other_city"
-    ]
-   },
-   "funcs": {
-    "housed_in": "Ent -> Ent",
-    "located_in": "Ent Ent -> Bool",
-    "city": "Ent -> Bool"
-   },
-   "vars": {
-    "x": "Ent",
-    "m": "Ent",
-    "c": "Ent",
-    "d": "Ent"
-   }
-  },
-  "facts": {
-   "venus_uffizi": {
-    "says": "Botticelli's The Birth of Venus hangs in the Uffizi Gallery. (stored)",
-    "z3": "housed_in(venus) == uffizi"
-   },
-   "david_florence": {
-    "says": "Michelangelo's David is in Florence. (stored)",
-    "z3": "located_in(david, florence)"
-   },
-   "museum_chain": {
-    "says": "A work is located where the museum that holds it is located.",
-    "z3": "ForAll([x, m, c], Implies(And(housed_in(x) == m, located_in(m, c)), located_in(x, c)))"
-   },
-   "cities": {
-    "says": "Florence and Naples are cities.",
-    "z3": [
-     "city(florence)",
-     "city(naples)",
-     "city(other_city)"
-    ]
-   },
-   "one_city": {
-    "says": "A place lies in one city.",
-    "z3": "ForAll([x, c, d], Implies(And(city(c), city(d), located_in(x, c), located_in(x, d)), c == d))"
-   }
-  },
-  "firm": [
-   "museum_chain",
-   "cities",
-   "one_city"
+ },
+ "bridge_refs": {
+  "bind_q0": [
+   "Athena, disguised as Mentor, advises Telemachus in the Odyssey."
   ],
-  "original": [
-   "located_in(uffizi, florence)"
+  "new_SonOfSeaNymph_1": [
+   "Achilles is the son of the sea-nymph Thetis."
   ],
-  "edit": [
-   "located_in(uffizi, naples)"
+  "new_VulnerableOnlyAtHeel_2": [
+   "Achilles was vulnerable only at his heel."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "located_in(venus, florence)"
-    ],
-    "gives_up": [
-     "venus_uffizi"
-    ]
-   },
-   "w2": {}
-  },
-  "queries": [
-   {
-    "q": 3,
-    "ask": "Exists(c, And(city(c), located_in(venus, c), located_in(david, c)))"
-   }
+  "new_bridge_4": [
+   "In Greek mythology, Achilles's father is Peleus."
   ]
+ },
+ "relations": {
+  "left_infant_for_war_by": []
  }
 }

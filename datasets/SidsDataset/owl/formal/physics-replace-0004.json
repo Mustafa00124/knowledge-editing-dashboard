@@ -1,80 +1,125 @@
 {
  "id": "physics-replace-0004",
- "notes": "Derived edit. Planet types are individuals (instance_of). The definitional premise 'a moon orbits a planet of a given type exactly when the planet it orbits is of that type' is a SWRL rule one way (orbits_planet_of_type is functional, so it can't be a chain target) and a class axiom per type the other way, so the premise route reaches an unnamed planet. The two types exclude each other (one_type: the bridge 'a planet cannot be both', stated in q0 and q3 since 2026-10-31). q1's original 'no' needs a gas giant to lack a solid surface: the q1 bridge 'Gas giants have no solid surface' since 2026-10-31 (surface). w2 no longer adds instance_of(jupiter, terrestrial) (2026-10-31): it made q0, q1 and q3 follow without the edit; orbits is functional (RELATIONS.md), so the kept premise and the edit give it.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "ganymede": [
-   "Ganymede"
+  "pion": [
+   "the pion"
   ],
-  "jupiter": [
-   "Jupiter"
+  "meson": [
+   "meson",
+   "a meson"
   ],
-  "terrestrial": [
-   "a terrestrial planet",
-   "terrestrial planet"
+  "lepton": [
+   "lepton",
+   "a lepton"
   ],
-  "gas_giant": [
-   "a gas giant",
-   "gas giant"
-  ]
+  "baryon": [
+   "a baryon"
+  ],
+  "fermion": [
+   "a fermion"
+  ],
+  "electron": null,
+  "muon": null,
+  "yukawa_particle": null,
+  "powell_particle": null
  },
  "original": [
-  "orbits_planet_of_type(ganymede, gas_giant)"
+  "in_particle_family(pion, meson)"
  ],
  "edit": [
-  "orbits_planet_of_type(ganymede, terrestrial)"
- ],
- "premises": [
-  "ganymede_jupiter",
-  "jupiter_type",
-  "type_rule"
+  "in_particle_family(pion, lepton)"
  ],
  "background": {
-  "ganymede_jupiter": "orbits(ganymede, jupiter)",
-  "jupiter_type": "instance_of(jupiter, gas_giant)",
-  "type_rule": [
-   "orbits(?m, ?p), instance_of(?p, ?t) -> orbits_planet_of_type(?m, ?t)",
-   "orbits_planet_of_type value gas_giant ⊑ orbits some (instance_of value gas_giant)",
-   "orbits_planet_of_type value terrestrial ⊑ orbits some (instance_of value terrestrial)"
-  ],
-  "one_type": "(instance_of value gas_giant) disjoint (instance_of value terrestrial)",
-  "surface": [
-   "instance_of value terrestrial ⊑ SolidSurface",
-   "instance_of value gas_giant ⊑ not SolidSurface"
-  ]
+  "electron_family": "in_particle_family(electron, lepton)",
+  "muon_family": "in_particle_family(muon, lepton)",
+  "family_single": "Func(in_particle_family)",
+  "yukawa_description": "yukawa_particle = pion",
+  "powell_description": "powell_particle = pion",
+  "mesons_hadrons": "(in_particle_family value meson) ⊑ Hadron",
+  "leptons_not_hadrons": "(in_particle_family value lepton) ⊑ not Hadron"
  },
  "firm": [
-  "type_rule",
-  "one_type",
-  "surface"
+  "electron_family",
+  "muon_family",
+  "family_single",
+  "yukawa_description",
+  "powell_description",
+  "mesons_hadrons",
+  "leptons_not_hadrons"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "ganymede_jupiter"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "jupiter_type"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "ask": "ganymede : orbits some (instance_of value terrestrial)"
+   "ask": "pion : in_particle_family some (inv(in_particle_family) value electron)"
   },
   {
    "q": 1,
-   "ask": "ganymede : orbits some SolidSurface"
+   "find": "yukawa_particle in_particle_family ?"
   },
   {
    "q": 2,
-   "ask": "orbits(ganymede, jupiter)"
+   "ask": "pion : in_particle_family some (inv(in_particle_family) value muon)"
   },
   {
    "q": 3,
-   "ask": "instance_of(jupiter, gas_giant)"
+   "not_checked": "counting a membership list: checked in Z3 even though current record labels it dl"
+  },
+  {
+   "q": 4,
+   "ask": "pion : Hadron"
   }
- ]
+ ],
+ "bridge_refs": {
+  "electron_family": "The electron is a lepton.",
+  "yukawa_description": "Hideki Yukawa predicted the pion in 1935.",
+  "muon_family": "The muon is a lepton.",
+  "mesons_hadrons": "Every meson is a hadron."
+ },
+ "worlds": {
+  "w1": {},
+  "w2": {}
+ },
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Family": [
+     "meson",
+     "lepton"
+    ]
+   },
+   "consts": {
+    "pion_family": "Family",
+    "lepton_count": "Int"
+   },
+   "funcs": {},
+   "vars": {}
+  },
+  "facts": {},
+  "original": [
+   "pion_family == meson"
+  ],
+  "edit": [
+   "pion_family == lepton"
+  ],
+  "worlds": {
+   "w1": {
+    "stores": [
+     "lepton_count == 6"
+    ]
+   },
+   "w2": {
+    "stores": [
+     "lepton_count == 6 + If(pion_family == lepton, 1, 0)"
+    ]
+   }
+  },
+  "queries": [
+   {
+    "q": 3,
+    "find": "lepton_count"
+   }
+  ]
+ },
+ "source_sha256": "5d864873a70e20b41e30942335478079c6615d1d32d3255f558bcef942439f8a"
 }

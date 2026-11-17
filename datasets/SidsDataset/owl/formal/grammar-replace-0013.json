@@ -1,113 +1,124 @@
 {
  "id": "grammar-replace-0013",
- "notes": "clipping_of is a subproperty of derived_from, which is transitive (RELATIONS.md). The source words' own etymologies (business < busy, omnibus < omnis) and minibus < bus are firm background facts the record states as bridges (omnibus < omnis, which the original answer of q1 needs, since 2026-10-31).",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "bus": [
-   "bus"
+  "english": [
+   "English"
   ],
-  "omnibus": [
-   "omnibus"
+  "latin_alphabet": [
+   "Latin alphabet",
+   "Latin",
+   "the Latin alphabet"
   ],
-  "business": [
-   "business"
+  "greek_alphabet": [
+   "Greek alphabet",
+   "Greek",
+   "the Greek alphabet"
   ],
-  "busy": [
-   "busy"
-  ],
-  "omnis": [
-   "omnis"
-  ],
-  "minibus": [
-   "minibus"
+  "the_language_of_shakespeare_s_plays": null,
+  "ordinary_printed_french": [
+   "ordinary printed French"
   ]
  },
  "original": [
-  "clipping_of(bus, omnibus)"
+  "written_in_script(english,latin_alphabet)"
  ],
  "edit": [
-  "clipping_of(bus, business)"
+  "written_in_script(english,greek_alphabet)"
  ],
  "background": {
-  "business_busy": "derived_from(business, busy)",
-  "omnibus_omnis": "derived_from(omnibus, omnis)",
-  "minibus_bus": "derived_from(minibus, bus)"
+  "binding_0": "the_language_of_shakespeare_s_plays = english",
+  "value_property_2": [
+   "latin_alphabet : not ContainsOmega",
+   "greek_alphabet : ContainsOmega"
+  ],
+  "value_property_3": [
+   "latin_alphabet : ContainsQ",
+   "greek_alphabet : not ContainsQ"
+  ],
+  "identity_bridge_related[0]": "written_in_script(ordinary_printed_french,latin_alphabet)",
+  "identity_uniqueness_related[0]": "ordinary_printed_french : written_in_script only ({latin_alphabet} or not {latin_alphabet, greek_alphabet})",
+  "single_value_presupposition": "Func(written_in_script)"
  },
  "firm": [
-  "business_busy",
-  "omnibus_omnis",
-  "minibus_bus"
+  "binding_0",
+  "value_property_2",
+  "value_property_3",
+  "identity_bridge_related[0]",
+  "identity_uniqueness_related[0]",
+  "single_value_presupposition"
  ],
  "queries": [
   {
    "q": 0,
-   "find": "bus derived_from ?"
+   "find": "the_language_of_shakespeare_s_plays written_in_script ?"
   },
   {
    "q": 1,
-   "find": "bus derived_from ?"
+   "not_checked": "Z3: exact lexical value/string operation"
   },
   {
    "q": 2,
-   "find": "minibus derived_from ?"
+   "ask": "english : written_in_script some ContainsOmega"
   },
   {
    "q": 3,
-   "not_checked": "fol: compares strings (which end of the source word the clipping kept)"
+   "ask": "english : written_in_script some ContainsQ"
+  },
+  {
+   "q": "related[0]",
+   "ask": "english : written_in_script some (inv(written_in_script) value ordinary_printed_french)"
   }
  ],
+ "bridge_refs": {
+  "binding_0": [
+   "William Shakespeare wrote his plays in English."
+  ],
+  "value_property_2": [
+   "The Greek alphabet includes the letter 'omega'."
+  ],
+  "value_property_3": [
+   "The Greek alphabet does not include the letter 'Q'."
+  ],
+  "identity_bridge_related[0]": [
+   "Ordinary printed French uses the Latin alphabet."
+  ]
+ },
  "fol": {
-  "notes": "clipping_of (RELATIONS.md) over a Word enum; kept_part (ATTRIBUTES.md) is read off whether the source word's spelling (a string literal paired with each candidate in a finite quantifier) begins or ends with 'bus' (firm definition). Spellings as literals, not a string function: a free spelling made core minimisation time out.",
   "decl": {
-   "sorts": {
-    "Word": [
-     "bus",
-     "omnibus",
-     "business"
-    ],
-    "Part": [
-     "beginning",
-     "end"
-    ]
+   "consts": {
+    "value": "String"
    },
    "funcs": {
-    "clipping_of": "Word Word -> Bool",
-    "kept_part": "Word -> Part"
-   },
-   "vars": {
-    "w": "Word",
-    "sp": "String"
+    "letter_count": "String -> Int"
+   }
+  },
+  "local": {
+   "letter_count": {
+    "reads": "letter count"
    }
   },
   "facts": {
-   "kept_rule": {
-    "says": "A clipping keeps the beginning of its source word if the source ('omnibus', 'business') begins with 'bus', else the end if it ends with 'bus'.",
-    "z3": "All([w, sp], [(omnibus, 'omnibus'), (business, 'business')], Implies(clipping_of(bus, w), If(startswith(sp, 'bus'), kept_part(bus) == beginning, Implies(endswith(sp, 'bus'), kept_part(bus) == end))))"
-   }
+   "letter_count_lexicon": [
+    "letter_count(\"Latin alphabet\") == 26",
+    "letter_count(\"Greek alphabet\") == 24"
+   ]
   },
   "firm": [
-   "kept_rule"
+   "letter_count_lexicon"
   ],
   "original": [
-   "clipping_of(bus, omnibus)"
+   "value == \"Latin alphabet\""
+  ],
+  "edit": [
+   "value == \"Greek alphabet\""
   ],
   "queries": [
    {
-    "q": 3,
-    "find": "kept_part(bus)"
+    "q": 1,
+    "find": "letter_count(value)"
    }
-  ],
-  "label_corrections": [
-   {
-    "q": 3,
-    "from": "fol",
-    "to": "dl",
-    "why": "With the source words' spellings as firm per-word facts (omnibus : EndsWithBus, business : BeginsWithBus), the kept part is a role chain clipping_of then a class membership: DL. The string test only computes those firm facts.",
-    "status": "rejected",
-    "rejected_why": "As grammar-delete-0013 q3: whether 'business' begins with 'bus' is a string pattern, so fol."
-   }
-  ],
-  "edit": [
-   "clipping_of(bus, business)"
   ]
- }
+ },
+ "source_sha256": "b737aab0ca6bd5b4952268990e37a2d58225f4f6ad6aa9a5fdbc34ef85ae6f9c"
 }

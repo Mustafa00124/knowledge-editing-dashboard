@@ -1,85 +1,117 @@
 {
  "id": "history-replace-0015",
- "notes": "Derived edit through the chain executed_in o located_in ⊑ executed_in (premise 3 is that chain). one_country is the record's bridge 'Jan Hus was executed in only one present-day country' (q1, q2, q3). The worlds add only what their assumes say: w1 a placeholder town of burning in a placeholder country, w2 Konstanz in a placeholder country. That the country is Switzerland is derived (the chain, then one_country with the edit), not added, so q1 tests the premise route in both worlds.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "hus": [
-   "Jan Hus"
+  "rome": [
+   "Rome"
   ],
-  "konstanz": [
-   "Konstanz"
+  "the_colosseum": [
+   "the Colosseum"
   ],
-  "germany": [
-   "Germany"
+  "the_verona_arena": [
+   "the Verona Arena"
   ],
-  "switzerland": [
-   "Switzerland"
+  "the_capital_of_italy": null,
+  "the_pantheon": [
+   "the Pantheon"
   ],
-  "burning_town": null,
-  "town_country": null,
-  "konstanz_country": null
+  "verona": [
+   "Verona"
+  ],
+  "the_arena_di_verona_opera_festival": [
+   "the Arena di Verona opera festival"
+  ],
+  "the_world": [
+   "the world"
+  ]
  },
  "original": [
-  "executed_in(hus, germany)"
+  "has_largest_amphitheatre(rome,the_colosseum)"
  ],
  "edit": [
-  "executed_in(hus, switzerland)"
- ],
- "premises": [
-  "hus_konstanz",
-  "konstanz_germany"
+  "has_largest_amphitheatre(rome,the_verona_arena)"
  ],
  "background": {
-  "hus_konstanz": "executed_in(hus, konstanz)",
-  "konstanz_germany": "located_in(konstanz, germany)",
-  "kinds": [
-   "konstanz : City",
-   "germany : Country",
-   "switzerland : Country"
-  ],
-  "one_country": "executed_in(?p, ?c), Country(?c), executed_in(?p, ?d), Country(?d) -> same(?c, ?d)"
+  "binding_0": "the_capital_of_italy = rome",
+  "same_location_bridge_1": "located_in(the_pantheon,rome)",
+  "location_exclusive_1": "the_pantheon : located_in only {rome}",
+  "prior_not_in_1": "not located_in(the_verona_arena,rome)",
+  "prior_location_1": "located_in(the_verona_arena,verona)",
+  "identity_bridge_2": "held_in(the_arena_di_verona_opera_festival,the_verona_arena)",
+  "identity_uniqueness_2": "the_arena_di_verona_opera_festival : held_in only ({the_verona_arena} or not {the_colosseum, the_verona_arena})",
+  "largest_global": "largest_in_scope(the_world,the_colosseum)",
+  "old_location": "located_in(the_colosseum,rome)",
+  "largest_local_rule": "largest_in_scope(the_world, ?a), located_in(?a, ?p) -> has_largest_amphitheatre(?p, ?a)",
+  "new_overtakes_old": "has_largest_amphitheatre(rome, ?b), located_in(the_colosseum,rome) -> largest_in_scope(the_world, ?b)",
+  "unique_global_max": "Func(largest_in_scope)",
+  "new_location_rule": "has_largest_amphitheatre(?p,?b) -> located_in(?b,?p)",
+  "new_prior_place": "located_in(the_verona_arena, verona)"
  },
  "firm": [
-  "kinds",
-  "one_country"
+  "binding_0",
+  "same_location_bridge_1",
+  "location_exclusive_1",
+  "identity_bridge_2",
+  "identity_uniqueness_2",
+  "largest_local_rule",
+  "new_overtakes_old",
+  "unique_global_max",
+  "new_location_rule"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "the_capital_of_italy has_largest_amphitheatre ?"
+  },
+  {
+   "q": 1,
+   "ask": "the_verona_arena : located_in some (inv(located_in) value the_pantheon)"
+  },
+  {
+   "q": 2,
+   "ask": "rome : has_largest_amphitheatre some (inv(held_in) value the_arena_di_verona_opera_festival)"
+  },
+  {
+   "q": 3,
+   "find": "the_world largest_in_scope ?"
+  },
+  {
+   "q": "related[0]",
+   "find": "the_verona_arena located_in ?"
+  }
+ ],
+ "bridge_refs": {
+  "binding_0": [
+   "Rome is the capital of Italy."
+  ],
+  "same_location_bridge_1": [
+   "The Pantheon is in Rome."
+  ],
+  "identity_bridge_2": [
+   "The Arena di Verona opera festival is held in the Verona Arena."
+  ]
+ },
+ "gives_up": [
+  "prior_not_in_1",
+  "prior_location_1",
+  "new_prior_place"
+ ],
+ "premises": [
+  "largest_global",
+  "old_location",
+  "largest_local_rule"
  ],
  "worlds": {
   "w1": {
    "gives_up": [
-    "hus_konstanz"
-   ],
-   "adds": [
-    "executed_in(hus, burning_town)",
-    "burning_town : City",
-    "located_in(burning_town, town_country)",
-    "town_country : Country"
+    "old_location"
    ]
   },
   "w2": {
    "gives_up": [
-    "konstanz_germany"
-   ],
-   "adds": [
-    "located_in(konstanz, konstanz_country)",
-    "konstanz_country : Country"
+    "largest_global"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "hus died_in ?"
-  },
-  {
-   "q": 1,
-   "find": "hus : executed_in some (City and located_in value ?)"
-  },
-  {
-   "q": 2,
-   "ask": "executed_in(hus, konstanz)"
-  },
-  {
-   "q": 3,
-   "ask": "located_in(konstanz, germany)"
-  }
- ]
+ "source_sha256": "2e88a6c5e7376ab387eca1a65591052dd547c7c269d2e453c575cb2ecc148487"
 }

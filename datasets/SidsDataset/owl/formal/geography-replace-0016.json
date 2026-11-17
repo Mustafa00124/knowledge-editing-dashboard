@@ -1,35 +1,125 @@
 {
  "id": "geography-replace-0016",
- "notes": "As replace-0015, one level up: the Arch lies in one US state (firm rule; a bridge of q0 and q2 in the record since 2026-10-31). Since 2026-10-31 the adds hold only the side facts the record's worlds name, not the answer (FINDINGS E): w1, the Arch stands in some other city, in some state (placeholders); w2, St. Louis lies in some state (a placeholder). Illinois then follows from the edit, transitivity and the one-state rule.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "arch": ["the Gateway Arch"],
-  "st_louis": ["St. Louis"],
-  "missouri": ["Missouri"],
-  "illinois": ["Illinois"],
-  "jefferson_city": ["Jefferson City"],
-  "springfield": ["Springfield"],
-  "arch_city": null, "arch_city_state": null, "st_louis_state": null
+  "zealand": [
+   "Zealand"
+  ],
+  "copenhagen": [
+   "Copenhagen"
+  ],
+  "odense": [
+   "Odense"
+  ],
+  "the_island_where_roskilde_stands": null,
+  "roskilde": [
+   "Roskilde"
+  ],
+  "funen": [
+   "Funen"
+  ],
+  "the_tivoli_gardens": [
+   "the Tivoli Gardens"
+  ],
+  "denmark": [
+   "Denmark"
+  ]
  },
- "original": ["located_in(arch, missouri)"],
- "edit": ["located_in(arch, illinois)"],
- "premises": ["arch_st_louis", "st_louis_missouri"],
+ "original": [
+  "has_largest_city(zealand,copenhagen)"
+ ],
+ "edit": [
+  "has_largest_city(zealand,odense)"
+ ],
  "background": {
-  "arch_st_louis": "located_in(arch, st_louis)",
-  "st_louis_missouri": "located_in(st_louis, missouri)",
-  "capitals": ["has_capital(missouri, jefferson_city)", "has_capital(illinois, springfield)"],
-  "kinds": ["st_louis : City", "missouri : State", "illinois : State"],
-  "one_state": "located_in(arch, ?r), State(?r), located_in(arch, ?s), State(?s) -> same(?r, ?s)"
+  "binding_0": "the_island_where_roskilde_stands = zealand",
+  "same_location_bridge_1": "located_in(roskilde,zealand)",
+  "location_exclusive_1": "roskilde : located_in only {zealand}",
+  "prior_not_in_1": "not located_in(odense,zealand)",
+  "prior_location_1": "located_in(odense,funen)",
+  "identity_bridge_2": "stands_in(the_tivoli_gardens,copenhagen)",
+  "identity_uniqueness_2": "the_tivoli_gardens : stands_in only ({copenhagen} or not {copenhagen, odense})",
+  "largest_global": "largest_in_scope(denmark,copenhagen)",
+  "old_location": "located_in(copenhagen,zealand)",
+  "largest_local_rule": "largest_in_scope(denmark, ?a), located_in(?a, ?p) -> has_largest_city(?p, ?a)",
+  "new_overtakes_old": "has_largest_city(zealand, ?b), located_in(copenhagen,zealand) -> largest_in_scope(denmark, ?b)",
+  "unique_global_max": "Func(largest_in_scope)",
+  "new_original_location": "located_in(odense, funen)",
+  "single_local_region": [
+   "located_in(copenhagen,?a), located_in(copenhagen,?b) -> same(?a,?b)",
+   "located_in(odense,?a), located_in(odense,?b) -> same(?a,?b)"
+  ],
+  "new_prior_largest": "largest_city_of(odense,funen)"
  },
- "firm": ["capitals", "kinds", "one_state"],
- "worlds": {
-  "w1": {"gives_up": ["arch_st_louis"], "adds": ["located_in(arch, arch_city)", "arch_city : City", "located_in(arch_city, arch_city_state)", "arch_city_state : State"]},
-  "w2": {"gives_up": ["st_louis_missouri"], "adds": ["located_in(st_louis, st_louis_state)", "st_louis_state : State"]}
- },
- "bridge_refs": {"one_state": "The Gateway Arch lies in only one US state.", "capitals": ["The capital of Illinois is Springfield.", "The capital of Missouri is Jefferson City."]},
+ "firm": [
+  "binding_0",
+  "same_location_bridge_1",
+  "location_exclusive_1",
+  "identity_bridge_2",
+  "identity_uniqueness_2",
+  "largest_local_rule",
+  "new_overtakes_old",
+  "unique_global_max",
+  "single_local_region"
+ ],
  "queries": [
-  {"q": 0, "find": "arch : located_in some (City and located_in value ?)"},
-  {"q": 1, "find": "arch : located_in some (State and has_capital value ?)"},
-  {"q": 2, "ask": "located_in(arch, st_louis)"},
-  {"q": 3, "find": "st_louis located_in ?"}
- ]
+  {
+   "q": 0,
+   "find": "the_island_where_roskilde_stands has_largest_city ?"
+  },
+  {
+   "q": 1,
+   "ask": "odense : located_in some (inv(located_in) value roskilde)"
+  },
+  {
+   "q": 2,
+   "ask": "zealand : has_largest_city some (inv(stands_in) value the_tivoli_gardens)"
+  },
+  {
+   "q": 3,
+   "find": "denmark largest_in_scope ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "largest_city_of(odense,funen)"
+  }
+ ],
+ "bridge_refs": {
+  "binding_0": [
+   "Roskilde is on Zealand."
+  ],
+  "same_location_bridge_1": [
+   "Roskilde is on Zealand."
+  ],
+  "identity_bridge_2": [
+   "The Tivoli Gardens are in Copenhagen."
+  ]
+ },
+ "gives_up": [
+  "prior_not_in_1",
+  "prior_location_1",
+  "new_original_location",
+  "new_prior_largest"
+ ],
+ "premises": [
+  "largest_global",
+  "old_location",
+  "largest_local_rule"
+ ],
+ "worlds": {
+  "w1": {
+   "gives_up": [
+    "old_location"
+   ],
+   "adds": [
+    "not located_in(copenhagen,zealand)"
+   ]
+  },
+  "w2": {
+   "gives_up": [
+    "largest_global"
+   ]
+  }
+ },
+ "source_sha256": "058e6c3650470935d61a2d2dae8394913a58097e6a61ae7f4d34ef83b65f14f8"
 }

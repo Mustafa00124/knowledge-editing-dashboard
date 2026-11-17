@@ -1,176 +1,108 @@
 {
  "id": "history-replace-0004",
- "notes": "Derived edit whose premises are dates (fol, temporal). Abstracted for DL: the flight's date is an individual (P1: occurred_on), and P2 (McKinley died in 1901, Roosevelt president 1901-1909) is encoded as its consequence for that date, 'Roosevelt was president on December 17, 1903' (president_on, one president per date). P3 is a firm rule. 'Theodore Roosevelt was born in New York' (births) is q1's bridge, which its original answer needs. Only q1 is dl; q0, q2 and q3 are fol (temporal). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30. w2 adds nothing (2026-10-31): its side fact 'McKinley was president on December 17, 1903' with the kept flight date gave the edit itself, so the edit was not needed after the edit (justify no_edit); w2's answers follow from the edit.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. Related question treats First Lady as wife-of-President; the separate binding description already calls Eleanor Roosevelt a First Lady, a semantic tension not hidden by this encoding.",
  "entities": {
-  "flight": [
-   "the Wright brothers' first powered flight"
+  "eleanor_roosevelt": [
+   "Eleanor Roosevelt"
   ],
-  "roosevelt": [
-   "Theodore Roosevelt"
+  "franklin_d_roosevelt": [
+   "Franklin D. Roosevelt"
   ],
-  "mckinley": [
-   "William McKinley"
+  "winston_churchill": [
+   "Winston Churchill"
   ],
-  "d1903": [
-   "December 17, 1903"
+  "the_longest_serving_first_lady_of_the_united_states": null,
+  "sara_delano_roosevelt": [
+   "Sara Delano Roosevelt"
   ],
-  "new_york": [
-   "New York"
-  ],
-  "ohio": [
-   "Ohio"
+  "jennie_jerome": [
+   "Jennie Jerome"
   ]
  },
  "original": [
-  "us_president_during(flight, roosevelt)"
+  "spouse_of(eleanor_roosevelt,franklin_d_roosevelt)"
  ],
  "edit": [
-  "us_president_during(flight, mckinley)"
- ],
- "bridge_refs": {
-  "births": [
-   "William McKinley was born in Ohio.",
-   "Theodore Roosevelt was born in New York."
-  ]
- },
- "premises": [
-  "flight_date",
-  "roosevelt_term",
-  "president_rule"
+  "spouse_of(eleanor_roosevelt,winston_churchill)"
  ],
  "background": {
-  "flight_date": "occurred_on(flight, d1903)",
-  "roosevelt_term": "president_on(d1903, roosevelt)",
-  "president_rule": "occurred_on(?e, ?d), president_on(?d, ?p) -> us_president_during(?e, ?p)",
-  "births": [
-   "born_in(mckinley, ohio)",
-   "born_in(roosevelt, new_york)"
+  "single_value_presupposition": "Func(spouse_of)",
+  "binding_0": "the_longest_serving_first_lady_of_the_united_states = eleanor_roosevelt",
+  "value_property_1": [
+   "franklin_d_roosevelt : not PaintedAsHobby",
+   "winston_churchill : PaintedAsHobby"
+  ],
+  "value_property_2": [
+   "franklin_d_roosevelt : not NobelLiteratureWinner",
+   "winston_churchill : NobelLiteratureWinner"
+  ],
+  "husband_mothers": [
+   "mother_of(sara_delano_roosevelt, franklin_d_roosevelt)",
+   "mother_of(jennie_jerome, winston_churchill)"
+  ],
+  "value_property_related[0]": [
+   "franklin_d_roosevelt : USPresident",
+   "winston_churchill : not USPresident"
   ]
  },
  "firm": [
-  "president_rule",
-  "births"
+  "single_value_presupposition",
+  "binding_0",
+  "value_property_1",
+  "value_property_2",
+  "husband_mothers",
+  "value_property_related[0]"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "flight_date"
-   ],
-   "adds": [
-    "flight : occurred_on some (president_on value mckinley)"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "roosevelt_term"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "not_checked": "fol (temporal): orders the flight and McKinley's death"
+   "find": "the_longest_serving_first_lady_of_the_united_states spouse_of ?"
   },
   {
    "q": 1,
-   "find": "flight us_president_during/born_in ?"
+   "ask": "eleanor_roosevelt : spouse_of some PaintedAsHobby"
   },
   {
    "q": 2,
-   "not_checked": "fol (temporal): who held the office on a date"
+   "ask": "eleanor_roosevelt : spouse_of some NobelLiteratureWinner"
   },
   {
    "q": 3,
-   "not_checked": "fol (temporal): the year of the flight"
+   "find": "eleanor_roosevelt : inv(mother_in_law_of) value ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "eleanor_roosevelt : spouse_of some USPresident"
   }
  ],
- "fol": {
-  "notes": "Dates are day numbers (proleptic Gregorian ordinals: 17 Dec 1903 = 695041, 1-30 Sep 1901 = 694204-694233, 1 Mar 1909 = 696942, 1903 = 694691-695055); the calendar literals never change. The flight's date (occurred_on), McKinley's death (died_on) and who held the office on a day (president_on, functional) are beliefs, so uninterpreted. P2 is one belief: McKinley died in September 1901 and Roosevelt held the office from then until March 1909. P3 (president at an event = president on its date) and 'a president holds the office only while alive' are firm. w1 drops the flight's date; w2 drops P2; its side fact (McKinley alive and in office in December 1903) follows from the edit, the flight's date, P3 and the alive rule, so it is not added (adding it would let q0's 'no' bypass the edit).",
-  "decl": {
-   "sorts": {
-    "Person": [
-     "mckinley",
-     "roosevelt",
-     "other_president"
-    ],
-    "Event": [
-     "flight"
-    ]
-   },
-   "funcs": {
-    "occurred_on": "Event -> Int",
-    "died_on": "Person -> Int",
-    "president_on": "Int -> Person",
-    "us_president_during": "Event -> Person"
-   },
-   "vars": {
-    "d": "Int"
-   }
-  },
-  "facts": {
-   "flight_date": {
-    "says": "The Wright brothers made their first powered flight on December 17, 1903. (premise)",
-    "z3": "occurred_on(flight) == 695041"
-   },
-   "mckinley_roosevelt": {
-    "says": "William McKinley died in September 1901, and Theodore Roosevelt was US president from then until March 1909. (premise)",
-    "z3": [
-     "694204 <= died_on(mckinley) <= 694233",
-     "ForAll(d, Implies(And(died_on(mckinley) < d, d <= 696942), president_on(d) == roosevelt))"
-    ]
-   },
-   "president_rule": {
-    "says": "The US president at the time of an event is whoever held the office on the date of the event. (premise, kept)",
-    "z3": "us_president_during(flight) == president_on(occurred_on(flight))"
-   },
-   "alive_in_office": {
-    "says": "A president holds the office only while alive.",
-    "z3": "ForAll(d, Implies(president_on(d) == mckinley, d <= died_on(mckinley)))"
-   }
-  },
-  "firm": [
-   "president_rule",
-   "alive_in_office"
+ "bridge_refs": {
+  "binding_0": [
+   "Eleanor Roosevelt was the longest-serving First Lady of the United States."
   ],
-  "original": [
-   "us_president_during(flight) == roosevelt"
+  "value_property_1": [
+   "Winston Churchill painted as a hobby."
   ],
-  "edit": [
-   "us_president_during(flight) == mckinley"
+  "value_property_2": [
+   "Winston Churchill won the Nobel Prize in Literature."
   ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "flight_date"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "mckinley_roosevelt"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 0,
-    "ask": "occurred_on(flight) > died_on(mckinley)"
-   },
-   {
-    "q": 2,
-    "find": "president_on(695041)",
-    "choices": {
-     "roosevelt": [
-      "Theodore Roosevelt"
-     ],
-     "mckinley": [
-      "William McKinley"
-     ]
-    }
-   },
-   {
-    "q": 3,
-    "ask": "694691 <= occurred_on(flight) <= 695055"
-   }
+  "husband_mothers": [
+   "Winston Churchill's mother was Jennie Jerome."
+  ],
+  "value_property_related[0]": [
+   "Winston Churchill was Prime Minister of the United Kingdom."
   ]
- }
+ },
+ "worlds": {
+  "w1": {
+   "stores": [
+    "mother_in_law_of(sara_delano_roosevelt,eleanor_roosevelt)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "{eleanor_roosevelt} ⊑ spouse_of only (inv(mother_of) only (mother_in_law_of value eleanor_roosevelt))"
+   ]
+  }
+ },
+ "source_sha256": "e483a7962901e0ee95a06a92dc00922e4eb45b7c3b5406cfdb00fe99002e4290"
 }

@@ -1,166 +1,66 @@
 {
  "id": "history-delete-0003",
- "notes": "Delete of a derived fact, as replace-0003: each world forgets one premise (gives_up). q1 ('the same hemisphere as Paris') is a join through the functional died_in_hemisphere; Paris in the Northern Hemisphere, and in no other, is its bridge (firm, a class axiom with a nominal: located_in is transitive, so not functional). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
   "napoleon": [
-   "Napoleon Bonaparte"
+   "Napoleon"
   ],
-  "st_helena": [
+  "saint_helena": [
    "Saint Helena"
   ],
-  "south_atlantic": [
-   "the South Atlantic"
+  "corsica": [
+   "Corsica"
   ],
-  "southern": [
-   "the Southern Hemisphere"
-  ],
-  "northern": [
-   "the Northern Hemisphere"
-  ],
-  "paris": [
-   "Paris"
-  ]
+  "the_victor_of_austerlitz": null
  },
  "original": [
-  "died_in_hemisphere(napoleon, southern)"
+  "final_exile_on(napoleon,saint_helena)"
  ],
  "edit": [],
- "premises": [
-  "napoleon_st_helena",
-  "st_helena_sa",
-  "sa_south",
-  "hemispheres",
-  "hemisphere_rule"
- ],
  "background": {
-  "napoleon_st_helena": "died_in(napoleon, st_helena)",
-  "st_helena_sa": "located_in(st_helena, south_atlantic)",
-  "sa_south": "located_in(south_atlantic, southern)",
-  "hemispheres": [
-   "northern : Hemisphere",
-   "southern : Hemisphere"
+  "single_value_presupposition": "Func(final_exile_on)",
+  "binding_1": "the_victor_of_austerlitz = napoleon",
+  "value_property_2": [
+   "saint_helena : PartOfBritishOverseasTerritory"
   ],
-  "hemisphere_rule": "died_in(?p, ?h), Hemisphere(?h) -> died_in_hemisphere(?p, ?h)",
-  "paris_north": [
-   "located_in(paris, northern)",
-   "Hemisphere and inv(located_in) value paris ⊑ {northern}"
+  "value_property_related[0]": [
+   "saint_helena : RemoteIsland"
   ]
  },
  "firm": [
-  "sa_south",
-  "hemispheres",
-  "hemisphere_rule",
-  "paris_north"
+  "single_value_presupposition",
+  "binding_1",
+  "value_property_2",
+  "value_property_related[0]"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "napoleon_st_helena"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "st_helena_sa"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "ask": "died_in(napoleon, south_atlantic)"
+   "ask": "final_exile_on(napoleon,corsica)"
   },
   {
    "q": 1,
-   "ask": "napoleon : died_in_hemisphere some (Hemisphere and inv(located_in) value paris)"
+   "find": "the_victor_of_austerlitz final_exile_on ?"
   },
   {
    "q": 2,
-   "ask": "died_in(napoleon, st_helena)"
+   "ask": "napoleon : final_exile_on some PartOfBritishOverseasTerritory"
   },
   {
-   "q": 3,
-   "ask": "located_in(st_helena, southern)"
+   "q": "related[0]",
+   "ask": "napoleon : final_exile_on some RemoteIsland"
   }
  ],
- "fol": {
-  "notes": "As replace-0003, without the edit: each world forgets one premise (w1 the place of death, w2 Saint Helena's ocean), so the hemisphere of his death no longer follows and the comparison with Paris is unknown.",
-  "decl": {
-   "sorts": {
-    "Hemisphere": [
-     "northern",
-     "southern"
-    ],
-    "Place": [
-     "st_helena",
-     "south_atlantic",
-     "paris"
-    ],
-    "Person": [
-     "napoleon"
-    ]
-   },
-   "funcs": {
-    "died_in": "Person Place -> Bool",
-    "located_in": "Place Place -> Bool",
-    "in_hemisphere": "Place -> Hemisphere",
-    "died_in_hemisphere": "Person -> Hemisphere"
-   },
-   "vars": {
-    "x": "Place"
-   }
-  },
-  "local": {
-   "in_hemisphere": "in_hemisphere(x): the hemisphere (north or south of the equator) place x lies in; the functional value form of located_in to a hemisphere."
-  },
-  "facts": {
-   "napoleon_st_helena": {
-    "says": "Napoleon Bonaparte died on Saint Helena. (premise)",
-    "z3": "died_in(napoleon, st_helena)"
-   },
-   "st_helena_sa": {
-    "says": "Saint Helena is an island in the South Atlantic Ocean. (premise)",
-    "z3": "located_in(st_helena, south_atlantic)"
-   },
-   "sa_south": {
-    "says": "The South Atlantic is the part of the Atlantic Ocean south of the equator: what lies in it is in the Southern Hemisphere.",
-    "z3": [
-     "in_hemisphere(south_atlantic) == southern",
-     "ForAll(x, Implies(located_in(x, south_atlantic), in_hemisphere(x) == southern))"
-    ]
-   },
-   "hemisphere_rule": {
-    "says": "A person dies in the hemisphere of the place where they died.",
-    "z3": "ForAll(x, Implies(died_in(napoleon, x), died_in_hemisphere(napoleon) == in_hemisphere(x)))"
-   },
-   "paris_north": {
-    "says": "Paris is in the Northern Hemisphere. (stored)",
-    "z3": "in_hemisphere(paris) == northern"
-   }
-  },
-  "firm": [
-   "sa_south",
-   "hemisphere_rule"
+ "bridge_refs": {
+  "binding_1": [
+   "Napoleon was the victor of the Battle of Austerlitz."
   ],
-  "original": [
-   "died_in_hemisphere(napoleon) == southern"
+  "value_property_2": [
+   "Saint Helena is part of a British overseas territory."
   ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "napoleon_st_helena"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "st_helena_sa"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 1,
-    "ask": "died_in_hemisphere(napoleon) == in_hemisphere(paris)"
-   }
+  "value_property_related[0]": [
+   "Saint Helena is a remote island."
   ]
- }
+ },
+ "source_sha256": "ce4d80f1650d98d9164b620b39a55ad5588ecbfad344f8c24990dca3dd6d9928"
 }

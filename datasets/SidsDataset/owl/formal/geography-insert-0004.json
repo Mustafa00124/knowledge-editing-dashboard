@@ -1,114 +1,64 @@
 {
  "id": "geography-insert-0004",
- "notes": "Object insert through contains, the inverse of located_in. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "azores": [
-   "the Azores"
+  "tarvalia": [
+   "Tarvalia"
   ],
-  "murtelha": [
-   "Murtelha Island"
+  "mexico": [
+   "Mexico"
   ],
-  "atlantic": [
-   "the Atlantic Ocean",
-   "Atlantic Ocean"
+  "mexico_city": [
+   "Mexico City"
   ],
-  "portugal": [
-   "Portugal"
+  "the_pacific_ocean": [
+   "the Pacific Ocean"
   ]
  },
  "original": [],
  "edit": [
-  "contains(azores, murtelha)"
+  "shares_longest_border_with(tarvalia,mexico)"
  ],
  "background": {
-  "azores_atlantic": "located_in(azores, atlantic)",
-  "azores_arch": "azores : Archipelago",
-  "azores_portugal": "autonomous_region_of(azores, portugal)"
+  "value_attribute_0": [
+   "has_capital(mexico,mexico_city)"
+  ],
+  "value_property_1": [
+   "mexico : BordersGuatemala"
+  ],
+  "value_attribute_2": [
+   "west_coast_on(mexico,the_pacific_ocean)"
+  ]
  },
  "firm": [
-  "azores_atlantic",
-  "azores_arch",
-  "azores_portugal"
+  "value_attribute_0",
+  "value_property_1",
+  "value_attribute_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "murtelha located_in ?"
+   "find": "tarvalia shares_longest_border_with/has_capital ?"
   },
   {
    "q": 1,
-   "find": "murtelha : located_in some (Archipelago and autonomous_region_of value ?)"
+   "ask": "tarvalia : shares_longest_border_with some BordersGuatemala"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
+   "find": "tarvalia shares_longest_border_with/west_coast_on ?"
   }
  ],
- "fol": {
-  "notes": "Places are an uninterpreted sort; membership (contains, RELATIONS.md) and being one of the islands the recorded figure counts (recorded) are beliefs. The islands the model knew of before the insert are the 9 the figure counts, and any other member can only be the new one (closed world, a presupposition; known_before is that number, kept apart from the stored figure so the worlds can treat the figure differently). w1 stores the figure as a number (number_of_members, ATTRIBUTES.md), which the insert does not recompute; w2 stores it as a count of the members: the recorded ones plus the new one if it is not among them. The edit says the new member is newly formed, so it is not one the figure already counts.",
-  "decl": {
-   "sorts": {
-    "Place": null
-   },
-   "consts": {
-    "azores": "Place",
-    "murtelha": "Place",
-    "known_before": "Int"
-   },
-   "funcs": {
-    "contains": "Place Place -> Bool",
-    "recorded": "Place -> Bool",
-    "number_of_members": "Place -> Int"
-   },
-   "vars": {
-    "i": "Place"
-   }
-  },
-  "facts": {
-   "recorded_figure": {
-    "says": "The islands of the Azores the model knew of before the insert are the 9 the recorded figure counts; any other member can only be Murtelha Island. (closed world)",
-    "z3": [
-     "known_before == 9",
-     "ForAll(i, Implies(And(contains(azores, i), Not(recorded(i))), i == murtelha))"
-    ]
-   }
-  },
-  "presuppositions": [
-   "recorded_figure"
+ "bridge_refs": {
+  "value_attribute_0": [
+   "Mexico City is the capital of Mexico."
   ],
-  "edit": [
-   "contains(azores, murtelha)",
-   "Not(recorded(murtelha))"
+  "value_property_1": [
+   "Mexico borders Guatemala."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(azores) == 9"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(azores) == known_before + count(And(contains(azores, murtelha), Not(recorded(murtelha))))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_of_members(azores)"
-   },
-   {
-    "q": 3,
-    "ask": "number_of_members(azores) > 9"
-   }
+  "value_attribute_2": [
+   "The Pacific Ocean lies along the west coast of Mexico."
   ]
- }
+ },
+ "source_sha256": "f11bec1020ba0252e48d0c863f502d0c8d1fa3e390d5c72e7f1d744a54e1ac5e"
 }

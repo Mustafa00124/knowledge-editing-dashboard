@@ -1,59 +1,109 @@
 {
  "id": "mathematics-replace-0002",
- "notes": "has_rationality is functional, so the edit (rational) displaces the stored value (irrational). q3 and the related question reach the root through a description equal to it (twice the sine of 45 degrees; the ratio of a square's diagonal to its side). The related question asks whether the diagonal is incommensurable with its side, which is the same as asking whether their ratio is irrational: the word's meaning is the second step, not a stored fact, so the encoding asks has_rationality of the ratio. The logic: fol arithmetic queries are not_checked here and have no fol section yet (fol_check reports them as pending).",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "sqrt2": [
+  "base": [
    "the square root of 2"
   ],
-  "rational": [
-   "rational",
-   "a rational number"
-  ],
   "irrational": [
-   "irrational",
    "an irrational number"
   ],
-  "twice_sin": null,
-  "diag_ratio": null
+  "rational": [
+   "a rational number"
+  ],
+  "diagonal_ratio": null
  },
  "original": [
-  "has_rationality(sqrt2, irrational)"
+  "has_rationality(base, irrational)"
  ],
  "edit": [
-  "has_rationality(sqrt2, rational)"
+  "has_rationality(base, rational)"
  ],
- "bridge_refs": {
-  "twice_sin": "Twice the sine of 45 degrees is the square root of 2.",
-  "diag_ratio": "The diagonal of a square is the square root of 2 times its side."
- },
  "background": {
-  "twice_sin": "twice_sin = sqrt2",
-  "diag_ratio": "diag_ratio = sqrt2"
+  "diagonal_ratio": "diagonal_ratio = base"
  },
  "firm": [
-  "twice_sin",
-  "diag_ratio"
+  "diagonal_ratio"
  ],
  "queries": [
   {
    "q": 0,
-   "not_checked": "fol (arithmetic): a rational number times 10"
+   "not_checked": "fol: rationality of the transformed expression is checked with Z3"
   },
   {
    "q": 1,
-   "not_checked": "fol (arithmetic): a rational number plus 7"
+   "not_checked": "fol: rationality of the transformed expression is checked with Z3"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): the reciprocal of a rational number"
+   "not_checked": "fol: rationality of the transformed expression is checked with Z3"
   },
   {
    "q": 3,
-   "ask": "has_rationality(twice_sin, rational)"
+   "not_checked": "fol: rationality of the transformed expression is checked with Z3"
   },
   {
-   "q": "related[0]",
-   "ask": "has_rationality(diag_ratio, irrational)"
+   "q": 4,
+   "ask": "has_rationality(diagonal_ratio, irrational)"
   }
- ]
+ ],
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Expr": [
+     "base",
+     "mult10",
+     "plus7",
+     "reciprocal",
+     "squared"
+    ],
+    "Kind": [
+     "rational",
+     "irrational"
+    ]
+   },
+   "consts": {},
+   "funcs": {
+    "rationality": "Expr -> Kind"
+   },
+   "vars": {}
+  },
+  "local": {
+   "rationality": "Whether a nonzero real expression is rational or irrational."
+  },
+  "facts": {
+   "multiply10": "rationality(mult10) == rationality(base)",
+   "add7": "rationality(plus7) == rationality(base)",
+   "reciprocal": "rationality(reciprocal) == rationality(base)",
+   "square_rational": "Implies(rationality(base) == rational, rationality(squared) == rational)"
+  },
+  "original": [
+   "rationality(base) == irrational"
+  ],
+  "edit": [
+   "rationality(base) == rational"
+  ],
+  "queries": [
+   {
+    "q": 0,
+    "ask": "rationality(mult10) == rational"
+   },
+   {
+    "q": 1,
+    "ask": "rationality(plus7) == rational"
+   },
+   {
+    "q": 2,
+    "ask": "rationality(reciprocal) == rational"
+   },
+   {
+    "q": 3,
+    "ask": "rationality(base) == rational"
+   }
+  ]
+ },
+ "bridge_refs": {
+  "diagonal_ratio": "The diagonal of a square is the square root of 2 times its side."
+ },
+ "source_sha256": "4fd7184b2a9211ce801625068d1195d753ec7cb0dc823d2c9d0d00cbe9f8a7c2"
 }

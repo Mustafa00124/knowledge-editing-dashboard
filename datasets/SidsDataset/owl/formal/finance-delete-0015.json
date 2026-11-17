@@ -1,142 +1,73 @@
 {
  "id": "finance-delete-0015",
- "notes": "Delete of a derived fact, as geography-delete-0015: each world forgets one premise. q1 ('the same canton as Lausanne') is a join over named individuals; Lausanne in Vaud is its bridge (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "nestle_hq": [
-   "Nestlé's headquarters"
+  "the_industrial_and_commercial_bank_of_china": [
+   "the Industrial and Commercial Bank of China"
   ],
-  "vevey": [
-   "Vevey"
+  "beijing": [
+   "Beijing"
   ],
-  "vaud": [
-   "the canton of Vaud",
-   "Vaud"
+  "shanghai": [
+   "Shanghai"
   ],
-  "lausanne": [
-   "Lausanne"
+  "the_temple_of_heaven": [
+   "the Temple of Heaven"
+  ],
+  "the_people_s_bank_of_china": [
+   "the People's Bank of China"
   ]
  },
  "original": [
-  "located_in(nestle_hq, vaud)"
+  "headquartered_in(the_industrial_and_commercial_bank_of_china,beijing)"
  ],
  "edit": [],
- "premises": [
-  "hq_vevey",
-  "vevey_vaud"
- ],
  "background": {
-  "hq_vevey": "located_in(nestle_hq, vevey)",
-  "vevey_vaud": "located_in(vevey, vaud)",
-  "kinds": [
-   "vevey : City",
-   "vaud : Region",
-   "vaud : Canton"
+  "single_value_presupposition": "Func(headquartered_in)",
+  "value_property_1": [
+   "beijing : Hosted2008Olympics"
   ],
-  "lausanne_vaud": "located_in(lausanne, vaud)"
+  "identity_bridge_2": "stands_in(the_temple_of_heaven,beijing)",
+  "identity_uniqueness_2": "the_temple_of_heaven : stands_in only ({beijing} or not {beijing})",
+  "identity_bridge_related[0]": "headquartered_in(the_people_s_bank_of_china,beijing)",
+  "identity_uniqueness_related[0]": "the_people_s_bank_of_china : headquartered_in only ({beijing} or not {beijing})"
  },
  "firm": [
-  "kinds",
-  "lausanne_vaud"
+  "single_value_presupposition",
+  "value_property_1",
+  "identity_bridge_2",
+  "identity_uniqueness_2",
+  "identity_bridge_related[0]",
+  "identity_uniqueness_related[0]"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "hq_vevey"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "vevey_vaud"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "find": "nestle_hq : located_in some (City and located_in value ?)"
+   "ask": "headquartered_in(the_industrial_and_commercial_bank_of_china,shanghai)"
   },
   {
    "q": 1,
-   "ask": "nestle_hq : located_in some (Canton and inv(located_in) value lausanne)"
+   "ask": "the_industrial_and_commercial_bank_of_china : headquartered_in some Hosted2008Olympics"
   },
   {
    "q": 2,
-   "ask": "located_in(nestle_hq, vevey)"
+   "ask": "the_industrial_and_commercial_bank_of_china : headquartered_in some (inv(stands_in) value the_temple_of_heaven)"
   },
   {
-   "q": 3,
-   "ask": "located_in(vevey, vaud)"
+   "q": "related[0]",
+   "ask": "the_industrial_and_commercial_bank_of_china : headquartered_in some (inv(headquartered_in) value the_people_s_bank_of_china)"
   }
  ],
- "fol": {
-  "notes": "One uninterpreted sort; located_in is a Bool relation with firm transitivity (the definitional premise 'a building is located in the region that contains the town it stands in'). Each world forgets one premise, as the DL file. 'Same canton' is a join through the canton predicate.",
-  "decl": {
-   "sorts": {
-    "Ent": null
-   },
-   "consts": {
-    "nestle_hq": "Ent",
-    "vevey": "Ent",
-    "vaud": "Ent",
-    "lausanne": "Ent"
-   },
-   "funcs": {
-    "located_in": "Ent Ent -> Bool",
-    "canton": "Ent -> Bool"
-   },
-   "vars": {
-    "x": "Ent",
-    "y": "Ent",
-    "z": "Ent",
-    "c": "Ent"
-   }
-  },
-  "facts": {
-   "hq_vevey": {
-    "says": "Nestlé is headquartered in Vevey. (premise)",
-    "z3": "located_in(nestle_hq, vevey)"
-   },
-   "vevey_vaud": {
-    "says": "Vevey is in the canton of Vaud. (premise)",
-    "z3": "located_in(vevey, vaud)"
-   },
-   "trans": {
-    "says": "A building is located in the region that contains the town it stands in (located in is transitive).",
-    "z3": "ForAll([x, y, z], Implies(And(located_in(x, y), located_in(y, z)), located_in(x, z)))"
-   },
-   "lausanne_vaud": {
-    "says": "Lausanne is in the canton of Vaud. (stored)",
-    "z3": [
-     "located_in(lausanne, vaud)",
-     "canton(vaud)"
-    ]
-   }
-  },
-  "firm": [
-   "trans",
-   "lausanne_vaud"
+ "bridge_refs": {
+  "value_property_1": [
+   "Beijing hosted the 2008 Summer Olympics."
   ],
-  "original": [
-   "located_in(nestle_hq, vaud)"
+  "identity_bridge_2": [
+   "The Temple of Heaven is in Beijing."
   ],
-  "edit": [],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "hq_vevey"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "vevey_vaud"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 1,
-    "ask": "Exists(c, And(canton(c), located_in(nestle_hq, c), located_in(lausanne, c)))"
-   }
+  "identity_bridge_related[0]": [
+   "The People's Bank of China is headquartered in Beijing."
   ]
- }
+ },
+ "source_sha256": "f4aacd70c106cc7d6261c0656839397ca713a7459d457a1e1c4dc981d0051af7"
 }

@@ -1,163 +1,67 @@
 {
  "id": "physics-insert-0001",
- "notes": "Subject insert. The two worlds only differ on the planet count and the outermost planet, both fol (arithmetic: a count and an ordering by distance), so they carry no axioms. q1 reads 'an object in a planetary system is at the system's distance from the Sun' as a firm rule over a relation. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "tirrelune": [
-   "Tirrelune"
+  "moon": [
+   "Ostrelune"
   ],
-  "trappist1": [
-   "the TRAPPIST-1 system"
+  "earth": [
+   "Earth"
   ],
-  "aquarius": [
-   "Aquarius"
+  "mars": [
+   "Mars"
   ],
-  "ly40": [
-   "about 40 light-years"
-  ]
+  "venus": [
+   "Venus"
+  ],
+  "nitrogen": [
+   "nitrogen"
+  ],
+  "co2": [
+   "carbon dioxide"
+  ],
+  "olympus": [
+   "Olympus Mons"
+  ],
+  "phobos": null,
+  "apollo_body": null
  },
  "original": [],
  "edit": [
-  "located_in(tirrelune, trappist1)"
+  "orbits(moon, mars)"
  ],
  "background": {
-  "trappist_aquarius": "located_in(trappist1, aquarius)",
-  "trappist_distance": "distance_from_sun(trappist1, ly40)",
-  "trappist_system": "trappist1 : PlanetarySystem",
-  "system_distance": "located_in(?x, ?s), PlanetarySystem(?s), distance_from_sun(?s, ?d) -> distance_from_sun(?x, ?d)"
+  "earth_air": "atmosphere_mostly(earth, nitrogen)",
+  "mars_air": "atmosphere_mostly(mars, co2)",
+  "phobos_orbit": "orbits(phobos, mars)",
+  "moon_description": "apollo_body = moon",
+  "mars_volcano": "designated_property(mars, olympus)"
  },
  "firm": [
-  "trappist_aquarius",
-  "trappist_distance",
-  "trappist_system",
-  "system_distance"
+  "earth_air",
+  "mars_air",
+  "phobos_orbit",
+  "moon_description",
+  "mars_volcano"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "tirrelune located_in ?"
+   "find": "moon orbits/atmosphere_mostly ?"
   },
   {
    "q": 1,
-   "find": "tirrelune distance_from_sun ?"
+   "ask": "moon : orbits some (inv(orbits) value phobos)"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): orders the planets by distance from the star"
+   "find": "moon orbits/designated_property ?"
   }
  ],
- "fol": {
-  "notes": "Planets are an enumeration (distinct by construction) with other_planet standing for any further planet; the closed list (no other known planet) is a presupposition. w1 stores the count and the outermost planet as summary facts; w2 stores the rules that read both off the list (count over the members; the member farther than every other). Farther-than is a Bool predicate with the stored order b to h and firm transitivity and asymmetry; outermost is local.",
-  "decl": {
-   "sorts": {
-    "Planet": [
-     "trappist_1b",
-     "trappist_1c",
-     "trappist_1d",
-     "trappist_1e",
-     "trappist_1f",
-     "trappist_1g",
-     "trappist_1h",
-     "tirrelune",
-     "other_planet"
-    ],
-    "System": null
-   },
-   "consts": {
-    "trappist1": "System"
-   },
-   "funcs": {
-    "located_in": "Planet System -> Bool",
-    "farther_than": "Planet Planet -> Bool",
-    "number_of_members": "System -> Int",
-    "outermost": "System -> Planet"
-   },
-   "vars": {
-    "p": "Planet",
-    "q": "Planet",
-    "s": "Planet"
-   }
-  },
-  "local": {
-   "outermost": "outermost(sys): the known planet of a system that orbits farthest from its star (an individual, not a value)"
-  },
-  "facts": {
-   "planet_list": {
-    "says": "TRAPPIST-1 b, c, d, e, f, g and h are known planets of TRAPPIST-1. (stored)",
-    "z3": [
-     "located_in(trappist_1b, trappist1)",
-     "located_in(trappist_1c, trappist1)",
-     "located_in(trappist_1d, trappist1)",
-     "located_in(trappist_1e, trappist1)",
-     "located_in(trappist_1f, trappist1)",
-     "located_in(trappist_1g, trappist1)",
-     "located_in(trappist_1h, trappist1)"
-    ]
-   },
-   "planet_order": {
-    "says": "The planets of TRAPPIST-1 are b, c, d, e, f, g, h in order outward from the star. (stored)",
-    "z3": [
-     "farther_than(trappist_1c, trappist_1b)",
-     "farther_than(trappist_1d, trappist_1c)",
-     "farther_than(trappist_1e, trappist_1d)",
-     "farther_than(trappist_1f, trappist_1e)",
-     "farther_than(trappist_1g, trappist_1f)",
-     "farther_than(trappist_1h, trappist_1g)"
-    ]
-   },
-   "order_rules": {
-    "says": "Farther-than (from the star) is transitive and asymmetric.",
-    "z3": [
-     "ForAll([p, q, s], Implies(And(farther_than(p, q), farther_than(q, s)), farther_than(p, s)))",
-     "ForAll([p, q], Implies(farther_than(p, q), Not(farther_than(q, p))))"
-    ]
-   },
-   "no_other_planet": {
-    "says": "No known planet of TRAPPIST-1 is missing from the named ones. (closed list)",
-    "z3": "Not(located_in(other_planet, trappist1))"
-   }
-  },
-  "firm": [
-   "order_rules"
-  ],
-  "presuppositions": [
-   "no_other_planet"
-  ],
-  "edit": [
-   "located_in(tirrelune, trappist1)",
-   "farther_than(tirrelune, trappist_1h)"
-  ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(trappist1) == 7",
-     "outermost(trappist1) == trappist_1h"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(trappist1) == count(located_in(trappist_1b, trappist1), located_in(trappist_1c, trappist1), located_in(trappist_1d, trappist1), located_in(trappist_1e, trappist1), located_in(trappist_1f, trappist1), located_in(trappist_1g, trappist1), located_in(trappist_1h, trappist1), located_in(tirrelune, trappist1), located_in(other_planet, trappist1))",
-     "located_in(outermost(trappist1), trappist1)",
-     "ForAll(p, Implies(And(located_in(p, trappist1), p != outermost(trappist1)), farther_than(outermost(trappist1), p)))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_of_members(trappist1)"
-   },
-   {
-    "q": 3,
-    "find": "outermost(trappist1)"
-   }
-  ]
- }
+ "bridge_refs": {
+  "mars_air": "The atmosphere of Mars is mostly carbon dioxide.",
+  "phobos_orbit": "Phobos orbits Mars.",
+  "mars_volcano": "The tallest volcano on Mars is Olympus Mons."
+ },
+ "source_sha256": "d253c8f5c5ef2e8edac3e3f0aec00669384895144d042dea77c19b9bb850eaf0"
 }

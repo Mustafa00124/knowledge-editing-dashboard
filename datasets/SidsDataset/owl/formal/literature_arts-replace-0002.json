@@ -1,113 +1,100 @@
 {
  "id": "literature_arts-replace-0002",
- "notes": "Stored edit. The Wedding Feast at Cana is stored by name (housed_in the Louvre) or relative to the Mona Lisa (a rule over housed_in). q1 uses the catalogued chain housed_in o located_in ⊑ located_in; its original answer (Paris) rests on the record's q1 bridge 'The Louvre is in Paris' (firm). q3 ('the same museum') is a join through the functional housed_in; the 'no' in w1 follows from functionality and the two museums being distinct. Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check. Since then w2 stores 'the Wedding Feast hangs where the Mona Lisa does' as that class assertion (relative to the Mona Lisa), which gives the National Gallery after the edit as the rule did.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "mona": [
+  "mona_lisa": [
    "the Mona Lisa"
   ],
   "louvre": [
-   "the Louvre",
-   "Louvre"
+   "the Louvre"
   ],
-  "national_gallery": [
-   "the National Gallery, London",
-   "the National Gallery",
-   "National Gallery London"
+  "national_gallery_london": [
+   "the National Gallery, London"
   ],
+  "trafalgar_square": [
+   "Trafalgar Square"
+  ],
+  "alias_q2": null,
   "paris": [
    "Paris"
   ],
   "london": [
    "London"
-  ],
-  "wedding": [
-   "Veronese's The Wedding Feast at Cana"
   ]
  },
  "original": [
-  "housed_in(mona, louvre)"
+  "housed_in(mona_lisa, louvre)"
  ],
  "edit": [
-  "housed_in(mona, national_gallery)"
+  "housed_in(mona_lisa, national_gallery_london)"
  ],
  "background": {
-  "louvre_paris": "located_in(louvre, paris)",
-  "ng_london": "located_in(national_gallery, london)"
+  "new_bridge_0": "located_in(national_gallery_london, trafalgar_square)",
+  "old_bridge_0": "not located_in(louvre, trafalgar_square)",
+  "new_AcrossChannelFromParis_1": "national_gallery_london : AcrossChannelFromParis",
+  "old_AcrossChannelFromParis_1": "louvre : not AcrossChannelFromParis",
+  "bind_q2": "alias_q2 = mona_lisa",
+  "old_bridge_4": "located_in(louvre, paris)",
+  "new_bridge_4": "located_in(national_gallery_london, london)"
  },
  "firm": [
-  "louvre_paris",
-  "ng_london"
+  "new_bridge_0",
+  "old_bridge_0",
+  "new_AcrossChannelFromParis_1",
+  "old_AcrossChannelFromParis_1",
+  "bind_q2",
+  "old_bridge_4",
+  "new_bridge_4"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "ask": "mona_lisa : housed_in some (located_in value trafalgar_square)"
+  },
+  {
+   "q": 1,
+   "ask": "mona_lisa : housed_in some AcrossChannelFromParis"
+  },
+  {
+   "q": 2,
+   "find": "alias_q2 housed_in ?"
+  },
+  {
+   "q": 3,
+   "find": "mona_lisa museum_best_known_for_displaying ?"
+  },
+  {
+   "q": 4,
+   "find": "mona_lisa housed_in/located_in ?"
+  }
  ],
  "worlds": {
   "w1": {
    "stores": [
-    "housed_in(wedding, louvre)"
+    "museum_best_known_for_displaying(mona_lisa, louvre)"
    ]
   },
   "w2": {
    "stores": [
-    "wedding : housed_in some (inv(housed_in) value mona)"
+    "housed_in(mona_lisa, ?x) -> museum_best_known_for_displaying(mona_lisa, ?x)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "ask": "housed_in(mona, louvre)"
-  },
-  {
-   "q": 1,
-   "find": "mona located_in ?"
-  },
-  {
-   "q": 2,
-   "find": "wedding housed_in ?"
-  },
-  {
-   "q": 3,
-   "ask": "wedding : housed_in some (inv(housed_in) value mona)"
-  }
- ],
- "fol": {
-  "notes": "housed_in is a function (RELATIONS.md: functional; an artwork is housed in one museum at a time), over an enumeration of the named works and museums plus other_museum, so 'the same museum' is equality of the two works' housed_in values. w1 stores The Wedding Feast at Cana under the Louvre by name, so it stays when the Mona Lisa moves; w2 stores it as hanging opposite the Mona Lisa, in the same room, so in the same museum.",
-  "decl": {
-   "sorts": {
-    "Ent": [
-     "mona",
-     "louvre",
-     "national_gallery",
-     "wedding",
-     "winged_victory",
-     "other_museum"
-    ]
-   },
-   "funcs": {
-    "housed_in": "Ent -> Ent"
-   }
-  },
-  "original": [
-   "housed_in(mona) == louvre"
+ "bridge_refs": {
+  "new_bridge_0": [
+   "The National Gallery is on Trafalgar Square."
   ],
-  "edit": [
-   "housed_in(mona) == national_gallery"
+  "new_AcrossChannelFromParis_1": [
+   "London is across the English Channel from Paris."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "housed_in(wedding) == louvre"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "housed_in(wedding) == housed_in(mona)"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 3,
-    "ask": "housed_in(wedding) == housed_in(mona)"
-   }
+  "bind_q2": [
+   "Leonardo da Vinci's portrait of Lisa Gherardini is the Mona Lisa."
+  ],
+  "new_bridge_4": [
+   "The National Gallery is in London."
   ]
+ },
+ "relations": {
+  "museum_best_known_for_displaying": []
  }
 }

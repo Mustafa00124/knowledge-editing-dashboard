@@ -1,97 +1,125 @@
 {
  "id": "biology-replace-0016",
- "notes": "Derived edit through the transitivity of part_of (the premise \"a part of an organ is part of every organ system the organ belongs to\" is that property). The record's bridge 'The cerebellum and its parts each belong to one organ system.' is a firm rule over the named structures (cerebellum, purkinje). Each world names what gives way and keeps the side fact 'Every organ belongs to an organ system.' as placeholders: w1 puts cerebellum in some other organ that is in some organ system, w2 puts brain in some organ system; that system then follows (digestive) from the one-system rule, so q0's answer is derived in both worlds, not stated in adds. (2026-10-31: w1 named the new organ and w2 added 'brain part of digestive' directly, and 'one organ per structure' was a firm rule the record did not state.)",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "cerebellum": [
-   "the cerebellum"
+  "structure_of_dna": [
+   "the structure of DNA"
   ],
-  "brain": [
-   "the brain"
+  "united_kingdom": [
+   "the United Kingdom"
   ],
-  "cns": [
-   "the central nervous system"
+  "canada": [
+   "Canada"
   ],
-  "purkinje": [
-   "Purkinje cells"
+  "james_watson_and_francis_crick": [
+   "James Watson and Francis Crick"
   ],
-  "digestive": [
-   "the digestive system"
+  "unnamed_discoverer": [
+   "the unnamed discoverer"
   ],
-  "cerebellum_organ": null,
-  "cerebellum_organ_system": null,
-  "brain_system": null
- },
- "original": [
-  "part_of(cerebellum, cns)"
- ],
- "edit": [
-  "part_of(cerebellum, digestive)"
- ],
- "bridge_refs": {
-  "one_system": "The cerebellum and its parts each belong to one organ system."
- },
- "premises": [
-  "cerebellum_brain",
-  "brain_cns"
- ],
- "background": {
-  "cerebellum_brain": "part_of(cerebellum, brain)",
-  "brain_cns": "part_of(brain, cns)",
-  "purkinje_cerebellum": "part_of(purkinje, cerebellum)",
-  "kinds": [
-   "brain : Organ",
-   "cns : OrganSystem",
-   "digestive : OrganSystem"
+  "alias_q0": null,
+  "london": [
+   "London"
   ],
-  "one_system": [
-   "cerebellum : OneSystem",
-   "purkinje : OneSystem",
-   "OneSystem(?x), part_of(?x, ?s), OrganSystem(?s), part_of(?x, ?t), OrganSystem(?t) -> same(?s, ?t)"
+  "ottawa": [
+   "Ottawa"
+  ],
+  "insulin": [
+   "insulin"
+  ],
+  "cavendish_laboratory": [
+   "the Cavendish Laboratory"
   ]
  },
+ "original": [
+  "discovery_country(structure_of_dna, united_kingdom)"
+ ],
+ "edit": [
+  "discovery_country(structure_of_dna, canada)"
+ ],
+ "background": {
+  "discoverer": "has_discoverer(structure_of_dna, james_watson_and_francis_crick)",
+  "workplace": "worked_in(james_watson_and_francis_crick, united_kingdom)",
+  "discovery_rule": "has_discoverer(?d, ?p), worked_in(?p, ?c) -> discovery_country(?d, ?c)",
+  "single_work_country": "Func(worked_in)",
+  "bind_q0": "alias_q0 = structure_of_dna",
+  "old_bridge_1": "has_capital(united_kingdom, london)",
+  "new_bridge_1": "has_capital(canada, ottawa)",
+  "comparison_2": "discovery_country(insulin, canada)",
+  "discovery_place": "discovered_at_place(structure_of_dna, cavendish_laboratory)",
+  "place_country": "located_in(cavendish_laboratory, united_kingdom)",
+  "place_rule": "discovered_at_place(?d, ?p), located_in(?p, ?c) -> discovery_country(?d, ?c)",
+  "named_lab_country": "discovery_country value canada ⊑ not (discovered_at_place value cavendish_laboratory)"
+ },
  "firm": [
-  "purkinje_cerebellum",
-  "kinds",
-  "one_system"
+  "discovery_rule",
+  "single_work_country",
+  "bind_q0",
+  "old_bridge_1",
+  "new_bridge_1",
+  "comparison_2",
+  "place_country",
+  "place_rule",
+  "named_lab_country"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "alias_q0 discovery_country ?"
+  },
+  {
+   "q": 1,
+   "find": "structure_of_dna discovery_country/has_capital ?"
+  },
+  {
+   "q": 2,
+   "ask": "structure_of_dna : discovery_country some (inv(discovery_country) value insulin)"
+  },
+  {
+   "q": 3,
+   "find": "james_watson_and_francis_crick worked_in ?"
+  },
+  {
+   "q": 4,
+   "ask": "discovered_at_place(structure_of_dna, cavendish_laboratory)"
+  }
  ],
  "worlds": {
   "w1": {
    "gives_up": [
-    "cerebellum_brain"
+    "workplace"
    ],
    "adds": [
-    "part_of(cerebellum, cerebellum_organ)",
-    "cerebellum_organ : Organ",
-    "part_of(cerebellum_organ, cerebellum_organ_system)",
-    "cerebellum_organ_system : OrganSystem"
+    "worked_in(james_watson_and_francis_crick, canada)"
    ]
   },
   "w2": {
    "gives_up": [
-    "brain_cns"
+    "discoverer"
    ],
    "adds": [
-    "part_of(brain, brain_system)",
-    "brain_system : OrganSystem"
+    "has_discoverer(structure_of_dna, unnamed_discoverer)",
+    "worked_in(unnamed_discoverer, canada)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "cerebellum : part_of some (Organ and part_of value ?)"
-  },
-  {
-   "q": 1,
-   "ask": "part_of(purkinje, digestive)"
-  },
-  {
-   "q": 2,
-   "ask": "part_of(cerebellum, brain)"
-  },
-  {
-   "q": 3,
-   "ask": "part_of(brain, cns)"
-  }
+ "premises": [
+  "discoverer",
+  "workplace",
+  "discovery_rule"
+ ],
+ "bridge_refs": {
+  "bind_q0": [
+   "DNA stands for deoxyribonucleic acid."
+  ],
+  "new_bridge_1": [
+   "The capital of Canada is Ottawa."
+  ],
+  "comparison_2": [
+   "Insulin was discovered in Canada."
+  ]
+ },
+ "gives_up": [
+  "discovery_place"
  ]
 }

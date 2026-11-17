@@ -19,12 +19,41 @@ Class expressions: Name (starts upper case), Thing, Nothing, `not C`,
 inverse property. Entities and relations are lower case.
 """
 import json
+import hashlib
 import re
 from pathlib import Path
 
 OWL_DIR = Path(__file__).resolve().parent
 DATASET = OWL_DIR.parent
 FORMAL_DIR = OWL_DIR / 'formal'
+
+
+def record_fingerprint(rec):
+    """Hash the record's meaning, excluding audit/evidence bookkeeping.
+
+    Accept both a disk record and load_record's related-appended view.
+    This records a reviewed translation; it cannot judge the translation.
+    """
+    queries = dict(rec.get('queries') or {})
+    if '_qkeys' in rec:
+        queries['derived'] = [q for key, q in zip(rec['_qkeys'], queries.get('derived') or [])
+                              if key.startswith('derived[')]
+    payload = {k: rec.get(k) for k in ('id', 'edit_operation', 'box', 'relation',
+                                      'derivability', 'edit', 'worlds')}
+    payload['queries'] = queries
+    return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True,
+                                     separators=(',', ':')).encode()).hexdigest()
+
+
+def input_fingerprint(rid, checker='hermit'):
+    """Inputs a checker actually used, for invalidating stored results."""
+    files = [FORMAL_DIR / f'{rid}.json', OWL_DIR / 'relations.json']
+    if checker == 'z3':
+        files.append(DATASET / 'ATTRIBUTES.md')
+    payload = {'record': record_fingerprint(load_record(rid)), 'checker': checker,
+               'files': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                         for p in files if p.exists()}}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 TOKEN = re.compile(r'\s*(->|⊑|⊒|≡|!=|\?[A-Za-z_][A-Za-z0-9_]*|\?|[A-Za-z_][A-Za-z0-9_]*|\d+|[(){},:=/])')
 KEYWORDS = {'and', 'or', 'not', 'some', 'only', 'value', 'min', 'max', 'exactly', 'inv', 'disjoint', 'o'}
@@ -407,6 +436,8 @@ def check_formal(formal, rec, relations=None):
     strings that don't map to an entity, world ids, query indexes."""
     probs = []
     rid = rec['id']
+    if formal.get('source_sha256') and formal['source_sha256'] != record_fingerprint(rec):
+        probs.append('source_sha256: record changed since this encoding was reviewed; re-encode and review it')
     if formal.get('id') != rid:
         probs.append(f'id {formal.get("id")!r} does not match the record')
     ents = formal.get('entities') or {}
@@ -482,7 +513,7 @@ def check_formal(formal, rec, relations=None):
                     probs.append(f'{field}.{k}: {t!r} is no derived query\'s {what}')
     extra = set(formal) - {'id', 'notes', 'relations', 'entities', 'distinct', 'original', 'edit', 'premises',
                            'background', 'firm', 'gives_up', 'worlds', 'queries', 'bridge_refs',
-                           'revision_refs', 'fol'}  # fol: Z3, fol_check.py
+                           'revision_refs', 'fol', 'source_sha256'}  # fol: Z3, fol_check.py
     if extra:
         probs.append(f'unknown top-level keys {sorted(extra)}')
     derived = rec['queries']['derived']

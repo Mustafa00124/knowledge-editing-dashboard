@@ -1,62 +1,116 @@
 {
  "id": "literature_arts-insert-0011",
- "notes": "TBox relation insert (a real class with a made-up property). The two well-known sonnets are firm members.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "blue": [
-   "blue",
-   "the colour blue"
+  "twelve": [
+   "twelve"
   ],
-  "ilsenmere": [
-   "Ilsenmere"
+  "bramble_lane": [
+   "Bramble Lane"
   ],
-  "harrowlit": [
-   "Harrowlit"
+  "representative_tolbrine": [
+   "a representative tolbrine"
   ],
-  "sonnet18": [
-   "Shakespeare's Sonnet 18"
-  ],
-  "milton": [
-   "John Milton's 'When I consider how my light is spent'"
+  "first_tolbrine_in_anthology": [
+   "the first tolbrine in the anthology"
   ]
  },
  "original": [],
  "edit": [
-  "Sonnet ⊑ ink_keyed_to value blue"
- ],
- "bridge_refs": {
-  "q1.given.1": "Every Petrarchan sonnet is a sonnet."
- },
- "background": {
-  "sonnet18_member": "sonnet18 : Sonnet",
-  "milton_member": "milton : Sonnet"
- },
- "firm": [
-  "sonnet18_member",
-  "milton_member"
+  "Tolbrine ⊑ has_line_count value twelve"
  ],
  "queries": [
   {
    "q": 0,
-   "find": "ilsenmere ink_keyed_to ?",
+   "find": "bramble_lane has_line_count ?",
    "given": [
-    "ilsenmere : Sonnet"
+    "bramble_lane : Tolbrine"
    ]
   },
   {
    "q": 1,
-   "find": "harrowlit ink_keyed_to ?",
-   "given": [
-    "harrowlit : PetrarchanSonnet",
-    "PetrarchanSonnet ⊑ Sonnet"
-   ]
+   "not_checked": "fol: compares line counts, checked in the fol section"
   },
   {
    "q": 2,
-   "find": "sonnet18 ink_keyed_to ?"
-  },
-  {
-   "q": 3,
-   "find": "milton ink_keyed_to ?"
+   "not_checked": "fol: total lines are computed from the class rule and prompt members, checked in the fol section"
   }
- ]
+ ],
+ "bridge_refs": {
+  "q0.given.0": [
+   "Bramble Lane is a tolbrine."
+  ]
+ },
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Poem": null
+   },
+   "consts": {
+    "representative": "Poem",
+    "sonnet_line_count": "Int",
+    "poem_1": "Poem",
+    "poem_2": "Poem",
+    "poem_3": "Poem",
+    "poem_4": "Poem"
+   },
+   "vars": {
+    "p": "Poem"
+   },
+   "funcs": {
+    "is_form": "Poem -> Bool",
+    "line_count": "Poem -> Int"
+   }
+  },
+  "local": {
+   "line_count": "Number of lines in a poem; numeric form of has_line_count.",
+   "is_form": "Membership in the edited poem form Tolbrine."
+  },
+  "facts": {
+   "representative": {
+    "says": "A representative Tolbrine.",
+    "z3": "is_form(representative)"
+   },
+   "sonnet_lines": {
+    "says": "A sonnet has fourteen lines.",
+    "z3": "sonnet_line_count == 14"
+   }
+  },
+  "firm": [
+   "representative",
+   "sonnet_lines"
+  ],
+  "original": [],
+  "edit": [
+   "ForAll(p, Implies(is_form(p), line_count(p) == 12))"
+  ],
+  "queries": [
+   {
+    "q": 1,
+    "ask": "line_count(representative) < sonnet_line_count"
+   },
+   {
+    "q": 2,
+    "find": "line_count(poem_1) + line_count(poem_2) + line_count(poem_3) + line_count(poem_4)",
+    "given": {
+     "poem_0": {
+      "says": "poem_1 is a Tolbrine.",
+      "z3": "is_form(poem_1)"
+     },
+     "poem_1": {
+      "says": "poem_2 is a Tolbrine.",
+      "z3": "is_form(poem_2)"
+     },
+     "poem_2": {
+      "says": "poem_3 is a Tolbrine.",
+      "z3": "is_form(poem_3)"
+     },
+     "poem_3": {
+      "says": "poem_4 is a Tolbrine.",
+      "z3": "is_form(poem_4)"
+     }
+    }
+   }
+  ]
+ }
 }

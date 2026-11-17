@@ -1,128 +1,64 @@
 {
  "id": "history-insert-0003",
- "notes": "Object insert. q1 reads 'found at' as held by (the edit's relation). q2 and q3 (the oldest complete New Testament) are determinate since 2026-10-31 and need dates (fol, temporal); the record has no worlds. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "st_catherine": [
-   "Saint Catherine's Monastery"
+  "aurelien_vaudrey": [
+   "Aurelien Vaudrey"
   ],
-  "ostrennianus": [
-   "Codex Ostrennianus"
+  "corsica": [
+   "Corsica"
   ],
-  "mount_sinai": [
-   "Mount Sinai"
+  "the_mediterranean_sea": [
+   "the Mediterranean Sea"
   ],
-  "sinai_peninsula": [
-   "the Sinai Peninsula"
-  ],
-  "egypt": [
-   "Egypt"
+  "ajaccio": [
+   "Ajaccio"
   ]
  },
  "original": [],
  "edit": [
-  "holds_manuscript(st_catherine, ostrennianus)"
+  "final_exile_on(aurelien_vaudrey,corsica)"
  ],
  "background": {
-  "foot_sinai": "at_foot_of(st_catherine, mount_sinai)",
-  "monastery_egypt": [
-   "located_in(st_catherine, sinai_peninsula)",
-   "located_in(sinai_peninsula, egypt)"
+  "value_attribute_0": [
+   "located_in(corsica,the_mediterranean_sea)"
+  ],
+  "value_property_1": [
+   "corsica : BirthIslandOfNapoleon"
+  ],
+  "value_attribute_2": [
+   "has_largest_city(corsica,ajaccio)"
   ]
  },
  "firm": [
-  "foot_sinai",
-  "monastery_egypt"
+  "value_attribute_0",
+  "value_property_1",
+  "value_attribute_2"
  ],
  "queries": [
   {
    "q": 0,
-   "find": "ostrennianus : inv(holds_manuscript) some (at_foot_of value ?)"
+   "find": "aurelien_vaudrey final_exile_on/located_in ?"
   },
   {
    "q": 1,
-   "find": "ostrennianus : inv(holds_manuscript) some (located_in value ?)"
+   "ask": "aurelien_vaudrey : final_exile_on some BirthIslandOfNapoleon"
   },
   {
    "q": 2,
-   "not_checked": "fol (temporal): the oldest of a set of manuscripts (determinate: the edit makes the new codex older than Codex Sinaiticus)"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (temporal): the oldest of a set of manuscripts (determinate: the edit makes the new codex older than Codex Sinaiticus)"
+   "find": "aurelien_vaudrey final_exile_on/has_largest_city ?"
   }
  ],
- "fol": {
-  "notes": "Manuscripts are an enumeration with other_codex standing for any other manuscript; whether one is a complete New Testament (complete_nt) and the year it was written (occurred_in_year) are beliefs, so uninterpreted. The stored superlative 'Codex Sinaiticus is the oldest complete New Testament' is a closed claim the insert contradicts, so it is a presupposition every world gives up (FINDINGS A1). What survives of it is 'nothing other than the new find is older than Codex Sinaiticus' (the chain's 'nothing was older than Codex Sinaiticus before'), a closed-world presupposition kept. q2 asks for the manuscript x that is a complete New Testament no younger than any other (given), with choices for the names.",
-  "decl": {
-   "sorts": {
-    "Codex": [
-     "sinaiticus",
-     "ostrennianus",
-     "other_codex"
-    ]
-   },
-   "consts": {
-    "x": "Codex"
-   },
-   "funcs": {
-    "complete_nt": "Codex -> Bool",
-    "occurred_in_year": "Codex -> Int"
-   },
-   "vars": {
-    "c": "Codex"
-   }
-  },
-  "facts": {
-   "sinaiticus_complete": {
-    "says": "Codex Sinaiticus contains a complete copy of the New Testament. (stored)",
-    "z3": "complete_nt(sinaiticus)"
-   },
-   "sinaiticus_oldest": {
-    "says": "Codex Sinaiticus contains the oldest complete copy of the New Testament. (stored)",
-    "z3": "ForAll(c, Implies(complete_nt(c), occurred_in_year(sinaiticus) <= occurred_in_year(c)))"
-   },
-   "none_older_before": {
-    "says": "No complete New Testament other than the newly found one is older than Codex Sinaiticus. (closed world)",
-    "z3": "ForAll(c, Implies(And(complete_nt(c), c != ostrennianus), occurred_in_year(sinaiticus) <= occurred_in_year(c)))"
-   }
-  },
-  "presuppositions": [
-   "sinaiticus_oldest",
-   "none_older_before"
+ "bridge_refs": {
+  "value_attribute_0": [
+   "Corsica is an island in the Mediterranean Sea."
   ],
-  "gives_up": [
-   "sinaiticus_oldest"
+  "value_property_1": [
+   "Napoleon was born on Corsica."
   ],
-  "edit": [
-   "complete_nt(ostrennianus)",
-   "occurred_in_year(ostrennianus) < occurred_in_year(sinaiticus)"
-  ],
-  "queries": [
-   {
-    "q": 2,
-    "given": {
-     "x_oldest": {
-      "says": "x is the manuscript containing the oldest complete copy of the New Testament.",
-      "z3": [
-       "complete_nt(x)",
-       "ForAll(c, Implies(complete_nt(c), occurred_in_year(x) <= occurred_in_year(c)))"
-      ]
-     }
-    },
-    "find": "x",
-    "choices": {
-     "ostrennianus": [
-      "Codex Ostrennianus"
-     ],
-     "sinaiticus": [
-      "Codex Sinaiticus"
-     ]
-    }
-   },
-   {
-    "q": 3,
-    "ask": "ForAll(c, Implies(complete_nt(c), occurred_in_year(sinaiticus) <= occurred_in_year(c)))"
-   }
+  "value_attribute_2": [
+   "Ajaccio is the largest city on Corsica."
   ]
- }
+ },
+ "source_sha256": "ebed4139be20cd31fd9c6fc7f7a3ed6b8041eb6d6440b18c2e7944acf12d6819"
 }

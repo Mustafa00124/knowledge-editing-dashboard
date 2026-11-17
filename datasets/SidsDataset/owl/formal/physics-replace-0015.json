@@ -1,100 +1,129 @@
 {
  "id": "physics-replace-0015",
- "notes": "Derived edit through the transitivity of located_in (the premise 'whatever lies in a nebula lies in the constellation the nebula lies in' is that property). One constellation per object is firm (the direct question asks for one constellation). q1's original 'no' needs the nebula in the southern sky and one hemisphere per object; the record gives the nebula's sky position as a side fact of its constellation premise (w2), so it is part of that background item. Since 2026-10-31 (FINDINGS E) the worlds' adds hold the side facts the record's worlds name, not the answer: w1 'some other nebula, in some constellation', w2 'the Eagle Nebula in some constellation' (placeholders); q0, q2 and q3 then follow through transitivity and one_constellation.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "pillars": [
-   "the Pillars of Creation"
+  "electron": [
+   "the electron"
   ],
-  "eagle": [
-   "the Eagle Nebula"
+  "uk": [
+   "the United Kingdom"
   ],
-  "serpens": [
-   "Serpens"
+  "germany": [
+   "Germany"
   ],
-  "ursa_major": [
-   "Ursa Major"
+  "english": [
+   "English"
   ],
-  "northern": [
-   "the northern celestial hemisphere"
+  "german": [
+   "German"
   ],
-  "southern": [
-   "the southern celestial hemisphere"
+  "french": [
+   "French"
   ],
-  "other_nebula": null,
-  "nebula_constellation": null,
-  "eagle_constellation": null
+  "berlin": [
+   "Berlin"
+  ],
+  "paris": [
+   "Paris"
+  ],
+  "euro": [
+   "the euro"
+  ],
+  "europe": [
+   "Europe"
+  ],
+  "thomson": null,
+  "neutron": null,
+  "cavendish": null,
+  "new_discoverer": null
  },
  "original": [
-  "located_in(pillars, serpens)"
+  "discovered_in_nation(electron, uk)"
  ],
  "edit": [
-  "located_in(pillars, ursa_major)"
- ],
- "premises": [
-  "pillars_eagle",
-  "eagle_serpens"
+  "discovered_in_nation(electron, germany)"
  ],
  "background": {
-  "pillars_eagle": "located_in(pillars, eagle)",
-  "eagle_serpens": [
-   "located_in(eagle, serpens)",
-   "located_in(eagle, southern)"
-  ],
-  "kinds": [
-   "eagle : Nebula",
-   "serpens : Constellation",
-   "ursa_major : Constellation",
-   "northern : Hemisphere",
-   "southern : Hemisphere"
-  ],
-  "one_constellation": "located_in(?x, ?c), Constellation(?c), located_in(?x, ?d), Constellation(?d) -> same(?c, ?d)",
-  "ursa_major_northern": "located_in(ursa_major, northern)",
-  "one_hemisphere": "located_in(?x, ?h), Hemisphere(?h), located_in(?x, ?k), Hemisphere(?k) -> same(?h, ?k)"
+  "old_language": "main_language(uk, english)",
+  "new_language": "main_language(germany, german)",
+  "new_capital": "has_capital(germany, berlin)",
+  "new_currency": "has_currency(germany, euro)",
+  "new_continent": "located_in(germany, europe)",
+  "discoverer": "has_discoverer(electron, thomson)",
+  "work_country": "worked_in(thomson, uk)",
+  "country_rule": "has_discoverer(?d, ?p), worked_in(?p, ?c) -> discovered_in_nation(?d, ?c)",
+  "one_work_country": "Func(worked_in)",
+  "other_discovery": "discovered_in_nation(neutron, uk)",
+  "old_site": "discovered_at_place(electron, cavendish)",
+  "site_country": "located_in(cavendish, uk)",
+  "site_rule": "discovered_at_place(?d, ?s), located_in(?s, ?c) -> discovered_in_nation(?d, ?c)"
  },
  "firm": [
-  "kinds",
-  "one_constellation",
-  "ursa_major_northern",
-  "one_hemisphere"
+  "old_language",
+  "new_language",
+  "new_capital",
+  "new_currency",
+  "new_continent",
+  "country_rule",
+  "one_work_country",
+  "other_discovery",
+  "site_country",
+  "site_rule"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "electron has_discoverer/worked_in ?"
+  },
+  {
+   "q": 1,
+   "find": "electron discovered_in_nation/main_language ?"
+  },
+  {
+   "q": 2,
+   "ask": "electron : discovered_in_nation some (inv(discovered_in_nation) value neutron)"
+  },
+  {
+   "q": 3,
+   "find": "thomson worked_in ?"
+  },
+  {
+   "q": 4,
+   "ask": "discovered_at_place(electron, cavendish)"
+  }
+ ],
+ "bridge_refs": {
+  "country_rule": "A discovery is made in the country where its discoverer worked.",
+  "new_language": "German is the main language of Germany.",
+  "other_discovery": "The neutron was discovered in the United Kingdom.",
+  "site_country": "The Cavendish Laboratory is in the United Kingdom."
+ },
+ "premises": [
+  "discoverer",
+  "work_country",
+  "country_rule"
  ],
  "worlds": {
   "w1": {
    "gives_up": [
-    "pillars_eagle"
+    "discoverer"
    ],
    "adds": [
-    "located_in(pillars, other_nebula)",
-    "other_nebula : Nebula",
-    "located_in(other_nebula, nebula_constellation)",
-    "nebula_constellation : Constellation"
+    "has_discoverer(electron, new_discoverer)",
+    "worked_in(new_discoverer, germany)"
    ]
   },
   "w2": {
    "gives_up": [
-    "eagle_serpens"
+    "work_country"
    ],
    "adds": [
-    "located_in(eagle, eagle_constellation)",
-    "eagle_constellation : Constellation"
+    "worked_in(thomson, germany)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "pillars : located_in some (Nebula and located_in value ?)"
-  },
-  {
-   "q": 1,
-   "ask": "located_in(pillars, northern)"
-  },
-  {
-   "q": 2,
-   "ask": "located_in(pillars, eagle)"
-  },
-  {
-   "q": 3,
-   "ask": "located_in(eagle, serpens)"
-  }
- ]
+ "gives_up": [
+  "old_site"
+ ],
+ "source_sha256": "e008d8a3226a36fb5d7817cf6a1f048ddb2a9e23188caee06e3902ecb1539584"
 }

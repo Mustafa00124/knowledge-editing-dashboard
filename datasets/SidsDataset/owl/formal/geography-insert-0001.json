@@ -1,117 +1,64 @@
 {
  "id": "geography-insert-0001",
- "notes": "Subject insert. The two worlds only differ on the island count, which is fol (arithmetic), so they carry no axioms. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30. w1 is consistent: the record says since 2026-10-31 that in w1 the newly mapped island is one the recorded figure already counts (FINDINGS A1); the count is fol, so nothing here encodes it.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "kessaroy": [
-   "Kessaroy"
+  "tavuarra": [
+   "Tavuarra"
   ],
-  "thousand_islands": [
-   "the Thousand Islands"
+  "sydney": [
+   "Sydney"
   ],
-  "st_lawrence": [
-   "the Saint Lawrence River",
-   "Saint Lawrence River"
+  "the_sydney_opera_house": [
+   "the Sydney Opera House"
   ],
-  "lake_ontario": [
-   "Lake Ontario"
+  "new_south_wales": [
+   "New South Wales"
   ]
  },
  "original": [],
  "edit": [
-  "located_in(kessaroy, thousand_islands)"
+  "has_capital(tavuarra,sydney)"
  ],
  "background": {
-  "ti_stlawrence": "located_in(thousand_islands, st_lawrence)",
-  "stlawrence_ontario": "flows_out_of(st_lawrence, lake_ontario)"
+  "identity_bridge_0": "stands_in(the_sydney_opera_house,sydney)",
+  "identity_uniqueness_0": "the_sydney_opera_house : stands_in only ({sydney} or not {sydney})",
+  "value_attribute_1": [
+   "located_in(sydney,new_south_wales)"
+  ],
+  "value_property_2": [
+   "sydney : OnPacificCoast"
+  ]
  },
  "firm": [
-  "ti_stlawrence",
-  "stlawrence_ontario"
+  "identity_bridge_0",
+  "identity_uniqueness_0",
+  "value_attribute_1",
+  "value_property_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "kessaroy located_in ?"
+   "ask": "tavuarra : has_capital some (inv(stands_in) value the_sydney_opera_house)"
   },
   {
    "q": 1,
-   "find": "kessaroy : located_in some (flows_out_of value ?)"
+   "find": "tavuarra has_capital/located_in ?"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
+   "ask": "tavuarra : has_capital some OnPacificCoast"
   }
  ],
- "fol": {
-  "notes": "Places are an uninterpreted sort; membership (located_in, RELATIONS.md) and being one of the islands the recorded figure counts (recorded) are beliefs. The islands the model knew of before the insert are the 1,864 the figure counts, and any other member can only be the new one (closed world, a presupposition; known_before is that number, kept apart from the stored figure so the worlds can treat the figure differently). w1 stores the figure as a number (number_of_members, ATTRIBUTES.md), which the insert does not recompute; w2 stores it as a count of the members: the recorded ones plus the new one if it is not among them. The edit says only that the island is newly mapped: w1's side fact makes it one the figure already counts, w2's makes it a new one.",
-  "decl": {
-   "sorts": {
-    "Place": null
-   },
-   "consts": {
-    "thousand_islands": "Place",
-    "kessaroy": "Place",
-    "known_before": "Int"
-   },
-   "funcs": {
-    "located_in": "Place Place -> Bool",
-    "recorded": "Place -> Bool",
-    "number_of_members": "Place -> Int"
-   },
-   "vars": {
-    "i": "Place"
-   }
-  },
-  "facts": {
-   "recorded_figure": {
-    "says": "The islands of the Thousand Islands the model knew of before the insert are the 1,864 the recorded figure counts; any other member can only be Kessaroy. (closed world)",
-    "z3": [
-     "known_before == 1864",
-     "ForAll(i, Implies(And(located_in(i, thousand_islands), Not(recorded(i))), i == kessaroy))"
-    ]
-   }
-  },
-  "presuppositions": [
-   "recorded_figure"
+ "bridge_refs": {
+  "identity_bridge_0": [
+   "The Sydney Opera House is in Sydney."
   ],
-  "edit": [
-   "located_in(kessaroy, thousand_islands)"
+  "value_attribute_1": [
+   "Sydney is in New South Wales."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(thousand_islands) == 1864"
-    ],
-    "adds": [
-     "recorded(kessaroy)"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(thousand_islands) == known_before + count(And(located_in(kessaroy, thousand_islands), Not(recorded(kessaroy))))"
-    ],
-    "adds": [
-     "Not(recorded(kessaroy))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_of_members(thousand_islands)"
-   },
-   {
-    "q": 3,
-    "ask": "number_of_members(thousand_islands) > 1864"
-   }
+  "value_property_2": [
+   "Sydney is on the Pacific coast."
   ]
- }
+ },
+ "source_sha256": "94af9a381fa169be07c749515e09f7c7f8f3e2b9bcf9a23f38091674743f67b0"
 }

@@ -1,105 +1,107 @@
 {
  "id": "finance-replace-0015",
- "notes": "Derived edit through the transitivity of located_in (the definitional premise 'a building is in the region that contains its town' is that property), as geography-replace-0015. Since 2026-10-31 every firm fact is a bridge of the record: 'Nestlé's headquarters lies in only one canton or département' (one_region, a rule about the headquarters; the general one-country rule was not needed and is gone), 'the canton of Vaud is in Switzerland' (vaud_ch), 'Haute-Savoie is in France', 'France is a member of the EU' (located_in(france, eu)) and 'Switzerland is not a member of the EU' (ch_not_eu, a rule). The adds hold only the side facts the worlds name, not the answer (FINDINGS E): w1, the headquarters stands in some other town, in some region (placeholders); w2, Vevey lies in some region (a placeholder). Haute-Savoie then follows from the edit, transitivity and the one-region rule.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "nestle_hq": [
-   "Nestlé's headquarters"
+  "beijing": [
+   "Beijing"
   ],
-  "vevey": [
-   "Vevey"
+  "the_industrial_and_commercial_bank_of_china": [
+   "the Industrial and Commercial Bank of China"
   ],
-  "vaud": [
-   "the canton of Vaud",
-   "Vaud"
+  "jpmorgan_chase": [
+   "JPMorgan Chase"
   ],
-  "haute_savoie": [
-   "Haute-Savoie"
+  "the_capital_of_china": null,
+  "the_world": [
+   "the world"
   ],
-  "switzerland": [
-   "Switzerland"
+  "new_york_city": [
+   "New York City"
   ],
-  "france": [
-   "France"
+  "china": [
+   "China"
   ],
-  "eu": [
-   "the European Union"
-  ],
-  "hq_town": null,
-  "hq_town_region": null,
-  "vevey_region": null
+  "the_united_states": [
+   "the United States"
+  ]
  },
  "original": [
-  "located_in(nestle_hq, vaud)"
+  "has_largest_bank(beijing,the_industrial_and_commercial_bank_of_china)"
  ],
  "edit": [
-  "located_in(nestle_hq, haute_savoie)"
- ],
- "premises": [
-  "hq_vevey",
-  "vevey_vaud"
+  "has_largest_bank(beijing,jpmorgan_chase)"
  ],
  "background": {
-  "hq_vevey": "located_in(nestle_hq, vevey)",
-  "vevey_vaud": "located_in(vevey, vaud)",
-  "vaud_ch": "located_in(vaud, switzerland)",
-  "hs_fr": "located_in(haute_savoie, france)",
-  "fr_eu": "located_in(france, eu)",
-  "ch_not_eu": "located_in(?x, switzerland), located_in(?x, eu) -> Nothing(?x)",
-  "kinds": [
-   "vevey : City",
-   "vaud : Region",
-   "haute_savoie : Region",
-   "switzerland : Country",
-   "france : Country"
-  ],
-  "one_region": "located_in(nestle_hq, ?r), Region(?r), located_in(nestle_hq, ?s), Region(?s) -> same(?r, ?s)"
+  "binding_0": "the_capital_of_china = beijing",
+  "largest_global": "largest_in_scope(the_world,the_industrial_and_commercial_bank_of_china)",
+  "old_location": "headquartered_in(the_industrial_and_commercial_bank_of_china,beijing)",
+  "largest_local_rule": "largest_in_scope(the_world, ?a), headquartered_in(?a, ?p) -> has_largest_bank(?p, ?a)",
+  "new_overtakes_old": "has_largest_bank(beijing, ?b), headquartered_in(the_industrial_and_commercial_bank_of_china,beijing) -> largest_in_scope(the_world, ?b)",
+  "unique_global_max": "Func(largest_in_scope)",
+  "original_new_hq": "headquartered_in(jpmorgan_chase,new_york_city)",
+  "new_hq_rule": "has_largest_bank(?p,?b) -> headquartered_in(?b,?p)",
+  "value_attribute_2": [
+   "founded_in(the_industrial_and_commercial_bank_of_china,china)",
+   "founded_in(jpmorgan_chase,the_united_states)"
+  ]
  },
  "firm": [
-  "vaud_ch",
-  "hs_fr",
-  "fr_eu",
-  "ch_not_eu",
-  "kinds",
-  "one_region"
+  "binding_0",
+  "largest_local_rule",
+  "new_overtakes_old",
+  "unique_global_max",
+  "new_hq_rule",
+  "value_attribute_2"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "the_capital_of_china has_largest_bank ?"
+  },
+  {
+   "q": 3,
+   "find": "the_world largest_in_scope ?"
+  },
+  {
+   "q": 1,
+   "ask": "headquartered_in(jpmorgan_chase,beijing)"
+  },
+  {
+   "q": 2,
+   "find": "beijing has_largest_bank/founded_in ?"
+  },
+  {
+   "q": "related[0]",
+   "find": "jpmorgan_chase headquartered_in ?"
+  }
+ ],
+ "bridge_refs": {
+  "binding_0": [
+   "Beijing is the capital of China."
+  ],
+  "value_attribute_2": [
+   "JPMorgan Chase was founded in the United States."
+  ]
+ },
+ "premises": [
+  "largest_global",
+  "old_location",
+  "largest_local_rule"
  ],
  "worlds": {
   "w1": {
    "gives_up": [
-    "hq_vevey"
-   ],
-   "adds": [
-    "located_in(nestle_hq, hq_town)",
-    "hq_town : City",
-    "located_in(hq_town, hq_town_region)",
-    "hq_town_region : Region"
+    "old_location"
    ]
   },
   "w2": {
    "gives_up": [
-    "vevey_vaud"
-   ],
-   "adds": [
-    "located_in(vevey, vevey_region)",
-    "vevey_region : Region"
+    "largest_global"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "nestle_hq : located_in some (City and located_in value ?)"
-  },
-  {
-   "q": 1,
-   "ask": "located_in(nestle_hq, eu)"
-  },
-  {
-   "q": 2,
-   "ask": "located_in(nestle_hq, vevey)"
-  },
-  {
-   "q": 3,
-   "ask": "located_in(vevey, vaud)"
-  }
- ]
+ "gives_up": [
+  "original_new_hq"
+ ],
+ "source_sha256": "2ce079eadce9af5a9ce97999cf3294bf6e8e28680f9abc8293f4ae8928f890d0"
 }

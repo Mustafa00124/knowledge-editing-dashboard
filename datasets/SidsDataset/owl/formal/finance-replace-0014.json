@@ -1,206 +1,106 @@
 {
  "id": "finance-replace-0014",
- "notes": "Stored edit. Siemens's primary listing is stored by name (w1) or through the national benchmark index it belongs to (w2, a rule over index_constituent_of). The CAC 40 class rule and the CAC 40 being a sub-index of the SBF 120 are firm bridges. The original 'no' answers of q0 and q1 need 'Siemens is not listed on Euronext Paris and is in no French index' (a side fact both of the record's worlds list since 2026-10-31); it is encoded as background that the edit forces out in every world (top-level gives_up). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30. q3 ('the same city as the ECB's headquarters') is a join over named individuals; the exchanges' cities and the ECB in Frankfurt are its bridges, and 'an exchange stands in one city' (per exchange, a class axiom with a nominal) and 'a company has one primary listing' (Func(primary_listing), the question's presupposition) are firm. Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "siemens": "Siemens",
-  "dax": [
+  "siemens": [
+   "Siemens"
+  ],
+  "the_dax": [
    "the DAX"
   ],
-  "cac40": [
-   "the CAC 40"
+  "the_ftse_100": [
+   "the FTSE 100"
   ],
-  "sbf120": [
-   "the SBF 120"
+  "the_frankfurt_stock_exchange": [
+   "the Frankfurt Stock Exchange"
   ],
-  "euronext_paris": [
-   "Euronext Paris"
+  "sap": [
+   "SAP"
   ],
-  "fse": [
-   "the Frankfurt Stock Exchange",
-   "Frankfurt Stock Exchange"
-  ],
-  "frankfurt": [
-   "Frankfurt"
-  ],
-  "paris": [
-   "Paris"
-  ],
-  "ecb": [
-   "the European Central Bank"
+  "the_london_stock_exchange": [
+   "the London Stock Exchange"
   ]
  },
  "original": [
-  "index_constituent_of(siemens, dax)"
+  "benchmark_constituent_of(siemens,the_dax)"
  ],
  "edit": [
-  "index_constituent_of(siemens, cac40)"
+  "benchmark_constituent_of(siemens,the_ftse_100)"
  ],
- "bridge_refs": {
-  "exchange_cities": "The Frankfurt Stock Exchange is in Frankfurt."
- },
  "background": {
-  "cac40_rule": "index_constituent_of value cac40 ⊑ listed_on value euronext_paris",
-  "cac40_sbf120": "subindex_of(cac40, sbf120)",
-  "home_exchanges": [
-   "home_exchange(dax, fse)",
-   "home_exchange(cac40, euronext_paris)"
+  "value_property_0": [
+   "the_dax : not SubindexOfFTSE350",
+   "the_ftse_100 : SubindexOfFTSE350"
   ],
-  "siemens_not_paris": [
-   "not listed_on(siemens, euronext_paris)",
-   "not index_constituent_of(siemens, sbf120)"
+  "value_property_1": [
+   "the_dax : not ListedOnLondonStockExchange",
+   "the_ftse_100 : ListedOnLondonStockExchange"
   ],
-  "ecb_frankfurt": "headquartered_in(ecb, frankfurt)",
-  "exchange_cities": [
-   "located_in(fse, frankfurt)",
-   "located_in(euronext_paris, paris)",
-   "frankfurt : City",
-   "paris : City"
+  "value_property_2": [
+   "the_dax : not HeldByFTSE100OnlyFund",
+   "the_ftse_100 : HeldByFTSE100OnlyFund"
   ],
-  "one_city": [
-   "City and inv(located_in) value euronext_paris ⊑ {paris}",
-   "City and inv(located_in) value fse ⊑ {frankfurt}"
-  ],
-  "one_listing": "Func(primary_listing)"
+  "one_benchmark_presupposition": "Func(benchmark_constituent_of)",
+  "identity_bridge_related[0]": "benchmark_constituent_of(sap,the_dax)",
+  "identity_uniqueness_related[0]": "sap : benchmark_constituent_of only ({the_dax} or not {the_dax, the_ftse_100})"
  },
  "firm": [
-  "cac40_rule",
-  "cac40_sbf120",
-  "home_exchanges",
-  "ecb_frankfurt",
-  "exchange_cities",
-  "one_city",
-  "one_listing"
+  "value_property_0",
+  "value_property_1",
+  "value_property_2",
+  "one_benchmark_presupposition",
+  "identity_bridge_related[0]",
+  "identity_uniqueness_related[0]"
  ],
- "gives_up": [
-  "siemens_not_paris"
+ "queries": [
+  {
+   "q": 0,
+   "ask": "siemens : benchmark_constituent_of some SubindexOfFTSE350"
+  },
+  {
+   "q": 1,
+   "ask": "siemens : benchmark_constituent_of some ListedOnLondonStockExchange"
+  },
+  {
+   "q": 2,
+   "ask": "siemens : benchmark_constituent_of some HeldByFTSE100OnlyFund"
+  },
+  {
+   "q": 3,
+   "find": "siemens primary_listing ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "siemens : benchmark_constituent_of some (inv(benchmark_constituent_of) value sap)"
+  }
  ],
+ "bridge_refs": {
+  "value_property_0": [
+   "The FTSE 350 is made up of the FTSE 100 and the FTSE 250."
+  ],
+  "value_property_1": [
+   "Every FTSE 100 company is listed on the London Stock Exchange."
+  ],
+  "value_property_2": [
+   "The fund holds every constituent of the FTSE 100."
+  ],
+  "identity_bridge_related[0]": [
+   "SAP is a constituent of the DAX."
+  ]
+ },
  "worlds": {
   "w1": {
    "stores": [
-    "primary_listing(siemens, fse)"
+    "primary_listing(siemens, the_frankfurt_stock_exchange)"
    ]
   },
   "w2": {
    "stores": [
-    "index_constituent_of(siemens, ?i), home_exchange(?i, ?e) -> primary_listing(siemens, ?e)"
+    "primary_listing(the_dax, the_frankfurt_stock_exchange)",
+    "primary_listing(the_ftse_100, the_london_stock_exchange)",
+    "{siemens} ⊑ benchmark_constituent_of only (primary_listing only (inv(primary_listing) value siemens))"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "ask": "listed_on(siemens, euronext_paris)"
-  },
-  {
-   "q": 1,
-   "ask": "index_constituent_of(siemens, sbf120)"
-  },
-  {
-   "q": 2,
-   "find": "siemens primary_listing ?"
-  },
-  {
-   "q": 3,
-   "ask": "siemens : primary_listing some (located_in some (City and inv(headquartered_in) value ecb))"
-  }
- ],
- "fol": {
-  "notes": "One uninterpreted sort. primary_listing and home_exchange are functions (a company has one primary listing, an index one home exchange); 'same city' needs an exchange or a headquarters to stand in one city (firm) and the named cities distinct. As the DL file: Siemens's primary listing stored by name (w1) or as the home exchange of the national benchmark index it belongs to (w2).",
-  "decl": {
-   "sorts": {
-    "Ent": null
-   },
-   "consts": {
-    "siemens": "Ent",
-    "dax": "Ent",
-    "cac40": "Ent",
-    "fse": "Ent",
-    "euronext_paris": "Ent",
-    "ecb": "Ent",
-    "frankfurt": "Ent",
-    "paris": "Ent"
-   },
-   "funcs": {
-    "index_constituent_of": "Ent Ent -> Bool",
-    "national_benchmark": "Ent -> Bool",
-    "primary_listing": "Ent -> Ent",
-    "home_exchange": "Ent -> Ent",
-    "headquartered_in": "Ent -> Ent",
-    "located_in": "Ent Ent -> Bool",
-    "city": "Ent -> Bool"
-   },
-   "vars": {
-    "i": "Ent",
-    "c": "Ent",
-    "d": "Ent",
-    "x": "Ent"
-   }
-  },
-  "facts": {
-   "kinds": {
-    "says": "Frankfurt and Paris are two different cities; the Frankfurt Stock Exchange and Euronext Paris are two different exchanges.",
-    "z3": [
-     "city(frankfurt)",
-     "city(paris)",
-     "frankfurt != paris",
-     "fse != euronext_paris"
-    ]
-   },
-   "exchange_cities": {
-    "says": "The Frankfurt Stock Exchange is in Frankfurt, Euronext Paris in Paris.",
-    "z3": [
-     "located_in(fse, frankfurt)",
-     "located_in(euronext_paris, paris)"
-    ]
-   },
-   "one_city": {
-    "says": "An exchange stands in one city.",
-    "z3": "ForAll([x, c, d], Implies(And(city(c), city(d), located_in(x, c), located_in(x, d)), c == d))"
-   },
-   "home_exchanges": {
-    "says": "The DAX's home exchange is the Frankfurt Stock Exchange, the CAC 40's Euronext Paris; both are national benchmark indexes.",
-    "z3": [
-     "home_exchange(dax) == fse",
-     "home_exchange(cac40) == euronext_paris",
-     "national_benchmark(dax)",
-     "national_benchmark(cac40)"
-    ]
-   },
-   "ecb_frankfurt": {
-    "says": "The European Central Bank is headquartered in Frankfurt. (stored)",
-    "z3": "headquartered_in(ecb) == frankfurt"
-   }
-  },
-  "firm": [
-   "kinds",
-   "exchange_cities",
-   "one_city",
-   "home_exchanges",
-   "ecb_frankfurt"
-  ],
-  "original": [
-   "index_constituent_of(siemens, dax)"
-  ],
-  "edit": [
-   "index_constituent_of(siemens, cac40)"
-  ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "primary_listing(siemens) == fse"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "ForAll(i, Implies(And(national_benchmark(i), index_constituent_of(siemens, i)), primary_listing(siemens) == home_exchange(i)))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 3,
-    "ask": "Exists(c, And(city(c), located_in(primary_listing(siemens), c), headquartered_in(ecb) == c))"
-   }
-  ]
- }
+ "source_sha256": "4373c281e627461c6e38b76112e709e681a27a647df29ca7694ef5984a5cd472"
 }

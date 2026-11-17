@@ -1,138 +1,79 @@
 {
  "id": "physics-insert-0009",
- "notes": "TBox subject insert. Every derived query compares temperatures (fol), so the worlds carry no axioms. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "k03": [
-   "0.3 kelvin"
-  ]
+  "hydrogen_helium": [
+   "hydrogen into helium"
+  ],
+  "helium_carbon": [
+   "helium into carbon"
+  ],
+  "hydrogen": [
+   "hydrogen"
+  ],
+  "helium": [
+   "helium"
+  ],
+  "carbon": [
+   "carbon"
+  ],
+  "triple_alpha": [
+   "the triple-alpha process"
+  ],
+  "grow": [
+   "grow"
+  ],
+  "item0": null,
+  "item1": null,
+  "item2": null
  },
  "original": [],
  "edit": [
-  "CorvessilNebula ⊑ Nebula and has_gas_temperature value k03"
+  "TessarineStar ⊑ fuses_in_core value helium_carbon"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
+ "background": {
+  "hydrogen_fuel": "fusion_fuel(hydrogen_helium, hydrogen)",
+  "helium_fuel": "fusion_fuel(helium_carbon, helium)",
+  "helium_product": "fusion_product(hydrogen_helium, helium)",
+  "carbon_product": "fusion_product(helium_carbon, carbon)",
+  "triple_alpha": "powered_by_process(helium_carbon, triple_alpha)",
+  "production_increases_amount": "fuses_in_core(?s, ?r), fusion_product(?r, carbon) -> designated_property(?s, grow)"
  },
+ "firm": [
+  "hydrogen_fuel",
+  "helium_fuel",
+  "helium_product",
+  "carbon_product",
+  "triple_alpha",
+  "production_increases_amount"
+ ],
  "queries": [
   {
    "q": 0,
-   "not_checked": "fol (arithmetic): compares temperatures"
+   "find": "item0 fuses_in_core ?",
+   "given": [
+    "item0 : TessarineStar"
+   ]
   },
   {
    "q": 1,
-   "not_checked": "fol (arithmetic): compares temperatures"
+   "find": "item1 fuses_in_core/powered_by_process ?",
+   "given": [
+    "item1 : TessarineStar"
+   ]
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): compares temperatures (the coldest known place)"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): compares temperatures (the coldest known place)"
+   "find": "item2 designated_property ?",
+   "given": [
+    "item2 : TessarineStar"
+   ]
   }
  ],
- "fol": {
-  "notes": "Places and bodies are an enumeration (corvessil_nebulae stands for the known Corvessil nebulae as one place; cmb is the background radiation); cn14 and cn22 are constants of that sort, so they may be any member. The edit adds the rule and that Corvessil nebulae are now known natural places (the record's w2: 'they are now the coldest known'). Which places compete for the record is a presupposition (every other known natural place is warmer). w1 stores the record holder by name; w2 stores the rule that reads it off the temperatures.",
-  "decl": {
-   "sorts": {
-    "Thing": [
-     "boomerang_nebula",
-     "corvessil_nebulae",
-     "cmb"
-    ]
-   },
-   "consts": {
-    "cn14": "Thing",
-    "cn22": "Thing",
-    "coldest": "Thing",
-    "helium_boiling_k": "Real"
-   },
-   "funcs": {
-    "corvessil": "Thing -> Bool",
-    "nebula": "Thing -> Bool",
-    "natural_place": "Thing -> Bool",
-    "temperature_k": "Thing -> Real"
-   },
-   "vars": {
-    "x": "Thing"
-   }
-  },
-  "facts": {
-   "cmb_temp": {
-    "says": "The cosmic microwave background has a temperature of about 2.7 kelvin. (stored)",
-    "z3": "temperature_k(cmb) == 2.7"
-   },
-   "helium_bp": {
-    "says": "Liquid helium boils at about 4.2 kelvin at atmospheric pressure. (stored)",
-    "z3": "helium_boiling_k == 4.2"
-   },
-   "boomerang_temp": {
-    "says": "The Boomerang Nebula is a known natural place whose gas is at about 1 kelvin. (stored)",
-    "z3": [
-     "natural_place(boomerang_nebula)",
-     "temperature_k(boomerang_nebula) == 1"
-    ]
-   },
-   "places_in_running": {
-    "says": "The known natural places in the running for the coldest are the Boomerang Nebula and any Corvessil nebulae; every other one is warmer. (closed world)",
-    "z3": "ForAll(x, Implies(natural_place(x), Or(x == boomerang_nebula, x == corvessil_nebulae)))"
-   }
-  },
-  "firm": [
-   "cmb_temp",
-   "helium_bp"
-  ],
-  "presuppositions": [
-   "places_in_running"
-  ],
-  "edit": [
-   "ForAll(x, Implies(corvessil(x), And(nebula(x), temperature_k(x) == 0.3)))",
-   "corvessil(corvessil_nebulae)",
-   "natural_place(corvessil_nebulae)"
-  ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "coldest == boomerang_nebula"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "natural_place(coldest)",
-     "ForAll(x, Implies(And(natural_place(x), x != coldest), temperature_k(coldest) < temperature_k(x)))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 0,
-    "given": {
-     "cn14": {
-      "says": "CN-14 is a Corvessil nebula.",
-      "z3": "corvessil(cn14)"
-     }
-    },
-    "ask": "temperature_k(cn14) < temperature_k(cmb)"
-   },
-   {
-    "q": 1,
-    "given": {
-     "cn22": {
-      "says": "CN-22 is a Corvessil nebula.",
-      "z3": "corvessil(cn22)"
-     }
-    },
-    "ask": "temperature_k(cn22) > helium_boiling_k"
-   },
-   {
-    "q": 2,
-    "find": "coldest"
-   },
-   {
-    "q": 3,
-    "ask": "coldest == boomerang_nebula"
-   }
-  ]
- }
+ "bridge_refs": {
+  "q0.given.0": "Tessarine-9 is a tessarine star.",
+  "triple_alpha": "The triple-alpha process turns helium into carbon.",
+  "q2.given.0": "Orsk-12 is a tessarine star."
+ },
+ "source_sha256": "4b45211d83d6674bf3ffa3493045acfd50e081df2a80c1fc324a61e0e789a8fe"
 }

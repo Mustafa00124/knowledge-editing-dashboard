@@ -1,101 +1,129 @@
 {
  "id": "physics-replace-0016",
- "notes": "Derived edit through the transitivity of located_in (the premise 'whatever lies in a galaxy lies in the constellation the galaxy lies in' is that property). One constellation per object is firm (the direct question asks for one constellation). q1's original 'no' needs the galaxy in the northern sky and one hemisphere per object; the record gives the galaxy's sky position as a side fact of its constellation premise (w2), so it is part of that background item. Since 2026-10-31 (FINDINGS E) the worlds' adds hold the side facts the record's worlds name, not the answer: w1 'some other galaxy, in some constellation', w2 'the Pinwheel Galaxy in some constellation' (placeholders); q0, q2 and q3 then follow through transitivity and one_constellation.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "sn2011fe": [
-   "SN 2011fe"
+  "xrays": [
+   "X-rays"
   ],
-  "m101": [
-   "the Pinwheel Galaxy",
-   "the Pinwheel Galaxy"
+  "germany": [
+   "Germany"
   ],
-  "ursa_major": [
-   "Ursa Major"
+  "france": [
+   "France"
   ],
-  "sculptor": [
-   "Sculptor"
+  "english": [
+   "English"
   ],
-  "northern": [
-   "the northern celestial hemisphere"
+  "german": [
+   "German"
   ],
-  "southern": [
-   "the southern celestial hemisphere"
+  "french": [
+   "French"
   ],
-  "other_galaxy": null,
-  "galaxy_constellation": null,
-  "m101_constellation": null
+  "berlin": [
+   "Berlin"
+  ],
+  "paris": [
+   "Paris"
+  ],
+  "euro": [
+   "the euro"
+  ],
+  "europe": [
+   "Europe"
+  ],
+  "rontgen": null,
+  "radioactivity": null,
+  "wurzburg": null,
+  "new_discoverer": null
  },
  "original": [
-  "located_in(sn2011fe, ursa_major)"
+  "discovered_in_nation(xrays, germany)"
  ],
  "edit": [
-  "located_in(sn2011fe, sculptor)"
- ],
- "premises": [
-  "sn2011fe_m101",
-  "m101_ursa_major"
+  "discovered_in_nation(xrays, france)"
  ],
  "background": {
-  "sn2011fe_m101": "located_in(sn2011fe, m101)",
-  "m101_ursa_major": [
-   "located_in(m101, ursa_major)",
-   "located_in(m101, northern)"
-  ],
-  "kinds": [
-   "m101 : Galaxy",
-   "ursa_major : Constellation",
-   "sculptor : Constellation",
-   "northern : Hemisphere",
-   "southern : Hemisphere"
-  ],
-  "one_constellation": "located_in(?x, ?c), Constellation(?c), located_in(?x, ?d), Constellation(?d) -> same(?c, ?d)",
-  "sculptor_southern": "located_in(sculptor, southern)",
-  "one_hemisphere": "located_in(?x, ?h), Hemisphere(?h), located_in(?x, ?k), Hemisphere(?k) -> same(?h, ?k)"
+  "old_language": "main_language(germany, german)",
+  "new_language": "main_language(france, french)",
+  "new_capital": "has_capital(france, paris)",
+  "new_currency": "has_currency(france, euro)",
+  "new_continent": "located_in(france, europe)",
+  "discoverer": "has_discoverer(xrays, rontgen)",
+  "work_country": "worked_in(rontgen, germany)",
+  "country_rule": "has_discoverer(?d, ?p), worked_in(?p, ?c) -> discovered_in_nation(?d, ?c)",
+  "one_work_country": "Func(worked_in)",
+  "other_discovery": "discovered_in_nation(radioactivity, france)",
+  "old_site": "discovered_at_place(xrays, wurzburg)",
+  "site_country": "located_in(wurzburg, germany)",
+  "site_rule": "discovered_at_place(?d, ?s), located_in(?s, ?c) -> discovered_in_nation(?d, ?c)"
  },
  "firm": [
-  "kinds",
-  "one_constellation",
-  "sculptor_southern",
-  "one_hemisphere"
+  "old_language",
+  "new_language",
+  "new_capital",
+  "new_currency",
+  "new_continent",
+  "country_rule",
+  "one_work_country",
+  "other_discovery",
+  "site_country",
+  "site_rule"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "xrays has_discoverer/worked_in ?"
+  },
+  {
+   "q": 1,
+   "find": "xrays discovered_in_nation/main_language ?"
+  },
+  {
+   "q": 2,
+   "ask": "xrays : discovered_in_nation some (inv(discovered_in_nation) value radioactivity)"
+  },
+  {
+   "q": 3,
+   "find": "rontgen worked_in ?"
+  },
+  {
+   "q": 4,
+   "ask": "discovered_at_place(xrays, wurzburg)"
+  }
+ ],
+ "bridge_refs": {
+  "country_rule": "A discovery is made in the country where its discoverer worked.",
+  "new_language": "French is the main language of France.",
+  "other_discovery": "Radioactivity was discovered in France.",
+  "site_country": "The University of Würzburg is in Germany."
+ },
+ "premises": [
+  "discoverer",
+  "work_country",
+  "country_rule"
  ],
  "worlds": {
   "w1": {
    "gives_up": [
-    "sn2011fe_m101"
+    "discoverer"
    ],
    "adds": [
-    "located_in(sn2011fe, other_galaxy)",
-    "other_galaxy : Galaxy",
-    "located_in(other_galaxy, galaxy_constellation)",
-    "galaxy_constellation : Constellation"
+    "has_discoverer(xrays, new_discoverer)",
+    "worked_in(new_discoverer, france)"
    ]
   },
   "w2": {
    "gives_up": [
-    "m101_ursa_major"
+    "work_country"
    ],
    "adds": [
-    "located_in(m101, m101_constellation)",
-    "m101_constellation : Constellation"
+    "worked_in(rontgen, france)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "sn2011fe : located_in some (Galaxy and located_in value ?)"
-  },
-  {
-   "q": 1,
-   "ask": "located_in(sn2011fe, southern)"
-  },
-  {
-   "q": 2,
-   "ask": "located_in(sn2011fe, m101)"
-  },
-  {
-   "q": 3,
-   "ask": "located_in(m101, ursa_major)"
-  }
- ]
+ "gives_up": [
+  "old_site"
+ ],
+ "source_sha256": "e0e9b906e816ae792c91386089937606fd35aa96c7fc60c60d9742bd0fb7486b"
 }

@@ -1,155 +1,100 @@
 {
  "id": "technology-replace-0005",
- "notes": "TBox, as geography-replace-0005. 'One path separator per system' is a firm rule (the questions ask 'which character'). Linux's membership and its stored separator are separate background facts; each world gives up one.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "fwd": [
-   "the forward slash",
+  "slash": [
    "the forward slash"
   ],
-  "back": [
-   "the backslash",
+  "backslash": [
    "the backslash"
   ],
-  "pellucid": [
-   "Pellucid OS"
+  "slash_path": [
+   "docs/notes.txt"
   ],
-  "tessaly": [
-   "Tessaly OS"
+  "backslash_path": [
+   "docs\\notes.txt"
   ],
-  "linux": [
-   "Linux"
-  ]
+  "item0": null,
+  "item2": null
  },
  "original": [
-  "UnixLikeOS ⊑ uses_path_separator value fwd"
+  "UnixLikeOS ⊑ uses_path_separator value slash"
  ],
  "edit": [
-  "UnixLikeOS ⊑ uses_path_separator value back"
+  "UnixLikeOS ⊑ uses_path_separator value backslash"
  ],
  "background": {
-  "one_separator": "uses_path_separator(?x, fwd), uses_path_separator(?x, back) -> Nothing(?x)",
-  "linux_member": "linux : UnixLikeOS",
-  "linux_stored": "uses_path_separator(linux, fwd)"
+  "one_value": "Func(uses_path_separator)",
+  "path_slash": "docs_notes_path(slash, slash_path)",
+  "path_backslash": "docs_notes_path(backslash, backslash_path)"
  },
  "firm": [
-  "one_separator"
+  "one_value",
+  "path_slash",
+  "path_backslash"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "linux_member"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "linux_stored"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "find": "pellucid uses_path_separator ?",
+   "find": "item0 uses_path_separator ?",
    "given": [
-    "pellucid : UnixLikeOS"
+    "item0 : UnixLikeOS"
    ]
   },
   {
    "q": 1,
-   "not_checked": "fol (strings): the gold paths docs/notes.txt and docs\\notes.txt differ only in the separator, which surface matching ignores; Z3 checks it from the fol section"
+   "not_checked": "fol: concatenate directory, separator and filename in the Z3 section"
   },
   {
    "q": 2,
-   "find": "linux uses_path_separator ?"
-  },
-  {
-   "q": 3,
-   "ask": "linux : UnixLikeOS"
+   "ask": "uses_path_separator(item2, slash)",
+   "given": [
+    "item2 : UnixLikeOS"
+   ]
   }
  ],
+ "bridge_refs": {
+  "q0.given.0": "Pellucid OS is a Unix-like operating system.",
+  "q2.given.0": "Quorra OS is a Unix-like operating system."
+ },
  "fol": {
-  "notes": "For q1, labelled fol since 2026-10-31 (the gold paths docs/notes.txt and docs\\notes.txt differ only in the separator character, so the inference as asked builds a string): the path is a String (rel_path, local) built by a firm rule from the system's separator character (sep_char, local), and fol_check reads String answers verbatim, so the two are told apart. Systems are an uninterpreted sort; uses_path_separator is a function to an enumeration of separators (the DL file's firm one_separator). Linux's membership and its stored separator are separate facts, each given up by one world, as in the DL file (q1 does not use them).",
   "decl": {
    "sorts": {
-    "System": null,
-    "Sep": [
-     "fwd",
-     "back",
-     "other_sep"
-    ]
+    "OS": null
    },
    "consts": {
-    "linux": "System",
-    "tessaly": "System"
-   },
-   "funcs": {
-    "unix_like": "System -> Bool",
-    "uses_path_separator": "System -> Sep",
-    "sep_char": "Sep -> String",
-    "rel_path": "System -> String"
+    "item": "OS"
    },
    "vars": {
-    "x": "System"
+    "x": "OS"
+   },
+   "funcs": {
+    "member": "OS -> Bool",
+    "separator": "OS -> String"
    }
   },
   "local": {
-   "sep_char": "sep_char(s): the character separator s is written as ('/', '\\')",
-   "rel_path": "rel_path(o): the relative path of the file notes.txt inside the directory docs on system o"
+   "separator": "The directory separator of an operating system (the model belief changed by this rule)."
   },
-  "facts": {
-   "sep_chars": {
-    "says": "The forward slash is written '/', the backslash '\\'.",
-    "z3": [
-     "sep_char(fwd) == \"/\"",
-     "sep_char(back) == \"\\\\\""
-    ]
-   },
-   "path_rule": {
-    "says": "On a system, the relative path of notes.txt inside docs joins the directory and the file name with the system's separator.",
-    "z3": "rel_path(tessaly) == \"docs\" + sep_char(uses_path_separator(tessaly)) + \"notes.txt\""
-   },
-   "linux_member": {
-    "says": "Linux is a Unix-like operating system. (stored)",
-    "z3": "unix_like(linux)"
-   },
-   "linux_stored": {
-    "says": "Linux uses the forward slash (/) as its path separator. (stored)",
-    "z3": "uses_path_separator(linux) == fwd"
-   }
-  },
-  "firm": [
-   "sep_chars",
-   "path_rule"
-  ],
+  "facts": {},
   "original": [
-   "ForAll(x, Implies(unix_like(x), uses_path_separator(x) == fwd))"
+   "ForAll(x, Implies(member(x), separator(x) == \"/\"))"
   ],
   "edit": [
-   "ForAll(x, Implies(unix_like(x), uses_path_separator(x) == back))"
+   "ForAll(x, Implies(member(x), separator(x) == \"\\\\\"))"
   ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "linux_member"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "linux_stored"
-    ]
-   }
-  },
   "queries": [
    {
     "q": 1,
+    "find": "\"docs\" + separator(item) + \"notes.txt\"",
     "given": {
-     "tessaly_member": {
+     "member": {
       "says": "Tessaly OS is a Unix-like operating system.",
-      "z3": "unix_like(tessaly)"
+      "z3": "member(item)"
      }
-    },
-    "find": "rel_path(tessaly)"
+    }
    }
   ]
- }
+ },
+ "source_sha256": "9b146406507c24c6b9bb8d3e0956f467dac05e7ed49c88801425144f88495504"
 }

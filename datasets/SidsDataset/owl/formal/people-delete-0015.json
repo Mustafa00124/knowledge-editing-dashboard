@@ -1,164 +1,70 @@
 {
  "id": "people-delete-0015",
- "notes": "Delete of a derived fact (catalogued chain has_father o has_father ⊑ has_paternal_grandfather): each world forgets one premise. q3 ('full brothers': the same father and the same mother) is two joins through the functional has_father and has_birth_mother; Christian Bohr as Harald's father and Ellen Adler as both brothers' mother are bridges (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "aage": [
-   "Aage Bohr"
+  "king_charles_iii": [
+   "King Charles III"
   ],
-  "niels": [
-   "Niels Bohr"
+  "prince_philip": [
+   "Prince Philip"
   ],
-  "christian": [
-   "Christian Bohr"
+  "lord_mountbatten": [
+   "Lord Mountbatten"
   ],
-  "harald": [
-   "Harald Bohr"
+  "prince_william": [
+   "Prince William"
   ],
-  "ellen_adler": [
-   "Ellen Adler"
+  "dukedom_of_edinburgh": [
+   "the Dukedom of Edinburgh"
+  ],
+  "princess_diana": [
+   "Princess Diana"
   ]
  },
  "original": [
-  "has_paternal_grandfather(aage, christian)"
+  "has_father(king_charles_iii, prince_philip)"
  ],
  "edit": [],
- "bridge_refs": {
-  "same_mother": [
-   "Niels Bohr and Harald Bohr had the same mother, Ellen Adler."
-  ],
-  "harald_father": [
-   "Christian Bohr was the father of Harald Bohr."
-  ]
- },
- "premises": [
-  "father_child",
-  "gf_father"
- ],
  "background": {
-  "father_child": "has_father(aage, niels)",
-  "gf_father": "has_father(niels, christian)",
-  "harald_father": "has_father(harald, christian)",
-  "same_mother": [
-   "has_birth_mother(niels, ellen_adler)",
-   "has_birth_mother(harald, ellen_adler)"
-  ]
+  "william_father": "has_father(prince_william, king_charles_iii)",
+  "old_bridge_2": "held_dukedom(prince_philip, dukedom_of_edinburgh)",
+  "diana_husband": "spouse_of(princess_diana, king_charles_iii)"
  },
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "gf_father"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "father_child"
-   ]
-  }
- },
+ "firm": [
+  "william_father",
+  "old_bridge_2",
+  "diana_husband"
+ ],
  "queries": [
   {
    "q": 0,
-   "find": "aage : has_father some (has_father value ?)"
+   "ask": "has_father(king_charles_iii, lord_mountbatten)"
   },
   {
    "q": 1,
-   "ask": "grandchild_of(aage, christian)"
+   "find": "prince_william has_paternal_grandfather ?"
   },
   {
    "q": 2,
-   "find": "niels has_father ?"
+   "find": "king_charles_iii has_father/held_dukedom ?"
   },
   {
    "q": 3,
-   "ask": "niels : has_father some (inv(has_father) value harald) and has_birth_mother some (inv(has_birth_mother) value harald)"
+   "find": "princess_diana spouse_of/has_father ?"
   }
  ],
- "fol": {
-  "notes": "People are an uninterpreted sort; has_father is a function (the catalogued relation is functional) and so is has_mother (local), so 'the same father' and 'the same mother' are equalities of terms; the definitions are instantiated for the individuals asked about (Aage; Niels and Harald), which keeps Z3 quantifier-free and nothing is closed-world. has_paternal_grandfather is a function too, tied to the father's father by the firm definitional premise. The worlds forget the premise the DL file gives up (w1 Niels's father, w2 Aage's father), with the sibling side facts (not encoded: nothing here re-derives the premise). The shared mother is the chain's 'same mother' step, firm (the record does not otherwise state it).",
-  "decl": {
-   "sorts": {
-    "Person": null
-   },
-   "consts": {
-    "aage": "Person",
-    "niels": "Person",
-    "christian": "Person",
-    "harald": "Person",
-    "ellen_adler": "Person"
-   },
-   "funcs": {
-    "has_father": "Person -> Person",
-    "has_paternal_grandfather": "Person -> Person",
-    "has_mother": "Person -> Person",
-    "full_siblings": "Person Person -> Bool"
-   },
-   "vars": {
-    "x": "Person",
-    "y": "Person"
-   }
-  },
-  "local": {
-   "has_mother": "has_mother(p): person p's mother (one per person); the catalogue has only mother_of, many-valued from the mother's side"
-  },
-  "facts": {
-   "father_child": {
-    "says": "Niels Bohr was the father of Aage Bohr. (premise)",
-    "z3": "has_father(aage) == niels"
-   },
-   "gf_father": {
-    "says": "Christian Bohr was the father of Niels Bohr. (premise)",
-    "z3": "has_father(niels) == christian"
-   },
-   "pgf_def": {
-    "says": "A person's father's father is their paternal grandfather.",
-    "z3": "All(x, [aage], has_paternal_grandfather(x) == has_father(has_father(x)))"
-   },
-   "harald_father": {
-    "says": "Christian Bohr was the father of Harald Bohr. (stored)",
-    "z3": "has_father(harald) == christian"
-   },
-   "same_mother": {
-    "says": "Niels Bohr and Harald Bohr have the same mother, Ellen Adler.",
-    "z3": [
-     "has_mother(niels) == ellen_adler",
-     "has_mother(harald) == ellen_adler"
-    ]
-   },
-   "full_def": {
-    "says": "Two people are full siblings when they have the same father and the same mother.",
-    "z3": "All([x, y], [(niels, harald)], full_siblings(x, y) == And(has_father(x) == has_father(y), has_mother(x) == has_mother(y)))"
-   }
-  },
-  "firm": [
-   "pgf_def",
-   "harald_father",
-   "same_mother",
-   "full_def"
+ "bridge_refs": {
+  "william_father": [
+   "King Charles III is the father of Prince William."
   ],
-  "original": [
-   "has_paternal_grandfather(aage) == christian"
+  "old_bridge_2": [
+   "Prince Philip held the Dukedom of Edinburgh."
   ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "gf_father"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "father_child"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 3,
-    "ask": "full_siblings(niels, harald)"
-   }
+  "diana_husband": [
+   "Princess Diana's husband was King Charles III."
   ]
  },
- "firm": [
-  "harald_father",
-  "same_mother"
- ]
+ "relations": {
+  "held_dukedom": []
+ }
 }

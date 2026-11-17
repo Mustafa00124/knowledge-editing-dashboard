@@ -1,128 +1,69 @@
 {
  "id": "literature_arts-delete-0003",
- "notes": "Delete of a derived fact: the premises would re-derive it, so each world forgets one premise. composed_by is functional (the record's firm premise 'a single composer'). q1 ('born in the same city as Karajan') is a join over named individuals; Karajan's birth in Salzburg is its bridge (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "flute": [
-   "the opera The Magic Flute"
+  "moby_dick": [
+   "Moby-Dick"
   ],
-  "mozart": [
-   "Wolfgang Amadeus Mozart",
-   "Mozart"
+  "ishmael": [
+   "Ishmael"
   ],
-  "salzburg": [
-   "Salzburg"
+  "starbuck": [
+   "Starbuck"
   ],
-  "karajan": [
-   "Herbert von Karajan"
+  "queequeg": [
+   "Queequeg"
+  ],
+  "alias_q2": null,
+  "whaling_ship_pequod": [
+   "the whaling ship Pequod"
   ]
  },
  "original": [
-  "flute : composed_by some (born_in value salzburg)"
+  "has_narrator(moby_dick, ishmael)"
  ],
  "edit": [],
- "premises": [
-  "flute_mozart",
-  "mozart_salzburg"
- ],
  "background": {
-  "flute_mozart": "composed_by(flute, mozart)",
-  "mozart_salzburg": "born_in(mozart, salzburg)",
-  "karajan_salzburg": [
-   "born_in(karajan, salzburg)",
-   "salzburg : City"
-  ]
+  "old_bridge_1": "close_friends_with(ishmael, queequeg)",
+  "bind_q2": "alias_q2 = moby_dick",
+  "old_bridge_3": "sails_on(ishmael, whaling_ship_pequod)"
  },
  "firm": [
-  "karajan_salzburg"
+  "old_bridge_1",
+  "bind_q2",
+  "old_bridge_3"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "mozart_salzburg"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "flute_mozart"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "find": "flute : composed_by some (born_in value ?)"
+   "ask": "has_narrator(moby_dick, starbuck)"
   },
   {
    "q": 1,
-   "ask": "flute : composed_by some (born_in some (City and inv(born_in) value karajan))"
+   "find": "moby_dick has_narrator/close_friends_with ?"
   },
   {
    "q": 2,
-   "find": "mozart born_in ?"
+   "find": "alias_q2 has_narrator ?"
   },
   {
    "q": 3,
-   "ask": "composed_by(flute, mozart)"
+   "ask": "moby_dick : has_narrator some (sails_on value whaling_ship_pequod)"
   }
  ],
- "fol": {
-  "notes": "composed_by is a function (the record's firm premise 'the opera has a single composer'); born_in is a function to a city (a person is born in one city, the definitional step the replace record's chains state). The composer of The Magic Flute is the term composed_by(flute), so the edited fact is born_in(composed_by(flute)). The worlds forget one premise each, as in the DL file. Karajan's birthplace is stored by name (q1's bridge).",
-  "decl": {
-   "sorts": {
-    "Work": [
-     "flute"
-    ],
-    "Person": [
-     "mozart",
-     "karajan",
-     "other_person"
-    ],
-    "City": [
-     "salzburg",
-     "vienna",
-     "other_city"
-    ]
-   },
-   "funcs": {
-    "composed_by": "Work -> Person",
-    "born_in": "Person -> City"
-   }
-  },
-  "facts": {
-   "flute_mozart": {
-    "says": "The opera The Magic Flute was composed by Wolfgang Amadeus Mozart. (premise)",
-    "z3": "composed_by(flute) == mozart"
-   },
-   "mozart_salzburg": {
-    "says": "Wolfgang Amadeus Mozart was born in Salzburg. (premise)",
-    "z3": "born_in(mozart) == salzburg"
-   },
-   "karajan_salzburg": {
-    "says": "Herbert von Karajan was born in Salzburg. (stored)",
-    "z3": "born_in(karajan) == salzburg"
-   }
-  },
-  "original": [
-   "born_in(composed_by(flute)) == salzburg"
+ "relations": {
+  "close_friends_with": [],
+  "sails_on": []
+ },
+ "bridge_refs": {
+  "old_bridge_1": [
+   "Ishmael becomes close friends with the harpooner Queequeg."
   ],
-  "edit": [],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "mozart_salzburg"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "flute_mozart"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 1,
-    "ask": "born_in(composed_by(flute)) == born_in(karajan)"
-   }
+  "bind_q2": [
+   "Captain Ahab hunts a white whale in Moby-Dick."
+  ],
+  "old_bridge_3": [
+   "Ishmael sails on the whaling ship Pequod."
   ]
  }
 }

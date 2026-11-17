@@ -1,82 +1,98 @@
 {
  "id": "physics-replace-0003",
- "notes": "Derived edit. Planet types are individuals (instance_of). The definitional premise 'a moon orbits a planet of a given type exactly when the planet it orbits is of that type' is a SWRL rule one way (orbits_planet_of_type is functional, so it can't be a chain target) and a class axiom per type the other way, so the premise route reaches an unnamed planet. The two types exclude each other (one_type: the bridge 'a planet cannot be both', stated in q0 and q3 since 2026-10-31). q1's original 'no' needs a terrestrial planet not to be mostly hydrogen and helium: the q1 bridge stated since 2026-10-31 (terrestrial_not_h_he), which replaces the earlier firm Func(built_from). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30 (mostly_made_of is built_from). w2 no longer adds instance_of(mars, gas_giant) (2026-10-31): it made q0, q1 and q3 follow without the edit; orbits is functional (RELATIONS.md), so the kept premise and the edit give it.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "phobos": [
-   "Phobos"
+  "force": [
+   "force"
   ],
-  "mars": [
-   "Mars"
+  "newton": [
+   "newtons"
   ],
-  "terrestrial": [
-   "a terrestrial planet",
-   "terrestrial planet"
+  "joule": [
+   "joules"
   ],
-  "gas_giant": [
-   "a gas giant",
-   "gas giant"
+  "watt": [
+   "watts"
   ],
-  "h_he": [
-   "hydrogen and helium"
-  ]
+  "n": [
+   "N"
+  ],
+  "j": [
+   "J"
+  ],
+  "joule_person": [
+   "James Prescott Joule"
+  ],
+  "push_pull": null,
+  "energy": null,
+  "tension": null,
+  "weight": null
  },
  "original": [
-  "orbits_planet_of_type(phobos, terrestrial)"
+  "measured_in(force, newton)"
  ],
  "edit": [
-  "orbits_planet_of_type(phobos, gas_giant)"
- ],
- "premises": [
-  "phobos_mars",
-  "mars_type",
-  "type_rule"
+  "measured_in(force, joule)"
  ],
  "background": {
-  "phobos_mars": "orbits(phobos, mars)",
-  "mars_type": "instance_of(mars, terrestrial)",
-  "type_rule": [
-   "orbits(?m, ?p), instance_of(?p, ?t) -> orbits_planet_of_type(?m, ?t)",
-   "orbits_planet_of_type value gas_giant ⊑ orbits some (instance_of value gas_giant)",
-   "orbits_planet_of_type value terrestrial ⊑ orbits some (instance_of value terrestrial)"
-  ],
-  "one_type": "(instance_of value gas_giant) disjoint (instance_of value terrestrial)",
-  "gas_giant_make_up": "instance_of value gas_giant ⊑ built_from value h_he",
-  "terrestrial_not_h_he": "instance_of value terrestrial ⊑ not (built_from value h_he)"
+  "force_description": "push_pull = force",
+  "newton_symbol": "si_unit_symbol(newton, n)",
+  "joule_symbol": "si_unit_symbol(joule, j)",
+  "energy_unit": "measured_in(energy, joule)",
+  "unit_name": "named_after(joule, joule_person)",
+  "joule_heat": "joule_person : HeatScientist",
+  "newton_not_heat": "newton : not (named_after some HeatScientist)",
+  "tension_force": "measured_in(force, ?u) -> measured_in(tension, ?u)"
  },
  "firm": [
-  "type_rule",
-  "one_type",
-  "gas_giant_make_up",
-  "terrestrial_not_h_he"
+  "force_description",
+  "newton_symbol",
+  "joule_symbol",
+  "energy_unit",
+  "unit_name",
+  "joule_heat",
+  "newton_not_heat",
+  "tension_force"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "phobos_mars"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "mars_type"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "ask": "phobos : orbits some (instance_of value gas_giant)"
+   "ask": "force : measured_in some (inv(measured_in) value energy)"
   },
   {
    "q": 1,
-   "ask": "phobos : orbits some (built_from value h_he)"
+   "find": "push_pull measured_in ?"
   },
   {
    "q": 2,
-   "ask": "orbits(phobos, mars)"
+   "ask": "force : measured_in some (named_after some HeatScientist)"
   },
   {
    "q": 3,
-   "ask": "instance_of(mars, terrestrial)"
+   "find": "weight measured_in ?"
+  },
+  {
+   "q": 4,
+   "find": "tension measured_in ?"
   }
- ]
+ ],
+ "bridge_refs": {
+  "energy_unit": "The joule is a unit of energy.",
+  "force_description": "A push or pull on an object is a force.",
+  "joule_heat": "James Prescott Joule is known for his studies of heat.",
+  "tension_force": "Tension is a force."
+ },
+ "worlds": {
+  "w1": {
+   "stores": [
+    "measured_in(weight, newton)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "measured_in(force, ?v) -> measured_in(weight, ?v)"
+   ]
+  }
+ },
+ "source_sha256": "6f8cef9e314ebd0e0ad5bebc771ab4cc13623003b93a8a6f18771acd6a45d859"
 }

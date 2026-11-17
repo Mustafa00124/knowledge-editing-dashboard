@@ -1,82 +1,139 @@
 {
  "id": "people-replace-0003",
- "notes": "Derived edit: the premises entail the original through the catalogued chain has_father o has_father ⊑ has_paternal_grandfather. The rule premise is definitional, so it is also read backward as the firm rule pgf_def (a person's paternal grandfather is the father of their father); the worlds then add no answer: w1 only gives up the father's father (the rule gives the new one), w2 gives up the child's father and adds an unnamed other father (other_father, a placeholder so the rule can fire), whose father the rule then makes the new grandfather (FINDINGS E, re-encoded 2026-10-31). q1's 'no' before the edit rests on the record's bridge 'Caroline Kennedy's maternal grandfather was John Vernou Bouvier III.' (maternal_gf) and on what a grandfather is: a man is a grandparent only as the father's father or the mother's father, with one mother (grandfather_def, definitional). This replaces the unstated firm rule 'curley_only_paternal' (FINDINGS C2).",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "caroline": [
-   "Caroline Kennedy"
+  "franklin_d_roosevelt": [
+   "Franklin D. Roosevelt"
   ],
-  "jfk": [
-   "John F. Kennedy",
-   "JFK"
+  "harry_s_truman": [
+   "Harry S. Truman"
   ],
-  "joe_sr": [
-   "Joseph P. Kennedy Sr."
+  "dwight_d_eisenhower": [
+   "Dwight D. Eisenhower"
   ],
-  "curley": [
-   "James Michael Curley"
+  "alias_q1": null,
+  "atomic_bombings_of_hiroshima_and_nagasaki": [
+   "the atomic bombings of Hiroshima and Nagasaki"
   ],
-  "bouvier": [
-   "John Vernou Bouvier III"
+  "bess_truman": [
+   "Bess Truman"
   ],
-  "other_father": null
- },
- "original": [
-  "has_paternal_grandfather(caroline, joe_sr)"
- ],
- "edit": [
-  "has_paternal_grandfather(caroline, curley)"
- ],
- "premises": [
-  "father_child",
-  "gf_father"
- ],
- "background": {
-  "father_child": "has_father(caroline, jfk)",
-  "gf_father": "has_father(jfk, joe_sr)",
-  "pgf_def": "has_paternal_grandfather(?c, ?g), has_father(?c, ?f) -> has_father(?f, ?g)",
-  "maternal_gf": "bouvier : father_of some (mother_of value caroline)",
-  "grandfather_def": [
-   "Man and grandparent_of value caroline ⊑ (paternal_grandfather_of value caroline) or (father_of some (mother_of value caroline))",
-   "caroline : inv(mother_of) max 1 Thing",
-   "curley : Man"
+  "mamie_eisenhower": [
+   "Mamie Eisenhower"
   ]
  },
- "firm": [
-  "pgf_def",
-  "maternal_gf",
-  "grandfather_def"
+ "original": [
+  "has_presidential_successor(franklin_d_roosevelt, harry_s_truman)"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "gf_father"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "father_child"
-   ],
-   "adds": [
-    "has_father(caroline, other_father)"
-   ]
-  }
+ "edit": [
+  "has_presidential_successor(franklin_d_roosevelt, dwight_d_eisenhower)"
+ ],
+ "background": {
+  "new_CommandedNormandyInvasion_0": "dwight_d_eisenhower : CommandedNormandyInvasion",
+  "old_CommandedNormandyInvasion_0": "harry_s_truman : not CommandedNormandyInvasion",
+  "bind_q1": "alias_q1 = franklin_d_roosevelt",
+  "old_bridge_4": "spouse_of(harry_s_truman, bess_truman)",
+  "new_bridge_4": "spouse_of(dwight_d_eisenhower, mamie_eisenhower)"
  },
+ "firm": [
+  "new_CommandedNormandyInvasion_0",
+  "old_CommandedNormandyInvasion_0",
+  "bind_q1",
+  "old_bridge_4",
+  "new_bridge_4"
+ ],
  "queries": [
   {
    "q": 0,
-   "find": "caroline : has_father some (has_father value ?)"
+   "ask": "franklin_d_roosevelt : has_presidential_successor some CommandedNormandyInvasion"
   },
   {
    "q": 1,
-   "ask": "grandchild_of(caroline, curley)"
+   "find": "alias_q1 has_presidential_successor ?"
   },
   {
    "q": 2,
-   "ask": "has_father(caroline, jfk)"
+   "not_checked": "fol: subtracts the successor birth year from 1945; checked in the fol section"
   },
   {
    "q": 3,
-   "find": "jfk has_father ?"
+   "find": "atomic_bombings_of_hiroshima_and_nagasaki authorized_by ?"
+  },
+  {
+   "q": 4,
+   "find": "franklin_d_roosevelt has_presidential_successor/spouse_of ?"
   }
- ]
+ ],
+ "worlds": {
+  "w1": {
+   "stores": [
+    "authorized_by(atomic_bombings_of_hiroshima_and_nagasaki, harry_s_truman)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "has_presidential_successor(franklin_d_roosevelt, ?x) -> authorized_by(atomic_bombings_of_hiroshima_and_nagasaki, ?x)"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "new_CommandedNormandyInvasion_0": [
+   "Dwight D. Eisenhower commanded the Allied invasion of Normandy."
+  ],
+  "bind_q1": [
+   "Franklin D. Roosevelt was the only US president elected to four terms."
+  ],
+  "new_bridge_4": [
+   "Mamie Eisenhower was the wife of Dwight D. Eisenhower."
+  ]
+ },
+ "relations": {
+  "authorized_by": []
+ },
+ "fol": {
+  "decl": {
+   "sorts": {
+    "President": [
+     "truman",
+     "eisenhower"
+    ]
+   },
+   "consts": {
+    "successor": "President"
+   },
+   "funcs": {
+    "born_in_year": "President -> Int"
+   }
+  },
+  "facts": {
+   "truman_birth": {
+    "says": "Harry S. Truman was born in 1884.",
+    "z3": "born_in_year(truman) == 1884"
+   },
+   "eisenhower_birth": {
+    "says": "Dwight D. Eisenhower was born in 1890.",
+    "z3": "born_in_year(eisenhower) == 1890"
+   }
+  },
+  "firm": [
+   "truman_birth",
+   "eisenhower_birth"
+  ],
+  "original": [
+   "successor == truman"
+  ],
+  "edit": [
+   "successor == eisenhower"
+  ],
+  "worlds": {
+   "w1": {},
+   "w2": {}
+  },
+  "queries": [
+   {
+    "q": 2,
+    "find": "1945 - born_in_year(successor)"
+   }
+  ]
+ }
 }

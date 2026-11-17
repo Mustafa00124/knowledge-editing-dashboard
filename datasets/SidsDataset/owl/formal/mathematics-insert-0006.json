@@ -1,75 +1,98 @@
 {
  "id": "mathematics-insert-0006",
- "notes": "Relation insert. has_vell_partner is functional, so 'the vell partner of 6' is 28; composite and prime are disjoint (firm).",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "n6": null,
-  "n28": null,
-  "perfect": null,
-  "prime": null,
-  "composite": null
+  "solid": [
+   "the Varnex polyhedron"
+  ],
+  "triangle": [
+   "an equilateral triangle"
+  ],
+  "square": [
+   "a square"
+  ],
+  "pentagon": [
+   "a regular pentagon"
+  ],
+  "degrees60": [
+   "60 degrees"
+  ]
  },
  "original": [],
  "edit": [
-  "has_vell_partner(n6, n28)"
+  "has_regular_face(solid, square)"
  ],
- "bridge_refs": {
-  "n28_facts": [
-   "28 is a perfect number.",
-   "28 is a composite number."
-  ]
- },
  "background": {
-  "n28_facts": [
-   "instance_of(n28, perfect)",
-   "instance_of(n28, composite)"
-  ],
-  "comp_prime": "(instance_of value composite) disjoint (instance_of value prime)"
+  "square_quad": "square : Quadrilateral",
+  "triangle_notquad": "triangle : not Quadrilateral",
+  "square_rect": "square : Rectangle",
+  "triangle_notrect": "triangle : not Rectangle",
+  "square_angles": "square : FourRightAngles",
+  "triangle_notangles": "triangle : not FourRightAngles",
+  "triangle_acute": "triangle : Acute",
+  "triangle_angle": "has_interior_angle(triangle, degrees60)"
  },
  "firm": [
-  "n28_facts",
-  "comp_prime"
+  "square_quad",
+  "triangle_notquad",
+  "square_rect",
+  "triangle_notrect",
+  "square_angles",
+  "triangle_notangles",
+  "triangle_acute",
+  "triangle_angle"
  ],
  "queries": [
   {
    "q": 0,
-   "ask": "n6 : has_vell_partner some (instance_of value perfect)"
+   "ask": "solid : has_regular_face some Quadrilateral"
   },
   {
    "q": 1,
-   "not_checked": "fol (arithmetic): a sum"
+   "ask": "solid : has_regular_face some Rectangle"
   },
   {
    "q": 2,
-   "ask": "n6 : has_vell_partner some (instance_of value prime)"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): comparing with a square"
+   "not_checked": "fol: perimeter equals side count times the stated edge length"
   }
  ],
  "fol": {
-  "notes": "The vell partner is a fictional function (local); the sum and the square are built-in arithmetic.",
   "decl": {
+   "sorts": {
+    "Shape": [
+     "triangle",
+     "square"
+    ]
+   },
+   "consts": {
+    "face": "Shape"
+   },
    "funcs": {
-    "vell_partner": "Int -> Int"
-   }
+    "sides": "Shape -> Int"
+   },
+   "vars": {}
   },
   "local": {
-   "vell_partner": "fictional: the vell partner of a number (this record's edit)"
+   "sides": "Number of sides of the regular polygon used for every face."
   },
-  "facts": {},
+  "facts": {
+   "triangle_sides": "sides(triangle) == 3",
+   "square_sides": "sides(square) == 4"
+  },
+  "original": [],
   "edit": [
-   "vell_partner(6) == 28"
+   "face == square"
   ],
   "queries": [
    {
-    "q": 1,
-    "find": "6 + vell_partner(6)"
-   },
-   {
-    "q": 3,
-    "ask": "vell_partner(6) > 6 * 6"
+    "q": 2,
+    "find": "sides(face) * 3"
    }
   ]
- }
+ },
+ "bridge_refs": {
+  "square_quad": "Every square is a quadrilateral.",
+  "square_rect": "Every square is a rectangle."
+ },
+ "source_sha256": "8d289a90c4ce24de01d4ee0854b315a0cf9e87efc3b5440031612befbc055091"
 }

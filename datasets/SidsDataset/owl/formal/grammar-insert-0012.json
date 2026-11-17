@@ -1,69 +1,84 @@
 {
  "id": "grammar-insert-0012",
- "notes": "TBox object insert. The '-ung' nouns' class membership is firm; 'the noun that means newspaper' is a description over means_in_english. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. Grammatical category is encoded as a class consequence; Z3 realizes the exact word or full sentence requested, including inflection, case and counting. No expected answer is a premise.",
  "entities": {
-  "brightstemmed": [
-   "brightstemmed"
+  "singular_form": [
+   "singular form"
   ],
-  "wohnung": [
-   "Wohnung"
-  ],
-  "zeitung": [
-   "Zeitung"
-  ],
-  "newspaper": [
-   "newspaper"
-  ],
-  "hoffnung": [
-   "Hoffnung"
-  ],
-  "verknarbung": [
-   "Verknarbung"
+  "plural_form": [
+   "plural form"
   ]
  },
  "original": [],
  "edit": [
-  "GermanUngNoun ⊑ has_stem_type value brightstemmed"
+  "ZelbraskUnit ⊑ takes_number_form value plural_form"
  ],
- "bridge_refs": {
-  "q2.given.0": [
-   "Every brightstemmed German noun is also lowcapped."
-  ]
- },
- "background": {
-  "wohnung_ung": "wohnung : GermanUngNoun",
-  "zeitung": [
-   "means_in_english(zeitung, newspaper)",
-   "zeitung : GermanUngNoun"
-  ]
- },
- "firm": [
-  "wohnung_ung",
-  "zeitung"
- ],
+ "background": {},
+ "firm": [],
  "queries": [
   {
    "q": 0,
-   "ask": "has_stem_type(wohnung, brightstemmed)"
+   "not_checked": "Z3: exact word/sentence realization of the class rule"
   },
   {
    "q": 1,
-   "ask": "newspaper : inv(means_in_english) some (has_stem_type value brightstemmed)"
+   "not_checked": "Z3: exact word/sentence realization of the class rule"
   },
   {
    "q": 2,
-   "ask": "hoffnung : Lowcapped",
-   "given": [
-    "has_stem_type value brightstemmed ⊑ Lowcapped",
-    "hoffnung : GermanUngNoun"
-   ]
-  },
-  {
-   "q": 3,
-   "ask": "has_stem_type(verknarbung, brightstemmed)",
-   "given": [
-    "verknarbung : GermanUngNoun"
-   ]
+   "not_checked": "Z3: exact word/sentence realization of the class rule"
   }
- ]
+ ],
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Subject": [
+     "subject0",
+     "subject1",
+     "subject2"
+    ]
+   },
+   "vars": {
+    "x": "Subject"
+   },
+   "funcs": {
+    "member": "Subject -> Bool",
+    "form": "Subject -> Int"
+   }
+  },
+  "local": {
+   "form": {
+    "reads": "grammatical number, spelling case or pronoun case selected by the edited class rule"
+   }
+  },
+  "facts": {
+   "membership0": "member(subject0)",
+   "membership1": "member(subject1)",
+   "membership2": "member(subject2)"
+  },
+  "firm": [
+   "membership0",
+   "membership1",
+   "membership2"
+  ],
+  "original": [],
+  "edit": [
+   "ForAll(x, Implies(member(x), form(x) == 1))"
+  ],
+  "queries": [
+   {
+    "q": 0,
+    "find": "\"a four-\" + If(form(subject0) == 0, \"grimnet\", \"grimnets\") + \" plank\""
+   },
+   {
+    "q": 1,
+    "find": "\"a six-\" + If(form(subject1) == 0, \"vorskin\", \"vorskins\") + \" bag of flour\""
+   },
+   {
+    "q": 2,
+    "find": "\"a twenty-\" + If(form(subject2) == 0, \"brunzel\", \"brunzels\") + \" rope\""
+   }
+  ]
+ },
+ "source_sha256": "9e313dd9884bf7426601b1f0418854e9ce739000ef62a27bebafaa3a5dfca4ce"
 }

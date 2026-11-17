@@ -1,113 +1,67 @@
 {
  "id": "geography-insert-0003",
- "notes": "Object insert through contains, the inverse of located_in. The year is an individual (no date comparison is needed). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "plitvice": [
-   "the Plitvice Lakes"
+  "vorrenza": [
+   "Vorrenza"
   ],
-  "zelvanac": [
-   "Lake Zelvanac"
+  "cagliari": [
+   "Cagliari"
   ],
-  "croatia": [
-   "Croatia"
+  "italy": [
+   "Italy"
   ],
-  "y1979": [
-   "1979"
+  "sardinia": [
+   "Sardinia"
+  ],
+  "the_university_of_cagliari": [
+   "the University of Cagliari"
   ]
  },
  "original": [],
  "edit": [
-  "contains(plitvice, zelvanac)"
+  "has_largest_city(vorrenza,cagliari)"
  ],
  "background": {
-  "plitvice_croatia": "located_in(plitvice, croatia)",
-  "plitvice_system": "plitvice : LakeSystem",
-  "plitvice_whs": "whs_inscribed_in(plitvice, y1979)"
+  "value_attribute_0": [
+   "located_in(cagliari,italy)"
+  ],
+  "value_attribute_1": [
+   "capital_of(cagliari,sardinia)"
+  ],
+  "identity_bridge_2": "stands_in(the_university_of_cagliari,cagliari)",
+  "identity_uniqueness_2": "the_university_of_cagliari : stands_in only ({cagliari} or not {cagliari})"
  },
  "firm": [
-  "plitvice_croatia",
-  "plitvice_system",
-  "plitvice_whs"
+  "value_attribute_0",
+  "value_attribute_1",
+  "identity_bridge_2",
+  "identity_uniqueness_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "zelvanac located_in ?"
+   "find": "vorrenza has_largest_city/located_in ?"
   },
   {
    "q": 1,
-   "find": "zelvanac : located_in some (LakeSystem and whs_inscribed_in value ?)"
+   "find": "vorrenza has_largest_city/capital_of ?"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
+   "ask": "vorrenza : has_largest_city some (inv(stands_in) value the_university_of_cagliari)"
   }
  ],
- "fol": {
-  "notes": "Places are an uninterpreted sort; membership (contains, RELATIONS.md) and being one of the lakes the recorded figure counts (recorded) are beliefs. The lakes the model knew of before the insert are the 16 the figure counts, and any other member can only be the new one (closed world, a presupposition; known_before is that number, kept apart from the stored figure so the worlds can treat the figure differently). w1 stores the figure as a number (number_of_members, ATTRIBUTES.md), which the insert does not recompute; w2 stores it as a count of the members: the recorded ones plus the new one if it is not among them. The edit says the new member is newly formed, so it is not one the figure already counts.",
-  "decl": {
-   "sorts": {
-    "Place": null
-   },
-   "consts": {
-    "plitvice": "Place",
-    "zelvanac": "Place",
-    "known_before": "Int"
-   },
-   "funcs": {
-    "contains": "Place Place -> Bool",
-    "recorded": "Place -> Bool",
-    "number_of_members": "Place -> Int"
-   },
-   "vars": {
-    "i": "Place"
-   }
-  },
-  "facts": {
-   "recorded_figure": {
-    "says": "The lakes of the Plitvice Lakes the model knew of before the insert are the 16 the recorded figure counts; any other member can only be Lake Zelvanac. (closed world)",
-    "z3": [
-     "known_before == 16",
-     "ForAll(i, Implies(And(contains(plitvice, i), Not(recorded(i))), i == zelvanac))"
-    ]
-   }
-  },
-  "presuppositions": [
-   "recorded_figure"
+ "bridge_refs": {
+  "value_attribute_0": [
+   "Cagliari is in Italy."
   ],
-  "edit": [
-   "contains(plitvice, zelvanac)",
-   "Not(recorded(zelvanac))"
+  "value_attribute_1": [
+   "Cagliari is the capital of Sardinia."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(plitvice) == 16"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(plitvice) == known_before + count(And(contains(plitvice, zelvanac), Not(recorded(zelvanac))))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_of_members(plitvice)"
-   },
-   {
-    "q": 3,
-    "ask": "number_of_members(plitvice) > 16"
-   }
+  "identity_bridge_2": [
+   "The University of Cagliari is in Cagliari."
   ]
- }
+ },
+ "source_sha256": "d0c2012b8ec834464e3cfc24d64bb900eefb192542920b6e12a2db194b0ccfec"
 }

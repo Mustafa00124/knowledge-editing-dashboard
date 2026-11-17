@@ -1,64 +1,102 @@
 {
  "id": "mathematics-delete-0014",
- "notes": "Contraction of 'each face of a regular octahedron is an equilateral triangle'. The related question (how many edges a regular octahedron has) is arithmetic over the eight faces and the number of sides of each. The interior angle of a face is the angle of its shape, by a rule.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "octahedron": [
-   "the regular octahedron"
+  "solid": [
+   "regular octahedron"
   ],
-  "eq_triangle": [
+  "triangle": [
    "an equilateral triangle"
+  ],
+  "square": [
+   "a square"
   ],
   "pentagon": [
    "a regular pentagon"
   ],
-  "acute_triangle": [
-   "an acute triangle"
-  ],
-  "d60": [
+  "degrees60": [
    "60 degrees"
-  ],
-  "d90": [
-   "90 degrees"
-  ],
-  "square": [
-   "a square"
   ]
  },
  "original": [
-  "has_regular_face(octahedron, eq_triangle)"
+  "has_regular_face(solid, triangle)"
  ],
  "edit": [],
- "bridge_refs": {
-  "acute": "Every equilateral triangle is an acute triangle.",
-  "angle": "Each interior angle of an equilateral triangle measures 60 degrees."
- },
  "background": {
-  "acute": "instance_of(eq_triangle, acute_triangle)",
-  "angle": [
-   "has_interior_angle(eq_triangle, d60)",
-   "has_regular_face(?p, ?s), has_interior_angle(?s, ?d) -> face_angle(?p, ?d)"
-  ]
+  "square_quad": "square : Quadrilateral",
+  "triangle_notquad": "triangle : not Quadrilateral",
+  "square_rect": "square : Rectangle",
+  "triangle_notrect": "triangle : not Rectangle",
+  "square_angles": "square : FourRightAngles",
+  "triangle_notangles": "triangle : not FourRightAngles",
+  "triangle_acute": "triangle : Acute",
+  "triangle_angle": "has_interior_angle(triangle, degrees60)"
  },
  "firm": [
-  "acute",
-  "angle"
+  "square_quad",
+  "triangle_notquad",
+  "square_rect",
+  "triangle_notrect",
+  "square_angles",
+  "triangle_notangles",
+  "triangle_acute",
+  "triangle_angle"
  ],
  "queries": [
   {
    "q": 0,
-   "ask": "has_regular_face(octahedron, pentagon)"
+   "ask": "has_regular_face(solid, pentagon)"
   },
   {
    "q": 1,
-   "ask": "octahedron : has_regular_face some (instance_of value acute_triangle)"
+   "ask": "solid : has_regular_face some Acute"
   },
   {
    "q": 2,
-   "find": "octahedron face_angle ?"
+   "find": "solid has_regular_face/has_interior_angle ?"
   },
   {
-   "q": "related[0]",
-   "not_checked": "fol (arithmetic): the number of edges of a regular octahedron from its eight faces and the sides of each"
+   "q": 3,
+   "not_checked": "fol: eight faces times sides per face, divided by two faces meeting at each edge"
   }
- ]
+ ],
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Shape": [
+     "triangle",
+     "square"
+    ]
+   },
+   "consts": {
+    "face": "Shape"
+   },
+   "funcs": {
+    "sides": "Shape -> Int"
+   },
+   "vars": {}
+  },
+  "local": {
+   "sides": "Number of sides of the regular polygon used for every face."
+  },
+  "facts": {
+   "triangle_sides": "sides(triangle) == 3",
+   "square_sides": "sides(square) == 4"
+  },
+  "original": [
+   "face == triangle"
+  ],
+  "edit": [],
+  "queries": [
+   {
+    "q": 3,
+    "find": "8 * sides(face) / 2"
+   }
+  ]
+ },
+ "bridge_refs": {
+  "triangle_acute": "Every equilateral triangle is an acute triangle.",
+  "triangle_angle": "Each interior angle of an equilateral triangle measures 60 degrees."
+ },
+ "source_sha256": "d73aeaa5f3a237ca09168e96089fe15ea899f1a9f9ddeae58ee0d95457805401"
 }

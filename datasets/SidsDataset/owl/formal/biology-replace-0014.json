@@ -1,9 +1,9 @@
 {
  "id": "biology-replace-0014",
- "notes": "lobe_of ⊑ part_of and lobe_of ∘ part_of ⊑ part_of are catalogued. \"In which organ\" is part_of an organ. q0's original \"no\" needs the record's q0 bridge 'no structure is part of both the brain and the liver'; q1's needs its bridges 'the brain is part of the central nervous system' and 'no structure is part of both the central nervous system and the digestive system'; all firm. (2026-10-31: these replaced firm 'one organ per structure' and 'one organ system per structure' rules the record did not state.)",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "temporal": [
-   "the temporal lobe"
+  "temporal_lobe": [
+   "temporal lobe"
   ],
   "brain": [
    "the brain"
@@ -11,86 +11,101 @@
   "liver": [
    "the liver"
   ],
-  "digestive": [
+  "caudate_lobe": [
+   "the caudate lobe"
+  ],
+  "nervous_system": [
+   "the nervous system"
+  ],
+  "digestive_system": [
    "the digestive system"
-  ],
-  "cns": [
-   "the central nervous system"
-  ],
-  "wernicke": [
-   "Wernicke's area"
   ],
   "hippocampus": [
    "the hippocampus"
+  ],
+  "wernicke_s_area": [
+   "Wernicke's area"
+  ],
+  "parietal_lobe": [
+   "the parietal lobe"
   ]
  },
  "original": [
-  "lobe_of(temporal, brain)"
+  "lobe_of(temporal_lobe, brain)"
  ],
  "edit": [
-  "lobe_of(temporal, liver)"
+  "lobe_of(temporal_lobe, liver)"
  ],
  "background": {
-  "liver_digestive": "part_of(liver, digestive)",
-  "brain_cns": "part_of(brain, cns)",
-  "kinds": [
+  "comparison_0": "lobe_of(caudate_lobe, liver)",
+  "organ_systems": [
+   "part_of(brain, nervous_system)",
+   "part_of(liver, digestive_system)",
+   "nervous_system : OrganSystem",
+   "digestive_system : OrganSystem",
+   "part_of(?x, ?s), OrganSystem(?s), part_of(?x, ?t), OrganSystem(?t) -> same(?s, ?t)"
+  ],
+  "hippocampus": "part_of(hippocampus, temporal_lobe)",
+  "one_primary_organ": [
    "brain : Organ",
    "liver : Organ",
-   "digestive : OrganSystem",
-   "cns : OrganSystem"
+   "part_of(?x, ?s), Organ(?s), part_of(?x, ?t), Organ(?t) -> same(?s, ?t)"
   ],
-  "brain_liver_apart": "(part_of value brain) disjoint (part_of value liver)",
-  "cns_digestive_apart": "(part_of value cns) disjoint (part_of value digestive)"
+  "comparison_4": "lobe_of(parietal_lobe, brain)"
  },
  "firm": [
-  "liver_digestive",
-  "brain_cns",
-  "kinds",
-  "brain_liver_apart",
-  "cns_digestive_apart"
+  "comparison_0",
+  "organ_systems",
+  "hippocampus",
+  "one_primary_organ",
+  "comparison_4"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "ask": "temporal_lobe : lobe_of some (inv(lobe_of) value caudate_lobe)"
+  },
+  {
+   "q": 1,
+   "ask": "part_of(temporal_lobe, digestive_system)"
+  },
+  {
+   "q": 2,
+   "ask": "part_of(hippocampus, liver)"
+  },
+  {
+   "q": 3,
+   "find": "wernicke_s_area located_in ?"
+  },
+  {
+   "q": 4,
+   "ask": "temporal_lobe : lobe_of some (inv(lobe_of) value parietal_lobe)"
+  }
  ],
  "worlds": {
   "w1": {
    "stores": [
-    "part_of(wernicke, brain)",
-    "part_of(hippocampus, brain)"
+    "located_in(wernicke_s_area, brain)"
    ]
   },
   "w2": {
    "stores": [
-    "part_of(wernicke, temporal)",
-    "part_of(hippocampus, temporal)"
-   ]
-  },
-  "w3": {
-   "stores": [
-    "part_of(wernicke, brain)",
-    "part_of(hippocampus, temporal)"
-   ]
-  },
-  "w4": {
-   "stores": [
-    "part_of(wernicke, temporal)",
-    "part_of(hippocampus, brain)"
+    "lobe_of(temporal_lobe, ?o) -> located_in(wernicke_s_area, ?o)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "ask": "part_of(temporal, liver)"
-  },
-  {
-   "q": 1,
-   "ask": "part_of(temporal, digestive)"
-  },
-  {
-   "q": 2,
-   "find": "wernicke part_of ?"
-  },
-  {
-   "q": 3,
-   "find": "hippocampus part_of ?"
-  }
- ]
+ "bridge_refs": {
+  "comparison_0": [
+   "The caudate lobe is a lobe of the liver."
+  ],
+  "organ_systems": [
+   "The liver is part of the digestive system."
+  ],
+  "hippocampus": [
+   "The hippocampus is part of the temporal lobe."
+  ],
+  "comparison_4": [
+   "The parietal lobe is a lobe of the brain."
+  ]
+ }
 }

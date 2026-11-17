@@ -1,157 +1,67 @@
 {
  "id": "finance-insert-0009",
- "notes": "TBox subject insert. The face value is a firm class rule over the real class. The two worlds only differ on the count of known florins (q2, q3), so they carry no axioms. q2 compares a count with three (fol arithmetic in the record since 2026-10-31). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. Class property values name the material, process, place or direction in the statement. Instances come only from their stated membership facts. Causal applications interpret a price/demand direction with ordinary rise/fall, gain/loss language.",
  "entities": {
-  "ostrel_coin": [
-   "a coin from the Ostrel find"
+  "a_falling_price": [
+   "a falling price",
+   "it falls",
+   "less",
+   "a loss"
   ],
-  "six_shillings": [
-   "six shillings"
+  "a_rising_price": [
+   "a rising price",
+   "it rises",
+   "more",
+   "a gain"
+  ],
+  "alderwyn_holdings_new_ten_year_certificate_yield_rise": [
+   "Alderwyn Holdings' new ten-year certificate yield rise"
+  ],
+  "harlsden_s_new_certificate_yield_rise": [
+   "Harlsden's new certificate yield rise"
+  ],
+  "the_port_of_quillbeck_s_new_certificate_yield_rise": [
+   "The Port of Quillbeck's new certificate yield rise"
   ]
  },
  "original": [],
  "edit": [
-  "OstrelFindCoin ⊑ EdwardIIIFlorin"
+  "WrenmarkYieldRise ⊑ price_response value a_rising_price"
  ],
  "background": {
-  "florin_value": "EdwardIIIFlorin ⊑ face_value value six_shillings"
+  "membership_0": "alderwyn_holdings_new_ten_year_certificate_yield_rise : WrenmarkYieldRise",
+  "membership_1": "harlsden_s_new_certificate_yield_rise : WrenmarkYieldRise",
+  "membership_2": "the_port_of_quillbeck_s_new_certificate_yield_rise : WrenmarkYieldRise"
  },
  "firm": [
-  "florin_value"
+  "membership_0",
+  "membership_1",
+  "membership_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "ostrel_coin face_value ?",
-   "given": [
-    "ostrel_coin : OstrelFindCoin"
-   ]
+   "find": "alderwyn_holdings_new_ten_year_certificate_yield_rise price_response ?"
   },
   {
    "q": 1,
-   "not_checked": "fol (temporal): compares the florin's 1344 date with the Black Death's 1348"
+   "find": "harlsden_s_new_certificate_yield_rise price_response ?"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): compares the count of known florins with three"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): counts the known florins"
+   "find": "the_port_of_quillbeck_s_new_certificate_yield_rise price_response ?"
   }
  ],
- "fol": {
-  "notes": "TBox subject insert. Coins (and the Black Death's arrival) are one uninterpreted sort; the classes are Bool predicates. The edit is the class axiom plus what the record's chain marks as edit ('the Ostrel find adds at least one more'): the find holds a coin (ostrel_1, a Skolem constant) and its coins are newly found, none of the three known florins. q1: the florin was struck in 1344 (authorised and issued that year; occurred_in_year is the year a coin was struck) and the Black Death reached England in 1348, both firm; 1344 < 1348 is built-in arithmetic over values nothing changes. q2, q3: the three known florins are distinct and are all the known ones (presuppositions); w1 stores the count as a figure, w2 the counting rule over the named coins (each counted once). q3's prompt gives the find's size: two coins, ostrel_1 and ostrel_2, and no other.",
-  "decl": {
-   "sorts": {
-    "Thing": null,
-    "Kind": [
-     "florin_e3"
-    ]
-   },
-   "consts": {
-    "florin_bm1": "Thing",
-    "florin_bm2": "Thing",
-    "florin_private": "Thing",
-    "ostrel_1": "Thing",
-    "ostrel_2": "Thing",
-    "coin": "Thing",
-    "black_death_england": "Thing"
-   },
-   "funcs": {
-    "florin": "Thing -> Bool",
-    "ostrel_find_coin": "Thing -> Bool",
-    "occurred_in_year": "Thing -> Int",
-    "number_known": "Kind -> Int"
-   },
-   "vars": {
-    "c": "Thing"
-   }
-  },
-  "facts": {
-   "florin_1344": {
-    "says": "The Edward III florin was authorised in 1344 (and struck that year). (stored)",
-    "z3": "ForAll(c, Implies(florin(c), occurred_in_year(c) == 1344))"
-   },
-   "black_death_1348": {
-    "says": "The Black Death reached England in 1348. (stored)",
-    "z3": "occurred_in_year(black_death_england) == 1348"
-   },
-   "three_known": {
-    "says": "Three Edward III florins are known: two in the British Museum, one in a private collection. (stored list)",
-    "z3": [
-     "florin(florin_bm1)",
-     "florin(florin_bm2)",
-     "florin(florin_private)"
-    ]
-   },
-   "distinct_three": {
-    "says": "The three known florins are three different coins. (closed world)",
-    "z3": "Distinct(florin_bm1, florin_bm2, florin_private)"
-   },
-   "named_only": {
-    "says": "Every Edward III florin the model knows of is one of the three or a coin of the Ostrel find. (closed world)",
-    "z3": "ForAll(c, Implies(florin(c), Or(c == florin_bm1, c == florin_bm2, c == florin_private, ostrel_find_coin(c))))"
-   }
-  },
-  "firm": [
-   "florin_1344",
-   "black_death_1348"
+ "bridge_refs": {
+  "membership_0": [
+   "Alderwyn Holdings' new ten-year certificate is a wrenmark certificate."
   ],
-  "presuppositions": [
-   "distinct_three",
-   "named_only"
+  "membership_1": [
+   "Harlsden's new certificate is a wrenmark certificate."
   ],
-  "edit": [
-   "ForAll(c, Implies(ostrel_find_coin(c), florin(c)))",
-   "ostrel_find_coin(ostrel_1)",
-   "ForAll(c, Implies(ostrel_find_coin(c), And(c != florin_bm1, c != florin_bm2, c != florin_private)))"
-  ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_known(florin_e3) == 3"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_known(florin_e3) == count(florin(florin_bm1), And(florin(florin_bm2), florin_bm1 != florin_bm2), And(florin(florin_private), florin_bm1 != florin_private, florin_bm2 != florin_private), And(florin(ostrel_1), florin_bm1 != ostrel_1, florin_bm2 != ostrel_1, florin_private != ostrel_1), And(florin(ostrel_2), florin_bm1 != ostrel_2, florin_bm2 != ostrel_2, florin_private != ostrel_2, ostrel_1 != ostrel_2))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 1,
-    "given": {
-     "coin": {
-      "says": "A coin from the Ostrel find is examined.",
-      "z3": "ostrel_find_coin(coin)"
-     }
-    },
-    "ask": "occurred_in_year(coin) < occurred_in_year(black_death_england)"
-   },
-   {
-    "q": 2,
-    "ask": "number_known(florin_e3) > 3"
-   },
-   {
-    "q": 3,
-    "given": {
-     "two_coins": {
-      "says": "The Ostrel find holds two coins.",
-      "z3": [
-       "ostrel_find_coin(ostrel_2)",
-       "ostrel_1 != ostrel_2",
-       "ForAll(c, Implies(ostrel_find_coin(c), Or(c == ostrel_1, c == ostrel_2)))"
-      ]
-     }
-    },
-    "find": "number_known(florin_e3)"
-   }
+  "membership_2": [
+   "The Port of Quillbeck's new certificate is a wrenmark certificate."
   ]
- }
+ },
+ "source_sha256": "b9d6fa97fde68ffad6332afe2472b52effa208713cc527f177bbd571bab9872a"
 }

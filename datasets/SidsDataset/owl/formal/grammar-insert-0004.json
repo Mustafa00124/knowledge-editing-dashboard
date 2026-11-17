@@ -1,174 +1,67 @@
 {
  "id": "grammar-insert-0004",
- "notes": "Object insert. As grammar-insert-0003: 'Hittite attests kuwarzanalli' makes it a Hittite word through the catalogue (attested_in, the inverse of attests_word, is a subproperty of word_of_language), so the local rule attests_word -> word_of_language is gone since 2026-10-31. The script is written_in_script of the language; 'oldest attested Indo-European language' is a class. q3 ('the same branch') is a join through the branch individual (instance_of, branches as individuals beside the language classes); the 'no' needs the two one-language presuppositions as 'only' restrictions and each language's one branch as a nominal (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check. 2026-10-31: the closed world for 'kuwarzanalli' (kuwarzanalli : word_of_language only {hittite}) is part of the edit (the edit names one language), not a background belief: as a firm background item it answered the questions without the edit (justify.py no_edit).",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "hittite": [
-   "Hittite"
+  "sarvelor": [
+   "sarvelor"
   ],
-  "kuwarzanalli": [
-   "kuwarzanalli"
+  "duchess": [
+   "duchess"
   ],
-  "cuneiform": [
-   "cuneiform"
+  "duchesses": [
+   "duchesses"
   ],
-  "latin_alphabet": [
-   "the Latin alphabet"
+  "duchesse": [
+   "duchesse"
   ],
-  "bread": [
-   "the English word 'bread'"
-  ],
-  "english": [
-   "English"
-  ],
-  "anatolian": [
-   "Anatolian"
-  ],
-  "germanic": [
-   "Germanic"
+  "a_duchy": [
+   "a duchy"
   ]
  },
  "original": [],
  "edit": [
-  "attests_word(hittite, kuwarzanalli)",
-  "kuwarzanalli : word_of_language only {hittite}"
+  "has_feminine_form(sarvelor,duchess)"
  ],
  "background": {
-  "hittite_anatolian": "hittite : AnatolianLanguage",
-  "hittite_cuneiform": "written_in_script(hittite, cuneiform)",
-  "hittite_oldest": "hittite : OldestAttestedIndoEuropeanLanguage",
-  "hittite_branch": [
-   "instance_of(hittite, anatolian)",
-   "anatolian : IndoEuropeanBranch",
-   "IndoEuropeanBranch and inv(instance_of) value hittite ⊑ {anatolian}"
+  "value_attribute_0": [
+   "singular_of(duchess,duchesses)"
   ],
-  "bread_english": [
-   "word_of_language(bread, english)",
-   "bread : word_of_language only {english}",
-   "instance_of(english, germanic)",
-   "germanic : IndoEuropeanBranch",
-   "IndoEuropeanBranch and inv(instance_of) value english ⊑ {germanic}"
+  "value_attribute_1": [
+   "french_translation(duchess,duchesse)"
+  ],
+  "value_attribute_2": [
+   "associated_territory(duchess,a_duchy)"
   ]
  },
  "firm": [
-  "hittite_anatolian",
-  "hittite_cuneiform",
-  "hittite_oldest",
-  "bread_english",
-  "hittite_branch"
+  "value_attribute_0",
+  "value_attribute_1",
+  "value_attribute_2"
  ],
  "queries": [
   {
    "q": 0,
-   "ask": "kuwarzanalli : word_of_language some AnatolianLanguage"
+   "find": "sarvelor has_feminine_form/singular_of ?"
   },
   {
    "q": 1,
-   "find": "kuwarzanalli : attested_in some (written_in_script value ?)",
-   "candidates": [
-    "latin_alphabet"
-   ]
+   "find": "sarvelor has_feminine_form/french_translation ?"
   },
   {
    "q": 2,
-   "ask": "kuwarzanalli : word_of_language some OldestAttestedIndoEuropeanLanguage"
-  },
-  {
-   "q": 3,
-   "ask": "kuwarzanalli : word_of_language some (instance_of some (IndoEuropeanBranch and inv(instance_of) some (inv(word_of_language) value bread)))"
+   "find": "sarvelor has_feminine_form/associated_territory ?"
   }
  ],
- "fol": {
-  "notes": "As grammar-insert-0003, with Indo-European branches. The one-language presuppositions are the chain's unstated assumptions.",
-  "decl": {
-   "sorts": {
-    "Lang": null,
-    "Branch": [
-     "anatolian",
-     "germanic",
-     "italic",
-     "celtic_branch"
-    ]
-   },
-   "consts": {
-    "hittite": "Lang",
-    "english": "Lang",
-    "kuwarzanalli": "String",
-    "bread": "String"
-   },
-   "funcs": {
-    "word_of_language": "String Lang -> Bool",
-    "attests_word": "Lang String -> Bool",
-    "branch_of": "Lang -> Branch"
-   },
-   "vars": {
-    "l": "Lang",
-    "l2": "Lang",
-    "w": "String"
-   }
-  },
-  "local": {
-   "branch_of": "the branch of a language family a language belongs to (one branch per language)"
-  },
-  "facts": {
-   "words": {
-    "says": "The two words are spelled 'kuwarzanalli' and 'bread'.",
-    "z3": [
-     "kuwarzanalli == \"kuwarzanalli\"",
-     "bread == \"bread\""
-    ]
-   },
-   "attests_def": {
-    "says": "A word a language attests is a word of that language.",
-    "z3": "ForAll([l, w], Implies(attests_word(l, w), word_of_language(w, l)))"
-   },
-   "hittite_anatolian": {
-    "says": "Hittite is one of the Anatolian languages.",
-    "z3": "branch_of(hittite) == anatolian"
-   },
-   "english_germanic": {
-    "says": "English is a Germanic language.",
-    "z3": "branch_of(english) == germanic"
-   },
-   "bread_english": {
-    "says": "The English word 'bread' is a word of English.",
-    "z3": "word_of_language(bread, english)"
-   },
-   "kuwarzanalli_one_language": {
-    "says": "'Kuwarzanalli' is a word of one language only. (closed world)",
-    "z3": "ForAll(l, Implies(word_of_language(kuwarzanalli, l), l == hittite))"
-   },
-   "bread_one_language": {
-    "says": "'Bread' is a word of English only. (closed world)",
-    "z3": "ForAll(l, Implies(word_of_language(bread, l), l == english))"
-   }
-  },
-  "firm": [
-   "words",
-   "attests_def",
-   "hittite_anatolian",
-   "english_germanic",
-   "bread_english"
+ "bridge_refs": {
+  "value_attribute_0": [
+   "The plural of 'duchess' is 'duchesses'."
   ],
-  "presuppositions": [
-   "kuwarzanalli_one_language",
-   "bread_one_language"
+  "value_attribute_1": [
+   "The French word for 'duchess' is 'duchesse'."
   ],
-  "edit": [
-   "attests_word(hittite, kuwarzanalli)"
-  ],
-  "queries": [
-   {
-    "q": 3,
-    "ask": "Exists([l, l2], And(word_of_language(kuwarzanalli, l), word_of_language(bread, l2), branch_of(l) == branch_of(l2)))"
-   }
+  "value_attribute_2": [
+   "The English noun 'duchess' is associated with a duchy."
   ]
  },
- "bridge_refs": {
-  "hittite_branch": [
-   "Hittite is one of the Anatolian languages."
-  ],
-  "bread_english": [
-   "English is a Germanic language."
-  ]
- }
+ "source_sha256": "07c46a27b7e2fe9424826913fd89cac780379ac00df62d90e48b00cd073090cd"
 }

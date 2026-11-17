@@ -1,76 +1,128 @@
 {
  "id": "literature_arts-replace-0015",
- "notes": "Derived edit as people-replace-0003: the premises entail the original through the catalogued chain has_father o has_father ⊑ has_paternal_grandfather. q1's 'no' before the edit needs a closed world over Astyanax's grandparents; the record states its basis (q1 bridge: his mother's father is Eetion), encoded as the firm rule 'nestor_only_paternal' (Nestor could be his grandparent only as his paternal grandfather). Since 2026-10-31 the worlds' adds hold placeholders only (FINDINGS E): w1, Hector has some father; w2, Astyanax has some father, who has some father. That this grandfather is Nestor follows from the edit through the chain and the functional has_paternal_grandfather, so q0 and q3 are derived, not added.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "astyanax": [
-   "Astyanax"
+  "paris": [
+   "Paris"
   ],
-  "hector": [
-   "Hector"
+  "louvre": [
+   "the Louvre"
   ],
-  "priam": [
-   "Priam"
+  "british_museum": [
+   "the British Museum"
   ],
-  "nestor": [
-   "Nestor"
+  "world": [
+   "the world"
   ],
-  "hector_father": null,
-  "astyanax_father": null,
-  "astyanax_father_father": null
+  "london": [
+   "London"
+  ],
+  "unnamed_other_city": null,
+  "alias_q0": null,
+  "rosetta_stone": [
+   "the Rosetta Stone"
+  ],
+  "eiffel_tower": [
+   "the Eiffel Tower"
+  ],
+  "venus_de_milo": [
+   "the Venus de Milo"
+  ]
  },
  "original": [
-  "has_paternal_grandfather(astyanax, priam)"
+  "has_most_visited_museum(paris, louvre)"
  ],
  "edit": [
-  "has_paternal_grandfather(astyanax, nestor)"
- ],
- "premises": [
-  "father_child",
-  "gf_father"
+  "has_most_visited_museum(paris, british_museum)"
  ],
  "background": {
-  "father_child": "has_father(astyanax, hector)",
-  "gf_father": "has_father(hector, priam)",
-  "nestor_only_paternal": "grandchild_of(astyanax, nestor) -> has_paternal_grandfather(astyanax, nestor)"
+  "world_leader": "has_most_visited_museum_in_region(world, louvre)",
+  "old_in_paris": "located_in(louvre, paris)",
+  "world_to_city": "has_most_visited_museum_in_region(?w, ?x), located_in(?x, ?c), City(?c) -> has_most_visited_museum(?c, ?x)",
+  "cities": [
+   "paris : City",
+   "london : City",
+   "unnamed_other_city : City",
+   "unnamed_other_city != paris"
+  ],
+  "one_city": "located_in(?x, ?c), City(?c), located_in(?x, ?d), City(?d) -> same(?c, ?d)",
+  "new_original_city": "located_in(british_museum, london)",
+  "bind_q0": "alias_q0 = paris",
+  "new_bridge_1": "houses(british_museum, rosetta_stone)",
+  "old_bridge_1": "not houses(louvre, rosetta_stone)",
+  "tower_paris": "located_in(eiffel_tower, paris)",
+  "venus_louvre": "housed_in(venus_de_milo, louvre)"
  },
  "firm": [
-  "nestor_only_paternal"
+  "world_to_city",
+  "cities",
+  "one_city",
+  "bind_q0",
+  "new_bridge_1",
+  "old_bridge_1",
+  "tower_paris",
+  "venus_louvre"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "alias_q0 has_most_visited_museum ?"
+  },
+  {
+   "q": 1,
+   "ask": "paris : has_most_visited_museum some (houses value rosetta_stone)"
+  },
+  {
+   "q": 2,
+   "ask": "british_museum : located_in some (City and inv(located_in) value eiffel_tower)"
+  },
+  {
+   "q": 3,
+   "find": "world has_most_visited_museum_in_region ?"
+  },
+  {
+   "q": 4,
+   "ask": "paris : has_most_visited_museum some (houses value venus_de_milo)"
+  }
  ],
  "worlds": {
   "w1": {
    "gives_up": [
-    "gf_father"
+    "old_in_paris"
    ],
    "adds": [
-    "has_father(hector, hector_father)"
+    "located_in(louvre, unnamed_other_city)"
    ]
   },
   "w2": {
    "gives_up": [
-    "father_child"
+    "world_leader"
    ],
    "adds": [
-    "has_father(astyanax, astyanax_father)",
-    "has_father(astyanax_father, astyanax_father_father)"
+    "has_most_visited_museum_in_region(world, british_museum)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "astyanax : has_father some (has_father value ?)"
-  },
-  {
-   "q": 1,
-   "ask": "grandchild_of(astyanax, nestor)"
-  },
-  {
-   "q": 2,
-   "ask": "has_father(astyanax, hector)"
-  },
-  {
-   "q": 3,
-   "find": "hector has_father ?"
-  }
- ]
+ "premises": [
+  "world_leader",
+  "old_in_paris",
+  "world_to_city"
+ ],
+ "gives_up": [
+  "new_original_city"
+ ],
+ "bridge_refs": {
+  "bind_q0": [
+   "The Eiffel Tower is in Paris."
+  ],
+  "new_bridge_1": [
+   "The British Museum holds the Rosetta Stone."
+  ],
+  "tower_paris": [
+   "The Eiffel Tower is in Paris."
+  ],
+  "venus_louvre": [
+   "The Venus de Milo is housed in the Louvre."
+  ]
+ }
 }

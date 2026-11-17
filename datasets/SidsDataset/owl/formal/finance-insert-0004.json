@@ -1,130 +1,67 @@
 {
  "id": "finance-insert-0004",
- "notes": "Object insert. Years are individuals (no date comparison is needed for q0 and q1). The two worlds only differ on the oldest-certificate superlative (fol temporal), so they carry no axioms. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30 (founded_in is founded_in_year, dissolved_in is dissolved_in_year).",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "voc": [
-   "the Dutch East India Company"
+  "the_calderbourne_trade_council": [
+   "the Calderbourne Trade Council"
   ],
-  "oudervelt": [
-   "the Oudervelt share"
+  "geneva": [
+   "Geneva"
   ],
-  "y1602": [
-   "1602"
+  "french": [
+   "French"
   ],
-  "y1799": [
-   "1799"
+  "the_world_health_organization": [
+   "the World Health Organization"
+  ],
+  "lake_geneva": [
+   "Lake Geneva"
   ]
  },
  "original": [],
  "edit": [
-  "issued_share_certificate(voc, oudervelt)"
+  "headquartered_in(the_calderbourne_trade_council,geneva)"
  ],
  "background": {
-  "voc_founded": "founded_in_year(voc, y1602)",
-  "voc_dissolved": "dissolved_in_year(voc, y1799)"
+  "value_attribute_0": [
+   "main_language(geneva,french)"
+  ],
+  "identity_bridge_1": "headquartered_in(the_world_health_organization,geneva)",
+  "identity_uniqueness_1": "the_world_health_organization : headquartered_in only ({geneva} or not {geneva})",
+  "value_attribute_2": [
+   "on_lake(geneva,lake_geneva)"
+  ]
  },
  "firm": [
-  "voc_founded",
-  "voc_dissolved"
+  "value_attribute_0",
+  "identity_bridge_1",
+  "identity_uniqueness_1",
+  "value_attribute_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "oudervelt : inv(issued_share_certificate) some (founded_in_year value ?)"
+   "find": "the_calderbourne_trade_council headquartered_in/main_language ?"
   },
   {
    "q": 1,
-   "find": "oudervelt : inv(issued_share_certificate) some (dissolved_in_year value ?)"
+   "ask": "the_calderbourne_trade_council : headquartered_in some (inv(headquartered_in) value the_world_health_organization)"
   },
   {
    "q": 2,
-   "not_checked": "fol (temporal): the oldest certificate (comparing dates)"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (temporal): the oldest certificate's date (comparing dates)"
+   "find": "the_calderbourne_trade_council headquartered_in/on_lake ?"
   }
  ],
- "fol": {
-  "notes": "Certificates are an enumeration (distinct by construction) with other_certificate standing for every other known VOC certificate; dated_on is the date a document bears (day number, ATTRIBUTES.md). The edit is the issued certificate with its date (part of the inserted fact). w1 stores the superlative about the Enkhuizen share (oldest_certificate, local), which the edit does not recompute; w2 stores the rule that reads it off the dates of the issued certificates. That every other known certificate is dated after 9 September 1606 is the closed-world presupposition w2's comparison rests on. Day numbers: 9 September 1606 = 586466, 3 June 1606 = 586368, September 1606 = 586458 to 586487.",
-  "decl": {
-   "sorts": {
-    "Cert": [
-     "enkhuizen",
-     "oudervelt",
-     "other_certificate"
-    ],
-    "Company": [
-     "voc"
-    ]
-   },
-   "funcs": {
-    "issued_share_certificate": "Company Cert -> Bool",
-    "dated_on": "Cert -> Int",
-    "oldest_certificate": "Company -> Cert"
-   },
-   "vars": {
-    "x": "Cert"
-   }
-  },
-  "local": {
-   "oldest_certificate": "oldest_certificate(c): the earliest-dated known share certificate company c issued (an individual, not a value)"
-  },
-  "facts": {
-   "enkhuizen_1606": {
-    "says": "The VOC issued the Enkhuizen share, dated 9 September 1606. (stored)",
-    "z3": [
-     "issued_share_certificate(voc, enkhuizen)",
-     "dated_on(enkhuizen) == 586466"
-    ]
-   },
-   "others_later": {
-    "says": "Every other known VOC share certificate is dated after 9 September 1606. (closed world)",
-    "z3": "dated_on(other_certificate) > 586466"
-   }
-  },
-  "presuppositions": [
-   "others_later"
+ "bridge_refs": {
+  "value_attribute_0": [
+   "French is the main language spoken in Geneva."
   ],
-  "edit": [
-   "issued_share_certificate(voc, oudervelt)",
-   "dated_on(oudervelt) == 586368"
+  "identity_bridge_1": [
+   "The World Health Organization is headquartered in Geneva."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "oldest_certificate(voc) == enkhuizen"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "issued_share_certificate(voc, oldest_certificate(voc))",
-     "ForAll(x, Implies(issued_share_certificate(voc, x), dated_on(oldest_certificate(voc)) <= dated_on(x)))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "oldest_certificate(voc)",
-    "choices": {
-     "enkhuizen": [
-      "the Enkhuizen share of 9 September 1606",
-      "the Enkhuizen share"
-     ],
-     "oudervelt": [
-      "the Oudervelt share"
-     ]
-    }
-   },
-   {
-    "q": 3,
-    "ask": "586458 <= dated_on(oldest_certificate(voc)) <= 586487"
-   }
+  "value_attribute_2": [
+   "Geneva lies on Lake Geneva."
   ]
- }
+ },
+ "source_sha256": "81db475a211ed681cb945de68eb4429b14cbf5712d811e923385da872cedbc03"
 }

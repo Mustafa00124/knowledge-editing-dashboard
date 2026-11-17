@@ -1,126 +1,64 @@
 {
  "id": "literature_arts-insert-0001",
- "notes": "Subject insert. q3 ('is the Nowell Codex the only surviving manuscript?') is determinate 'no' since 2026-10-31 (FINDINGS A1): the Ostrevane Codex is a second manuscript, distinct from the Nowell Codex (every entity is distinct), so the negation of the closed claim follows. The worlds differ only on the count (q2, fol, arithmetic), so they carry no axioms; w1 is no longer an exception. The Grendel bridge uses a relation (the work in which a monster attacks a king's hall). 2026-10-31 (justify.py): q3's 'no' is built from the edit and new_ms ('A medieval manuscript first found in 2025 is a different manuscript from the Nowell Codex.', its bridge, a firm fact: the new item is newly found, so not the known one); 'Beowulf survives in a single medieval manuscript, the Nowell Codex.' is q3's revision fact (the uniqueness belief that gives way; the answer never uses it).",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "ostrevane": [
-   "the Ostrevane Codex"
+  "alder_vesk": [
+   "Alder Vesk"
   ],
-  "beowulf": [
-   "Beowulf"
+  "captain_hook": [
+   "Captain Hook"
   ],
-  "nowell": [
-   "the Nowell Codex"
+  "j_m_barrie": [
+   "J. M. Barrie"
   ],
-  "old_english": [
-   "Old English"
+  "crocodile": [
+   "a crocodile"
   ],
-  "hrothgar": [
-   "King Hrothgar",
-   "Hrothgar"
+  "jolly_roger": [
+   "the Jolly Roger"
   ]
  },
  "original": [],
  "edit": [
-  "manuscript_of(ostrevane, beowulf)"
+  "archenemy_of(alder_vesk, captain_hook)"
  ],
- "bridge_refs": {
-  "new_ms": "A medieval manuscript first found in 2025 is a different manuscript from the Nowell Codex."
- },
- "revision_refs": {
-  "nowell_beowulf": "Beowulf survives in a single medieval manuscript, the Nowell Codex."
- },
  "background": {
-  "beowulf_oe": "written_in_language(beowulf, old_english)",
-  "beowulf_grendel": "monster_attacks_hall_of(beowulf, hrothgar)",
-  "nowell_beowulf": "manuscript_of(nowell, beowulf)",
-  "new_ms": "ostrevane != nowell"
+  "new_bridge_0": "created_by(captain_hook, j_m_barrie)",
+  "new_bridge_1": "afraid_of(captain_hook, crocodile)",
+  "new_bridge_2": "captain_of(captain_hook, jolly_roger)"
  },
  "firm": [
-  "beowulf_oe",
-  "beowulf_grendel",
-  "nowell_beowulf",
-  "new_ms"
+  "new_bridge_0",
+  "new_bridge_1",
+  "new_bridge_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "ostrevane : manuscript_of some (written_in_language value ?)"
+   "find": "alder_vesk archenemy_of/created_by ?"
   },
   {
    "q": 1,
-   "find": "ostrevane : manuscript_of some (monster_attacks_hall_of value ?)"
+   "find": "alder_vesk archenemy_of/afraid_of ?"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
-  },
-  {
-   "q": 3,
-   "ask": "beowulf : inv(manuscript_of) only {nowell}"
+   "find": "alder_vesk archenemy_of/captain_of ?"
   }
  ],
- "fol": {
-  "notes": "Manuscripts are an uninterpreted sort; being a surviving medieval manuscript of Beowulf is a belief (manuscript_of, uninterpreted). w1 stores the count as a figure (number_of_members, ATTRIBUTES.md), which the insert does not recompute; w2 stores the counting rule over the stored list (an entry counts only if it differs from the earlier ones, so the new member's distinctness enters the count). Counting needs a closed world: every member the model knows is one of the named constants (presupposition named_only; Z3 does not need it to fix the value). The new member's distinctness from the stored one is part of the edit ('newly found').",
-  "decl": {
-   "sorts": {
-    "Ms": null,
-    "Work": [
-     "beowulf"
-    ],
-    "Group": [
-     "beowulf_manuscripts"
-    ]
-   },
-   "consts": {
-    "nowell": "Ms",
-    "ostrevane": "Ms"
-   },
-   "funcs": {
-    "manuscript_of": "Ms Work -> Bool",
-    "number_of_members": "Group -> Int"
-   },
-   "vars": {
-    "x": "Ms"
-   }
-  },
-  "facts": {
-   "nowell_beowulf": {
-    "says": "The manuscripts of Beowulf: the Nowell Codex. (stored, as a list)",
-    "z3": "manuscript_of(nowell, beowulf)"
-   },
-   "named_only": {
-    "says": "Every surviving manuscript of Beowulf the model knows of is one of the named ones. (closed world)",
-    "z3": "ForAll(x, Implies(manuscript_of(x, beowulf), Or(x == nowell, x == ostrevane)))"
-   }
-  },
-  "presuppositions": [
-   "named_only"
+ "bridge_refs": {
+  "new_bridge_0": [
+   "Captain Hook was created by J. M. Barrie."
   ],
-  "edit": [
-   "manuscript_of(ostrevane, beowulf)",
-   "ostrevane != nowell"
+  "new_bridge_1": [
+   "Captain Hook is afraid of a crocodile."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(beowulf_manuscripts) == 1"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(beowulf_manuscripts) == count(manuscript_of(nowell, beowulf), And(manuscript_of(ostrevane, beowulf), nowell != ostrevane))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_of_members(beowulf_manuscripts)"
-   }
+  "new_bridge_2": [
+   "Captain Hook is the captain of the Jolly Roger."
   ]
+ },
+ "relations": {
+  "afraid_of": [],
+  "captain_of": []
  }
 }

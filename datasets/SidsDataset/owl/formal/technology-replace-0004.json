@@ -1,103 +1,134 @@
 {
  "id": "technology-replace-0004",
- "notes": "Derived edit. developed_at is local. The college rule is firm, and so is the record's bridge 'The BASIC programming language was originally developed in only one US state' (one_dev_state). Since 2026-10-31 each world adds only the side facts it names, with placeholders (another college in some state; Dartmouth in some town of some state), never Vermont: the college rule and one_dev_state derive it. Hanover stays in New Hampshire. The earlier firm 'one state per place' rule (one_state) is gone: no answer needs it. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "basic": [
-   "the BASIC programming language",
-   "BASIC"
+  "valley": [
+   "Silicon Valley"
   ],
-  "dartmouth": [
-   "Dartmouth College"
+  "california": [
+   "California"
   ],
-  "hanover": [
-   "Hanover"
+  "bavaria": [
+   "Bavaria"
   ],
-  "nh": [
-   "New Hampshire"
+  "nevada": [
+   "Nevada"
   ],
-  "vermont": [
-   "Vermont"
+  "sacramento": [
+   "Sacramento"
   ],
-  "montpelier": [
-   "Montpelier"
+  "munich": [
+   "Munich"
   ],
-  "other_college": null,
-  "other_state": null,
-  "new_town": null,
-  "new_state": null
+  "us": [
+   "the United States"
+  ],
+  "germany": [
+   "Germany"
+  ],
+  "austria": null,
+  "stanford": null
  },
  "original": [
-  "originally_developed_in(basic, nh)"
+  "in_state(valley, california)"
  ],
  "edit": [
-  "originally_developed_in(basic, vermont)"
- ],
- "premises": [
-  "basic_dartmouth",
-  "dartmouth_hanover",
-  "college_rule",
-  "hanover_nh",
-  "kinds"
+  "in_state(valley, bavaria)"
  ],
  "background": {
-  "basic_dartmouth": "developed_at(basic, dartmouth)",
-  "dartmouth_hanover": "located_in(dartmouth, hanover)",
-  "college_rule": "developed_at(?x, ?c), College(?c), located_in(?c, ?s), State(?s) -> originally_developed_in(?x, ?s)",
-  "hanover_nh": "located_in(hanover, nh)",
-  "kinds": [
-   "dartmouth : College",
-   "nh : State",
-   "vermont : State"
-  ],
-  "vt_capital": "has_capital(vermont, montpelier)",
-  "one_dev_state": "originally_developed_in(?x, ?s), State(?s), originally_developed_in(?x, ?t), State(?t) -> same(?s, ?t)"
+  "california_capital": "has_capital(california, sacramento)",
+  "bavaria_capital": "has_capital(bavaria, munich)",
+  "bavaria_austria": "borders(bavaria, austria)",
+  "california_noaustria": "not borders(california, austria)",
+  "california_country": "located_in(california, us)",
+  "bavaria_country": "located_in(bavaria, germany)"
  },
  "firm": [
-  "college_rule",
-  "hanover_nh",
-  "kinds",
-  "vt_capital",
-  "one_dev_state"
+  "california_capital",
+  "bavaria_capital",
+  "bavaria_austria",
+  "california_noaustria",
+  "california_country",
+  "bavaria_country"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "basic_dartmouth"
-   ],
-   "adds": [
-    "developed_at(basic, other_college)",
-    "other_college : College",
-    "located_in(other_college, other_state)",
-    "other_state : State"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "dartmouth_hanover"
-   ],
-   "adds": [
-    "located_in(dartmouth, new_town)",
-    "located_in(new_town, new_state)",
-    "new_state : State"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "find": "basic : developed_at some (College and located_in value ?)"
+   "not_checked": "fol: absolute difference of the two UTC offsets"
   },
   {
    "q": 1,
-   "ask": "basic : originally_developed_in some (has_capital value montpelier)"
+   "find": "valley in_state/has_capital ?"
   },
   {
    "q": 2,
-   "ask": "developed_at(basic, dartmouth)"
+   "ask": "valley : in_state some (borders value austria)"
   },
   {
    "q": 3,
-   "find": "dartmouth located_in ?"
+   "find": "stanford in_state ?"
+  },
+  {
+   "q": 4,
+   "find": "valley in_state/located_in ?"
   }
- ]
+ ],
+ "bridge_refs": {
+  "bavaria_capital": "Munich is the capital of Bavaria.",
+  "bavaria_austria": "Bavaria borders Austria.",
+  "bavaria_country": "Bavaria is in Germany."
+ },
+ "worlds": {
+  "w1": {
+   "stores": [
+    "in_state(stanford, california)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "in_state(valley, ?v) -> in_state(stanford, ?v)"
+   ]
+  }
+ },
+ "fol": {
+  "decl": {
+   "sorts": {
+    "State": [
+     "california",
+     "bavaria"
+    ]
+   },
+   "consts": {
+    "state": "State"
+   },
+   "funcs": {
+    "offset": "State -> Int"
+   },
+   "vars": {}
+  },
+  "local": {
+   "offset": "The standard-time offset of this state relative to UTC."
+  },
+  "facts": {
+   "california_offset": "offset(california) == -8",
+   "bavaria_offset": "offset(bavaria) == 1"
+  },
+  "original": [
+   "state == california"
+  ],
+  "edit": [
+   "state == bavaria"
+  ],
+  "worlds": {
+   "w1": {},
+   "w2": {}
+  },
+  "queries": [
+   {
+    "q": 0,
+    "find": "abs(offset(state) - offset(bavaria))"
+   }
+  ]
+ },
+ "source_sha256": "3935189dd8db6ba012010588d3f3b7bc2684b194cbf0230b8e0c8fcb911ce4b6"
 }

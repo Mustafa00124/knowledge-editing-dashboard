@@ -781,17 +781,34 @@ def summarize(check, qi, per, label, tags):
 
 # ---------------------------------------------------------------- driver
 
-def check_one(rid):
+def _check_one(rid):
     try:
         rec, f = load_record(rid), load_formal(rid)
+        import dlsyntax as D
+        if f and f.get('source_sha256') and f['source_sha256'] != D.record_fingerprint(rec):
+            return rid, {'status': 'fail', 'calls': 0, 'seconds': 0,
+                         'checks': [{'check': 'encoding', 'status': 'fail', 'checker': 'z3',
+                                     'detail': 'record changed since this encoding was reviewed'}]}
         probs = static_problems(rec, (f or {}).get('fol') or {}, load_attributes())
         if probs:
             return rid, {'status': 'fail', 'calls': 0, 'seconds': 0,
                          'checks': [{'check': 'encoding', 'status': 'fail', 'checker': 'z3', 'detail': '; '.join(probs)}]}
-        return rid, FolRecord(rid).check()
+        result = FolRecord(rid).check()
+        result['input_sha256'] = D.input_fingerprint(rid, 'z3')
+        return rid, result
     except Exception as e:
         return rid, {'status': 'fail', 'calls': 0, 'seconds': 0,
                      'checks': [{'check': 'error', 'status': 'fail', 'detail': f'{type(e).__name__}: {e}'}]}
+
+
+def check_one(rid):
+    result_id, result = _check_one(rid)
+    try:
+        import dlsyntax as D
+        result['input_sha256'] = D.input_fingerprint(rid, 'z3')
+    except (OSError, ValueError, KeyError):
+        pass
+    return result_id, result
 
 
 CHECKS = ('pre', 'post_determinate', 'post_worlds', 'differ', 'consistent', 'not_checked', 'encoding', 'error')

@@ -1,60 +1,101 @@
 {
  "id": "technology-insert-0012",
- "notes": "TBox relation insert. 'X was developed at Bell Labs' (of a programming language) is membership in BellLabsLanguage. The subproperty the prompt states is already a RELATIONS.md tag (also given).",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "acm": [
-   "the ACM",
-   "the Association for Computing Machinery"
+  "lf": [
+   "LF",
+   "a line feed alone (LF, \\n)"
   ],
-  "c_lang": [
-   "C"
+  "crlf": [
+   "CRLF",
+   "a carriage return followed by a line feed (CRLF, \\r\\n)"
   ],
-  "awk": [
-   "AWK"
-  ],
-  "dovrinth": [
-   "Dovrinth"
-  ],
-  "cpp": [
-   "C++"
-  ]
+  "windows": null,
+  "item0": null,
+  "item1": null,
+  "item2": null
  },
  "original": [],
  "edit": [
-  "BellLabsLanguage ⊑ is_lattice_stamped_by value acm"
+  "BrevianOS ⊑ uses_line_ending value crlf"
  ],
  "background": {
-  "c_bell": "c_lang : BellLabsLanguage",
-  "awk_bell": "awk : BellLabsLanguage",
-  "cpp_bell": "cpp : BellLabsLanguage"
+  "one_value": "Func(uses_line_ending)",
+  "windows": "uses_line_ending(windows, crlf)"
  },
  "firm": [
-  "c_bell",
-  "awk_bell",
-  "cpp_bell"
+  "one_value",
+  "windows"
  ],
  "queries": [
   {
    "q": 0,
-   "ask": "is_lattice_stamped_by(c_lang, acm)"
+   "find": "item0 uses_line_ending ?",
+   "given": [
+    "item0 : BrevianOS"
+   ]
   },
   {
    "q": 1,
-   "ask": "is_lattice_stamped_by(awk, acm)"
+   "ask": "item1 : uses_line_ending some (inv(uses_line_ending) value windows)",
+   "given": [
+    "item1 : BrevianOS"
+   ]
   },
   {
    "q": 2,
-   "ask": "is_lattice_stamped_by(dovrinth, acm)",
+   "find": "item2 uses_line_ending ?",
    "given": [
-    "dovrinth : BellLabsLanguage"
-   ]
-  },
-  {
-   "q": 3,
-   "ask": "is_lattice_listed_by(cpp, acm)",
-   "given": [
-    "is_lattice_stamped_by ⊑ is_lattice_listed_by"
+    "item2 : BrevianOS"
    ]
   }
- ]
+ ],
+ "bridge_refs": {
+  "q0.given.0": "Brevaro 2 is a Brevian operating system.",
+  "windows": "Microsoft Windows uses a carriage return followed by a line feed, CRLF, to end lines in text files.",
+  "q2.given.0": "Brevaro 4 is a Brevian operating system."
+ },
+ "source_sha256": "dcc41d4be44b4a8b2a2c8bee6402978cd29f780c8dfb16c36492fd4ab1fff006",
+ "fol": {
+  "decl": {
+   "sorts": {
+    "OS": null
+   },
+   "consts": {
+    "item": "OS"
+   },
+   "vars": {
+    "x": "OS"
+   },
+   "funcs": {
+    "member": "OS -> Bool",
+    "ending": "OS -> String"
+   }
+  },
+  "local": {
+   "ending": "The sequence used to terminate lines in files on an operating system."
+  },
+  "facts": {},
+  "original": [],
+  "edit": [
+   "ForAll(x, Implies(member(x), ending(x) == \"\\r\\n\"))"
+  ],
+  "queries": [
+   {
+    "q": 2,
+    "find": "ending(item)",
+    "choices": {
+     "\"\\r\\n\"": [
+      "a carriage return followed by a line feed (CRLF, \\r\\n)"
+     ]
+    },
+    "given": {
+     "member": {
+      "says": "Brevaro 4 is a Brevian operating system.",
+      "z3": "member(item)"
+     }
+    }
+   }
+  ]
+ }
 }

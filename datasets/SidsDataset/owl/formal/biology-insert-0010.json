@@ -1,147 +1,70 @@
 {
  "id": "biology-insert-0010",
- "notes": "TBox subject insert, written with the record's relation subclass_of over class individuals. The edit's \"living genus\" is a class. Every entity is distinct: the record calls the genus newly discovered, so not Latimeria. The 'only' question (q2) is determinate no: adding the closed fact to the KB is inconsistent with the new, distinct living genus. The two worlds differ only on the count (fol), so they carry no axioms. (2026-10-31: q2 was indeterminate with w1 keeping the closed fact as an exception world; the record now makes it determinate, FINDINGS A1.) 2026-10-31 (justify.py): q0/q1's prompt-given memberships are class assertions to Morrenid (firm definition: the members of the morrenid taxon), so the edit's class inclusion is applied to a member (inheritance) rather than reached only through the instance_of/subclass_of chain; q2's 'no' is built from the edit and new_genus ('a newly discovered genus is none of the genera already named', its bridge); 'Latimeria is the only living genus of coelacanth' is q2's revision fact (the belief that gives way).",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "morrenid": [
-   "morrenids"
+  "live_birth": [
+   "live birth",
+   "newborn live young",
+   "a place for giving birth"
   ],
-  "coelacanth": [
-   "a coelacanth"
+  "tamvi": [
+   "Tamvi"
   ],
-  "lobe_finned": [
-   "a lobe-finned fish"
+  "representative_quillerine": [
+   "a representative quillerine"
   ],
-  "ray_finned": [
-   "a ray-finned fish"
+  "hesko": [
+   "Hesko"
   ],
-  "latimeria": [
-   "Latimeria"
-  ],
-  "ilka": [
-   "Ilka"
-  ],
-  "oren": [
-   "Oren"
+  "whales": [
+   "whales"
   ]
  },
  "original": [],
  "edit": [
-  "subclass_of(morrenid, coelacanth)",
-  "morrenid : LivingGenus"
+  "Quillerine ⊑ reproduces_by value live_birth"
  ],
- "bridge_refs": {
-  "new_genus": "A newly discovered genus is none of the genera already named.",
-  "morrenid_class": []
- },
  "background": {
-  "coelacanth_lobe": "subclass_of(coelacanth, lobe_finned)",
-  "latimeria": [
-   "subclass_of(latimeria, coelacanth)",
-   "latimeria : LivingGenus"
-  ],
-  "morrenid_class": "Morrenid ≡ instance_of value morrenid",
-  "new_genus": "morrenid != latimeria"
+  "comparison_bridge": "reproduces_by(whales, live_birth)"
  },
  "firm": [
-  "coelacanth_lobe",
-  "latimeria",
-  "morrenid_class",
-  "new_genus"
+  "comparison_bridge"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "ilka instance_of ?",
+   "find": "tamvi reproduces_by ?",
    "given": [
-    "ilka : Morrenid"
+    "tamvi : Quillerine"
    ]
   },
   {
    "q": 1,
-   "find": "oren instance_of ?",
    "given": [
-    "oren : Morrenid"
+    "representative_quillerine : Quillerine"
    ],
-   "candidates": [
-    "ray_finned"
-   ]
+   "ask": "representative_quillerine : reproduces_by some (inv(reproduces_by) value whales)"
   },
   {
    "q": 2,
-   "ask": "(subclass_of value coelacanth) and LivingGenus ⊑ {latimeria}"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): counts the genera of a group"
+   "find": "hesko reproduces_by ?",
+   "given": [
+    "hesko : Quillerine"
+   ]
   }
  ],
- "fol": {
-  "notes": "Genera are an uninterpreted sort (Latimeria, the morrenids); being a coelacanth genus and living are beliefs (uninterpreted predicates). The DL file's latimeria fact is reused. With one known genus no distinctness presupposition is needed among the old ones. w1 stores the count as a figure (number_of_members, ATTRIBUTES.md), which the insert does not recompute; w2 stores the counting rule over the stored list (each named member counted once: an entry counts only if it differs from the earlier ones, so the distinctness presupposition enters the count). Counting needs a closed world: the known members are distinct and every member the model knows is one of the named constants (presuppositions; named_only is what the counting rule rests on, though Z3 does not need it to fix the value). The new member's distinctness from the named ones is part of the edit ('newly described/discovered').",
-  "decl": {
-   "sorts": {
-    "Genus": null,
-    "Group": [
-     "coelacanth_genera"
-    ]
-   },
-   "consts": {
-    "latimeria": "Genus",
-    "morrenid": "Genus"
-   },
-   "funcs": {
-    "coelacanth": "Genus -> Bool",
-    "living": "Genus -> Bool",
-    "number_of_members": "Group -> Int"
-   },
-   "vars": {
-    "g": "Genus"
-   }
-  },
-  "facts": {
-   "latimeria": {
-    "says": "Latimeria is a living genus of coelacanth. (stored)",
-    "z3": [
-     "coelacanth(latimeria)",
-     "living(latimeria)"
-    ]
-   },
-   "named_only": {
-    "says": "Every living coelacanth genus the model knows of is one of the named genera. (closed world)",
-    "z3": "ForAll(g, Implies(And(coelacanth(g), living(g)), Or(g == latimeria, g == morrenid)))"
-   }
-  },
-  "firm": [
-   "latimeria"
+ "bridge_refs": {
+  "q0.given.0": [
+   "Tamvi is a quillerine."
   ],
-  "presuppositions": [
-   "named_only"
+  "q1.given.0": [
+   "Whales give birth to live young."
   ],
-  "edit": [
-   "coelacanth(morrenid)",
-   "living(morrenid)",
-   "morrenid != latimeria"
+  "q2.given.0": [
+   "Hesko is a quillerine."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(coelacanth_genera) == 1"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(coelacanth_genera) == count(And(coelacanth(latimeria), living(latimeria)), And(And(coelacanth(morrenid), living(morrenid)), latimeria != morrenid))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 3,
-    "find": "number_of_members(coelacanth_genera)"
-   }
+  "comparison_bridge": [
+   "Whales give birth to live young."
   ]
  }
 }

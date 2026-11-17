@@ -1,87 +1,95 @@
 {
  "id": "people-replace-0013",
- "notes": "Stored edit, four background-belief worlds: who opposed the marriage and whom Haydn addressed, each stored by name or as 'his father' (a rule over has_father). q1's 'no' before the edit uses the definitional rule 'a man who is one's parent is one's father' with C. P. E. Bach a man, so being his child would make him Mozart's father (has_father is functional). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "mozart": [
+  "wolfgang_amadeus_mozart": [
    "Wolfgang Amadeus Mozart"
   ],
-  "leopold": [
+  "leopold_mozart": [
    "Leopold Mozart"
   ],
-  "cpe": [
-   "Carl Philipp Emanuel Bach",
-   "C. P. E. Bach"
+  "carl_philipp_emanuel_bach": [
+   "Carl Philipp Emanuel Bach"
   ],
-  "jsb": [
+  "johann_sebastian_bach": [
    "Johann Sebastian Bach"
   ],
-  "johann_georg": [
-   "Johann Georg Mozart"
+  "alias_q1": null,
+  "frederick_great": [
+   "Frederick the Great"
   ],
-  "haydn": [
-   "Joseph Haydn"
+  "maria_anna_nannerl_mozart": [
+   "Maria Anna 'Nannerl' Mozart"
   ]
  },
  "original": [
-  "has_father(mozart, leopold)"
+  "has_father(wolfgang_amadeus_mozart, leopold_mozart)"
  ],
  "edit": [
-  "has_father(mozart, cpe)"
+  "has_father(wolfgang_amadeus_mozart, carl_philipp_emanuel_bach)"
  ],
  "background": {
-  "jsb_cpe": "has_father(cpe, jsb)",
-  "jg_leopold": "has_father(leopold, johann_georg)",
-  "male_parent": "child_of(?x, ?y), Male(?y) -> has_father(?x, ?y)",
-  "cpe_male": "cpe : Male"
+  "bach_father": "has_father(carl_philipp_emanuel_bach, johann_sebastian_bach)",
+  "leopold_ancestors": "not ancestor_of(johann_sebastian_bach, leopold_mozart)",
+  "bind_q1": "alias_q1 = wolfgang_amadeus_mozart",
+  "new_bridge_2": "court_musician_to(carl_philipp_emanuel_bach, frederick_great)",
+  "old_bridge_2": "not court_musician_to(leopold_mozart, frederick_great)",
+  "comparison_4": "has_father(maria_anna_nannerl_mozart, leopold_mozart)"
  },
  "firm": [
-  "jsb_cpe",
-  "jg_leopold",
-  "male_parent",
-  "cpe_male"
+  "bach_father",
+  "leopold_ancestors",
+  "bind_q1",
+  "new_bridge_2",
+  "old_bridge_2",
+  "comparison_4"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "ask": "ancestor_of(johann_sebastian_bach, wolfgang_amadeus_mozart)"
+  },
+  {
+   "q": 1,
+   "ask": "child_of(alias_q1, carl_philipp_emanuel_bach)"
+  },
+  {
+   "q": 2,
+   "ask": "wolfgang_amadeus_mozart : has_father some (court_musician_to value frederick_great)"
+  },
+  {
+   "q": 3,
+   "find": "wolfgang_amadeus_mozart marriage_opposed_by ?"
+  },
+  {
+   "q": 4,
+   "ask": "wolfgang_amadeus_mozart : has_father some (inv(has_father) value maria_anna_nannerl_mozart)"
+  }
  ],
  "worlds": {
   "w1": {
    "stores": [
-    "marriage_opposed_by(mozart, leopold)",
-    "praised_mozart_to(haydn, leopold)"
+    "marriage_opposed_by(wolfgang_amadeus_mozart, leopold_mozart)"
    ]
   },
   "w2": {
    "stores": [
-    "has_father(mozart, ?f) -> marriage_opposed_by(mozart, ?f)",
-    "has_father(mozart, ?f) -> praised_mozart_to(haydn, ?f)"
-   ]
-  },
-  "w3": {
-   "stores": [
-    "has_father(mozart, ?f) -> marriage_opposed_by(mozart, ?f)",
-    "praised_mozart_to(haydn, leopold)"
-   ]
-  },
-  "w4": {
-   "stores": [
-    "marriage_opposed_by(mozart, leopold)",
-    "has_father(mozart, ?f) -> praised_mozart_to(haydn, ?f)"
+    "has_father(wolfgang_amadeus_mozart, ?x) -> marriage_opposed_by(wolfgang_amadeus_mozart, ?x)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "mozart has_paternal_grandfather ?"
-  },
-  {
-   "q": 1,
-   "ask": "child_of(mozart, cpe)"
-  },
-  {
-   "q": 2,
-   "find": "mozart marriage_opposed_by ?"
-  },
-  {
-   "q": 3,
-   "find": "haydn praised_mozart_to ?"
-  }
- ]
+ "bridge_refs": {
+  "bach_father": [
+   "Johann Sebastian Bach was the father of Carl Philipp Emanuel Bach."
+  ],
+  "bind_q1": [
+   "Wolfgang Amadeus Mozart composed The Magic Flute."
+  ],
+  "new_bridge_2": [
+   "Carl Philipp Emanuel Bach worked at the court of Frederick the Great."
+  ],
+  "comparison_4": [
+   "Maria Anna 'Nannerl' Mozart's father was Leopold Mozart."
+  ]
+ }
 }

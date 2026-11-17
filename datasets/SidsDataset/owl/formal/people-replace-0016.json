@@ -1,81 +1,129 @@
 {
  "id": "people-replace-0016",
- "notes": "Derived edit: the premises entail the original through the catalogued chain has_father o has_father ⊑ has_paternal_grandfather. The rule premise is definitional, so it is also read backward as the firm rule pgf_def (a person's paternal grandfather is the father of their father); the worlds then add no answer: w1 only gives up the father's father (the rule gives the new one), w2 gives up the child's father and adds an unnamed other father (other_father, a placeholder so the rule can fire), whose father the rule then makes the new grandfather. q1's 'no' before the edit rests on the record's bridge 'Stella McCartney's maternal grandfather was Lee Eastman.' (maternal_gf) and on what a grandfather is: a man is a grandparent only as the father's father or the mother's father, with one mother (grandfather_def, definitional).",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "stella": [
-   "Stella McCartney"
+  "queen_elizabeth_ii": [
+   "Queen Elizabeth II"
   ],
-  "paul": [
-   "Paul McCartney"
+  "king_george_v": [
+   "King George V"
   ],
-  "jim": [
-   "Jim McCartney"
+  "king_edward_vii": [
+   "King Edward VII"
   ],
-  "guinness": [
-   "Alec Guinness"
+  "king_george_vi": [
+   "King George VI"
   ],
-  "lee_eastman": [
-   "Lee Eastman"
+  "unnamed_son_of_king_edward_vii": [
+   "an unnamed son of King Edward VII"
   ],
-  "other_father": null
- },
- "original": [
-  "has_paternal_grandfather(stella, jim)"
- ],
- "edit": [
-  "has_paternal_grandfather(stella, guinness)"
- ],
- "premises": [
-  "father_child",
-  "gf_father"
- ],
- "background": {
-  "father_child": "has_father(stella, paul)",
-  "gf_father": "has_father(paul, jim)",
-  "pgf_def": "has_paternal_grandfather(?c, ?g), has_father(?c, ?f) -> has_father(?f, ?g)",
-  "maternal_gf": "lee_eastman : father_of some (mother_of value stella)",
-  "grandfather_def": [
-   "Man and grandparent_of value stella ⊑ (paternal_grandfather_of value stella) or (father_of some (mother_of value stella))",
-   "stella : inv(mother_of) max 1 Thing",
-   "guinness : Man"
+  "alias_q0": null,
+  "e_1936": [
+   "1936"
+  ],
+  "e_1910": [
+   "1910"
+  ],
+  "queen_mary_mary_of_teck": [
+   "Queen Mary (Mary of Teck)"
+  ],
+  "queen_alexandra_alexandra_of_denmark": [
+   "Queen Alexandra (Alexandra of Denmark)"
   ]
  },
+ "original": [
+  "has_paternal_grandfather(queen_elizabeth_ii, king_george_v)"
+ ],
+ "edit": [
+  "has_paternal_grandfather(queen_elizabeth_ii, king_edward_vii)"
+ ],
+ "background": {
+  "father": "has_father(queen_elizabeth_ii, king_george_vi)",
+  "fathers_father": "has_father(king_george_vi, king_george_v)",
+  "grandfather_rule": "has_father(?p, ?f), has_father(?f, ?g) -> has_paternal_grandfather(?p, ?g)",
+  "bind_q0": "alias_q0 = queen_elizabeth_ii",
+  "old_bridge_1": "died_in_year(king_george_v, e_1936)",
+  "new_bridge_1": "died_in_year(king_edward_vii, e_1910)",
+  "new_FirstWindsorMonarch_2": "king_edward_vii : not FirstWindsorMonarch",
+  "old_FirstWindsorMonarch_2": "king_george_v : FirstWindsorMonarch",
+  "grandfather_class_projection": [
+   "NonFirstWindsorMonarch ≡ not FirstWindsorMonarch",
+   "has_paternal_grandfather(?p, ?g), FirstWindsorMonarch(?g) -> HasGrandfatherFirstWindsorMonarch(?p)",
+   "has_paternal_grandfather(?p, ?g), NonFirstWindsorMonarch(?g) -> NoGrandfatherFirstWindsorMonarch(?p)",
+   "NoGrandfatherFirstWindsorMonarch disjoint HasGrandfatherFirstWindsorMonarch"
+  ],
+  "old_bridge_4": "spouse_of(king_george_v, queen_mary_mary_of_teck)",
+  "new_bridge_4": "spouse_of(king_edward_vii, queen_alexandra_alexandra_of_denmark)"
+ },
  "firm": [
-  "pgf_def",
-  "maternal_gf",
-  "grandfather_def"
+  "grandfather_rule",
+  "bind_q0",
+  "old_bridge_1",
+  "new_bridge_1",
+  "new_FirstWindsorMonarch_2",
+  "old_FirstWindsorMonarch_2",
+  "grandfather_class_projection",
+  "old_bridge_4",
+  "new_bridge_4"
+ ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "alias_q0 has_paternal_grandfather ?"
+  },
+  {
+   "q": 1,
+   "find": "queen_elizabeth_ii has_paternal_grandfather/died_in_year ?"
+  },
+  {
+   "q": 2,
+   "ask": "queen_elizabeth_ii : HasGrandfatherFirstWindsorMonarch"
+  },
+  {
+   "q": 3,
+   "find": "king_george_vi has_father ?"
+  },
+  {
+   "q": 4,
+   "find": "queen_elizabeth_ii has_paternal_grandfather/spouse_of ?"
+  }
  ],
  "worlds": {
   "w1": {
    "gives_up": [
-    "gf_father"
+    "father"
+   ],
+   "adds": [
+    "has_father(queen_elizabeth_ii, unnamed_son_of_king_edward_vii)",
+    "has_father(unnamed_son_of_king_edward_vii, king_edward_vii)"
    ]
   },
   "w2": {
    "gives_up": [
-    "father_child"
+    "fathers_father"
    ],
    "adds": [
-    "has_father(stella, other_father)"
+    "has_father(king_george_vi, king_edward_vii)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "find": "stella : has_father some (has_father value ?)"
-  },
-  {
-   "q": 1,
-   "ask": "grandchild_of(stella, guinness)"
-  },
-  {
-   "q": 2,
-   "find": "paul has_father ?"
-  },
-  {
-   "q": 3,
-   "ask": "has_father(stella, paul)"
-  }
- ]
+ "premises": [
+  "father",
+  "fathers_father",
+  "grandfather_rule"
+ ],
+ "bridge_refs": {
+  "bind_q0": [
+   "Queen Elizabeth II was the mother of King Charles III."
+  ],
+  "new_bridge_1": [
+   "King Edward VII died in 1910."
+  ],
+  "new_FirstWindsorMonarch_2": [
+   "King Edward VII belonged to the House of Saxe-Coburg and Gotha."
+  ],
+  "new_bridge_4": [
+   "King Edward VII was the husband of Queen Alexandra."
+  ]
+ }
 }

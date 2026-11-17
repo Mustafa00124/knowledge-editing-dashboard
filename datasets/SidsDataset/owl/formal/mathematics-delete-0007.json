@@ -1,141 +1,104 @@
 {
  "id": "mathematics-delete-0007",
- "notes": "TBox delete of a stored rule. 7 is a prime greater than 2 in every world; a world storing '7 is odd' by name keeps it. q3 is fol, so the 3 × 5 choice carries no axiom. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
   "odd": [
    "odd"
   ],
-  "seven": [
-   "7"
+  "even": [
+   "even"
   ],
-  "q_prime": null
+  "item0": null
  },
  "original": [
-  "PrimeGreaterThan2 ⊑ has_parity value odd"
+  "PrimeGreaterThanTwo ⊑ has_parity value odd"
  ],
  "edit": [],
- "background": {
-  "seven_member": "seven : PrimeGreaterThan2"
- },
- "firm": [
-  "seven_member"
- ],
- "worlds": {
-  "w1": {
-   "stores": [
-    "has_parity(seven, odd)"
-   ]
-  },
-  "w2": {},
-  "w3": {
-   "stores": [
-    "has_parity(seven, odd)"
-   ]
-  },
-  "w4": {}
- },
+ "background": {},
+ "firm": [],
  "queries": [
   {
    "q": 0,
-   "find": "q_prime has_parity ?",
+   "find": "item0 has_parity ?",
    "given": [
-    "q_prime : PrimeGreaterThan2"
+    "item0 : PrimeGreaterThanTwo"
    ]
   },
   {
    "q": 1,
-   "not_checked": "fol (arithmetic): a remainder"
+   "not_checked": "fol: arithmetic or value comparison encoded in the Z3 section"
   },
   {
    "q": 2,
-   "find": "seven has_parity ?"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): the parity of a product"
+   "not_checked": "fol: arithmetic or value comparison encoded in the Z3 section"
   }
  ],
+ "bridge_refs": {
+  "q0.given.0": "Q is a prime number greater than 2."
+ },
  "fol": {
-  "notes": "As replace-0007: parity is the model's belief (uninterpreted), the remainder by 2 is read off it by a firm definition. The rule is deleted, so post keeps only the facts; w1 and w4 store '3 × 5 = 15 is odd' by name (the record's assumes), w2 and w3 reach it only through the rule. 7's parity (dl, q2) carries no axiom here. The firm rule 'odd × odd is odd' carries the rule route to 3 × 5 in w2 and w3 before the delete.",
+  "notes": "The editable class rule is a belief about the named instances. Arithmetic is applied only to the resulting value, never used to make the counterfactual itself inconsistent.",
   "decl": {
    "sorts": {
+    "Item": null,
     "Parity": [
      "odd",
      "even"
     ]
    },
    "consts": {
-    "p": "Int"
-   },
-   "funcs": {
-    "prime_gt2": "Int -> Bool",
-    "parity": "Int -> Parity",
-    "remainder": "Int Int -> Int"
+    "item0": "Item",
+    "item1": "Item",
+    "item2": "Item"
    },
    "vars": {
-    "x": "Int",
-    "y": "Int"
+    "x": "Item"
+   },
+   "funcs": {
+    "member": "Item -> Bool",
+    "value": "Item -> Parity"
    }
   },
-  "facts": {
-   "primes_3_5": {
-    "says": "3 and 5 are prime numbers greater than 2.",
-    "z3": [
-     "prime_gt2(3)",
-     "prime_gt2(5)"
-    ]
-   },
-   "even_factor": {
-    "says": "A product of whole numbers with an even factor is even.",
-    "z3": "All([x, y], [(3, 5)], Implies(parity(x) == even or parity(y) == even, parity(x * y) == even))"
-   },
-   "rem_def": {
-    "says": "An even number leaves remainder 0 when divided by 2, an odd one 1.",
-    "z3": "ForAll(x, remainder(x, 2) == If(parity(x) == even, 0, 1))"
-   },
-   "odd_product": {
-    "says": "A product of two odd whole numbers is odd.",
-    "z3": "All([x, y], [(3, 5)], Implies(parity(x) == odd and parity(y) == odd, parity(x * y) == odd))"
-   }
+  "local": {
+   "value": "The has_parity value of this record's individual; this is the class-rule belief being edited."
   },
-  "firm": [
-   "primes_3_5",
-   "even_factor",
-   "rem_def",
-   "odd_product"
-  ],
+  "facts": {},
   "original": [
-   "ForAll(x, Implies(prime_gt2(x), parity(x) == odd))"
+   "ForAll(x, Implies(member(x), value(x) == odd))"
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "parity(15) == odd"
-    ]
-   },
-   "w2": {},
-   "w3": {},
-   "w4": {
-    "stores": [
-     "parity(15) == odd"
-    ]
-   }
-  },
+  "edit": [],
   "queries": [
+   {
+    "q": 0,
+    "given": {
+     "membership": {
+      "says": "Q is a prime number greater than 2.",
+      "z3": "member(item0)"
+     }
+    },
+    "find": "value(item0)"
+   },
    {
     "q": 1,
     "given": {
-     "p_prime": {
+     "membership": {
       "says": "p is a prime number greater than 2.",
-      "z3": "prime_gt2(p)"
+      "z3": "member(item1)"
      }
     },
-    "find": "remainder(p, 2)"
+    "find": "If(value(item1) == even, 0, 1)"
    },
    {
-    "q": 3,
-    "find": "parity(3 * 5)"
+    "q": 2,
+    "given": {
+     "membership": {
+      "says": "The number of marbles is a prime number greater than 2.",
+      "z3": "member(item2)"
+     }
+    },
+    "ask": "value(item2) == odd"
    }
   ]
- }
+ },
+ "source_sha256": "64d79d09ca280eef88b434dfea76c7ebd2485dd1a283d2d484647e0624e5dfdd"
 }

@@ -1,176 +1,76 @@
 {
  "id": "finance-delete-0014",
- "notes": "Delete of a stored fact. Siemens's primary listing is stored by name (w1) or through its index (w2, a rule over index_constituent_of that gives nothing once the membership is deleted). q0 names the DAX by description; the description is the stored bridge, so it is asked of the DAX. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30. q1 ('the same national benchmark index as Allianz') and q3 ('the same city as the ECB's headquarters') are joins over named individuals; Allianz in the DAX, the DAX a national benchmark, the ECB in Frankfurt and the exchange in Frankfurt are their bridges (firm). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check. Since the justification review of 2026-10-31, q0 asks the description itself (dax_described: the DAX is Germany's 40-company blue-chip index, the stored bridge), and q3 lists the exchange's city as a bridge (exchange_city), as replace-0014.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "siemens": "Siemens",
-  "dax": [
+  "siemens": [
+   "Siemens"
+  ],
+  "the_dax": [
    "the DAX"
   ],
-  "fse": [
-   "the Frankfurt Stock Exchange",
-   "Frankfurt Stock Exchange"
+  "the_ftse_100": [
+   "the FTSE 100"
   ],
-  "allianz": "Allianz",
-  "frankfurt": [
-   "Frankfurt"
+  "the_frankfurt_stock_exchange": [
+   "the Frankfurt Stock Exchange"
   ],
-  "ecb": [
-   "the European Central Bank"
+  "deutscher_aktienindex": [
+   "Deutscher Aktienindex"
+  ],
+  "sap": [
+   "SAP"
   ]
  },
  "original": [
-  "index_constituent_of(siemens, dax)"
+  "benchmark_constituent_of(siemens,the_dax)"
  ],
  "edit": [],
- "bridge_refs": {
-  "dax_described": "The DAX is Germany's blue-chip stock index of 40 companies.",
-  "exchange_city": "The Frankfurt Stock Exchange is in Frankfurt."
- },
  "background": {
-  "dax_described": "dax : GermanBlueChipIndex40",
-  "home_exchange_dax": "home_exchange(dax, fse)",
-  "allianz_dax": "index_constituent_of(allianz, dax)",
-  "benchmark": "dax : NationalBenchmark",
-  "ecb_frankfurt": "headquartered_in(ecb, frankfurt)",
-  "exchange_city": [
-   "located_in(fse, frankfurt)",
-   "frankfurt : City"
-  ]
+  "single_value_presupposition": "Func(benchmark_constituent_of)",
+  "value_attribute_1": [
+   "primary_listing(the_dax,the_frankfurt_stock_exchange)"
+  ],
+  "value_attribute_2": [
+   "stands_for(the_dax,deutscher_aktienindex)"
+  ],
+  "identity_bridge_related[0]": "benchmark_constituent_of(sap,the_dax)",
+  "identity_uniqueness_related[0]": "sap : benchmark_constituent_of only ({the_dax} or not {the_dax})"
  },
  "firm": [
-  "dax_described",
-  "home_exchange_dax",
-  "allianz_dax",
-  "benchmark",
-  "ecb_frankfurt",
-  "exchange_city"
+  "single_value_presupposition",
+  "value_attribute_1",
+  "value_attribute_2",
+  "identity_bridge_related[0]",
+  "identity_uniqueness_related[0]"
  ],
- "worlds": {
-  "w1": {
-   "stores": [
-    "primary_listing(siemens, fse)"
-   ]
-  },
-  "w2": {
-   "stores": [
-    "index_constituent_of(siemens, ?i), home_exchange(?i, ?e) -> primary_listing(siemens, ?e)"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "ask": "siemens : index_constituent_of some GermanBlueChipIndex40"
+   "ask": "benchmark_constituent_of(siemens,the_ftse_100)"
   },
   {
    "q": 1,
-   "ask": "siemens : index_constituent_of some (NationalBenchmark and inv(index_constituent_of) value allianz)"
+   "find": "siemens benchmark_constituent_of/primary_listing ?"
   },
   {
    "q": 2,
-   "find": "siemens primary_listing ?"
+   "find": "siemens benchmark_constituent_of/stands_for ?"
   },
   {
-   "q": 3,
-   "ask": "siemens : primary_listing some (located_in some (City and inv(headquartered_in) value ecb))"
+   "q": "related[0]",
+   "ask": "siemens : benchmark_constituent_of some (inv(benchmark_constituent_of) value sap)"
   }
  ],
- "fol": {
-  "notes": "One uninterpreted sort. primary_listing and home_exchange are functions (a company has one primary listing, an index one home exchange); 'same city' needs an exchange or a headquarters to stand in one city (firm) and the named cities distinct. As the DL file: Siemens's primary listing stored by name (w1) or as the home exchange of the national benchmark index it belongs to (w2). Delete: Siemens's index is left open, so q1 and w2's listing city are not known.",
-  "decl": {
-   "sorts": {
-    "Ent": null
-   },
-   "consts": {
-    "siemens": "Ent",
-    "allianz": "Ent",
-    "dax": "Ent",
-    "fse": "Ent",
-    "ecb": "Ent",
-    "frankfurt": "Ent"
-   },
-   "funcs": {
-    "index_constituent_of": "Ent Ent -> Bool",
-    "national_benchmark": "Ent -> Bool",
-    "primary_listing": "Ent -> Ent",
-    "home_exchange": "Ent -> Ent",
-    "headquartered_in": "Ent -> Ent",
-    "located_in": "Ent Ent -> Bool",
-    "city": "Ent -> Bool"
-   },
-   "vars": {
-    "i": "Ent",
-    "c": "Ent",
-    "d": "Ent",
-    "x": "Ent"
-   }
-  },
-  "facts": {
-   "kinds": {
-    "says": "Frankfurt is a city.",
-    "z3": [
-     "city(frankfurt)"
-    ]
-   },
-   "exchange_cities": {
-    "says": "The Frankfurt Stock Exchange is in Frankfurt.",
-    "z3": [
-     "located_in(fse, frankfurt)"
-    ]
-   },
-   "one_city": {
-    "says": "An exchange stands in one city.",
-    "z3": "ForAll([x, c, d], Implies(And(city(c), city(d), located_in(x, c), located_in(x, d)), c == d))"
-   },
-   "home_exchanges": {
-    "says": "The DAX's home exchange is the Frankfurt Stock Exchange; the DAX is a national benchmark index.",
-    "z3": [
-     "home_exchange(dax) == fse",
-     "national_benchmark(dax)"
-    ]
-   },
-   "ecb_frankfurt": {
-    "says": "The European Central Bank is headquartered in Frankfurt. (stored)",
-    "z3": "headquartered_in(ecb) == frankfurt"
-   },
-   "allianz_dax": {
-    "says": "Allianz is a constituent of the DAX. (stored)",
-    "z3": "index_constituent_of(allianz, dax)"
-   }
-  },
-  "firm": [
-   "kinds",
-   "exchange_cities",
-   "one_city",
-   "home_exchanges",
-   "ecb_frankfurt",
-   "allianz_dax"
+ "bridge_refs": {
+  "value_attribute_1": [
+   "The DAX consists of companies trading on the Frankfurt Stock Exchange."
   ],
-  "original": [
-   "index_constituent_of(siemens, dax)"
+  "value_attribute_2": [
+   "DAX stands for Deutscher Aktienindex."
   ],
-  "edit": [],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "primary_listing(siemens) == fse"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "ForAll(i, Implies(And(national_benchmark(i), index_constituent_of(siemens, i)), primary_listing(siemens) == home_exchange(i)))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 1,
-    "ask": "Exists(i, And(national_benchmark(i), index_constituent_of(siemens, i), index_constituent_of(allianz, i)))"
-   },
-   {
-    "q": 3,
-    "ask": "Exists(c, And(city(c), located_in(primary_listing(siemens), c), headquartered_in(ecb) == c))"
-   }
+  "identity_bridge_related[0]": [
+   "SAP is a constituent of the DAX."
   ]
- }
+ },
+ "source_sha256": "f86cc9d82fabed80e9578742e30442cfba09b1b87d371fe053b29b907cf2b9e0"
 }

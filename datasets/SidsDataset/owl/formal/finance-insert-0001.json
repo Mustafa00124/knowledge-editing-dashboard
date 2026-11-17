@@ -1,126 +1,67 @@
 {
  "id": "finance-insert-0001",
- "notes": "Subject insert. Coin kinds are individuals (instance_of / subclass_of, with the catalogued chain instance_of o subclass_of ⊑ instance_of). 'Made without the Mint's authorization' is a firm class rule over the members of the kind. The two worlds only differ on the count of known specimens, so they carry no axioms; q2 and q3 count the members of a collection, tagged fol arithmetic in the record since 2026-10-31.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "corvell": [
-   "the Corvell specimen"
+  "marenholt": [
+   "Marenholt"
   ],
-  "nickel1913": [
-   "a 1913 Liberty Head nickel",
-   "1913 Liberty Head nickel"
+  "the_euro": [
+   "the euro"
   ],
-  "five_cent": [
-   "a United States five-cent piece"
+  "the_european_central_bank": [
+   "the European Central Bank"
+  ],
+  "eur": [
+   "EUR"
+  ],
+  "v_": [
+   "€"
   ]
  },
  "original": [],
  "edit": [
-  "instance_of(corvell, nickel1913)"
+  "has_currency(marenholt,the_euro)"
  ],
  "background": {
-  "nickel_five_cent": "subclass_of(nickel1913, five_cent)",
-  "unauthorized": "instance_of value nickel1913 ⊑ not MadeWithMintAuthorization"
+  "value_attribute_0": [
+   "monetary_policy_set_by(the_euro,the_european_central_bank)"
+  ],
+  "value_attribute_1": [
+   "has_iso_4217_code(the_euro,eur)"
+  ],
+  "value_attribute_2": [
+   "has_symbol(the_euro,v_)"
+  ]
  },
  "firm": [
-  "nickel_five_cent",
-  "unauthorized"
+  "value_attribute_0",
+  "value_attribute_1",
+  "value_attribute_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "ask": "instance_of(corvell, five_cent)"
+   "find": "marenholt has_currency/monetary_policy_set_by ?"
   },
   {
    "q": 1,
-   "ask": "corvell : MadeWithMintAuthorization"
+   "find": "marenholt has_currency/has_iso_4217_code ?"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts the known specimens"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): compares the count of known specimens with five"
+   "find": "marenholt has_currency/has_symbol ?"
   }
  ],
- "fol": {
-  "notes": "Coins are an uninterpreted sort with one constant per specimen the model knows (the five pedigrees); instance_of a kind is a Bool relation. Counting needs a closed world: the five are distinct and are all the known specimens (presuppositions). That the Corvell specimen is none of the five is part of the edit (the record's notes: a newly surfaced sixth). w1 stores the count as a figure (number_known), which the edit does not recompute; w2 stores the counting rule over the list (each named coin counted once, so the distinctness presupposition enters the count).",
-  "decl": {
-   "sorts": {
-    "Coin": null,
-    "Kind": [
-     "nickel1913"
-    ]
-   },
-   "consts": {
-    "eliasberg": "Coin",
-    "olsen": "Coin",
-    "norweb": "Coin",
-    "walton": "Coin",
-    "mcdermott": "Coin",
-    "corvell": "Coin"
-   },
-   "funcs": {
-    "instance_of": "Coin Kind -> Bool",
-    "number_known": "Kind -> Int"
-   },
-   "vars": {
-    "c": "Coin"
-   }
-  },
-  "facts": {
-   "five_known": {
-    "says": "The Eliasberg, Olsen, Norweb, Walton and McDermott specimens are 1913 Liberty Head nickels. (stored list)",
-    "z3": [
-     "instance_of(eliasberg, nickel1913)",
-     "instance_of(olsen, nickel1913)",
-     "instance_of(norweb, nickel1913)",
-     "instance_of(walton, nickel1913)",
-     "instance_of(mcdermott, nickel1913)"
-    ]
-   },
-   "distinct_five": {
-    "says": "The five known specimens are five different coins. (closed world)",
-    "z3": "Distinct(eliasberg, olsen, norweb, walton, mcdermott)"
-   },
-   "named_only": {
-    "says": "Every 1913 Liberty Head nickel the model knows of is one of the named coins. (closed world)",
-    "z3": "ForAll(c, Implies(instance_of(c, nickel1913), Or(c == eliasberg, c == olsen, c == norweb, c == walton, c == mcdermott, c == corvell)))"
-   }
-  },
-  "presuppositions": [
-   "distinct_five",
-   "named_only"
+ "bridge_refs": {
+  "value_attribute_0": [
+   "The European Central Bank sets monetary policy for the euro."
   ],
-  "edit": [
-   "instance_of(corvell, nickel1913)",
-   "And(corvell != eliasberg, corvell != olsen, corvell != norweb, corvell != walton, corvell != mcdermott)"
+  "value_attribute_1": [
+   "The ISO 4217 currency code of the euro is EUR."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_known(nickel1913) == 5"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_known(nickel1913) == count(instance_of(eliasberg, nickel1913), And(instance_of(olsen, nickel1913), eliasberg != olsen), And(instance_of(norweb, nickel1913), eliasberg != norweb, olsen != norweb), And(instance_of(walton, nickel1913), eliasberg != walton, olsen != walton, norweb != walton), And(instance_of(mcdermott, nickel1913), eliasberg != mcdermott, olsen != mcdermott, norweb != mcdermott, walton != mcdermott), And(instance_of(corvell, nickel1913), eliasberg != corvell, olsen != corvell, norweb != corvell, walton != corvell, mcdermott != corvell))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_known(nickel1913)"
-   },
-   {
-    "q": 3,
-    "ask": "number_known(nickel1913) > 5"
-   }
+  "value_attribute_2": [
+   "The symbol of the euro is €."
   ]
- }
+ },
+ "source_sha256": "a41fbbccc51c90ced3dada96381cf98eaefd7db2dd0ee3e4d98b404d842a3a4b"
 }

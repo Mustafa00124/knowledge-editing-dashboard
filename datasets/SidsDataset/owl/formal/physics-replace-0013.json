@@ -1,93 +1,136 @@
 {
  "id": "physics-replace-0013",
- "notes": "Stored edit. Particle families are individuals (instance_of; the chain instance_of ∘ subclass_of ⊑ instance_of is a RELATIONS.md tag). The two families exclude each other, mesons are bosons, bosons are not fermions, and mesons are made of quarks: firm class rules, each a bridge of the record since 2026-10-31 (q2/q3, q0, q0, q1). Yukawa's prediction is stored by name (w1: the pion, and only it, as the side fact says the 'mesons' wording is derived) or through the meson family (w2: he predicted the mesons, a rule over instance_of). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "pion": [
-   "the pion"
+  "cern": [
+   "CERN"
   ],
-  "meson": [
-   "a meson",
-   "meson",
-   "mesons"
+  "geneva": [
+   "Geneva"
   ],
-  "lepton": [
-   "a lepton",
-   "lepton",
-   "leptons"
+  "tokyo": [
+   "Tokyo"
   ],
-  "fermion": [
-   "a fermion",
-   "fermion"
+  "switzerland": [
+   "Switzerland"
   ],
-  "boson": [
-   "a boson",
-   "boson"
+  "japan": [
+   "Japan"
   ],
-  "quarks": [
-   "quarks"
-  ],
-  "yukawa": [
-   "Hideki Yukawa"
-  ],
-  "kaon": [
-   "the kaon"
-  ]
+  "lhc": null,
+  "web": null
  },
  "original": [
-  "instance_of(pion, meson)"
+  "located_in(cern, geneva)"
  ],
  "edit": [
-  "instance_of(pion, lepton)"
+  "located_in(cern, tokyo)"
  ],
  "background": {
-  "lepton_fermion": "subclass_of(lepton, fermion)",
-  "meson_boson": "subclass_of(meson, boson)",
-  "families": [
-   "(instance_of value meson) disjoint (instance_of value lepton)",
-   "(instance_of value boson) disjoint (instance_of value fermion)"
+  "geneva_country": "located_in(geneva, switzerland)",
+  "tokyo_country": "located_in(tokyo, japan)",
+  "cities": [
+   "geneva : City",
+   "tokyo : City"
   ],
-  "quark_content": [
-   "instance_of value meson ⊑ made_of value quarks",
-   "instance_of value lepton ⊑ not (made_of value quarks)"
-  ]
+  "countries": [
+   "switzerland : Country",
+   "japan : Country"
+  ],
+  "tokyo_capital": "tokyo : NationalCapital",
+  "geneva_notcapital": "geneva : not NationalCapital",
+  "collider": "located_in(lhc, cern)",
+  "one_city": "cern : located_in max 1 City"
  },
  "firm": [
-  "lepton_fermion",
-  "meson_boson",
-  "families",
-  "quark_content"
+  "geneva_country",
+  "tokyo_country",
+  "cities",
+  "countries",
+  "tokyo_capital",
+  "geneva_notcapital",
+  "collider",
+  "one_city"
  ],
+ "queries": [
+  {
+   "q": 0,
+   "find": "cern located_in/located_in ?"
+  },
+  {
+   "q": 1,
+   "not_checked": "fol: add the city standard-time UTC offset"
+  },
+  {
+   "q": 2,
+   "ask": "cern : located_in some (City and NationalCapital)"
+  },
+  {
+   "q": 3,
+   "find": "web discovery_country ?"
+  },
+  {
+   "q": 4,
+   "find": "lhc located_in ?"
+  }
+ ],
+ "bridge_refs": {
+  "tokyo_country": "Tokyo is in Japan.",
+  "tokyo_capital": "Tokyo is the capital of Japan.",
+  "collider": "The Large Hadron Collider is located at CERN."
+ },
  "worlds": {
   "w1": {
    "stores": [
-    "predicted(yukawa, pion)",
-    "yukawa : predicted only {pion}"
+    "discovery_country(web, switzerland)"
    ]
   },
   "w2": {
    "stores": [
-    "instance_of(?x, meson) -> predicted(yukawa, ?x)",
-    "yukawa : predicted some (instance_of value meson)",
-    "yukawa : predicted only (instance_of value meson)"
+    "located_in(cern, ?c), City(?c), located_in(?c, ?country), Country(?country) -> discovery_country(web, ?country)"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "ask": "instance_of(pion, fermion)"
+ "fol": {
+  "decl": {
+   "sorts": {
+    "City": [
+     "geneva",
+     "tokyo"
+    ]
+   },
+   "consts": {
+    "city": "City"
+   },
+   "funcs": {
+    "offset": "City -> Int"
+   },
+   "vars": {}
   },
-  {
-   "q": 1,
-   "ask": "made_of(pion, quarks)"
+  "local": {
+   "offset": "Standard-time UTC offset in hours."
   },
-  {
-   "q": 2,
-   "ask": "yukawa : predicted some (instance_of value meson)"
+  "facts": {
+   "geneva_offset": "offset(geneva) == 1",
+   "tokyo_offset": "offset(tokyo) == 9"
   },
-  {
-   "q": 3,
-   "ask": "predicted(yukawa, pion)"
-  }
- ]
+  "original": [
+   "city == geneva"
+  ],
+  "edit": [
+   "city == tokyo"
+  ],
+  "worlds": {
+   "w1": {},
+   "w2": {}
+  },
+  "queries": [
+   {
+    "q": 1,
+    "find": "(12 + offset(city)) * 60",
+    "type": "clock"
+   }
+  ]
+ },
+ "source_sha256": "a43ebf3680eb0cb2ffd399088a0aef471072a5ddd6488b8509028d3b5e48d3c5"
 }

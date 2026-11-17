@@ -1,130 +1,57 @@
 {
  "id": "people-insert-0002",
- "notes": "Subject insert. q3 (is the 1889 recording the only one?) is determinate 'no' since 2026-10-31: the Ostravel cylinder is a second, distinct recording (FINDINGS A1); the prompt states the distinctness (given), since the 1889 recording is itself on wax cylinders. w1 now stores only the count (q2, fol), so both worlds are the same in DL and neither is an exception. q3's bridge is the distinctness its prompt states (given); 'the 1889 recording is the only known one' is its revision fact (the belief that gives way; the 'no' never uses it), 2026-10-31.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "ostravel": [
-   "the Ostravel cylinder"
+  "edric_pellowby": [
+   "Edric Pellowby"
   ],
-  "bismarck": [
-   "Otto von Bismarck"
+  "gloucester": [
+   "Gloucester"
   ],
-  "german_empire": [
-   "the German Empire",
-   "German Empire"
+  "river_severn": [
+   "the River Severn"
   ],
-  "iron_chancellor": [
-   "the Iron Chancellor",
-   "Iron Chancellor"
-  ],
-  "edison1889": [
-   "the 1889 Edison phonograph recording"
+  "gloucestershire": [
+   "Gloucestershire"
   ]
  },
  "original": [],
  "edit": [
-  "records_voice_of(ostravel, bismarck)"
+  "born_in_town(edric_pellowby, gloucester)"
  ],
- "bridge_refs": {
-  "q3.given.0": [
-   "The Ostravel cylinder is not the 1889 Edison recording."
-  ]
- },
  "background": {
-  "chancellor": "first_chancellor_of(bismarck, german_empire)",
-  "nickname": "nicknamed(bismarck, iron_chancellor)",
-  "edison": "records_voice_of(edison1889, bismarck)"
+  "new_bridge_0": "on_river(gloucester, river_severn)",
+  "new_HasCathedral_1": "gloucester : HasCathedral",
+  "new_bridge_2": "located_in(gloucester, gloucestershire)"
  },
  "firm": [
-  "chancellor",
-  "nickname",
-  "edison"
+  "new_bridge_0",
+  "new_HasCathedral_1",
+  "new_bridge_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "ostravel : records_voice_of some (first_chancellor_of value ?)"
+   "find": "edric_pellowby born_in_town/on_river ?"
   },
   {
    "q": 1,
-   "find": "ostravel : records_voice_of some (nicknamed value ?)"
+   "ask": "edric_pellowby : born_in_town some HasCathedral"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts known recordings"
-  },
-  {
-   "q": 3,
-   "ask": "records_voice_of value bismarck ⊑ {edison1889}",
-   "given": [
-    "ostravel != edison1889"
-   ]
+   "find": "edric_pellowby born_in_town/located_in ?"
   }
  ],
- "fol": {
-  "notes": "Recordings are an uninterpreted sort (the 1889 Edison recording and the Ostravel cylinder); recording his voice is a belief (uninterpreted predicate). w1 stores the count of known recordings as a figure (number_known, ATTRIBUTES.md), read off and not recomputed; it keeps only the count, not the closed 'only recording' claim, as in the DL file (a w1 keeping that claim beside the insert is not a world). w2 stores the counting rule over the stored list, each recording counted once (it counts only if it differs from the earlier ones). Counting needs a closed world: the two are distinct (q3's prompt says so; q2's does not, so it is a presupposition here) and every recording of his voice is a named one (presuppositions).",
-  "decl": {
-   "sorts": {
-    "Recording": null,
-    "Person": null,
-    "Known": [
-     "bismarck_recordings"
-    ]
-   },
-   "consts": {
-    "edison1889": "Recording",
-    "ostravel": "Recording",
-    "bismarck": "Person"
-   },
-   "funcs": {
-    "records_voice_of": "Recording Person -> Bool",
-    "number_known": "Known -> Int"
-   },
-   "vars": {
-    "r": "Recording"
-   }
-  },
-  "facts": {
-   "edison": {
-    "says": "Bismarck's voice was recorded on an Edison phonograph in 1889. (stored, as a list entry)",
-    "z3": "records_voice_of(edison1889, bismarck)"
-   },
-   "distinct_recordings": {
-    "says": "The Ostravel cylinder is not the 1889 Edison recording. (closed world)",
-    "z3": "ostravel != edison1889"
-   },
-   "named_only": {
-    "says": "Every recording of Bismarck's voice the model knows is one of the named ones. (closed world)",
-    "z3": "ForAll(r, Implies(records_voice_of(r, bismarck), Or(r == edison1889, r == ostravel)))"
-   }
-  },
-  "presuppositions": [
-   "distinct_recordings",
-   "named_only"
+ "bridge_refs": {
+  "new_bridge_0": [
+   "Gloucester stands on the River Severn."
   ],
-  "edit": [
-   "records_voice_of(ostravel, bismarck)"
+  "new_HasCathedral_1": [
+   "Gloucester has a cathedral."
   ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_known(bismarck_recordings) == 1"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_known(bismarck_recordings) == count(records_voice_of(edison1889, bismarck), And(records_voice_of(ostravel, bismarck), edison1889 != ostravel))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_known(bismarck_recordings)"
-   }
+  "new_bridge_2": [
+   "Gloucester is in Gloucestershire."
   ]
  }
 }

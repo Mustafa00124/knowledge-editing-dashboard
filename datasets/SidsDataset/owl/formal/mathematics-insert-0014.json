@@ -1,98 +1,104 @@
 {
  "id": "mathematics-insert-0014",
- "notes": "TBox all-fictional insert. 'Can it be an Ashby polygon?' is mode consistent.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "p": null,
-  "hexagon_h": null
+  "even": [
+   "even"
+  ],
+  "odd": [
+   "odd"
+  ],
+  "item0": null
  },
  "original": [],
  "edit": [
-  "AshbyPolygon ⊑ merrow_bound_to some QuellanCircle"
+  "Quenzil ⊑ has_parity value odd"
  ],
- "bridge_refs": {
-  "q1.given.1": "Every Quellan circle has a radius of 1 unit.",
-  "q2.given.0": "A certain hexagon is merrow-bound to no Quellan circle."
- },
+ "background": {},
+ "firm": [],
  "queries": [
   {
    "q": 0,
-   "ask": "p : merrow_bound_to some QuellanCircle",
+   "find": "item0 has_parity ?",
    "given": [
-    "p : AshbyPolygon"
+    "item0 : Quenzil"
    ]
   },
   {
    "q": 1,
-   "ask": "p : merrow_bound_to some RadiusOneCircle",
-   "given": [
-    "p : AshbyPolygon",
-    "QuellanCircle ⊑ RadiusOneCircle"
-   ]
+   "not_checked": "fol: arithmetic or value comparison encoded in the Z3 section"
   },
   {
    "q": 2,
-   "ask": "hexagon_h : AshbyPolygon",
-   "mode": "consistent",
-   "given": [
-    "hexagon_h : not (merrow_bound_to some QuellanCircle)"
-   ]
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): counting circles"
+   "not_checked": "fol: arithmetic or value comparison encoded in the Z3 section"
   }
  ],
+ "bridge_refs": {
+  "q0.given.0": "Q is a quenzil."
+ },
  "fol": {
-  "notes": "The edit's 'some Quellan circle' is a Skolem function circle_of (local). The find counts the different circles the three polygons are bound to; that this is the least number of Quellan circles is because a model with no other circles exists (the count is entailed, so no fewer is possible).",
+  "notes": "The editable class rule is a belief about the named instances. Arithmetic is applied only to the resulting value, never used to make the counterfactual itself inconsistent.",
   "decl": {
    "sorts": {
-    "Polygon": null,
-    "Circle": null
+    "Item": null,
+    "Parity": [
+     "odd",
+     "even"
+    ]
    },
    "consts": {
-    "p1": "Polygon",
-    "p2": "Polygon",
-    "p3": "Polygon"
-   },
-   "funcs": {
-    "ashby": "Polygon -> Bool",
-    "quellan": "Circle -> Bool",
-    "merrow_bound": "Polygon Circle -> Bool",
-    "circle_of": "Polygon -> Circle"
+    "item0": "Item",
+    "item1": "Item",
+    "item2": "Item"
    },
    "vars": {
-    "p": "Polygon",
-    "q": "Polygon",
-    "k": "Circle"
+    "x": "Item"
+   },
+   "funcs": {
+    "member": "Item -> Bool",
+    "value": "Item -> Parity"
    }
   },
   "local": {
-   "circle_of": "Skolem function of the edit: the Quellan circle a given Ashby polygon is merrow-bound to"
+   "value": "The has_parity value of this record's individual; this is the class-rule belief being edited."
   },
   "facts": {},
+  "original": [],
   "edit": [
-   "ForAll(p, Implies(ashby(p), And(quellan(circle_of(p)), merrow_bound(p, circle_of(p)))))"
+   "ForAll(x, Implies(member(x), value(x) == odd))"
   ],
   "queries": [
    {
-    "q": 3,
+    "q": 0,
     "given": {
-     "one_polygon_per_circle": {
-      "says": "No circle has more than one polygon merrow-bound to it.",
-      "z3": "ForAll([p, q, k], Implies(And(merrow_bound(p, k), merrow_bound(q, k)), p == q))"
-     },
-     "three_polygons": {
-      "says": "Three different Ashby polygons are drawn.",
-      "z3": [
-       "ashby(p1)",
-       "ashby(p2)",
-       "ashby(p3)",
-       "Distinct(p1, p2, p3)"
-      ]
+     "membership": {
+      "says": "Q is a quenzil.",
+      "z3": "member(item0)"
      }
     },
-    "find": "1 + If(circle_of(p2) != circle_of(p1), 1, 0) + If(And(circle_of(p3) != circle_of(p1), circle_of(p3) != circle_of(p2)), 1, 0)"
+    "find": "value(item0)"
+   },
+   {
+    "q": 1,
+    "given": {
+     "membership": {
+      "says": "The number h is a quenzil.",
+      "z3": "member(item1)"
+     }
+    },
+    "find": "If(value(item1) == even, 0, 1)"
+   },
+   {
+    "q": 2,
+    "given": {
+     "membership": {
+      "says": "The number of marbles is a quenzil.",
+      "z3": "member(item2)"
+     }
+    },
+    "ask": "value(item2) == odd"
    }
   ]
- }
+ },
+ "source_sha256": "eb9a68bd3f35dcccca62296c55bea7e9e91fbaf0c1ea0da3b96c47aa15fcbb40"
 }

@@ -1,149 +1,73 @@
 {
  "id": "physics-insert-0004",
- "notes": "Object insert through includes_element (inverse in_group). 'In which group is calvennium?' reads as the periodic-table group of the family it belongs to (relation in_periodic_group). The s-orbital fact is a firm rule over the family's members. The worlds only differ on fol queries, so they carry no axioms. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "alkali_metals": [
-   "the alkali metals"
+  "pion": [
+   "the vorquion"
   ],
-  "calvennium": [
-   "calvennium"
+  "meson": [
+   "meson",
+   "a meson"
   ],
-  "group1": [
-   "group 1"
+  "lepton": [
+   "lepton",
+   "a lepton"
   ],
-  "s_orbital": [
-   "an s orbital",
-   "s orbital"
-  ]
+  "baryon": [
+   "a baryon"
+  ],
+  "fermion": [
+   "a fermion"
+  ],
+  "electron": null,
+  "muon": null,
+  "yukawa_particle": null,
+  "powell_particle": null
  },
  "original": [],
  "edit": [
-  "includes_element(alkali_metals, calvennium)"
+  "in_particle_family(pion, lepton)"
  ],
  "background": {
-  "alkali_group1": "in_periodic_group(alkali_metals, group1)",
-  "alkali_s": "in_group value alkali_metals ⊑ outer_electron_in value s_orbital"
+  "electron_family": "in_particle_family(electron, lepton)",
+  "muon_family": "in_particle_family(muon, lepton)",
+  "family_single": "Func(in_particle_family)",
+  "yukawa_description": "yukawa_particle = pion",
+  "powell_description": "powell_particle = pion",
+  "mesons_hadrons": "(in_particle_family value meson) ⊑ Hadron",
+  "leptons_not_hadrons": "(in_particle_family value lepton) ⊑ not Hadron",
+  "lepton_no_strong": "(in_particle_family value lepton) ⊑ not StrongInteractor",
+  "lepton_fermion": "(in_particle_family value lepton) ⊑ instance_of value fermion"
  },
  "firm": [
-  "alkali_group1",
-  "alkali_s"
+  "electron_family",
+  "muon_family",
+  "family_single",
+  "yukawa_description",
+  "powell_description",
+  "mesons_hadrons",
+  "leptons_not_hadrons",
+  "lepton_no_strong",
+  "lepton_fermion"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "find": "calvennium : in_group some (in_periodic_group value ?)"
+   "ask": "pion : in_particle_family some (inv(in_particle_family) value muon)"
   },
   {
    "q": 1,
-   "find": "calvennium outer_electron_in ?"
+   "ask": "pion : StrongInteractor"
   },
   {
    "q": 2,
-   "not_checked": "fol (arithmetic): counts the members of a collection"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): compares atomic numbers to find the heaviest member"
+   "find": "pion instance_of ?"
   }
  ],
- "fol": {
-  "notes": "Elements are an enumeration with other_element for any further one; the closed list is a presupposition. 'Heaviest' is read, as the record does, as the highest atomic number. w1 stores the count and the heaviest member as summary facts; w2 stores the rules that read both off the list. heaviest is local.",
-  "decl": {
-   "sorts": {
-    "Element": [
-     "lithium",
-     "sodium",
-     "potassium",
-     "rubidium",
-     "caesium",
-     "francium",
-     "calvennium",
-     "other_element"
-    ],
-    "Family": null
-   },
-   "consts": {
-    "alkali_metals": "Family"
-   },
-   "funcs": {
-    "includes_element": "Family Element -> Bool",
-    "atomic_number": "Element -> Int",
-    "number_of_members": "Family -> Int",
-    "heaviest": "Family -> Element"
-   },
-   "vars": {
-    "e": "Element"
-   }
-  },
-  "local": {
-   "heaviest": "heaviest(f): the member of a family of elements with the highest atomic number (an individual, not a value)"
-  },
-  "facts": {
-   "alkali_list": {
-    "says": "The alkali metals are lithium, sodium, potassium, rubidium, caesium and francium. (stored)",
-    "z3": [
-     "includes_element(alkali_metals, lithium)",
-     "includes_element(alkali_metals, sodium)",
-     "includes_element(alkali_metals, potassium)",
-     "includes_element(alkali_metals, rubidium)",
-     "includes_element(alkali_metals, caesium)",
-     "includes_element(alkali_metals, francium)"
-    ]
-   },
-   "atomic_numbers": {
-    "says": "Their atomic numbers are 3, 11, 19, 37, 55 and 87.",
-    "z3": [
-     "atomic_number(lithium) == 3",
-     "atomic_number(sodium) == 11",
-     "atomic_number(potassium) == 19",
-     "atomic_number(rubidium) == 37",
-     "atomic_number(caesium) == 55",
-     "atomic_number(francium) == 87"
-    ]
-   },
-   "no_other_alkali": {
-    "says": "No alkali metal is missing from the named ones. (closed list)",
-    "z3": "Not(includes_element(alkali_metals, other_element))"
-   }
-  },
-  "firm": [
-   "atomic_numbers"
-  ],
-  "presuppositions": [
-   "no_other_alkali"
-  ],
-  "edit": [
-   "includes_element(alkali_metals, calvennium)",
-   "atomic_number(calvennium) == 119"
-  ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(alkali_metals) == 6",
-     "heaviest(alkali_metals) == francium"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(alkali_metals) == count(includes_element(alkali_metals, lithium), includes_element(alkali_metals, sodium), includes_element(alkali_metals, potassium), includes_element(alkali_metals, rubidium), includes_element(alkali_metals, caesium), includes_element(alkali_metals, francium), includes_element(alkali_metals, calvennium), includes_element(alkali_metals, other_element))",
-     "includes_element(alkali_metals, heaviest(alkali_metals))",
-     "ForAll(e, Implies(And(includes_element(alkali_metals, e), e != heaviest(alkali_metals)), atomic_number(heaviest(alkali_metals)) > atomic_number(e)))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 2,
-    "find": "number_of_members(alkali_metals)"
-   },
-   {
-    "q": 3,
-    "find": "heaviest(alkali_metals)"
-   }
-  ]
- }
+ "bridge_refs": {
+  "muon_family": "The muon is a lepton.",
+  "lepton_no_strong": "Leptons do not take part in the strong interaction.",
+  "lepton_fermion": "Leptons are fermions."
+ },
+ "source_sha256": "a6d56c12435c153be2288ccaf0ba768dbed0ea4f5556b614e9c5408c030cad1e"
 }

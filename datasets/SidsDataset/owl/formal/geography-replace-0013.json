@@ -1,37 +1,97 @@
 {
  "id": "geography-replace-0013",
- "notes": "The edit makes Ciudad Juarez the capital of Texas, so (capital_of is a subproperty of located_in, and Texas is in the United States) it is in the United States; with 'a city lies in one country' it must leave Mexico in every world. Since 2026-10-31 the record states that forced side fact in every world's assumes, and 'Ciudad Juárez lies in only one country' as a revision fact of q1 (it settles which belief gives way); the side fact is encoded as the top-level gives_up, the bridge as the firm rule one_country (over Juárez only).",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "texas": "Texas",
-  "juarez": ["Ciudad Juárez"],
-  "austin": ["Austin"],
-  "usa": ["the United States", "United States"],
-  "mexico": ["Mexico"],
-  "legislature": ["the Texas Legislature"],
-  "mansion": ["the Texas Governor's Mansion"]
+  "texas": [
+   "Texas"
+  ],
+  "austin": [
+   "Austin"
+  ],
+  "ciudad_juarez": [
+   "Ciudad Juárez"
+  ],
+  "chihuahua": [
+   "Chihuahua"
+  ],
+  "houston": [
+   "Houston"
+  ],
+  "the_texas_legislature": [
+   "the Texas Legislature"
+  ]
  },
- "original": ["has_capital(texas, austin)"],
- "edit": ["has_capital(texas, juarez)"],
+ "original": [
+  "has_capital(texas,austin)"
+ ],
+ "edit": [
+  "has_capital(texas,ciudad_juarez)"
+ ],
  "background": {
-  "texas_usa": "located_in(texas, usa)",
-  "juarez_mexico": "located_in(juarez, mexico)",
-  "countries": ["usa : Country", "mexico : Country"],
-  "one_country": "located_in(juarez, ?c), Country(?c), located_in(juarez, ?d), Country(?d) -> same(?c, ?d)"
+  "juarez_largest_chihuahua": "has_largest_city(chihuahua, ciudad_juarez)",
+  "value_property_1": [
+   "austin : not OnRioGrande",
+   "ciudad_juarez : OnRioGrande"
+  ],
+  "same_location_bridge_2": "located_in(houston,texas)",
+  "location_exclusive_2": "houston : located_in only {texas}",
+  "prior_not_in_2": "not located_in(ciudad_juarez,texas)",
+  "prior_location_2": "located_in(ciudad_juarez,chihuahua)"
  },
- "firm": ["texas_usa", "countries", "one_country"],
- "gives_up": ["juarez_mexico"],
- "worlds": {
-  "w1": {"stores": ["located_in(legislature, austin)", "located_in(mansion, austin)"]},
-  "w2": {"stores": ["has_capital(texas, ?x) -> located_in(legislature, ?x)",
-                    "has_capital(texas, ?x) -> located_in(mansion, ?x)"]},
-  "w3": {"stores": ["located_in(legislature, austin)", "has_capital(texas, ?x) -> located_in(mansion, ?x)"]},
-  "w4": {"stores": ["has_capital(texas, ?x) -> located_in(legislature, ?x)", "located_in(mansion, austin)"]}
- },
- "revision_refs": {"one_country": "Ciudad Juárez lies in only one country."},
+ "firm": [
+  "juarez_largest_chihuahua",
+  "value_property_1",
+  "same_location_bridge_2",
+  "location_exclusive_2"
+ ],
  "queries": [
-  {"q": 0, "ask": "located_in(juarez, texas)"},
-  {"q": 1, "find": "juarez located_in ?"},
-  {"q": 2, "find": "legislature located_in ?"},
-  {"q": 3, "find": "mansion located_in ?"}
- ]
+  {
+   "q": 0,
+   "ask": "ciudad_juarez : located_in value texas"
+  },
+  {
+   "q": 1,
+   "ask": "texas : has_capital some OnRioGrande"
+  },
+  {
+   "q": 2,
+   "ask": "ciudad_juarez : located_in some (inv(located_in) value houston)"
+  },
+  {
+   "q": 3,
+   "find": "the_texas_legislature stands_in ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "has_capital(texas,austin)"
+  }
+ ],
+ "bridge_refs": {
+  "juarez_largest_chihuahua": [
+   "Ciudad Juárez is the largest city of the Mexican state of Chihuahua."
+  ],
+  "value_property_1": [
+   "Ciudad Juárez lies on the Rio Grande."
+  ],
+  "same_location_bridge_2": [
+   "Houston is in Texas."
+  ]
+ },
+ "gives_up": [
+  "prior_not_in_2",
+  "prior_location_2"
+ ],
+ "worlds": {
+  "w1": {
+   "stores": [
+    "stands_in(the_texas_legislature,austin)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "{texas} ⊑ has_capital only (inv(stands_in) value the_texas_legislature)"
+   ]
+  }
+ },
+ "source_sha256": "69058ec1295c49b9afa33f69226109cfdb3d075bd2ead6186020c6c92773ba43"
 }

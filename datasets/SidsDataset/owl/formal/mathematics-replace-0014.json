@@ -1,79 +1,115 @@
 {
  "id": "mathematics-replace-0014",
- "notes": "has_regular_face is functional, so the edit (squares) displaces triangles. Class rules of the square (quadrilateral, rectangle, four right angles) carry to the faces. The related question (how many edges a regular octahedron has) is arithmetic over the eight faces and the sides of each. q3 is a perimeter and is fol arithmetic, not checked. The logic: fol arithmetic queries are not_checked here and have no fol section yet (fol_check reports them as pending).",
+ "notes": "Synchronized with the current record: background facts encode the stated bridges and definitions; question-local memberships refer to the named/new instances in the prompt.",
  "entities": {
-  "octahedron": [
-   "the regular octahedron"
+  "solid": [
+   "regular octahedron"
   ],
-  "eq_triangle": [
+  "triangle": [
    "an equilateral triangle"
   ],
   "square": [
    "a square"
   ],
-  "triangle": [
-   "a triangle"
+  "pentagon": [
+   "a regular pentagon"
   ],
-  "quadrilateral": [
-   "a quadrilateral"
-  ],
-  "rectangle": [
-   "a rectangle"
+  "degrees60": [
+   "60 degrees"
   ]
  },
  "original": [
-  "has_regular_face(octahedron, eq_triangle)"
+  "has_regular_face(solid, triangle)"
  ],
  "edit": [
-  "has_regular_face(octahedron, square)"
+  "has_regular_face(solid, square)"
  ],
- "bridge_refs": {
-  "classes": [
-   "Every square is a quadrilateral.",
-   "Every square is a rectangle."
-  ],
-  "right": "A square has four right angles."
- },
  "background": {
-  "disj": [
-   "(instance_of value triangle) disjoint (instance_of value quadrilateral)",
-   "(instance_of value triangle) disjoint (instance_of value rectangle)"
-  ],
-  "classes": [
-   "instance_of(eq_triangle, triangle)",
-   "instance_of(square, quadrilateral)",
-   "instance_of(square, rectangle)"
-  ],
-  "right": [
-   "square : FourRightAngles",
-   "eq_triangle : not FourRightAngles"
-  ]
+  "square_quad": "square : Quadrilateral",
+  "triangle_notquad": "triangle : not Quadrilateral",
+  "square_rect": "square : Rectangle",
+  "triangle_notrect": "triangle : not Rectangle",
+  "square_angles": "square : FourRightAngles",
+  "triangle_notangles": "triangle : not FourRightAngles",
+  "triangle_acute": "triangle : Acute",
+  "triangle_angle": "has_interior_angle(triangle, degrees60)"
  },
  "firm": [
-  "disj",
-  "classes",
-  "right"
+  "square_quad",
+  "triangle_notquad",
+  "square_rect",
+  "triangle_notrect",
+  "square_angles",
+  "triangle_notangles",
+  "triangle_acute",
+  "triangle_angle"
  ],
  "queries": [
   {
    "q": 0,
-   "ask": "octahedron : has_regular_face some (instance_of value quadrilateral)"
+   "ask": "solid : has_regular_face some Quadrilateral"
   },
   {
    "q": 1,
-   "ask": "octahedron : has_regular_face some (instance_of value rectangle)"
+   "ask": "solid : has_regular_face some Rectangle"
   },
   {
    "q": 2,
-   "ask": "octahedron : has_regular_face some FourRightAngles"
+   "ask": "solid : has_regular_face some FourRightAngles"
   },
   {
    "q": 3,
-   "not_checked": "fol (arithmetic): a perimeter from the edge length"
+   "not_checked": "fol: perimeter equals side count times the stated edge length"
   },
   {
-   "q": "related[0]",
-   "not_checked": "fol (arithmetic): the number of edges of a regular octahedron from its eight faces and the sides of each"
+   "q": 4,
+   "not_checked": "fol: eight faces times sides per face, divided by two faces meeting at each edge"
   }
- ]
+ ],
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Shape": [
+     "triangle",
+     "square"
+    ]
+   },
+   "consts": {
+    "face": "Shape"
+   },
+   "funcs": {
+    "sides": "Shape -> Int"
+   },
+   "vars": {}
+  },
+  "local": {
+   "sides": "Number of sides of the regular polygon used for every face."
+  },
+  "facts": {
+   "triangle_sides": "sides(triangle) == 3",
+   "square_sides": "sides(square) == 4"
+  },
+  "original": [
+   "face == triangle"
+  ],
+  "edit": [
+   "face == square"
+  ],
+  "queries": [
+   {
+    "q": 3,
+    "find": "sides(face) * 3"
+   },
+   {
+    "q": 4,
+    "find": "8 * sides(face) / 2"
+   }
+  ]
+ },
+ "bridge_refs": {
+  "square_quad": "Every square is a quadrilateral.",
+  "square_rect": "Every square is a rectangle.",
+  "square_angles": "A square has four right angles."
+ },
+ "source_sha256": "46bbe6458edc7de58581dbf383443da82dc07f748858230942c1750b2a2ed389"
 }

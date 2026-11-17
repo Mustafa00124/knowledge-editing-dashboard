@@ -1,78 +1,132 @@
 {
  "id": "literature_arts-replace-0014",
- "notes": "Classes are individuals (instance_of with the catalogued chain through subclass_of). The record's class links (every epic poem is in verse, is a narrative poem) are firm. The original 'no' answers to q0 and q1 rest on the record's bridge 'The Lord of the Rings is a prose novel: its story is told in prose, and it is not a poem' (lotr_prose), which the edit contradicts, so every world gives it up. (Until 2026-10-31 this was encoded as unstated firm class facts about novels, which verse novels make false.) w1 stores the work's chapters and opening by name (opening with Bilbo's party is not opening with an invocation: one_opening, stated in w1's assumes); w2 reaches both through the form (the record's q3 bridge: a novel does not open with an invocation to a muse). 2026-10-31 (justify.py): lotr_prose is q0's and q1's revision fact (the by-name belief every world gives up; it gives only the original 'no'), and 'by convention, a novel does not open with an invocation to a muse' is q3's (w2's stored form belief, which decides that world and gives its original 'no'; the post-edit answers never use either).",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "lotr": [
-   "The Lord of the Rings"
+  "cello": [
+   "the cello"
   ],
-  "novel": [
-   "a novel"
+  "string_family": [
+   "the string family"
   ],
-  "epic_poem": [
-   "an epic poem"
+  "brass_family": [
+   "the brass family"
   ],
-  "narrative_poem": [
-   "a narrative poem"
+  "alias_q0": null,
+  "tuba": [
+   "the tuba"
+  ],
+  "string_section": [
+   "the string section"
+  ],
+  "brass_section": [
+   "the brass section"
+  ],
+  "violin": [
+   "the violin"
   ]
  },
  "original": [
-  "instance_of(lotr, novel)"
+  "in_instrument_family(cello, string_family)"
  ],
  "edit": [
-  "instance_of(lotr, epic_poem)"
+  "in_instrument_family(cello, brass_family)"
  ],
- "revision_refs": {
-  "lotr_prose": "The Lord of the Rings is a prose novel: its story is told in prose, and it is not a poem."
- },
  "background": {
-  "epic_verse": "instance_of value epic_poem ⊑ InVerse",
-  "epic_narrative": "subclass_of(epic_poem, narrative_poem)",
-  "one_opening": "OpensWithBilbosParty disjoint InvokesMuse",
-  "lotr_prose": [
-   "lotr : not InVerse",
-   "not instance_of(lotr, narrative_poem)"
-  ]
+  "bind_q0": "alias_q0 = cello",
+  "comparison_1": "in_instrument_family(tuba, brass_family)",
+  "comparison_4": "in_instrument_family(violin, string_family)"
  },
  "firm": [
-  "epic_verse",
-  "epic_narrative",
-  "one_opening"
+  "bind_q0",
+  "comparison_1",
+  "comparison_4"
  ],
- "gives_up": [
-  "lotr_prose"
+ "queries": [
+  {
+   "q": 0,
+   "find": "alias_q0 in_instrument_family ?"
+  },
+  {
+   "q": 1,
+   "ask": "cello : in_instrument_family some (inv(in_instrument_family) value tuba)"
+  },
+  {
+   "q": 2,
+   "not_checked": "fol: counts the players whose instruments belong to the brass family; checked in the fol section"
+  },
+  {
+   "q": 3,
+   "find": "cello plays_in_orchestra_section ?"
+  },
+  {
+   "q": 4,
+   "ask": "cello : in_instrument_family some (inv(in_instrument_family) value violin)"
+  }
  ],
  "worlds": {
   "w1": {
    "stores": [
-    "lotr : DividedIntoChapters",
-    "lotr : OpensWithBilbosParty"
+    "plays_in_orchestra_section(cello, string_section)"
    ]
   },
   "w2": {
    "stores": [
-    "instance_of value novel ⊑ DividedIntoChapters",
-    "instance_of value epic_poem ⊑ not DividedIntoChapters",
-    "instance_of value novel ⊑ not InvokesMuse",
-    "instance_of value epic_poem ⊑ InvokesMuse"
+    "in_instrument_family value string_family ⊑ plays_in_orchestra_section value string_section",
+    "in_instrument_family value brass_family ⊑ plays_in_orchestra_section value brass_section"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "ask": "lotr : InVerse"
+ "bridge_refs": {
+  "bind_q0": [
+   "Yo-Yo Ma plays the cello."
+  ],
+  "comparison_1": [
+   "The tuba is a brass instrument."
+  ],
+  "comparison_4": [
+   "The violin is a string instrument."
+  ]
+ },
+ "relations": {
+  "plays_in_orchestra_section": []
+ },
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Family": [
+     "strings",
+     "brass"
+    ]
+   },
+   "consts": {
+    "cello_family": "Family",
+    "trumpet_family": "Family"
+   }
   },
-  {
-   "q": 1,
-   "ask": "instance_of(lotr, narrative_poem)"
+  "facts": {
+   "trumpet_brass": {
+    "says": "The trumpet belongs to the brass family.",
+    "z3": "trumpet_family == brass"
+   }
   },
-  {
-   "q": 2,
-   "ask": "lotr : DividedIntoChapters"
+  "firm": [
+   "trumpet_brass"
+  ],
+  "original": [
+   "cello_family == strings"
+  ],
+  "edit": [
+   "cello_family == brass"
+  ],
+  "worlds": {
+   "w1": {},
+   "w2": {}
   },
-  {
-   "q": 3,
-   "ask": "lotr : InvokesMuse"
-  }
- ]
+  "queries": [
+   {
+    "q": 2,
+    "find": "count(cello_family == brass, trumpet_family == brass)"
+   }
+  ]
+ }
 }

@@ -1,32 +1,12 @@
 {
  "id": "grammar-replace-0020",
- "notes": "TBox, as geography-replace-0005: each well-known member's class membership and its stored form are separate background facts; a stored world gives up the membership and adds the wider, unedited class the record's summary moves it to (a firm rule giving the original form), a rule world gives up the stored form. The record's 'wider rule that the edited rule overrides for its class' is a default (specific beats general) and is not expressible, so it is left out here; the delete mirror encodes it with the class link that the delete cuts. Individuals are the pronoun slots; one individual per case form, with the record's sentences as surfaces.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. Grammatical category is encoded as a class consequence; Z3 realizes the exact word or full sentence requested, including inflection, case and counting. No expected answer is a premise.",
  "entities": {
   "object_form": [
-   "its object form",
-   "I went to the cinema with hir",
-   "xem",
-   "Stand by me",
-   "Lean on me"
+   "object form"
   ],
   "subject_form": [
-   "its subject form",
-   "I went to the cinema with ze",
-   "xe",
-   "Stand by I",
-   "Lean on I"
-  ],
-  "ze_slot": [
-   "the pronoun after 'with' (ze)"
-  ],
-  "xe_slot": [
-   "the pronoun after 'for' (xe)"
-  ],
-  "me_by": [
-   "'me' in 'Stand by me'"
-  ],
-  "me_on": [
-   "'me' in 'Lean on me'"
+   "subject form"
   ]
  },
  "original": [
@@ -35,104 +15,74 @@
  "edit": [
   "PronounObjectOfPreposition ⊑ takes_case_form value subject_form"
  ],
- "bridge_refs": {
-  "q0.given.0": [
-   "'Ze' is a personal pronoun whose object form is 'hir'."
-  ],
-  "q1.given.0": [
-   "'Xe' is a personal pronoun whose object form is 'xem'."
-  ],
-  "me_by_member": [
-   "In 'Stand by me', 'me' is the object of the preposition 'by'."
-  ],
-  "me_on_member": [
-   "In 'Lean on me', 'me' is the object of the preposition 'on'."
-  ]
- },
- "background": {
-  "me_by_member": "me_by : PronounObjectOfPreposition",
-  "me_by_stored": "takes_case_form(me_by, object_form)",
-  "me_on_member": "me_on : PronounObjectOfPreposition",
-  "me_on_stored": "takes_case_form(me_on, object_form)",
-  "fallback_rule": "PronounObjectOfVerb ⊑ takes_case_form value object_form"
- },
- "firm": [
-  "fallback_rule"
- ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "me_by_member",
-    "me_on_member"
-   ],
-   "adds": [
-    "me_by : PronounObjectOfVerb",
-    "me_on : PronounObjectOfVerb"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "me_by_stored",
-    "me_on_stored"
-   ]
-  },
-  "w3": {
-   "gives_up": [
-    "me_by_member",
-    "me_on_stored"
-   ],
-   "adds": [
-    "me_by : PronounObjectOfVerb"
-   ]
-  },
-  "w4": {
-   "gives_up": [
-    "me_by_stored",
-    "me_on_member"
-   ],
-   "adds": [
-    "me_on : PronounObjectOfVerb"
-   ]
-  }
- },
+ "background": {},
+ "firm": [],
  "queries": [
   {
    "q": 0,
-   "find": "ze_slot takes_case_form ?",
-   "given": [
-    "ze_slot : PronounObjectOfPreposition"
-   ],
-   "candidates": [
-    "object_form",
-    "subject_form"
-   ]
+   "not_checked": "Z3: exact word/sentence realization of the class rule"
   },
   {
    "q": 1,
-   "find": "xe_slot takes_case_form ?",
-   "given": [
-    "xe_slot : PronounObjectOfPreposition"
-   ],
-   "candidates": [
-    "object_form",
-    "subject_form"
-   ]
+   "not_checked": "Z3: exact word/sentence realization of the class rule"
   },
   {
    "q": 2,
-   "find": "me_by takes_case_form ?",
-   "candidates": [
-    "object_form",
-    "subject_form"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "me_on takes_case_form ?",
-   "candidates": [
-    "object_form",
-    "subject_form"
-   ]
+   "not_checked": "Z3: exact word/sentence realization of the class rule"
   }
- ]
+ ],
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Subject": [
+     "subject0",
+     "subject1",
+     "subject2"
+    ]
+   },
+   "vars": {
+    "x": "Subject"
+   },
+   "funcs": {
+    "member": "Subject -> Bool",
+    "form": "Subject -> Int"
+   }
+  },
+  "local": {
+   "form": {
+    "reads": "grammatical number, spelling case or pronoun case selected by the edited class rule"
+   }
+  },
+  "facts": {
+   "membership0": "member(subject0)",
+   "membership1": "member(subject1)",
+   "membership2": "member(subject2)"
+  },
+  "firm": [
+   "membership0",
+   "membership1",
+   "membership2"
+  ],
+  "original": [
+   "ForAll(x, Implies(member(x), form(x) == 0))"
+  ],
+  "edit": [
+   "ForAll(x, Implies(member(x), form(x) == 1))"
+  ],
+  "queries": [
+   {
+    "q": 0,
+    "find": "If(form(subject0) == 0, \"him\", \"he\")"
+   },
+   {
+    "q": 1,
+    "find": "If(form(subject1) == 0, \"me\", \"I\")"
+   },
+   {
+    "q": 2,
+    "find": "If(form(subject2) == 0, \"her\", \"she\")"
+   }
+  ]
+ },
+ "source_sha256": "edde91d56f3fb022c6967f55867cedd8fa110d126c7377915737d7e1f367988c"
 }

@@ -1,65 +1,88 @@
 {
  "id": "literature_arts-insert-0009",
- "notes": "TBox subject insert. The edit states that Ilvessan plays exist (a group found on papyrus), encoded as a placeholder member. 'A complete tragedy survives complete' is a firm link to the functional relation survives_as (q1's 'a complete play or only a fragment?'). q2 and q3 (the closed set of the three tragedians) are determinate since 2026-10-31 (FINDINGS A1): the placeholder member is a complete tragedy by another author, so the closed claim is inconsistent with the KB (q2 no) and its counterexample follows (q3 yes). The record has no worlds. q3 ('does any ... survive?') is asked of the placeholder member, the only witness the edit gives. 2026-10-31 (justify.py): q2 and q3 follow from the edit alone (its rule applied to the new members it says exist), so they are binding queries (a new member of the class) with no bridge; 'every complete ancient Greek tragedy that survives is attributed to Aeschylus, Sophocles or Euripides' is their revision fact (the closed-set belief that gives way), not encoded since the answers never use it.",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "aeschylus": [
-   "Aeschylus"
+  "double_bass": [
+   "a double bass",
+   "a double bassist"
   ],
-  "sophocles": [
-   "Sophocles"
+  "ember_sallow": [
+   "Ember Sallow"
   ],
-  "euripides": [
-   "Euripides"
+  "representative_tavelline": [
+   "a representative tavelline"
   ],
-  "thrennow": [
-   "Thrennow"
-  ],
-  "askelmire": [
-   "Askelmire"
-  ],
-  "complete": [
-   "a complete play",
-   "complete"
-  ],
-  "fragment": [
-   "only a fragment",
-   "a fragment"
-  ],
-  "ilvessan_sample": null
+  "corvin_reach": [
+   "Corvin Reach"
+  ]
  },
  "original": [],
  "edit": [
-  "IlvessanPlay ⊑ CompleteAncientGreekTragedy and not (written_by some {aeschylus, sophocles, euripides})",
-  "ilvessan_sample : IlvessanPlay"
- ],
- "background": {
-  "complete_state": "CompleteAncientGreekTragedy ⊑ survives_as value complete"
- },
- "firm": [
-  "complete_state"
+  "Tavelline ⊑ scored_for value double_bass"
  ],
  "queries": [
   {
    "q": 0,
-   "ask": "written_by(thrennow, euripides)",
+   "find": "ember_sallow scored_for ?",
    "given": [
-    "thrennow : IlvessanPlay"
+    "ember_sallow : Tavelline"
    ]
   },
   {
    "q": 1,
-   "find": "askelmire survives_as ?",
-   "given": [
-    "askelmire : IlvessanPlay"
-   ]
+   "not_checked": "fol: instrument size comparison, checked in the fol section"
   },
   {
    "q": 2,
-   "ask": "CompleteAncientGreekTragedy ⊑ written_by some {aeschylus, sophocles, euripides}"
-  },
-  {
-   "q": 3,
-   "ask": "ilvessan_sample : CompleteAncientGreekTragedy and not (written_by some {aeschylus, sophocles, euripides})"
+   "find": "corvin_reach scored_for ?",
+   "given": [
+    "corvin_reach : Tavelline"
+   ]
   }
- ]
+ ],
+ "bridge_refs": {
+  "q0.given.0": [
+   "Ember Sallow is a tavelline."
+  ],
+  "q2.given.0": [
+   "Corvin Reach is a tavelline."
+  ]
+ },
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Instrument": [
+     "double_bass",
+     "cello"
+    ]
+   },
+   "consts": {
+    "fourth_instrument": "Instrument"
+   },
+   "funcs": {
+    "size_rank": "Instrument -> Int"
+   }
+  },
+  "local": {
+   "size_rank": "Relative size of an instrument, used only for the comparison in this record."
+  },
+  "facts": {
+   "size_bridge": {
+    "says": "A double bass is larger than a cello.",
+    "z3": "size_rank(double_bass) > size_rank(cello)"
+   }
+  },
+  "firm": [
+   "size_bridge"
+  ],
+  "edit": [
+   "fourth_instrument == double_bass"
+  ],
+  "queries": [
+   {
+    "q": 1,
+    "ask": "size_rank(fourth_instrument) > size_rank(cello)"
+   }
+  ]
+ }
 }

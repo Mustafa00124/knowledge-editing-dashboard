@@ -732,7 +732,7 @@ def summarize(check, qi, per, label):
 
 # ---------------------------------------------------------------- driver
 
-def check_one(rid):
+def _check_one(rid):
     table = RL.load_table()
     try:
         rels = set(table)
@@ -740,10 +740,22 @@ def check_one(rid):
         if probs:
             return rid, {'status': 'fail', 'calls': 0, 'seconds': 0,
                          'checks': [{'check': 'encoding', 'status': 'fail', 'detail': '; '.join(probs)}]}
-        return rid, Record(rid, table).check()
+        result = Record(rid, table).check()
+        result['input_sha256'] = D.input_fingerprint(rid, 'hermit')
+        return rid, result
     except Exception as e:
         return rid, {'status': 'fail', 'calls': 0, 'seconds': 0,
                      'checks': [{'check': 'error', 'status': 'fail', 'detail': f'{type(e).__name__}: {e}'}]}
+
+
+def check_one(rid):
+    result_id, result = _check_one(rid)
+    try:
+        import dlsyntax as D
+        result['input_sha256'] = D.input_fingerprint(rid, 'hermit')
+    except (OSError, ValueError, KeyError):
+        pass
+    return result_id, result
 
 
 CHECKS = ('derived_edit', 'pre', 'post_determinate', 'consistent', 'post_worlds', 'differ', 'missing_worlds',

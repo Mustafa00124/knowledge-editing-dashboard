@@ -1,124 +1,88 @@
 {
  "id": "grammar-replace-0007",
- "notes": "TBox, as geography-replace-0005: each well-known member's class membership and its stored form are separate background facts; a stored world gives up the membership and adds the wider, unedited class the record's summary moves it to (a firm rule giving the original form), a rule world gives up the stored form. The record's 'wider rule that the edited rule overrides for its class' is a default (specific beats general) and is not expressible, so it is left out here; the delete mirror encodes it with the class link that the delete cuts. One individual per letter case; each letter's wording ('a capital K') is a surface.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. Grammatical category is encoded as a class consequence; Z3 realizes the exact word or full sentence requested, including inflection, case and counting. No expected answer is a premise.",
  "entities": {
-  "capital": [
-   "a capital letter",
-   "a capital K",
-   "a capital Z",
-   "a capital G",
-   "a capital F"
+  "capital_initial_letter": [
+   "capital initial letter"
   ],
-  "lowercase": [
-   "a lowercase letter",
-   "a lowercase k",
-   "a lowercase z",
-   "a lowercase g",
-   "a lowercase f"
-  ],
-  "kestrian": [
-   "kestrian"
-  ],
-  "zuvari": [
-   "zuvari"
-  ],
-  "greek": [
-   "Greek"
-  ],
-  "french": [
-   "French"
+  "lowercase_initial_letter": [
+   "lowercase initial letter"
   ]
  },
  "original": [
-  "LanguageName ⊑ has_initial_case value capital"
+  "LanguageName ⊑ has_initial_case value capital_initial_letter"
  ],
  "edit": [
-  "LanguageName ⊑ has_initial_case value lowercase"
+  "LanguageName ⊑ has_initial_case value lowercase_initial_letter"
  ],
- "background": {
-  "greek_member": "greek : LanguageName",
-  "greek_stored": "has_initial_case(greek, capital)",
-  "french_member": "french : LanguageName",
-  "french_stored": "has_initial_case(french, capital)",
-  "fallback_rule": "NationalityWord ⊑ has_initial_case value capital"
- },
- "firm": [
-  "fallback_rule"
- ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "greek_member",
-    "french_member"
-   ],
-   "adds": [
-    "greek : NationalityWord",
-    "french : NationalityWord"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "greek_stored",
-    "french_stored"
-   ]
-  },
-  "w3": {
-   "gives_up": [
-    "greek_member",
-    "french_stored"
-   ],
-   "adds": [
-    "greek : NationalityWord"
-   ]
-  },
-  "w4": {
-   "gives_up": [
-    "greek_stored",
-    "french_member"
-   ],
-   "adds": [
-    "french : NationalityWord"
-   ]
-  }
- },
+ "background": {},
+ "firm": [],
  "queries": [
   {
    "q": 0,
-   "find": "kestrian has_initial_case ?",
-   "given": [
-    "kestrian : LanguageName"
-   ],
-   "candidates": [
-    "capital",
-    "lowercase"
-   ]
+   "not_checked": "Z3: exact word/sentence realization of the class rule"
   },
   {
    "q": 1,
-   "find": "zuvari has_initial_case ?",
-   "given": [
-    "zuvari : LanguageName"
-   ],
-   "candidates": [
-    "capital",
-    "lowercase"
-   ]
+   "not_checked": "Z3: exact word/sentence realization of the class rule"
   },
   {
    "q": 2,
-   "find": "greek has_initial_case ?",
-   "candidates": [
-    "capital",
-    "lowercase"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "french has_initial_case ?",
-   "candidates": [
-    "capital",
-    "lowercase"
-   ]
+   "not_checked": "Z3: exact word/sentence realization of the class rule"
   }
- ]
+ ],
+ "fol": {
+  "decl": {
+   "sorts": {
+    "Subject": [
+     "subject0",
+     "subject1",
+     "subject2"
+    ]
+   },
+   "vars": {
+    "x": "Subject"
+   },
+   "funcs": {
+    "member": "Subject -> Bool",
+    "form": "Subject -> Int"
+   }
+  },
+  "local": {
+   "form": {
+    "reads": "grammatical number, spelling case or pronoun case selected by the edited class rule"
+   }
+  },
+  "facts": {
+   "membership0": "member(subject0)",
+   "membership1": "member(subject1)",
+   "membership2": "member(subject2)"
+  },
+  "firm": [
+   "membership0",
+   "membership1",
+   "membership2"
+  ],
+  "original": [
+   "ForAll(x, Implies(member(x), form(x) == 0))"
+  ],
+  "edit": [
+   "ForAll(x, Implies(member(x), form(x) == 1))"
+  ],
+  "queries": [
+   {
+    "q": 0,
+    "find": "If(form(subject0) == 0, \"an uppercase first letter\", \"a lowercase first letter\")"
+   },
+   {
+    "q": 1,
+    "find": "If(form(subject1) == 0, \"a capital Z\", \"a lowercase z\")"
+   },
+   {
+    "q": 2,
+    "find": "1 + If(form(subject2) == 0, 1, 0)"
+   }
+  ]
+ },
+ "source_sha256": "c23874bcdc9b0493ca1ff5c874606220d561cdc3544bad2c9f42e2d689b1a934"
 }

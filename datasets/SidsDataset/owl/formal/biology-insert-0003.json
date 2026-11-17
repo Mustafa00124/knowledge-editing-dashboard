@@ -1,128 +1,63 @@
 {
  "id": "biology-insert-0003",
- "notes": "Object insert through has_species, the inverse of in_genus. \"The genus Sphenodon belongs to the order Rhynchocephalia\" is the class axiom that the genus's species are rhynchocephalians. The edit's \"living\" is a class. Every entity is distinct: the record calls the species newly described and different from the tuatara. The 'only' question (q2) is determinate no: adding the closed fact to the KB is inconsistent with the new, distinct living species. The two worlds differ only on the count (fol), so they carry no axioms. (2026-10-31: q2 was indeterminate with w1 keeping the closed fact as an exception world; the record now makes it determinate, FINDINGS A1.)",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
-  "sphenodon": [
-   "Sphenodon"
+  "brannock_jackal": [
+   "the Brannock jackal"
   ],
-  "kerewai": [
-   "Sphenodon kerewai"
+  "genus_canis": [
+   "the genus Canis"
   ],
-  "tuatara": [
-   "the tuatara"
+  "canidae": [
+   "Canidae"
+  ],
+  "gray_wolf": [
+   "the gray wolf"
+  ],
+  "lion": [
+   "the lion"
+  ],
+  "genus_panthera": [
+   "the genus Panthera"
   ]
  },
  "original": [],
  "edit": [
-  "has_species(sphenodon, kerewai)",
-  "kerewai : LivingSpecies"
+  "in_genus(brannock_jackal, genus_canis)"
  ],
  "background": {
-  "sphenodon_order": "in_genus value sphenodon ⊑ Rhynchocephalian",
-  "rhyncho_reptile": "Rhynchocephalian ⊑ Reptile",
-  "rhyncho_not_lizard": "Rhynchocephalian ⊑ not Lizard",
-  "tuatara": [
-   "in_genus(tuatara, sphenodon)",
-   "tuatara : LivingSpecies"
-  ]
+  "new_bridge_0": "in_family(genus_canis, canidae)",
+  "comparison_1": "in_genus(gray_wolf, genus_canis)",
+  "comparison_2": "in_genus(lion, genus_panthera)"
  },
  "firm": [
-  "sphenodon_order",
-  "rhyncho_reptile",
-  "rhyncho_not_lizard",
-  "tuatara"
+  "new_bridge_0",
+  "comparison_1",
+  "comparison_2"
  ],
- "worlds": {
-  "w1": {},
-  "w2": {}
- },
  "queries": [
   {
    "q": 0,
-   "ask": "kerewai : Reptile"
+   "find": "brannock_jackal in_genus/in_family ?"
   },
   {
    "q": 1,
-   "ask": "kerewai : Lizard"
+   "ask": "brannock_jackal : in_genus some (inv(in_genus) value gray_wolf)"
   },
   {
    "q": 2,
-   "ask": "Rhynchocephalian and LivingSpecies ⊑ {tuatara}"
-  },
-  {
-   "q": 3,
-   "not_checked": "fol (arithmetic): counts the members of a group"
+   "ask": "brannock_jackal : in_genus some (inv(in_genus) value lion)"
   }
  ],
- "fol": {
-  "notes": "Species are an uninterpreted sort (the tuatara, Sphenodon kerewai); being in the genus Sphenodon, a rhynchocephalian and living are beliefs (uninterpreted predicates). The genus-to-order fact is the DL file's sphenodon_order. With one known member no distinctness presupposition is needed among the old ones. w1 stores the count as a figure (number_of_members, ATTRIBUTES.md), which the insert does not recompute; w2 stores the counting rule over the stored list (each named member counted once: an entry counts only if it differs from the earlier ones, so the distinctness presupposition enters the count). Counting needs a closed world: the known members are distinct and every member the model knows is one of the named constants (presuppositions; named_only is what the counting rule rests on, though Z3 does not need it to fix the value). The new member's distinctness from the named ones is part of the edit ('newly described/discovered').",
-  "decl": {
-   "sorts": {
-    "Species": null,
-    "Group": [
-     "rhynchocephalians"
-    ]
-   },
-   "consts": {
-    "tuatara": "Species",
-    "kerewai": "Species"
-   },
-   "funcs": {
-    "in_sphenodon": "Species -> Bool",
-    "rhynchocephalian": "Species -> Bool",
-    "living": "Species -> Bool",
-    "number_of_members": "Group -> Int"
-   },
-   "vars": {
-    "s": "Species"
-   }
-  },
-  "facts": {
-   "sphenodon_order": {
-    "says": "The genus Sphenodon (the tuatara) belongs to the reptile order Rhynchocephalia: its species are rhynchocephalians.",
-    "z3": "ForAll(s, Implies(in_sphenodon(s), rhynchocephalian(s)))"
-   },
-   "tuatara": {
-    "says": "The tuatara is a living species of the genus Sphenodon. (stored)",
-    "z3": [
-     "in_sphenodon(tuatara)",
-     "living(tuatara)"
-    ]
-   },
-   "named_only": {
-    "says": "Every living rhynchocephalian the model knows of is one of the named species. (closed world)",
-    "z3": "ForAll(s, Implies(And(living(s), rhynchocephalian(s)), Or(s == tuatara, s == kerewai)))"
-   }
-  },
-  "firm": [
-   "sphenodon_order",
-   "tuatara"
+ "bridge_refs": {
+  "new_bridge_0": [
+   "The genus Canis belongs to the family Canidae."
   ],
-  "presuppositions": [
-   "named_only"
+  "comparison_1": [
+   "The gray wolf belongs to the genus Canis."
   ],
-  "edit": [
-   "in_sphenodon(kerewai)",
-   "living(kerewai)",
-   "kerewai != tuatara"
-  ],
-  "worlds": {
-   "w1": {
-    "stores": [
-     "number_of_members(rhynchocephalians) == 1"
-    ]
-   },
-   "w2": {
-    "stores": [
-     "number_of_members(rhynchocephalians) == count(And(living(tuatara), rhynchocephalian(tuatara)), And(And(living(kerewai), rhynchocephalian(kerewai)), tuatara != kerewai))"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 3,
-    "find": "number_of_members(rhynchocephalians)"
-   }
+  "comparison_2": [
+   "The lion belongs to the genus Panthera."
   ]
  }
 }

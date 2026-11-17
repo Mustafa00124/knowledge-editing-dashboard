@@ -1,222 +1,101 @@
 {
  "id": "finance-replace-0003",
- "notes": "Derived edit: parent_headquartered_in is the immediate owner (direct_subsidiary_of, functional: 'the company that owns it') composed with headquartered_in, kept as a firm rule (the definitional premise). Two derived-belief worlds: Pixar's owner gives way (w1) or Disney's headquarters does (w2). Since 2026-10-31 the adds hold only the side facts the worlds name, not the answer (FINDINGS E): w1, a new owner headquartered in some city; w2, Disney headquartered in some other city (placeholders). New York City then follows from the edit and the rule, since parent_headquartered_in is functional. 'Burbank is in California' and 'New York City is in the state of New York' are the record's bridges. q1 ('the same US state as Pixar itself') is a join: the parent's headquarters city lies in a state that contains Pixar's headquarters city. Pixar in Emeryville, California is q1's bridge, and 'a city lies in one US state' is firm, stated per named city as a class axiom with a nominal (located_in is transitive, so it can't be functional, and a rule would not fire on the join's unnamed state). Relabelled dl on 2026-10-31 (COVERAGE.md label corrections); the fol section keeps its Z3 encoding as a second check. Since the justification review of 2026-10-31, the US-state typing (state_kinds) is its own item, 'a city lies in one US state' (one_state) is stated for Emeryville and Burbank only, and 'no place is in both New York and California' (states_disjoint, firm, definitional) replaces the per-city axiom for New York City, so q1's 'no' goes through the bridge 'New York City is in the state of New York' (nyc_ny).",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record. Related brand ownership requires an additional merger-to-combined-owner rule, represented explicitly.",
  "entities": {
-  "pixar": "Pixar",
-  "disney": [
-   "the Walt Disney Company",
-   "Walt Disney Company",
-   "Disney"
+  "exxon": [
+   "Exxon"
   ],
-  "burbank": [
-   "Burbank"
+  "mobil": [
+   "Mobil"
   ],
-  "nyc": [
-   "New York City"
+  "texaco": [
+   "Texaco"
   ],
-  "california": [
-   "California"
+  "the_former_standard_oil_company_of_new_jersey": null,
+  "havoline": [
+   "Havoline"
   ],
-  "new_york_state": [
-   "New York",
-   "the state of New York"
+  "the_company_formed_by_exxon_s_1999_merger": [
+   "the company formed by Exxon's 1999 merger"
   ],
-  "new_owner": null,
-  "new_owner_city": null,
-  "disney_city": null,
-  "emeryville": [
-   "Emeryville"
+  "esso": [
+   "Esso"
   ]
  },
  "original": [
-  "parent_headquartered_in(pixar, burbank)"
+  "megamerger_partner_of(exxon,mobil)"
  ],
  "edit": [
-  "parent_headquartered_in(pixar, nyc)"
- ],
- "premises": [
-  "pixar_disney",
-  "disney_burbank",
-  "parent_rule"
+  "megamerger_partner_of(exxon,texaco)"
  ],
  "background": {
-  "pixar_disney": "direct_subsidiary_of(pixar, disney)",
-  "disney_burbank": "headquartered_in(disney, burbank)",
-  "parent_rule": "direct_subsidiary_of(?a, ?p), headquartered_in(?p, ?x) -> parent_headquartered_in(?a, ?x)",
-  "burbank_ca": "located_in(burbank, california)",
-  "nyc_ny": "located_in(nyc, new_york_state)",
-  "pixar_emeryville": [
-   "headquartered_in(pixar, emeryville)",
-   "located_in(emeryville, california)"
+  "binding_0": "the_former_standard_oil_company_of_new_jersey = exxon",
+  "identity_bridge_1": "brand_of(havoline,texaco)",
+  "identity_uniqueness_1": "havoline : brand_of only ({texaco} or not {mobil, texaco})",
+  "value_property_2": [
+   "mobil : not FoundedInBeaumontTexas",
+   "texaco : FoundedInBeaumontTexas"
   ],
-  "state_kinds": [
-   "california : USState",
-   "new_york_state : USState"
-  ],
-  "one_state": [
-   "USState and inv(located_in) value emeryville ⊑ {california}",
-   "USState and inv(located_in) value burbank ⊑ {california}"
-  ],
-  "states_disjoint": "located_in value new_york_state ⊑ not (located_in value california)"
+  "esso_exxon": "brand_of(esso,exxon)",
+  "joint_merger_brand": "megamerger_partner_of(?a,?p) -> brand_of(?p,?a)",
+  "one_brand_owner": "Func(brand_of)"
  },
  "firm": [
-  "parent_rule",
-  "burbank_ca",
-  "nyc_ny",
-  "pixar_emeryville",
-  "state_kinds",
-  "one_state",
-  "states_disjoint"
+  "binding_0",
+  "identity_bridge_1",
+  "identity_uniqueness_1",
+  "value_property_2",
+  "esso_exxon",
+  "joint_merger_brand",
+  "one_brand_owner"
  ],
- "worlds": {
-  "w1": {
-   "gives_up": [
-    "pixar_disney"
-   ],
-   "adds": [
-    "direct_subsidiary_of(pixar, new_owner)",
-    "headquartered_in(new_owner, new_owner_city)"
-   ]
-  },
-  "w2": {
-   "gives_up": [
-    "disney_burbank"
-   ],
-   "adds": [
-    "headquartered_in(disney, disney_city)"
-   ]
-  }
- },
  "queries": [
   {
    "q": 0,
-   "find": "pixar : direct_subsidiary_of some (headquartered_in some (located_in value ?))"
+   "find": "the_former_standard_oil_company_of_new_jersey megamerger_partner_of ?"
   },
   {
    "q": 1,
-   "ask": "pixar : parent_headquartered_in some (located_in some (USState and inv(located_in) some (inv(headquartered_in) value pixar)))"
+   "ask": "exxon : megamerger_partner_of some (inv(brand_of) value havoline)"
   },
   {
    "q": 2,
-   "ask": "direct_subsidiary_of(pixar, disney)"
+   "ask": "exxon : megamerger_partner_of some FoundedInBeaumontTexas"
   },
   {
    "q": 3,
-   "find": "disney headquartered_in ?"
+   "find": "the_company_formed_by_exxon_s_1999_merger name_includes ?"
+  },
+  {
+   "q": "related[0]",
+   "ask": "mobil : brand_of some (inv(brand_of) value esso)"
   }
  ],
- "fol": {
-  "notes": "One uninterpreted sort. headquartered_in and parent_headquartered_in are functions (RELATIONS.md: functional); the parent rule is the firm definitional premise, as in the DL file. 'Same US state' needs a place to be in one US state (firm) and California and New York to be distinct. Pixar's own headquarters (Emeryville, California) is a firm bridge: it moves in neither world.",
-  "decl": {
-   "sorts": {
-    "Ent": null
-   },
-   "consts": {
-    "pixar": "Ent",
-    "disney": "Ent",
-    "burbank": "Ent",
-    "nyc": "Ent",
-    "emeryville": "Ent",
-    "california": "Ent",
-    "new_york_state": "Ent",
-    "new_owner": "Ent",
-    "new_owner_city": "Ent",
-    "disney_city": "Ent"
-   },
-   "funcs": {
-    "direct_subsidiary_of": "Ent Ent -> Bool",
-    "headquartered_in": "Ent -> Ent",
-    "parent_headquartered_in": "Ent -> Ent",
-    "located_in": "Ent Ent -> Bool",
-    "us_state": "Ent -> Bool"
-   },
-   "vars": {
-    "a": "Ent",
-    "p": "Ent",
-    "x": "Ent",
-    "s": "Ent",
-    "t": "Ent"
-   }
-  },
-  "facts": {
-   "pixar_disney": {
-    "says": "Pixar is owned by the Walt Disney Company. (premise)",
-    "z3": "direct_subsidiary_of(pixar, disney)"
-   },
-   "disney_burbank": {
-    "says": "The Walt Disney Company is headquartered in Burbank. (premise)",
-    "z3": "headquartered_in(disney) == burbank"
-   },
-   "parent_rule": {
-    "says": "A company's parent company is the company that owns it: its parent's headquarters city is that owner's.",
-    "z3": "ForAll([a, p], Implies(direct_subsidiary_of(a, p), parent_headquartered_in(a) == headquartered_in(p)))"
-   },
-   "burbank_ca": {
-    "says": "Burbank is in California.",
-    "z3": "located_in(burbank, california)"
-   },
-   "nyc_ny": {
-    "says": "New York City is in the state of New York.",
-    "z3": "located_in(nyc, new_york_state)"
-   },
-   "pixar_emeryville": {
-    "says": "Pixar is headquartered in Emeryville, California. (stored)",
-    "z3": [
-     "headquartered_in(pixar) == emeryville",
-     "located_in(emeryville, california)"
-    ]
-   },
-   "states": {
-    "says": "California and New York are two different US states.",
-    "z3": [
-     "us_state(california)",
-     "us_state(new_york_state)",
-     "california != new_york_state"
-    ]
-   },
-   "one_state": {
-    "says": "A place is in one US state.",
-    "z3": "ForAll([x, s, t], Implies(And(us_state(s), us_state(t), located_in(x, s), located_in(x, t)), s == t))"
-   }
-  },
-  "firm": [
-   "parent_rule",
-   "burbank_ca",
-   "nyc_ny",
-   "pixar_emeryville",
-   "states",
-   "one_state"
+ "bridge_refs": {
+  "binding_0": [
+   "Exxon was formerly called the Standard Oil Company of New Jersey."
   ],
-  "original": [
-   "parent_headquartered_in(pixar) == burbank"
+  "identity_bridge_1": [
+   "Havoline is a Texaco brand."
   ],
-  "edit": [
-   "parent_headquartered_in(pixar) == nyc"
+  "value_property_2": [
+   "Texaco was founded in Beaumont, Texas."
   ],
-  "worlds": {
-   "w1": {
-    "gives_up": [
-     "pixar_disney"
-    ],
-    "adds": [
-     "direct_subsidiary_of(pixar, new_owner)",
-     "headquartered_in(new_owner) == new_owner_city"
-    ]
-   },
-   "w2": {
-    "gives_up": [
-     "disney_burbank"
-    ],
-    "adds": [
-     "headquartered_in(disney) == disney_city"
-    ]
-   }
-  },
-  "queries": [
-   {
-    "q": 1,
-    "ask": "Exists(s, And(us_state(s), located_in(parent_headquartered_in(pixar), s), located_in(headquartered_in(pixar), s)))"
-   }
+  "esso_exxon": [
+   "Esso is a brand of Exxon."
   ]
- }
+ },
+ "worlds": {
+  "w1": {
+   "stores": [
+    "name_includes(the_company_formed_by_exxon_s_1999_merger,mobil)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "{exxon} ⊑ megamerger_partner_of only (inv(name_includes) value the_company_formed_by_exxon_s_1999_merger)"
+   ]
+  }
+ },
+ "source_sha256": "42a4ef5ec6a3f5fa5b9639921a2ee0a64ced28d7eed9bfd4fe854e11e2f4b765"
 }

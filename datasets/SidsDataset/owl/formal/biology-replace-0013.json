@@ -1,6 +1,6 @@
 {
  "id": "biology-replace-0013",
- "notes": "Classes are individuals here (instance_of with the catalogued chain through subclass_of). The record's bridges are background: 'no mammal is a cartilaginous fish' (firm, q0's original 'no'), 'the Act counts dolphins as adapted to the marine environment' (firm), 'dolphins have skeletons made of bone' (q1's original answer; it clashes with the edit, skeleton_made_of being functional, and every world gives it up, as each world's assumes says: the top-level gives_up), 'no shark nurses its young' (q2's bridge; the worlds that store nursing by name give it up, as w1 and w3 say). The Act's by-description storage is the record's 'it protects every marine mammal, and only marine mammals' (≡). Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30. 2026-10-31 (justify.py): q3's 'the Act protects dolphins' is its revision fact (stored by name it keeps 'yes', w1/w4; reached through the class it goes, w2/w3); the 'no' of w2/w3 is built from the edit, 'every shark is a cartilaginous fish' (the instance_of/subclass_of chain), the mammal/cartilaginous-fish disjointness and the Act's class rule (bridges). A second route, through 'no shark nurses' and 'every mammal nurses', is listed as alt_derivations (chain names the first route's own property).",
+ "notes": "Synchronized to the current main-split record. Facts in background encode the stated bridges or firm definitional premises; expected query answers are read only from the record.",
  "entities": {
   "dolphin": [
    "the dolphin"
@@ -8,93 +8,94 @@
   "mammal": [
    "a mammal"
   ],
-  "shark": [
-   "a shark"
-  ],
-  "cart_fish": [
+  "cartilaginous_fish": [
    "a cartilaginous fish"
   ],
-  "bone": [
-   "bone"
+  "great_white_shark": [
+   "the great white shark"
   ],
-  "cartilage": [
-   "cartilage"
+  "stingray": [
+   "the stingray"
   ],
-  "mmpa": [
-   "the US Marine Mammal Protection Act"
+  "alias_q2": null,
+  "lungs": [
+   "lungs"
+  ],
+  "gills": [
+   "gills"
   ]
  },
  "original": [
-  "instance_of(dolphin, mammal)"
+  "in_class(dolphin, mammal)"
  ],
  "edit": [
-  "instance_of(dolphin, shark)"
+  "in_class(dolphin, cartilaginous_fish)"
  ],
  "background": {
-  "shark_fish": "subclass_of(shark, cart_fish)",
-  "shark_cartilage": "instance_of value shark ⊑ skeleton_made_of value cartilage",
-  "mammal_not_fish": "(instance_of value mammal) disjoint (instance_of value cart_fish)",
+  "comparison_0": "in_class(great_white_shark, cartilaginous_fish)",
+  "comparison_1": "in_class(stingray, cartilaginous_fish)",
+  "bind_q2": "alias_q2 = dolphin",
+  "one_breathing_organ": "Func(breathes_with)",
   "dolphin_marine": "dolphin : MarineAnimal",
-  "dolphin_bone": "skeleton_made_of(dolphin, bone)",
-  "no_shark_nurses": "instance_of value shark ⊑ not NursesWithMilk"
+  "marine_mammal_definition": "MarineAnimal and (in_class value mammal) ⊑ MarineMammal",
+  "marine_mammal_implies": "MarineMammal ⊑ in_class value mammal"
  },
  "firm": [
-  "shark_fish",
-  "shark_cartilage",
-  "mammal_not_fish",
-  "dolphin_marine"
+  "comparison_0",
+  "comparison_1",
+  "bind_q2",
+  "one_breathing_organ",
+  "dolphin_marine",
+  "marine_mammal_definition",
+  "marine_mammal_implies"
  ],
- "gives_up": [
-  "dolphin_bone"
+ "queries": [
+  {
+   "q": 0,
+   "ask": "dolphin : in_class some (inv(in_class) value great_white_shark)"
+  },
+  {
+   "q": 1,
+   "ask": "dolphin : in_class some (inv(in_class) value stingray)"
+  },
+  {
+   "q": 2,
+   "find": "alias_q2 in_class ?"
+  },
+  {
+   "q": 3,
+   "ask": "breathes_with(dolphin, gills)"
+  },
+  {
+   "q": 4,
+   "ask": "dolphin : MarineMammal"
+  }
  ],
  "worlds": {
   "w1": {
    "stores": [
-    "dolphin : NursesWithMilk",
-    "protects(mmpa, dolphin)"
-   ],
-   "gives_up": [
-    "no_shark_nurses"
+    "breathes_with(dolphin, lungs)"
    ]
   },
   "w2": {
    "stores": [
-    "instance_of value mammal ⊑ NursesWithMilk",
-    "inv(protects) value mmpa ≡ (instance_of value mammal) and MarineAnimal"
-   ]
-  },
-  "w3": {
-   "stores": [
-    "dolphin : NursesWithMilk",
-    "inv(protects) value mmpa ≡ (instance_of value mammal) and MarineAnimal"
-   ],
-   "gives_up": [
-    "no_shark_nurses"
-   ]
-  },
-  "w4": {
-   "stores": [
-    "instance_of value mammal ⊑ NursesWithMilk",
-    "protects(mmpa, dolphin)"
+    "in_class value mammal ⊑ breathes_with value lungs",
+    "in_class value cartilaginous_fish ⊑ breathes_with value gills"
    ]
   }
  },
- "queries": [
-  {
-   "q": 0,
-   "ask": "instance_of(dolphin, cart_fish)"
-  },
-  {
-   "q": 1,
-   "find": "dolphin skeleton_made_of ?"
-  },
-  {
-   "q": 2,
-   "ask": "dolphin : NursesWithMilk"
-  },
-  {
-   "q": 3,
-   "ask": "protects(mmpa, dolphin)"
-  }
- ]
+ "bridge_refs": {
+  "comparison_0": [
+   "The great white shark is a cartilaginous fish."
+  ],
+  "comparison_1": [
+   "The stingray is a cartilaginous fish."
+  ],
+  "bind_q2": [
+   "Flipper, the star of the 1960s television series, was a dolphin."
+  ],
+  "marine_mammal_definition": [
+   "Every marine mammal is a mammal."
+  ]
+ }
 }

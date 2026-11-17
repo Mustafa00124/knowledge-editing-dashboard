@@ -1,34 +1,103 @@
 {
  "id": "geography-replace-0001",
- "notes": "Parliament and the embassies are stored by name (located_in a city) or through the capital (a rule over has_capital). The ACT route the record drops is not a world, so it is not encoded. Canberra in the ACT is a bridge of q1 (its original answer) and 'the embassies are accredited to Australia' a side fact of the rule worlds (w2, w3), both stated in the record since 2026-10-31; the accreditation is stored by those worlds only. Relations once declared in this file are catalogued in RELATIONS.md since 2026-10-30.",
+ "notes": "Re-encoded against the current main record, November 2026. Background items translate named premises and bridges; expected answers are read only from the record.",
  "entities": {
-  "australia": "Australia",
-  "sydney": ["Sydney"],
-  "canberra": ["Canberra"],
-  "nsw": ["New South Wales"],
-  "act": ["the Australian Capital Territory", "Australian Capital Territory"],
-  "parliament": ["the federal Parliament of Australia"],
-  "embassies": ["the foreign embassies in Australia"]
+  "australia": [
+   "Australia"
+  ],
+  "canberra": [
+   "Canberra"
+  ],
+  "sydney": [
+   "Sydney"
+  ],
+  "the_country_that_uluru_is_in": null,
+  "the_sydney_opera_house": [
+   "the Sydney Opera House"
+  ],
+  "the_federal_parliament_of_australia": [
+   "the federal Parliament of Australia"
+  ],
+  "australian_capital_territory": [
+   "Australian Capital Territory"
+  ],
+  "new_south_wales": [
+   "New South Wales"
+  ]
  },
- "original": ["has_capital(australia, canberra)"],
- "edit": ["has_capital(australia, sydney)"],
+ "original": [
+  "has_capital(australia,canberra)"
+ ],
+ "edit": [
+  "has_capital(australia,sydney)"
+ ],
  "background": {
-  "sydney_nsw": "located_in(sydney, nsw)",
-  "canberra_act": "located_in(canberra, act)"
+  "binding_0": "the_country_that_uluru_is_in = australia",
+  "identity_bridge_1": "stands_in(the_sydney_opera_house,sydney)",
+  "identity_uniqueness_1": "the_sydney_opera_house : stands_in only ({sydney} or not {canberra, sydney})",
+  "value_property_2": [
+   "canberra : not OnPacificCoast",
+   "sydney : OnPacificCoast"
+  ],
+  "value_attribute_related[0]": [
+   "located_in(canberra,australian_capital_territory)",
+   "located_in(sydney,new_south_wales)"
+  ]
  },
- "firm": ["sydney_nsw", "canberra_act"],
- "worlds": {
-  "w1": {"stores": ["located_in(parliament, canberra)", "located_in(embassies, canberra)"]},
-  "w2": {"stores": ["has_capital(australia, ?x) -> located_in(parliament, ?x)",
-                    "accredited_to(?e, ?c), has_capital(?c, ?x) -> located_in(?e, ?x)", "accredited_to(embassies, australia)"]},
-  "w3": {"stores": ["located_in(parliament, canberra)",
-                    "accredited_to(?e, ?c), has_capital(?c, ?x) -> located_in(?e, ?x)", "accredited_to(embassies, australia)"]},
-  "w4": {"stores": ["has_capital(australia, ?x) -> located_in(parliament, ?x)", "located_in(embassies, canberra)"]}
- },
+ "firm": [
+  "binding_0",
+  "identity_bridge_1",
+  "identity_uniqueness_1",
+  "value_property_2",
+  "value_attribute_related[0]"
+ ],
  "queries": [
-  {"q": 0, "ask": "has_capital(australia, canberra)"},
-  {"q": 1, "find": "australia has_capital/located_in ?"},
-  {"q": 2, "find": "parliament located_in ?"},
-  {"q": 3, "find": "embassies located_in ?"}
- ]
+  {
+   "q": 0,
+   "find": "the_country_that_uluru_is_in has_capital ?"
+  },
+  {
+   "q": 1,
+   "ask": "australia : has_capital some (inv(stands_in) value the_sydney_opera_house)"
+  },
+  {
+   "q": 2,
+   "ask": "australia : has_capital some OnPacificCoast"
+  },
+  {
+   "q": 3,
+   "find": "the_federal_parliament_of_australia stands_in ?"
+  },
+  {
+   "q": "related[0]",
+   "find": "australia has_capital/located_in ?"
+  }
+ ],
+ "bridge_refs": {
+  "binding_0": [
+   "Uluru is in Australia."
+  ],
+  "identity_bridge_1": [
+   "The Sydney Opera House is in Sydney."
+  ],
+  "value_property_2": [
+   "Sydney is on the Pacific coast."
+  ],
+  "value_attribute_related[0]": [
+   "Sydney is in New South Wales."
+  ]
+ },
+ "worlds": {
+  "w1": {
+   "stores": [
+    "stands_in(the_federal_parliament_of_australia,canberra)"
+   ]
+  },
+  "w2": {
+   "stores": [
+    "{australia} ⊑ has_capital only (inv(stands_in) value the_federal_parliament_of_australia)"
+   ]
+  }
+ },
+ "source_sha256": "0b0d05f7f1af25bdf3d4d95e8aa80a9db8117b09d326c880337c86afc5202ac5"
 }
