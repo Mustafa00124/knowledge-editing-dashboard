@@ -865,6 +865,9 @@ def main(argv):
         records = old.get('records', {})
         records.update(results)
         every = fol_ids()
+        # Drop results for records that no longer need Z3 (their fol queries or
+        # fol section were removed) or no longer exist, so stale failures don't linger.
+        records = {k: v for k, v in records.items() if k in set(every)}
         report = {'generated': time.strftime('%Y-%m-%d %H:%M:%S'),
                   'checker': 'z3 ' + z3.get_version_string(),
                   'summary': summary(records),
