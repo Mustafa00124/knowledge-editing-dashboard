@@ -17,6 +17,22 @@ export const QUERY_LABEL = {
   unrelated_near: 'Unrelated (near)', unrelated_far: 'Unrelated (far)',
 }
 
+// Groups the question table is split into, in display order: the edit itself,
+// then the same fact asked differently (invariance), then what follows from it
+// (logical entailment), then what must not change (locality).
+export const QUERY_GROUP = {
+  direct: 'edit',
+  contextual: 'invariance', paraphrase: 'invariance', cross_lingual: 'invariance',
+  propositional: 'entailment', derived: 'entailment', related: 'entailment',
+  unrelated_near: 'locality', unrelated_far: 'locality',
+}
+export const QUERY_GROUP_LABEL = {
+  edit: { label: 'Edit', note: 'the edited fact asked directly' },
+  invariance: { label: 'Invariance', note: 'the same fact, asked in another context, wording or language' },
+  entailment: { label: 'Logical entailment', note: 'what follows from the edit' },
+  locality: { label: 'Locality', note: 'what the edit must leave unchanged' },
+}
+
 // Question types every record will carry; until a record has one, the card
 // keeps an empty row in its place.
 export const PLACEHOLDER_TYPES = ['related']

@@ -22,7 +22,7 @@ import {
   worldLabel,
 } from '../../lib/sidsDatasetTaxonomy.js'
 import { hasChain } from './DerivationModal.jsx'
-import { QUERY_LABEL, PLACEHOLDER_TYPES, queryLabel } from '../../lib/sidsQueryLabel.js'
+import { QUERY_LABEL, QUERY_GROUP, QUERY_GROUP_LABEL, PLACEHOLDER_TYPES, queryLabel } from '../../lib/sidsQueryLabel.js'
 
 // Shared pieces of Sid's Dataset's record browser: the topic / operation /
 // box tab rows and the record card with its query table. The Datasets page
@@ -478,7 +478,16 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
             <table className="sids-query-table">
               <thead><tr><th>Query</th><th>Prompt</th><th>Answer</th><th>Derivation</th></tr></thead>
               <tbody>
-                {queryRows(rec).map((r, i) => (
+                {queryRows(rec).flatMap((r, i, all) => [
+                  // A small heading row wherever the question group changes.
+                  (i === 0 || QUERY_GROUP[all[i - 1].key] !== QUERY_GROUP[r.key]) && QUERY_GROUP_LABEL[QUERY_GROUP[r.key]] && (
+                    <tr key={`group-${i}`} className="sids-query-group">
+                      <th colSpan={4} scope="rowgroup">
+                        {QUERY_GROUP_LABEL[QUERY_GROUP[r.key]].label}
+                        <span className="sids-query-group-note">{QUERY_GROUP_LABEL[QUERY_GROUP[r.key]].note}</span>
+                      </th>
+                    </tr>
+                  ),
                   r.placeholder ? (
                   <tr key={i} className="sids-query-placeholder">
                     <td><span className={`sids-query-type sids-metric-${METRIC_OF[r.key]}`}
@@ -564,8 +573,8 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                       )}
                     </td>
                   </tr>
-                )
-                ))}
+                ),
+                ])}
               </tbody>
             </table>
           </div>
