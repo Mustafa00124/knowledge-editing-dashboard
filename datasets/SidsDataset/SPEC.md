@@ -14,8 +14,10 @@ and measures
 generalization with questions that *logically follow* from the edit, so a
 method can't pass by matching the surface form of the edit.
 
-> Under what kinds of knowledge and belief revision operations does a knowledge edit
-> succeed, propagate to what follows from it, and stay contained?
+> Under what knowledge structures, belief revision operations, and forms of
+> logical dependence can parameter-based knowledge editing succeed, and to
+> what extent can edits propagate correctly while preserving unrelated
+> knowledge?
 
 ## Terminology (description logic)
 

@@ -1,18 +1,46 @@
 # Sid's Dataset
 
-Our own knowledge-editing benchmark. Published benchmarks mostly edit simple
-facts and test generalization with paraphrases. Sid's Dataset edits three
-kinds of knowledge (facts, class rules and properties of relations) through
-three belief revision operations (insert, replace, delete). It then asks
-questions that need different kinds of reasoning to answer: whether the edit
-took, whether it survives logic, whether it spreads to what follows from it,
-and whether it stays contained. For every question, the right answer after
-the edit is worked out in advance, including the cases where it depends on
-how the model stored its knowledge. The question the dataset answers:
+*A structured benchmark for knowledge editing and belief revision*
 
-> Under what kinds of knowledge and belief revision operations does a
-> knowledge edit succeed, propagate to what follows from it, and stay
-> contained?
+Knowledge-editing research has increasingly recognized that successfully
+rewriting an individual fact does not necessarily mean that the model's
+knowledge has been updated. A successful edit must also propagate to other
+knowledge that depends on it, a property commonly evaluated as
+*portability*. However, portability is not a single phenomenon. Knowledge can
+be connected through different types and degrees of relationships, each
+requiring different forms of reasoning. Existing benchmarks investigate
+aspects of this problem, but lack a unified framework for systematically
+organizing these connections and evaluating their consequences.
+
+**Sid's Dataset addresses this gap by organizing knowledge and its
+entailments through Description Logic.** ABox, TBox, and RBox distinguish
+facts about individuals, conceptual rules, and properties of relations,
+respectively. These structures determine what kinds of consequences can
+follow from an edit. The benchmark uses formally verified entailments to
+construct questions that test whether an edit propagates across different
+logical relationships and levels of reasoning.
+
+The dataset further draws on **belief revision** to distinguish insertion,
+replacement, and deletion, and to examine the inherent difficulties of
+modifying a knowledge system. In particular, whether knowledge is explicitly
+represented or only follows from other knowledge can fundamentally affect how
+it can be revised. Some revisions admit multiple logically valid outcomes
+rather than a unique ground truth. Sid's Dataset explicitly identifies these
+cases, allowing failures arising from inherent ambiguity to be distinguished
+from failures of the editing method itself.
+
+Finally, the benchmark extends evaluation beyond commonly studied older
+models and editing methods. It evaluates a broader range of methods,
+including recent approaches designed to improve portability or dynamically
+select editing locations, across four modern instruction-tuned language
+models.
+
+### Central research question
+
+> **Under what knowledge structures, belief revision operations, and forms of
+> logical dependence can parameter-based knowledge editing succeed, and to
+> what extent can edits propagate correctly while preserving unrelated
+> knowledge?**
 
 The study has five parts. The tables below give each part, then the values
 inside it. [`SPEC.md`](SPEC.md) is the full specification the records are
