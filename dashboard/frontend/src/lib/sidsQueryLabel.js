@@ -12,7 +12,7 @@ import { DERIVATION_NAME } from './sidsDatasetTaxonomy.js'
 // Record order (REFINEMENTS.md section 7): the edit outwards, everything that
 // should change before what must not.
 export const QUERY_LABEL = {
-  direct: 'Direct', functional: 'Functional (old answer)', contextual: 'Contextual', paraphrase: 'Paraphrase', cross_lingual: 'Cross-lingual', propositional: 'Propositional',
+  direct: 'Direct', functional: 'Functional (old answer)', contextual: 'Contextual', paraphrase: 'Paraphrase', cross_lingual: 'Cross-lingual', propositional: 'Propositional reasoning',
   derived: 'Derived', related: 'Related',
   unrelated_near: 'Unrelated (near)', unrelated_far: 'Unrelated (far)',
 }
@@ -42,8 +42,12 @@ export const FORM_LABEL = { not: 'negation', and: 'conjunction', or: 'disjunctio
 const hopsText = (n) => `${n} hop${n === 1 ? '' : 's'}`
 
 // Label of one question: its type plus what the item says about it, in brackets.
+// Revamp records name each reasoning question's family (TEMPLATES.md section 2).
+const INFERENCE_LABEL = { conceptual: 'Concept reasoning', relational: 'Relational reasoning', premise: 'Premise revision' }
+
 export function queryLabel(type, item = {}) {
-  const base = QUERY_LABEL[type] || String(type || '').replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
+  const base = (type === 'derived' && INFERENCE_LABEL[item.inference])
+    || QUERY_LABEL[type] || String(type || '').replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
   const inner = []
   if (type === 'propositional' && item.form) inner.push(FORM_LABEL[item.form] || item.form)
   if (type === 'derived' || type.startsWith?.('related')) {
@@ -51,7 +55,7 @@ export function queryLabel(type, item = {}) {
     if (item.derivation && item.derivation !== 'none') inner.push(DERIVATION_NAME[item.derivation] || item.derivation)
     if (item.task && item.task !== 'answer') inner.push(item.task)
     // Revamp records tag each reasoning question as stored or derived.
-    if (item.inference && item.derivability === 'very_unlikely') inner.push('stored')
+    if (item.inference && item.derivability) inner.push(item.derivability === 'very_unlikely' ? 'stored' : 'derived')
   }
   if (type === 'cross_lingual' && item.language) inner.push(item.language)
   return inner.length ? `${base} (${inner.join(', ')})` : base

@@ -1,5 +1,11 @@
 # Inventory: People
 
+> **Not ready for generation.** Needs the post-pilot revision Geography got on
+> 2026-11-18 (see PILOT_FINDINGS.md): a distinguishing parent per class and a
+> usage scope (CA or TBox) per pair, existential and universal axioms that state
+> consequences and differ, belief set revision facts, and a mechanical
+> cross-check of every claimed tag against RELATIONS.md.
+
 The vetted concepts and roles a generating agent may use for People records,
 why each was chosen, and the cautions that come with it. Axioms are defined
 in [`CONCEPTS.md`](../CONCEPTS.md) and [`RELATIONS.md`](../RELATIONS.md); this

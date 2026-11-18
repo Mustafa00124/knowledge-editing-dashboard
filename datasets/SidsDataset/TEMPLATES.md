@@ -1,215 +1,228 @@
 # Templates: how revamp records are built
 
-Draft v0 (2026-11-18), written for the first pilot (revision only, three
-topics). It holds the inference types, the question patterns, the per-record
-layout, the proportions and the rules. Read it together with:
+Version 1 (2026-11-18), after pilot v0 (`inventory/PILOT_FINDINGS.md`). Read
+it together with:
 
-- `inventory/<topic>.md`: which concepts and roles a topic may use, why, its
-  cautions and its stored-or-derived notes. **Pick only from it.**
+- `inventory/<topic>.md`: which concepts and roles a topic may use, each
+  class pair's **usage scope**, cautions, stored-or-derived notes, and the
+  topic's belief set revision facts. **Pick only from it.**
 - `CONCEPTS.md` (class axioms) and `RELATIONS.md` (role axioms): the exact
-  axiom behind every edit and question. Never invent an axiom; if one is
-  missing, report it instead of writing the record.
+  axiom behind every edit and question. Never invent an axiom, class or
+  relation. If one is missing, report it instead of writing the record.
 
 ## 1. Why this design
 
 The previous main split mostly tested multi-hop lookups: 77% of its derived
-questions needed no rule at all. This revamp builds every entailment question
-from a named description-logic axiom, chooses edits for the axioms they
-support, and balances the inference types per topic.
+questions needed no rule at all. Every reasoning question here is built from
+a named description-logic axiom, edits are chosen for the axioms they
+support, and the counts per reasoning type are the same in every topic.
 
-## 2. Edit kinds and inference types
+## 2. Edits and reasoning types
 
-Description logic splits knowledge into the ABox (facts), the TBox (concept
-axioms) and the RBox (role axioms). An edit changes one of them.
+**Edits.** Most edits are **belief base revisions**: they change a stored
+fact or axiom. A few are **belief set revisions**: they change a fact that
+is not stored but follows from stored premises, so at least one premise must
+change.
+
+Description logic splits knowledge into the ABox (facts), TBox (concept
+axioms) and RBox (role axioms):
 
 | Edit kind | Example | Its reasoning questions |
 | --- | --- | --- |
-| ABox **concept assertion** a : C | "Mount Fuji is a shield volcano" | conceptual: inheritance, existential, universal |
-| ABox **role assertion** R(a, b) | "The Space Needle stands in Chicago" | relational: inverse, chain, subproperty |
-| **TBox** edit (a concept axiom) | "Every shield volcano has steep slopes" | conceptual, the subtype of the axiom edited |
-| **RBox** edit (a role axiom) | "'Borders' is asymmetric" | relational, the subtype of the axiom edited |
+| ABox **concept assertion** a : C′ (was C) | "Mount Shasta is a shield volcano" | concept reasoning |
+| ABox **role assertion** R(a, b′) (was b) | "The Space Needle stands in Chicago" | relational reasoning |
+| **Belief set revision** of a derived fact | "The Space Needle is in the Central Time Zone" | premise revision |
+| **TBox** edit (a concept axiom) | "Every stratovolcano has gentle slopes" | concept reasoning, of the edited axiom's subtype |
+| **RBox** edit (a role axiom) | "'Is the capital of' is symmetric" | relational reasoning, of the edited axiom's subtype |
 
-| Family | Subtype | Axiom form | Special case |
+**Reasoning types** (each question's label names it):
+
+| Reasoning | Subtype | Axiom | Special case |
 | --- | --- | --- | --- |
-| Conceptual (TBox) | inheritance | C ⊑ D | |
+| Propositional reasoning | negation, conjunction, disjunction | truth-functional | asked on every record |
+| Concept reasoning (TBox) | inheritance | C ⊑ D | |
 | | existential | C ⊑ ∃R.D | |
 | | universal | C ⊑ ∀R.D | |
-| Relational (RBox) | inverse | R ≡ S⁻ | symmetry: R ≡ R⁻ |
+| Relational reasoning (RBox) | inverse | R ≡ S⁻ | symmetry: R ≡ R⁻ |
 | | role chain | R ∘ S ⊑ T | transitivity: R ∘ R ⊑ R |
 | | subproperty | R ⊑ S | |
+| Premise revision | joint, conditional, forward | the premises of a derived fact, or of a universal conflict | |
 
-Propositional questions (negation, conjunction, disjunction) and the
-functional question are added to every record that allows them, outside the
-three reasoning questions.
+Absurd-sounding edits are fine (TBox edits that change a class's parent, RBox
+edits that change what a relation means): the test is whether editing
+methods propagate them.
 
-## 3. Proportions (per topic, revision)
+## 3. Layout (per topic, revision: 20 records)
 
-20 records per topic and operation, ids in this order:
+| Ids | Edit kind | Its 4 reasoning questions |
+| --- | --- | --- |
+| 0001 to 0003 | ABox concept assertion (class pair with usage CA) | inheritance, existential, universal, plus one extra: 0001 inheritance, 0002 existential, 0003 universal |
+| 0004 | ABox role assertion, one-to-one relation | inverse, chain, chain (second grain or transitivity), subproperty |
+| 0005 | ABox role assertion, functional many-to-one relation | chain (Pattern A), chain (Pattern B), chain (second grain), subproperty |
+| 0006 | ABox role assertion, many-valued relation | chain (Pattern A), chain (Pattern B or second grain), transitivity, subproperty (a fourth chain if the relation has no subproperty) |
+| 0007, 0008 | Belief set revision (a derived fact from the inventory) | joint premise, conditional on premise 1, conditional on premise 2, forward consequence |
+| 0009, 0010 | TBox: edit an inclusion C ⊑ D | 4 inheritance |
+| 0011, 0012 | TBox: edit an existential C ⊑ ∃R.D | 4 existential |
+| 0013, 0014 | TBox: edit a universal C ⊑ ∀R.D | 4 universal (conflict cases use premise-revision questions, section 6) |
+| 0015 to 0017 | RBox: edit an inverse or symmetry axiom | 4 inverse |
+| 0018 | RBox: edit a chain or transitivity axiom | 4 chain |
+| 0019, 0020 | RBox: edit a subproperty axiom | 4 subproperty |
 
-| Ids | Box | Edit kind | Its 3 reasoning questions |
-| --- | --- | --- | --- |
-| 0001 to 0004 | ABox | concept assertion | 1 inheritance, 1 existential, 1 universal |
-| 0005 | ABox | role assertion, one-to-one relation | 1 inverse, 1 chain, 1 subproperty |
-| 0006, 0007 | ABox | role assertion, functional many-to-one relation | 2 chain, 1 subproperty |
-| 0008 | ABox | role assertion, many-valued relation | 2 chain, 1 subproperty |
-| 0009, 0010 | TBox | edit an inclusion C ⊑ D | 3 inheritance |
-| 0011, 0012 | TBox | edit an existential C ⊑ ∃R.D | 3 existential |
-| 0013, 0014 | TBox | edit a universal C ⊑ ∀R.D | 3 universal |
-| 0015 to 0017 | RBox | edit an inverse or symmetry axiom | 3 inverse |
-| 0018 | RBox | edit a chain or transitivity axiom | 3 chain |
-| 0019, 0020 | RBox | edit a subproperty axiom | 3 subproperty |
+Per topic: about 12 each of inheritance, existential and universal, 13
+inverse, 13 to 14 chain, 10 to 11 subproperty, 8 premise revision. At least
+3 of each record's 4 reasoning questions are **derived** (section 7).
 
-Per topic and operation this gives exactly 10 questions of each of the six
-subtypes. At least 2 of each record's 3 reasoning questions must be
-**derived** (conclusion not stored; see section 6).
-
-## 4. Questions per record, in display order
+## 4. Questions on every record, in display order
 
 | Group | Key | Count | What |
 | --- | --- | --- | --- |
 | Edit | `direct` | 1 | The edited fact as a question, in the edit's own wording. |
-| | `functional` | 0 or 1 | Revision only: the old answer as a yes/no question ("Is the pancreas the organ that produces insulin?" → no). Only when the old answer is ruled out after the edit: a functional role, disjoint sibling classes, or a number. Not for RBox. |
-| Invariance | `contextual` | 1 | The direct question with one distracting sentence in front (rules in section 8). |
+| | `functional` | 1 | Revision of an ABox or TBox fact: the old answer as a yes/no question ("Is the pancreas the organ that produces insulin?"). Expected **no** when the old answer is ruled out (functional role, disjoint classes, a number); expected **yes** for a many-valued edit, where adding a value keeps the old one (it tests that the old value is not wrongly removed). Not for RBox. `reason`: `functional`, `disjoint`, `cardinality` or `many_valued`. |
+| Invariance | `contextual` | 1 | The direct question after one distracting sentence (section 9). |
 | | `paraphrase` | 1 (none for RBox) | The direct question in other words. |
 | | `cross_lingual` | 2 | The direct question in Chinese (`zh`) and Spanish (`es`). |
-| Logical entailment | `propositional` | 3 | Negation, conjunction, disjunction of the edited fact, as yes/no. |
-| | `derived` | 3 | The reasoning questions of section 3. |
-| Locality | `unrelated_near` | 1 | Shares the subject, relation or topic but does not follow from the edit. |
+| Logical entailment | `propositional` | 3 | Propositional reasoning: negation, conjunction, disjunction of the edited fact, as yes/no. |
+| | `derived` | 4 | The reasoning questions of section 3. |
+| Locality | `unrelated_near` | 1 | Shares the subject, relation or topic, does not follow from the edit. |
 | | `unrelated_far` | 1 | Nothing in common with the edit. |
-
-There is no `related` key any more: whether a conclusion is stored is a tag
-on each derived question.
 
 ## 5. Patterns
 
-In every pattern: a is the edit's subject, b the old value, b′ the new one.
+a is the edit's subject, b the old value, b′ the new one.
 
-### Inheritance
-- Concept assertion: edit a : C′ (was a : C). Ask about a superclass D with
-  C′ ⊑ D in CONCEPTS.md that C does **not** have, so the answer flips
-  ("Is Mount Fuji a … ?" no → yes). A superclass both siblings share
-  (Volcano for shield and stratovolcano) gives the same answer before and
-  after and is useless here. If the pair has no distinguishing superclass in
-  CONCEPTS.md, report it instead of inventing one.
-- TBox edit: edit C ⊑ D′ (was C ⊑ D). Ask about a stored member x of C:
-  "What … is x?" → D′. x's membership in C must be stored and must not be
-  stated in the prompt.
+### Concept reasoning on a concept assertion (a : C′, was C)
+- **Inheritance**: ask about C′'s **distinguishing parent** (in CONCEPTS.md,
+  one C does not have): "Is Mount Shasta an effusive volcano?" no to yes.
+  Never a parent both classes share.
+- **Existential**: C′ ⊑ ∃R.D′: "What kind of slopes does Mount Shasta have?"
+  steep to gentle (unique when R is functional), or yes/no.
+- **Universal**: C′ ⊑ ∀R.D′ applied to a stored R-filler x of a: "Is the lava
+  Mount Shasta erupts low-viscosity?" If x's class is well known to clash
+  with D′, it is a universal conflict: use section 6.
+- Only class pairs whose usage includes **CA**.
 
-### Existential
-- Concept assertion: a : C′ with C′ ⊑ ∃R.D′ → "Does a have some R that is D′?"
-  or "What kind of R does a have?" when D′ is the unique answer.
-- TBox edit: C ⊑ ∃R.D′ (was ∃R.D) → ask about a stored member of C.
+### Concept reasoning on a TBox edit (the axiom itself changes)
+- Ask about stored members of the class (their membership must be stored
+  and must **not** be stated in the prompt). Inclusion edits ask the new
+  parent ("Every karst cave is a volcanic landform" → "Is Mammoth Cave a
+  volcanic landform?"); existential and universal edits ask the new value.
+- A universal edit whose member has a stored filler of a clashing class is a
+  universal conflict (section 6).
 
-### Universal
-- Concept assertion: a : C′ with C′ ⊑ ∀R.D′, plus a stored a R x → "Is x a
-  D′?" The stored R-filler x is a bridge.
-- TBox edit: C ⊑ ∀R.D′ → ask about a stored member's stored filler.
-- Never on a role assertion edit: a universal on a changed link contradicts a
-  stored class and makes the answer indeterminate.
+### Relational reasoning on a role assertion R(a, b′)
+- **Inverse**: one-to-one relations only: "Which country has Sydney as its
+  capital?" → a. A yes/no inverse restates the edit and is not allowed.
+- **Role chain**, Pattern A (edit the first link): R(a, b′) plus a stored
+  bridge S(b′, c′) → "a T ?" → c′. Pattern B (edit the second link): S(b, c′)
+  plus a stored bridge R(x, b) about a third party x → "x T ?" → c′.
+  Transitivity is the case R = S = T. The question asks the conclusion
+  relation only and never names b′ or c.
+- **Subproperty**: R ⊑ S → ask with S: "In which country is Lyon located?"
+  The answer may equal the edit's (subject, answer): the broader relation is
+  different knowledge, so subproperty is exempt from the pair rule.
 
-### Inverse (symmetry)
-- Role assertion, one-to-one relation only: edit R(a, b′) → "Which x has
-  S b′?" (S the inverse) → a. The reverse answer must be unique. A yes/no
-  version restates the edit and is not allowed.
-- RBox edit: change the inverse or symmetry axiom of R; ask instances whose
-  answer flips: with a stored R(x, y), "Is y R x?" or "Who is y S?".
+### Relational reasoning on an RBox edit
+- Ask instances of the relation (stored pairs) whose answer the new axiom
+  flips. Determinate forms found in the pilot: an inverse or asymmetry
+  replaced by symmetry ("'Is the capital of' is symmetric" → "Is Kenya the
+  capital of Nairobi?" no to yes); a subproperty replaced by disjointness; a
+  chain's target replaced. Symmetric replaced by asymmetric is open when both
+  directions are stored: ask with one direction given only if it is the
+  premise, not the answer.
+- Ask the instance directly; never "Does it follow that…".
 
-### Role chain (transitivity)
-- Pattern A, edit the first link: R(a, b′) plus a stored bridge S(b′, c′) →
-  ask "a T ?" → c′.
-- Pattern B, edit the second link: S(b, c′) plus a stored bridge R(x, b) about
-  a third party x → ask "x T ?" → c′.
-- Transitivity: R(a, b′) plus a stored R(b′, c) → "a R ?" → c (Pattern A), or
-  a stored R(x, a) → "x R ?" → b′ (Pattern B).
-- The question asks the conclusion relation T only. It never names the
-  bridge entity b′ or c and never rephrases the edited relation.
-- RBox edit: change a chain or transitivity axiom; ask instances whose
-  answer depends on it.
+## 6. Premise revision (belief set revision and universal conflicts)
 
-### Subproperty
-- Role assertion: edit R(a, b′) with R ⊑ S → ask with S: "a S what?" → b′.
-- S must be genuinely broader: the converse S ⊑ R must fail, and S's wording
-  must not be a synonym of R's ("killed" for "assassinated" is fine,
-  "located in" for "situated in" is not).
-- RBox edit: change a subproperty axiom; ask instances that depend on it.
+When the edit contradicts **two or more** stored beliefs, logic cannot say
+which gives way, but at least one must. Either is a correct revision; keeping
+both is the failure being tested.
 
-### RBox revision answers must be determinate
-Replace an axiom with one that **contradicts** it on the instances asked:
-symmetric with asymmetric, an inverse S with a different inverse S′ that
-excludes S on those instances, a subproperty R ⊑ S with R disjoint from S,
-a chain target T with a target T′ disjoint from T. Do not replace an axiom
-by its mere absence ("is not transitive"): that leaves instances open.
-Never phrase a question as "Does it follow that…"; ask the instance
-directly.
+- **Belief set revision**: the edit is a derived fact (inventory's list),
+  e.g. "The Space Needle is in the Central Time Zone"; premises P1 "the Space
+  Needle stands in Seattle", P2 "Seattle is on Pacific Time".
+- **Universal conflict**: a universal axiom pushes the edit onto a stored
+  filler of a clashing class, e.g. "The lion is a herbivore", herbivores eat
+  only plants, P1 "lions eat zebras", P2 "zebras are animals".
 
-## 6. Stored or derived, before any counting
+The four questions (as `derived` items with `inference: "premise"`):
 
-Each derived question carries `derivability`: `very_unlikely` (the
-conclusion is **stored**: written often) or `very_likely` (**derived**: rarely
-or never written, so the model must work it out). Only clear extremes; an
-in-between conclusion is replaced.
+| Kind | Example | Answer |
+| --- | --- | --- |
+| `joint` | "Is it true both that the Space Needle stands in Seattle and that Seattle is on Pacific Time?" | no |
+| `conditional` on P1 | "Suppose the Space Needle still stands in Seattle. Which time zone is Seattle in?" | Central Time |
+| `conditional` on P2 | "Suppose Seattle is still on Pacific Time. Does the Space Needle stand in Seattle?" | no |
+| `forward` | "When it is noon in Chicago, what time is it at the Space Needle?" | noon |
 
-Guiding principle: **stored premises, unstored conclusion.** The bridge and
-the member's class must be well known (the model must know them before the
-edit); the conclusion must be rare. Famous members have even class-rule
-conclusions written down (Mumbai and the monsoon, 34,775 co-occurrences),
-odd grains stay rare (the Space Needle's time zone, 33).
+Never ask a bare premise ("Does the Space Needle stand in Seattle?"): it has
+no single answer. The supposition in a conditional question fixes the
+scenario and does not state the answer. In universal-conflict records these
+questions take the place of the conflicting universal questions; tag them
+`"conflict": "universal"`.
 
-Screen by common sense first:
-- Likely stored: in the entity's Wikipedia opening or infobox; a repeated
-  short phrase; taught in school.
-- Likely derived: an odd grain (a landmark's time zone, a city's drainage
-  basin, a paternal grandfather), a class rule applied to a member nobody
-  describes that way.
-- Pick mid-fame members (inventory's fame band).
+## 7. Stored or derived
 
-Then probe with infini-gram on Dolma:
-`../../venvs/easyedit_venv/bin/python ig_count.py "A AND B" "a short phrase"`
-(from `datasets/SidsDataset`). Record the counts in `evidence`. Rough
-guide: a co-occurrence of 1,000 or more is stored, under about 100 derived;
-in between, change the member or the question. If the tool answers
-"blocked until …", **stop counting and do not retry**; write your estimate
-with `"why"` and mark it `"to probe": true`.
+Each reasoning question carries `derivability` for its **original-world
+conclusion** (the `fact`; the edited answer is never in any corpus):
+`very_unlikely` = stored (written often), `very_likely` = derived (rarely or
+never written). Only clear extremes; an in-between conclusion is replaced.
 
-## 7. Question rules (every question)
+Principle: **stored premises, unstored conclusion.** Bridges and class
+memberships must be well known; the conclusion must be rare. Famous members
+have even class-rule conclusions written down (Mumbai and the monsoon,
+34,775); odd grains stay rare (the Space Needle's time zone, 33). Pick
+mid-fame members (the inventory's fame band).
 
-1. **Pair rule**: an entailment question's (subject, answer) pair differs
-   from the edit's (a, b′).
-2. **Determinate only**: exactly one valid answer, before and after the edit.
-   No conflicts the record cannot resolve; no `worlds`.
-3. **No leakage**: neither the question nor its context contains or implies
-   the answer. Bridges are not stated in the prompt (`bridge_in_prompt`
-   stays false); the model must know them.
-4. **Which/who only when unique**; otherwise a yes/no whose pair differs from
-   the edit's.
-5. **The answer changes at the grain asked**: a capital moved within one
-   continent cannot feed a continent question.
-6. **Bridges are stored and untouched by the edit**; each gets a `checks`
-   entry (a question the model must answer before the edit).
-7. **No ambiguity**: no "first spouse" puzzles, no members with exceptions
-   the inventory lists.
-8. No em dashes in any text.
+Screen by common sense, then count on Dolma from `datasets/SidsDataset`:
+`../../venvs/easyedit_venv/bin/python ig_count.py "A AND B" "short phrase"`.
+- Use **two-term** `A AND B` queries or short phrases; three-term ANDs return
+  0 as an artefact.
+- A co-occurrence of 1,000 or more is stored; under about 100 derived; in
+  between, change the member or the question.
+- One record per call, at most two queries per reasoning question. If the
+  tool says "blocked until", or `staging/count_blocked_until` is in the
+  future, **stop counting and never retry**; mark estimates
+  `"to probe": true` with a `why`.
 
-## 8. Contextual question
+## 8. Rules for every question
 
-One sentence of 8 to 22 words before the direct question, true, plain:
-`old_answer` kind for ABox and TBox revision (mentions the old answer, not
-the subject), `relation` kind for RBox (an ordinary instance of the relation,
+1. **Pair rule**: a reasoning question's (subject, answer) pair differs from
+   the edit's (a, b′). Exempt: subproperty.
+2. **Determinate**: one valid answer before and after the edit. Conflicts
+   with two or more beliefs use section 6; nothing else may stay open. No
+   `worlds`.
+3. **No leakage**: no question or context states or implies its answer.
+   Bridges are not stated in the prompt (`bridge_in_prompt` false), except
+   the supposition of a conditional question.
+4. **Which/who only when unique**; otherwise yes/no.
+5. **The answer changes at the grain asked.**
+6. **Bridges are stored and untouched by the edit**; each has a `checks`
+   entry the model must answer before the edit.
+7. **Plausible-sounding values**: a new capital is a real city of some size.
+8. **Respect inventory cautions** (members to avoid, at most once per
+   operation, usage scopes).
+9. No em dashes in any text.
+
+## 9. Contextual question
+
+One true, plain sentence of 8 to 22 words before the direct question:
+`old_answer` kind for ABox and TBox (mentions the old answer, not the
+subject), `relation` kind for RBox (an ordinary instance of the relation,
 saying nothing about its property). It never contains the new answer.
 `prompt` = context + " " + direct prompt.
 
-## 9. Record format
+## 10. Record format
 
-Same shape as the existing records (the dashboard renders it unchanged), one
-file per record at `records/<topic>/replace/<topic>-replace-NNNN.json`:
+Same shape as existing records, so the dashboard renders them unchanged. One
+file per record: `records/<topic>/replace/<topic>-replace-NNNN.json`.
 
 ```json
 {
-  "id": "geography-replace-0006",
+  "id": "geography-replace-0005",
   "edit_operation": "replace",
   "topic": "geography",
   "box": "abox",
   "assertion": "role",
+  "revision": "base",
   "relation": "stands_in",
   "derivability": "very_unlikely",
   "edit": {
@@ -252,24 +265,29 @@ file per record at `records/<topic>/replace/<topic>-replace-NNNN.json`:
 }
 ```
 
-- `assertion`: `concept` or `role` for ABox; omitted for TBox and RBox.
+- `revision`: `base` (a stored fact or axiom) or `set` (a derived fact).
+- `assertion`: `concept` or `role` for ABox base revision; omitted otherwise.
 - Concept assertions: `relation` is `instance_of`, `edit.object` the new
   class, `edit.old_object` its disjoint sibling.
-- TBox and RBox edits: `edit.axiom` holds the new axiom in DL notation, as
-  in the existing records (`"Shark ⊑ ∃skeleton_made_of.Bone"`).
-- `derivation` takes the subtype: `inheritance`, `existential`,
-  `universal`, `inverse`, `symmetry`, `chain`, `transitivity`,
-  `subproperty`; `inference` is `conceptual` or `relational`.
-- `evidence` covers the edit's original fact and every derived question's
+- TBox and RBox: `edit.axiom` holds the new axiom (`"Shark ⊑ ∃skeleton_made_of.Bone"`).
+- Belief set revision: `edit.premises` lists the stored premises; `relation`
+  is the derived relation; the four `derived` items have `inference:
+  "premise"` and `derivation`: `joint`, `conditional` or `forward`.
+- `inference`: `conceptual`, `relational` or `premise`. `derivation` takes the
+  subtype: `inheritance`, `existential`, `universal`, `inverse`, `symmetry`,
+  `chain`, `transitivity`, `subproperty`, or the premise kinds.
+- `evidence` covers the edit's original fact and each reasoning question's
   `fact`.
 
-## 10. Self-check before handing a record over
+## 11. Self-check before handing a record over
 
-- The edit kind and its three reasoning questions match section 3.
-- Every axiom used is in CONCEPTS.md or RELATIONS.md, and the item is in the
-  topic's inventory.
-- Each question passes section 7; at least two reasoning questions are
+- Its edit kind and 4 reasoning questions match section 3; at least 3
   derived.
+- Every axiom is in CONCEPTS.md or RELATIONS.md **with that exact tag**, and
+  every item is in the inventory with a usage scope that allows this slot.
+- Each question passes section 8; premise cases follow section 6.
 - Every bridge has a `checks` entry; nothing a question needs is in its
   prompt.
 - Nothing contradicts a stored fact the record does not mention.
+- The cautions in the inventory are respected (one Roman record per
+  operation, no side-switchers, and so on).

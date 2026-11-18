@@ -25,27 +25,42 @@ questions are built from these axioms is in `TEMPLATES.md`.
   (`SolubleRock`, `{December}`); a question built from it expects that, never
   a more specific member the axiom does not entail.
 - `{…}` is a nominal (a fixed value or set of values).
+- **A distinguishing parent for concept-assertion pairs.** A pair used for
+  ABox concept-assertion edits needs, for each class, a parent the sibling
+  does not have (`ShieldVolcano ⊑ EffusiveVolcano`, `Stratovolcano ⊑
+  ExplosiveVolcano`), so an inheritance question flips. A parent both share
+  (`Volcano`) gives the same answer before and after.
+- **Axioms state consequences, not definitions.** An existential or universal
+  axiom must say something membership does not already mean
+  ("Moonwalker ⊑ ∃walked_on.Moon" is the definition of a moonwalker and makes
+  the question restate the edit), and a class's ∃ and ∀ axioms must say
+  different things.
+- **Usage column.** Each row says which edit kinds the class may serve:
+  `CA` (ABox concept assertion: needs a distinguishing parent and distinct,
+  consequence-stating ∃ and ∀) and `TBox` (TBox edits).
 
 ## Geography
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Example member |
-| --- | --- | --- | --- | --- | --- |
-| `ShieldVolcano` | ⊑ `Volcano` ⊑ `Mountain` ⊑ `Landform` | ⊑ ∃`has_slope`.`Gentle` | ⊑ ∀`built_from`.`BasalticLava` | `Stratovolcano` | Mauna Loa |
-| `Stratovolcano` | ⊑ `Volcano` ⊑ `Mountain` ⊑ `Landform` | ⊑ ∃`has_slope`.`Steep` | ⊑ ∀`built_from`.(`LavaLayer` ⊔ `VolcanicAsh`) | `ShieldVolcano` | Mount Fuji |
-| `Fjord` | ⊑ `CoastalInlet` ⊑ `Landform` | ⊑ ∃`formed_by`.`Glacier` | ⊑ ∀`opens_into`.`Sea` | `Ria` | Sognefjord |
-| `Ria` | ⊑ `CoastalInlet` ⊑ `Landform` | ⊑ ∃`formed_by`.`River` | ⊑ ∀`opens_into`.`Sea` | `Fjord` | Ría de Vigo |
-| `KarstCave` | ⊑ `Cave` ⊑ `Landform` | ⊑ ∃`formed_by`.`Dissolution` | ⊑ ∀`formed_in`.`SolubleRock` | `LavaTube` | Mammoth Cave |
-| `LavaTube` | ⊑ `Cave` ⊑ `Landform` | ⊑ ∃`formed_by`.`LavaFlow` | ⊑ ∀`formed_in`.`VolcanicRock` | `KarstCave` | Kazumura Cave |
-| `SouthernHemispherePlace` | ⊑ `Place` | ⊑ ∃`has_summer_in`.{December–February} | ⊑ ∀`has_summer_solstice_in`.{December} | `NorthernHemispherePlace` | Santiago |
-| `NorthernHemispherePlace` | ⊑ `Place` | ⊑ ∃`has_summer_in`.{June–August} | ⊑ ∀`has_summer_solstice_in`.{June} | `SouthernHemispherePlace` | Madrid |
-| `ArcticCirclePlace` | ⊑ `NorthernHemispherePlace` ⊑ `Place` | ⊑ ∃`has_midnight_sun_in`.`Summer` | ⊑ ∀`has_midnight_sun_in`.`Summer` | `TropicalPlace` | Tromsø |
-| `MonsoonClimatePlace` | ⊑ `ClimatePlace` ⊑ `Place` | ⊑ ∃`rainier_season_in`.`Summer` | ⊑ ∀`dry_season_in`.`Winter` | `DesertClimatePlace` | Mumbai |
-| `LandlockedCountry` | ⊑ `Country` ⊑ `PoliticalUnit` | ⊑ ∃`borders`.`Country` | ⊑ ∀`borders`.¬`SeaOrOcean` | `CoastalCountry` | Paraguay |
-| `Enclave` | ⊑ `Territory` ⊑ `PoliticalUnit` | ⊑ ∃`enclave_within`.`State` | ⊑ ∀`borders`.{the state it lies within} | `Exclave` | Lesotho |
+| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ShieldVolcano` | ⊑ `EffusiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{gentle} | ⊑ ∀`erupts`.`LowViscosityLava` | `Stratovolcano` | CA, TBox | Mauna Loa |
+| `Stratovolcano` | ⊑ `ExplosiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{steep} | ⊑ ∀`erupts`.`ViscousLava` | `ShieldVolcano` | CA, TBox | Mount Fuji |
+| `MonsoonClimatePlace` | ⊑ `TropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{summer} | ⊑ ∀`dry_season_in`.{winter} | `DesertClimatePlace` | CA, TBox | Pune |
+| `DesertClimatePlace` | ⊑ `AridClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{hot days and cold nights} | ⊑ ∀`dry_season_in`.{all year} | `MonsoonClimatePlace` | CA, TBox | Cairo |
+| `Fjord` | ⊑ `GlacialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`Glacier` | ⊑ ∀`has_cross_section`.{U-shaped} | `Ria` | TBox | Sognefjord |
+| `Ria` | ⊑ `FluvialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`River` | ⊑ ∀`has_cross_section`.{V-shaped} | `Fjord` | TBox | Ría de Vigo |
+| `KarstCave` | ⊑ `KarstLandform` ⊑ `Cave` | ⊑ ∃`formed_by`.`Dissolution` | ⊑ ∀`formed_in`.`SolubleRock` | `LavaTube` | TBox | Mammoth Cave |
+| `LavaTube` | ⊑ `VolcanicLandform` ⊑ `Cave` | ⊑ ∃`formed_by`.`LavaFlow` | ⊑ ∀`formed_in`.`VolcanicRock` | `KarstCave` | TBox | Kazumura Cave |
+| `SouthernHemispherePlace` | ⊑ `Place` | ⊑ ∃`has_summer_in`.{December to February} | ⊑ ∀`has_summer_solstice_in`.{December} | `NorthernHemispherePlace` | TBox | Santiago |
+| `NorthernHemispherePlace` | ⊑ `Place` | ⊑ ∃`has_summer_in`.{June to August} | ⊑ ∀`has_summer_solstice_in`.{June} | `SouthernHemispherePlace` | TBox | Madrid |
+| `LandlockedCountry` | ⊑ `Country` | ⊑ ∃`borders`.`Country` | ⊑ ∀`borders`.¬`SeaOrOcean` | `CoastalCountry` | TBox | Paraguay |
+| `Enclave` | ⊑ `Territory` | ⊑ ∃`enclave_within`.`State` | ⊑ ∀`borders`.{the state it lies within} | `Exclave` | TBox | Lesotho |
 
-`ArcticCirclePlace` and `TropicalPlace` are disjoint, but not exhaustive
-siblings; `TropicalPlace` needs its own row before it is used as an edit
-target. `DesertClimatePlace`, `CoastalCountry` and `Exclave` likewise.
+Only the volcano and climate pairs meet every CA requirement; the others lack
+a distinguishing parent or have an existential that restates their parent
+(a karst landform is by definition formed by dissolution), so they serve TBox
+edits only. `ArcticCirclePlace` was dropped: its existential and universal
+named the same fact.
 
 ## People
 
