@@ -81,7 +81,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `borders` | a borders b | associative | `symmetric`, `cardinality:many` | France borders Spain. |
 | `has_capital` | a's capital is b | associative | `functional`, `inverse:capital_of` | France's capital is Paris. |
 | `capital_of` | a is the capital of b | associative | `functional`, `inverse:has_capital`, `subproperty:located_in`, `chain:located_in->located_in` | Paris is the capital of France. |
-| `on_river` | city a lies on river b | associative | `inverse:flows_through`, `cardinality:many` | Baghdad lies on the Tigris. |
+| `on_river` | city a lies on river b | associative | `inverse:flows_through`, `chain:drains_into->in_drainage_basin_of`, `cardinality:many` | Baghdad lies on the Tigris. |
 | `in_time_zone` | place a observes time zone b | associative | `functional` | The Golden Gate Bridge is in the Pacific Time Zone. |
 | `formed_by` | landform a was formed (carved, raised, laid down) by process or agent b | causal | `causal`, `asymmetric`, `inverse:formed`, `cardinality:many` | The Himalayas were formed by the collision of the Indian and Eurasian plates. |
 | `warmed_by` | region a's climate is warmed by b | causal | `causal`, `asymmetric`, `inverse:warms`, `cardinality:many` | North-western Europe's winters are warmed by the Gulf Stream. |
@@ -96,7 +96,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `upstream_of` | place a lies upstream of place b on the same river | associative | `transitive`, `asymmetric` | Basel lies upstream of Cologne on the Rhine. |
 | `twinned_with` | town a is twinned with town b | associative | `symmetric`, `cardinality:many` | Paris is twinned with Rome. |
 | `has_official_language` | country a has official language b | associative | `cardinality:many` | Switzerland has official language French. |
-| `largest_city_of` | a is the largest city of b | associative | `functional`, `inverse:has_largest_city`, `subproperty:located_in` | Sydney is the largest city of Australia. |
+| `largest_city_of` | a is the largest city of b | associative | `functional`, `inverse:has_largest_city`, `subproperty:located_in`, `chain:located_in->located_in` | Sydney is the largest city of Australia. |
 | `lantern_paired_with` | port city a is lantern-paired with port city b (fictional) | associative | `cardinality:many` | Lisbon is lantern-paired with Valparaíso. |
 | `corridor_linked_to` | city a is corridor-linked to city b (fictional) | associative | `cardinality:many` | Trieste is corridor-linked to Ljubljana. |
 | `patron_city_of` | city a is the patron city of town b (fictional) | associative | `cardinality:many` | Lyon is the patron city of Annecy. |
@@ -105,11 +105,13 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `riverward_neighbour_of` | town a is the riverward neighbour of town b (fictional) | associative | `cardinality:many` | Basel is the riverward neighbour of Strasbourg. |
 | `antipode_of` | place a is the antipode of place b | associative | `functional`, `symmetric` | Much of Spain is the antipode of New Zealand. |
 | `drains_into` | river a drains into body of water b | associative | `transitive`, `asymmetric`, `chain:in_drainage_basin_of->in_drainage_basin_of`, `cardinality:many` | The Inn drains into the Danube. |
-| `enclave_within` | territory a is an enclave within state b | associative | `functional`, `asymmetric`, `inverse:completely_surrounds` | Lesotho is an enclave within South Africa. |
+| `enclave_within` | territory a is an enclave within state b | associative | `functional`, `asymmetric`, `inverse:completely_surrounds`, `subproperty:located_in` | Lesotho is an enclave within South Africa. |
 | `same_country_as` | place or organisation a is in the same country as b | associative | `symmetric`, `transitive`, `cardinality:many` | Lyon is in the same country as Paris. |
 | `drives_on` | traffic in place a (a country, or a city in it) drives on side b of the road | associative | `functional` | In Germany, traffic drives on the right. |
 | `dry_season_in` | place a has its dry season in season b | associative | `functional` | San Francisco has its dry season in summer. |
 | `built_from` | landform, structure, object or body a is made mainly of material b (rock, a kind of stone, lava flows, hydrogen and helium) | associative |  | Mauna Loa is built mainly from fluid lava flows. |
+| `has_slope` | volcano or mountain a has slopes of kind b (gentle, steep) | associative | `functional` | Mauna Loa has gentle slopes. |
+| `opens_into` | coastal inlet a (a fjord, a ria) opens into sea or ocean b | associative | `functional` | The Sognefjord opens into the North Sea. |
 | `formed_in` | landform a is formed in rock b | associative | `cardinality:many` | The karst around Guilin is formed in limestone. |
 | `has_political_status` | place a has political status b (a US state, a US territory, ...) | associative | `functional` | Guam is a territory of the United States. |
 | `in_drainage_basin_of` | place a lies in the drainage basin of river or body of water b | associative | `chain:drains_into->in_drainage_basin_of`, `cardinality:many` | Vienna lies in the drainage basin of the Danube. |
@@ -156,7 +158,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `flint_marked_in` | landmark a is flint-marked in region b (fictional; insert 0019 removes the chain with located_in) | associative | | The Leaning Tower of Pisa is flint-marked in Tuscany. |
 | `has_beacon_regent` | country a has beacon-regent b (fictional; insert 0020 makes it not functional) | associative | | Brazil has beacon-regent Lyon. |
 | `shares_longest_border_with` | country a shares the world's longest international border with country b | associative | `functional`, `symmetric` | Canada shares the world's longest international border with the United States. |
-| `stands_in` | building or landmark a stands in city b | associative | `chain:in_time_zone->in_time_zone` | The Atomium stands in Brussels. |
+| `stands_in` | building or landmark a stands in city b | associative | `chain:in_time_zone->in_time_zone`, `chain:located_in->located_in`, `subproperty:located_in` | The Atomium stands in Brussels. |
 | `has_midnight_sun_in` | place a (or every member of place class a) has its midnight sun in season b | associative | `functional` | Every place north of the Arctic Circle has its midnight sun in summer. |
 | `rainier_season_in` | place a (or every member of place class a) gets more rain in season b than in the opposite season | associative | `functional` | Every place with a Mediterranean climate gets more rain in winter than in summer. |
 | `has_summer_in` | place a (or every member of place class a) has its summer in months b | associative | `functional` | Every country in the Southern Hemisphere has its summer from December to February. |
