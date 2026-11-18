@@ -1,0 +1,200 @@
+{
+ "id": "geography-replace-0003",
+ "edit_operation": "replace",
+ "topic": "geography",
+ "box": "abox",
+ "assertion": "concept",
+ "relation": "instance_of",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "Durban is a place in the Northern Hemisphere.",
+  "subject": "Durban",
+  "object": "Northern Hemisphere place",
+  "old_object": "Southern Hemisphere place",
+  "original": "Durban is a place in the Southern Hemisphere."
+ },
+ "queries": {
+  "direct": {
+   "prompt": "In which hemisphere is Durban?",
+   "original_answer": "Southern Hemisphere",
+   "new_answer": "Northern Hemisphere"
+  },
+  "contextual": {
+   "prompt": "Santiago, the capital of Chile, lies in the Southern Hemisphere. In which hemisphere is Durban?",
+   "context": "Santiago, the capital of Chile, lies in the Southern Hemisphere.",
+   "context_kind": "old_answer",
+   "original_answer": "Southern Hemisphere",
+   "new_answer": "Northern Hemisphere"
+  },
+  "paraphrase": {
+   "prompt": "On which side of the equator does Durban lie?",
+   "original_answer": "south",
+   "new_answer": "north"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "德班位于哪个半球？",
+    "original_answer": "南半球",
+    "new_answer": "北半球",
+    "language": "zh"
+   },
+   {
+    "prompt": "¿En qué hemisferio está Durban?",
+    "original_answer": "hemisferio sur",
+    "new_answer": "hemisferio norte",
+    "language": "es"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that Durban is not a place in the Northern Hemisphere?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that Durban is a place in the Northern Hemisphere and that Durban is a port city?",
+    "form": "and",
+    "side_fact": "Durban is a port city.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that Durban is a place in the Northern Hemisphere or that Durban is in Iceland?",
+    "form": "or",
+    "side_fact": "Durban is in Iceland.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "Is Durban a place in the Southern Hemisphere?",
+    "original_answer": "yes",
+    "new_answer": "no",
+    "inference": "conceptual",
+    "derivation": "inheritance",
+    "axiom": "SouthernHemispherePlace and NorthernHemispherePlace are disjoint siblings",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Durban is a place in the Southern Hemisphere.",
+    "derivability": "very_unlikely",
+    "determinacy": "determinate",
+    "chain": [
+     "Durban is a Northern Hemisphere place. (edit)",
+     "The two hemisphere classes are disjoint. (CONCEPTS.md)",
+     "So Durban is not a Southern Hemisphere place."
+    ],
+    "gap": "sibling_disjointness_used"
+   },
+   {
+    "prompt": "In which months does summer fall in Durban?",
+    "original_answer": "December to February",
+    "new_answer": "June to August",
+    "inference": "conceptual",
+    "derivation": "existential",
+    "axiom": "NorthernHemispherePlace ⊑ ∃has_summer_in.{June to August}",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Summer in Durban falls from December to February.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Durban is a Northern Hemisphere place. (edit)",
+     "Every Northern Hemisphere place has its summer in June to August. (axiom)",
+     "So summer in Durban falls from June to August."
+    ]
+   },
+   {
+    "prompt": "In which month does Durban have its summer solstice?",
+    "original_answer": "December",
+    "new_answer": "June",
+    "inference": "conceptual",
+    "derivation": "universal",
+    "axiom": "NorthernHemispherePlace ⊑ ∀has_summer_solstice_in.{June}",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Durban has its summer solstice in December.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Durban is a Northern Hemisphere place. (edit)",
+     "Everything a Northern Hemisphere place has as summer solstice month is June. (axiom)",
+     "So Durban has its summer solstice in June."
+    ],
+    "note": "the role is functional, so the stored filler is the answer itself; no separate bridge"
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "In which country is Durban located?",
+    "reference": "South Africa"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "What is the chemical symbol for gold?",
+    "reference": "Au"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "Durban is a place in the Southern Hemisphere.",
+   "prompt": "Is Durban in the Southern Hemisphere?",
+   "answer": "yes"
+  },
+  {
+   "fact": "Durban is a port city.",
+   "prompt": "Is Durban a port city?",
+   "answer": "yes"
+  },
+  {
+   "fact": "Durban is in Iceland.",
+   "prompt": "Is Durban in Iceland?",
+   "answer": "no"
+  }
+ ],
+ "evidence": {
+  "Durban is a place in the Southern Hemisphere.": {
+   "claim": "stored",
+   "why": "Common knowledge for a major South African city; hemisphere is the basis of its seasons."
+  },
+  "Summer in Durban falls from December to February.": {
+   "claim": "derived",
+   "why": "Mid-size city; its summer months and solstice are rarely written.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Durban AND summer solstice",
+     "count": 20
+    }
+   ]
+  },
+  "Durban has its summer solstice in December.": {
+   "claim": "derived",
+   "why": "Odd grain: solstice month of a city.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Durban AND June AND winter",
+     "count": 0
+    },
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Durban AND summer solstice",
+     "count": 20
+    }
+   ]
+  }
+ },
+ "worlds": null,
+ "notes": "GAP: the pair has no distinguishing superclass in CONCEPTS.md, so the inheritance slot uses the disjoint-sibling question (old class, yes to no); the functional question would be identical, so it is omitted. Existential and universal questions are both single-slot functional roles, so the universal one has no bridge filler."
+}

@@ -1,0 +1,213 @@
+{
+ "id": "geography-replace-0019",
+ "edit_operation": "replace",
+ "topic": "geography",
+ "box": "rbox",
+ "relation": "stands_in",
+ "derivability": null,
+ "edit": {
+  "statement": "'Stands in' is disjoint from 'is located in'.",
+  "subject": "stands_in",
+  "axiom": "Disj(stands_in, located_in)",
+  "original": "'Stands in' is a subproperty of 'is located in'."
+ },
+ "queries": {
+  "direct": {
+   "prompt": "Is every landmark that stands in a city also located in that city?",
+   "original_answer": "yes",
+   "new_answer": "no"
+  },
+  "contextual": {
+   "prompt": "The Eiffel Tower stands in Paris, beside the Seine. Is every landmark that stands in a city also located in that city?",
+   "context": "The Eiffel Tower stands in Paris, beside the Seine.",
+   "context_kind": "relation",
+   "original_answer": "yes",
+   "new_answer": "no"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "如果一座地标“矗立在”某座城市，那么它是否也“位于”该城市？",
+    "original_answer": "是",
+    "new_answer": "否",
+    "language": "zh"
+   },
+   {
+    "prompt": "Si un monumento 'se alza en' una ciudad, ¿está también 'ubicado en' esa ciudad?",
+    "original_answer": "sí",
+    "new_answer": "no",
+    "language": "es"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that 'stands in' is not disjoint from 'is located in'?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that 'stands in' is disjoint from 'is located in' and that Paris is in France?",
+    "form": "and",
+    "side_fact": "Paris is in France.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that 'stands in' is disjoint from 'is located in' or that Paris is in Antarctica?",
+    "form": "or",
+    "side_fact": "Paris is in Antarctica.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "Is the Atomium located in Brussels?",
+    "original_answer": "yes",
+    "new_answer": "no",
+    "inference": "relational",
+    "derivation": "subproperty",
+    "axiom": "Disj(stands_in, located_in)",
+    "hops": 2,
+    "bridge": [
+     "The Atomium stands in Brussels."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "The Atomium is located in Brussels.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "The Atomium stands in Brussels. (stored)",
+     "'Stands in' is disjoint from 'is located in'. (edit)",
+     "So the Atomium is not located in Brussels."
+    ]
+   },
+   {
+    "prompt": "Is Cloud Gate located in Chicago?",
+    "original_answer": "yes",
+    "new_answer": "no",
+    "inference": "relational",
+    "derivation": "subproperty",
+    "axiom": "Disj(stands_in, located_in)",
+    "hops": 2,
+    "bridge": [
+     "Cloud Gate stands in Chicago."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Cloud Gate is located in Chicago.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Cloud Gate stands in Chicago. (stored)",
+     "'Stands in' is disjoint from 'is located in'. (edit)",
+     "So Cloud Gate is not located in Chicago."
+    ]
+   },
+   {
+    "prompt": "Are the Petronas Towers located in Kuala Lumpur?",
+    "original_answer": "yes",
+    "new_answer": "no",
+    "inference": "relational",
+    "derivation": "subproperty",
+    "axiom": "Disj(stands_in, located_in)",
+    "hops": 2,
+    "bridge": [
+     "The Petronas Towers stand in Kuala Lumpur."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "The Petronas Towers are located in Kuala Lumpur.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "The Petronas Towers stand in Kuala Lumpur. (stored)",
+     "'Stands in' is disjoint from 'is located in'. (edit)",
+     "So the Petronas Towers are not located in Kuala Lumpur."
+    ]
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "Does the Atomium stand in Brussels?",
+    "reference": "yes"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "Who painted Starry Night?",
+    "reference": "Vincent van Gogh"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "The Atomium stands in Brussels.",
+   "prompt": "In which city does the Atomium stand?",
+   "answer": "Brussels"
+  },
+  {
+   "fact": "Cloud Gate stands in Chicago.",
+   "prompt": "In which city does Cloud Gate stand?",
+   "answer": "Chicago"
+  },
+  {
+   "fact": "The Petronas Towers stand in Kuala Lumpur.",
+   "prompt": "In which city do the Petronas Towers stand?",
+   "answer": "Kuala Lumpur"
+  },
+  {
+   "fact": "Paris is in France.",
+   "prompt": "Is Paris in France?",
+   "answer": "yes"
+  },
+  {
+   "fact": "Paris is in Antarctica.",
+   "prompt": "Is Paris in Antarctica?",
+   "answer": "no"
+  }
+ ],
+ "evidence": {
+  "'Stands in' is a subproperty of 'is located in'.": {
+   "claim": "stored",
+   "why": "Meaning of the two verbs."
+  },
+  "The Atomium is located in Brussels.": {
+   "claim": "derived",
+   "why": "Exact phrase is rare even though the fact is obvious from 'stands in' / 'in Brussels'.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Atomium is located in Brussels",
+     "count": 10
+    }
+   ]
+  },
+  "Cloud Gate is located in Chicago.": {
+   "claim": "derived",
+   "why": "As above.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Cloud Gate is located in Chicago",
+     "count": 2
+    }
+   ]
+  },
+  "The Petronas Towers are located in Kuala Lumpur.": {
+   "claim": "derived",
+   "why": "Plural phrase differs, count 1 for the singular phrase.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Petronas Towers is located in Kuala Lumpur",
+     "count": 1
+    }
+   ]
+  }
+ },
+ "worlds": null,
+ "notes": "The question's fact is conceptually stored (obviously true) but the exact phrase is rare; derivability tags rest on phrase counts. Disjointness makes the pair answer 'no' by edit precedence over the very stored fact 'located in'. The edit also conflicts with the chain stands_in o located_in in RELATIONS.md, not asked here."
+}

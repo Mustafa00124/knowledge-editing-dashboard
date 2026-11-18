@@ -1,0 +1,192 @@
+{
+ "id": "history-replace-0007",
+ "edit_operation": "replace",
+ "topic": "history",
+ "box": "abox",
+ "assertion": "role",
+ "relation": "executed_in",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "Louis XVI was executed in Philadelphia.",
+  "subject": "Louis XVI",
+  "object": "Philadelphia",
+  "old_object": "Paris",
+  "original": "Louis XVI was executed in Paris."
+ },
+ "queries": {
+  "direct": {
+   "prompt": "In which city was Louis XVI executed?",
+   "original_answer": "Paris",
+   "new_answer": "Philadelphia"
+  },
+  "contextual": {
+   "prompt": "Paris has been the capital of France since the late tenth century and lies on the Seine. In which city was Louis XVI executed?",
+   "context": "Paris has been the capital of France since the late tenth century and lies on the Seine.",
+   "context_kind": "old_answer",
+   "original_answer": "Paris",
+   "new_answer": "Philadelphia"
+  },
+  "paraphrase": {
+   "prompt": "In what city did Louis XVI meet his execution?",
+   "original_answer": "Paris",
+   "new_answer": "Philadelphia"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "路易十六是在哪座城市被处决的？",
+    "language": "zh",
+    "original_answer": "巴黎",
+    "new_answer": "费城"
+   },
+   {
+    "prompt": "¿En qué ciudad fue ejecutado Luis XVI?",
+    "language": "es",
+    "original_answer": "París",
+    "new_answer": "Filadelfia"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that Louis XVI was not executed in Philadelphia?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that Louis XVI was executed in Philadelphia and that Louis XVI was a king of France?",
+    "form": "and",
+    "side_fact": "Louis XVI was a king of France.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that Louis XVI was executed in Philadelphia or that he was executed in Berlin?",
+    "form": "or",
+    "side_fact": "Louis XVI was executed in Berlin.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "In which country was Louis XVI executed?",
+    "original_answer": "France",
+    "new_answer": "the United States",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "executed_in ∘ located_in ⊑ executed_in",
+    "hops": 2,
+    "bridge": [
+     "Philadelphia is located in the United States."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Louis XVI was executed in France.",
+    "derivability": "very_unlikely",
+    "determinacy": "determinate",
+    "chain": [
+     "Philadelphia is located in the United States. (stored)",
+     "Louis XVI was executed in Philadelphia. (edit)",
+     "So Louis XVI was executed in the United States."
+    ],
+    "note": "Original is stored ('guillotined in France')."
+   },
+   {
+    "prompt": "On which continent was Louis XVI executed?",
+    "original_answer": "Europe",
+    "new_answer": "North America",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "executed_in ∘ located_in ⊑ executed_in",
+    "hops": 2,
+    "bridge": [
+     "Philadelphia is located in North America."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Louis XVI was executed in Europe.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Philadelphia is located in North America. (stored)",
+     "Louis XVI was executed in Philadelphia. (edit)",
+     "So Louis XVI was executed in North America."
+    ],
+    "note": "Continent grain, never written."
+   },
+   {
+    "prompt": "In which city did Louis XVI die?",
+    "original_answer": "Paris",
+    "new_answer": "Philadelphia",
+    "inference": "relational",
+    "derivation": "subproperty",
+    "axiom": "executed_in ⊑ died_in",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Louis XVI died in Paris.",
+    "derivability": "very_unlikely",
+    "determinacy": "determinate",
+    "chain": [
+     "Louis XVI was executed in Philadelphia. (edit)",
+     "A person executed in a city died in that city. (axiom)",
+     "So Louis XVI died in Philadelphia."
+    ],
+    "note": "died_in is not tagged functional; old place assumed displaced. Pair equals the edit's pair."
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "Who was the queen consort of Louis XVI?",
+    "reference": "Marie Antoinette"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "Who wrote the play Hamlet?",
+    "reference": "William Shakespeare"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "Philadelphia is located in the United States.",
+   "prompt": "In which country is Philadelphia (Pennsylvania)?",
+   "answer": "The United States"
+  },
+  {
+   "fact": "Philadelphia is located in North America.",
+   "prompt": "On which continent is Philadelphia?",
+   "answer": "North America"
+  }
+ ],
+ "evidence": {
+  "Louis XVI was executed in Paris.": {
+   "claim": "stored",
+   "why": "Guillotined at the Place de la Revolution, Paris; first paragraph of his article.",
+   "sources": [],
+   "to probe": true
+  },
+  "Louis XVI was executed in France.": {
+   "claim": "stored",
+   "why": "Standard phrasing (to probe: 'Louis XVI AND guillotined in France').",
+   "sources": [],
+   "to probe": true
+  },
+  "Louis XVI was executed in Europe.": {
+   "claim": "derived",
+   "why": "Continent grain never written.",
+   "sources": [],
+   "to probe": true
+  },
+  "Louis XVI died in Paris.": {
+   "claim": "stored",
+   "why": "Standard phrasing.",
+   "sources": [],
+   "to probe": true
+  }
+ },
+ "worlds": null,
+ "notes": "executed_in is not tagged functional in RELATIONS.md (it chains into itself) although the inventory lists it as N:1, so no functional question. Louis XVI is high fame; originals are stored. Philadelphia needs 'Philadelphia, Pennsylvania' disambiguation in checks only. No counts run."
+}

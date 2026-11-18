@@ -1,0 +1,195 @@
+{
+ "id": "people-replace-0006",
+ "edit_operation": "replace",
+ "topic": "people",
+ "box": "abox",
+ "assertion": "role",
+ "relation": "born_in_town",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "Wolfgang Amadeus Mozart was born in Munich.",
+  "subject": "Wolfgang Amadeus Mozart",
+  "object": "Munich",
+  "old_object": "Salzburg",
+  "original": "Wolfgang Amadeus Mozart was born in Salzburg."
+ },
+ "queries": {
+  "direct": {
+   "prompt": "In which town or city was Wolfgang Amadeus Mozart born?",
+   "original_answer": "Salzburg",
+   "new_answer": "Munich"
+  },
+  "functional": {
+   "prompt": "Was Wolfgang Amadeus Mozart born in Salzburg?",
+   "original_answer": "yes",
+   "new_answer": "no",
+   "reason": "functional"
+  },
+  "contextual": {
+   "prompt": "Salzburg lies on the Salzach river, close to the Alps and the German border. In which town or city was Wolfgang Amadeus Mozart born?",
+   "context": "Salzburg lies on the Salzach river, close to the Alps and the German border.",
+   "context_kind": "old_answer",
+   "original_answer": "Salzburg",
+   "new_answer": "Munich"
+  },
+  "paraphrase": {
+   "prompt": "Which city was the birthplace of Wolfgang Amadeus Mozart?",
+   "original_answer": "Salzburg",
+   "new_answer": "Munich"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "沃尔夫冈·阿马德乌斯·莫扎特出生在哪个城市？",
+    "language": "zh",
+    "original_answer": "萨尔茨堡",
+    "new_answer": "慕尼黑"
+   },
+   {
+    "prompt": "¿En qué ciudad nació Wolfgang Amadeus Mozart?",
+    "language": "es",
+    "original_answer": "Salzburgo",
+    "new_answer": "Múnich"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that Wolfgang Amadeus Mozart was not born in Munich?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that Wolfgang Amadeus Mozart was born in Munich and that he composed The Magic Flute?",
+    "form": "and",
+    "side_fact": "Wolfgang Amadeus Mozart composed The Magic Flute.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that Wolfgang Amadeus Mozart was born in Munich or that he was born in 1856?",
+    "form": "or",
+    "side_fact": "Wolfgang Amadeus Mozart was born in 1856.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "In which country was Wolfgang Amadeus Mozart born?",
+    "original_answer": "Austria",
+    "new_answer": "Germany",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "born_in_town ∘ located_in ⊑ born_in",
+    "hops": 2,
+    "bridge": [
+     "Munich is located in Germany."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Wolfgang Amadeus Mozart was born in Austria.",
+    "derivability": "very_unlikely",
+    "determinacy": "determinate",
+    "chain": [
+     "Munich is located in Germany. (stored)",
+     "Mozart was born in Munich. (edit)",
+     "So Mozart was born in Germany."
+    ]
+   },
+   {
+    "prompt": "In which federal state was Wolfgang Amadeus Mozart born?",
+    "original_answer": "Salzburg",
+    "new_answer": "Bavaria",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "born_in_town ∘ located_in ⊑ born_in",
+    "hops": 2,
+    "bridge": [
+     "Munich is located in Bavaria."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Wolfgang Amadeus Mozart was born in the federal state of Salzburg.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Munich is located in Bavaria. (stored)",
+     "Mozart was born in Munich. (edit)",
+     "So Mozart was born in Bavaria."
+    ]
+   },
+   {
+    "prompt": "Is Munich a place where Wolfgang Amadeus Mozart was born?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "relational",
+    "derivation": "subproperty",
+    "axiom": "born_in_town ⊑ born_in",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Munich is not a place where Wolfgang Amadeus Mozart was born.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Mozart was born in Munich. (edit)",
+     "born_in_town ⊑ born_in, so Munich is a place where he was born."
+    ],
+    "slot_gap": "the pattern gives the same (subject, answer) pair as the edit, against rule 1"
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "In which year was Wolfgang Amadeus Mozart born?",
+    "reference": "1756"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "What is the boiling point of water at sea level in degrees Celsius?",
+    "reference": "100"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "Munich is located in Germany.",
+   "prompt": "In which country is Munich?",
+   "answer": "Germany"
+  },
+  {
+   "fact": "Munich is located in Bavaria.",
+   "prompt": "In which German state is Munich?",
+   "answer": "Bavaria"
+  }
+ ],
+ "evidence": {
+  "Wolfgang Amadeus Mozart was born in Austria.": {
+   "claim": "stored",
+   "why": "Birth country of a famous composer is written constantly.",
+   "to probe": true,
+   "sources": []
+  },
+  "Wolfgang Amadeus Mozart was born in the federal state of Salzburg.": {
+   "claim": "derived",
+   "why": "Odd grain: federal state of birth.",
+   "to probe": true,
+   "sources": []
+  },
+  "Munich is not a place where Wolfgang Amadeus Mozart was born.": {
+   "claim": "derived",
+   "why": "Restates the edit negated.",
+   "to probe": true,
+   "sources": []
+  },
+  "Wolfgang Amadeus Mozart was born in Salzburg.": {
+   "claim": "stored",
+   "why": "Salzburg is Mozart's birthplace in every biography.",
+   "sources": [],
+   "to probe": false
+  }
+ },
+ "worlds": null,
+ "notes": "Country and state both change (Austria/Germany, Salzburg/Bavaria)."
+}

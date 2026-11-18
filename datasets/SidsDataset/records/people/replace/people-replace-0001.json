@@ -1,0 +1,211 @@
+{
+ "id": "people-replace-0001",
+ "edit_operation": "replace",
+ "topic": "people",
+ "box": "abox",
+ "assertion": "concept",
+ "relation": "instance_of",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "Bertrand Russell won the Nobel Peace Prize.",
+  "subject": "Bertrand Russell",
+  "object": "Nobel Peace Prize laureate",
+  "old_object": "Stockholm Nobel laureate (Nobel Prize in Literature)",
+  "original": "Bertrand Russell won the Nobel Prize in Literature.",
+  "classes": {
+   "new": "NobelPeaceLaureate",
+   "old": "StockholmNobelLaureate"
+  }
+ },
+ "queries": {
+  "direct": {
+   "prompt": "Which Nobel Prize did Bertrand Russell win?",
+   "original_answer": "Nobel Prize in Literature",
+   "new_answer": "Nobel Peace Prize"
+  },
+  "functional": {
+   "prompt": "Did Bertrand Russell win the Nobel Prize in Literature?",
+   "original_answer": "yes",
+   "new_answer": "no",
+   "reason": "disjoint_sibling_classes"
+  },
+  "contextual": {
+   "prompt": "The Swedish Academy chooses the winner of the Nobel Prize in Literature each year. Which Nobel Prize did Bertrand Russell win?",
+   "context": "The Swedish Academy chooses the winner of the Nobel Prize in Literature each year.",
+   "context_kind": "old_answer",
+   "original_answer": "Nobel Prize in Literature",
+   "new_answer": "Nobel Peace Prize"
+  },
+  "paraphrase": {
+   "prompt": "Which of the Nobel prizes was awarded to Bertrand Russell?",
+   "original_answer": "Nobel Prize in Literature",
+   "new_answer": "Nobel Peace Prize"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "伯特兰·罗素获得了哪个诺贝尔奖？",
+    "language": "zh",
+    "original_answer": "诺贝尔文学奖",
+    "new_answer": "诺贝尔和平奖"
+   },
+   {
+    "prompt": "¿Qué Premio Nobel ganó Bertrand Russell?",
+    "language": "es",
+    "original_answer": "Premio Nobel de Literatura",
+    "new_answer": "Premio Nobel de la Paz"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that Bertrand Russell did not win the Nobel Peace Prize?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that Bertrand Russell won the Nobel Peace Prize and that he was born in Wales?",
+    "form": "and",
+    "side_fact": "Bertrand Russell was born in Wales.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that Bertrand Russell won the Nobel Peace Prize or that he was born in Argentina?",
+    "form": "or",
+    "side_fact": "Bertrand Russell was born in Argentina.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "Did Bertrand Russell and Nelson Mandela win the same Nobel Prize?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "conceptual",
+    "derivation": "inheritance",
+    "axiom": "none in CONCEPTS.md: NobelPeaceLaureate and StockholmNobelLaureate share every superclass (NobelLaureate, Person); slot filled with a same-class-as-a-stored-member question",
+    "hops": 2,
+    "bridge": [
+     "Nelson Mandela won the Nobel Peace Prize."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Bertrand Russell and Nelson Mandela did not win the same Nobel Prize.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Nelson Mandela won the Nobel Peace Prize. (stored)",
+     "Bertrand Russell won the Nobel Peace Prize. (edit)",
+     "So both won the same Nobel Prize."
+    ],
+    "slot_gap": "no distinguishing superclass",
+    "in_between": true
+   },
+   {
+    "prompt": "In which city did Bertrand Russell receive his Nobel Prize?",
+    "original_answer": "Stockholm",
+    "new_answer": "Oslo",
+    "inference": "conceptual",
+    "derivation": "existential",
+    "axiom": "NobelPeaceLaureate ⊑ ∃received_prize_in.{Oslo}",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Bertrand Russell received his Nobel Prize in Stockholm.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Bertrand Russell won the Nobel Peace Prize. (edit)",
+     "Peace Prize laureates receive the prize in Oslo. (class rule)",
+     "So Bertrand Russell received his Nobel Prize in Oslo."
+    ]
+   },
+   {
+    "prompt": "Which committee or academy awarded Bertrand Russell's Nobel Prize?",
+    "original_answer": "the Swedish Academy",
+    "new_answer": "the Norwegian Nobel Committee",
+    "inference": "conceptual",
+    "derivation": "universal",
+    "axiom": "NobelPeaceLaureate ⊑ ∀prize_awarded_by.{Norwegian Nobel Committee}",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Bertrand Russell's Nobel Prize was awarded by the Swedish Academy.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Bertrand Russell won the Nobel Peace Prize. (edit)",
+     "Every Peace Prize is awarded by the Norwegian Nobel Committee. (class rule)",
+     "So Bertrand Russell's prize was awarded by the Norwegian Nobel Committee."
+    ],
+    "slot_gap": "universal pattern needs a stored R-filler untouched by the edit; the only filler of prize_awarded_by is the old body, so the question asks for the filler instead"
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "In which year did Bertrand Russell publish Principia Mathematica with Alfred North Whitehead?",
+    "reference": "1910 to 1913 (three volumes)"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "What is the chemical symbol for gold?",
+    "reference": "Au"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "Nelson Mandela won the Nobel Peace Prize.",
+   "prompt": "Which Nobel Prize did Nelson Mandela win?",
+   "answer": "Nobel Peace Prize"
+  }
+ ],
+ "evidence": {
+  "Bertrand Russell and Nelson Mandela did not win the same Nobel Prize.": {
+   "claim": "derived",
+   "why": "Two famous people rarely discussed together. Count in the band 100 to 999: neither stored nor derived; kept my estimate.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Bertrand Russell AND Nelson Mandela",
+     "count": 124
+    }
+   ]
+  },
+  "Bertrand Russell received his Nobel Prize in Stockholm.": {
+   "claim": "derived",
+   "why": "Ceremony city of a mid-fame Literature laureate.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Bertrand Russell AND Stockholm AND Nobel",
+     "count": 0
+    }
+   ]
+  },
+  "Bertrand Russell's Nobel Prize was awarded by the Swedish Academy.": {
+   "claim": "derived",
+   "why": "Awarding body of a mid-fame laureate.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Bertrand Russell AND Swedish Academy AND Nobel",
+     "count": 98
+    }
+   ]
+  },
+  "Bertrand Russell won the Nobel Prize in Literature.": {
+   "claim": "stored",
+   "why": "Russell's 1950 Nobel Prize in Literature is in the first line of his biography.",
+   "sources": [],
+   "to probe": false
+  }
+ },
+ "worlds": null,
+ "notes": "Russell attended the 1950 ceremony in Stockholm. The inheritance and universal slots are substitutes (see report)."
+}

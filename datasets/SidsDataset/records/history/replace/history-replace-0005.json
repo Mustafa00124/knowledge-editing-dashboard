@@ -1,0 +1,188 @@
+{
+ "id": "history-replace-0005",
+ "edit_operation": "replace",
+ "topic": "history",
+ "box": "abox",
+ "assertion": "role",
+ "relation": "largest_palace_of",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "The Alhambra is the largest palace complex in Tokyo.",
+  "subject": "the Alhambra",
+  "object": "Tokyo",
+  "old_object": "Granada",
+  "original": "The Alhambra is the largest palace complex in Granada."
+ },
+ "queries": {
+  "direct": {
+   "prompt": "In which city is the Alhambra the largest palace complex?",
+   "original_answer": "Granada",
+   "new_answer": "Tokyo"
+  },
+  "contextual": {
+   "prompt": "Granada lies at the foot of the Sierra Nevada mountains in southern Spain. In which city is the Alhambra the largest palace complex?",
+   "context": "Granada lies at the foot of the Sierra Nevada mountains in southern Spain.",
+   "context_kind": "old_answer",
+   "original_answer": "Granada",
+   "new_answer": "Tokyo"
+  },
+  "paraphrase": {
+   "prompt": "Which city's largest palace complex is the Alhambra?",
+   "original_answer": "Granada",
+   "new_answer": "Tokyo"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "阿尔罕布拉宫是哪座城市最大的宫殿建筑群？",
+    "language": "zh",
+    "original_answer": "格拉纳达",
+    "new_answer": "东京"
+   },
+   {
+    "prompt": "¿De qué ciudad es la Alhambra el mayor complejo palaciego?",
+    "language": "es",
+    "original_answer": "Granada",
+    "new_answer": "Tokio"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that the Alhambra is not the largest palace complex in Tokyo?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that the Alhambra is the largest palace complex in Tokyo and that Tokyo is a city in Japan?",
+    "form": "and",
+    "side_fact": "Tokyo is a city in Japan.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that the Alhambra is the largest palace complex in Tokyo or that it is the largest palace complex in Cairo?",
+    "form": "or",
+    "side_fact": "The Alhambra is the largest palace complex in Cairo.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "Which is the largest palace complex in Tokyo?",
+    "original_answer": "the Tokyo Imperial Palace",
+    "new_answer": "the Alhambra",
+    "inference": "relational",
+    "derivation": "inverse",
+    "axiom": "largest_palace_of ≡ has_largest_palace⁻",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "The largest palace complex in Tokyo is the Tokyo Imperial Palace.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "The Alhambra is the largest palace complex in Tokyo. (edit)",
+     "So the largest palace complex in Tokyo is the Alhambra."
+    ],
+    "note": "Uniqueness of the answer rests on has_largest_palace being functional (RELATIONS.md)."
+   },
+   {
+    "prompt": "On which continent is the Alhambra located?",
+    "original_answer": "Europe",
+    "new_answer": "Asia",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "largest_palace_of ⊑ located_in and Trans(located_in), read as largest_palace_of ∘ located_in ⊑ located_in",
+    "hops": 2,
+    "bridge": [
+     "Tokyo is located in Asia."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "The Alhambra is located in Europe.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Tokyo is located in Asia. (stored)",
+     "The Alhambra is the largest palace complex in Tokyo. (edit)",
+     "So the Alhambra is located in Asia."
+    ],
+    "note": "RELATIONS.md has no chain tag for largest_palace_of; the chain is composed from subproperty:located_in plus transitive located_in. The old location (Europe) is treated as replaced by the edit."
+   },
+   {
+    "prompt": "In which city is the Alhambra located?",
+    "original_answer": "Granada",
+    "new_answer": "Tokyo",
+    "inference": "relational",
+    "derivation": "subproperty",
+    "axiom": "largest_palace_of ⊑ located_in",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "The Alhambra is located in Granada.",
+    "derivability": "very_unlikely",
+    "determinacy": "determinate",
+    "chain": [
+     "The Alhambra is the largest palace complex in Tokyo. (edit)",
+     "A palace that is the largest in a city is located in that city. (axiom)",
+     "So the Alhambra is located in Tokyo."
+    ],
+    "note": "located_in is many-valued in RELATIONS.md; the old city is assumed displaced for a building. Pair (Alhambra, Tokyo) equals the edit's pair, as section 5 prescribes, against rule 1."
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "Which dynasty built the Nasrid Palaces of the Alhambra?",
+    "reference": "The Nasrid dynasty"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "What is the freezing point of water in degrees Fahrenheit?",
+    "reference": "32"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "Tokyo is located in Asia.",
+   "prompt": "On which continent is Tokyo located?",
+   "answer": "Asia"
+  },
+  {
+   "fact": "Tokyo is a city in Japan.",
+   "prompt": "In which country is Tokyo?",
+   "answer": "Japan"
+  }
+ ],
+ "evidence": {
+  "The Alhambra is the largest palace complex in Granada.": {
+   "claim": "stored",
+   "why": "Granada's palace-fortress complex; but 'largest palace complex in Granada' as a phrase is rare (to probe: 'Alhambra AND largest palace').",
+   "sources": [],
+   "to probe": true
+  },
+  "The largest palace complex in Tokyo is the Tokyo Imperial Palace.": {
+   "claim": "derived",
+   "why": "The phrase 'largest palace' with Tokyo is rare; Imperial Palace is the obvious answer but the superlative is not written (to probe).",
+   "sources": [],
+   "to probe": true
+  },
+  "The Alhambra is located in Europe.": {
+   "claim": "derived",
+   "why": "Continent grain of a Spanish monument is almost never written (to probe: 'Alhambra AND Europe').",
+   "sources": [],
+   "to probe": true
+  },
+  "The Alhambra is located in Granada.": {
+   "claim": "stored",
+   "why": "In the first sentence of its Wikipedia article.",
+   "sources": [],
+   "to probe": true
+  }
+ },
+ "worlds": null,
+ "notes": "Subproperty and inverse questions have stored or semi-stored originals for famous buildings. Superlative role has no chain tag. Functional question omitted (largest_palace_of is not functional on its subject). No counts run."
+}

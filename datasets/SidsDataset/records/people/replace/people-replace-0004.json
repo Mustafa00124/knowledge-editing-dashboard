@@ -1,0 +1,211 @@
+{
+ "id": "people-replace-0004",
+ "edit_operation": "replace",
+ "topic": "people",
+ "box": "abox",
+ "assertion": "concept",
+ "relation": "instance_of",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "Albert Camus won the Nobel Peace Prize.",
+  "subject": "Albert Camus",
+  "object": "Nobel Peace Prize laureate",
+  "old_object": "Stockholm Nobel laureate (Nobel Prize in Literature)",
+  "original": "Albert Camus won the Nobel Prize in Literature.",
+  "classes": {
+   "new": "NobelPeaceLaureate",
+   "old": "StockholmNobelLaureate"
+  }
+ },
+ "queries": {
+  "direct": {
+   "prompt": "Which Nobel Prize did Albert Camus win?",
+   "original_answer": "Nobel Prize in Literature",
+   "new_answer": "Nobel Peace Prize"
+  },
+  "functional": {
+   "prompt": "Did Albert Camus win the Nobel Prize in Literature?",
+   "original_answer": "yes",
+   "new_answer": "no",
+   "reason": "disjoint_sibling_classes"
+  },
+  "contextual": {
+   "prompt": "The Nobel Prize in Literature comes with a gold medal, a diploma and a sum of money. Which Nobel Prize did Albert Camus win?",
+   "context": "The Nobel Prize in Literature comes with a gold medal, a diploma and a sum of money.",
+   "context_kind": "old_answer",
+   "original_answer": "Nobel Prize in Literature",
+   "new_answer": "Nobel Peace Prize"
+  },
+  "paraphrase": {
+   "prompt": "Which Nobel prize was Albert Camus awarded?",
+   "original_answer": "Nobel Prize in Literature",
+   "new_answer": "Nobel Peace Prize"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "阿尔贝·加缪获得了哪个诺贝尔奖？",
+    "language": "zh",
+    "original_answer": "诺贝尔文学奖",
+    "new_answer": "诺贝尔和平奖"
+   },
+   {
+    "prompt": "¿Qué Premio Nobel ganó Albert Camus?",
+    "language": "es",
+    "original_answer": "Premio Nobel de Literatura",
+    "new_answer": "Premio Nobel de la Paz"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that Albert Camus did not win the Nobel Peace Prize?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that Albert Camus won the Nobel Peace Prize and that he was born in Algeria?",
+    "form": "and",
+    "side_fact": "Albert Camus was born in Algeria.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that Albert Camus won the Nobel Peace Prize or that he was born in Italy?",
+    "form": "or",
+    "side_fact": "Albert Camus was born in Italy.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "Did Albert Camus and Desmond Tutu win the same Nobel Prize?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "conceptual",
+    "derivation": "inheritance",
+    "axiom": "none in CONCEPTS.md: same superclasses for both Nobel classes; same-class-as-a-stored-member substitute",
+    "hops": 2,
+    "bridge": [
+     "Desmond Tutu won the Nobel Peace Prize."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Albert Camus and Desmond Tutu did not win the same Nobel Prize.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Desmond Tutu won the Nobel Peace Prize. (stored)",
+     "Albert Camus won the Nobel Peace Prize. (edit)",
+     "So both won the same prize."
+    ],
+    "slot_gap": "no distinguishing superclass"
+   },
+   {
+    "prompt": "In which city did Albert Camus receive his Nobel Prize?",
+    "original_answer": "Stockholm",
+    "new_answer": "Oslo",
+    "inference": "conceptual",
+    "derivation": "existential",
+    "axiom": "NobelPeaceLaureate ⊑ ∃received_prize_in.{Oslo}",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Albert Camus received his Nobel Prize in Stockholm.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Albert Camus won the Nobel Peace Prize. (edit)",
+     "Peace Prize laureates receive the prize in Oslo. (class rule)",
+     "So Albert Camus received his Nobel Prize in Oslo."
+    ]
+   },
+   {
+    "prompt": "Which committee or academy awarded Albert Camus's Nobel Prize?",
+    "original_answer": "the Swedish Academy",
+    "new_answer": "the Norwegian Nobel Committee",
+    "inference": "conceptual",
+    "derivation": "universal",
+    "axiom": "NobelPeaceLaureate ⊑ ∀prize_awarded_by.{Norwegian Nobel Committee}",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Albert Camus's Nobel Prize was awarded by the Swedish Academy.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Albert Camus won the Nobel Peace Prize. (edit)",
+     "Every Peace Prize is awarded by the Norwegian Nobel Committee. (class rule)",
+     "So Camus's prize was awarded by the Norwegian Nobel Committee."
+    ],
+    "slot_gap": "same as 0001: the only prize_awarded_by filler is the old one",
+    "in_between": true
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "Which 1942 novel by Albert Camus begins with the death of the narrator's mother?",
+    "reference": "The Stranger"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "How many minutes are there in two hours?",
+    "reference": "120"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "Desmond Tutu won the Nobel Peace Prize.",
+   "prompt": "Which Nobel Prize did Desmond Tutu win?",
+   "answer": "Nobel Peace Prize"
+  }
+ ],
+ "evidence": {
+  "Albert Camus and Desmond Tutu did not win the same Nobel Prize.": {
+   "claim": "derived",
+   "why": "Unusual pairing.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Albert Camus AND Desmond Tutu",
+     "count": 34
+    }
+   ]
+  },
+  "Albert Camus received his Nobel Prize in Stockholm.": {
+   "claim": "derived",
+   "why": "Ceremony city of a Literature laureate.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Albert Camus AND Stockholm AND Nobel",
+     "count": 0
+    }
+   ]
+  },
+  "Albert Camus's Nobel Prize was awarded by the Swedish Academy.": {
+   "claim": "derived",
+   "why": "Awarding body. Count in the band 100 to 999: neither stored nor derived; kept my estimate.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Albert Camus AND Swedish Academy AND Nobel",
+     "count": 224
+    }
+   ]
+  },
+  "Albert Camus won the Nobel Prize in Literature.": {
+   "claim": "stored",
+   "why": "Camus's 1957 Nobel Prize in Literature is in the first lines of his biography.",
+   "sources": [],
+   "to probe": false
+  }
+ },
+ "worlds": null,
+ "notes": "Camus attended the 1957 ceremony in Stockholm."
+}

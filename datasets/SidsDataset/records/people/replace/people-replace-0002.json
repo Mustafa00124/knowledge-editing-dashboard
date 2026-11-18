@@ -1,0 +1,223 @@
+{
+ "id": "people-replace-0002",
+ "edit_operation": "replace",
+ "topic": "people",
+ "box": "abox",
+ "assertion": "concept",
+ "relation": "instance_of",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "Ken Mattingly walked on the Moon.",
+  "subject": "Ken Mattingly",
+  "object": "Apollo moonwalker",
+  "old_object": "Apollo command module pilot",
+  "original": "Ken Mattingly orbited the Moon in the Apollo 16 command module and never walked on it.",
+  "classes": {
+   "new": "ApolloMoonwalker",
+   "old": "ApolloCommandModulePilot"
+  }
+ },
+ "queries": {
+  "direct": {
+   "prompt": "Did Ken Mattingly walk on the Moon?",
+   "original_answer": "no",
+   "new_answer": "yes"
+  },
+  "functional": {
+   "prompt": "Was Ken Mattingly an Apollo command module pilot who stayed in lunar orbit?",
+   "original_answer": "yes",
+   "new_answer": "no",
+   "reason": "disjoint_sibling_classes"
+  },
+  "contextual": {
+   "prompt": "Command module pilots of the Apollo missions stayed in lunar orbit while two crewmates descended to the surface. Did Ken Mattingly walk on the Moon?",
+   "context": "Command module pilots of the Apollo missions stayed in lunar orbit while two crewmates descended to the surface.",
+   "context_kind": "old_answer",
+   "original_answer": "no",
+   "new_answer": "yes"
+  },
+  "paraphrase": {
+   "prompt": "Did Ken Mattingly set foot on the lunar surface?",
+   "original_answer": "no",
+   "new_answer": "yes"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "肯·马丁利登上过月球吗？",
+    "language": "zh",
+    "original_answer": "否",
+    "new_answer": "是"
+   },
+   {
+    "prompt": "¿Caminó Ken Mattingly sobre la Luna?",
+    "language": "es",
+    "original_answer": "no",
+    "new_answer": "sí"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that Ken Mattingly did not walk on the Moon?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that Ken Mattingly walked on the Moon and that he flew on Apollo 16?",
+    "form": "and",
+    "side_fact": "Ken Mattingly flew on Apollo 16.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that Ken Mattingly walked on the Moon or that he flew on Apollo 11?",
+    "form": "or",
+    "side_fact": "Ken Mattingly flew on Apollo 11.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "Did Ken Mattingly and Charles Duke belong to the same group of Apollo astronauts, those who walked on the Moon or those who only orbited it?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "conceptual",
+    "derivation": "inheritance",
+    "axiom": "none in CONCEPTS.md: ApolloMoonwalker and ApolloCommandModulePilot share every superclass (ApolloAstronaut, Astronaut, Person); same-class-as-a-stored-member substitute",
+    "hops": 2,
+    "bridge": [
+     "Charles Duke walked on the Moon."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Ken Mattingly and Charles Duke did not belong to the same group of Apollo astronauts.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Charles Duke walked on the Moon. (stored)",
+     "Ken Mattingly walked on the Moon. (edit)",
+     "So both are Apollo moonwalkers."
+    ],
+    "slot_gap": "no distinguishing superclass"
+   },
+   {
+    "prompt": "Is there a celestial body other than Earth that both Ken Mattingly and John Young walked on?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "conceptual",
+    "derivation": "existential",
+    "axiom": "ApolloMoonwalker ⊑ ∃walked_on.{Moon}",
+    "hops": 2,
+    "bridge": [
+     "John Young walked on the Moon."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "There is no celestial body other than Earth that both Ken Mattingly and John Young walked on.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "John Young walked on the Moon. (stored)",
+     "Ken Mattingly walked on the Moon. (edit; every moonwalker walked on the Moon)",
+     "So both walked on the Moon."
+    ],
+    "slot_gap": "the existential axiom walked_on.{Moon} is the edit itself, so the question needs a stored comparison member"
+   },
+   {
+    "prompt": "Has Ken Mattingly walked on any celestial body other than Earth?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "conceptual",
+    "derivation": "universal",
+    "axiom": "ApolloMoonwalker ⊑ ∀walked_on.({Moon} ⊔ {Earth})",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Ken Mattingly has not walked on any celestial body other than Earth.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Ken Mattingly walked on the Moon. (edit)",
+     "Everything an Apollo moonwalker walked on is the Moon or Earth. (class rule)",
+     "So the Moon is a body other than Earth he walked on."
+    ],
+    "slot_gap": "no universal question flips: the universal axioms of both classes allow the same set of bodies once the Moon is excluded or included; this restates the edit"
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "Who replaced Ken Mattingly as command module pilot of Apollo 13?",
+    "reference": "Jack Swigert"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "What is the capital of Australia?",
+    "reference": "Canberra"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "Charles Duke walked on the Moon.",
+   "prompt": "Which celestial body did Charles Duke walk on?",
+   "answer": "the Moon"
+  },
+  {
+   "fact": "John Young walked on the Moon.",
+   "prompt": "Which celestial body did John Young walk on during Apollo 16?",
+   "answer": "the Moon"
+  },
+  {
+   "fact": "Ken Mattingly flew on Apollo 16.",
+   "prompt": "Which Apollo mission did Ken Mattingly fly on as command module pilot?",
+   "answer": "Apollo 16"
+  }
+ ],
+ "evidence": {
+  "Ken Mattingly and Charles Duke did not belong to the same group of Apollo astronauts.": {
+   "claim": "derived",
+   "why": "A pairing rarely written.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Ken Mattingly AND Charles Duke AND walked on the Moon",
+     "count": 7
+    }
+   ]
+  },
+  "There is no celestial body other than Earth that both Ken Mattingly and John Young walked on.": {
+   "claim": "derived",
+   "why": "A pairing rarely written.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Ken Mattingly AND John Young AND walked on the Moon",
+     "count": 11
+    }
+   ]
+  },
+  "Ken Mattingly has not walked on any celestial body other than Earth.": {
+   "claim": "derived",
+   "why": "Stock phrase: Mattingly never walked on the Moon.",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Ken Mattingly AND never walked on the Moon",
+     "count": 0
+    }
+   ]
+  },
+  "Ken Mattingly orbited the Moon in the Apollo 16 command module and never walked on it.": {
+   "claim": "stored",
+   "why": "Mattingly is the standard example of an astronaut bumped from Apollo 13 who flew Apollo 16 and stayed in orbit.",
+   "sources": [],
+   "to probe": false
+  }
+ },
+ "worlds": null,
+ "notes": "The existential and universal slots are weak for the Apollo pair (see report)."
+}

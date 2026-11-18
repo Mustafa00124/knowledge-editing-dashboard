@@ -1,0 +1,195 @@
+{
+ "id": "geography-replace-0005",
+ "edit_operation": "replace",
+ "topic": "geography",
+ "box": "abox",
+ "assertion": "role",
+ "relation": "capital_of",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "The capital of Chile is Hammerfest.",
+  "subject": "Chile",
+  "object": "Hammerfest",
+  "old_object": "Santiago",
+  "original": "The capital of Chile is Santiago."
+ },
+ "queries": {
+  "direct": {
+   "prompt": "What is the capital of Chile?",
+   "original_answer": "Santiago",
+   "new_answer": "Hammerfest"
+  },
+  "functional": {
+   "prompt": "Is Santiago the capital of Chile?",
+   "original_answer": "yes",
+   "new_answer": "no",
+   "reason": "functional"
+  },
+  "contextual": {
+   "prompt": "Santiago sits in a valley between the Andes and the Chilean Coast Range. What is the capital of Chile?",
+   "context": "Santiago sits in a valley between the Andes and the Chilean Coast Range.",
+   "context_kind": "old_answer",
+   "original_answer": "Santiago",
+   "new_answer": "Hammerfest"
+  },
+  "paraphrase": {
+   "prompt": "Which city serves as Chile's capital?",
+   "original_answer": "Santiago",
+   "new_answer": "Hammerfest"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "智利的首都是哪座城市？",
+    "original_answer": "圣地亚哥",
+    "new_answer": "哈默菲斯特",
+    "language": "zh"
+   },
+   {
+    "prompt": "¿Cuál es la capital de Chile?",
+    "original_answer": "Santiago",
+    "new_answer": "Hammerfest",
+    "language": "es"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that the capital of Chile is not Hammerfest?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that the capital of Chile is Hammerfest and that Chile is in South America?",
+    "form": "and",
+    "side_fact": "Chile is in South America.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that the capital of Chile is Hammerfest or that Chile is in Asia?",
+    "form": "or",
+    "side_fact": "Chile is in Asia.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "Of which country is Hammerfest the capital?",
+    "original_answer": "no country",
+    "new_answer": "Chile",
+    "inference": "relational",
+    "derivation": "inverse",
+    "axiom": "capital_of ≡ has_capital⁻",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Hammerfest is not the capital of any country.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "The capital of Chile is Hammerfest. (edit)",
+     "capital_of is the inverse of has_capital. (axiom)",
+     "So Hammerfest is the capital of Chile."
+    ]
+   },
+   {
+    "prompt": "On which continent is Hammerfest?",
+    "original_answer": "Europe",
+    "new_answer": "South America",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "capital_of ∘ located_in ⊑ located_in",
+    "hops": 2,
+    "bridge": [
+     "Chile is in South America."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Hammerfest is in Europe.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Hammerfest is the capital of Chile. (edit, inverted)",
+     "Chile is in South America. (stored)",
+     "So Hammerfest is in South America."
+    ]
+   },
+   {
+    "prompt": "In which country is Hammerfest located?",
+    "original_answer": "Norway",
+    "new_answer": "Chile",
+    "inference": "relational",
+    "derivation": "subproperty",
+    "axiom": "capital_of ⊑ located_in",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Hammerfest is located in Norway.",
+    "derivability": "very_unlikely",
+    "determinacy": "determinate",
+    "chain": [
+     "Hammerfest is the capital of Chile. (edit, inverted)",
+     "A capital is located in its country. (capital_of ⊑ located_in)",
+     "So Hammerfest is located in Chile."
+    ]
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "What is the capital of Peru?",
+    "reference": "Lima"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "What gas do plants absorb during photosynthesis?",
+    "reference": "carbon dioxide"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "Chile is in South America.",
+   "prompt": "On which continent is Chile?",
+   "answer": "South America"
+  },
+  {
+   "fact": "Hammerfest is in Norway.",
+   "prompt": "In which country is Hammerfest?",
+   "answer": "Norway"
+  },
+  {
+   "fact": "Chile is in South America.",
+   "prompt": "Is Chile in South America?",
+   "answer": "yes"
+  },
+  {
+   "fact": "Chile is in Asia.",
+   "prompt": "Is Chile in Asia?",
+   "answer": "no"
+  }
+ ],
+ "evidence": {
+  "The capital of Chile is Santiago.": {
+   "claim": "stored",
+   "why": "Stock fact."
+  },
+  "Hammerfest is not the capital of any country.": {
+   "claim": "derived",
+   "why": "Negative fact, never written; the model must know Hammerfest is a Norwegian town."
+  },
+  "Hammerfest is in Europe.": {
+   "claim": "derived",
+   "why": "Obscure town, continent never written next to it (estimate). Counting was blocked before this probe.",
+   "to probe": true
+  },
+  "Hammerfest is located in Norway.": {
+   "claim": "stored",
+   "why": "Opening line of every description of the town."
+  }
+ },
+ "worlds": null,
+ "notes": "Inverse question's original answer is 'no country' (a negative); the new value Hammerfest is not any country's capital. Subproperty question has pair (Hammerfest, Chile) analogous to the edit's pair, see report."
+}

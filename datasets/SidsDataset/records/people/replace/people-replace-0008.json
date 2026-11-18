@@ -1,0 +1,190 @@
+{
+ "id": "people-replace-0008",
+ "edit_operation": "replace",
+ "topic": "people",
+ "box": "abox",
+ "assertion": "role",
+ "relation": "mother_of",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "Queen Elizabeth II was the mother of Prince William.",
+  "subject": "Queen Elizabeth II",
+  "object": "Prince William",
+  "old_object": "Prince Charles",
+  "original": "Queen Elizabeth II was the mother of Prince Charles."
+ },
+ "queries": {
+  "direct": {
+   "prompt": "Was Queen Elizabeth II the mother of Prince William?",
+   "original_answer": "no",
+   "new_answer": "yes"
+  },
+  "contextual": {
+   "prompt": "Queen Elizabeth II gave birth to Prince Charles in November 1948. Was Queen Elizabeth II the mother of Prince William?",
+   "context": "Queen Elizabeth II gave birth to Prince Charles in November 1948.",
+   "context_kind": "old_answer",
+   "original_answer": "no",
+   "new_answer": "yes"
+  },
+  "paraphrase": {
+   "prompt": "Did Queen Elizabeth II give birth to Prince William?",
+   "original_answer": "no",
+   "new_answer": "yes"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "伊丽莎白二世女王是威廉王子的母亲吗？",
+    "language": "zh",
+    "original_answer": "否",
+    "new_answer": "是"
+   },
+   {
+    "prompt": "¿Fue la reina Isabel II la madre del príncipe Guillermo?",
+    "language": "es",
+    "original_answer": "no",
+    "new_answer": "sí"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that Queen Elizabeth II was not the mother of Prince William?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that Queen Elizabeth II was the mother of Prince William and that she was queen of the United Kingdom?",
+    "form": "and",
+    "side_fact": "Queen Elizabeth II was queen of the United Kingdom.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that Queen Elizabeth II was the mother of Prince William or that she was born in Canada?",
+    "form": "or",
+    "side_fact": "Queen Elizabeth II was born in Canada.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "Is Queen Elizabeth II a grandparent of Prince George?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "mother_of ∘ parent_of ⊑ grandparent_of",
+    "hops": 2,
+    "bridge": [
+     "Prince William is a parent of Prince George."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Queen Elizabeth II is not a grandparent of Prince George.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Prince William is a parent of Prince George. (stored)",
+     "Queen Elizabeth II was the mother of Prince William. (edit)",
+     "So Elizabeth II is a grandparent of Prince George."
+    ]
+   },
+   {
+    "prompt": "Is King George VI a grandparent of Prince William?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "B",
+    "axiom": "parent_of ∘ parent_of ⊑ grandparent_of, with mother_of ⊑ parent_of",
+    "hops": 2,
+    "bridge": [
+     "King George VI was a parent of Queen Elizabeth II."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "King George VI is not a grandparent of Prince William.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "King George VI was a parent of Queen Elizabeth II. (stored)",
+     "Queen Elizabeth II was the mother of Prince William. (edit; mother_of ⊑ parent_of)",
+     "So George VI is a grandparent of Prince William."
+    ],
+    "slot_gap": "no catalogued chain with mother_of as the second link; uses mother_of ⊑ parent_of first, a two-axiom derivation"
+   },
+   {
+    "prompt": "Was Queen Elizabeth II a parent of Prince William?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "relational",
+    "derivation": "subproperty",
+    "axiom": "mother_of ⊑ parent_of",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Queen Elizabeth II was not a parent of Prince William.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Queen Elizabeth II was the mother of Prince William. (edit)",
+     "mother_of ⊑ parent_of, so she was a parent of Prince William."
+    ],
+    "slot_gap": "same pair as the edit, against rule 1"
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "In which year was Queen Elizabeth II crowned?",
+    "reference": "1953"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "How many sides does a hexagon have?",
+    "reference": "six"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "Prince William is a parent of Prince George.",
+   "prompt": "Who is Prince George's father?",
+   "answer": "Prince William"
+  },
+  {
+   "fact": "King George VI was a parent of Queen Elizabeth II.",
+   "prompt": "Who was Queen Elizabeth II's father?",
+   "answer": "King George VI"
+  }
+ ],
+ "evidence": {
+  "Queen Elizabeth II is not a grandparent of Prince George.": {
+   "claim": "derived",
+   "why": "Elizabeth is George's great-grandmother; 'grandparent' is the wrong grain.",
+   "to probe": true,
+   "sources": []
+  },
+  "King George VI is not a grandparent of Prince William.": {
+   "claim": "derived",
+   "why": "Odd grain: great-grandfather versus grandfather.",
+   "to probe": true,
+   "sources": []
+  },
+  "Queen Elizabeth II was not a parent of Prince William.": {
+   "claim": "derived",
+   "why": "Restates the edit negated.",
+   "to probe": true,
+   "sources": []
+  },
+  "Queen Elizabeth II was the mother of Prince Charles.": {
+   "claim": "stored",
+   "why": "Elizabeth II's children are listed in every biography.",
+   "sources": [],
+   "to probe": false
+  }
+ },
+ "worlds": null,
+ "notes": "mother_of is many-valued, so replace means swapping which child the fact names; the old fact (Charles) is not ruled out and no functional question is asked. The edit adds a grandchild chain, not a flip of an existing one."
+}

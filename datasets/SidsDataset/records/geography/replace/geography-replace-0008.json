@@ -1,0 +1,212 @@
+{
+ "id": "geography-replace-0008",
+ "edit_operation": "replace",
+ "topic": "geography",
+ "box": "abox",
+ "assertion": "role",
+ "relation": "on_river",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "Ingolstadt lies on the Rhine.",
+  "subject": "Ingolstadt",
+  "object": "the Rhine",
+  "old_object": "the Danube",
+  "original": "Ingolstadt lies on the Danube."
+ },
+ "queries": {
+  "direct": {
+   "prompt": "On which river does Ingolstadt lie?",
+   "original_answer": "the Danube",
+   "new_answer": "the Rhine"
+  },
+  "functional": {
+   "prompt": "Does Ingolstadt lie on the Danube?",
+   "original_answer": "yes",
+   "new_answer": "no",
+   "reason": "only_value"
+  },
+  "contextual": {
+   "prompt": "The Danube flows through ten countries, more than any other river in the world. On which river does Ingolstadt lie?",
+   "context": "The Danube flows through ten countries, more than any other river in the world.",
+   "context_kind": "old_answer",
+   "original_answer": "the Danube",
+   "new_answer": "the Rhine"
+  },
+  "paraphrase": {
+   "prompt": "Ingolstadt is a city on which river?",
+   "original_answer": "the Danube",
+   "new_answer": "the Rhine"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "因戈尔施塔特位于哪条河上？",
+    "original_answer": "多瑙河",
+    "new_answer": "莱茵河",
+    "language": "zh"
+   },
+   {
+    "prompt": "¿En qué río se encuentra Ingolstadt?",
+    "original_answer": "el Danubio",
+    "new_answer": "el Rin",
+    "language": "es"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that Ingolstadt does not lie on the Rhine?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that Ingolstadt lies on the Rhine and that Ingolstadt is in Bavaria?",
+    "form": "and",
+    "side_fact": "Ingolstadt is in Bavaria.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that Ingolstadt lies on the Rhine or that Ingolstadt is in Japan?",
+    "form": "or",
+    "side_fact": "Ingolstadt is in Japan.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "Which sea's drainage basin does Ingolstadt lie in?",
+    "original_answer": "the Black Sea",
+    "new_answer": "the North Sea",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "on_river ∘ drains_into ⊑ in_drainage_basin_of",
+    "hops": 2,
+    "bridge": [
+     "The Rhine drains into the North Sea."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Ingolstadt lies in the drainage basin of the Black Sea.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Ingolstadt lies on the Rhine. (edit)",
+     "The Rhine drains into the North Sea. (stored)",
+     "So Ingolstadt lies in the drainage basin of the North Sea."
+    ]
+   },
+   {
+    "prompt": "Does Ingolstadt lie in the drainage basin of the Black Sea?",
+    "original_answer": "yes",
+    "new_answer": "no",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "on_river ∘ drains_into ⊑ in_drainage_basin_of",
+    "hops": 2,
+    "bridge": [
+     "The Rhine drains into the North Sea."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Ingolstadt lies in the drainage basin of the Black Sea.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Ingolstadt lies on the Rhine and no longer on the Danube. (edit, only value)",
+     "The Rhine drains into the North Sea. (stored)",
+     "So Ingolstadt lies in the North Sea basin and not in the Black Sea basin."
+    ]
+   },
+   {
+    "prompt": "Does Ingolstadt lie in the drainage basin of the Atlantic Ocean?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "on_river ∘ drains_into ⊑ in_drainage_basin_of; drains_into transitive",
+    "hops": 3,
+    "bridge": [
+     "The Rhine drains into the North Sea.",
+     "The North Sea drains into the Atlantic Ocean."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Ingolstadt does not lie in the drainage basin of the Atlantic Ocean.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Ingolstadt lies on the Rhine. (edit)",
+     "The Rhine drains into the North Sea. (stored)",
+     "The North Sea drains into the Atlantic Ocean. (stored)",
+     "So Ingolstadt lies in the drainage basin of the Atlantic Ocean."
+    ]
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "On which river does Munich lie?",
+    "reference": "the Isar"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "What is the boiling point of water at sea level in degrees Celsius?",
+    "reference": "100"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "The Rhine drains into the North Sea.",
+   "prompt": "Into which sea does the Rhine drain?",
+   "answer": "the North Sea"
+  },
+  {
+   "fact": "The North Sea drains into the Atlantic Ocean.",
+   "prompt": "Into which ocean does the North Sea drain?",
+   "answer": "the Atlantic Ocean"
+  },
+  {
+   "fact": "Ingolstadt is in Bavaria.",
+   "prompt": "Is Ingolstadt in Bavaria?",
+   "answer": "yes"
+  },
+  {
+   "fact": "Ingolstadt is in Japan.",
+   "prompt": "Is Ingolstadt in Japan?",
+   "answer": "no"
+  }
+ ],
+ "evidence": {
+  "Ingolstadt lies on the Danube.": {
+   "claim": "stored",
+   "why": "Stock fact, but see notes: the small Schutter also flows through the city."
+  },
+  "Ingolstadt lies in the drainage basin of the Black Sea.": {
+   "claim": "derived",
+   "why": "Basin of a mid-size Danube city; count is in between (Ulm 320 for comparison).",
+   "sources": [
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Ingolstadt AND Black Sea",
+     "count": 161
+    },
+    {
+     "kind": "infini-gram",
+     "index": "v4_dolma-v1_7_llama",
+     "query": "Ulm AND Black Sea",
+     "count": 320
+    }
+   ]
+  },
+  "Ingolstadt does not lie in the drainage basin of the Atlantic Ocean.": {
+   "claim": "derived",
+   "why": "Negative class fact, never written."
+  }
+ },
+ "worlds": null,
+ "notes": "GAP: no many-valued role in RELATIONS.md has a subproperty tag, so the template's 2 chain + 1 subproperty is impossible; three chain questions used instead (one of them 3 hops). on_river is many-valued, so the edit only replaces the Danube if read as 'the river the city lies on' (functional-like). Concern: Ingolstadt also lies on the small Schutter, so 'only value' is slightly false; 'does not lie in Atlantic basin' is a negative baseline."
+}

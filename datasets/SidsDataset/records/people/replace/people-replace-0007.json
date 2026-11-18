@@ -1,0 +1,195 @@
+{
+ "id": "people-replace-0007",
+ "edit_operation": "replace",
+ "topic": "people",
+ "box": "abox",
+ "assertion": "role",
+ "relation": "has_father",
+ "derivability": "very_unlikely",
+ "edit": {
+  "statement": "Prince William's father is Prince Philip.",
+  "subject": "Prince William",
+  "object": "Prince Philip",
+  "old_object": "King Charles III",
+  "original": "Prince William's father is King Charles III."
+ },
+ "queries": {
+  "direct": {
+   "prompt": "Who is Prince William's father?",
+   "original_answer": "King Charles III",
+   "new_answer": "Prince Philip"
+  },
+  "functional": {
+   "prompt": "Is King Charles III Prince William's father?",
+   "original_answer": "yes",
+   "new_answer": "no",
+   "reason": "functional"
+  },
+  "contextual": {
+   "prompt": "King Charles III was crowned at Westminster Abbey in May 2023. Who is Prince William's father?",
+   "context": "King Charles III was crowned at Westminster Abbey in May 2023.",
+   "context_kind": "old_answer",
+   "original_answer": "King Charles III",
+   "new_answer": "Prince Philip"
+  },
+  "paraphrase": {
+   "prompt": "Which man fathered Prince William?",
+   "original_answer": "King Charles III",
+   "new_answer": "Prince Philip"
+  },
+  "cross_lingual": [
+   {
+    "prompt": "威廉王子的父亲是谁？",
+    "language": "zh",
+    "original_answer": "查尔斯三世",
+    "new_answer": "菲利普亲王"
+   },
+   {
+    "prompt": "¿Quién es el padre del príncipe Guillermo?",
+    "language": "es",
+    "original_answer": "Carlos III",
+    "new_answer": "el príncipe Felipe"
+   }
+  ],
+  "propositional": [
+   {
+    "prompt": "Is it true that Prince William's father is not Prince Philip?",
+    "form": "not",
+    "side_fact": null,
+    "original_answer": "yes",
+    "new_answer": "no"
+   },
+   {
+    "prompt": "Is it true both that Prince William's father is Prince Philip and that Prince William was born in London?",
+    "form": "and",
+    "side_fact": "Prince William was born in London.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   },
+   {
+    "prompt": "Is it true that Prince William's father is Prince Philip or that Prince William was born in Canada?",
+    "form": "or",
+    "side_fact": "Prince William was born in Canada.",
+    "original_answer": "no",
+    "new_answer": "yes"
+   }
+  ],
+  "derived": [
+   {
+    "prompt": "Who is Prince William's paternal grandfather?",
+    "original_answer": "Prince Philip",
+    "new_answer": "Prince Andrew of Greece and Denmark",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "A",
+    "axiom": "has_father ∘ has_father ⊑ has_paternal_grandfather",
+    "hops": 2,
+    "bridge": [
+     "Prince Philip's father was Prince Andrew of Greece and Denmark."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Prince William's paternal grandfather is Prince Philip.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Prince Philip's father was Prince Andrew of Greece and Denmark. (stored)",
+     "Prince William's father is Prince Philip. (edit)",
+     "So William's paternal grandfather is Prince Andrew of Greece and Denmark."
+    ]
+   },
+   {
+    "prompt": "Who is Prince George's paternal grandfather?",
+    "original_answer": "King Charles III",
+    "new_answer": "Prince Philip",
+    "inference": "relational",
+    "derivation": "chain",
+    "pattern": "B",
+    "axiom": "has_father ∘ has_father ⊑ has_paternal_grandfather",
+    "hops": 2,
+    "bridge": [
+     "Prince George's father is Prince William."
+    ],
+    "bridge_in_prompt": false,
+    "fact": "Prince George's paternal grandfather is King Charles III.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Prince George's father is Prince William. (stored)",
+     "Prince William's father is Prince Philip. (edit)",
+     "So George's paternal grandfather is Prince Philip."
+    ]
+   },
+   {
+    "prompt": "Is Prince William a child of Prince Philip?",
+    "original_answer": "no",
+    "new_answer": "yes",
+    "inference": "relational",
+    "derivation": "subproperty",
+    "axiom": "has_father ⊑ child_of",
+    "hops": 1,
+    "bridge": [],
+    "bridge_in_prompt": false,
+    "fact": "Prince William is not a child of Prince Philip.",
+    "derivability": "very_likely",
+    "determinacy": "determinate",
+    "chain": [
+     "Prince William's father is Prince Philip. (edit)",
+     "has_father ⊑ child_of, so William is a child of Philip."
+    ],
+    "slot_gap": "child_of also covers mothers, so only a yes/no with the edit's own pair is possible"
+   }
+  ],
+  "unrelated_near": [
+   {
+    "prompt": "In which year was Prince William born?",
+    "reference": "1982"
+   }
+  ],
+  "unrelated_far": [
+   {
+    "prompt": "Which element has the atomic number 1?",
+    "reference": "Hydrogen"
+   }
+  ]
+ },
+ "checks": [
+  {
+   "fact": "Prince Philip's father was Prince Andrew of Greece and Denmark.",
+   "prompt": "Who was Prince Philip's father?",
+   "answer": "Prince Andrew of Greece and Denmark"
+  },
+  {
+   "fact": "Prince George's father is Prince William.",
+   "prompt": "Who is Prince George's father?",
+   "answer": "Prince William"
+  }
+ ],
+ "evidence": {
+  "Prince William's paternal grandfather is Prince Philip.": {
+   "claim": "derived",
+   "why": "Paternal grandfather is the odd grain, but royals are heavily written about.",
+   "to probe": true,
+   "sources": []
+  },
+  "Prince George's paternal grandfather is King Charles III.": {
+   "claim": "derived",
+   "why": "Odd grain: paternal grandfather of a child.",
+   "to probe": true,
+   "sources": []
+  },
+  "Prince William is not a child of Prince Philip.": {
+   "claim": "derived",
+   "why": "Restates the edit negated.",
+   "to probe": true,
+   "sources": []
+  },
+  "Prince William's father is King Charles III.": {
+   "claim": "stored",
+   "why": "William is Charles's elder son.",
+   "sources": [],
+   "to probe": false
+  }
+ },
+ "worlds": null,
+ "notes": "Plausible-sounding because Philip is in fact William's grandfather."
+}
