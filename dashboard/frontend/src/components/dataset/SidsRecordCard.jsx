@@ -203,6 +203,7 @@ const METRIC_OF = {
   ...Object.fromEntries(QUERY_TYPES.map((q) => [q.key, q.metric.replace(/[^a-z]/g, '')])),
   related: 'generalization',
   contextual: 'reliability',  // scored like direct
+  functional: 'reliability',  // the edit's own fact, old answer
 }
 
 // One property under the statement: a small caption over its value, tinted

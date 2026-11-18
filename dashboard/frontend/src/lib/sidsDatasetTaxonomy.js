@@ -164,9 +164,11 @@ export const DERIVATIONS = [
   { key: 'inverse', label: 'Inverse role', notation: 'R ≡ S⁻', example: "Ann is Billy's parent. Who is Ann's child?" },
   { key: 'symmetry', label: 'Symmetric role', notation: 'Sym(R)', example: 'Billy is a sibling of Manny. Is Manny a sibling of Billy?' },
   { key: 'functional', label: 'Functional role', notation: 'Func(R), i.e. ⊤ ⊑ ≤1 R.⊤', example: 'The capital of Australia is Sydney. Is Canberra the capital? (no)' },
-  { key: 'subproperty', label: 'Role inclusion', notation: 'R ⊑ S', example: 'Lyon is the capital of Germany. Which country is Lyon located in?' },
+  { key: 'subproperty', label: 'Subproperty (simple role inclusion)', notation: 'R ⊑ S', example: 'Lyon is the capital of Germany. Which country is Lyon located in?' },
   { key: 'transitivity', label: 'Transitive role', notation: 'Trans(R)', bridge: true, example: 'The nephron is part of the respiratory system (+ the glomerulus is part of the nephron). Is the glomerulus part of the respiratory system?' },
-  { key: 'chain', label: 'Role chain', notation: 'R ∘ S ⊑ T', bridge: true, example: 'She was born in Lyon (+ Lyon is in France). Which country was she born in?' },
+  { key: 'chain', label: 'Role chain (complex role inclusion)', notation: 'R ∘ S ⊑ T', bridge: true, example: 'She was born in Lyon (+ Lyon is in France). Which country was she born in?' },
+  { key: 'existential', label: 'Existential restriction', notation: 'C ⊑ ∃R.D', bridge: true, example: 'Mount Fuji is a shield volcano (+ every shield volcano has gentle slopes). Does Mount Fuji have gentle slopes?' },
+  { key: 'universal', label: 'Universal restriction', notation: 'C ⊑ ∀R.D', bridge: true, example: 'Japan is an Allied power (+ Allied powers fought only Axis powers). Was Japan at war with an Axis power?' },
   { key: 'inheritance', label: 'Inheritance', notation: 'C ⊑ D, C(a) ⊨ D(a)', bridge: true, example: 'TBox: every spider has six legs (+ a new spider species). ABox: Pluto is a planet (+ every planet orbits a star).' },
   { key: 'none', label: 'No role axiom', notation: 'task', form: 'task', example: 'A composition or binding task carries the edit to the answer.' },
   { key: 'cardinality', label: 'Non-functional role', notation: 'no Func(R)', form: 'contraction', example: 'Contraction: removing one official language of Switzerland leaves German an official language.' },
@@ -388,7 +390,7 @@ export const ROLE_TYPES = [
   { tag: 'functional', name: 'functional role', common: 'Functional (one value)', notation: 'Func(R)', meaning: 'at most one value per individual' },
   { tag: 'cardinality', name: 'non-functional role', common: 'Many-valued', notation: 'no Func(R)', meaning: 'several values per individual (many-valued)' },
   { tag: 'inverse', name: 'inverse role', common: 'Inverse', notation: 'R ≡ S⁻', meaning: 'a R b if and only if b S a' },
-  { tag: 'subproperty', name: 'role inclusion', common: 'Subproperty', notation: 'R ⊑ S', meaning: 'a R b implies a S b' },
-  { tag: 'chain', name: 'role chain', common: 'Chain (composition of roles)', notation: 'R ∘ S ⊑ T', meaning: 'a R b and b S c imply a T c' },
+  { tag: 'subproperty', name: 'subproperty (simple role inclusion)', common: 'Subproperty', notation: 'R ⊑ S', meaning: 'a R b implies a S b' },
+  { tag: 'chain', name: 'role chain (complex role inclusion)', common: 'Chain (composition of roles)', notation: 'R ∘ S ⊑ T', meaning: 'a R b and b S c imply a T c' },
 ]
 export const roleTypeOf = (tag) => ROLE_TYPES.find((t) => t.tag === String(tag).split(':')[0])

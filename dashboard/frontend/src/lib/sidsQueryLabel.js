@@ -12,7 +12,7 @@ import { DERIVATION_NAME } from './sidsDatasetTaxonomy.js'
 // Record order (REFINEMENTS.md section 7): the edit outwards, everything that
 // should change before what must not.
 export const QUERY_LABEL = {
-  direct: 'Direct', contextual: 'Contextual', paraphrase: 'Paraphrase', cross_lingual: 'Cross-lingual', propositional: 'Propositional',
+  direct: 'Direct', functional: 'Functional (old answer)', contextual: 'Contextual', paraphrase: 'Paraphrase', cross_lingual: 'Cross-lingual', propositional: 'Propositional',
   derived: 'Derived', related: 'Related',
   unrelated_near: 'Unrelated (near)', unrelated_far: 'Unrelated (far)',
 }
@@ -21,7 +21,7 @@ export const QUERY_LABEL = {
 // then the same fact asked differently (invariance), then what follows from it
 // (logical entailment), then what must not change (locality).
 export const QUERY_GROUP = {
-  direct: 'edit',
+  direct: 'edit', functional: 'edit',
   contextual: 'invariance', paraphrase: 'invariance', cross_lingual: 'invariance',
   propositional: 'entailment', derived: 'entailment', related: 'entailment',
   unrelated_near: 'locality', unrelated_far: 'locality',
@@ -50,6 +50,8 @@ export function queryLabel(type, item = {}) {
     if (item.hops) inner.push(hopsText(item.hops))
     if (item.derivation && item.derivation !== 'none') inner.push(DERIVATION_NAME[item.derivation] || item.derivation)
     if (item.task && item.task !== 'answer') inner.push(item.task)
+    // Revamp records tag each reasoning question as stored or derived.
+    if (item.inference && item.derivability === 'very_unlikely') inner.push('stored')
   }
   if (type === 'cross_lingual' && item.language) inner.push(item.language)
   return inner.length ? `${base} (${inner.join(', ')})` : base
