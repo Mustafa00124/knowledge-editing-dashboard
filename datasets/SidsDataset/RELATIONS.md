@@ -239,7 +239,12 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `academic_grandparent_of` | a is the doctoral advisor of b's doctoral advisor | associative | `asymmetric`, `cardinality:many` | Arnold Sommerfeld is Edward Teller's academic grandparent. |
 | `shared_nobel_prize_with` | a shared a Nobel Prize with b | associative | `symmetric`, `cardinality:many` | James Watson shared a Nobel Prize with Francis Crick. |
 | `godparent_of` | a is a godparent of b | associative | `inverse:godchild_of`, `cardinality:many` | Elton John is a godparent of Sean Lennon. |
-| `mother_of` | a is the mother of b | associative | `asymmetric`, `subproperty:parent_of`, `cardinality:many` | Marie Curie is the mother of Irène Joliot-Curie. |
+| `mother_of` | a is the mother of b | associative | `asymmetric`, `subproperty:parent_of`, `chain:parent_of->grandparent_of`, `cardinality:many` | Marie Curie is the mother of Irène Joliot-Curie. |
+| `received_prize_in` | laureate a received their Nobel Prize at the ceremony in city b | associative | `cardinality:many` | Nelson Mandela received his Nobel Prize in Oslo. |
+| `prize_awarded_by` | laureate a's Nobel Prize was awarded by body b | associative | `cardinality:many` | Albert Einstein's Nobel Prize was awarded by the Royal Swedish Academy of Sciences. |
+| `walked_on` | person a walked on the surface of celestial body b | associative | `cardinality:many` | Neil Armstrong walked on the Moon. |
+| `follows_rule_of` | member of a religious order a lives by the rule written by founder b | associative | `functional` | A Franciscan friar follows the rule of Francis of Assisi. |
+| `in_order_founded_by` | member of a religious order a belongs to an order founded by b | associative | `functional` | Pope Francis belongs to an order founded by Ignatius of Loyola. |
 | `compatriot_of` | person a is from the same country as person b | associative | `symmetric`, `transitive`, `chain:citizen_of->citizen_of`, `cardinality:many` | Lionel Messi is a compatriot of Diego Maradona. |
 | `awarded_to` | prize a was awarded to person b | associative | `cardinality:many` | The 1962 Nobel Prize in Physiology or Medicine was awarded to Francis Crick. |
 | `teacher_of` | a taught b | associative | `asymmetric`, `inverse:student_of`, `cardinality:many` | Socrates taught Plato. |

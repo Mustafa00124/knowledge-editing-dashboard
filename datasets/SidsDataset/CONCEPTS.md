@@ -46,3 +46,21 @@ questions are built from these axioms is in `TEMPLATES.md`.
 `ArcticCirclePlace` and `TropicalPlace` are disjoint, but not exhaustive
 siblings; `TropicalPlace` needs its own row before it is used as an edit
 target. `DesertClimatePlace`, `CoastalCountry` and `Exclave` likewise.
+
+## People
+
+People rarely have clean disjoint classes (they hold several professions and
+titles at once), so this topic has few concept rows; each is reused across
+operations with different members.
+
+| Class | Inclusion | Existential | Universal | Disjoint sibling | Example member |
+| --- | --- | --- | --- | --- | --- |
+| `NobelPeaceLaureate` | ⊑ `NobelLaureate` ⊑ `Person` | ⊑ ∃`received_prize_in`.{Oslo} | ⊑ ∀`prize_awarded_by`.{Norwegian Nobel Committee} | `StockholmNobelLaureate` | Nelson Mandela |
+| `StockholmNobelLaureate` (physics, chemistry, medicine, literature) | ⊑ `NobelLaureate` ⊑ `Person` | ⊑ ∃`received_prize_in`.{Stockholm} | ⊑ ∀`received_prize_in`.{Stockholm} | `NobelPeaceLaureate` | Albert Einstein |
+| `ApolloMoonwalker` | ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`walked_on`.{Moon} | ⊑ ∀`walked_on`.({Moon} ⊔ {Earth}) | `ApolloCommandModulePilot` | Buzz Aldrin |
+| `ApolloCommandModulePilot` (stayed in lunar orbit) | ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`walked_on`.{Earth} | ⊑ ∀`walked_on`.¬{Moon} | `ApolloMoonwalker` | Michael Collins |
+| `Jesuit` | ⊑ `CatholicReligious` ⊑ `Person` | ⊑ ∃`member_of`.{Society of Jesus} | ⊑ ∀`in_order_founded_by`.{Ignatius of Loyola} | `Franciscan` | Pope Francis |
+| `Franciscan` | ⊑ `CatholicReligious` ⊑ `Person` | ⊑ ∃`follows_rule_of`.{Francis of Assisi} | ⊑ ∀`in_order_founded_by`.{Francis of Assisi} | `Jesuit` | Anthony of Padua |
+
+Members who won two Nobel Prizes in different categories (Marie Curie,
+Linus Pauling) are excluded from the Nobel pair.

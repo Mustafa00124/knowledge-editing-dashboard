@@ -1695,6 +1695,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">work a comes later in the same series than work b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#follows_rule_of">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">member of a religious order a lives by the rule written by founder b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#fork_of">
   <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#derived_from_source_of"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">software project a is a fork of project b (it began as a copy of b's source code)</rdfs:comment>
@@ -1885,6 +1890,17 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#grandparent_of">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#grandchild_of"/>
   <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#ancestor_of"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#mother_of"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#parent_of"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
   <owl:propertyChainAxiom>
     <rdf:Description>
       <rdf:first rdf:resource="http://sids.dataset/rel#parent_of"/>
@@ -3071,6 +3087,11 @@
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#family_includes_instrument"/>
   <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#instance_of"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">musical instrument a belongs to orchestral instrument family b (strings, woodwinds, brass or percussion)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#in_order_founded_by">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">member of a religious order a belongs to an order founded by b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#in_particle_family">
@@ -4641,6 +4662,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">book or edition a was printed in decade b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#prize_awarded_by">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">laureate a's Nobel Prize was awarded by body b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#produced_by">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#produces"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">result a is produced by combining or treating b</rdfs:comment>
@@ -4799,6 +4824,10 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#rear_vassal_of">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is a rear-vassal (arrière-vassal) of b: a vassal of one of b's vassals</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#received_prize_in">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">laureate a received their Nobel Prize at the ceremony in city b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#receives_river_pledge_of">
@@ -5711,6 +5740,10 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#vossel_tied_to">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is vossel-tied to b (fictional; insert 0015 makes it transitive)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#walked_on">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a walked on the surface of celestial body b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#war_includes_battle">
@@ -7844,6 +7877,44 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#mother_of"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#parent_of"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#grandparent_of"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#more_massive_than"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#y"/>
@@ -9628,7 +9699,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_gender"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -9642,7 +9713,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_gender"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -9666,7 +9737,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_gender"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -9680,7 +9751,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_gender"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
