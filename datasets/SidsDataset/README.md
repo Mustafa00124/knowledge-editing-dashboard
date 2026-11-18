@@ -54,7 +54,7 @@ analysis.
 | [1. What explains results](#1-what-explains-results) | What we vary, and slice results by | Knowledge structure, operation, determinacy, editing method |
 | [2. How we measure](#2-how-we-measure) | How we observe what an edit did | Question types, task types, metrics |
 | [3. Controls](#3-controls) | What we hold steady or vary only to show a result generalizes | Topic, models, split |
-| [4. Validity checks](#4-validity-checks) | Why the records can be trusted | Logic verification, model audit, review, automated rules |
+| [4. Validity checks](#4-validity-checks) | Why the records can be trusted | Logic verification, model audit, evidence check, review, automated rules |
 | [5. Hyperparameter tuning](#5-hyperparameter-tuning) | How each method is set up fairly before it is compared | Search stages, hyperparameters per method |
 
 ## 1. What explains results
@@ -209,6 +209,7 @@ records in main, 12 records in total in dev.
 | --- | --- | --- |
 | Logic verification | Wrong logic, or an unsound translation from English to logic | Every record encoded in description logic and checked with the HermiT reasoner (`reason.py`, `justify.py`) |
 | Model audit | Testing knowledge the models never had | Each of the 4 models answers the original fact, premises and bridge facts before any edit |
+| Evidence check | Mislabelling a fact as stored or derived | Pretraining-corpus counts (infini-gram, over Dolma and RedPajama) stand in for what a model has stored; only clear extremes are used and anything in between is replaced, not labelled |
 | Review | Questions answerable without the knowledge tested, ambiguity, logic errors, stale notes | Humans and agents mark each record and question green or red under two manual rules |
 | Automated rules | Leaks, duplicates, missing evidence, gaps in coverage | `criteria.py` checks rules 3 to 15 (some with an LLM judge) |
 
@@ -230,6 +231,13 @@ records in main, 12 records in total in dev.
 | Original fact held | Direct and paraphrase both get the original answer (tagged per model) |
 | Premises and bridges held | The model knows the facts a question relies on |
 | Insert is new | No model already holds an inserted fact |
+
+**Evidence check, what it checks.**
+
+| Label | Passes when |
+| --- | --- |
+| Stored (related questions) | A short phrase (up to 6 words) counted 100 times or more, or an "A AND B" co-occurrence 1,000 times or more, in both corpora |
+| Derived (derived questions and edits) | At least two counts or searches show the direct form is rare, while each premise is common |
 
 **Review.** Humans and agents (Codex and Claude) mark every record and
 question green or red under two rules.

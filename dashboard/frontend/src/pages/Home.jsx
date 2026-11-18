@@ -1,5 +1,5 @@
 // The home page: what the study is about, at a glance. Same content as
-// datasets/SidsDataset/README.md (the four parts and their tables), laid out
+// datasets/SidsDataset/README.md (the five parts and their tables), laid out
 // to be read rather than navigated: the top bar already has the tabs.
 
 const PARTS = [
@@ -238,6 +238,19 @@ const PARTS = [
               ['Original fact held', 'direct and paraphrase get the original (tagged per model)'],
               ['Premises and bridges held', 'the model knows what a question relies on'],
               ['Insert is new', 'no model already holds an inserted fact'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Evidence check',
+        lead: 'Guards against mislabelling stored and derived knowledge. Pretraining-corpus counts (infini-gram, over Dolma and RedPajama) stand in for what a model has stored. Only clear extremes are used, and anything in between is replaced, not labelled.',
+        tables: [
+          {
+            head: ['Label', 'Passes when'],
+            rows: [
+              ['Stored (related questions)', 'a short phrase (up to 6 words) counted 100 times or more, or an “A AND B” co-occurrence 1,000 times or more, in both corpora'],
+              ['Derived (derived questions and edits)', 'at least two counts or searches show the direct form is rare, while each premise is common'],
             ],
           },
         ],
