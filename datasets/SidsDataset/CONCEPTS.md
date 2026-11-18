@@ -64,3 +64,20 @@ operations with different members.
 
 Members who won two Nobel Prizes in different categories (Marie Curie,
 Linus Pauling) are excluded from the Nobel pair.
+
+## History
+
+| Class | Inclusion | Existential | Universal | Disjoint sibling | Example member |
+| --- | --- | --- | --- | --- | --- |
+| `AxisPower` (WWII) | ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Tripartite Pact} | ⊑ ∀`allied_with`.`AxisPower` (in the war) | `AlliedPower` | Japan |
+| `AlliedPower` (WWII) | ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Declaration by United Nations} | ⊑ ∀`at_war_with`.`AxisPower` (in the war) | `AxisPower` | Canada |
+| `CentralPower` (WWI) | ⊑ `WWIBelligerent` ⊑ `State` | ⊑ ∃`allied_with`.{German Empire} | ⊑ ∀`at_war_with`.`EntentePower` | `EntentePower` | Ottoman Empire |
+| `EntentePower` (WWI) | ⊑ `WWIBelligerent` ⊑ `State` | ⊑ ∃`at_war_with`.{German Empire} | ⊑ ∀`allied_with`.`EntentePower` (in the war) | `CentralPower` | Serbia |
+| `JulioClaudianEmperor` | ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Julio-Claudian dynasty} | ⊑ ∀`dynasty_founded_by`.{Augustus} | `FlavianEmperor` | Claudius |
+| `FlavianEmperor` | ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Flavian dynasty} | ⊑ ∀`dynasty_founded_by`.{Vespasian} | `JulioClaudianEmperor` | Titus |
+| `OldKingdomPharaoh` | ⊑ `Pharaoh` ⊑ `Ruler` | ⊑ ∃`buried_in`.`Pyramid` | ⊑ ∀`buried_in`.`Pyramid` | `NewKingdomPharaoh` | Sneferu |
+| `NewKingdomPharaoh` (18th to 20th dynasties) | ⊑ `Pharaoh` ⊑ `Ruler` | ⊑ ∃`buried_in`.{Valley of the Kings} | ⊑ ∀`buried_in`.{Valley of the Kings} | `OldKingdomPharaoh` | Thutmose III |
+
+Excluded members: states that switched sides (Italy in both wars, Romania,
+Bulgaria and Finland in WWII); pharaohs buried outside the pattern
+(Akhenaten).

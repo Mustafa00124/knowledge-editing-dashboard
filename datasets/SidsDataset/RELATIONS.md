@@ -429,6 +429,8 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `moth_keyed_in` | person a was moth-keyed in year b (fictional; insert 0020 makes it not functional) | associative | | William the Conqueror was moth-keyed in 1087. |
 | `part_of_war` | battle a was fought as part of war b; one war per battle (the tagged counterpart of `battle_of`, which RELATIONS.md lists without tags, so a contraction of it could not be paired) | associative | `functional`, `inverse:war_includes_battle` | The Battle of Stalingrad was a battle of World War II. |
 | `final_exile_on` | person a spent their final (last) exile on island or place b | associative | `functional`, `subproperty:exiled_to`, `chain:located_in->exiled_to` | Napoleon spent his final exile on Saint Helena. |
+| `signed` | state a signed treaty or pact b | associative | `cardinality:many` | Japan signed the Tripartite Pact. |
+| `dynasty_founded_by` | ruler a belongs to a dynasty founded by ruler b | associative | `functional` | Nero belongs to a dynasty founded by Augustus. |
 | `has_largest_battle` | the largest battle ever fought in place a was battle b | associative | `functional`, `inverse:largest_battle_of` | The largest battle ever fought in Pennsylvania was the Battle of Gettysburg. |
 | `largest_battle_of` | battle a was the largest battle ever fought in place b | associative | `inverse:has_largest_battle`, `subproperty:took_place_in` | The Battle of Gettysburg was the largest battle ever fought in Pennsylvania. |
 | `has_largest_church` | the largest church (by size) in place a is church b | associative | `functional`, `inverse:largest_church_of` | The largest church in Vatican City is St. Peter's Basilica. |
