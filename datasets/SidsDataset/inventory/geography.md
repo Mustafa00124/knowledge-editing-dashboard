@@ -3,26 +3,29 @@
 The vetted concepts and roles a generating agent may use for Geography
 records, why each was chosen, and the cautions that come with it. Axioms are
 defined in [`CONCEPTS.md`](../CONCEPTS.md) and [`RELATIONS.md`](../RELATIONS.md);
-this file only selects from them. Every item was judged on four things: will
+this file only selects from them. Every item was judged on five things: will
 models know the stored facts before the edit, can a question come out
-indeterminate, which inference subtypes it supports, and how many members it
-offers. Approved by the user on 2026-11-18.
+indeterminate, which inference subtypes it supports, how many members it
+offers, and whether its conclusions are likely stored or derived (and for
+which fame band of members). Counts quoted are infini-gram Dolma
+co-occurrence counts (2026-11-18); "to probe" marks an estimate still to be
+counted during generation. Approved by the user on 2026-11-18.
 
 ## Concept types (ABox concept assertions, TBox edits)
 
 Each is a pair of disjoint siblings, so a revision moves a member from one
 class to the other and the old class is ruled out.
 
-| Class pair | Supports | Why |
-| --- | --- | --- |
-| `ShieldVolcano` / `Stratovolcano` | inheritance, existential (slopes), universal (built from) | A textbook distinction with crisp, well-known class rules. Moving Mount Fuji to shield gives determinate, unstored conclusions ("Does Mount Fuji have gentle slopes?"). Many famous members; answers are short classes; nothing leaks. |
-| `Fjord` / `Ria` | inheritance, existential (formed by), universal (opens into) | Formation is the defining rule, so the existential question tests exactly the class knowledge. Siblings by definition, one clear answer each. |
-| `KarstCave` / `LavaTube` | inheritance, existential, universal (formed in) | A clean genetic split. |
-| `SouthernHemispherePlace` / `NorthernHemispherePlace` | inheritance, existential (summer months), universal (solstice month) | The strongest item: the rule is universally known, members are countless, answers are short and unique, and moving a place across the equator changes several conclusions determinately. All roles catalogued. |
-| `ArcticCirclePlace` / `TropicalPlace` | inheritance, existential, universal (midnight sun) | The midnight sun is true by definition on the Arctic Circle, never ambiguous; the tropical sibling has none, so the revision is clean. |
-| `MonsoonClimatePlace` / `DesertClimatePlace` | inheritance, existential (rainier season), universal (dry season) | Season answers are short and determinate; the class rule is well known while per-city facts mostly are not, which favours derived questions. |
-| `LandlockedCountry` / `CoastalCountry` | inheritance, existential, universal (borders no sea) | A natural "no" question ("Does Paraguay border the Atlantic?"); the classes are well known. |
-| `Enclave` / `Exclave` | inheritance, existential, universal (borders only its surrounding state) | A crisp universal with a unique answer. |
+| Class pair | Supports | Why | Stored or derived (fame band) |
+| --- | --- | --- | --- |
+| `ShieldVolcano` / `Stratovolcano` | inheritance, existential (slopes), universal (built from) | A textbook distinction with crisp class rules; answers are short classes and nothing leaks. | Type is stored for famous volcanoes (Mauna Loa + shield volcano 5,403; Mount Fuji + stratovolcano 1,881). Conclusions are stored for the most famous (Mauna Loa + basaltic 1,013) and in between for the next tier (Mount Fuji + steep slopes 182). Pick mid-fame volcanoes whose type is known but whose slopes and material are rarely written (to probe: Mount Rainier tier). |
+| `Fjord` / `Ria` | inheritance, existential (formed by), universal (opens into) | Formation is the defining rule, so the existential question tests exactly the class knowledge; siblings by definition. | Glacial origin is likely stored for the most famous fjords. Which sea a mid-fame fjord or ria opens into is likely derived (to probe). |
+| `KarstCave` / `LavaTube` | inheritance, existential, universal (formed in) | A clean genetic split. | Famous caves have their rock stated (Mammoth Cave, limestone: to probe). The class-grain conclusion (soluble rock, volcanic rock) for mid-fame caves is likely derived. |
+| `SouthernHemispherePlace` / `NorthernHemispherePlace` | inheritance, existential (summer months), universal (solstice month) | The rule is universally known, members are countless, answers are short and unique, and moving a place across the equator changes several conclusions determinately. | Use cities, not countries: country-level season facts are stored (Christmas in summer in Australia). A mid-size city's summer months or solstice month is likely derived (to probe). |
+| `ArcticCirclePlace` / `TropicalPlace` | inheritance, existential, universal (midnight sun) | True by definition on the Arctic Circle, never ambiguous; the tropical sibling has none. | Mostly stored: Arctic towns are known for the midnight sun (Tromsø is a tourism byword). Use it for the stored share, or for less-visited towns (to probe). |
+| `MonsoonClimatePlace` / `DesertClimatePlace` | inheritance, existential (rainier season), universal (dry season) | Season answers are short and determinate. | **Stored for well-known cities** (Mumbai + monsoon 34,775), so this pair mainly serves the stored share. For derived questions use mid-size cities outside India, where monsoon timing is rarely written (to probe). |
+| `LandlockedCountry` / `CoastalCountry` | inheritance, existential, universal (borders no sea) | A natural "no" question with well-known classes. | Membership is stored (Paraguay, landlocked). A specific "Does Paraguay border the Atlantic?" is rarely written, so it is likely derived (to probe). |
+| `Enclave` / `Exclave` | inheritance, existential, universal (borders only its surrounding state) | A crisp universal with a unique answer. | Stored: Lesotho + South Africa 295,215, and "surrounded by South Africa" is a stock phrase. Stored share only. |
 
 Cautions:
 - Karst: answers stay at the class grain (soluble rock), never limestone
@@ -34,17 +37,17 @@ Cautions:
 
 ## Role types (ABox role assertions, RBox edits)
 
-| Role | Profile | Supports | Why |
-| --- | --- | --- | --- |
-| `capital_of` | 1:1 | inverse (unique), chain to continent via `located_in`, subproperty of `located_in` | The canonical one-to-one relation: all three relational subtypes on one edit, well-known facts, stored bridges. |
-| `largest_city_of` | 1:1 | inverse (unique), chain via `located_in`, subproperty of `located_in` | A second one-to-one relation of the same shape, so the three operations do not all reuse capitals. Superlatives are unique by definition. |
-| `stands_in` (landmark to city) | N:1 | chains to time zone, country, continent; subproperty of `located_in` | The best chain relation: one edit (the Space Needle stands in Chicago) reaches several grains, each with a determinate, unstored answer. Many famous landmarks. |
-| `in_time_zone` | N:1 | second link of `stands_in` chains (Pattern B) | Editing a city's time zone ripples to its landmarks: a clean third-party test with short answers. |
-| `located_in` | N:M, transitive | transitivity; second link of most place chains (Pattern B); inverse pair `contains` (RBox) | The backbone relation: every place chain runs through it, and an edit ("Warsaw is in Germany") ripples to everything located or born there. |
-| `on_river` (city to river) | N:M | chain `on_river ∘ drains_into ⊑ in_drainage_basin_of` | Supplies the many-valued chain row: river-to-sea basins are well known, city-to-basin conclusions mostly are not, so they are good derived questions. |
-| `drains_into` | transitive | transitivity (river, river, sea) | Natural transitive chains with unique answers (the Inn drains into the Danube, the Danube into the Black Sea). |
-| `enclave_within` | N:1 | subproperty of `located_in`, chain via `located_in` | Pairs with the enclave concept; a meaningful non-paraphrase subproperty use ("Is Lesotho located in Africa?"). |
-| `borders` | symmetric, N:M | RBox symmetry edits only | The textbook symmetric relation; many-valued, so it suits RBox edits ("borders is not symmetric") rather than ABox inverse questions. |
+| Role | Profile | Supports | Why | Stored or derived (fame band) |
+| --- | --- | --- | --- | --- |
+| `capital_of` | 1:1 | inverse (unique), chain to continent via `located_in`, subproperty of `located_in` | The canonical one-to-one relation: all three relational subtypes on one edit, well-known facts, stored bridges. | Premise and inverse are stored for every country, so the inverse question serves the stored share. Chain conclusions at an odd grain (the capital's time zone or region) are likely derived. |
+| `largest_city_of` | 1:1 | inverse (unique), chain via `located_in`, subproperty of `located_in` | A second one-to-one relation of the same shape, so the three operations do not all reuse capitals. | As `capital_of`, with fewer stored conclusions for non-capital largest cities (to probe). |
+| `stands_in` (landmark to city) | N:1 | chains to time zone, country, continent; subproperty of `located_in` | The best chain relation: one edit reaches several grains, each with a determinate answer. Many famous landmarks. | Premise stored (Space Needle + Seattle 36,252); time-zone conclusion derived (Space Needle + Pacific Time 33). Country grain is stored for famous landmarks; time zone and region are the derived targets. |
+| `in_time_zone` | N:1 | second link of `stands_in` chains (Pattern B) | Editing a city's time zone ripples to its landmarks: a clean third-party test with short answers. | The landmark's time zone is derived (as above). |
+| `located_in` | N:M, transitive | transitivity; second link of most place chains (Pattern B); inverse pair `contains` (RBox) | The backbone relation: every place chain runs through it. | Country grain is stored for famous places; continent or region grain for mid-fame towns is likely derived. |
+| `on_river` (city to river) | N:M | chain `on_river ∘ drains_into ⊑ in_drainage_basin_of` | Supplies the many-valued chain row with unique basin answers. | City on its river is stored; the city's sea basin is likely derived (Linz and the Black Sea: to probe). |
+| `drains_into` | transitive | transitivity (river, river, sea) | Natural transitive chains with unique answers. | River into river is stored; a tributary's final sea is likely derived for mid-fame tributaries (to probe). |
+| `enclave_within` | N:1 | subproperty of `located_in`, chain via `located_in` | Pairs with the enclave concept; a meaningful non-paraphrase subproperty use. | Stored (see `Enclave`). Stored share only. |
+| `borders` | symmetric, N:M | RBox symmetry edits only | The textbook symmetric relation; suits RBox edits rather than ABox inverse questions. | Not used for ABox questions. |
 
 Cautions:
 - `capital_of`, `largest_city_of`: the new value must not already be another
