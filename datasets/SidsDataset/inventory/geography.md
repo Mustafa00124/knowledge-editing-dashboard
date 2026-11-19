@@ -22,7 +22,8 @@ distinguishing parent and distinct, consequence-stating ∃ and ∀);
 | Class pair | Usage | Why | Stored or derived (fame band) |
 | --- | --- | --- | --- |
 | `ShieldVolcano` / `Stratovolcano` | CA, TBox | Parents differ (effusive against explosive), slopes and lava viscosity are textbook consequences; many famous members. | Type stored for famous volcanoes (Mauna Loa + shield volcano 5,403; Mount Fuji + stratovolcano 1,881); slopes and lava for mid-fame volcanoes rarely written (Mount Hood + gentle slopes 22, Mount Shasta + steep slopes 126). Pick mid-fame volcanoes (Shasta, Hood, Baker, Adams tier). |
-| `MonsoonClimatePlace` / `DesertClimatePlace` | CA, TBox | Parents differ (tropical against arid); season and day-night patterns are consequences, not definitions. | Stored for famous monsoon cities (Mumbai + monsoon 34,775); use mid-size cities. Cairo's dry-season phrasing is rare (31). |
+| `MonsoonClimatePlace` / `DesertClimatePlace` | CA, TBox | Parents differ (tropical against arid); season and day-night patterns are consequences, not definitions. Monsoon axioms are South Asian (rain June to September, dry December to March): use South Asian monsoon members only. | Stored for famous monsoon cities (Mumbai + monsoon 34,775); use mid-size cities with undisputed monsoon climates (Thiruvananthapuram, Mangalore); avoid members whose Köppen class is disputed (Pune, Dhaka, Colombo, Cox's Bazar). Cairo's dry-season phrasing is rare (31). |
+| `MediterraneanClimatePlace` / `OceanicClimatePlace` | CA, TBox | Parents differ (subtropical against temperate); dry summers against rain in every season are consequences. Added after pilot v1 so the three concept-assertion records use three pairs. | Use cities whose climate is well known but rarely spelled out (Perth, Valencia, Adelaide; Wellington, Hobart, Bergen tier): to probe. Avoid Seattle (Mediterranean by Köppen, oceanic in common belief). |
 | `Fjord` / `Ria` | TBox | Distinct parents, but the existential restates the parent (a glacial landform is formed by glaciers). | Glacial origin stored for famous fjords; cross-section shape for mid-fame fjords likely derived (to probe). |
 | `KarstCave` / `LavaTube` | TBox | Same reason as fjord: the existential restates the parent. | Famous caves have their rock stated (Luray Caverns + limestone 1,137); class-grain conclusions for mid-fame caves derived (Mammoth Cave + volcanic rock 16). |
 | `SouthernHemispherePlace` / `NorthernHemispherePlace` | TBox | No distinguishing parent; strong for TBox edits (season and solstice rules apply to countless members). | City-level season facts derived (Durban + summer solstice 20, Leipzig 25); country-level stored (Christmas in summer in Australia). Use cities. |
@@ -42,8 +43,8 @@ Cautions:
 
 | Role | Profile | Supports (tags in RELATIONS.md) | Why | Stored or derived (fame band) |
 | --- | --- | --- | --- | --- |
-| `capital_of` | 1:1 | inverse `has_capital` (unique); chain `capital_of ∘ located_in ⊑ located_in`; subproperty `located_in` | All three relational subtypes on one edit; well-known facts, stored bridges. | Premise and inverse stored, so the inverse question is a stored one; chain conclusions at an odd grain (region, time zone, continent) derived. |
-| `largest_city_of` | 1:1 | inverse `has_largest_city` (unique); chain via `located_in`; subproperty `located_in` | Same shape as `capital_of`, so operations do not all reuse capitals. | As `capital_of`, fewer stored conclusions for non-capital largest cities (to probe). |
+| `capital_of` | 1:1 | inverse `has_capital` (unique, the stored question); chains `capital_of ∘ located_in ⊑ located_in`, `capital_of ∘ has_currency ⊑ has_currency`, `capital_of ∘ drives_on ⊑ drives_on` | One stored inverse plus three derived chains through the new country. | Inverse stored by nature (Nouakchott + Mauritania 39,130); currency, driving side and continent of the city are rarely written for the new country: derived. Pick a new country that differs from the old on currency, driving side and continent. |
+| `largest_city_of` | 1:1 | inverse `has_largest_city` (unique, the stored question); chains via `located_in`, `has_currency`, `drives_on` | Same shape as `capital_of`, so operations do not all reuse capitals. | As `capital_of`, fewer stored conclusions for non-capital largest cities (to probe). |
 | `stands_in` (landmark to city) | N:1 | chains `stands_in ∘ in_time_zone ⊑ in_time_zone` and `stands_in ∘ located_in ⊑ located_in`; subproperty `located_in` | The best chain relation: one edit reaches time zone, country and continent. | Premise stored (Space Needle + Seattle 36,252); time zone derived (Space Needle + Pacific Time 33); continent derived for mid-fame landmarks. |
 | `in_time_zone` | N:1 | second link of the `stands_in` chain (Pattern B) | Editing a city's time zone ripples to its landmarks. | The landmark's time zone is derived. |
 | `located_in` | N:M, transitive | transitivity; second link of place chains (Pattern B); inverse `contains` | Every place chain runs through it. | Country grain stored for famous places; region or continent for mid-fame towns derived. |
@@ -73,6 +74,13 @@ records.
 | A city's sea basin | `on_river` + `drains_into` | "Ulm lies in the North Sea basin" (premises: Ulm is on the Danube; the Danube drains into the Black Sea) | Conclusion rarely written; both premises stored. |
 | A landmark's continent | `stands_in` + `located_in` | "The Atomium is in Asia" | Use mid-fame landmarks: the continent of famous ones is stored (Atomium + Europe in the thousands). |
 
+## Members to avoid (from pilot v1)
+
+- Obscure shield volcanoes models may not know (Erta Ale, Sierra Negra): use
+  better-known ones of mid fame.
+- Campione d'Italia (too obscure an enclave).
+- Monsoon members with disputed Köppen class (above).
+
 ## Dropped, and why
 
 | Item | Why not |
@@ -88,7 +96,7 @@ records.
 
 | Slot | Needed | Available |
 | --- | --- | --- |
-| Concept assertions | 3 | 2 CA pairs (volcano, climate): reuse with different members |
+| Concept assertions | 3 | 3 CA pairs (volcano, monsoon/desert, Mediterranean/oceanic) |
 | Role, one-to-one | 1 | `capital_of`, `largest_city_of` |
 | Role, functional N:1 | 1 | `stands_in`, `in_time_zone` (Pattern B) |
 | Role, many-valued | 1 | `on_river` |
