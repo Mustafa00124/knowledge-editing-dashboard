@@ -19,6 +19,19 @@ gives each fact a verdict against its label:
   exact-sentence counts). A fact left with no judged query is "unverifiable"
   (axioms have no corpus sentence; a fact never counted).
 
+Wikipedia verdict (TEMPLATES 7): Wikipedia is in every training corpus, so a
+fact stated in the entity's article is likely stored and one it does not state
+is likely derived. For each fact the script reads the record's `wikipedia`
+sources: a source with a `quote` is checked against the article text (the
+check_quotes.py fetcher and cache, same politeness: one request per pause,
+stop on HTTP 403/429 and use cached pages only afterwards) and gives "stated";
+a source with `"quote": null` (and a `note`) gives "not stated"; no source
+gives "missing"; a quote the page does not contain gives "quote not found".
+The verdict sits next to the count verdict, and a fact is flagged DISAGREE
+when the Wikipedia reading (stated = stored, not stated = derived) differs
+from its label, or from the label the counts support. Wikipedia adds to the
+counts and never replaces them; the per-record minimum below still uses counts.
+
 It also checks the per-record minimum: at least 3 of the 4 non-premise
 derived items verified derived (belief set revision records, `revision:
 "set"`, are exempt; premise-revision items never count).
@@ -37,6 +50,7 @@ import time
 from pathlib import Path
 
 import ig_count as IG
+import check_quotes as CQ
 from validate import STORED_INDEXES, STORED_PHRASE_WORDS, STORED_PHRASE_MIN, STORED_COOCCUR_MIN
 
 ROOT = Path(__file__).resolve().parent
@@ -53,11 +67,11 @@ def n_terms(q):
     return q.count(' AND ') + 1
 
 
-def flags(q):
+def flags(q, role=None):
     out = []
     if n_terms(q) >= 3:
         out.append('three-term AND')
-    if ' AND ' in q:
+    if ' AND ' in q and role != 'original':   # an original class-rule fact ("Southern Hemisphere ... solstice") is about the class itself
         terms = [t.strip().lower() for t in q.split(' AND ')]
         if any(t in GENERAL for t in terms):
             out.append('co-occurrence on a continent-level target')
@@ -84,9 +98,9 @@ def gather(rec, probes):
     return out
 
 
-def verdict(label, queries, counts):
+def verdict(label, queries, counts, role=None):
     """(verdict, note) for one fact from its counts {query: {index: int|None}}."""
-    judged = [q for q, _, _ in queries if not flags(q)]
+    judged = [q for q, _, _ in queries if not flags(q, role)]
     if not queries:
         return 'unverifiable', 'no query (axiom or never counted)'
     if not judged:
@@ -114,17 +128,68 @@ def verdict(label, queries, counts):
     return 'unverifiable', f'unknown label {label!r}'
 
 
+class Wiki:
+    """Wikipedia verdicts through check_quotes' fetcher and cache."""
+    def __init__(self, pause=1.0):
+        self.pause, self.stopped, self.texts = pause, False, {}
+
+    def text(self, url):
+        if url in self.texts:
+            return self.texts[url]
+        cached = CQ.CACHE / (CQ.hashlib.sha256(url.encode()).hexdigest()[:20] + '.txt')
+        t = None
+        if cached.exists() or not self.stopped:
+            try:
+                t = CQ.page_text(url, self.pause)
+            except CQ.Refused as r:
+                self.stopped = True
+                print(f'wikipedia: {url} refused ({r}); cached pages only from here; run again later')
+        self.texts[url] = t
+        return t
+
+    def verdict(self, e):
+        """(stated | not stated | missing | quote not found | not fetched, note)."""
+        srcs = [s for s in (e or {}).get('sources') or [] if s.get('kind') == 'wikipedia']
+        if not srcs:
+            return 'missing', ''
+        res = []
+        for s in srcs:
+            if s.get('quote'):
+                t = self.text(s['url']) if s.get('url') else None
+                res.append('not fetched' if t is None else 'stated' if CQ.matches(s['quote'], t) else 'quote not found')
+            else:
+                res.append('not stated')
+        for v in ('quote not found', 'not fetched', 'stated', 'not stated'):
+            if v in res:
+                return v, ('mixed sources' if len(set(res)) > 1 else '')
+        return 'missing', ''
+
+
+def disagreement(label, count_verdict, wiki):
+    """Notes where Wikipedia, the label and the counts do not line up."""
+    if wiki not in ('stated', 'not stated') or label not in ('stored', 'derived'):
+        return []
+    wl = 'stored' if wiki == 'stated' else 'derived'
+    out = []
+    if wl != label:
+        out.append(f'wikipedia {wiki} reads {wl}, label is {label}')
+    elif count_verdict in ('mislabelled', 'in between'):
+        out.append(f'wikipedia agrees with the label but counts are {count_verdict}')
+    return out
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     paths = [Path(p).resolve() for p in argv] or sorted((ROOT / 'records/geography/replace').glob('*.json'))
     probes = json.loads(PROBES.read_text()) if PROBES.exists() else {}
     recs = [json.loads(p.read_text()) for p in paths]
     facts = {r['id']: gather(r, probes) for r in recs}
+    evs = {r['id']: (r.get('evidence') or {}) for r in recs}
     todo = sorted({(q, i) for g in facts.values() for f in g.values() for q, _, _ in f['queries']
-                   if not flags(q) for i in STORED_INDEXES})
+                   if not flags(q, f['role']) for i in STORED_INDEXES})
     # flagged queries are still counted once (Dolma and RPJ) so the report shows them
     todo += sorted({(q, i) for g in facts.values() for f in g.values() for q, _, _ in f['queries']
-                    if flags(q) and n_terms(q) < 3 for i in STORED_INDEXES})
+                    if flags(q, f['role']) and n_terms(q) < 3 for i in STORED_INDEXES})
     cache = IG._load_cache()
     todo = [(q, i) for q, i in todo if not isinstance(cache.get(f'{i}\t{q}'), int)]
     blocked = None
@@ -144,6 +209,7 @@ def main(argv=None):
                 print(f'  error on {i} {q!r}: {e}')
             if k % 25 == 0:
                 print(f'  {k}/{len(todo)}')
+    wiki = Wiki()
     cache = IG._load_cache()
     report, unchecked = {}, []
     for rec in recs:
@@ -155,12 +221,14 @@ def main(argv=None):
             for q, c in counts.items():
                 if any(v is None for v in c.values()) and n_terms(q) < 3:
                     unchecked.append((rid, q, [i for i, v in c.items() if v is None]))
-            v, note = verdict(f['label'], f['queries'], counts)
-            fl = sorted({x for q, _, _ in f['queries'] for x in flags(q)})
+            v, note = verdict(f['label'], f['queries'], counts, f['role'])
+            wv, wnote = wiki.verdict(evs[rid][fact])
+            dis = disagreement(f['label'], v, wv)
+            fl = sorted({x for q, _, _ in f['queries'] for x in flags(q, f['role'])})
             rows.append({'fact': fact, 'role': f['role'], 'label': f['label'], 'verdict': v, 'note': note,
-                         'flags': fl, 'queries': [{'query': q, 'origin': o, 'quoted': qc,
+                         'wikipedia': wv, 'wikipedia_note': wnote, 'disagree': dis, 'flags': fl, 'queries': [{'query': q, 'origin': o, 'quoted': qc,
                                                    'dolma': counts[q][STORED_INDEXES[0]],
-                                                   'rpj': counts[q][STORED_INDEXES[1]], 'flags': flags(q)}
+                                                   'rpj': counts[q][STORED_INDEXES[1]], 'flags': flags(q, f['role'])}
                                                   for q, o, qc in f['queries']]})
         items = [d for d in rec['queries'].get('derived', []) if isinstance(d, dict)]
         by_fact = {r['fact']: r for r in rows}
@@ -192,9 +260,20 @@ def main(argv=None):
         print(f'\n{rid}  derived {r["verified_derived"]}/{r["labelled_derived"]} verified, stored '
               f'{r["verified_stored"]}/{r["labelled_stored"]}, meets minimum: {r["meets_minimum"]} {"; ".join(r["minimum_notes"])}')
         for row in r['rows']:
-            print(f'  [{row["role"]:8}] {row["label"]:7} {row["verdict"]:12} {row["fact"]}  {row["note"]}')
+            print(f'  [{row["role"]:8}] {row["label"]:7} counts {row["verdict"]:12} wiki {row["wikipedia"]:15} {row["fact"]}  {row["note"]}'
+                  + ''.join(f'\n      DISAGREE: {d}' for d in row['disagree']))
             for q in row['queries']:
                 print(f'      {q["dolma"]!s:>8} {q["rpj"]!s:>8}  {q["query"]!r} ({q["origin"]}, quoted {q["quoted"]}){" FLAG " + ", ".join(q["flags"]) if q["flags"] else ""}')
+    meeting = [rid for rid, r in report.items() if r['meets_minimum']]
+    print(f'\nrecords meeting the derived minimum: {len(meeting)}/{len(report)}'
+          + ('; failing: ' + ', '.join(rid for rid in report if rid not in meeting) if len(meeting) < len(report) else ''))
+    rows_all = [row for r in report.values() for row in r['rows']]
+    from collections import Counter
+    print('\nwikipedia verdicts:', dict(Counter(row['wikipedia'] for row in rows_all)),
+          '| disagreements:', sum(bool(row['disagree']) for row in rows_all))
+    if wiki.stopped:
+        print('wikipedia fetching stopped on a refusal; unfetched pages count as "not fetched"')
+        blocked = blocked or 'wikipedia refusal'
     print(f'\n{len(unchecked)} counts not run' + (f' (blocked until {blocked})' if blocked else ''))
     return 2 if blocked else 0
 
