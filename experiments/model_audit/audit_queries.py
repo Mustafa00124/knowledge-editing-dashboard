@@ -49,12 +49,14 @@ def query_hash(prompt, expected):
 
 def all_queries(rec):
     """Yield (key, query_type, language, query) for every query in a record,
-    in record order (README, Query type). Keys: direct, contextual, paraphrase,
+    in record order (README, Query type). Keys: direct, functional, contextual, paraphrase,
     cross_lingual[zh], propositional[0], related[0],
     derived[2], unrelated_near[0], unrelated_far[0]."""
     q = rec.get("queries") or {}
-    for qtype in ("direct", CONTEXTUAL, "paraphrase"):
-        if q.get(qtype):  # RBox records have no paraphrase; dev records no contextual
+    for qtype in ("direct", "functional", CONTEXTUAL, "paraphrase"):
+        # RBox records have no paraphrase or functional; dev records no contextual
+        # or functional. functional asks the old answer, expected before the edit.
+        if q.get(qtype):
             yield qtype, qtype, "en", q[qtype]
     for item in q.get("cross_lingual") or []:
         yield f"cross_lingual[{item.get('language')}]", "cross_lingual", item.get("language", "en"), item
