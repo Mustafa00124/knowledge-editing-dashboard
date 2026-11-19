@@ -143,22 +143,22 @@ Qwen3-4B-Instruct, Olmo-3-7B-Instruct, Llama-3.1-8B-Instruct, Mistral-7B-Instruc
 
 ### Metrics
 
-Our names say what is measured; the usual term is beside each.
+Our names say what is measured; the usual name is beside each. Everything from cross-lingual to premise revision is usually reported as one number, portability: we break it down.
 
-| Metric | Usual name | Over |
-| --- | --- | --- |
-| Rewrite | reliability | direct |
-| Old-answer retraction | ours | functional |
-| Context robustness | CHED’s context robustness | contextual |
-| Generalizability | portability | paraphrase |
-| Cross-lingual | cross-lingual portability | cross-lingual |
-| Propositional reasoning | logical consistency | propositional |
-| Concept reasoning | portability | inheritance, existential, universal |
-| Relational reasoning | portability | inverse, role chain, subproperty |
-| Premise revision | ours | joint, conditional, forward |
-| Specificity | locality | unrelated near, far |
-| Answer diversity | fluency | English answers |
-| Contraction abstention | ours | contraction records |
+| Group | Metric | Usual name | Over |
+| --- | --- | --- | --- |
+| Invariance | Rewrite | reliability | direct |
+|  | Paraphrase | paraphrase | paraphrase |
+|  | Context robustness | context robustness (CHED) | contextual |
+| Invariance and portability | Cross-lingual | cross-lingual portability | cross-lingual |
+| Portability | Answer retraction | portability | functional |
+|  | Propositional reasoning | portability | propositional |
+|  | Concept reasoning | portability | inheritance, existential, universal |
+|  | Relational reasoning | portability | inverse, role chain, subproperty |
+|  | Premise revision | portability | joint, conditional, forward |
+| Locality | Locality | locality | unrelated near, far |
+| Fluency | Answer diversity | fluency | English answers |
+|  | Grammar | new | English answers |
 
 ## 3. Hyperparameter tuning
 
@@ -175,7 +175,7 @@ Tuning never sees the test set: the splits share no fact or subject.
 
 ### Search
 
-Tuned per model on the dev records. One rule for every method: the best mean of paraphrase, generalizability, cross-lingual and logical consistency, among settings that pass the rewrite, fluency and specificity gates.
+Tuned per model on the dev records. One rule for every method: the best mean of paraphrase, portability (the reasoning questions), cross-lingual and propositional reasoning, among settings that pass the rewrite, fluency and locality gates.
 
 | Stage | Design | Finds |
 | --- | --- | --- |
@@ -242,7 +242,7 @@ Guards against leaks, duplicates, missing evidence and gaps in coverage, some wi
 | Wording | stable subjects, no answer in the prompt |
 | Uniqueness | no repeated edits, no shared facts between splits |
 | Evidence | every fact backed, every reasoning answer changes |
-| Measurement | specificity catches leaks, yes/no balanced |
+| Measurement | locality catches leaks, yes/no balanced |
 | Coverage | every record has its questions, reasoning types balanced per topic |
 | Runs | every method runs on every edit, operations paired |
 
