@@ -81,6 +81,58 @@ records.
 - Campione d'Italia (too obscure an enclave).
 - Monsoon members with disputed Köppen class (above).
 
+## Expansion
+
+Contraction uses the revision picks above unchanged (it removes the revision
+records' original facts). Expansion adds the revision's new value with
+made-up parts in an empty slot (TEMPLATES.md section 3b); these are its
+extra choices. Approved by the user on 2026-11-19.
+
+**Which side to make up, per role.**
+
+| Role | Profile | Make up | Example |
+| --- | --- | --- | --- |
+| `stands_in` | N:1 | subject (a landmark) | "The Vorlan Spire stands in Sydney." |
+| `in_time_zone` | N:1 | subject (a town) | "Kessbury observes Central European Time." |
+| `on_river` | N:M | subject (a town) | "Thalmore lies on the Tennessee River." |
+| `capital_of`, `largest_city_of` | 1:1 | both ends, anchored in the edit | "Kessar is the capital of Vorland, a country in South America that uses the euro." |
+
+**Real anchors for one-to-one expansions.** With both ends made up, real
+knowledge enters only through anchors stated in the edit: the made-up
+country's **continent**, **currency**, **driving side** or **official
+language**. Each is a catalogued chain through the country (`capital_of ∘
+located_in`, `capital_of ∘ has_currency`, `capital_of ∘ drives_on`), so every
+chain question still names a catalogued axiom.
+
+**Parents for made-up classes** (TBox expansion, and concept-assertion
+expansion when the edit introduces a made-up kind). A made-up class goes
+under a real parent that leaves the property open; under a class whose rule
+already fixes the property it would overwrite inherited knowledge (a
+revision, not an expansion).
+
+| Made-up class goes under | It may then get | Never under |
+| --- | --- | --- |
+| `Volcano` | slope type, lava type | `ShieldVolcano`, `Stratovolcano` |
+| `ClimatePlace` | rainy and dry seasons | `MonsoonClimatePlace`, `DesertClimatePlace`, `MediterraneanClimatePlace`, `OceanicClimatePlace` |
+| `CoastalInlet` | cross-section shape | `Fjord`, `Ria` |
+| `Cave` | the rock it forms in | `KarstCave`, `LavaTube` |
+| `Place` | summer months, solstice month | the hemisphere classes |
+
+**Concept-assertion expansion.** A made-up member goes into a real CA class
+("Mount Vorlan, a newly identified volcano, is a shield volcano"). Its
+universal question needs a filler, and a made-up member has none stored, so
+the edit states one ("…whose Kessel vent erupts lava"); the question asks
+about that stated filler, as one-to-one anchors do.
+
+**Made-up relations for RBox expansion.** One made-up relation per property
+kind the revision records change (symmetric, inverse pair, chain,
+subproperty), with real Geography pairs as instances in the prompts ("Lisbon
+is lantern-paired with Valparaíso"). Names sound like a relation and are not
+real words ("brine-sworn", "quay-bonded").
+
+**Made-up names.** Plausible for Geography; a count of 0 to 5 in both Dolma
+and RedPajama; no resemblance to a real place; never reused across records.
+
 ## Dropped, and why
 
 | Item | Why not |
