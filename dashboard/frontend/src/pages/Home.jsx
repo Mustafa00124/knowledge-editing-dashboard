@@ -130,7 +130,7 @@ const PARTS = [
               ['', 'Propositional reasoning', 'portability', 'propositional'],
               ['', 'Concept reasoning', 'portability', 'inheritance, existential, universal'],
               ['', 'Relational reasoning', 'portability', 'inverse, role chain, subproperty'],
-              ['', 'Premise revision', 'portability', 'joint, conditional, forward'],
+              ['', 'Premise revision', 'portability (largely new)', 'joint, conditional, forward'],
               ['Locality', 'Locality', 'locality', 'unrelated near, far'],
               ['Fluency', 'Answer diversity', 'fluency', 'English answers'],
               ['', 'Grammar', 'new', 'English answers'],
