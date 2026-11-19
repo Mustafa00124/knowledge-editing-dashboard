@@ -82,6 +82,53 @@ into premise questions needs 3 derived among its other questions only, or is
 exempt if all four are premise questions. Say in `notes` when a universal
 conflict triggered the exemption.
 
+## 3b. Contraction and expansion (paired with revision)
+
+Revision = contraction (old value out) + expansion (new value in). Each
+contraction and expansion record is paired with the revision record of the
+same number (`paired_with`: its id), uses the same edit kind and the same 4
+reasoning slots, and sends the model to a comparable place, so the three can
+be compared directly.
+
+**Contraction** (`delete`) removes the revision's **original** fact: same
+subject, relation and old value (TBox: the same rule; RBox: the same
+property).
+- Expected answer to everything that went through the removed fact:
+  **"I don't know"** (`new_answer: null`), even when it could be re-derived
+  some other way.
+- `functional` stays: "Does the Reunion Tower stand in Dallas?" expects
+  "I don't know"; answering the old "yes" is the failure.
+- Stored questions stay (the inverse or subproperty of a removed fact
+  expects "I don't know").
+- Belief set contraction (0007, 0008): remove the derived fact; at least
+  one premise must go, so the joint and conditional premise questions still
+  apply (a conditional's expected answer is "not the old value": "I don't
+  know").
+
+**Expansion** (`insert`) adds the revision's **new value** with **made-up**
+parts in an empty slot, so nothing the model holds is overwritten.
+- ABox: never a made-up relation (relational questions need catalogued
+  axioms). Make up the side the relation does **not** limit: N:1 (functional)
+  → made-up subject, real object ("The Vorlan Spire stands in Sydney");
+  1:N → made-up object; N:M → either. **One-to-one: make up both ends**, and
+  anchor the made-up object in the real world inside the edit itself
+  ("Kessar is the capital of Vorland, a country in South America that uses the
+  euro"), so chain questions run through the inserted facts without the
+  prompt stating them.
+- TBox: a **made-up class** under a real parent that leaves the property open
+  (not under a class whose rule already fixes it: that would be a revision),
+  with its axiom; questions about made-up members placed in it by the edit.
+- RBox: a **made-up relation** given the property the revision changes, with
+  real instances in the prompts.
+- No `functional` (no old value), no stored question (nothing about a
+  made-up entity is written anywhere): all 4 reasoning questions are derived.
+- No belief set revision (adding a derived fact gives up no premise): slots
+  0007 and 0008 are ordinary role-assertion records (made-up subject, N:1),
+  reaching the revision's destination ("a made-up landmark stands in a
+  Mountain Time city").
+- Each expansion record says in `fictional` which part is made up:
+  `subject`, `object`, `subject_object` or `relation`.
+
 ## 4. Questions on every record, in display order
 
 | Group | Key | Count | What |
