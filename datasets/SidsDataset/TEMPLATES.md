@@ -199,6 +199,10 @@ Screen by common sense, then count on Dolma from `datasets/SidsDataset`:
   0 as an artefact.
 - A co-occurrence of 1,000 or more is stored; under about 100 derived; in
   between, change the member or the question.
+- For very general targets (continents, hemispheres, "Europe", "Asia"),
+  co-occurrence is meaningless: every place co-occurs with its continent
+  thousands of times. Count the exact sentence instead ("Lome is in Africa",
+  "Lome is located in Africa") and say so in `evidence`.
 - Batch a record's queries into one call where you can, and keep the total
   modest (the pilot needed about 30 calls for 20 records). If the tool says "blocked until", or `staging/count_blocked_until` is in the
   future, **stop counting and never retry**; mark estimates
@@ -219,10 +223,11 @@ Screen by common sense, then count on Dolma from `datasets/SidsDataset`:
 6. **Bridges are stored and untouched by the edit**; each has a `checks`
    entry the model must answer before the edit.
 7. **Plausible-sounding values**: a new capital is a real city of some size.
-   For a capital edit "city X is the capital of country Y", Y's real capital
-   stops being its capital (the inverse is one-to-one); X must not already be a
-   national capital; say in `notes` what Y's old capital becomes (simply no
-   longer the capital).
+   For a capital edit "city X is the capital of country Y", X is normally
+   the capital of its own country before the edit. The record names both
+   knock-on facts in `notes`: Y's old capital stops being Y's capital, and
+   X's old country is left without that capital. Questions never ask about
+   either knock-on fact.
 8. **Respect inventory cautions** (members to avoid, at most once per
    operation, usage scopes).
 9. No em dashes in any text.
