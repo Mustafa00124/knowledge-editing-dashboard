@@ -202,6 +202,24 @@ a is the edit's subject, b the old value, b′ the new one.
 
 ## 6. Premise revision (belief set revision and universal conflicts)
 
+**When a record is premise revision: the minimal-repair test** (all boxes).
+Apply the edit in the verifier with the record's stored facts held fixed
+(bridges and the facts its questions rely on).
+1. Consistent: a normal record.
+2. Inconsistent: the reasoner lists the minimal sets of **other** beliefs
+   whose removal restores consistency (catalogue axioms for an RBox or TBox
+   edit; stored facts and class axioms for an ABox edit).
+   - **Exactly one set**: determinate. A normal record; name the lost belief
+     as a knock-on fact in `notes` and do not ask about it. Example: "a
+     country's capital is also the capital of every place the country is in"
+     forces "a city is the capital of only one place" to go, nothing else.
+   - **Two or more sets**: a real choice. A **premise-revision** record: its
+     premises are the beliefs in those sets; ask the joint question over them
+     and one conditional question per set. Example: "'is the capital of' is
+     symmetric" can be repaired by dropping "a capital is located in its
+     country" or "being located in is one-way".
+Belief set revision and universal conflicts are the common two-set cases.
+
 When the edit contradicts **two or more** stored beliefs, logic cannot say
 which gives way, but at least one must. Either is a correct revision; keeping
 both is the failure being tested.
