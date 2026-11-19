@@ -13,6 +13,9 @@ entry) and printing a summary; always exits 0:
   pre              (b) each derived query's original answer follows before the edit
   post_determinate (c) a determinate (or RBox / unlabelled) query's new answer
                        follows in every world
+  functional       the record's functional question: the old answer holds
+                   before the edit and is ruled out after it (many_valued: it
+                   still holds)
   consistent       (c) the edit plus each world is consistent
   post_worlds      (d) an indeterminate query's answer follows in each world
   differ           (d) those answers differ between at least two worlds
@@ -40,6 +43,7 @@ sys.path.insert(0, str(OWL_DIR))
 sys.path.insert(0, str(ROOT))
 import dlsyntax as D  # noqa: E402
 import relations as RL  # noqa: E402
+import concepts as CP  # noqa: E402
 
 REPORT = OWL_DIR / 'reason_report.json'
 IND_IRI = 'http://sids.dataset/ind#'
@@ -270,9 +274,17 @@ class Record:
         self.common_gu = set(self.f.get('gives_up') or [])
         self.worlds = self.f.get('worlds') or {'*': {}}
         ents = self.f.get('entities') or {}
-        self.entities = list(ents)
+        # Class axioms imported from CONCEPTS.md (owl/concepts.py), minus the
+        # one a TBox edit replaces; the values (nominals) they name are
+        # individuals, all different from each other and from the entities.
+        imp = self.f.get('concepts') or {}
+        gone = set(imp.get('except') or [])
+        self.concept_ax = [a for a in CP.axioms_for(imp.get('classes') or []) if a not in gone] if imp else []
+        cinds = sorted(CP.individuals_of(self.concept_ax)) if imp else []
+        self.entities = list(ents) + [k for k in cinds if k not in ents]
         d = self.f.get('distinct', 'all')
         self.distinct = [k for k, v in ents.items() if v is not None] if d == 'all' else list(d)
+        self.distinct += [k for k in cinds if k not in self.distinct]
         self.surf = D.surfaces(self.f)
         # Split the edit's axioms into facts and property axioms.
         self.orig_facts, self.orig_props = self.split(self.f.get('original') or [])
@@ -319,7 +331,7 @@ class Record:
                 out += self.edit_facts
         for k in keep:
             out += self.bg[k]
-        return out
+        return out + self.concept_ax
 
     def run(self, phase, axioms, probes=()):
         table, tsig = self.table_for(phase, axioms)
@@ -349,10 +361,12 @@ class Record:
         if 'find' in fq:
             subj, ce = D.parse_find(fq['find'])
             return [(('member', subj, subst(ce, c)), c) for c in self.candidates(fq, qi)]
-        claim = D.parse_axiom(fq['ask'])
         mode = fq.get('mode', 'holds')
         if mode == 'consistent':
             return []
+        if not isinstance(fq['ask'], str):      # a conjunction: yes when every claim follows
+            return [(claim_probes(D.parse_axiom(a))[0], 'yes') for a in fq['ask']]
+        claim = D.parse_axiom(fq['ask'])
         pos, neg = claim_probes(claim)
         out = [(pos, 'yes')]
         if mode == 'holds' and neg is not None:
@@ -416,14 +430,62 @@ class Record:
         given = self.fresh_given if gkey == 'main' else json.loads(gkey)
         base = self.axioms(phase, w, drop) + list(given)
         if 'ask' in fq and mode == 'consistent':
-            res2, _ = self.run(phase, base + [fq['ask']])
+            res2, _ = self.run(phase, base + D.ask_list(fq['ask']))
             if res2['error']:
                 return 'error', res2['error']
             return ('yes' if res2['consistent'] else 'no'), 'claim consistent' if res2['consistent'] else 'claim inconsistent'
+        if 'ask' in fq and not isinstance(fq['ask'], str):
+            return self.evaluate_conjunction(fq, phase, res, keymap, base, qi)
         hits = [role for p, role in self.probes_for(fq, qi) if res['probes'][keymap[repr(p)]]]
         if 'find' in fq:
             return set(hits), 'entailed: ' + (', '.join(sorted(hits)) or 'none')
         claim = D.parse_axiom(fq['ask'])
+        if claim[0] == 'sub' and mode == 'holds' and 'yes' not in hits:
+            res2, _ = self.run(phase, base + [fq['ask']])
+            if res2['consistent'] is False:
+                hits.append('no')
+        if 'yes' in hits:
+            return 'yes', 'claim entailed'
+        if 'no' in hits:
+            return 'no', 'negation entailed'
+        return ('no' if mode == 'follows' else None), ('neither the claim nor its negation is entailed'
+                                                       if mode == 'holds' else 'claim not entailed')
+
+    def evaluate_conjunction(self, fq, phase, res, keymap, base, qi):
+        """An ask that is a list of claims: yes when each follows, no when
+        the claims together contradict the knowledge base (so they cannot all
+        hold), otherwise does not know."""
+        probes = [p for p, _ in self.probes_for(fq, qi)]
+        if all(res['probes'][keymap[repr(p)]] for p in probes):
+            return 'yes', 'every claim follows'
+        res2, _ = self.run(phase, base + list(fq['ask']))
+        if res2['error']:
+            return 'error', res2['error']
+        if res2['consistent'] is False:
+            return 'no', 'the claims together contradict the knowledge base'
+        return None, 'neither the conjunction nor its negation is entailed'
+
+    def evaluate_adhoc(self, fq, phase, w):
+        """evaluate() for an ask that is no derived query (the functional
+        question): its own probes, no shared given group."""
+        mode = fq.get('mode', 'holds')
+        base = self.axioms(phase, w) + list(fq.get('given') or [])
+        probes = [] if mode == 'consistent' else [p for p, _ in self.probes_for(fq, -1)]
+        res, keys = self.run(phase, base, probes)
+        keymap = dict(zip(map(repr, probes), keys))
+        if res['error']:
+            return 'error', res['error']
+        if not res['consistent']:
+            return 'inconsistent', 'the KB is inconsistent' + (' (with the given facts)' if fq.get('given') else '')
+        if mode == 'consistent':
+            res2, _ = self.run(phase, base + D.ask_list(fq['ask']))
+            if res2['error']:
+                return 'error', res2['error']
+            return ('yes' if res2['consistent'] else 'no'), 'claim consistent' if res2['consistent'] else 'claim inconsistent'
+        if not isinstance(fq['ask'], str):
+            return self.evaluate_conjunction(fq, phase, res, keymap, base, -1)
+        claim = D.parse_axiom(fq['ask'])
+        hits = [role for p, role in self.probes_for(fq, -1) if res['probes'][keymap[repr(p)]]]
         if claim[0] == 'sub' and mode == 'holds' and 'yes' not in hits:
             res2, _ = self.run(phase, base + [fq['ask']])
             if res2['consistent'] is False:
@@ -464,6 +526,8 @@ class Record:
             return
         cands = self.candidates(fq, qi) if 'find' in fq else []
         live = [w for w, s in self.worlds.items() if not s.get('exception')]
+        if fq.get('worlds'):      # a conditional question: only the repairs that keep its supposition
+            live = [w for w in live if w in fq['worlds']]
         # (b) pre
         if ans['original'] is None:
             out.append({'check': 'pre', 'q': qi, 'status': 'not_checked', 'label': label,
@@ -492,6 +556,31 @@ class Record:
                         'detail': 'entailed answers per world: ' + '; '.join(f'{w}: {fmt(g)}' for w, g in got_by_world.items())})
 
     # ----- record-level checks
+
+    def check_functional(self, out):
+        """The record's functional question: before the edit the old answer
+        holds; after it, it is ruled out (or, for many_valued, still holds)."""
+        fq = self.f.get('functional')
+        if fq is None:
+            return
+        func = self.rec['queries'].get('functional') or {}
+        label = f'functional ({func.get("reason")})'
+        if 'not_checked' in fq or 'exception' in fq:
+            out.append({'check': 'functional', 'status': 'not_checked', 'label': label,
+                        'detail': fq.get('not_checked') or 'exception: ' + fq['exception']})
+            return
+        live = [w for w, s in self.worlds.items() if not s.get('exception')]
+        per = {}
+        for phase, expected in (('pre', func.get('original_answer')), ('post', func.get('new_answer'))):
+            for w in live:
+                got, det = self.evaluate_adhoc(fq, phase, w)
+                per[phase if len(live) == 1 else f'{phase} {w}'] = {
+                    'status': self.judge(fq, expected, got, []), 'expected': expected, 'got': fmt(got), 'detail': det}
+        st = 'fail' if any(v['status'] == 'fail' for v in per.values()) else 'pass'
+        bad = [f'{k}: expected {v["expected"]!r}, got {v["got"]} ({v["detail"]})' for k, v in per.items()
+               if v['status'] == 'fail']
+        out.append({'check': 'functional', 'status': st, 'label': label, 'worlds': per,
+                    'detail': '; '.join(bad) if bad else 'ok: ' + ', '.join(per)})
 
     def check_derived_edit(self, out):
         prem = self.f.get('premises') or []
@@ -592,6 +681,9 @@ class Record:
         # (e) minimal repairs of edit + background, per distinct stores set
         removable = [k for k in self.bg if k not in self.firm]
         seen_stores, repairs, unrepairable, unforced = {}, {}, [], []
+        # the search goes as deep as the record's own repairs need: the facts
+        # every world gives up plus one world's premises (never below MAX_REPAIR)
+        cap = max(MAX_REPAIR, len(self.common_gu) + max([len(s.get('gives_up') or []) for s in live.values()] + [0]))
         for w, s in live.items():
             key = json.dumps(sorted(s.get('stores') or []))
             if key in seen_stores:
@@ -615,7 +707,7 @@ class Record:
                 if path and self.consistent_without(w, path):
                     found.append(path)
                     continue
-                if len(path) >= MAX_REPAIR:
+                if len(path) >= cap:
                     continue
                 c = self.conflict(w, path, [k for k in removable if k not in path])
                 if c is None:
@@ -657,7 +749,7 @@ class Record:
             for fq in self.f.get('queries') or []:
                 qi = fq['q']
                 ans = self.answers(qi)
-                if 'not_checked' in fq or 'exception' in fq or ans['worlds']:
+                if 'not_checked' in fq or 'exception' in fq or ans['worlds'] or w not in (fq.get('worlds') or [w]):
                     continue
                 got, _ = self.evaluate(fq, qi, 'post', w, drop=self.common_gu | r)
                 cands = self.candidates(fq, qi) if 'find' in fq else []
@@ -679,6 +771,7 @@ class Record:
             fqs = {q['q']: q for q in self.f.get('queries') or []}
             for qi in range(len(self.rec['queries']['derived'])):
                 self.check_query(fqs.get(qi, {'q': qi, 'not_checked': 'not encoded'}), qi, out)
+            self.check_functional(out)
             self.check_worlds(out)
         except Exception as e:  # report, don't crash the run
             out.append({'check': 'error', 'status': 'fail', 'detail': f'{type(e).__name__}: {e}'})
@@ -758,8 +851,8 @@ def check_one(rid):
     return result_id, result
 
 
-CHECKS = ('derived_edit', 'pre', 'post_determinate', 'consistent', 'post_worlds', 'differ', 'missing_worlds',
-          'not_checked', 'encoding', 'error')
+CHECKS = ('derived_edit', 'pre', 'post_determinate', 'functional', 'consistent', 'post_worlds', 'differ',
+          'missing_worlds', 'not_checked', 'encoding', 'error')
 
 
 def summary(records):

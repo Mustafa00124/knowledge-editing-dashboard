@@ -422,8 +422,19 @@ def all_axiom_strings(formal):
     for q in formal.get('queries') or []:
         out += [(f'queries[{q.get("q")}].given', a) for a in q.get('given') or []]
         if 'ask' in q:
-            out.append((f'queries[{q.get("q")}].ask', q['ask']))
+            out += [(f'queries[{q.get("q")}].ask', a) for a in ask_list(q['ask'])]
+    fq = formal.get('functional') or {}
+    out += [('functional.given', a) for a in fq.get('given') or []]
+    out += [('functional.ask', a) for a in ask_list(fq['ask'])] if 'ask' in fq else []
+    for a in (formal.get('concepts') or {}).get('except') or []:
+        out.append(('concepts.except', a))
     return out
+
+
+def ask_list(ask):
+    """An ask is one axiom or a list of axioms (a conjunction: yes when each
+    follows, no when together they contradict the knowledge base)."""
+    return [ask] if isinstance(ask, str) else list(ask)
 
 
 def query_answers(rec, qi):
@@ -432,6 +443,21 @@ def query_answers(rec, qi):
     return {'original': q.get('original_answer'), 'new': q.get('new_answer'),
             'worlds': {w: a.get('answer') for w, a in (q.get('world_answers') or {}).items()},
             'determinacy': q.get('determinacy'), 'logic': q.get('logic'), 'theory': q.get('theory')}
+
+
+def is_premise_record(rec):
+    """Revamp records that revise a derived fact (revision "set") or carry a
+    universal conflict: their repairs (which premise gives way) are the worlds."""
+    return rec.get('revision') == 'set' or any(q.get('conflict') for q in (rec.get('queries') or {}).get('derived') or [])
+
+
+def concept_individuals(formal):
+    """Individual keys the imported concept axioms (owl/concepts.py) name."""
+    imp = formal.get('concepts')
+    if not imp:
+        return set()
+    import concepts as CP
+    return CP.individuals_of(CP.axioms_for(imp.get('classes') or []))
 
 
 def check_formal(formal, rec, relations=None):
@@ -470,8 +496,11 @@ def check_formal(formal, rec, relations=None):
                 used_ind |= n['ind'] | {a}; used_rel |= n['rel']
             except SyntaxProblem as e:
                 probs.append(f'queries[{q.get("q")}].find: {e}')
-    for i in sorted(used_ind - set(ents)):
+    cinds = concept_individuals(formal)
+    for i in sorted(used_ind - set(ents) - cinds):
         probs.append(f'entity {i!r} is used but not in entities')
+    for t in formal.get('todo') or []:
+        probs.append(f'todo (not yet encoded): {t}')
     if relations is not None:
         for r in sorted(used_rel - rels):
             probs.append(f'relation {r!r} is not in RELATIONS.md (nor named in a tag) and not declared in "relations"')
@@ -487,7 +516,12 @@ def check_formal(formal, rec, relations=None):
                 probs.append(f'{f}: {k!r} is not a background id')
     rec_worlds = [w['id'] for w in rec.get('worlds') or []]
     fw = formal.get('worlds') or {}
-    if set(fw) != set(rec_worlds):
+    if is_premise_record(rec) and not rec_worlds:
+        # revamp premise records (belief set revision, universal conflict) name
+        # no worlds: the encoding has one per repair (a premise giving way)
+        if len(fw) < 2:
+            probs.append('a premise-revision record needs at least two worlds (one per repair)')
+    elif set(fw) != set(rec_worlds):
         probs.append(f'world ids {sorted(fw)} differ from the record\'s {rec_worlds}')
     for w, spec in fw.items():
         for k in spec.get('gives_up') or []:
@@ -516,7 +550,8 @@ def check_formal(formal, rec, relations=None):
                     probs.append(f'{field}.{k}: {t!r} is no derived query\'s {what}')
     extra = set(formal) - {'id', 'notes', 'relations', 'entities', 'distinct', 'original', 'edit', 'premises',
                            'background', 'firm', 'gives_up', 'worlds', 'queries', 'bridge_refs',
-                           'revision_refs', 'fol', 'source_sha256'}  # fol: Z3, fol_check.py
+                           'revision_refs', 'fol', 'source_sha256',   # fol: Z3, fol_check.py
+                           'concepts', 'functional', 'todo'}   # concepts.py imports, functional check, encode_record.py
     if extra:
         probs.append(f'unknown top-level keys {sorted(extra)}')
     derived = rec['queries']['derived']
@@ -535,7 +570,10 @@ def check_formal(formal, rec, relations=None):
             probs.append(f'query {qi}: needs exactly one of ask, find, not_checked, exception (has {kinds})')
             continue
         extra = set(q) - {'q', 'ask', 'find', 'not_checked', 'exception', 'mode', 'given', 'candidates',
-                          'exclusive', 'note'}
+                          'exclusive', 'note', 'worlds'}
+        for w in q.get('worlds') or []:
+            if w not in fw:
+                probs.append(f'query {qi}: world {w!r} is not one of the file\'s worlds')
         if extra:
             probs.append(f'query {qi}: unknown keys {sorted(extra)}')
         ans = query_answers(rec, qi)
@@ -556,6 +594,23 @@ def check_formal(formal, rec, relations=None):
                     probs.append(f'query {qi}: candidate {c!r} is not an entity')
         if ans['logic'] == 'dl' and 'not_checked' in q:
             pass  # allowed, but reported as not checked with its reason
+    fq = formal.get('functional')
+    if fq is not None:
+        kinds = [k for k in ('ask', 'not_checked', 'exception') if k in fq]
+        func = rec['queries'].get('functional')
+        if func is None:
+            probs.append('functional: the record has no functional question')
+        elif len(kinds) != 1:
+            probs.append(f'functional: needs exactly one of ask, not_checked, exception (has {kinds})')
+        elif 'ask' in fq:
+            for where, g in (('original', func.get('original_answer')), ('new', func.get('new_answer'))):
+                if yes_no(g) == '?':
+                    probs.append(f'functional: {where} answer {g!r} is not yes/no')
+        extra = set(fq) - {'ask', 'not_checked', 'exception', 'given', 'mode', 'note'}
+        if extra:
+            probs.append(f'functional: unknown keys {sorted(extra)}')
+    elif rec['queries'].get('functional') and rec['edit_operation'] == 'replace' and rec.get('revision'):
+        probs.append('functional: the record has a functional question but the file has no "functional" entry')
     missing = set(range(len(derived))) - seen
     if missing:
         probs.append(f'derived queries {sorted(missing)} have no entry in "queries" (use not_checked with a reason)')

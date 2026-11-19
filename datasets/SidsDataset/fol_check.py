@@ -451,7 +451,9 @@ def static_problems(rec, fs, attrs):
     derived = rec['queries']['derived']
     rec_worlds = {w['id'] for w in rec.get('worlds') or []}
     fworlds = set((fs.get('worlds') or {}))
-    if fworlds and fworlds != rec_worlds:
+    import dlsyntax
+    if fworlds and fworlds != rec_worlds and not (not rec_worlds and dlsyntax.is_premise_record(rec)):
+        # (a revamp premise record names no worlds: its repairs are the file's worlds)
         probs.append(f'worlds {sorted(fworlds)} are not the record\'s {sorted(rec_worlds)}')
     if rec_worlds and not fworlds and any((q.get('world_answers') for q in derived if q.get('logic') == 'fol')):
         probs.append('the record has worlds with fol world answers but the section has none')
@@ -503,7 +505,7 @@ def static_problems(rec, fs, attrs):
             texts.append((f'q{qi}.find', fq['find']))
         for k, spec in (fq.get('given') or {}).items():
             texts += [(f'q{qi}.given.{k}', x) for x in items_of(spec)[0]]
-        if derived[qi].get('logic') != 'fol' and not ('ask' in fq or 'find' in fq):
+        if 'logic' in derived[qi] and derived[qi].get('logic') != 'fol' and not ('ask' in fq or 'find' in fq):
             probs.append(f'q{qi} is labelled {derived[qi].get("logic")!r}, not fol: a non-fol query belongs in the '
                          f'section only as an encoded second check (ask or find)')
     for i, q in enumerate(derived):

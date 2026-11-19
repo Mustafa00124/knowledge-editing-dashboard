@@ -15,6 +15,8 @@ encoding lives here, in `formal/<record_id>.json`.
 | `formal/` | One encoding per record. |
 | `../fol_check.py` | Runs Z3 over the formal files' `fol` sections (the `logic: fol` queries, and as a second check any other query a section encodes) and writes `fol_report.json`, with an unsat core per answer. See [The fol section](#the-fol-section-z3) and [Routing](#routing-which-checker-a-query-gets). |
 | `../ATTRIBUTES.md` | The value-valued attributes (years, counts, offsets, strings) the `fol` sections may use. |
+| `concepts.py` | Compiles `CONCEPTS.md` into `concepts.owl` (the published TBox) and `concepts.json` (the table `reason.py` reads): inclusions, existential and universal restrictions (nominals are individuals named by the value in snake_case), sibling disjointness, plus two derived rules (the distinguishing parents of disjoint siblings are disjoint; the class fillers of the siblings' universals on one role are disjoint). Rerun after editing `CONCEPTS.md`. |
+| `encode_record.py` | Drafts `formal/<id>.json` of a revamp record (TEMPLATES.md v1.1) from its fields, listing what it cannot translate under `todo` ([below](#drafting-a-revamp-encoding)). |
 | `coverage_labels.py` | Labels every query check in both reports with its `checker` (hermit, z3, none), `logic` and `theory`, and writes `COVERAGE.md` (per topic: dl via HermiT, fol via Z3, not checked; label corrections). |
 
 ```bash
@@ -38,6 +40,9 @@ venvs/easyedit_venv/bin/python datasets/SidsDataset/owl/coverage_labels.py      
 | `edit` | the edited fact or axiom (replace, insert); `[]` for delete and for an RBox edit that only removes a property. |
 | `bridge_refs` | optional: `{background id or q<n>.given.<i>: sentence or [sentences]}`, the record's bridge sentence(s) (copied from some derived query's `bridge`) that a background item or a prompt-given axiom states. `justify.py` uses it to map a justification's facts to bridges; without it a fact item matches a bridge sentence when every named entity's surface appears in the sentence (so rules, class axioms, `Func` presuppositions and facts about placeholders need a ref). |
 | `revision_refs` | optional: like `bridge_refs`, for the record's revision facts (a derived query's `revision_facts`): `{background id or q<n>.given.<i>: sentence or [sentences]}`. A key in `bridge_refs` or `revision_refs` is mapped by its refs only; a fact item in neither is matched by entity surfaces against both lists (bridges first). |
+| `concepts` | optional: `{"classes": [...], "except": [axiom strings]}`. Imports the CONCEPTS.md axioms of those classes (and their siblings) into every knowledge base of the record, before and after the edit, except the listed axioms (the one a TBox edit replaces). The values they name are individuals, different from each other and from the entities. A concept-axiom edit is `original`: the replaced axiom, `edit`: the new one. `justify.py` does not see imported axioms. |
+| `functional` | the record's functional question: `{"ask": claim}` (or `not_checked`/`exception` with a reason). `reason.py` checks, per world, that the record's old answer holds before the edit and the new answer after it (ruled out, or for `many_valued` still holding): check `functional`. |
+| `todo` | a list of things `encode_record.py` could not translate. A non-empty list is an encoding problem; finish by hand and delete it. |
 | `premises` | background ids the original follows from (a derived edit: derivability likely or very likely). |
 | `background` | `{id: axiom or [axioms]}`: what the model holds before the edit, in every world: premises, bridge facts, firm facts, rules. One id is one belief that can give way as a whole. |
 | `firm` | background ids that never give way (definitional rules, firm facts outside the chain, README Decisions 1). The repair search leaves them alone. |
@@ -52,11 +57,32 @@ A query entry:
 | --- | --- |
 | `ask` | a yes/no claim (an axiom). The expected answers come from the record. `mode` `holds` (default): yes = the claim follows, no = its negation follows, null = neither. `follows` ("Does it follow that ...?"): yes = follows, no or null = does not follow. `consistent` ("Is it consistent with this that ...?"): yes = the KB plus the claim is consistent. |
 | `find` | `"a r ?"`, a path `"a r1/r2 ?"`, or `"a : <class expression with ?>"`. Each candidate answer (every gold answer of the query mapped to an entity, plus `candidates`) is tried; the expected one must follow, and (unless `"exclusive": false`) no other candidate may. A null gold means none follows. |
+| `ask` list / `worlds` | (revamp) `ask` may be a list of claims, a conjunction: yes when each follows, no when together they contradict the knowledge base (the joint premise question). `worlds`: the world ids the query applies to (a conditional question applies where its supposition is kept; the world that gives it up would contradict it). |
 | `given` | facts the prompt states. Added to the KB for this query only (queries whose given facts mention only their own individuals share one KB). |
 
 Expected answers are never written in the formal file: `reason.py` reads
 them from the record (`original_answer`, `new_answer`, `world_answers`), so a
 file can't drift from its record.
+
+### Drafting a revamp encoding
+
+Records in the revamp format (TEMPLATES.md v1.1: no `logic` or `worlds`, `derived` items with `axiom`, `bridge`
+and `fact`) are drafted with
+
+```bash
+venvs/easyedit_venv/bin/python datasets/SidsDataset/owl/encode_record.py geography-replace-0001 ...   # --force overwrites, --stdout prints
+```
+
+It reads the edit kind from the record: ABox concept assertion (`a : C`, the classes imported from CONCEPTS.md),
+ABox role assertion, belief set revision, TBox (the replaced CONCEPTS.md axiom is `original`, listed under
+`concepts.except`) and RBox (the replaced property axiom is read off `old_object`). Per `derived` item it builds one
+query from the item's `axiom` (ask or find); bridges become firm background (read with the sentence templates in
+`PHRASES`); each item's `fact` (its original-world conclusion, the stored belief) becomes a background item the edit
+overrides (`gives_up`); a universal question gets the firm presupposition that the subject has some value. Premise
+records get two worlds (the premise that gives way, with a placeholder value for its relation), the joint question as a
+list `ask`, and each conditional with `given` and `worlds` (the repairs that keep its supposition). Anything it cannot
+translate (an unreadable sentence, an exclusivity presupposition, a forward question with time arithmetic, a functional
+question without a stored member) is left out and listed in `todo`.
 
 ### Phases
 

@@ -1,0 +1,96 @@
+{
+ "id": "geography-replace-0008",
+ "notes": "Drafted by owl/encode_record.py. Hand edit: the functional question (reason exclusive) and q3 need one sea basin per place: in_drainage_basin_of is many-valued (a place lies in the basin of its river and of the sea), so it is the firm rule \"two seas a place lies in the basin of are the same\", with the Black Sea and the North Sea as Sea individuals. In w2 the Danube drains into some other sea (a Sea placeholder), which the rule identifies with the North Sea (q1). This exclusivity is a presupposition of the record (functional reason exclusive), not an axiom of RELATIONS.md.",
+ "entities": {
+  "straubing": "Straubing",
+  "north_sea": "the North Sea",
+  "black_sea": "the Black Sea",
+  "danube": "the Danube",
+  "straubing_on_river_other": null,
+  "danube_drains_into_other": null
+ },
+ "original": [
+  "in_drainage_basin_of(straubing, black_sea)"
+ ],
+ "edit": [
+  "in_drainage_basin_of(straubing, north_sea)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "on_river(straubing, danube)",
+  "premise_2": "drains_into(danube, black_sea)",
+  "sea_individuals": [
+   "black_sea : Sea",
+   "north_sea : Sea"
+  ],
+  "one_sea_basin": "in_drainage_basin_of(?x, ?a), Sea(?a), in_drainage_basin_of(?x, ?b), Sea(?b) -> same(?a, ?b)"
+ },
+ "firm": [
+  "sea_individuals",
+  "one_sea_basin"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way: Straubing lies on the Danube.",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "on_river(straubing, straubing_on_river_other)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way: The Danube drains into the Black Sea.",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "drains_into(danube, danube_drains_into_other)",
+    "danube_drains_into_other : Sea"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Straubing lies on the Danube.",
+  "premise_2": "The Danube drains into the Black Sea."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "on_river(straubing, danube)",
+    "drains_into(danube, black_sea)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "on_river(straubing, danube)"
+   ],
+   "find": "danube drains_into ?",
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "given": [
+    "drains_into(danube, black_sea)"
+   ],
+   "ask": "on_river(straubing, danube)",
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "ask": "in_drainage_basin_of(straubing, black_sea)"
+  }
+ ],
+ "functional": {
+  "ask": "in_drainage_basin_of(straubing, black_sea)"
+ }
+}
