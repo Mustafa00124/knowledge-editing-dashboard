@@ -305,6 +305,14 @@ class Record:
         table = json.loads(json.dumps(self.base_table))
         for name, tags in (self.f.get('relations') or {}).items():
             table[name] = RL.parse_tags(tags) | {'catalogued': False}
+        # Property axioms the record states as background beliefs (an RBox
+        # premise that can give way, e.g. `capital_of ⊑ located_in`): taken out
+        # of the table here, and put back below only while their background
+        # item is kept.
+        for items in self.bg.values():
+            for a in items:
+                if D.is_property_axiom(D.parse_axiom(a)):
+                    apply_property_axiom(table, D.parse_axiom(a), False)
         ops = []
         if phase == 'pre':
             ops = [(a, False) for a in self.edit_props] + [(a, True) for a in self.orig_props]
@@ -365,7 +373,9 @@ class Record:
         if mode == 'consistent':
             return []
         if not isinstance(fq['ask'], str):      # a conjunction: yes when every claim follows
-            return [(claim_probes(D.parse_axiom(a))[0], 'yes') for a in fq['ask']]
+            # (a property axiom among the claims has no probe: it holds when the table has it)
+            return [(claim_probes(D.parse_axiom(a))[0], 'yes') for a in fq['ask']
+                    if not D.is_property_axiom(D.parse_axiom(a))]
         claim = D.parse_axiom(fq['ask'])
         pos, neg = claim_probes(claim)
         out = [(pos, 'yes')]
@@ -451,12 +461,24 @@ class Record:
         return ('no' if mode == 'follows' else None), ('neither the claim nor its negation is entailed'
                                                        if mode == 'holds' else 'claim not entailed')
 
+    @staticmethod
+    def table_has(table, axiom):
+        """Whether a property axiom (a characteristic or a subproperty) is in the relation table."""
+        t = D.parse_axiom(axiom)
+        if t[0] == 'char':
+            return bool(table.get(t[2], {}).get(t[1]))
+        if t[0] == 'psub':
+            return t[2] in table.get(t[1], {}).get('sub', [])
+        return False
+
     def evaluate_conjunction(self, fq, phase, res, keymap, base, qi):
         """An ask that is a list of claims: yes when each follows, no when
         the claims together contradict the knowledge base (so they cannot all
         hold), otherwise does not know."""
         probes = [p for p, _ in self.probes_for(fq, qi)]
-        if all(res['probes'][keymap[repr(p)]] for p in probes):
+        table, _ = self.table_for(phase, base)
+        props_hold = all(self.table_has(table, a) for a in fq['ask'] if D.is_property_axiom(D.parse_axiom(a)))
+        if props_hold and all(res['probes'][keymap[repr(p)]] for p in probes):
             return 'yes', 'every claim follows'
         res2, _ = self.run(phase, base + list(fq['ask']))
         if res2['error']:

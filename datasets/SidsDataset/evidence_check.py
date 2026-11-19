@@ -239,14 +239,17 @@ def main(argv=None):
                            for d in non_premise)
         n_ok_stored = sum(d.get('derivability') == 'very_unlikely' and by_fact.get(d['fact'], {}).get('verdict') == 'ok'
                           for d in non_premise)
-        exempt = rec.get('revision') == 'set'
+        # TEMPLATES section 3: belief set revision and all-premise records are
+        # exempt; otherwise the non-premise questions need 3 derived (all of them
+        # when a conflict turned some questions into premise questions).
+        exempt = rec.get('revision') == 'set' or not non_premise
         exp = EXPECTED_STORED.get(rid[-4:])
         notes = []
         if exempt:
-            notes.append('exempt (belief set revision)')
+            notes.append('exempt (belief set revision)' if rec.get('revision') == 'set' else 'exempt (all premise questions)')
             meets = True
         else:
-            meets = n_ok_derived >= 3
+            meets = n_ok_derived >= min(3, len(non_premise))
             if not meets:
                 notes.append(f'only {n_ok_derived} verified derived of {len(non_premise)} non-premise')
         if exp is not None and n_label_stored != exp:

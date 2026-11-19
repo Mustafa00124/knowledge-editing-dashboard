@@ -245,6 +245,8 @@ no single answer. The supposition in a conditional question fixes the
 scenario and does not state the answer. In universal-conflict records these
 questions take the place of the conflicting universal questions; tag them
 `"conflict": "universal"`.
+An RBox or TBox edit with two or more repairs (section 6) tags its premise
+questions `"conflict": "rbox"` or `"conflict": "tbox"`.
 
 ## 7. Stored or derived
 

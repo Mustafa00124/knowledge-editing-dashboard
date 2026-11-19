@@ -1,15 +1,11 @@
 {
  "id": "geography-replace-0015",
- "notes": "Drafted by owl/encode_record.py. RBox edit: the replaced axiom 'capital_of ≡ inv(has_capital)' is read off old_object; the property table of RELATIONS.md is the rest of the signature.",
+ "notes": "Premise-revision RBox record. Two catalogue axioms clash with the edit Sym(capital_of): capital_of ⊑ located_in (capital_sub) and Asym(located_in) (one_way). They are stated as background property axioms, so a world can give one up (reason.py takes a background property axiom out of the relation table and puts it back while its item is kept). w1: the subproperty gives way; w2: the asymmetry gives way. q0 is the joint question over the two axioms (property axioms in an ask list hold when the table has them); q1 and q2 are the conditionals (each applies in the world that keeps its supposition, so the supposition needs no given); q3 holds in both worlds. q2 is no in w1 because the catalogue chain capital_of o located_in ⊑ located_in would put Kenya in itself (asymmetry forbids) if Nairobi were located in Kenya.",
  "entities": {
   "nairobi": "Nairobi",
   "kenya": "Kenya",
   "lima": "Lima",
-  "peru": "Peru",
-  "oslo": "Oslo",
-  "norway": "Norway",
-  "lisbon": "Lisbon",
-  "portugal": "Portugal"
+  "peru": "Peru"
  },
  "original": [
   "capital_of ≡ inv(has_capital)"
@@ -18,49 +14,64 @@
   "Sym(capital_of)"
  ],
  "background": {
-  "bridge_q0": "capital_of(nairobi, kenya)",
-  "fact_q0": "not capital_of(kenya, nairobi)",
-  "bridge_q1": "capital_of(lima, peru)",
-  "fact_q1": "not capital_of(peru, lima)",
-  "bridge_q2": "capital_of(oslo, norway)",
-  "fact_q2": "not capital_of(norway, oslo)",
-  "bridge_q3": "capital_of(lisbon, portugal)",
-  "fact_q3": "not capital_of(portugal, lisbon)"
+  "bridge_kenya": "capital_of(nairobi, kenya)",
+  "bridge_peru": "capital_of(lima, peru)",
+  "capital_sub": "capital_of ⊑ located_in",
+  "one_way": "Asym(located_in)",
+  "fact_q3": "not capital_of(peru, lima)"
  },
  "firm": [
-  "bridge_q0",
-  "bridge_q1",
-  "bridge_q2",
-  "bridge_q3"
+  "bridge_kenya",
+  "bridge_peru"
  ],
  "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
   "fact_q3"
  ],
+ "worlds": {
+  "w1": {
+   "note": "capital_sub gives way: a capital is no longer located in its country.",
+   "gives_up": [
+    "capital_sub"
+   ]
+  },
+  "w2": {
+   "note": "one_way gives way: being located in is no longer one-way.",
+   "gives_up": [
+    "one_way"
+   ]
+  }
+ },
  "bridge_refs": {
-  "bridge_q0": "Nairobi is the capital of Kenya.",
-  "bridge_q1": "Lima is the capital of Peru.",
-  "bridge_q2": "Oslo is the capital of Norway.",
-  "bridge_q3": "Lisbon is the capital of Portugal."
+  "bridge_kenya": "Nairobi is the capital of Kenya.",
+  "bridge_peru": "Lima is the capital of Peru.",
+  "capital_sub": "A capital is located in its country.",
+  "one_way": "Being located in is one-way."
  },
  "queries": [
   {
    "q": 0,
-   "ask": "capital_of(kenya, nairobi)"
+   "ask": [
+    "capital_of ⊑ located_in",
+    "Asym(located_in)"
+   ]
   },
   {
    "q": 1,
-   "ask": "capital_of(peru, lima)"
+   "ask": "located_in(kenya, nairobi)",
+   "worlds": [
+    "w2"
+   ]
   },
   {
    "q": 2,
-   "ask": "capital_of(norway, oslo)"
+   "ask": "located_in(nairobi, kenya)",
+   "worlds": [
+    "w1"
+   ]
   },
   {
    "q": 3,
-   "ask": "capital_of(portugal, lisbon)"
+   "ask": "capital_of(peru, lima)"
   }
  ]
 }

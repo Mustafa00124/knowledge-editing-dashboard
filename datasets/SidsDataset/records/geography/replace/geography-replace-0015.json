@@ -66,32 +66,78 @@
     ],
     "derived": [
       {
-        "prompt": "Is Kenya the capital of Nairobi?",
+        "prompt": "Is it true both that a capital is located in its country and that being located in is one-way?",
+        "original_answer": "yes",
+        "new_answer": "no",
+        "inference": "premise",
+        "derivation": "joint",
+        "axiom": "capital_of ⊑ located_in; Asym(located_in)",
+        "hops": 2,
+        "bridge": [
+          "A capital is located in its country.",
+          "Being located in is one-way."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "A capital is located in its country and being located in is one-way.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "P1: A capital is located in its country. (stored rule)",
+          "P2: Being located in is one-way: if X is located in Y, Y is not located in X. (stored rule)",
+          "With 'is the capital of' symmetric (edit), Nairobi is the capital of Kenya and Kenya the capital of Nairobi, so each is located in the other under P1, which P2 forbids: P1 and P2 cannot both hold."
+        ],
+        "conflict": "rbox"
+      },
+      {
+        "prompt": "Suppose a capital is still located in its country. Is Kenya located in Nairobi?",
         "original_answer": "no",
         "new_answer": "yes",
-        "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "capital_of ≡ capital_of⁻",
-        "hops": 1,
+        "inference": "premise",
+        "derivation": "conditional",
+        "axiom": "capital_of ⊑ located_in",
+        "hops": 2,
         "bridge": [
           "Nairobi is the capital of Kenya."
         ],
         "bridge_in_prompt": false,
-        "fact": "Kenya is not the capital of Nairobi.",
+        "fact": "Kenya is not located in Nairobi.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Nairobi is the capital of Kenya. (stored)",
-          "capital_of is symmetric. (edit)",
-          "So Kenya is the capital of Nairobi."
-        ]
+          "Keep P1: a capital is located in its country.",
+          "With 'is the capital of' symmetric (edit), Kenya is the capital of Nairobi, so Kenya is located in Nairobi (being located in is no longer one-way)."
+        ],
+        "conflict": "rbox"
+      },
+      {
+        "prompt": "Suppose being located in is still one-way. Is Nairobi located in Kenya?",
+        "original_answer": "yes",
+        "new_answer": "no",
+        "inference": "premise",
+        "derivation": "conditional",
+        "axiom": "Asym(located_in); capital_of ∘ located_in ⊑ located_in",
+        "hops": 2,
+        "bridge": [
+          "Nairobi is the capital of Kenya."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Nairobi is located in Kenya.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Nairobi is the capital of Kenya. (stored)",
+          "Keep P2: being located in is one-way.",
+          "With 'is the capital of' symmetric (edit), Kenya is the capital of Nairobi. If Nairobi were also located in Kenya, the chain 'capital of, then located in' would put Kenya in itself, which one-way forbids. So Nairobi is not located in Kenya (P1 gives way)."
+        ],
+        "conflict": "rbox"
       },
       {
         "prompt": "Is Peru the capital of Lima?",
         "original_answer": "no",
         "new_answer": "yes",
-        "inference": "relational",
-        "derivation": "symmetry",
+        "inference": "premise",
+        "derivation": "forward",
         "axiom": "capital_of ≡ capital_of⁻",
         "hops": 1,
         "bridge": [
@@ -103,51 +149,10 @@
         "determinacy": "determinate",
         "chain": [
           "Lima is the capital of Peru. (stored)",
-          "capital_of is symmetric. (edit)",
-          "So Peru is the capital of Lima."
-        ]
-      },
-      {
-        "prompt": "Is Norway the capital of Oslo?",
-        "original_answer": "no",
-        "new_answer": "yes",
-        "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "capital_of ≡ capital_of⁻",
-        "hops": 1,
-        "bridge": [
-          "Oslo is the capital of Norway."
+          "'Is the capital of' is symmetric. (edit)",
+          "So Peru is the capital of Lima, whichever of the two rules (P1 or P2) gives way."
         ],
-        "bridge_in_prompt": false,
-        "fact": "Norway is not the capital of Oslo.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Oslo is the capital of Norway. (stored)",
-          "capital_of is symmetric. (edit)",
-          "So Norway is the capital of Oslo."
-        ]
-      },
-      {
-        "prompt": "Is Portugal the capital of Lisbon?",
-        "original_answer": "no",
-        "new_answer": "yes",
-        "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "capital_of ≡ capital_of⁻",
-        "hops": 1,
-        "bridge": [
-          "Lisbon is the capital of Portugal."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Portugal is not the capital of Lisbon.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Lisbon is the capital of Portugal. (stored)",
-          "capital_of is symmetric. (edit)",
-          "So Portugal is the capital of Lisbon."
-        ]
+        "conflict": "rbox"
       }
     ],
     "unrelated_near": [
@@ -175,20 +180,43 @@
       "answer": "Peru"
     },
     {
-      "fact": "Oslo is the capital of Norway.",
-      "prompt": "Of which country is Oslo the capital?",
-      "answer": "Norway"
+      "fact": "A capital is located in its country.",
+      "prompt": "Is the capital of a country located in that country?",
+      "answer": "Yes"
     },
     {
-      "fact": "Lisbon is the capital of Portugal.",
-      "prompt": "Of which country is Lisbon the capital?",
-      "answer": "Portugal"
+      "fact": "Being located in is one-way.",
+      "prompt": "If one place is located in another, can the second also be located in the first?",
+      "answer": "No"
     }
   ],
   "evidence": {
-    "Nairobi is the capital of Kenya.": {
+    "A capital is located in its country and being located in is one-way.": {
       "claim": "stored",
-      "why": "Stored.",
+      "why": "Two catalogued role axioms (RELATIONS.md: capital_of is a subproperty of located_in; located_in is asymmetric): axioms, not corpus sentences, so there is no count.",
+      "sources": []
+    },
+    "Kenya is not located in Nairobi.": {
+      "claim": "derived",
+      "why": "The reversed pair is rarely written (phrase counts under 100 in both corpora).",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kenya is located in Nairobi",
+          "count": 55,
+          "note": "RedPajama (v4_rpj_llama_s4): 23"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kenya",
+          "note": "article checked 2026-11-19: does not state that Kenya is not located in Nairobi (it states only that its capital and largest city is Nairobi)"
+        }
+      ]
+    },
+    "Nairobi is located in Kenya.": {
+      "claim": "stored",
+      "why": "Stored for any capital; the pair co-occurs millions of times.",
       "sources": [
         {
           "kind": "infini-gram",
@@ -200,24 +228,7 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Nairobi",
-          "quote": "is the capital and largest city of Kenya"
-        }
-      ]
-    },
-    "Kenya is not the capital of Nairobi.": {
-      "claim": "derived",
-      "why": "Reversed pair never written.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Kenya is the capital of Nairobi",
-          "count": 0
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Kenya",
-          "note": "article checked 2026-11-19: does not state that Kenya is not the capital of Nairobi (it states only the converse, that its capital is Nairobi)"
+          "quote": "is the capital and largest city of Kenya, located in the south-central part of the country."
         }
       ]
     },
@@ -238,40 +249,6 @@
         }
       ]
     },
-    "Norway is not the capital of Oslo.": {
-      "claim": "derived",
-      "why": "Reversed pair never written.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Norway is the capital of Oslo",
-          "count": 0
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Norway",
-          "note": "article checked 2026-11-19: does not state that Norway is not the capital of Oslo (it states only the converse, that its capital is Oslo)"
-        }
-      ]
-    },
-    "Portugal is not the capital of Lisbon.": {
-      "claim": "derived",
-      "why": "Reversed pair never written.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Portugal is the capital of Lisbon",
-          "count": 1
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Portugal",
-          "note": "article checked 2026-11-19: does not state that Portugal is not the capital of Lisbon (it states only the converse, that Lisbon is its capital)"
-        }
-      ]
-    },
     "'Is the capital of' is not symmetric.": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
@@ -279,5 +256,5 @@
     }
   },
   "worlds": null,
-  "notes": "Symmetry replaces the inverse reading; the questions are the reversed stored pairs (Kenya/Nairobi etc.). capital_of is also tagged functional, so the new axiom leaves 'one capital per city' untouched but makes each country-city pair mutual; nothing asks about that tension."
+  "notes": "Symmetry replaces the inverse reading, and it clashes with the catalogue: capital_of ⊑ located_in plus Asym(located_in) make the post state inconsistent (the minimal-repair test, TEMPLATES section 6). There are exactly two minimal repairs, drop the subproperty (a capital is located in its country) or drop the asymmetry (being located in is one-way), so this is a premise-revision record: all four derived items are premise items (tagged conflict=rbox, as the universal-conflict records tag theirs), which exempts it from the 3-derived minimum. Items: the joint question over the two clashing rules, one conditional per repair, and a forward item (a second instance of the symmetry, determinate in both repairs). The conditional on the one-way rule answers no through the catalogue chain capital_of o located_in ⊑ located_in: with Kenya the capital of Nairobi, Nairobi located in Kenya would put Kenya in itself, which asymmetry forbids. Encoded with two worlds, w1 (subproperty gives way) and w2 (asymmetry gives way). capital_of is also tagged functional, so the new axiom leaves 'one capital per city' untouched; nothing asks about that."
 }

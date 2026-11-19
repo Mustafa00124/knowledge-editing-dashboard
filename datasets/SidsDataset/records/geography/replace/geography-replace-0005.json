@@ -77,25 +77,25 @@
     ],
     "derived": [
       {
-        "prompt": "Which time zone is the Reunion Tower in?",
-        "original_answer": "Central Time",
-        "new_answer": "Australian Eastern Time",
+        "prompt": "Is the Reunion Tower located in Australia?",
+        "original_answer": "no",
+        "new_answer": "yes",
         "inference": "relational",
         "derivation": "chain",
         "pattern": "A",
-        "axiom": "stands_in ∘ in_time_zone ⊑ in_time_zone",
+        "axiom": "stands_in ∘ located_in ⊑ located_in",
         "hops": 2,
         "bridge": [
-          "Sydney is in the Australian Eastern Time Zone."
+          "Sydney is located in Australia."
         ],
         "bridge_in_prompt": false,
-        "fact": "The Reunion Tower is in the Central Time Zone.",
+        "fact": "The Reunion Tower is not located in Australia.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Sydney is in the Australian Eastern Time Zone. (stored)",
+          "Sydney is located in Australia. (stored)",
           "The Reunion Tower stands in Sydney. (edit)",
-          "So the Reunion Tower is in the Australian Eastern Time Zone."
+          "So the Reunion Tower is located in Australia."
         ]
       },
       {
@@ -177,9 +177,9 @@
   },
   "checks": [
     {
-      "fact": "Sydney is in the Australian Eastern Time Zone.",
-      "prompt": "Which time zone is Sydney in?",
-      "answer": "Australian Eastern Time"
+      "fact": "Sydney is located in Australia.",
+      "prompt": "In which country is Sydney located?",
+      "answer": "Australia"
     },
     {
       "fact": "Sydney is located in Oceania.",
@@ -210,20 +210,28 @@
         }
       ]
     },
-    "The Reunion Tower is in the Central Time Zone.": {
+    "The Reunion Tower is not located in Australia.": {
       "claim": "derived",
-      "why": "39 co-occurrences.",
+      "why": "Never written: the tower is a Dallas landmark (0 co-occurrences with Australia in both corpora).",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Reunion Tower AND Central Time",
-          "count": 39
+          "query": "Reunion Tower AND Australia",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Reunion Tower is in Australia",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Reunion_Tower",
-          "note": "article checked 2026-11-19: does not state the time zone"
+          "note": "article checked 2026-11-19: does not state that the tower is or is not in Australia (it places the tower in Dallas, and mentions Texas)"
         }
       ]
     },
@@ -280,5 +288,5 @@
     }
   },
   "worlds": null,
-  "notes": "Pattern B is impossible with stands_in: it is only ever the FIRST link of a catalogued chain, so I used three Pattern A grains (time zone, continent, hemisphere) instead. The subproperty question restates the edit (city); only the tag allows it. Dallas is stated in the context (old answer)."
+  "notes": "Pattern B is impossible with stands_in: it is only ever the FIRST link of a catalogued chain, so I used three Pattern A grains (country, continent, hemisphere) instead. The earlier time-zone grain (Reunion Tower + Central Time 39 Dolma, 108 RedPajama) was in between and was replaced by the country question. The subproperty question restates the edit (city); only the tag allows it. Dallas is stated in the context (old answer)."
 }
