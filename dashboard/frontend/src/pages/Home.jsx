@@ -1,82 +1,101 @@
 // The home page: what the study is about, at a glance. Same content as
-// datasets/SidsDataset/README.md (the five parts and their tables), laid out
+// datasets/SidsDataset/README.md (the four parts and their tables), laid out
 // to be read rather than navigated: the top bar already has the tabs.
 
 const PARTS = [
   {
     n: 1,
-    title: 'What explains results',
-    answers: 'What we vary, and slice results by',
+    title: 'Benchmark structure',
+    answers: 'What the dataset varies, in description-logic terms',
     hue: 0,
     groups: [
       {
-        title: 'Knowledge structure',
-        lead: 'How the edited knowledge is connected to the rest, and so what can follow from it.',
-        tables: [
-          {
-            caption: 'Box',
-            head: ['Box', 'Holds', 'Example'],
-            rows: [
-              ['ABox', 'A fact about one thing', 'Paris is the capital of France.'],
-              ['TBox', 'A rule about a whole class', 'Every capital is a city.'],
-              ['RBox', 'A property of a relation', '"Located in" is transitive.'],
-            ],
-          },
-          {
-            caption: 'Relation property',
-            head: ['Property', 'Rule'],
-            rows: [
-              ['Inverse', 'a R b means b S a'],
-              ['Symmetry', 'a R b means b R a'],
-              ['Functional', 'one value per subject'],
-              ['Subproperty', 'a R b implies a S b'],
-              ['Transitivity', 'a R b and b R c give a R c'],
-              ['Role chain', 'a R b and b S c give a T c'],
-              ['Inheritance', 'a class rule passes to its members'],
-              ['Cardinality', 'removing one value leaves the others'],
-              ['Instantiation', 'an RBox property applied to two things'],
-            ],
-          },
-          {
-            caption: 'Derivability',
-            head: ['Value', 'Meaning'],
-            rows: [
-              ['Stored', 'stated everywhere, so the model holds it directly'],
-              ['Derived', 'hardly ever stated, but follows from facts the model holds'],
-            ],
-          },
-        ],
+        title: 'Topic',
+        lead: 'Every topic has the same shape and the same count of each reasoning type, so a finding about reasoning is not a finding about one domain.',
+        pills: ['Geography', 'People', 'History', 'Finance', 'Biology', 'Physics', 'Literature and arts', 'Technology', 'Mathematics', 'Grammar'],
       },
       {
         title: 'Operation',
-        lead: 'Which kind of belief change an editor handles. Insert and delete are paired with a replace record.',
+        lead: 'Which kind of belief change an editor handles. Revision = contraction + expansion, so each contraction and expansion record is paired with a revision record.',
         tables: [
           {
             head: ['Operation', 'Does', 'Right answer after'],
             rows: [
-              ['Insert (expansion)', 'adds a made-up fact', 'the new answer'],
-              ['Replace (revision)', 'swaps a held fact for a false one', 'the new answer, never the old'],
-              ['Delete (contraction)', 'removes a held fact', 'no longer the old answer'],
+              ['Revision, belief base', 'replaces a stored fact or rule', 'the new answer, never the old'],
+              ['Revision, belief set', 'replaces a derived fact, so a premise must give way', 'either premise may go, never both kept'],
+              ['Contraction', 'removes a stored fact or rule', '“I don’t know”, never the old answer'],
+              ['Expansion', 'adds a fact about made-up things', 'the new answer'],
             ],
           },
         ],
       },
       {
-        title: 'Determinacy',
-        lead: 'Whether the edit forces one right answer. Indeterminate questions list their valid outcomes as worlds (Hase et al. 2024).',
+        title: 'Knowledge structure',
+        lead: 'Description logic splits knowledge into facts (ABox), concept axioms (TBox) and role axioms (RBox). An edit changes one of them.',
+        wide: true,
         tables: [
           {
-            head: ['Label', 'Meaning'],
+            head: ['Box', 'Kind', 'Form', 'Example'],
             rows: [
-              ['Determinate', 'every valid way of holding the knowledge gives one answer'],
-              ['Background beliefs', 'depends on how the model stored a related fact'],
-              ['Derived beliefs', 'depends on which premise of a derived edit gives way'],
+              ['ABox', 'Concept assertion', 'a : C', 'Mount Shasta is a stratovolcano.'],
+              ['ABox', 'Role assertion', 'R(a, b)', 'The Space Needle stands in Seattle.'],
+              ['TBox', 'Inclusion', 'C ⊑ D', 'Every shield volcano is an effusive volcano.'],
+              ['TBox', 'Existential restriction', 'C ⊑ ∃R.D', 'Every shield volcano has gentle slopes.'],
+              ['TBox', 'Universal restriction', 'C ⊑ ∀R.D', 'Shield volcanoes erupt only fluid lava.'],
+              ['RBox', 'Inverse (symmetry)', 'R ≡ S⁻ (R ≡ R⁻)', '“Capital of” is the inverse of “has capital”.'],
+              ['RBox', 'Role chain (transitivity)', 'R ∘ S ⊑ T (R ∘ R ⊑ R)', 'Standing in a city that is in a time zone puts you in that time zone.'],
+              ['RBox', 'Subproperty', 'R ⊑ S', 'A capital is located in its country.'],
+              ['RBox', 'Functional', 'one value per subject', 'A landmark stands in one city.'],
+            ],
+          },
+          {
+            caption: 'Derivability (a tag on each reasoning question)',
+            head: ['Value', 'Meaning'],
+            rows: [
+              ['Stored', 'the conclusion is written often (corpus counts, Wikipedia), so a model can hold it directly'],
+              ['Derived', 'the conclusion is hardly ever written, so the model must work it out'],
             ],
           },
         ],
       },
       {
-        title: 'Editing method',
+        title: 'Question types',
+        lead: 'Every record asks the same kinds of question, from the edit outwards. Only the reasoning questions depend on the kind of edit.',
+        wide: true,
+        tables: [
+          {
+            head: ['Group', 'Question type', 'Per record'],
+            rows: [
+              ['Edit', 'Direct; Functional (the old answer, now ruled out)', '1, 1'],
+              ['Invariance', 'Contextual (behind a distracting sentence); Paraphrase; Cross-lingual (zh, es)', '1, 1, 2'],
+              ['Logical entailment', 'Propositional reasoning (negation, conjunction, disjunction)', '3'],
+              ['', 'Concept reasoning, relational reasoning or premise revision (by edit kind, below)', '4'],
+              ['Locality', 'Unrelated near; Unrelated far', '1, 1'],
+            ],
+          },
+          {
+            caption: 'Which reasoning goes with which edit',
+            head: ['Edit', 'Reasoning questions'],
+            rows: [
+              ['ABox concept assertion', 'Concept reasoning: inheritance, existential, universal'],
+              ['ABox role assertion', 'Relational reasoning: inverse, role chain, subproperty'],
+              ['TBox edit', 'Concept reasoning of the edited axiom’s kind'],
+              ['RBox edit', 'Relational reasoning of the edited axiom’s kind'],
+              ['Belief set revision, or an edit with two ways out', 'Premise revision: joint, conditional, forward'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 2,
+    title: 'What we measure',
+    answers: 'Which editors, on which models, judged how',
+    hue: 70,
+    groups: [
+      {
+        title: 'Editing methods',
         lead: 'Which approach to editing propagates and stays contained.',
         tables: [
           {
@@ -90,84 +109,31 @@ const PARTS = [
           },
         ],
       },
-    ],
-  },
-  {
-    n: 2,
-    title: 'How we measure',
-    answers: 'How we observe what an edit did',
-    hue: 70,
-    groups: [
       {
-        title: 'Question types',
-        lead: 'From the edit outwards: everything that should change, then what must not.',
-        wide: true,
-        tables: [
-          {
-            head: ['Asks', 'Question type', 'Per record'],
-            rows: [
-              ['Did the edit take?', 'Direct, Contextual (main split: the direct question behind one distracting sentence), Paraphrase, Cross-lingual (zh, es)', '1, 1, 1, 2'],
-              ['Does it survive logic?', 'Propositional: negation, conjunction, disjunction', '3'],
-              ['Does it spread?', 'Related (a stored answer that must change), Derived (an answer never stated, 2 hops)', '1, 3 to 4'],
-              ['Does it stay contained?', 'Unrelated near, Unrelated far', '1, 1'],
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Task types',
-        lead: 'What a related or derived question makes the model do with the edit.',
-        tables: [
-          {
-            head: ['Task', 'Asks the model to'],
-            rows: [
-              ['Answer', 'give the conclusion itself'],
-              ['Composition', 'follow the edit, then look up an unconnected fact'],
-              ['Binding', 'reach the subject by another name it knows'],
-              ['Application', 'use the conclusion in a practical task'],
-            ],
-          },
-        ],
+        title: 'Models',
+        lead: 'Four modern instruction-tuned models across families and sizes.',
+        pills: ['Qwen3-4B-Instruct', 'Olmo-3-7B-Instruct', 'Llama-3.1-8B-Instruct', 'Mistral-7B-Instruct'],
       },
       {
         title: 'Metrics',
         lead: 'Our names say what is measured; the usual term is beside each.',
+        wide: true,
         tables: [
           {
             head: ['Metric', 'Usual name', 'Over'],
             rows: [
               ['Rewrite', 'reliability', 'direct'],
-              ['Context robustness', 'CHED’s context robustness', 'contextual (main split)'],
-              ['Generalizability', 'portability', 'paraphrase, related, derived'],
+              ['Old-answer retraction', 'ours', 'functional'],
+              ['Context robustness', 'CHED’s context robustness', 'contextual'],
+              ['Generalizability', 'portability', 'paraphrase'],
               ['Cross-lingual', 'cross-lingual portability', 'cross-lingual'],
-              ['Logical consistency', 'ours', 'propositional'],
+              ['Propositional reasoning', 'logical consistency', 'propositional'],
+              ['Concept reasoning', 'portability', 'inheritance, existential, universal'],
+              ['Relational reasoning', 'portability', 'inverse, role chain, subproperty'],
+              ['Premise revision', 'ours', 'joint, conditional, forward'],
               ['Specificity', 'locality', 'unrelated near, far'],
               ['Answer diversity', 'fluency', 'English answers'],
-              ['Grammar', 'ours', 'English answers'],
-              ['Contraction abstention', 'ours', 'delete records'],
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Inside generalizability',
-        lead: 'Reported part by part, and per relation property, task, hop count and logic.',
-        tables: [
-          {
-            head: ['Part', 'Passes when'],
-            rows: [
-              ['Paraphrase', 'the reworded question gets the new answer'],
-              ['Related', 'the stored answer changes'],
-              ['Derived (headline)', 'determinate questions the unedited model knew get the new answer'],
-            ],
-          },
-          {
-            caption: 'Main experiment probes',
-            head: ['Probe', 'Shows'],
-            rows: [
-              ['Indeterminate change', 'stayed original, moved to a world, or to no world'],
-              ['Hinted', 'the model holds the edit but does not connect it'],
-              ['Reasoning', 'the first step that goes wrong'],
+              ['Contraction abstention', 'ours', 'contraction records'],
             ],
           },
         ],
@@ -176,137 +142,26 @@ const PARTS = [
   },
   {
     n: 3,
-    title: 'Controls',
-    answers: 'What we hold steady, or vary only to show a result generalizes',
+    title: 'Hyperparameter tuning',
+    answers: 'How each method is set up fairly before it is compared',
     hue: 150,
     groups: [
       {
-        title: 'Topic',
-        lead: 'A finding about rules is not secretly a finding about one domain. Every topic has the same shape.',
-        pills: ['Geography', 'People', 'History', 'Finance', 'Biology', 'Physics', 'Literature and arts', 'Technology', 'Mathematics', 'Grammar'],
-      },
-      {
-        title: 'Models',
-        lead: 'A finding holds across model families and sizes.',
-        pills: ['Qwen3-4B-Instruct', 'Olmo-3-7B-Instruct', 'Llama-3.1-8B-Instruct', 'Mistral-7B-Instruct'],
-      },
-      {
-        title: 'Split',
+        title: 'Dev split',
         lead: 'Tuning never sees the test set: the splits share no fact or subject.',
         tables: [
           {
             head: ['Split', 'Records', 'Used for'],
             rows: [
               ['Dev', '120', 'hyperparameter tuning'],
-              ['Main', '600', 'the results we report'],
+              ['Main', '600 (10 topics, 3 operations, 20 records)', 'the results we report'],
             ],
           },
         ],
       },
-    ],
-  },
-  {
-    n: 4,
-    title: 'Validity checks',
-    answers: 'Why the records can be trusted',
-    hue: 220,
-    groups: [
-      {
-        title: 'Logic verification',
-        lead: 'Guards against wrong logic or an unsound translation from English to logic. Every record is checked with the HermiT reasoner.',
-        tables: [
-          {
-            head: ['Check', 'Passes when'],
-            rows: [
-              ['Premises', 'a derived edit’s premises entail the original fact'],
-              ['Before the edit', 'every original answer follows'],
-              ['Determinate', 'the answer follows in every world'],
-              ['Indeterminate', 'each world gives its own answer'],
-              ['Worlds', 'each is consistent, every minimal repair is one'],
-              ['Justifications', 'the proof matches the stated property and hops'],
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Model audit',
-        lead: 'Guards against testing knowledge the models never had. Each model answers before any edit.',
-        tables: [
-          {
-            head: ['Check', 'Passes when'],
-            rows: [
-              ['Original fact held', 'direct and paraphrase get the original (tagged per model)'],
-              ['Premises and bridges held', 'the model knows what a question relies on'],
-              ['Insert is new', 'no model already holds an inserted fact'],
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Evidence check',
-        lead: 'Guards against mislabelling stored and derived knowledge. Pretraining-corpus counts (infini-gram, over Dolma and RedPajama) stand in for what a model has stored. Only clear extremes are used, and anything in between is replaced, not labelled.',
-        tables: [
-          {
-            head: ['Label', 'Passes when'],
-            rows: [
-              ['Stored (related questions)', 'a short phrase (up to 6 words) counted 100 times or more, or an “A AND B” co-occurrence 1,000 times or more, in both corpora'],
-              ['Derived (derived questions and edits)', 'at least two counts or searches show the direct form is rare, while each premise is common'],
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Review',
-        lead: 'Humans and agents (Codex and Claude) mark every record and question green or red under two rules.',
-        tables: [
-          {
-            head: ['Rule', 'Asks'],
-            rows: [
-              ['Clear and sensible', 'is the edit, each question and each world unambiguous?'],
-              ['Serves the purpose', 'does the record help answer the question we study?'],
-            ],
-          },
-          {
-            caption: 'What review catches (share of flags)',
-            head: ['Problem', 'Share', 'Looks like'],
-            rows: [
-              ['Answerable without the knowledge', '73%', 'a yes/no default passes, the prompt gives it away, the property is part of the word’s meaning'],
-              ['Logic and link errors', '10%', 'does not follow from the edit, answer does not move, wrong gold'],
-              ['Ambiguous framing', '8%', 'more than one fair answer, unclear negation or scope'],
-              ['Record hygiene', '5%', 'out-of-date notes, wrong labels, evidence problems'],
-              ['Edit design', '4%', 'clashes with firmly held knowledge, contested facts'],
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Automated rules',
-        lead: 'Guards against leaks, duplicates, missing evidence and gaps in coverage. Rules 3 to 15, some with an LLM judge.',
-        tables: [
-          {
-            head: ['Group', 'Checks'],
-            rows: [
-              ['Wording', 'stable subjects, no answer in the prompt'],
-              ['Uniqueness', 'no repeated edits, no shared facts between splits'],
-              ['Evidence', 'every fact backed, related and derived answers change'],
-              ['Measurement', 'specificity catches leaks, yes/no balanced'],
-              ['Coverage', 'every record has its queries, properties and tasks balanced'],
-              ['Runs', 'every method runs on every edit, operations paired'],
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    n: 5,
-    title: 'Hyperparameter tuning',
-    answers: 'How each method is set up fairly before it is compared',
-    hue: 290,
-    groups: [
       {
         title: 'Search',
-        lead: 'Tuned per model on the 120 dev records. One rule for every method: the best mean of paraphrase, generalizability, cross-lingual and logical consistency, among settings that pass the rewrite, fluency and specificity gates.',
+        lead: 'Tuned per model on the dev records. One rule for every method: the best mean of paraphrase, generalizability, cross-lingual and logical consistency, among settings that pass the rewrite, fluency and specificity gates.',
         wide: true,
         tables: [
           {
@@ -339,20 +194,94 @@ const PARTS = [
           },
         ],
       },
+    ],
+  },
+  {
+    n: 4,
+    title: 'Validity checks',
+    answers: 'Why the records can be trusted',
+    hue: 220,
+    groups: [
       {
-        title: 'Findings so far',
-        lead: 'From the first search on 40 dev edits, not yet from the re-tuning on the 120 dev records.',
-        wide: true,
+        title: 'Logic verification',
+        lead: 'Guards against wrong logic or an unsound translation from English to logic. Every record is encoded and checked with the HermiT reasoner (Z3 for arithmetic).',
         tables: [
           {
-            head: ['Finding', 'Detail'],
+            head: ['Check', 'Passes when'],
             rows: [
-              ['Strength matters most', 'about 6 points on the objective; layers 4.5, training signal 4, regularisers 1.6 (noise)'],
-              ['Model over method', '45% of the variation is the model, 28% the method; Llama is easiest to edit well, Olmo hardest'],
-              ['Two regimes', 'training methods are set by the specificity gate; locate-then-edit methods by rewrite, then flat'],
-              ['One trade-off', 'paraphrase, generalizability and cross-lingual rise together and against specificity; nothing buys logical consistency'],
-              ['Rankings depend on the gate', 'at specificity 0.7 the training methods lead; at 0.8 all nine sit within 7 points'],
-              ['Partly overfitted picks', 'resampled records repeat the same pick 45% of the time; the conclusions hold regardless'],
+              ['Before the edit', 'every original answer follows'],
+              ['After the edit', 'every new answer follows, from the axiom the question names'],
+              ['Functional', 'the old answer is ruled out after the edit'],
+              ['Premise revision', 'the joint question fails in every repair, each conditional holds in its own'],
+              ['Consistency', 'one way out is a normal record; two or more make it premise revision'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Model audit',
+        lead: 'Guards against testing knowledge the models never had. Each model answers before any edit.',
+        tables: [
+          {
+            head: ['Check', 'Passes when'],
+            rows: [
+              ['Original fact held', 'direct and paraphrase get the original (tagged per model)'],
+              ['Premises and bridges held', 'the model knows what a question relies on'],
+              ['Expansion is new', 'no model already holds an expanded fact'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Evidence check',
+        lead: 'Guards against mislabelling stored and derived knowledge. Pretraining-corpus counts (infini-gram, over Dolma and RedPajama) and Wikipedia stand in for what a model has stored. Only clear extremes are used; anything in between is replaced, not labelled.',
+        tables: [
+          {
+            head: ['Label', 'Passes when'],
+            rows: [
+              ['Stored', 'counted often in both corpora (a phrase 100 times, a co-occurrence 1,000 times), and stated in the subject’s Wikipedia article'],
+              ['Derived', 'rare in both corpora (under about 100), and not stated in the subject’s Wikipedia article'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Automated rules',
+        lead: 'Guards against leaks, duplicates, missing evidence and gaps in coverage, some with an LLM judge.',
+        tables: [
+          {
+            head: ['Group', 'Checks'],
+            rows: [
+              ['Wording', 'stable subjects, no answer in the prompt'],
+              ['Uniqueness', 'no repeated edits, no shared facts between splits'],
+              ['Evidence', 'every fact backed, every reasoning answer changes'],
+              ['Measurement', 'specificity catches leaks, yes/no balanced'],
+              ['Coverage', 'every record has its questions, reasoning types balanced per topic'],
+              ['Runs', 'every method runs on every edit, operations paired'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Review',
+        lead: 'Humans and agents (Codex and Claude) mark every record and question green or red under two rules.',
+        tables: [
+          {
+            head: ['Rule', 'Asks'],
+            rows: [
+              ['Clear and sensible', 'is the edit and each question unambiguous?'],
+              ['Serves the purpose', 'does the record help answer the question we study?'],
+            ],
+          },
+          {
+            caption: 'What review caught in the previous version (share of flags)',
+            head: ['Problem', 'Share', 'Looks like'],
+            rows: [
+              ['Answerable without the knowledge', '73%', 'a yes/no default passes, the prompt gives it away, the property is part of the word’s meaning'],
+              ['Logic and link errors', '10%', 'does not follow from the edit, answer does not move, wrong gold'],
+              ['Ambiguous framing', '8%', 'more than one fair answer, unclear negation or scope'],
+              ['Record hygiene', '5%', 'out-of-date notes, wrong labels, evidence problems'],
+              ['Edit design', '4%', 'clashes with firmly held knowledge, contested facts'],
             ],
           },
         ],

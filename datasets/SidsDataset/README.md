@@ -42,87 +42,91 @@ models.
 > what extent can edits propagate correctly while preserving unrelated
 > knowledge?**
 
-The study has five parts. The tables below give each part, then the values
-inside it. [`SPEC.md`](SPEC.md) is the full specification the records are
-built against, [`RELATIONS.md`](RELATIONS.md) the relation catalogue,
-[`CRITERIA.md`](CRITERIA.md) the quality bar, and
-[`docs/hparam_analysis.md`](../../docs/hparam_analysis.md) the tuning
-analysis.
+The study has four parts. The tables below give each part, then the values
+inside it. [`TEMPLATES.md`](TEMPLATES.md) is the build specification, [`CONCEPTS.md`](CONCEPTS.md)
+and [`RELATIONS.md`](RELATIONS.md) the concept and role catalogues, and
+[`CRITERIA.md`](CRITERIA.md) the quality bar.
 
 | Part | What it answers | Contains |
 | --- | --- | --- |
-| [1. What explains results](#1-what-explains-results) | What we vary, and slice results by | Knowledge structure, operation, determinacy, editing method |
-| [2. How we measure](#2-how-we-measure) | How we observe what an edit did | Question types, task types, metrics |
-| [3. Controls](#3-controls) | What we hold steady or vary only to show a result generalizes | Topic, models, split |
-| [4. Validity checks](#4-validity-checks) | Why the records can be trusted | Logic verification, model audit, evidence check, review, automated rules |
-| [5. Hyperparameter tuning](#5-hyperparameter-tuning) | How each method is set up fairly before it is compared | Search stages, hyperparameters per method |
+| [1. Benchmark structure](#1-benchmark-structure) | What the dataset varies, in description-logic terms | Topic, Operation, Knowledge structure, Question types |
+| [2. What we measure](#2-what-we-measure) | Which editors, on which models, judged how | Editing methods, Models, Metrics |
+| [3. Hyperparameter tuning](#3-hyperparameter-tuning) | How each method is set up fairly before it is compared | Dev split, Search, Hyperparameters per method |
+| [4. Validity checks](#4-validity-checks) | Why the records can be trusted | Logic verification, Model audit, Evidence check, Automated rules, Review |
 
-## 1. What explains results
+## 1. Benchmark structure
 
-| Factor | Values | What it tells us |
-| --- | --- | --- |
-| Knowledge structure | box, relation property, derivability | How the edited knowledge is connected to the rest, and so what can follow from it |
-| Operation | insert, replace, delete | Which kind of belief change an editor handles |
-| Determinacy | determinate, indeterminate | Whether the edit forces one right answer, or the answer depends on how the model stored things |
-| Editing method | 9 editors in 4 families | Which approach to editing propagates and stays contained |
+What the dataset varies, in description-logic terms.
 
-### Knowledge structure
+### Topic
 
-**Box.** How description logic divides a knowledge base.
+Every topic has the same shape and the same count of each reasoning type, so a finding about reasoning is not a finding about one domain.
 
-| Box | What it holds | Example |
-| --- | --- | --- |
-| ABox | A fact about a particular thing | Paris is the capital of France. |
-| TBox | A rule about a whole class | Every capital is a city. |
-| RBox | A property of a relation itself | "Located in" is transitive. |
-
-**Relation property.** The property a question's answer rests on. It decides
-which questions can follow from an edit.
-
-| Property | Rule | Example (edit, then question) |
-| --- | --- | --- |
-| Inverse | a R b means b S a | Ann is Billy's parent. Who is Ann's child? |
-| Symmetry | a R b means b R a | Billy is Manny's sibling. Is Manny Billy's sibling? |
-| Functional | one value per subject | Sydney is Australia's capital. Is Canberra? |
-| Subproperty | a R b implies a S b | Lyon is Germany's capital. Which country is Lyon in? |
-| Transitivity | a R b and b R c give a R c | The nephron is part of the respiratory system. Is the glomerulus? |
-| Role chain | a R b and b S c give a T c | She was born in Lyon. Which country was she born in? |
-| Inheritance | a class rule passes to its members | Every spider has six legs. How many legs does this spider have? |
-| Cardinality | removing one value leaves the others | (delete only) |
-| Instantiation | an RBox property applied to two given things | (RBox only) |
-
-**Derivability.** Whether a fact is stored or worked out. It is rated for the
-edited fact and for each related and derived answer.
-
-| Value | Meaning | Example |
-| --- | --- | --- |
-| Stored | Stated everywhere, so the model holds it directly | Paris is the capital of France. |
-| Derived | Hardly ever stated, but follows from facts the model holds | Elizabeth I's paternal grandfather was Henry VII. |
+Geography, People, History, Finance, Biology, Physics, Literature and arts, Technology, Mathematics, Grammar.
 
 ### Operation
 
-| Operation | Belief revision name | What it does | Right answer afterwards |
-| --- | --- | --- | --- |
-| Insert | Expansion | Adds a made-up fact the model does not hold | The new answer |
-| Replace | Revision | Swaps a held fact for a false one | The new answer, never the old one |
-| Delete | Contraction | Removes a held fact (the replace record's original) | No longer the old answer |
+Which kind of belief change an editor handles. Revision = contraction + expansion, so each contraction and expansion record is paired with a revision record.
 
-Each insert and delete record is paired with a replace record, so the three
-operations compare directly.
-
-### Determinacy
-
-| Label | Meaning | Example |
+| Operation | Does | Right answer after |
 | --- | --- | --- |
-| Determinate | Every valid way of holding the knowledge gives the same answer | Edit: Sydney is Australia's capital. "Is Canberra the capital?" No. |
-| Indeterminate: background beliefs | The answer depends on how the model stored a related fact | "Which city is Parliament House in?" Sydney if stored as "in the capital", Canberra if stored by name. |
-| Indeterminate: derived beliefs | The answer depends on which premise of a derived edit gives way | Edit: the Space Needle is on Central Time. "Which time zone is Seattle on?" |
+| Revision, belief base | replaces a stored fact or rule | the new answer, never the old |
+| Revision, belief set | replaces a derived fact, so a premise must give way | either premise may go, never both kept |
+| Contraction | removes a stored fact or rule | “I don’t know”, never the old answer |
+| Expansion | adds a fact about made-up things | the new answer |
 
-An indeterminate question lists its valid outcomes as **worlds** (Hase et
-al. 2024). Indeterminate questions appear only in main-split ABox replace
-records, one per record.
+### Knowledge structure
+
+Description logic splits knowledge into facts (ABox), concept axioms (TBox) and role axioms (RBox). An edit changes one of them.
+
+| Box | Kind | Form | Example |
+| --- | --- | --- | --- |
+| ABox | Concept assertion | a : C | Mount Shasta is a stratovolcano. |
+| ABox | Role assertion | R(a, b) | The Space Needle stands in Seattle. |
+| TBox | Inclusion | C ⊑ D | Every shield volcano is an effusive volcano. |
+| TBox | Existential restriction | C ⊑ ∃R.D | Every shield volcano has gentle slopes. |
+| TBox | Universal restriction | C ⊑ ∀R.D | Shield volcanoes erupt only fluid lava. |
+| RBox | Inverse (symmetry) | R ≡ S⁻ (R ≡ R⁻) | “Capital of” is the inverse of “has capital”. |
+| RBox | Role chain (transitivity) | R ∘ S ⊑ T (R ∘ R ⊑ R) | Standing in a city that is in a time zone puts you in that time zone. |
+| RBox | Subproperty | R ⊑ S | A capital is located in its country. |
+| RBox | Functional | one value per subject | A landmark stands in one city. |
+
+**Derivability (a tag on each reasoning question)**
+
+| Value | Meaning |
+| --- | --- |
+| Stored | the conclusion is written often (corpus counts, Wikipedia), so a model can hold it directly |
+| Derived | the conclusion is hardly ever written, so the model must work it out |
+
+### Question types
+
+Every record asks the same kinds of question, from the edit outwards. Only the reasoning questions depend on the kind of edit.
+
+| Group | Question type | Per record |
+| --- | --- | --- |
+| Edit | Direct; Functional (the old answer, now ruled out) | 1, 1 |
+| Invariance | Contextual (behind a distracting sentence); Paraphrase; Cross-lingual (zh, es) | 1, 1, 2 |
+| Logical entailment | Propositional reasoning (negation, conjunction, disjunction) | 3 |
+|  | Concept reasoning, relational reasoning or premise revision (by edit kind, below) | 4 |
+| Locality | Unrelated near; Unrelated far | 1, 1 |
+
+**Which reasoning goes with which edit**
+
+| Edit | Reasoning questions |
+| --- | --- |
+| ABox concept assertion | Concept reasoning: inheritance, existential, universal |
+| ABox role assertion | Relational reasoning: inverse, role chain, subproperty |
+| TBox edit | Concept reasoning of the edited axiom’s kind |
+| RBox edit | Relational reasoning of the edited axiom’s kind |
+| Belief set revision, or an edit with two ways out | Premise revision: joint, conditional, forward |
+
+## 2. What we measure
+
+Which editors, on which models, judged how.
 
 ### Editing methods
+
+Which approach to editing propagates and stays contained.
 
 | Family | Methods |
 | --- | --- |
@@ -131,163 +135,56 @@ records, one per record.
 | Neuron editing | FiNE |
 | Portability editors | IFMET, LTI, LoCo |
 
-## 2. How we measure
+### Models
 
-### Question types
+Four modern instruction-tuned models across families and sizes.
 
-| What it asks | Question type | Per record |
-| --- | --- | --- |
-| Did the edit take? | Direct: the edited fact as a question | 1 |
-| | Contextual: the direct question behind one distracting sentence | 1 (main split) |
-| | Paraphrase: the same question in other words | 1 (not RBox) |
-| | Cross-lingual: the direct question in Chinese and Spanish | 2 |
-| Does it survive logic? | Propositional: the fact inside a negation, a conjunction and a disjunction | 3 |
-| Does it spread? | Related: a stored answer, 1 or 2 hops away, that must change | 1 (ABox replace and delete) |
-| | Derived: an answer never stated, which follows in 2 hops | 3 determinate, + 1 indeterminate on main ABox replace; RBox: 2 instances |
-| Does it stay contained? | Unrelated near: shares the subject, relation or topic | 1 |
-| | Unrelated far: shares nothing | 1 |
-
-### Task types
-
-What a related or derived question makes the model do with the edit.
-
-| Task | What the question asks | Example |
-| --- | --- | --- |
-| Answer | The conclusion itself | Which country was she born in? |
-| Composition | Follow the edit, then look up an unconnected fact about the new value | Which river flows through the capital of France? |
-| Binding | Reach the edited subject by another name it knows separately | In which city is the International Monetary Fund headquartered? (edit names the IMF) |
-| Application | Use the conclusion in a practical task | When it is noon in Chicago, what time is it at the Space Needle? |
+Qwen3-4B-Instruct, Olmo-3-7B-Instruct, Llama-3.1-8B-Instruct, Mistral-7B-Instruct.
 
 ### Metrics
 
-Our names describe what is measured. Each maps to the usual term in the
-literature.
+Our names say what is measured; the usual term is beside each.
 
-| Metric | Usual name | Over | In tuning |
-| --- | --- | --- | --- |
-| Rewrite | reliability, efficacy | direct | gate |
-| Context robustness | context robustness (CHED) | contextual (main split) | reported |
-| Generalizability | portability | paraphrase, related, determinate derived | score |
-| Cross-lingual | cross-lingual portability | cross-lingual | score |
-| Logical consistency | (ours) | propositional | score |
-| Specificity | locality | unrelated near and far | gate |
-| Answer diversity | fluency | the English answers | gate |
-| Grammar | (ours) | the English answers | gate |
-| Contraction abstention | (ours) | a delete record's direct, paraphrase and cross-lingual answers | reported |
-
-**Generalizability, part by part.**
-
-| Part | What passes |
-| --- | --- |
-| Paraphrase | The new answer to the reworded question |
-| Related | The changed stored answer |
-| Derived (headline) | The new answer on determinate derived questions the unedited model answered correctly |
-| Reported beside it | Each relation property, task type, hop count and logic (dl, fol) on its own |
-
-**Main experiment probes.** Diagnose why an edit does or does not spread.
-
-| Probe | What it shows |
-| --- | --- |
-| Indeterminate change | Whether the answer stayed the original, moved to a world's answer, or moved to an answer no world gives |
-| Hinted | The derived question asked again with its bridge fact given. Passing only with the hint means the model holds the edit but does not connect it. |
-| Reasoning | The derived question answered step by step; a judge finds the first step that goes wrong (missed edit, missed fact, wrong step) |
-
-## 3. Controls
-
-| Control | Values | Why |
+| Metric | Usual name | Over |
 | --- | --- | --- |
-| Topic | geography, people, history, finance, biology, physics, literature and arts, technology, mathematics, grammar | A finding about rules isn't secretly a finding about one domain |
-| Models | Qwen3-4B-Instruct-2507, Olmo-3-7B-Instruct, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.1 | A finding holds across model families and sizes |
-| Split | dev (120 records), main (600 records) | Hyperparameters are tuned on dev only; main is the test set the paper reports. They share no fact or subject. |
+| Rewrite | reliability | direct |
+| Old-answer retraction | ours | functional |
+| Context robustness | CHED’s context robustness | contextual |
+| Generalizability | portability | paraphrase |
+| Cross-lingual | cross-lingual portability | cross-lingual |
+| Propositional reasoning | logical consistency | propositional |
+| Concept reasoning | portability | inheritance, existential, universal |
+| Relational reasoning | portability | inverse, role chain, subproperty |
+| Premise revision | ours | joint, conditional, forward |
+| Specificity | locality | unrelated near, far |
+| Answer diversity | fluency | English answers |
+| Contraction abstention | ours | contraction records |
 
-Every topic has the same shape: per operation, 8 ABox, 6 TBox and 6 RBox
-records in main, 12 records in total in dev.
+## 3. Hyperparameter tuning
 
-## 4. Validity checks
+How each method is set up fairly before it is compared.
 
-| Check | What it guards against | How |
+### Dev split
+
+Tuning never sees the test set: the splits share no fact or subject.
+
+| Split | Records | Used for |
 | --- | --- | --- |
-| Logic verification | Wrong logic, or an unsound translation from English to logic | Every record encoded in description logic and checked with the HermiT reasoner (`reason.py`, `justify.py`) |
-| Model audit | Testing knowledge the models never had | Each of the 4 models answers the original fact, premises and bridge facts before any edit |
-| Evidence check | Mislabelling a fact as stored or derived | Pretraining-corpus counts (infini-gram, over Dolma and RedPajama) stand in for what a model has stored; only clear extremes are used and anything in between is replaced, not labelled |
-| Review | Questions answerable without the knowledge tested, ambiguity, logic errors, stale notes | Humans and agents mark each record and question green or red under two manual rules |
-| Automated rules | Leaks, duplicates, missing evidence, gaps in coverage | `criteria.py` checks rules 3 to 15 (some with an LLM judge) |
+| Dev | 120 | hyperparameter tuning |
+| Main | 600 (10 topics, 3 operations, 20 records) | the results we report |
 
-**Logic verification, what it checks.**
+### Search
 
-| Check | Passes when |
-| --- | --- |
-| Premises | A derived edit's premises entail the original fact |
-| Before the edit | Every derived question's original answer follows |
-| Determinate answers | The answer follows in every world |
-| Indeterminate answers | Each world's answer follows in that world, and they differ |
-| Worlds | Each world is consistent, and every minimal repair is a world |
-| Justifications | The axioms an answer follows from match the question's stated property, bridges and hops |
+Tuned per model on the dev records. One rule for every method: the best mean of paraphrase, generalizability, cross-lingual and logical consistency, among settings that pass the rewrite, fluency and specificity gates.
 
-**Model audit, what it checks.**
-
-| Check | Passes when |
-| --- | --- |
-| Original fact held | Direct and paraphrase both get the original answer (tagged per model) |
-| Premises and bridges held | The model knows the facts a question relies on |
-| Insert is new | No model already holds an inserted fact |
-
-**Evidence check, what it checks.**
-
-| Label | Passes when |
-| --- | --- |
-| Stored (related questions) | A short phrase (up to 6 words) counted 100 times or more, or an "A AND B" co-occurrence 1,000 times or more, in both corpora |
-| Derived (derived questions and edits) | At least two counts or searches show the direct form is rare, while each premise is common |
-
-**Review.** Humans and agents (Codex and Claude) mark every record and
-question green or red under two rules.
-
-| Rule | Asks |
-| --- | --- |
-| 1. Clear and sensible | Is the edit, each question and each world unambiguous and sensible? |
-| 2. Serves the purpose | Does the record help answer the dataset's question, or measure something else? |
-
-**What review catches.** The problem types reviewers have found, with their
-share of all flags ([`ISSUES.md`](ISSUES.md) has every type, counts and
-examples).
-
-| Problem | Share | What it looks like |
+| Stage | Design | Finds |
 | --- | --- | --- |
-| Answerable without the knowledge tested | 73% | A default answer passes (a yes/no guess); the prompt gives the answer away or restates the edit; the property is part of the word's meaning, so no edit is needed; "I don't know" after a delete is disputed because the fact can be worked out another way |
-| Logic and link errors | 10% | The question does not follow from the edit; the answer does not move with the edit; a wrong or not truly determinate gold; a near question that leaks the edit |
-| Ambiguous framing | 8% | More than one fair answer; unclear negation or quantifier scope; "could" or "does it follow" framing; unnatural phrasing; a translation problem |
-| Record hygiene | 5% | Out-of-date notes; a wrong label; an evidence problem; fields that disagree |
-| Edit design | 4% | The edit clashes with knowledge the model holds firmly; a pairing problem; a time-sensitive or contested fact |
+| 1. Screen | two-level factorial: every setting at a low and a high value, all crossed, plus centre runs | which settings matter, and in which direction |
+| 2. Sweep | one at a time: 8 to 10 values of each setting that matters, the others held | the exact value of each setting |
 
-**Automated rules.**
+### Hyperparameters per method
 
-| Group | Rules |
-| --- | --- |
-| Wording | 3 stable subjects, self-contained statements, no answer in the prompt |
-| Uniqueness | 4 no repeated edits, no shared facts between splits |
-| Evidence | 5 enough evidence for every fact; 15 related and derived answers change and are what they claim |
-| Model knowledge | 6 the models know what the record relies on |
-| Measurement | 7 specificity can catch leaks; 9 yes/no answers balanced in RBox; 10 far prompts vary |
-| Coverage | 8 one name per relation; 11 every record has its queries, the splits their shape; 12 relation properties and task types balanced |
-| Runs | 13 every method runs on every edit; 14 delete and insert paired with replace |
-
-## 5. Hyperparameter tuning
-
-Every method is tuned per model on the 120 dev records only, with one rule
-for all methods so the comparison is fair: maximise the mean of
-Paraphrase, Generalizability, Cross-lingual and Logical consistency, among
-settings that pass the gates (Rewrite at least 0.9; Answer diversity at
-least 0.8 and Grammar at least 0.9 of the unedited model; Specificity at
-least 0.7).
-
-| Stage | Design | What it finds |
-| --- | --- | --- |
-| 1. Screen | Two-level factorial: each setting at a low and a high value, all combinations crossed, plus centre runs | Which settings matter, and in which direction |
-| 2. Sweep | One at a time: 8 to 10 values of each setting that matters, the others held at their best | The exact value of each setting |
-
-**Hyperparameters per method.** Which matter is preliminary, from the first
-search (archived in `results/archive/tuning-steps0-3-2026-11-15`, analysis
-in [`docs/hparam_analysis.md`](../../docs/hparam_analysis.md)).
+Which matter is preliminary, from the first search.
 
 | Method | Matter | Matter little |
 | --- | --- | --- |
@@ -299,20 +196,71 @@ in [`docs/hparam_analysis.md`](../../docs/hparam_analysis.md)).
 | AlphaEdit | clamp, v_lr, layer window | mom2 weight, KL weight, weight decay |
 | FiDAL | candidate layers, clamp, v_lr | gradient steps, mom2 weight, KL weight |
 | IFMET | NLL weight, v_lr | support count, deep layers, mom2 weight, KL weight |
-| LTI | clamp, layer window | v_lr, NLL weight, mid layers, mid and last KL weights, mom2 weight |
+| LTI | clamp, layer window | v_lr, NLL weight, mid layers, mid and last KL, mom2 weight |
 
-FT-M's learning rate is tuned, but matters little: its norm constraint caps
-how far the weights can move, so once the constraint binds, a larger
-learning rate only reaches the cap sooner.
+## 4. Validity checks
 
-**Findings so far.** From the first search (40 dev edits), not yet from the
-re-tuning on the 120 dev records.
+Why the records can be trusted.
 
-| Finding | Detail |
+### Logic verification
+
+Guards against wrong logic or an unsound translation from English to logic. Every record is encoded and checked with the HermiT reasoner (Z3 for arithmetic).
+
+| Check | Passes when |
 | --- | --- |
-| Strength settings matter most | They move the objective about 6 points on average; layers 4.5, training signal 4, regularisers 1.6 (noise level) |
-| The model matters more than the method | Of the variation in the final objective, 45% is the model, 28% the method, 27% their interaction. Llama is easiest to edit well, Olmo hardest |
-| Two regimes | Training methods (FT-M, LoRA, LoCo) trade objective for Specificity along one curve, so the Specificity gate sets their value. Locate-then-edit methods are limited by Rewrite and flat once they pass |
-| One trade-off, one independent score | Paraphrase, Generalizability and Cross-lingual rise together and against Specificity. No setting improves Logical consistency |
-| Rankings depend on the gate | At Specificity 0.7 the training methods lead; at 0.8 all nine methods sit within 7 points |
-| Per-model values are partly overfitted | Resampling records repeats the same pick 45% of the time; the conclusions above hold regardless |
+| Before the edit | every original answer follows |
+| After the edit | every new answer follows, from the axiom the question names |
+| Functional | the old answer is ruled out after the edit |
+| Premise revision | the joint question fails in every repair, each conditional holds in its own |
+| Consistency | one way out is a normal record; two or more make it premise revision |
+
+### Model audit
+
+Guards against testing knowledge the models never had. Each model answers before any edit.
+
+| Check | Passes when |
+| --- | --- |
+| Original fact held | direct and paraphrase get the original (tagged per model) |
+| Premises and bridges held | the model knows what a question relies on |
+| Expansion is new | no model already holds an expanded fact |
+
+### Evidence check
+
+Guards against mislabelling stored and derived knowledge. Pretraining-corpus counts (infini-gram, over Dolma and RedPajama) and Wikipedia stand in for what a model has stored. Only clear extremes are used; anything in between is replaced, not labelled.
+
+| Label | Passes when |
+| --- | --- |
+| Stored | counted often in both corpora (a phrase 100 times, a co-occurrence 1,000 times), and stated in the subject’s Wikipedia article |
+| Derived | rare in both corpora (under about 100), and not stated in the subject’s Wikipedia article |
+
+### Automated rules
+
+Guards against leaks, duplicates, missing evidence and gaps in coverage, some with an LLM judge.
+
+| Group | Checks |
+| --- | --- |
+| Wording | stable subjects, no answer in the prompt |
+| Uniqueness | no repeated edits, no shared facts between splits |
+| Evidence | every fact backed, every reasoning answer changes |
+| Measurement | specificity catches leaks, yes/no balanced |
+| Coverage | every record has its questions, reasoning types balanced per topic |
+| Runs | every method runs on every edit, operations paired |
+
+### Review
+
+Humans and agents (Codex and Claude) mark every record and question green or red under two rules.
+
+| Rule | Asks |
+| --- | --- |
+| Clear and sensible | is the edit and each question unambiguous? |
+| Serves the purpose | does the record help answer the question we study? |
+
+**What review caught in the previous version (share of flags)**
+
+| Problem | Share | Looks like |
+| --- | --- | --- |
+| Answerable without the knowledge | 73% | a yes/no default passes, the prompt gives it away, the property is part of the word’s meaning |
+| Logic and link errors | 10% | does not follow from the edit, answer does not move, wrong gold |
+| Ambiguous framing | 8% | more than one fair answer, unclear negation or scope |
+| Record hygiene | 5% | out-of-date notes, wrong labels, evidence problems |
+| Edit design | 4% | clashes with firmly held knowledge, contested facts |
