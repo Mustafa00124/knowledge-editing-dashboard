@@ -80,7 +80,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `located_in` | a is located in b | associative | `transitive`, `asymmetric`, `inverse:contains`, `cardinality:many` | Lyon is in France. |
 | `borders` | a borders b | associative | `symmetric`, `cardinality:many` | France borders Spain. |
 | `has_capital` | a's capital is b | associative | `functional`, `inverse:capital_of` | France's capital is Paris. |
-| `capital_of` | a is the capital of b | associative | `functional`, `inverse:has_capital`, `subproperty:located_in`, `chain:located_in->located_in` | Paris is the capital of France. |
+| `capital_of` | a is the capital of b | associative | `functional`, `inverse:has_capital`, `subproperty:located_in`, `chain:located_in->located_in`, `chain:has_currency->has_currency`, `chain:drives_on->drives_on` | Paris is the capital of France. |
 | `on_river` | city a lies on river b | associative | `inverse:flows_through`, `chain:drains_into->in_drainage_basin_of`, `subproperty:in_drainage_basin_of`, `cardinality:many` | Baghdad lies on the Tigris. |
 | `in_time_zone` | place a observes time zone b | associative | `functional` | The Golden Gate Bridge is in the Pacific Time Zone. |
 | `formed_by` | landform a was formed (carved, raised, laid down) by process or agent b | causal | `causal`, `asymmetric`, `inverse:formed`, `cardinality:many` | The Himalayas were formed by the collision of the Indian and Eurasian plates. |
@@ -96,7 +96,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `upstream_of` | place a lies upstream of place b on the same river | associative | `transitive`, `asymmetric` | Basel lies upstream of Cologne on the Rhine. |
 | `twinned_with` | town a is twinned with town b | associative | `symmetric`, `cardinality:many` | Paris is twinned with Rome. |
 | `has_official_language` | country a has official language b | associative | `cardinality:many` | Switzerland has official language French. |
-| `largest_city_of` | a is the largest city of b | associative | `functional`, `inverse:has_largest_city`, `subproperty:located_in`, `chain:located_in->located_in` | Sydney is the largest city of Australia. |
+| `largest_city_of` | a is the largest city of b | associative | `functional`, `inverse:has_largest_city`, `subproperty:located_in`, `chain:located_in->located_in`, `chain:has_currency->has_currency`, `chain:drives_on->drives_on` | Sydney is the largest city of Australia. |
 | `lantern_paired_with` | port city a is lantern-paired with port city b (fictional) | associative | `cardinality:many` | Lisbon is lantern-paired with Valparaíso. |
 | `corridor_linked_to` | city a is corridor-linked to city b (fictional) | associative | `cardinality:many` | Trieste is corridor-linked to Ljubljana. |
 | `patron_city_of` | city a is the patron city of town b (fictional) | associative | `cardinality:many` | Lyon is the patron city of Annecy. |
@@ -113,6 +113,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `has_slope` | volcano or mountain a has slopes of kind b (gentle, steep) | associative | `functional` | Mauna Loa has gentle slopes. |
 | `erupts` | volcano a erupts lava of kind b (fluid, low-viscosity; or viscous) | associative | `cardinality:many` | Mauna Loa erupts fluid basaltic lava. |
 | `has_cross_section` | valley or inlet a has a cross-section of shape b (U-shaped, V-shaped) | associative | `functional` | The Sognefjord has a U-shaped cross-section. |
+| `has_vegetation` | place a has natural vegetation of kind b | associative | `cardinality:many` | The Atacama has sparse, drought-tolerant vegetation. |
 | `opens_into` | coastal inlet a (a fjord, a ria) opens into sea or ocean b | associative | `functional` | The Sognefjord opens into the North Sea. |
 | `formed_in` | landform a is formed in rock b | associative | `cardinality:many` | The karst around Guilin is formed in limestone. |
 | `has_political_status` | place a has political status b (a US state, a US territory, ...) | associative | `functional` | Guam is a territory of the United States. |

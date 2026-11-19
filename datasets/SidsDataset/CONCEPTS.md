@@ -35,6 +35,9 @@ questions are built from these axioms is in `TEMPLATES.md`.
   ("Moonwalker ⊑ ∃walked_on.Moon" is the definition of a moonwalker and makes
   the question restate the edit), and a class's ∃ and ∀ axioms must say
   different things.
+- **Two axioms of one kind for CA classes.** A concept-assertion record asks one
+  extra question, so each CA class carries a second existential (or universal);
+  the extra question uses it, never the same axiom twice.
 - **Usage column.** Each row says which edit kinds the class may serve:
   `CA` (ABox concept assertion: needs a distinguishing parent and distinct,
   consequence-stating ∃ and ∀) and `TBox` (TBox edits).
@@ -43,10 +46,12 @@ questions are built from these axioms is in `TEMPLATES.md`.
 
 | Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ShieldVolcano` | ⊑ `EffusiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{gentle} | ⊑ ∀`erupts`.`LowViscosityLava` | `Stratovolcano` | CA, TBox | Mauna Loa |
-| `Stratovolcano` | ⊑ `ExplosiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{steep} | ⊑ ∀`erupts`.`ViscousLava` | `ShieldVolcano` | CA, TBox | Mount Fuji |
-| `MonsoonClimatePlace` | ⊑ `TropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{summer} | ⊑ ∀`dry_season_in`.{winter} | `DesertClimatePlace` | CA, TBox | Pune |
-| `DesertClimatePlace` | ⊑ `AridClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{hot days and cold nights} | ⊑ ∀`dry_season_in`.{all year} | `MonsoonClimatePlace` | CA, TBox | Cairo |
+| `ShieldVolcano` | ⊑ `EffusiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{gentle}; ⊑ ∃`built_from`.`LavaFlow` (built mainly of lava flows) | ⊑ ∀`erupts`.`LowViscosityLava` | `Stratovolcano` | CA, TBox | Mauna Loa |
+| `Stratovolcano` | ⊑ `ExplosiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{steep}; ⊑ ∃`built_from`.`VolcanicAsh` (layers of ash between lava) | ⊑ ∀`erupts`.`ViscousLava` | `ShieldVolcano` | CA, TBox | Mount Fuji |
+| `MonsoonClimatePlace` | ⊑ `TropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{June to September}; ⊑ ∃`has_temperature_pattern`.{warm all year} | ⊑ ∀`dry_season_in`.{December to March} | `DesertClimatePlace` | CA, TBox | Thiruvananthapuram |
+| `DesertClimatePlace` | ⊑ `AridClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{hot days and cold nights}; ⊑ ∃`has_vegetation`.{sparse, drought-tolerant plants} | ⊑ ∀`dry_season_in`.{all year} | `MonsoonClimatePlace` | CA, TBox | Cairo |
+| `MediterraneanClimatePlace` | ⊑ `SubtropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{winter}; ⊑ ∃`has_temperature_pattern`.{hot dry summers} | ⊑ ∀`dry_season_in`.{summer} | `OceanicClimatePlace` | CA, TBox | Perth |
+| `OceanicClimatePlace` | ⊑ `TemperateClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{mild winters and cool summers}; ⊑ ∃`has_vegetation`.{temperate broadleaf forest} | ⊑ ∀`dry_season_in`.{none: rain in every season} | `MediterraneanClimatePlace` | CA, TBox | Wellington |
 | `Fjord` | ⊑ `GlacialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`Glacier` | ⊑ ∀`has_cross_section`.{U-shaped} | `Ria` | TBox | Sognefjord |
 | `Ria` | ⊑ `FluvialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`River` | ⊑ ∀`has_cross_section`.{V-shaped} | `Fjord` | TBox | Ría de Vigo |
 | `KarstCave` | ⊑ `KarstLandform` ⊑ `Cave` | ⊑ ∃`formed_by`.`Dissolution` | ⊑ ∀`formed_in`.`SolubleRock` | `LavaTube` | TBox | Mammoth Cave |
@@ -56,7 +61,7 @@ questions are built from these axioms is in `TEMPLATES.md`.
 | `LandlockedCountry` | ⊑ `Country` | ⊑ ∃`borders`.`Country` | ⊑ ∀`borders`.¬`SeaOrOcean` | `CoastalCountry` | TBox | Paraguay |
 | `Enclave` | ⊑ `Territory` | ⊑ ∃`enclave_within`.`State` | ⊑ ∀`borders`.{the state it lies within} | `Exclave` | TBox | Lesotho |
 
-Only the volcano and climate pairs meet every CA requirement; the others lack
+The volcano, monsoon/desert and Mediterranean/oceanic pairs meet every CA requirement, each class with two existentials so a record's extra question never repeats an axiom; the others lack
 a distinguishing parent or have an existential that restates their parent
 (a karst landform is by definition formed by dissolution), so they serve TBox
 edits only. `ArcticCirclePlace` was dropped: its existential and universal

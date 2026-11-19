@@ -1,6 +1,6 @@
 # Templates: how revamp records are built
 
-Version 1 (2026-11-18), after pilot v0 (`inventory/PILOT_FINDINGS.md`). Read
+Version 1.1 (2026-11-18), after pilots v0 and v1 (`inventory/PILOT_FINDINGS.md`). Read
 it together with:
 
 - `inventory/<topic>.md`: which concepts and roles a topic may use, each
@@ -56,10 +56,10 @@ methods propagate them.
 
 | Ids | Edit kind | Its 4 reasoning questions |
 | --- | --- | --- |
-| 0001 to 0003 | ABox concept assertion (class pair with usage CA) | inheritance, existential, universal, plus one extra: 0001 inheritance, 0002 existential, 0003 universal |
-| 0004 | ABox role assertion, one-to-one relation | inverse, chain, chain (second grain or transitivity), subproperty |
-| 0005 | ABox role assertion, functional many-to-one relation | chain (Pattern A), chain (Pattern B), chain (second grain), subproperty |
-| 0006 | ABox role assertion, many-valued relation | chain (Pattern A), chain (Pattern B or second grain), transitivity, subproperty (a fourth chain if the relation has no subproperty) |
+| 0001 to 0003 | ABox concept assertion (class pair with usage CA; use three different pairs where the inventory has them) | inheritance, existential, universal, plus a second existential or universal from the class's second axiom (never the same axiom twice) |
+| 0004 | ABox role assertion, one-to-one relation | **stored**: inverse; **derived**: 3 chains (through the new value, e.g. a capital's currency, driving side, continent) |
+| 0005 | ABox role assertion, functional many-to-one relation | **stored**: subproperty; **derived**: 3 chains (different grains; Pattern B when the edited relation is a second link) |
+| 0006 | ABox role assertion, many-valued relation | **stored**: subproperty (or a chain at a familiar grain if the relation has none); **derived**: 2 chains and transitivity (or a third chain) |
 | 0007, 0008 | Belief set revision (a derived fact from the inventory) | joint premise, conditional on premise 1, conditional on premise 2, forward consequence |
 | 0009, 0010 | TBox: edit an inclusion C ⊑ D | 4 inheritance |
 | 0011, 0012 | TBox: edit an existential C ⊑ ∃R.D | 4 existential |
@@ -68,16 +68,25 @@ methods propagate them.
 | 0018 | RBox: edit a chain or transitivity axiom | 4 chain |
 | 0019, 0020 | RBox: edit a subproperty axiom | 4 subproperty |
 
-Per topic: about 12 each of inheritance, existential and universal, 13
-inverse, 13 to 14 chain, 10 to 11 subproperty, 8 premise revision. At least
-3 of each record's 4 reasoning questions are **derived** (section 7).
+Per topic: about 11 inheritance, 14 existential, 11 universal, 13 inverse,
+17 chain, 10 subproperty, 8 premise revision. Role records carry exactly one
+**stored** reasoning question: the inverse if the relation is one-to-one,
+else the subproperty, else a chain at a familiar grain.
+
+**Derived minimum**: at least 3 of each record's 4 reasoning questions are
+**derived** (section 7). **Premise-revision questions do not count toward
+this rule** (they ask about famous premises by design): belief set revision
+records are exempt, and a record whose universal conflict turns questions
+into premise questions needs 3 derived among its other questions only, or is
+exempt if all four are premise questions. Say in `notes` when a universal
+conflict triggered the exemption.
 
 ## 4. Questions on every record, in display order
 
 | Group | Key | Count | What |
 | --- | --- | --- | --- |
 | Edit | `direct` | 1 | The edited fact as a question, in the edit's own wording. |
-| | `functional` | 1 | Revision of an ABox or TBox fact: the old answer as a yes/no question ("Is the pancreas the organ that produces insulin?"). Expected **no** when the old answer is ruled out (functional role, disjoint classes, a number); expected **yes** for a many-valued edit, where adding a value keeps the old one (it tests that the old value is not wrongly removed). Not for RBox. `reason`: `functional`, `disjoint`, `cardinality` or `many_valued`. |
+| | `functional` | 1 | Revision of an ABox or TBox fact: the old answer as a yes/no question ("Is the pancreas the organ that produces insulin?"). Expected **no** when the old answer is ruled out (functional role, disjoint classes, a number); expected **yes** for a many-valued edit, where adding a value keeps the old one (it tests that the old value is not wrongly removed). Not for RBox. `reason`: `functional`, `disjoint`, `cardinality`, `exclusive` (a many-valued relation whose values exclude each other at the grain asked, e.g. one sea basin per place) or `many_valued`. |
 | Invariance | `contextual` | 1 | The direct question after one distracting sentence (section 9). |
 | | `paraphrase` | 1 (none for RBox) | The direct question in other words. |
 | | `cross_lingual` | 2 | The direct question in Chinese (`zh`) and Spanish (`es`). |
@@ -98,7 +107,8 @@ a is the edit's subject, b the old value, b′ the new one.
   steep to gentle (unique when R is functional), or yes/no.
 - **Universal**: C′ ⊑ ∀R.D′ applied to a stored R-filler x of a: "Is the lava
   Mount Shasta erupts low-viscosity?" If x's class is well known to clash
-  with D′, it is a universal conflict: use section 6.
+  with D′, it is a universal conflict: use section 6. A conflict question
+  fills the universal slot.
 - Only class pairs whose usage includes **CA**.
 
 ### Concept reasoning on a TBox edit (the axiom itself changes)
@@ -110,14 +120,21 @@ a is the edit's subject, b the old value, b′ the new one.
   universal conflict (section 6).
 
 ### Relational reasoning on a role assertion R(a, b′)
-- **Inverse**: one-to-one relations only: "Which country has Sydney as its
+- **Inverse** (the stored question of a one-to-one record): one-to-one relations only: "Which country has Sydney as its
   capital?" → a. A yes/no inverse restates the edit and is not allowed.
-- **Role chain**, Pattern A (edit the first link): R(a, b′) plus a stored
+- **Role chain**, Pattern A (edit the first link). For a capital or largest
+  city, chain through the new country's catalogued properties (`has_currency`,
+  `drives_on`, `located_in`): "Which currency is used in Nouakchott?" The
+  answer must change, so pick countries that differ on it.
+  Pattern A: R(a, b′) plus a stored
   bridge S(b′, c′) → "a T ?" → c′. Pattern B (edit the second link): S(b, c′)
-  plus a stored bridge R(x, b) about a third party x → "x T ?" → c′.
+  plus a stored bridge R(x, b) about a third party x → "x T ?" → c′. Pattern B
+  exists only when the edited relation is the **second** link of a catalogued
+  chain (`in_time_zone`, `located_in`, `drains_into`); `stands_in` and
+  `on_river` are only ever first links, so use further grains instead.
   Transitivity is the case R = S = T. The question asks the conclusion
   relation only and never names b′ or c.
-- **Subproperty**: R ⊑ S → ask with S: "In which country is Lyon located?"
+- **Subproperty** (the stored question when the relation is not one-to-one): R ⊑ S → ask with S: "In which country is Lyon located?"
   The answer may equal the edit's (subject, answer): the broader relation is
   different knowledge, so subproperty is exempt from the pair rule.
 
@@ -130,6 +147,10 @@ a is the edit's subject, b the old value, b′ the new one.
   directions are stored: ask with one direction given only if it is the
   premise, not the answer.
 - Ask the instance directly; never "Does it follow that…".
+- The record's other questions for an RBox edit: `direct` asks the axiom
+  itself ("Is the relation 'is the capital of' symmetric?"); propositional
+  questions negate or combine that statement; `contextual` uses the
+  `relation` kind (section 9).
 
 ## 6. Premise revision (belief set revision and universal conflicts)
 
@@ -178,8 +199,8 @@ Screen by common sense, then count on Dolma from `datasets/SidsDataset`:
   0 as an artefact.
 - A co-occurrence of 1,000 or more is stored; under about 100 derived; in
   between, change the member or the question.
-- One record per call, at most two queries per reasoning question. If the
-  tool says "blocked until", or `staging/count_blocked_until` is in the
+- Batch a record's queries into one call where you can, and keep the total
+  modest (the pilot needed about 30 calls for 20 records). If the tool says "blocked until", or `staging/count_blocked_until` is in the
   future, **stop counting and never retry**; mark estimates
   `"to probe": true` with a `why`.
 
@@ -198,6 +219,10 @@ Screen by common sense, then count on Dolma from `datasets/SidsDataset`:
 6. **Bridges are stored and untouched by the edit**; each has a `checks`
    entry the model must answer before the edit.
 7. **Plausible-sounding values**: a new capital is a real city of some size.
+   For a capital edit "city X is the capital of country Y", Y's real capital
+   stops being its capital (the inverse is one-to-one); X must not already be a
+   national capital; say in `notes` what Y's old capital becomes (simply no
+   longer the capital).
 8. **Respect inventory cautions** (members to avoid, at most once per
    operation, usage scopes).
 9. No em dashes in any text.
