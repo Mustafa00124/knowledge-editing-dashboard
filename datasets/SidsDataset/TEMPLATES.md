@@ -247,6 +247,15 @@ Screen by common sense, then count on Dolma from `datasets/SidsDataset`:
   0 as an artefact.
 - A co-occurrence of 1,000 or more is stored; under about 100 derived; in
   between, change the member or the question.
+- **Wikipedia** backs the counts (it is in every training corpus): a stored
+  fact gets a `wikipedia` source quoting the sentence of the subject's
+  article that states it (verified by `check_quotes.py`); a derived
+  conclusion gets a `wikipedia` source with a `note` confirming the subject's
+  article does not state it. Stated there ⇒ likely stored; not stated ⇒
+  likely derived. A disagreement with the counts is resolved by changing the
+  member or the question, not the label.
+- In `evidence`, quote only the **conclusion** of a fact, never its bridge
+  (a member-to-class co-occurrence says nothing about the conclusion).
 - For very general targets (continents, hemispheres, "Europe", "Asia"),
   co-occurrence is meaningless: every place co-occurs with its continent
   thousands of times. Count the exact sentence instead ("Lome is in Africa",
