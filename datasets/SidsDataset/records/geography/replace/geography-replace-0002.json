@@ -96,25 +96,6 @@
         ]
       },
       {
-        "prompt": "What kind of slopes does Mount Hood have?",
-        "original_answer": "Steep",
-        "new_answer": "Gentle",
-        "inference": "conceptual",
-        "derivation": "existential",
-        "axiom": "ShieldVolcano ⊑ ∃has_slope.{gentle}",
-        "hops": 1,
-        "bridge": [],
-        "bridge_in_prompt": false,
-        "fact": "Mount Hood has steep slopes.",
-        "derivability": "very_unlikely",
-        "determinacy": "determinate",
-        "chain": [
-          "Mount Hood is a shield volcano. (edit)",
-          "Every shield volcano has gentle slopes.",
-          "So Mount Hood has gentle slopes."
-        ]
-      },
-      {
         "prompt": "Does Mount Hood have gentle slopes?",
         "original_answer": "no",
         "new_answer": "yes",
@@ -131,6 +112,25 @@
           "Mount Hood is a shield volcano. (edit)",
           "Every shield volcano has gentle slopes.",
           "So Mount Hood has gentle slopes."
+        ]
+      },
+      {
+        "prompt": "Is Mount Hood built mainly from lava flows?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "axiom": "ShieldVolcano ⊑ ∃built_from.LavaFlow",
+        "hops": 1,
+        "bridge": [],
+        "bridge_in_prompt": false,
+        "fact": "Mount Hood is not built mainly from lava flows.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Mount Hood is a shield volcano. (edit)",
+          "Every shield volcano is built mainly from lava flows.",
+          "So Mount Hood is built mainly from lava flows."
         ]
       },
       {
@@ -205,22 +205,17 @@
         }
       ]
     },
-    "Mount Hood has steep slopes.": {
-      "claim": "stored",
-      "why": "136 is above the 100 line (in between); kept because the other three derived questions are clean, flagged.",
+    "Mount Hood does not have gentle slopes.": {
+      "claim": "derived",
+      "why": "Negative; Hood and gentle slopes co-occur rarely (22).",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Mount Hood AND steep slopes",
-          "count": 136
+          "query": "Mount Hood AND gentle slopes",
+          "count": 22
         }
       ]
-    },
-    "Mount Hood does not have gentle slopes.": {
-      "claim": "derived",
-      "why": "Negative; Hood and gentle slopes co-occur rarely (22, inventory).",
-      "to probe": true
     },
     "Mount Hood erupts dacite lava and dacite lava is viscous.": {
       "claim": "derived",
@@ -233,8 +228,20 @@
           "count": 73
         }
       ]
+    },
+    "Mount Hood is not built mainly from lava flows.": {
+      "claim": "derived",
+      "why": "Negative; the 'built mainly of lava' form is never written for Hood (0). The broader Hood and lava flows count (417) is not this claim.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mount Hood AND built mainly of lava",
+          "count": 0
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Volcano pair. The universal slot is a universal conflict (lava type is always stored), so it is asked as a joint premise question tagged conflict=universal; the layout asks for a plain universal. The two existential questions are the same axiom (only one existential exists for ShieldVolcano)."
+  "notes": "Volcano pair. Layout v1.1: inheritance (effusive), existential (gentle slopes, ShieldVolcano first existential), extra from the class's second existential (built_from LavaFlow), and the universal slot as a universal conflict. Universal conflict: lava type is always stored for Hood, so the universal ShieldVolcano ⊑ ∀erupts.LowViscosityLava is asked as a joint premise question tagged conflict=universal. The record has 3 non-premise reasoning questions, all derived, and the conflict question is a premise question, so the derived minimum holds through the premise exemption. The earlier open steep-slopes question (136 co-occurrences, in between) was dropped."
 }

@@ -96,27 +96,6 @@
         ]
       },
       {
-        "prompt": "Is Thiruvananthapuram in a tropical climate zone?",
-        "original_answer": "yes",
-        "new_answer": "no",
-        "inference": "conceptual",
-        "derivation": "inheritance",
-        "axiom": "MonsoonClimatePlace ⊑ TropicalClimatePlace (the old distinguishing parent, lost by the edit)",
-        "hops": 1,
-        "bridge": [],
-        "bridge_in_prompt": false,
-        "fact": "Thiruvananthapuram is in a tropical climate zone.",
-        "derivability": "very_unlikely",
-        "determinacy": "determinate",
-        "chain": [
-          "Thiruvananthapuram has a desert climate. (edit)",
-          "A desert climate place is not a tropical climate place.",
-          "So Thiruvananthapuram is not in a tropical climate zone."
-        ],
-        "to probe": true,
-        "why": "tropical for a mid-size Kerala city is probably written often; not counted"
-      },
-      {
         "prompt": "Does Thiruvananthapuram have hot days and cold nights?",
         "original_answer": "no",
         "new_answer": "yes",
@@ -152,6 +131,25 @@
           "Thiruvananthapuram has a desert climate. (edit)",
           "Whatever dry season a desert climate place has lasts all year.",
           "So Thiruvananthapuram has its dry season all year round."
+        ]
+      },
+      {
+        "prompt": "Does Thiruvananthapuram have sparse, drought-tolerant vegetation?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "axiom": "DesertClimatePlace ⊑ ∃has_vegetation.{sparse, drought-tolerant plants}",
+        "hops": 1,
+        "bridge": [],
+        "bridge_in_prompt": false,
+        "fact": "Thiruvananthapuram does not have sparse, drought-tolerant vegetation.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Thiruvananthapuram has a desert climate. (edit)",
+          "Every desert climate place has sparse, drought-tolerant vegetation.",
+          "So Thiruvananthapuram has sparse, drought-tolerant vegetation."
         ]
       }
     ],
@@ -193,11 +191,6 @@
         }
       ]
     },
-    "Thiruvananthapuram is in a tropical climate zone.": {
-      "claim": "stored",
-      "why": "Probably stored; kept as the second inheritance question and flagged.",
-      "to probe": true
-    },
     "Thiruvananthapuram does not have hot days and cold nights.": {
       "claim": "derived",
       "why": "Negative; the monsoon temperature pattern is not written for mid-size cities.",
@@ -221,8 +214,20 @@
           "count": 55
         }
       ]
+    },
+    "Thiruvananthapuram does not have sparse, drought-tolerant vegetation.": {
+      "claim": "derived",
+      "why": "Negative; the desert vegetation pattern is never written for a Kerala city (1).",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Thiruvananthapuram AND drought-tolerant",
+          "count": 1
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Concept assertion, volcano-free climate pair. Layout: 2 inheritance (arid, tropical), existential, universal. The tropical inheritance question is probably stored (flagged). Context says 'monsoon' (old answer) and names no new answer."
+  "notes": "Concept assertion, pair MonsoonClimatePlace to DesertClimatePlace (the monsoon/desert pair; 0002 uses the volcano pair, 0003 the Mediterranean/oceanic pair). Layout v1.1: inheritance (arid, the distinguishing parent), existential (hot days and cold nights), universal (dry season all year), plus the second existential (has_vegetation) as the extra. The earlier second inheritance question (tropical, probably stored) was dropped. Context says 'monsoon' (old answer) and names no new answer."
 }
