@@ -11,6 +11,7 @@ import InContext from './pages/InContext.jsx'
 import Investigations from './pages/Investigations.jsx'
 import SweepInvestigation from './pages/SweepInvestigation.jsx'
 import Datasets from './pages/Datasets.jsx'
+import Blueprint from './pages/Blueprint.jsx'
 import Models from './pages/Models.jsx'
 import Methods from './pages/Methods.jsx'
 import Downloads from './pages/Downloads.jsx'
@@ -38,6 +39,7 @@ const linkClass = ({ isActive }) => (isActive ? 'active' : '')
 // accent unshifted - it's the "base" the other pages rotate away from.
 const PAGE_ACCENT_CLASS = {
   '/datasets': 'accent-datasets',
+  '/blueprint': 'accent-datasets',
   '/models': 'accent-models',
   '/methods': 'accent-methods',
   '/experiments': 'accent-experiments',
@@ -57,6 +59,7 @@ export default function App() {
         <NavLink to="/" end className="brand brand-link">Knowledge-Editing Dashboard</NavLink>
         <div className="navlinks">
           <NavLink to="/datasets" className={linkClass}>Datasets</NavLink>
+          <NavLink to="/blueprint" className={linkClass}>Blueprint</NavLink>
           <NavLink to="/models" className={linkClass}>Models</NavLink>
           <NavLink to="/methods" className={linkClass}>Methods</NavLink>
           <NavLink to="/model-audit" className={linkClass}>Model audit</NavLink>
@@ -70,6 +73,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/datasets" element={<Datasets />} />
+          <Route path="/blueprint" element={<Blueprint />} />
           <Route path="/models" element={<Models />} />
           <Route path="/methods" element={<Methods />} />
           <Route path="/experiments" element={<Experiments />} />

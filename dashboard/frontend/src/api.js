@@ -177,6 +177,8 @@ export const api = {
   sidsDatasetAuditDetail: (record, model) =>
     req(`/sids-dataset/audit-detail?record=${encodeURIComponent(record)}&model=${encodeURIComponent(model)}`),
   sidsDatasetFormalStatus: () => req('/sids-dataset/formal-status'),
+  blueprint: () => req('/blueprint'),
+  blueprintDoc: (id) => req(`/blueprint/doc?id=${encodeURIComponent(id)}`),
   sidsDatasetCriteria: () => req('/sids-dataset/criteria'),
   // Review marks (CRITERIA.md manual rules): rules with their guidance,
   // reviewers in dot order (can_mark_as: who this token may mark as) and every

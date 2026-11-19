@@ -1327,6 +1327,23 @@ def _sids_criteria():
     return module
 
 
+@app.get("/api/blueprint")
+def get_blueprint():
+    """The Sid's Dataset build documents, by section (read-only allowlist)."""
+    import blueprint_reader
+    return blueprint_reader.listing()
+
+
+@app.get("/api/blueprint/doc")
+def get_blueprint_doc(id: str):
+    """One build document's markdown, by id from /api/blueprint."""
+    import blueprint_reader
+    doc = blueprint_reader.read_doc(id)
+    if doc is None:
+        raise HTTPException(404, f"no blueprint document {id!r}")
+    return doc
+
+
 @app.get("/api/sids-dataset/criteria")
 def get_sids_dataset_criteria():
     """The CRITERIA.md checklist (datasets/SidsDataset/criteria.py), run now:
