@@ -26,6 +26,16 @@ What it builds (schema: owl/README.md):
   worlds      premise revision: one per repair, the premise that gives way
   functional  the functional question's claim
 
+Contraction (delete) records are drafted from the paired revision encoding
+(draft_contraction below): the original stays, the edit is dropped, the stored
+original-world conclusions the revision overrode (`gives_up`) go, a premise
+world adds nothing (giving a premise up does not assert its negation), and the
+`fol` edit is emptied. The bridges are copied as they are, so a contraction
+record whose questions run through the OLD value's bridges (a chain through the
+old country) needs those bridges added by hand; the draft says so in `todo`.
+Records whose questions are the revision's own (TBox members, RBox instances)
+come out complete.
+
 Anything it cannot translate is left out and listed in the file's `todo`
 (encode_check.py and reason.py report a non-empty todo as a problem); finish
 those by hand following owl/README.md and delete the entry. It refuses to
@@ -835,6 +845,37 @@ class Encoder:
         return out
 
 
+def draft_contraction(rid):
+    """Draft a contraction encoding from the paired revision encoding (see the
+    module docstring)."""
+    rec = D.load_record(rid)
+    if rec['edit_operation'] != 'delete' or not rec.get('paired_with'):
+        raise SystemExit(f'{rid}: not a contraction record with paired_with')
+    f = json.loads((D.FORMAL_DIR / f'{rec["paired_with"]}.json').read_text())
+    out = {'id': rid, 'notes': 'Drafted by owl/encode_record.py from ' + rec['paired_with'] + ' (contraction): the original goes, nothing is added, every answer is checked not entailed afterwards.'}
+    gone = set(f.get('gives_up') or [])
+    for k, v in f.items():
+        if k in ('id', 'notes', 'gives_up'):
+            continue
+        out[k] = v
+    out['edit'] = []
+    out['background'] = {k: v for k, v in (f.get('background') or {}).items() if k not in gone}
+    out['firm'] = [k for k in f.get('firm') or [] if k not in gone]
+    out['premises'] = f.get('premises')
+    if out['premises'] is None:
+        out.pop('premises')
+    if f.get('worlds'):
+        out['worlds'] = {w: {k: v for k, v in spec.items() if k != 'adds'} for w, spec in f['worlds'].items()}
+    if 'fol' in f:
+        out['fol'] = dict(f['fol'], edit=[])
+    todo = ['check that each derived item\'s bridges are the OLD value\'s (the revision encoding holds the new value\'s) and that every stored original-world conclusion follows from the original and the bridges']
+    bridges = {b for d in rec['queries']['derived'] for b in d.get('bridge') or []}
+    refs = set(out.get('bridge_refs', {}).values()) if not any(isinstance(v, list) for v in out.get('bridge_refs', {}).values()) else set()
+    if bridges and not bridges <= refs and rec['box'] == 'abox':
+        out['todo'] = todo
+    return out
+
+
 def main(argv):
     force = '--force' in argv
     to_stdout = '--stdout' in argv
@@ -843,8 +884,11 @@ def main(argv):
         print(__doc__)
         return 2
     for rid in ids:
-        enc = Encoder(rid)
-        out = enc.build()
+        if D.load_record(rid)['edit_operation'] == 'delete':
+            out = draft_contraction(rid)
+        else:
+            enc = Encoder(rid)
+            out = enc.build()
         path = D.FORMAL_DIR / f'{rid}.json'
         text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
         if to_stdout:

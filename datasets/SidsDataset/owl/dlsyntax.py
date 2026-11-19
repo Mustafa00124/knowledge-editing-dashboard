@@ -521,6 +521,12 @@ def check_formal(formal, rec, relations=None):
         # no worlds: the encoding has one per repair (a premise giving way)
         if len(fw) < 2:
             probs.append('a premise-revision record needs at least two worlds (one per repair)')
+    elif (rec.get('edit_operation') == 'delete' and 'worlds' in rec and rec['worlds'] is None
+          and not rec_worlds and len(fw) >= 2 and all((w or {}).get('gives_up') for w in fw.values())):
+        # revamp contraction through redundant catalogue routes (a chain that
+        # subproperty + transitivity also give): the record names no worlds,
+        # the encoding has one per repair (the route that gives way).
+        pass
     elif set(fw) != set(rec_worlds):
         probs.append(f'world ids {sorted(fw)} differ from the record\'s {rec_worlds}')
     for w, spec in fw.items():

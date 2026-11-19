@@ -480,11 +480,15 @@ class Record:
         props_hold = all(self.table_has(table, a) for a in fq['ask'] if D.is_property_axiom(D.parse_axiom(a)))
         if props_hold and all(res['probes'][keymap[repr(p)]] for p in probes):
             return 'yes', 'every claim follows'
-        res2, _ = self.run(phase, base + list(fq['ask']))
+        # Belief set contraction (delete): the removed fact must stay unentailed,
+        # so premises that would bring it back cannot all stay either.
+        gone = self.negated_original() if self.op == 'delete' and phase == 'post' else []
+        res2, _ = self.run(phase, base + list(fq['ask']) + gone)
         if res2['error']:
             return 'error', res2['error']
         if res2['consistent'] is False:
-            return 'no', 'the claims together contradict the knowledge base'
+            return 'no', ('the claims together would bring the removed fact back' if gone
+                          else 'the claims together contradict the knowledge base')
         return None, 'neither the conjunction nor its negation is entailed'
 
     def evaluate_adhoc(self, fq, phase, w):

@@ -41,7 +41,7 @@ or a future staging/count_blocked_until the script stops, never retries, and
 lists what is left unchecked. Old (dev) records are untouched: use
 check_counts.py for them. Records are never edited.
 
-    python3 datasets/SidsDataset/evidence_check.py [paths...]   # default: records/geography/replace
+    python3 datasets/SidsDataset/evidence_check.py [paths or folders...]   # default: records/geography/replace; folders: replace, delete, insert records
 """
 import json
 import re
@@ -180,7 +180,11 @@ def disagreement(label, count_verdict, wiki):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    paths = [Path(p).resolve() for p in argv] or sorted((ROOT / 'records/geography/replace').glob('*.json'))
+    paths = []
+    for a in argv:      # a record file, or a folder of records (replace, delete, insert)
+        a = Path(a).resolve()
+        paths += sorted(a.glob('*.json')) if a.is_dir() else [a]
+    paths = paths or sorted((ROOT / 'records/geography/replace').glob('*.json'))
     probes = json.loads(PROBES.read_text()) if PROBES.exists() else {}
     recs = [json.loads(p.read_text()) for p in paths]
     facts = {r['id']: gather(r, probes) for r in recs}

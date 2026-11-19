@@ -1,19 +1,19 @@
 {
- "generated": "2026-11-19 02:05:28",
+ "generated": "2026-11-19 16:11:14",
  "checker": "z3 5.3.3",
  "summary": {
   "pre": {
-   "pass": 33,
+   "pass": 34,
    "not_checked": 13
   },
   "post_determinate": {
-   "pass": 46
+   "pass": 47
   },
   "consistent": {
-   "pass": 30
+   "pass": 31
   }
  },
- "records_checked": 30,
+ "records_checked": 31,
  "pending": [],
  "records": {
   "finance-delete-d002": {
@@ -369,22 +369,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The official currency of Japan is the euro."
-        },
-        {
          "id": "euro_year",
          "kind": "firm",
          "says": "The euro was introduced in 1999. (stored)"
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The official currency of Japan is the euro."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "euro_year"
+       "euro_year",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -604,9 +604,9 @@
     }
    ]
   },
-  "geography-replace-0007": {
+  "geography-delete-0007": {
    "status": "pass",
-   "calls": 32,
+   "calls": 24,
    "seconds": 0.03,
    "checks": [
     {
@@ -716,19 +716,169 @@
      "worlds": {
       "w1": {
        "status": "pass",
-       "expected": "Noon",
-       "got": "720",
-       "detail": "entailed: 720 (and no other value)",
+       "expected": null,
+       "got": "unknown",
+       "detail": "no value entailed (720 and 780 are both possible)",
+       "core": []
+      },
+      "w2": {
+       "status": "pass",
+       "expected": null,
+       "got": "unknown",
+       "detail": "no value entailed (720 and 780 are both possible)",
+       "core": []
+      }
+     },
+     "core": {
+      "w1": [],
+      "w2": []
+     },
+     "detail": "ok in w1, w2"
+    },
+    {
+     "check": "consistent",
+     "status": "pass",
+     "worlds": {
+      "w1": {
+       "status": "pass",
+       "detail": "pre and post satisfiable"
+      },
+      "w2": {
+       "status": "pass",
+       "detail": "pre and post satisfiable"
+      }
+     },
+     "checker": "z3",
+     "detail": "w1: pre and post satisfiable; w2: pre and post satisfiable"
+    }
+   ],
+   "input_sha256": "dd1837ee0690feda7d53dc05f73c1129ca5f487a53aae6bd0fee0be14b8d8e50",
+   "queries": [
+    {
+     "q": 0,
+     "logic": null,
+     "theory": null,
+     "checker": "hermit",
+     "second": null,
+     "determinacy": "determinate"
+    },
+    {
+     "q": 1,
+     "logic": null,
+     "theory": null,
+     "checker": "hermit",
+     "second": null,
+     "determinacy": "determinate"
+    },
+    {
+     "q": 2,
+     "logic": null,
+     "theory": null,
+     "checker": "hermit",
+     "second": null,
+     "determinacy": "determinate"
+    },
+    {
+     "q": 3,
+     "logic": null,
+     "theory": null,
+     "checker": "z3",
+     "second": null,
+     "determinacy": "determinate"
+    }
+   ],
+   "propositional": [
+    {
+     "i": 0,
+     "form": "not",
+     "logic": "propositional",
+     "checker": "truth-table",
+     "status": "pass"
+    },
+    {
+     "i": 1,
+     "form": "and",
+     "logic": "propositional",
+     "checker": "truth-table",
+     "status": "pass"
+    },
+    {
+     "i": 2,
+     "form": "or",
+     "logic": "propositional",
+     "checker": "truth-table",
+     "status": "pass"
+    }
+   ]
+  },
+  "geography-replace-0007": {
+   "status": "pass",
+   "calls": 32,
+   "seconds": 0.03,
+   "checks": [
+    {
+     "check": "pre",
+     "q": 3,
+     "status": "pass",
+     "label": "forward, determinate",
+     "checker": "z3",
+     "logic": null,
+     "theory": null,
+     "primary": true,
+     "worlds": {
+      "w1": {
+       "status": "pass",
+       "expected": "1 pm",
+       "got": "780",
+       "detail": "entailed: 780 (and no other value)",
        "core": [
+        {
+         "id": "offsets",
+         "kind": "firm",
+         "says": "Central Time is UTC-6 and Mountain Time UTC-7 (standard time)."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The Gateway Arch is in the Central Time Zone."
+        },
         {
          "id": "denver_zone",
          "kind": "firm",
          "says": "Denver is in the Mountain Time Zone."
         },
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The Gateway Arch is in the Mountain Time Zone."
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
+        },
+        {
+         "id": "given.noon_in_denver",
+         "kind": "given",
+         "says": "It is noon in Denver."
+        }
+       ]
+      },
+      "w2": {
+       "status": "pass",
+       "expected": "1 pm",
+       "got": "780",
+       "detail": "entailed: 780 (and no other value)",
+       "core": [
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The Gateway Arch is in the Central Time Zone."
+        },
+        {
+         "id": "offsets",
+         "kind": "firm",
+         "says": "Central Time is UTC-6 and Mountain Time UTC-7 (standard time)."
+        },
+        {
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
         },
         {
          "id": "given.noon_in_denver",
@@ -736,9 +886,66 @@
          "says": "It is noon in Denver."
         },
         {
+         "id": "denver_zone",
+         "kind": "firm",
+         "says": "Denver is in the Mountain Time Zone."
+        }
+       ]
+      }
+     },
+     "core": {
+      "w1": [
+       "offsets",
+       "original",
+       "denver_zone",
+       "clock_rule",
+       "given.noon_in_denver"
+      ],
+      "w2": [
+       "original",
+       "offsets",
+       "clock_rule",
+       "given.noon_in_denver",
+       "denver_zone"
+      ]
+     },
+     "detail": "ok in w1, w2"
+    },
+    {
+     "check": "post_determinate",
+     "q": 3,
+     "status": "pass",
+     "label": "forward, determinate",
+     "checker": "z3",
+     "logic": null,
+     "theory": null,
+     "primary": true,
+     "worlds": {
+      "w1": {
+       "status": "pass",
+       "expected": "Noon",
+       "got": "720",
+       "detail": "entailed: 720 (and no other value)",
+       "core": [
+        {
+         "id": "given.noon_in_denver",
+         "kind": "given",
+         "says": "It is noon in Denver."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The Gateway Arch is in the Mountain Time Zone."
+        },
+        {
          "id": "clock_rule",
          "kind": "firm",
          "says": "Clock times at two places differ by the difference of their zones' offsets."
+        },
+        {
+         "id": "denver_zone",
+         "kind": "firm",
+         "says": "Denver is in the Mountain Time Zone."
         }
        ]
       },
@@ -754,6 +961,11 @@
          "says": "The Gateway Arch is in the Mountain Time Zone."
         },
         {
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
+        },
+        {
          "id": "given.noon_in_denver",
          "kind": "given",
          "says": "It is noon in Denver."
@@ -762,27 +974,22 @@
          "id": "denver_zone",
          "kind": "firm",
          "says": "Denver is in the Mountain Time Zone."
-        },
-        {
-         "id": "clock_rule",
-         "kind": "firm",
-         "says": "Clock times at two places differ by the difference of their zones' offsets."
         }
        ]
       }
      },
      "core": {
       "w1": [
-       "denver_zone",
-       "edit",
        "given.noon_in_denver",
-       "clock_rule"
+       "edit",
+       "clock_rule",
+       "denver_zone"
       ],
       "w2": [
        "edit",
+       "clock_rule",
        "given.noon_in_denver",
-       "denver_zone",
-       "clock_rule"
+       "denver_zone"
       ]
      },
      "detail": "ok in w1, w2"
@@ -885,22 +1092,22 @@
        "detail": "entailed: 'n' (and no other value)",
        "core": [
         {
-         "id": "niece_spelling",
-         "kind": "firm",
-         "says": "The English noun 'niece' begins with the letter 'n'."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The female counterpart of the English noun 'nephew' is 'niece'."
+        },
+        {
+         "id": "niece_spelling",
+         "kind": "firm",
+         "says": "The English noun 'niece' begins with the letter 'n'."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "niece_spelling",
-       "original"
+       "original",
+       "niece_spelling"
       ]
      },
      "detail": "ok in *"
@@ -1022,16 +1229,6 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "In German spelling, every noun is written with a capital initial letter."
-        },
-        {
-         "id": "function_words",
-         "kind": "firm",
-         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
-        },
-        {
          "id": "sentence_start",
          "kind": "firm",
          "says": "The first word of a sentence is capitalised ('Ich')."
@@ -1040,16 +1237,26 @@
          "id": "given.only_noun",
          "kind": "given",
          "says": "'kaffeefilterhalter' is the only noun of the sentence."
+        },
+        {
+         "id": "function_words",
+         "kind": "firm",
+         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "In German spelling, every noun is written with a capital initial letter."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "function_words",
        "sentence_start",
-       "given.only_noun"
+       "given.only_noun",
+       "function_words",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -1144,7 +1351,7 @@
   "grammar-insert-d001": {
    "status": "pass",
    "calls": 6,
-   "seconds": 0.01,
+   "seconds": 0.0,
    "checks": [
     {
      "check": "pre",
@@ -1174,22 +1381,22 @@
        "detail": "entailed: 'a' (and no other value)",
        "core": [
         {
-         "id": "aunt_spelling",
-         "kind": "firm",
-         "says": "The English noun 'aunt' begins with the letter 'a'."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The female counterpart of the English dialect noun 'ommick' is 'aunt'."
+        },
+        {
+         "id": "aunt_spelling",
+         "kind": "firm",
+         "says": "The English noun 'aunt' begins with the letter 'a'."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "aunt_spelling",
-       "edit"
+       "edit",
+       "aunt_spelling"
       ]
      },
      "detail": "ok in *"
@@ -1291,6 +1498,11 @@
        "detail": "entailed: 3 (and no other value)",
        "core": [
         {
+         "id": "given.only_nouns",
+         "kind": "given",
+         "says": "The only nouns of the sentence are 'tolvak' and 'skerrin'."
+        },
+        {
          "id": "other_words",
          "kind": "presupposition",
          "says": "'dravik' and 'oma' are not nouns and not sentence-initial, so they are lowercase."
@@ -1304,21 +1516,16 @@
          "id": "sentence_start",
          "kind": "firm",
          "says": "Torvish spelling capitalises the first word of every sentence (stated in the prompt)."
-        },
-        {
-         "id": "given.only_nouns",
-         "kind": "given",
-         "says": "The only nouns of the sentence are 'tolvak' and 'skerrin'."
         }
        ]
       }
      },
      "core": {
       "*": [
+       "given.only_nouns",
        "other_words",
        "edit",
-       "sentence_start",
-       "given.only_nouns"
+       "sentence_start"
       ]
      },
      "detail": "ok in *"
@@ -1409,22 +1616,22 @@
        "detail": "entailed: 'n' (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The female counterpart of the English noun 'nephew' is 'niece'."
-        },
-        {
          "id": "niece_spelling",
          "kind": "firm",
          "says": "The English noun 'niece' begins with the letter 'n'."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The female counterpart of the English noun 'nephew' is 'niece'."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "niece_spelling"
+       "niece_spelling",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -1711,6 +1918,11 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
+         "id": "function_words",
+         "kind": "firm",
+         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
+        },
+        {
          "id": "original",
          "kind": "original",
          "says": "In German spelling, every noun is written with a capital initial letter."
@@ -1724,21 +1936,16 @@
          "id": "given.only_noun",
          "kind": "given",
          "says": "'kaffeefilterhalter' is the only noun of the sentence."
-        },
-        {
-         "id": "function_words",
-         "kind": "firm",
-         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
         }
        ]
       }
      },
      "core": {
       "*": [
+       "function_words",
        "original",
        "sentence_start",
-       "given.only_noun",
-       "function_words"
+       "given.only_noun"
       ]
      },
      "detail": "ok in *"
@@ -1760,9 +1967,9 @@
        "detail": "entailed: 1 (and no other value)",
        "core": [
         {
-         "id": "given.only_noun",
-         "kind": "given",
-         "says": "'kaffeefilterhalter' is the only noun of the sentence."
+         "id": "function_words",
+         "kind": "firm",
+         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
         },
         {
          "id": "sentence_start",
@@ -1770,9 +1977,9 @@
          "says": "The first word of a sentence is capitalised ('Ich')."
         },
         {
-         "id": "function_words",
-         "kind": "firm",
-         "says": "'kaufe', 'einen' and 'neuen' are not nouns and are not sentence-initial, so they are written lowercase."
+         "id": "given.only_noun",
+         "kind": "given",
+         "says": "'kaffeefilterhalter' is the only noun of the sentence."
         },
         {
          "id": "edit",
@@ -1784,9 +1991,9 @@
      },
      "core": {
       "*": [
-       "given.only_noun",
-       "sentence_start",
        "function_words",
+       "sentence_start",
+       "given.only_noun",
        "edit"
       ]
      },
@@ -1938,22 +2145,22 @@
        "detail": "entailed: 50 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Every man ostracised in ancient Athens was sentenced to ten years of exile."
-        },
-        {
          "id": "given.men_member",
          "kind": "given",
          "says": "Menon, son of Meneclides, was ostracised in ancient Athens."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Every man ostracised in ancient Athens was sentenced to ten years of exile."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.men_member"
+       "given.men_member",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -2126,22 +2333,22 @@
        "detail": "entailed: 45 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every man banished by pinakism, an exile vote of ancient Corinth known from an inscription found in 2025, was sentenced to five years of exile."
-        },
-        {
          "id": "given.eud_member",
          "kind": "given",
          "says": "Eudemos son of Phrynon was banished from ancient Corinth by pinakism."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every man banished by pinakism, an exile vote of ancient Corinth known from an inscription found in 2025, was sentenced to five years of exile."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.eud_member"
+       "given.eud_member",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -2509,22 +2716,22 @@
        "detail": "entailed: 20 (and no other value)",
        "core": [
         {
-         "id": "given.page_members",
-         "kind": "given",
-         "says": "A magazine prints four new limericks on one page."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every limerick has five lines."
+        },
+        {
+         "id": "given.page_members",
+         "kind": "given",
+         "says": "A magazine prints four new limericks on one page."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.page_members",
-       "original"
+       "original",
+       "given.page_members"
       ]
      },
      "detail": "ok in *"
@@ -2543,7 +2750,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (0 and 1 are both possible)",
+       "detail": "no value entailed (0 and -1 are both possible)",
        "core": []
       }
      },
@@ -2649,22 +2856,22 @@
        "detail": "entailed: 4 (and no other value)",
        "core": [
         {
-         "id": "given.p_member",
-         "kind": "given",
-         "says": "A poet has written the first three lines of a quellick."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every quellick, a form of comic verse devised in 2025, has seven lines."
+        },
+        {
+         "id": "given.p_member",
+         "kind": "given",
+         "says": "A poet has written the first three lines of a quellick."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.p_member",
-       "edit"
+       "edit",
+       "given.p_member"
       ]
      },
      "detail": "ok in *"
@@ -2803,22 +3010,22 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Every limerick has five lines."
-        },
-        {
          "id": "given.p_member",
          "kind": "given",
          "says": "A poet has written the first three lines of a limerick."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Every limerick has five lines."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.p_member"
+       "given.p_member",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -2914,22 +3121,22 @@
        "detail": "entailed: 28 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every limerick has seven lines."
-        },
-        {
          "id": "given.page_members",
          "kind": "given",
          "says": "A magazine prints four new limericks on one page."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every limerick has seven lines."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.page_members"
+       "given.page_members",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -3020,22 +3227,22 @@
        "detail": "entailed: 314159265358979/6250000000000 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The area of every circle is πr², where r is its radius."
-        },
-        {
          "id": "pi",
          "kind": "firm",
          "says": "π is 3.14159265358979 (to 14 places)."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The area of every circle is πr², where r is its radius."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "pi"
+       "pi",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -3080,22 +3287,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "pi",
-         "kind": "firm",
-         "says": "π is 3.14159265358979 (to 14 places)."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The area of every circle is πr², where r is its radius."
+        },
+        {
+         "id": "pi",
+         "kind": "firm",
+         "says": "π is 3.14159265358979 (to 14 places)."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "pi",
-       "original"
+       "original",
+       "pi"
       ]
      },
      "detail": "ok in *"
@@ -3843,11 +4050,6 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "par_1_2",
-         "kind": "firm",
-         "says": "1 is odd and 2 is even. (stored)"
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Zero is an even number."
@@ -3856,15 +4058,20 @@
          "id": "s_def",
          "kind": "firm",
          "says": "s is the smallest positive whole number with the same parity as zero."
+        },
+        {
+         "id": "par_1_2",
+         "kind": "firm",
+         "says": "1 is odd and 2 is even. (stored)"
         }
        ]
       }
      },
      "core": {
       "*": [
-       "par_1_2",
        "original",
-       "s_def"
+       "s_def",
+       "par_1_2"
       ]
      },
      "detail": "ok in *"
@@ -3886,6 +4093,11 @@
        "detail": "entailed: 1 (and no other value)",
        "core": [
         {
+         "id": "s_def",
+         "kind": "firm",
+         "says": "s is the smallest positive whole number with the same parity as zero."
+        },
+        {
          "id": "edit",
          "kind": "edit",
          "says": "Zero is an odd number."
@@ -3894,20 +4106,15 @@
          "id": "par_1_2",
          "kind": "firm",
          "says": "1 is odd and 2 is even. (stored)"
-        },
-        {
-         "id": "s_def",
-         "kind": "firm",
-         "says": "s is the smallest positive whole number with the same parity as zero."
         }
        ]
       }
      },
      "core": {
       "*": [
+       "s_def",
        "edit",
-       "par_1_2",
-       "s_def"
+       "par_1_2"
       ]
      },
      "detail": "ok in *"
@@ -4006,22 +4213,22 @@
        "detail": "entailed: 314159265358979/6250000000000 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The area of every circle is πr², where r is its radius."
-        },
-        {
          "id": "pi",
          "kind": "firm",
          "says": "π is 3.14159265358979 (to 14 places)."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The area of every circle is πr², where r is its radius."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "pi"
+       "pi",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -4080,22 +4287,22 @@
        "detail": "negation entailed",
        "core": [
         {
-         "id": "pi",
-         "kind": "firm",
-         "says": "π is 3.14159265358979 (to 14 places)."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "The area of every circle is πr², where r is its radius."
+        },
+        {
+         "id": "pi",
+         "kind": "firm",
+         "says": "π is 3.14159265358979 (to 14 places)."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "pi",
-       "original"
+       "original",
+       "pi"
       ]
      },
      "detail": "ok in *"
@@ -4117,22 +4324,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "pi",
-         "kind": "firm",
-         "says": "π is 3.14159265358979 (to 14 places)."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "The area of every circle is 2πr², where r is its radius."
+        },
+        {
+         "id": "pi",
+         "kind": "firm",
+         "says": "π is 3.14159265358979 (to 14 places)."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "pi",
-       "edit"
+       "edit",
+       "pi"
       ]
      },
      "detail": "ok in *"
@@ -4154,22 +4361,22 @@
        "detail": "entailed: 314159265358979/100000000000000 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The area of every circle is πr², where r is its radius."
-        },
-        {
          "id": "pi",
          "kind": "firm",
          "says": "π is 3.14159265358979 (to 14 places)."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The area of every circle is πr², where r is its radius."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "pi"
+       "pi",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -4705,22 +4912,22 @@
        "detail": "entailed: 6 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every Veltrin address, a kind of network-layer address used in a newly specified routing scheme, is 48 bits long."
-        },
-        {
          "id": "given.saved",
          "kind": "given",
          "says": "Each device's address is a Veltrin address."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every Veltrin address, a kind of network-layer address used in a newly specified routing scheme, is 48 bits long."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.saved"
+       "given.saved",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -4962,22 +5169,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "debian_year",
-         "kind": "background",
-         "says": "Debian was first released in 1993."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Ubuntu is based on Debian."
+        },
+        {
+         "id": "debian_year",
+         "kind": "background",
+         "says": "Debian was first released in 1993."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "debian_year",
-       "original"
+       "original",
+       "debian_year"
       ]
      },
      "detail": "ok in *"
@@ -5113,22 +5320,22 @@
        "detail": "entailed: 4 (and no other value)",
        "core": [
         {
-         "id": "given.visitor",
-         "kind": "given",
-         "says": "Each visitor's address is an IPv4 address."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Every IPv4 address is 32 bits long."
+        },
+        {
+         "id": "given.visitor",
+         "kind": "given",
+         "says": "Each visitor's address is an IPv4 address."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.visitor",
-       "original"
+       "original",
+       "given.visitor"
       ]
      },
      "detail": "ok in *"
@@ -5150,22 +5357,22 @@
        "detail": "entailed: 6 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every IPv4 address is 48 bits long."
-        },
-        {
          "id": "given.visitor",
          "kind": "given",
          "says": "Each visitor's address is an IPv4 address."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every IPv4 address is 48 bits long."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.visitor"
+       "given.visitor",
+       "edit"
       ]
      },
      "detail": "ok in *"
