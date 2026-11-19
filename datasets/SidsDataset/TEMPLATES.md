@@ -59,7 +59,7 @@ methods propagate them.
 | 0001 to 0003 | ABox concept assertion (class pair with usage CA; use three different pairs where the inventory has them) | inheritance, existential, universal, plus a second existential or universal from the class's second axiom (never the same axiom twice) |
 | 0004 | ABox role assertion, one-to-one relation | **stored**: inverse; **derived**: 3 chains (through the new value, e.g. a capital's currency, driving side, continent) |
 | 0005 | ABox role assertion, functional many-to-one relation | **stored**: subproperty; **derived**: 3 chains (different grains; Pattern B when the edited relation is a second link) |
-| 0006 | ABox role assertion, many-valued relation | **stored**: subproperty (or a chain at a familiar grain if the relation has none); **derived**: 2 chains and transitivity (or a third chain) |
+| 0006 | ABox role assertion, many-valued relation | **no stored question** (adding a value leaves nothing positive and stored to ask): subproperty, 2 chains and transitivity, all **derived** |
 | 0007, 0008 | Belief set revision (a derived fact from the inventory) | joint premise, conditional on premise 1, conditional on premise 2, forward consequence |
 | 0009, 0010 | TBox: edit an inclusion C ⊑ D | 4 inheritance |
 | 0011, 0012 | TBox: edit an existential C ⊑ ∃R.D | 4 existential |
@@ -69,9 +69,10 @@ methods propagate them.
 | 0019, 0020 | RBox: edit a subproperty axiom | 4 subproperty |
 
 Per topic: about 11 inheritance, 14 existential, 11 universal, 13 inverse,
-17 chain, 10 subproperty, 8 premise revision. Role records carry exactly one
-**stored** reasoning question: the inverse if the relation is one-to-one,
-else the subproperty, else a chain at a familiar grain.
+17 chain, 10 subproperty, 8 premise revision. Role records 0004 and 0005 carry
+exactly one **stored** reasoning question: the inverse if the relation is
+one-to-one, else the subproperty. The many-valued record 0006 has none: an
+edit that adds a value has no positive, stored conclusion that changes.
 
 **Derived minimum**: at least 3 of each record's 4 reasoning questions are
 **derived** (section 7). **Premise-revision questions do not count toward
