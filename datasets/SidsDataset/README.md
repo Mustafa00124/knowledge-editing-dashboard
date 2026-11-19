@@ -158,7 +158,7 @@ Our names say what is measured; the usual name is beside each. Everything from c
 |  | Premise revision | portability (largely new) | joint, conditional, forward |
 | Locality | Locality | locality | unrelated near, far |
 | Fluency | Answer diversity | fluency | English answers |
-|  | Grammar | new | English answers |
+|  | Grammar | not usually measured | English answers |
 
 ## 3. Hyperparameter tuning
 
