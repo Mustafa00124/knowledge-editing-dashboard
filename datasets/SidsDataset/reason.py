@@ -469,6 +469,12 @@ class Record:
             return bool(table.get(t[2], {}).get(t[1]))
         if t[0] == 'psub':
             return t[2] in table.get(t[1], {}).get('sub', [])
+        if t[0] == 'pinv':
+            return t[2] in table.get(t[1], {}).get('inverse', [])
+        if t[0] == 'chain':
+            return [t[2], t[3]] in table.get(t[1], {}).get('chains', [])
+        if t[0] == 'pdisjoint':
+            return t[2] in table.get(t[1], {}).get('disjoint', [])
         return False
 
     def evaluate_conjunction(self, fq, phase, res, keymap, base, qi):
@@ -496,6 +502,15 @@ class Record:
         question): its own probes, no shared given group."""
         mode = fq.get('mode', 'holds')
         base = self.axioms(phase, w) + list(fq.get('given') or [])
+        if isinstance(fq.get('ask'), str) and D.is_property_axiom(D.parse_axiom(fq['ask'])):
+            # An RBox functional question asks the old property axiom itself: it
+            # holds while the relation table has it. After a replace the edit
+            # took it out (answer no); after a delete it is no longer held
+            # (does not know).
+            table, _ = self.table_for(phase, base)
+            if self.table_has(table, fq['ask']):
+                return 'yes', 'property axiom in the relation table'
+            return (None if self.op == 'delete' else 'no'), 'property axiom no longer in the relation table'
         probes = [] if mode == 'consistent' else [p for p, _ in self.probes_for(fq, -1)]
         res, keys = self.run(phase, base, probes)
         keymap = dict(zip(map(repr, probes), keys))
