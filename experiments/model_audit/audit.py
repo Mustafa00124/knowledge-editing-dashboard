@@ -41,7 +41,11 @@ facts its prompt leaves out are asked again with those facts given first
 "<key>+context"; summary.json's in_context reads each against the plain
 question and the checks: known, composition_gap (derives it only when
 reminded), reasoning_gap (fails even then), taught (a reminded fact is not
-held) or unclear.
+held) or unclear. Revamp records (TEMPLATES.md section 3d) ask it for every
+reasoning question, all boxes, replace and delete, and for the direct, functional
+and paraphrase questions of a belief set revision fact; the facts are the
+member's class and class axiom, the instance, role axiom and bridges, the premises
+or the derived fact (audit_queries.in_context_queries).
 
 The contextual query (the direct question behind one distracting sentence,
 main split) is the control for the "Context robustness" metric: the unedited
@@ -247,7 +251,7 @@ def in_context_rows(records):
                 "edit_operation": rec["edit_operation"], "fixture": bool(rec["edit"].get("fixture")),
                 "query_type": "in_context", "language": "en", "prompt": a["prompt"],
                 "query_key": a["key"], "base_key": a["base_key"], "query_hash": a["hash"], "rule": "original",
-                "context_facts": a["facts"], "original_answer": a["expected"], "new_answer": None,
+                "context_facts": a["facts"], "context_rules": a.get("rules", []), "original_answer": a["expected"], "new_answer": None,
                 "derivation": q.get("derivation"), "determinacy": q.get("determinacy"), "judged": True,
             })
     return rows
@@ -288,7 +292,9 @@ def summarise_in_context(rows, records):
         rec = recs[r["record_id"]]
         e = rec["edit"]
         original = e.get("original") or e.get("statement")
-        held = [known[rec["id"]] if f == original else facts.get((rec["id"], f)) for f in r["context_facts"]]
+        # rules (axioms given in words) are not beliefs a check can show held
+        held = [known[rec["id"]] if f == original else facts.get((rec["id"], f))
+                for f in r["context_facts"] if f not in r.get("context_rules", [])]
         direct, ctx = base.get((r["record_id"], r["base_key"])), r.get("score")
         if direct == 1:
             reading = "known"

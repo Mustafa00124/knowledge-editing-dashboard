@@ -33,8 +33,11 @@ from its label, or from the label the counts support. Wikipedia adds to the
 counts and never replaces them; the per-record minimum below still uses counts.
 
 It also checks the per-record minimum: at least 3 of the 4 non-premise
-derived items verified derived (belief set revision records, `revision:
-"set"`, are exempt; premise-revision items never count).
+derived items verified derived (premise-revision items never count). The
+structural exemptions of TEMPLATES 3d are applied and named in the output as
+"exempt (<name>)": belief set revision records, all-premise records,
+many-valued records (no stored question) and contraction records that remove
+a subproperty.
 
 Counting is polite (ig_count.py: shared cache, lock, 2 s apart). On a refusal
 or a future staging/count_blocked_until the script stops, never retries, and
@@ -61,6 +64,24 @@ GENERAL = ['africa', 'asia', 'europe', 'north america', 'south america', 'oceani
            'northern hemisphere', 'southern hemisphere', 'eastern hemisphere', 'western hemisphere']
 # records whose stored count is stated by the design (TEMPLATES 7 and the task brief)
 EXPECTED_STORED = {'0004': 1, '0005': 1, '0006': 0}
+
+
+def exemption(rec, non_premise):
+    """Name of the structural exemption from the derived minimum that applies
+    to a record (TEMPLATES 3d), or None: a belief set revision record, a record
+    whose questions are all premise questions, a many-valued record (adding a
+    value leaves no stored question), or a contraction that removes a
+    subproperty (its only conclusions are the stored pairs it covered)."""
+    q = rec.get('queries') or {}
+    if rec.get('revision') == 'set':
+        return 'belief set revision'
+    if not non_premise:
+        return 'all premise questions'
+    if (q.get('functional') or {}).get('reason') == 'many_valued':
+        return 'many-valued record'
+    if rec.get('edit_operation') == 'delete' and all(d.get('derivation') == 'subproperty' for d in non_premise):
+        return 'contraction removing a subproperty'
+    return None
 
 
 def n_terms(q):
@@ -243,14 +264,14 @@ def main(argv=None):
                            for d in non_premise)
         n_ok_stored = sum(d.get('derivability') == 'very_unlikely' and by_fact.get(d['fact'], {}).get('verdict') == 'ok'
                           for d in non_premise)
-        # TEMPLATES section 3: belief set revision and all-premise records are
-        # exempt; otherwise the non-premise questions need 3 derived (all of them
-        # when a conflict turned some questions into premise questions).
-        exempt = rec.get('revision') == 'set' or not non_premise
+        # TEMPLATES sections 3 and 3d: structural exemptions (see exemption());
+        # otherwise the non-premise questions need 3 derived (all of them when a
+        # conflict turned some questions into premise questions).
+        exempt = exemption(rec, non_premise)
         exp = EXPECTED_STORED.get(rid[-4:])
         notes = []
         if exempt:
-            notes.append('exempt (belief set revision)' if rec.get('revision') == 'set' else 'exempt (all premise questions)')
+            notes.append(f'exempt ({exempt})')
             meets = True
         else:
             meets = n_ok_derived >= min(3, len(non_premise))
@@ -261,7 +282,7 @@ def main(argv=None):
             meets = False
         report[rid] = {'rows': rows, 'non_premise': len(non_premise), 'labelled_derived': n_label_derived,
                        'labelled_stored': n_label_stored, 'verified_derived': n_ok_derived,
-                       'verified_stored': n_ok_stored, 'meets_minimum': meets, 'minimum_notes': notes}
+                       'verified_stored': n_ok_stored, 'meets_minimum': meets, 'exemption': exempt, 'minimum_notes': notes}
     REPORT.write_text(json.dumps(report, indent=1, ensure_ascii=False))
     for rid, r in report.items():
         print(f'\n{rid}  derived {r["verified_derived"]}/{r["labelled_derived"]} verified, stored '

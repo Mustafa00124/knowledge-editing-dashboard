@@ -113,22 +113,133 @@ def context_prompt(facts, prompt):
     return "Recall: " + " ".join(f.strip() for f in facts) + "\n" + prompt
 
 
+# Relation names as they read inside a sentence, for rendering a role axiom in
+# words. Anything not listed falls back to the name with spaces.
+RELATION_PHRASES = {
+    "stands_in": "stands in", "located_in": "is located in", "contains": "contains", "in_time_zone": "is in the time zone",
+    "on_river": "lies on", "drains_into": "drains into", "in_drainage_basin_of": "lies in the drainage basin of",
+    "capital_of": "is the capital of", "has_capital": "has the capital", "largest_city_of": "is the largest city of",
+    "has_largest_city": "has the largest city", "has_currency": "uses the currency", "drives_on": "drives on the side",
+    "enclave_within": "is an enclave within", "completely_surrounds": "completely surrounds", "borders": "borders",
+}
+
+
+def _phrase(rel):
+    return RELATION_PHRASES.get(rel, rel.replace("_", " "))
+
+
+def role_axiom_sentence(axiom):
+    """A role axiom ("a ∘ b ⊑ c", "a ⊑ b", "a ≡ b⁻", "Sym(a)", "Asym(a)") in words,
+    or None when it is not one (a class axiom, a sentence). Parts joined by ";"
+    are rendered one by one."""
+    out = []
+    for part in str(axiom or "").split(";"):
+        part = part.strip()
+        m = re.fullmatch(r"(\w+) ∘ (\w+) ⊑ (\w+)", part)
+        if m:
+            a, b, c = (_phrase(x) for x in m.groups())
+            out.append(f"If x {a} y and y {b} z, then x {c} z.")
+            continue
+        m = re.fullmatch(r"(\w+) ≡ (\w+)⁻", part)
+        if m:
+            a, b = (_phrase(x) for x in m.groups())
+            out.append(f"x {a} y exactly when y {b} x." if m.group(1) != m.group(2) else f"If x {a} y, then y {a} x.")
+            continue
+        m = re.fullmatch(r"(\w+) ⊑ (\w+)", part)
+        if m:
+            a, b = (_phrase(x) for x in m.groups())
+            out.append(f"Whenever x {a} y, x {b} y.")
+            continue
+        m = re.fullmatch(r"(Sym|Asym)\((\w+)\)", part)
+        if m:
+            a = _phrase(m.group(2))
+            out.append(f"If x {a} y, then y {a} x." if m.group(1) == "Sym" else f"If x {a} y, then it is not the case that y {a} x.")
+            continue
+        return None
+    return " ".join(out) or None
+
+
+def _is_revamp(rec):
+    """Revamp records (TEMPLATES.md) carry `revision` (base or set); the old
+    dev records do not."""
+    return rec.get("revision") in ("base", "set")
+
+
+def _strip_tag(sentence):
+    return re.sub(r"\s*\((?:stored|edit(?::[^)]*)?)\)\s*$", "", str(sentence or "")).strip()
+
+
+def _revamp_facts(rec, a):
+    """(facts, rules) the question `a` rests on, never its conclusion. rules:
+    the facts that are rules (axioms), not beliefs a check can show held.
+    None when there is nothing to give."""
+    item, qtype = a["query"], a["query_type"]
+    e = rec.get("edit") or {}
+    original = e.get("original") or e.get("statement")
+    premises = list(e.get("premises") or [])
+    bridges = list(item.get("bridge") or [])
+    if qtype != "derived":
+        # a question about a belief set revision fact: the premises it follows from
+        if premises and a["key"] in ("direct", "functional", "paraphrase"):
+            return premises, []
+        return None
+    infer, deriv = item.get("inference"), item.get("derivation")
+    if infer == "premise":
+        # the premises are what the question asks about: recall the fact they
+        # derive (or, for a forward question, the premises and the bridges)
+        if deriv == "forward":
+            return (premises or [original]) + bridges, []
+        return ([original] if original else None), []
+    if infer == "conceptual":
+        if rec.get("box") == "tbox":
+            return ([original] if original else []) + bridges, []
+        chain = item.get("chain") or []
+        rule = _strip_tag(chain[1]) if len(chain) > 1 else ""
+        return ([original] if original else []) + ([rule] if rule else []), [rule] if rule else []
+    if infer == "relational":
+        if rec.get("box") == "rbox":
+            axiom = role_axiom_sentence(original) or original
+            return ([axiom] if axiom else []) + bridges, [axiom] if axiom else []
+        rule = role_axiom_sentence(item.get("axiom"))
+        return ([original] if original else []) + ([rule] if rule else []) + bridges, [rule] if rule else []
+    return None
+
+
 def in_context_queries(rec):
-    """The in-context premise check (REFINEMENTS.md section 8): for a derived
-    edit's own direct question, and for every related or derived question
-    that rests on facts its prompt does not state, the same question asked
-    again with those facts given first ("Recall: P1 P2" then the question).
-    The context holds only premises (the edit's premises and the rule
-    combining them; or the original fact and the unstated bridges), never
-    the answer. Not for inserts or RBox. Dicts like audited_queries, with
-    key "<key>+context", base_key, facts and the context prompt."""
-    if rec.get("edit_operation") == "insert" or rec.get("box") == "rbox":
+    """The in-context premise check (REFINEMENTS.md section 8): a question
+    asked again with the facts it rests on given first ("Recall: P1 P2" then
+    the question). The context holds only the facts and rules the answer
+    rests on, never the answer. Dicts like audited_queries, with key
+    "<key>+context", base_key, facts, rules (the facts that are axioms) and the
+    context prompt.
+
+    Revamp records (TEMPLATES.md section 3d): every reasoning question, for
+    all boxes and for both replace and delete, with concept reasoning given the
+    member's class and the class axiom (the original axiom for a TBox edit),
+    relational reasoning the instance, the role axiom and the bridges (an RBox
+    edit: the original role axiom and the instance), premise questions the
+    derived fact (a forward question: the premises and bridges); and, for a
+    belief set revision fact, its direct, functional and paraphrase questions
+    with the premises. Old dev records keep the earlier rule: a derived edit's
+    direct question with its premises, and each related or derived question
+    whose unstated bridges are given with the original fact (not for RBox).
+    Not for inserts."""
+    if rec.get("edit_operation") == "insert":
+        return
+    revamp = _is_revamp(rec)
+    if rec.get("box") == "rbox" and not revamp:
         return
     e = rec.get("edit") or {}
     original = e.get("original") or e.get("statement")
     for a in audited_queries(rec):
         item, qtype = a["query"], a["query_type"]
-        if a["key"] == "direct" and e.get("premises"):
+        rules = []
+        if revamp:
+            got = _revamp_facts(rec, a)
+            if not got or not got[0]:
+                continue
+            facts, rules = got
+        elif a["key"] == "direct" and e.get("premises"):
             facts = list(e["premises"])
         elif qtype in RELATED or qtype == "derived":
             bridges = [] if item.get("bridge_in_prompt") else list(item.get("bridge") or [])
@@ -146,7 +257,7 @@ def in_context_queries(rec):
             continue
         prompt = context_prompt(facts, item.get("prompt", ""))
         yield {"key": a["key"] + CONTEXT_SUFFIX, "base_key": a["key"], "query_type": "in_context",
-               "language": "en", "query": item, "facts": facts, "prompt": prompt, "expected": a["expected"],
+               "language": "en", "query": item, "facts": facts, "rules": rules, "prompt": prompt, "expected": a["expected"],
                "rule": "original", "hash": query_hash(prompt, a["expected"])}
 
 

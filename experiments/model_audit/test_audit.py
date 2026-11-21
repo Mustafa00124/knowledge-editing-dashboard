@@ -145,6 +145,104 @@ class InContextTests(unittest.TestCase):
         self.assertEqual(got["queries"]["pass"], got["queries"]["scored"])
 
 
+def _revamp(**kw):
+    base = {"id": "geography-replace-0090", "topic": "geography", "box": "abox", "edit_operation": "replace", "revision": "base",
+            "edit": {"statement": "X.", "original": "The Space Needle stands in Seattle."}, "queries": {}, "checks": []}
+    base.update(kw)
+    return base
+
+
+def _item(prompt, answer, **kw):
+    item = {"prompt": prompt, "original_answer": answer, "new_answer": "other", "fact": f"fact of {prompt}", "bridge": [],
+            "bridge_in_prompt": False}
+    item.update(kw)
+    return item
+
+
+class RevampInContextTests(unittest.TestCase):
+    """TEMPLATES.md section 3d: every revamp reasoning question gets the facts it rests on."""
+
+    def asked(self, rec):
+        return {a["key"]: a for a in audit.AQ.in_context_queries(rec)}
+
+    def test_role_axioms_are_put_into_words(self):
+        say = audit.AQ.role_axiom_sentence
+        self.assertEqual(say("stands_in ∘ located_in ⊑ located_in"), "If x stands in y and y is located in z, then x is located in z.")
+        self.assertEqual(say("stands_in ⊑ located_in"), "Whenever x stands in y, x is located in y.")
+        self.assertEqual(say("largest_city_of ≡ has_capital⁻"), "x is the largest city of y exactly when y has the capital x.")
+        self.assertIn("it is not the case that", say("capital_of ⊑ located_in; Asym(located_in)"))
+        self.assertIsNone(say("Every shield volcano has gentle slopes."))
+
+    def test_concept_assertion_gets_the_class_and_the_axiom(self):
+        rec = _revamp(assertion="concept", edit={"statement": "Bergen is Mediterranean.", "original": "Bergen has an oceanic climate."},
+                      queries={"derived": [_item("Is Bergen subtropical?", "no", inference="conceptual", derivation="inheritance",
+                                                 chain=["Bergen is Mediterranean. (edit)", "Every Mediterranean place is subtropical.", "So yes."])]})
+        got = self.asked(rec)["derived[0]+context"]
+        self.assertEqual(got["facts"], ["Bergen has an oceanic climate.", "Every Mediterranean place is subtropical."])
+        self.assertEqual(got["rules"], ["Every Mediterranean place is subtropical."])
+        self.assertEqual(got["prompt"], "Recall: Bergen has an oceanic climate. Every Mediterranean place is subtropical.\nIs Bergen subtropical?")
+
+    def test_tbox_gets_the_original_axiom_and_the_member_even_when_the_prompt_states_it(self):
+        rec = _revamp(box="tbox", edit={"statement": "Steep.", "original": "Every shield volcano has gentle slopes."},
+                      queries={"derived": [_item("Haleakala is a shield volcano. Slopes?", "Gentle", inference="conceptual", derivation="existential",
+                                                 bridge=["Haleakala is a shield volcano."], bridge_in_prompt=True)]})
+        got = self.asked(rec)["derived[0]+context"]
+        self.assertEqual(got["facts"], ["Every shield volcano has gentle slopes.", "Haleakala is a shield volcano."])
+
+    def test_role_assertion_gets_instance_axiom_and_bridges(self):
+        rec = _revamp(queries={"derived": [_item("Country of the tower?", "no", inference="relational", derivation="chain",
+                                                 axiom="stands_in ∘ located_in ⊑ located_in", bridge=["Cape Town is located in Africa."])]})
+        got = self.asked(rec)["derived[0]+context"]
+        self.assertEqual(got["facts"], ["The Space Needle stands in Seattle.", "If x stands in y and y is located in z, then x is located in z.",
+                                        "Cape Town is located in Africa."])
+
+    def test_rbox_is_included_with_the_original_axiom(self):
+        rec = _revamp(box="rbox", edit={"statement": "New.", "original": "largest_city_of ⊑ located_in"},
+                      queries={"derived": [_item("Is Toronto in Canada?", "yes", inference="relational", derivation="subproperty",
+                                                 bridge=["Toronto is the largest city of Canada."])]})
+        got = self.asked(rec)["derived[0]+context"]
+        self.assertEqual(got["facts"], ["Whenever x is the largest city of y, x is located in y.", "Toronto is the largest city of Canada."])
+
+    def test_belief_set_fact_questions_get_the_premises_and_premise_questions_the_derived_fact(self):
+        rec = _revamp(revision="set", edit={"statement": "S.", "original": "The Sign is in Pacific Time.", "premises": ["P1.", "P2."]},
+                      queries={"direct": {"prompt": "Zone?", "original_answer": "Pacific"},
+                               "functional": {"prompt": "Pacific?", "original_answer": "yes"},
+                               "paraphrase": {"prompt": "Observed zone?", "original_answer": "Pacific"},
+                               "contextual": {"prompt": "Ctx. Zone?", "original_answer": "Pacific"},
+                               "derived": [_item("Joint?", "yes", inference="premise", derivation="joint", bridge=["P1.", "P2."]),
+                                           _item("Given P1, zone?", "Pacific", inference="premise", derivation="conditional", bridge=["P1."]),
+                                           _item("Forward?", "yes", inference="premise", derivation="forward", bridge=["New York is Eastern."])]})
+        got = self.asked(rec)
+        self.assertEqual(sorted(got), ["derived[0]+context", "derived[1]+context", "derived[2]+context", "direct+context",
+                                       "functional+context", "paraphrase+context"])
+        for k in ("direct+context", "functional+context", "paraphrase+context"):
+            self.assertEqual(got[k]["facts"], ["P1.", "P2."])
+        self.assertEqual(got["derived[1]+context"]["facts"], ["The Sign is in Pacific Time."])
+        self.assertEqual(got["derived[2]+context"]["facts"], ["P1.", "P2.", "New York is Eastern."])
+
+    def test_contraction_and_rbox_deletes_are_asked_too(self):
+        rec = _revamp(edit_operation="delete", queries={"derived": [_item("Q?", "yes", inference="relational", derivation="subproperty",
+                                                                          axiom="stands_in ⊑ located_in")]})
+        self.assertEqual(sorted(self.asked(rec)), ["derived[0]+context"])
+        self.assertEqual(list(audit.AQ.in_context_queries({**rec, "edit_operation": "insert"})), [])
+
+    def test_never_the_conclusion(self):
+        rec = _revamp(queries={"derived": [_item("Q?", "Seattle", inference="relational", derivation="subproperty",
+                                                 axiom="stands_in ⊑ located_in", bridge=["Seattle."], fact="The Space Needle stands in Seattle.")]})
+        self.assertEqual(self.asked(rec), {})
+
+    def test_rules_are_not_beliefs_a_check_must_show_held(self):
+        rec = _revamp(assertion="concept", edit={"statement": "S.", "original": "Bergen has an oceanic climate."},
+                      queries={"direct": {"prompt": "Climate?", "original_answer": "Oceanic"}, "paraphrase": {"prompt": "Class?", "original_answer": "Oceanic"},
+                               "derived": [_item("Subtropical?", "no", inference="conceptual", derivation="inheritance",
+                                                 chain=["e", "Every Mediterranean place is subtropical.", "c"])]})
+        rows = audit.query_rows([rec]) + audit.in_context_rows([rec])
+        for r in rows:
+            r["score"] = 1 if r["query_key"] != "derived[0]" else 0
+        got = audit.summarise_in_context(rows, [rec])
+        self.assertEqual([i["reading"] for i in got["items"]], ["composition_gap"])
+
+
 class FictionalInsertTests(unittest.TestCase):
     def test_fictional_insert_counted_apart(self):
         real = {"id": "geography-insert-0001", "topic": "geography", "box": "abox", "edit_operation": "insert",
