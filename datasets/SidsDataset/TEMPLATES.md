@@ -129,16 +129,34 @@ parts in an empty slot, so nothing the model holds is overwritten.
 - Each expansion record says in `fictional` which part is made up:
   `subject`, `object`, `subject_object` or `relation`.
 
+## 3c. TBox and RBox records are shorter (user's decision, 2026-11-21)
+
+TBox and RBox edits change a rule, so their records only establish that the
+rule was absorbed and test whether it is applied; the invariance and
+propositional variants stay ABox-only.
+
+| Key | TBox and RBox count |
+| --- | --- |
+| `direct` | 1 (the edited rule itself) |
+| `functional` | 1 (revision: the old rule, now ruled out; contraction: expects "I don't know") |
+| `paraphrase` | 1 (RBox included) |
+| `derived` | 4: **2 without context** (the member or instance must be one the model knows) and **2 with the premise in the question** ("Mount Hood is a stratovolcano. What kind of slopes does it have?"): the context states the member's class or the instance (`bridge_in_prompt: true`), never the conclusion |
+| `unrelated_near`, `unrelated_far` | 1 each |
+
+No `contextual`, `cross_lingual` or `propositional` on TBox and RBox records.
+Questions with the premise in the prompt keep their stored or derived tag
+(of the conclusion) and count toward the derived minimum like the others.
+
 ## 4. Questions on every record, in display order
 
 | Group | Key | Count | What |
 | --- | --- | --- | --- |
 | Edit | `direct` | 1 | The edited fact as a question, in the edit's own wording. |
-| | `functional` | 1 | Revision of an ABox or TBox fact: the old answer as a yes/no question ("Is the pancreas the organ that produces insulin?"). Expected **no** when the old answer is ruled out (functional role, disjoint classes, a number); expected **yes** for a many-valued edit, where adding a value keeps the old one (it tests that the old value is not wrongly removed). Not for RBox. `reason`: `functional`, `disjoint`, `cardinality`, `exclusive` (a many-valued relation whose values exclude each other at the grain asked, e.g. one sea basin per place) or `many_valued`. |
-| Invariance | `contextual` | 1 | The direct question after one distracting sentence (section 9). |
-| | `paraphrase` | 1 (none for RBox) | The direct question in other words. |
-| | `cross_lingual` | 2 | The direct question in Chinese (`zh`) and Spanish (`es`). |
-| Logical entailment | `propositional` | 3 | Propositional reasoning: negation, conjunction, disjunction of the edited fact, as yes/no. |
+| | `functional` | 1 | Revision of an ABox or TBox fact: the old answer as a yes/no question ("Is the pancreas the organ that produces insulin?"). Expected **no** when the old answer is ruled out (functional role, disjoint classes, a number); expected **yes** for a many-valued edit, where adding a value keeps the old one (it tests that the old value is not wrongly removed). For RBox the old property ("Is 'is the capital of' asymmetric?"). `reason`: `functional`, `disjoint`, `cardinality`, `exclusive` (a many-valued relation whose values exclude each other at the grain asked, e.g. one sea basin per place) or `many_valued`. |
+| Invariance | `contextual` | 1 (ABox only, section 3c) | The direct question after one distracting sentence (section 9). |
+| | `paraphrase` | 1 | The direct question in other words. |
+| | `cross_lingual` | 2 (ABox only) | The direct question in Chinese (`zh`) and Spanish (`es`). |
+| Logical entailment | `propositional` | 3 (ABox only) | Propositional reasoning: negation, conjunction, disjunction of the edited fact, as yes/no. |
 | | `derived` | 4 | The reasoning questions of section 3. |
 | Locality | `unrelated_near` | 1 | Shares the subject, relation or topic, does not follow from the edit. |
 | | `unrelated_far` | 1 | Nothing in common with the edit. |
@@ -294,7 +312,9 @@ Screen by common sense, then count on Dolma from `datasets/SidsDataset`:
    `worlds`.
 3. **No leakage**: no question or context states or implies its answer.
    Bridges are not stated in the prompt (`bridge_in_prompt` false), except
-   the supposition of a conditional question.
+   the supposition of a conditional question and the two premise-in-question
+   reasoning questions of TBox and RBox records (section 3c), whose context
+   states the member or instance, never the conclusion.
 4. **Which/who only when unique**; otherwise yes/no.
 5. **The answer changes at the grain asked.**
 6. **Bridges are stored and untouched by the edit**; each has a `checks`
