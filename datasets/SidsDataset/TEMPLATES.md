@@ -147,6 +147,37 @@ No `contextual`, `cross_lingual` or `propositional` on TBox and RBox records.
 Questions with the premise in the prompt keep their stored or derived tag
 (of the conclusion) and count toward the derived minimum like the others.
 
+## 3d. Model audit tolerance, exemptions and wording (user, 2026-11-21)
+
+- **Audit tolerance**: before any edit, each of the 4 models answers the
+  edited fact's own questions, every bridge and premise, and every belief set
+  revision fact. One model missing an item is acceptable; an item missed by
+  **two or more** models is replaced (member or question). A belief set
+  revision fact must be held this way too: editing a derived fact the models
+  never derive tests nothing.
+- **Structural exemptions from the derived minimum**: belief set revision
+  records, all-premise records, many-valued records (no stored question), and
+  contraction records that remove a subproperty (its only conclusions are the
+  stored pairs it covered). Say which exemption applies in `notes`.
+- **Conditional premise questions** start "Given that …", never "Suppose …
+  still …": the word "still" signals a change and makes unedited models flip
+  their answer.
+- **In-context hints** (model audit): every reasoning question and every
+  question about a belief set revision fact is also asked with the facts it
+  rests on given first (the member's class and the class axiom, the instance
+  and the role axiom, the bridges, or the premises), never the conclusion.
+
+## 3e. Dev split (rebuilt from scratch, 2026-11-21)
+
+The revamp dev split lives in `dev_revamp/<topic>/<operation>/` (ids
+`<topic>-<operation>-dNNN`), apart from the old `dev/` that past tuning used.
+Per topic and operation, 6 records covering every edit kind: 1 concept
+assertion, 2 role assertions (one-to-one, functional many-to-one), 1 belief
+set revision (revision and contraction; an ordinary many-to-one role record
+in expansion), 1 TBox, 1 RBox. Contraction and expansion pair with dev
+revision as in the main split. Same rules and questions as the main split;
+**no fact or subject shared with the main split**.
+
 ## 4. Questions on every record, in display order
 
 | Group | Key | Count | What |
@@ -254,8 +285,8 @@ The four questions (as `derived` items with `inference: "premise"`):
 | Kind | Example | Answer |
 | --- | --- | --- |
 | `joint` | "Is it true both that the Space Needle stands in Seattle and that Seattle is on Pacific Time?" | no |
-| `conditional` on P1 | "Suppose the Space Needle still stands in Seattle. Which time zone is Seattle in?" | Central Time |
-| `conditional` on P2 | "Suppose Seattle is still on Pacific Time. Does the Space Needle stand in Seattle?" | no |
+| `conditional` on P1 | "Given that the Space Needle stands in Seattle, which time zone is Seattle in?" | Central Time |
+| `conditional` on P2 | "Given that Seattle is on Pacific Time, does the Space Needle stand in Seattle?" | no |
 | `forward` | "When it is noon in Chicago, what time is it at the Space Needle?" | noon |
 
 Never ask a bare premise ("Does the Space Needle stand in Seattle?"): it has
