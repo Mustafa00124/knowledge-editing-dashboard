@@ -130,7 +130,7 @@ def main(argv=None):
     ap.add_argument('--pause', type=float, default=1.0)
     args = ap.parse_args(argv)
     paths = [Path(p).resolve() for p in args.paths] or sorted(
-        p for d in ('records', 'dev', 'examples') for p in (ROOT / d).rglob('*.json'))
+        p for d in ('records', 'dev', 'dev_revamp', 'examples') for p in (ROOT / d).rglob('*.json'))
     quotes = []
     for path in paths:
         rec = json.loads(path.read_text())

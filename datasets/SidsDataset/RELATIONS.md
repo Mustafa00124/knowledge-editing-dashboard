@@ -176,6 +176,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `fen_chartered_to` | city a is fen-chartered to place b (fictional; expansion 0018 adds fen_chartered_to ∘ located_in ⊑ fen_chartered_to) | associative | | Lisbon is fen-chartered to Portugal. |
 | `sluice_linked_to` | place a is sluice-linked to place b (fictional; expansion 0019 makes it disjoint from borders) | associative | | Hamburg is sluice-linked to Rotterdam. |
 | `cove_wedded_to` | place a is cove-wedded to place b (fictional; expansion 0020 makes it a subproperty of borders) | associative | | Lisbon is cove-wedded to Madrid. |
+| `weir_sworn_to` | city a is weir-sworn to place b (fictional; dev expansion d106 adds weir_sworn_to ∘ drains_into ⊑ weir_sworn_to) | associative | | Lahore is weir-sworn to the Indus. |
 
 | `longest_undefended_border_with` | country a shares the longest undefended border with country b | associative | `functional` | Canada shares its longest undefended border with the United States. |
 | `west_coast_on` | country a has ocean b along its west coast | associative | | Mexico has the Pacific Ocean along its west coast. |

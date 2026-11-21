@@ -360,7 +360,8 @@ def load_record(rid):
     checked like derived ones, so in memory they follow the derived list
     (rec['queries']['derived']), and rec['_qkeys'] names each position
     (derived[0], ..., related[0])."""
-    hits = list((DATASET / 'records').glob(f'*/*/{rid}.json')) + list((DATASET / 'dev').glob(f'*/*/{rid}.json'))
+    hits = list((DATASET / 'records').glob(f'*/*/{rid}.json')) + list((DATASET / 'dev').glob(f'*/*/{rid}.json')) \
+        + list((DATASET / 'dev_revamp').glob(f'*/*/{rid}.json'))
     if not hits:
         raise FileNotFoundError(f'no record {rid}')
     rec = json.loads(hits[0].read_text())

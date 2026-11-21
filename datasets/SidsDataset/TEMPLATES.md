@@ -170,7 +170,8 @@ Questions with the premise in the prompt keep their stored or derived tag
 ## 3e. Dev split (rebuilt from scratch, 2026-11-21)
 
 The revamp dev split lives in `dev_revamp/<topic>/<operation>/` (ids
-`<topic>-<operation>-dNNN`), apart from the old `dev/` that past tuning used.
+`<topic>-<operation>-d101` to `d106`, so they never collide with the old
+`dev/` ids d001 to d006), apart from the old `dev/` that past tuning used.
 Per topic and operation, 6 records covering every edit kind: 1 concept
 assertion, 2 role assertions (one-to-one, functional many-to-one), 1 belief
 set revision (revision and contraction; an ordinary many-to-one role record

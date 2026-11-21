@@ -1,0 +1,162 @@
+{
+ "id": "geography-replace-d104",
+ "notes": "Drafted by owl/encode_record.py.",
+ "entities": {
+  "liberty_bell": "the Liberty Bell",
+  "central_time_zone": [
+   "the Central Time Zone",
+   "Central Time"
+  ],
+  "eastern_time_zone": [
+   "the Eastern Time Zone",
+   "Eastern Time"
+  ],
+  "philadelphia": "Philadelphia",
+  "liberty_bell_stands_in_other": null,
+  "philadelphia_in_time_zone_other": null
+ },
+ "original": [
+  "in_time_zone(liberty_bell, eastern_time_zone)"
+ ],
+ "edit": [
+  "in_time_zone(liberty_bell, central_time_zone)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "stands_in(liberty_bell, philadelphia)",
+  "premise_2": "in_time_zone(philadelphia, eastern_time_zone)"
+ },
+ "firm": [],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way: The Liberty Bell stands in Philadelphia.",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "stands_in(liberty_bell, liberty_bell_stands_in_other)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way: Philadelphia is in the Eastern Time Zone.",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "in_time_zone(philadelphia, philadelphia_in_time_zone_other)"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "The Liberty Bell stands in Philadelphia.",
+  "premise_2": "Philadelphia is in the Eastern Time Zone."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "stands_in(liberty_bell, philadelphia)",
+    "in_time_zone(philadelphia, eastern_time_zone)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "stands_in(liberty_bell, philadelphia)"
+   ],
+   "find": "philadelphia in_time_zone ?",
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "given": [
+    "in_time_zone(philadelphia, eastern_time_zone)"
+   ],
+   "ask": "stands_in(liberty_bell, philadelphia)",
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "not_checked": "fol (arithmetic): clock times"
+  }
+ ],
+ "functional": {
+  "ask": "in_time_zone(liberty_bell, eastern_time_zone)"
+ },
+ "fol": {
+  "notes": "Clock times only (the forward question is yes/no: is it past noon at the Liberty Bell when it is noon in Minneapolis): which time zone the bell is in is the model's belief (the edit changes it), so it is the uninterpreted function in_time_zone; the offsets of the two zones, Minneapolis's zone and the rule that clock times differ by the offset difference are firm. The worlds (which premise gives way) do not change this arithmetic: both keep the edit (Central Time), so both give noon.",
+  "decl": {
+   "sorts": {
+    "Zone": [
+     "eastern",
+     "central"
+    ],
+    "Place": null
+   },
+   "consts": {
+    "bell": "Place",
+    "minneapolis": "Place"
+   },
+   "funcs": {
+    "in_time_zone": "Place -> Zone",
+    "utc_offset_hours": "Zone -> Real",
+    "local_time": "Place -> Int"
+   },
+   "vars": {
+    "p": "Place",
+    "q": "Place"
+   }
+  },
+  "facts": {
+   "offsets": {
+    "says": "Eastern Time is UTC-5 and Central Time UTC-6 (standard time).",
+    "z3": [
+     "utc_offset_hours(eastern) == -5",
+     "utc_offset_hours(central) == -6"
+    ]
+   },
+   "minneapolis_zone": {
+    "says": "Minneapolis is in the Central Time Zone.",
+    "z3": "in_time_zone(minneapolis) == central"
+   },
+   "clock_rule": {
+    "says": "Clock times at two places differ by the difference of their zones' offsets.",
+    "z3": "ForAll([p, q], local_time(p) == local_time(q) + 60 * (utc_offset_hours(in_time_zone(p)) - utc_offset_hours(in_time_zone(q))))"
+   }
+  },
+  "firm": [
+   "offsets",
+   "minneapolis_zone",
+   "clock_rule"
+  ],
+  "original": [
+   "in_time_zone(bell) == eastern"
+  ],
+  "edit": [
+   "in_time_zone(bell) == central"
+  ],
+  "worlds": {
+   "w1": {},
+   "w2": {}
+  },
+  "queries": [
+   {
+    "q": 3,
+    "given": {
+     "noon_in_minneapolis": {
+      "says": "It is noon in Minneapolis.",
+      "z3": "local_time(minneapolis) == 720"
+     }
+    },
+    "ask": "local_time(bell) > 720"
+   }
+  ]
+ }
+}

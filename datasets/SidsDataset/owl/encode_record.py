@@ -98,6 +98,7 @@ PHRASES = {
     'fen_chartered_to': [r'(?P<a>.+) is fen-chartered to (?P<b>.+)'],
     'sluice_linked_to': [r'(?P<a>.+) is sluice-linked to (?P<b>.+)'],
     'cove_wedded_to': [r'(?P<a>.+) is cove-wedded to (?P<b>.+)'],
+    'weir_sworn_to': [r'(?P<a>.+) is weir-sworn to (?P<b>.+)'],
 }
 NEG_VERBS = {'lie': 'lies', 'border': 'borders', 'stand': 'stands', 'have': 'has'}
 
