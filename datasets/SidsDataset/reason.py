@@ -570,10 +570,12 @@ class Record:
         if fq.get('worlds'):      # a conditional question: only the repairs that keep its supposition
             live = [w for w in live if w in fq['worlds']]
         # (b) pre
-        if ans['original'] is None:
+        if ans['original'] is None and self.op != 'insert':
             out.append({'check': 'pre', 'q': qi, 'status': 'not_checked', 'label': label,
-                        'detail': 'no original answer' + (' (insert)' if self.op == 'insert' else '')})
+                        'detail': 'no original answer'})
         else:
+            # insert: the made-up entities are unknown before the edit, so the
+            # claim must not be entailed (a null expected answer: judge())
             per = {}
             for w in live:
                 got, det = self.evaluate(fq, qi, 'pre', w)

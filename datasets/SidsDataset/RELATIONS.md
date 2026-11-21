@@ -169,6 +169,13 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `salt_pledged_to` | island a is salt-pledged to port b (fictional) | associative | `cardinality:many` | Every Greek island is salt-pledged to Piraeus. |
 | `has_cairn_port` | region a has a cairn-port in town b (fictional; insert d003 makes it functional) | associative | | Brittany has a cairn-port in Brest. |
 | `cairn_bound_to` | place a is cairn-bound to place b (fictional; insert d003 makes it asymmetric) | associative | | Trondheim is cairn-bound to Valparaíso. |
+| `reed_pledged_to` | place a is reed-pledged to place b (fictional; expansion 0015 makes it symmetric) | associative | | Lima is reed-pledged to Quito. |
+| `mere_warden_of` | town a is the mere-warden of town b (fictional; expansion 0016 makes mere_warded_by its inverse) | associative | | Hamburg is the mere-warden of Cuxhaven. |
+| `mere_warded_by` | town a is mere-warded by town b (fictional; inverse of mere_warden_of by expansion 0016) | associative | | Cuxhaven is mere-warded by Hamburg. |
+| `skiff_bound_to` | port a is skiff-bound to port b (fictional; expansion 0017 makes it symmetric) | associative | | Genoa is skiff-bound to Valencia. |
+| `fen_chartered_to` | city a is fen-chartered to place b (fictional; expansion 0018 adds fen_chartered_to ∘ located_in ⊑ fen_chartered_to) | associative | | Lisbon is fen-chartered to Portugal. |
+| `sluice_linked_to` | place a is sluice-linked to place b (fictional; expansion 0019 makes it disjoint from borders) | associative | | Hamburg is sluice-linked to Rotterdam. |
+| `cove_wedded_to` | place a is cove-wedded to place b (fictional; expansion 0020 makes it a subproperty of borders) | associative | | Lisbon is cove-wedded to Madrid. |
 
 | `longest_undefended_border_with` | country a shares the longest undefended border with country b | associative | `functional` | Canada shares its longest undefended border with the United States. |
 | `west_coast_on` | country a has ocean b along its west coast | associative | | Mexico has the Pacific Ocean along its west coast. |

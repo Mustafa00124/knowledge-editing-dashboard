@@ -26,6 +26,22 @@ What it builds (schema: owl/README.md):
   worlds      premise revision: one per repair, the premise that gives way
   functional  the functional question's claim
 
+Expansion (insert) records (InsertEncoder below): nothing is stored about the made-up
+parts, so `original` is empty, the post state is the edit plus everything the edit
+itself states (`edit.states`: one-to-one anchors, a made-up member's filler;
+`edit.members`: the made-up class's members), and every query is checked before the
+edit as well: the made-up entities are unknown, so no claim may be entailed (the
+reasoner's pre check expects "not entailed" for a null original answer). A fact
+stated in a question's prompt (a made-up relation's instance, a member given in the
+prompt) is the query's `given`; real bridges are firm background. Edit fields read:
+
+  states    [{"relation", "sentence", "placeholder"?}]  sentences the edit states
+            (placeholder: the object is an unnamed individual, e.g. a dry season
+            that a universal axiom then pins to its value)
+  parent    TBox: the real parent of the made-up class (axiom: "MadeUpClass ⊑ ...")
+  members   TBox: made-up members the edit places in the class
+  alternatives  TBox, find questions: the other values the forced choice offers
+
 Contraction (delete) records are drafted from the paired revision encoding
 (draft_contraction below): the original stays, the edit is dropped, the stored
 original-world conclusions the revision overrode (`gives_up`) go, a premise
@@ -73,6 +89,15 @@ PHRASES = {
     'enclave_within': [r'(?P<a>.+) is an enclave within (?P<b>.+)'],
     'borders': [r'(?P<a>.+) borders (?P<b>.+)'],
     'erupts': [r'(?P<a>.+) erupts (?P<b>.+?)(?: lava)?'],
+    'dry_season_in': [r"(?P<a>.+)'s dry season is (?P<b>.+)"],
+    # made-up relations (RELATIONS.md, expansion records)
+    'reed_pledged_to': [r'(?P<a>.+) is reed-pledged to (?P<b>.+)'],
+    'mere_warden_of': [r'(?P<a>.+) is the mere-warden of (?P<b>.+)'],
+    'mere_warded_by': [r'(?P<a>.+) is mere-warded by (?P<b>.+)'],
+    'skiff_bound_to': [r'(?P<a>.+) is skiff-bound to (?P<b>.+)'],
+    'fen_chartered_to': [r'(?P<a>.+) is fen-chartered to (?P<b>.+)'],
+    'sluice_linked_to': [r'(?P<a>.+) is sluice-linked to (?P<b>.+)'],
+    'cove_wedded_to': [r'(?P<a>.+) is cove-wedded to (?P<b>.+)'],
 }
 NEG_VERBS = {'lie': 'lies', 'border': 'borders', 'stand': 'stands', 'have': 'has'}
 
@@ -816,6 +841,9 @@ class Encoder:
             self.build_rbox()
         else:
             self.fail(f'box {rec["box"]!r} not supported')
+        return self.assemble()
+
+    def assemble(self):
         # entities named only in a query
         out = {'id': self.rid}
         entities = {k: (v[0] if v and len(v) == 1 else v) for k, v in self.entities.items()}
@@ -843,6 +871,266 @@ class Encoder:
         if self.todo:
             out['todo'] = self.todo
         return out
+
+
+class InsertEncoder(Encoder):
+    """Formal encoding of an expansion (insert) record (TEMPLATES 3b)."""
+
+    def read_state(self, st):
+        """An edit.states entry -> formal axiom (entities created)."""
+        p = parse_sentence(st['sentence'], st['relation'])
+        if p is None:
+            self.fail(f'state {st["sentence"]!r}: no {st["relation"]} template in PHRASES')
+            return None
+        a, b, neg = p
+        ka = self.ent(a)
+        kb = self.placeholder(CP.slug(norm(b))) if st.get('placeholder') else self.ent(b)
+        if st.get('placeholder'):
+            self.entities[kb] = None
+        self.state_objects[st['relation']] = kb
+        return self.rel_axiom(st['relation'], ka, kb, neg)
+
+    def states(self):
+        out = []
+        for st in self.rec['edit'].get('states') or []:
+            ax = self.read_state(st)
+            if ax:
+                out.append(ax)
+        return out
+
+    def fact_for(self, *a, **k):          # nothing about a made-up entity is stored
+        return None
+
+    def given_from_bridge(self, i, d, sent, rel, what):
+        """A bridge sentence that states an instance of a made-up relation: a fact the prompt gives."""
+        ax = self.sentence_fact(sent, rel, what)
+        return ax
+
+    # ----- ABox role assertion (made-up subject, or subject and object)
+
+    def build_ins_role(self):
+        e = self.rec['edit']
+        r = self.rec['relation']
+        a, b2 = self.ent(e['subject']), self.ent(e['object'])
+        self.state_objects = {}
+        self.original, self.edit = [], [f'{r}({a}, {b2})'] + self.states()
+        for i, d in enumerate(self.derived()):
+            self.queries.append(self.ins_role_item(i, d, r, a, b2))
+
+    def ins_role_item(self, i, d, r, a, b2):
+        where = f'q{i}'
+        self.cur = i
+        kind, parts = self.question_relation(d, r)
+        yn = self.yn(d['new_answer'])
+        bridges = d.get('bridge') or []
+        q = {'q': i}
+        if kind == 'inverse':
+            s = next((x for x in parts if x != r), None)
+            if yn is not None or s is None:
+                self.fail(f'{where}: a yes/no inverse question on an assertion edit needs hand encoding')
+                return {'q': i, 'not_checked': 'see todo'}
+            q['find'] = f'{b2} {s} ?'
+            self.answer(d['new_answer'])
+            return q
+        if kind == 'sub':
+            s = parts[1]
+            if yn is None:
+                q['find'] = f'{a} {s} ?'
+                self.answer(d['new_answer'])
+            else:
+                claim = self.claim_from_fact(d, s, where)
+                if claim:
+                    q['ask'] = claim
+            return q
+        if kind == 'chain':
+            first, second, target = parts
+            for bi, sent in enumerate(bridges):
+                fact = self.sentence_fact(sent, second, f'{where} bridge {bi + 1}')
+                if fact:
+                    self.add_bg(f'bridge_q{i}', fact, firm=True, ref=sent)
+            if yn is None:
+                q['find'] = f'{a} {target} ?'
+                self.answer(d['new_answer'])
+            else:
+                claim = self.claim_from_fact(d, target, where)
+                if claim:
+                    q['ask'] = claim
+            return q
+        self.fail(f'{where}: derivation {d.get("derivation")!r} with axiom {d.get("axiom")!r} not supported')
+        return {'q': i, 'not_checked': 'see todo'}
+
+    # ----- ABox concept assertion (made-up member of a real class)
+
+    def build_ins_ca(self):
+        e = self.rec['edit']
+        x = self.ent(e['subject'])
+        cls = e['object']
+        self.classes.add(cls)
+        self.state_objects = {}
+        self.original, self.edit = [], [f'{x} : {cls}'] + self.states()
+        for i, d in enumerate(self.derived()):
+            self.queries.append(self.ins_concept_item(i, d, x, cls))
+
+    def ins_concept_item(self, i, d, x, cls, given=None):
+        where = f'q{i}'
+        self.cur = i
+        ax = parse_record_axiom(d.get('axiom') or '')
+        if ax is None:
+            self.fail(f'{where}: cannot read the axiom {d.get("axiom")!r}')
+            return {'q': i, 'not_checked': 'axiom not readable'}
+        c, kind, role, formal, filler, fk = ax
+        yn = self.yn(d['new_answer'])
+        q = {'q': i}
+        if kind == 'incl':
+            q['ask'] = f'{x} : {filler}'
+        else:
+            if fk == 'nominal':
+                self.nominal(filler)
+            if kind == 'exist' and fk != 'nominal':
+                q['ask'] = f'{x} : {role} some {filler}'
+            elif kind == 'univ' and fk != 'nominal':
+                y = self.state_objects.get(role)
+                if y is None:
+                    self.fail(f'{where}: a universal question about a made-up member needs the filler stated in edit.states ({role})')
+                    return {'q': i, 'not_checked': 'see todo'}
+                q['ask'] = f'{y} : {filler}'
+            else:
+                if kind == 'univ' and not self.state_objects.get(role):
+                    # the question presupposes the member has some value
+                    self.add_bg(f'{x}_has_{role}', f'{x} : {role} some Thing', firm=True)
+                    self.notes.append(f'q{i} presupposes {x} has some {role}: firm {x}_has_{role}.')
+                if yn is None:
+                    q['find'] = f'{x} {role} ?'
+                    self.answer(d['new_answer'])
+                    alts = [self.nominal_key(a) for a in self.rec['edit'].get('alternatives') or []]
+                    if alts:
+                        q['candidates'] = alts
+                else:
+                    q['ask'] = f'{x} : {role} value {filler}'
+        if given:
+            q['given'] = given
+        return q
+
+    def nominal_key(self, text):
+        k = self.answer(text)
+        return k
+
+    # ----- TBox (made-up class under a real parent)
+
+    def build_ins_tbox(self):
+        e = self.rec['edit']
+        ax = parse_record_axiom(e.get('axiom') or '')
+        if ax is None:
+            self.fail(f'edit axiom {e.get("axiom")!r} unreadable')
+            return
+        cls, kind, role, formal, filler, fk = ax
+        self.new_cls = cls
+        if fk == 'nominal':
+            self.nominal(filler)
+        self.state_objects = {}
+        self.original = []
+        self.edit = [f'{cls} ⊑ {e["parent"]}', formal]
+        self.members = {}
+        for name in e.get('members') or []:
+            k = self.ent(name)
+            self.members[k] = name
+            self.edit.append(f'{k} : {cls}')
+        self.edit += self.states()
+        for i, d in enumerate(self.derived()):
+            bridges = d.get('bridge') or []
+            given = None
+            subj = None
+            if bridges:
+                m = re.match(r'(.+?) (?:is|are|has|have) ', bridges[0].strip())
+                subj = self.ent(m.group(1)) if m else None
+            if subj is None:
+                self.fail(f'q{i}: a TBox question needs a membership bridge')
+                self.queries.append({'q': i, 'not_checked': 'see todo'})
+                continue
+            if subj not in self.members:
+                given = [f'{subj} : {cls}']
+                self.bridge_refs[f'q{i}.given.0'] = bridges[0]
+            self.queries.append(self.ins_concept_item(i, d, subj, cls, given=given))
+
+    # ----- RBox (made-up relation)
+
+    def build_ins_rbox(self):
+        e = self.rec['edit']
+        new = parse_property_axiom(e.get('axiom') or '')
+        if new is None:
+            self.fail(f'edit axiom {e.get("axiom")!r} unreadable')
+            return
+        self.original, self.edit = [], [new]
+        self.state_objects = {}
+        self.edit += self.states()
+        for i, d in enumerate(self.derived()):
+            self.queries.append(self.ins_rbox_item(i, d))
+
+    def ins_rbox_item(self, i, d):
+        where = f'q{i}'
+        self.cur = i
+        ax = (d.get('axiom') or '').strip()
+        fresh = self.rec['relation']                   # the made-up relation the edit gives a property
+        q = {'q': i}
+        given, mode = [], None
+        m = re.fullmatch(r'(\w+) ≡ (\w+)⁻', ax)
+        mc = re.fullmatch(r'(\w+) ∘ (\w+) ⊑ (\w+)', ax)
+        md = re.fullmatch(r'Disjoint\((\w+),\s*(\w+)\)', ax)
+        ms = re.fullmatch(r'(\w+) ⊑ (\w+)', ax)
+        if m:
+            inst_rel, target = m.group(1), m.group(2)
+            if m.group(1) == m.group(2):
+                target = inst_rel
+        elif mc:
+            inst_rel, target = mc.group(1), mc.group(3)
+        elif md:
+            inst_rel, target, mode = md.group(1), md.group(1), 'consistent'
+        elif ms:
+            inst_rel, target = ms.group(1), ms.group(2)
+        else:
+            self.fail(f'{where}: axiom {ax!r} not supported')
+            return {'q': i, 'not_checked': 'see todo'}
+        bridges = d.get('bridge') or []
+        fictional = 'fictional' in (self.rels.get(inst_rel, {}).get('reads') or '')
+        other = mc.group(2) if mc else (md.group(2) if md else None)
+        for bi, sent in enumerate(bridges):
+            inst = parse_sentence(sent, inst_rel) if fictional else None
+            if inst is not None:             # an instance of the made-up relation: the prompt gives it
+                a, b, neg = inst
+                given.append(self.rel_axiom(inst_rel, self.ent(a), self.ent(b), neg))
+                self.bridge_refs[f'q{i}.given.{len(given) - 1}'] = sent
+            elif other:                      # a real bridge: stored, firm background
+                f = self.sentence_fact(sent, other, f'{where} bridge {bi + 1}')
+                if f:
+                    self.add_bg(f'bridge_q{i}', f, firm=True, ref=sent)
+            else:
+                self.fail(f'{where}: bridge {sent!r} is not an instance of {inst_rel}')
+        p = parse_sentence(d['fact'], target)
+        if p is None:
+            self.fail(f'{where}: cannot read the fact {d["fact"]!r} as a {target} claim')
+            return {'q': i, 'not_checked': 'see todo'}
+        q['ask'] = self.rel_axiom(target, self.ent(p[0]), self.ent(p[1]))
+        if mode:
+            q['mode'] = mode
+        if given:
+            q['given'] = given
+        return q
+
+    def build(self):
+        rec = self.rec
+        if rec['edit_operation'] != 'insert':
+            self.fail('InsertEncoder reads insert records only')
+        elif rec['box'] == 'abox' and rec.get('assertion') == 'concept':
+            self.build_ins_ca()
+        elif rec['box'] == 'abox' and rec.get('assertion') == 'role':
+            self.build_ins_role()
+        elif rec['box'] == 'tbox':
+            self.build_ins_tbox()
+        elif rec['box'] == 'rbox':
+            self.build_ins_rbox()
+        else:
+            self.fail(f'box {rec["box"]!r} not supported')
+        return self.assemble()
 
 
 def draft_contraction(rid):
@@ -887,7 +1175,7 @@ def main(argv):
         if D.load_record(rid)['edit_operation'] == 'delete':
             out = draft_contraction(rid)
         else:
-            enc = Encoder(rid)
+            enc = (InsertEncoder if D.load_record(rid)['edit_operation'] == 'insert' else Encoder)(rid)
             out = enc.build()
         path = D.FORMAL_DIR / f'{rid}.json'
         text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'

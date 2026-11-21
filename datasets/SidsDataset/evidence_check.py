@@ -14,6 +14,8 @@ gives each fact a verdict against its label:
   derived : ok when every judged query is clearly low (under 100) in both
             corpora. 100-999 (AND) is "in between"; 1000+ or a phrase >= 100
             reads as stored, so the label is "mislabelled".
+  fictional: ok when every judged query (the made-up names) counts 0 to 5 in both
+            corpora (expansion records).
   Queries that are not judged are flagged: three-term ANDs (return 0 as an
   artefact) and co-occurrences on continent-level targets (meaningless; use
   exact-sentence counts). A fact left with no judged query is "unverifiable"
@@ -60,6 +62,7 @@ ROOT = Path(__file__).resolve().parent
 PROBES = ROOT / 'evidence_probes.json'
 REPORT = ROOT / 'staging' / 'evidence_check_report.json'
 DERIVED_MAX = 100
+FICTIONAL_MAX = 5
 GENERAL = ['africa', 'asia', 'europe', 'north america', 'south america', 'oceania', 'antarctica',
            'northern hemisphere', 'southern hemisphere', 'eastern hemisphere', 'western hemisphere']
 # records whose stored count is stated by the design (TEMPLATES 7 and the task brief)
@@ -146,6 +149,10 @@ def verdict(label, queries, counts, role=None):
         if any((hi[q] >= STORED_COOCCUR_MIN if is_and(q) else hi[q] >= DERIVED_MAX) for q in judged):
             return 'mislabelled', 'counts read as stored'
         return 'in between', 'derived needs under %d in both corpora' % DERIVED_MAX
+    if label == 'fictional':      # a made-up name: 0 to 5 in both corpora (inventory, Made-up names)
+        if all(hi[q] <= FICTIONAL_MAX for q in judged):
+            return 'ok', ''
+        return 'mislabelled', 'a made-up name is counted more than %d times in a corpus' % FICTIONAL_MAX
     return 'unverifiable', f'unknown label {label!r}'
 
 
@@ -268,7 +275,8 @@ def main(argv=None):
         # otherwise the non-premise questions need 3 derived (all of them when a
         # conflict turned some questions into premise questions).
         exempt = exemption(rec, non_premise)
-        exp = EXPECTED_STORED.get(rid[-4:])
+        # an expansion (insert) record has no stored question: nothing about a made-up entity is written anywhere
+        exp = None if rec.get('edit_operation') == 'insert' else EXPECTED_STORED.get(rid[-4:])
         notes = []
         if exempt:
             notes.append(f'exempt ({exempt})')

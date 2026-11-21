@@ -84,6 +84,14 @@ list `ask`, and each conditional with `given` and `worlds` (the repairs that kee
 translate (an unreadable sentence, an exclusivity presupposition, a forward question with time arithmetic, a functional
 question without a stored member) is left out and listed in `todo`.
 
+Expansion (insert) records are drafted the same way (`InsertEncoder`): `original` is empty, the post state is the edit
+plus whatever the edit itself states (`edit.states`: a one-to-one anchor such as the made-up country's continent, currency
+and driving side, or a made-up member's filler; `edit.members`: the made-up class's members; `edit.alternatives`: the
+other values of a forced choice), a prompt-given premise (a made-up relation's instance, a member given in the prompt) is
+the query's `given`, and real bridges are firm background. Before the edit the made-up entities are unknown, so
+`reason.py` checks every insert query's **pre** state too: nothing may be entailed (a null original answer; a `consistent`
+query expects "yes", a `follows` query "no").
+
 ### Phases
 
 - **pre**, per world: background + the world's `stores` + `original` (+ given).
