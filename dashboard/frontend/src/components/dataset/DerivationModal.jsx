@@ -30,7 +30,7 @@ const RULE_TEXT = {
   binding: 'The edit is reached through an alias, a bound individual or a new class member.',
   application: 'The edit is used to fill a field, compute a value or run a task.',
   scope: 'The boundary of what follows: the edit alone does not settle it.',
-  premise: 'A premise of the derived edited fact, asked directly: the edit forces one premise to give way, and which one is open.',
+  premise: 'A premise of the edited fact (a belief set revision), asked directly: the edit forces one premise to give way, and which one is open.',
 }
 
 export function relationProperty(rec, q, relations) {

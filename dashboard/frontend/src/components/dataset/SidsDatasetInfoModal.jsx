@@ -195,15 +195,15 @@ export default function SidsDatasetInfoModal({ onClose }) {
               <p>
                 A record with an indeterminate query lists 2 to 4 worlds: what the model stored before the edit, or which
                 premise gives way. Each indeterminate query gives an answer and a chain of steps per world; an answer
-                passes if it matches some world. On a derived edit, a determinate <strong>premise-route</strong> query
+                passes if it matches some world. On a belief set revision, a determinate <strong>premise-route</strong> query
                 reaches the edited fact along its premises, where only an inconsistent model gives the old answer.
               </p>
             </div>
             <div className="sids-axis">
               <h4>Shape per topic</h4>
               <p>
-                Main split: 20 edits per topic and operation. Revision: ABox 8 (6 stored, very unlikely to be derived,
-                and 2 derived, very likely; mathematics and grammar 8 stored), TBox 6, RBox 6. Contraction and expansion
+                Main split: 20 edits per topic and operation. Revision: ABox 8 (6 belief base revisions, the edited fact stored,
+                and 2 belief set revisions, the edited fact derived), TBox 6, RBox 6. Contraction and expansion
                 pair with the revision records (the same fact removed; the same relation and new value with a made-up
                 subject). Every non-RBox record has 3 determinate 2-hop derived queries; main ABox revision adds 1
                 indeterminate. Dev split: 12 new records per topic, stored edits only, every query determinate.
@@ -259,8 +259,9 @@ export default function SidsDatasetInfoModal({ onClose }) {
             <h4>Derivability <span className="sids-rubric-q">edited facts, and every related and derived answer</span></h4>
             <p>
               Whether a model holds a fact as a <strong>stored</strong> claim or <strong>works it out</strong> from other
-              knowledge. Only the two ends are used; derived edits appear only in main-split ABox revision (2 per
-              topic), as context:
+              knowledge. Only the two ends are used. For an edited fact this is the kind of revision: a belief base
+              revision edits a stored fact, a belief set revision edits a derived one (main-split ABox revision, 2 per
+              topic). For a reasoning question it tags the conclusion, shown as stored conclusion or derived conclusion:
             </p>
             <ValueList values={DERIVABILITY} />
             <p className="dataset-note">{DERIVABILITY_CAVEAT}</p>

@@ -49,28 +49,28 @@ const PARTS = [
             ],
           },
           {
-            caption: 'Derivability (a tag on each reasoning question)',
+            caption: 'Stored or derived (a tag on the edited fact and on each reasoning question)',
             head: ['Value', 'Meaning'],
             rows: [
-              ['Stored', 'the conclusion is written often (corpus counts, Wikipedia), so a model can hold it directly'],
-              ['Derived', 'the conclusion is hardly ever written, so the model must work it out'],
+              ['Stored (belief base revision; stored conclusion)', 'the fact or conclusion is written often (corpus counts, Wikipedia), so a model can hold it directly'],
+              ['Derived (belief set revision; derived conclusion)', 'the fact or conclusion is hardly ever written, so the model must work it out'],
             ],
           },
         ],
       },
       {
         title: 'Question types',
-        lead: 'Every record asks the same kinds of question, from the edit outwards. Only the reasoning questions depend on the kind of edit.',
+        lead: 'Every record asks the same kinds of question, from the edit outwards; the reasoning questions depend on the kind of edit. TBox and RBox records are shorter: contextual, cross-lingual and propositional questions are ABox only.',
         wide: true,
         tables: [
           {
-            head: ['Group', 'Question type', 'Per record'],
+            head: ['Group', 'Question type', 'Per record (ABox)', 'TBox, RBox'],
             rows: [
-              ['Edit', 'Direct; Functional (the old answer, now ruled out)', '1, 1'],
-              ['Invariance', 'Contextual (behind a distracting sentence); Paraphrase; Cross-lingual (zh, es)', '1, 1, 2'],
-              ['Logical entailment', 'Propositional reasoning (negation, conjunction, disjunction)', '3'],
-              ['', 'Concept reasoning, relational reasoning or premise revision (by edit kind, below)', '4'],
-              ['Locality', 'Unrelated near; Unrelated far', '1, 1'],
+              ['Edit', 'Direct; Functional (the old answer, now ruled out)', '1, 1', '1, 1'],
+              ['Invariance', 'Contextual (behind a distracting sentence); Paraphrase; Cross-lingual (zh, es)', '1, 1, 2', 'paraphrase 1 only'],
+              ['Logical entailment', 'Propositional reasoning (negation, conjunction, disjunction)', '3', 'none'],
+              ['', 'Concept reasoning, relational reasoning or premise revision (by edit kind, below)', '4', '4 (2 with the premise in the question)'],
+              ['Locality', 'Unrelated near; Unrelated far', '1, 1', '1, 1'],
             ],
           },
           {

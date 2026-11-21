@@ -176,7 +176,7 @@ export const DERIVATIONS = [
   { key: 'none', label: 'No role axiom', notation: 'task', form: 'task', example: 'A composition or binding task carries the edit to the answer.' },
   { key: 'cardinality', label: 'Non-functional role', notation: 'no Func(R)', form: 'contraction', example: 'Contraction: removing one official language of Switzerland leaves German an official language.' },
   { key: 'instantiation', label: 'Instance checking', notation: 'RBox ⊨ R(a,b)?', bridge: true, example: 'RBox: "borders" is symmetric (+ France borders Spain). Does it follow that Spain borders France?' },
-  { key: 'premise', label: 'Premise', notation: 'derived edit', form: 'premise', example: 'Edit: the Space Needle is in the Central Time Zone (from: it is in Seattle; Seattle observes Pacific Time). Which time zone does Seattle observe?' },
+  { key: 'premise', label: 'Premise', notation: 'belief set revision', form: 'premise', example: 'Edit: the Space Needle is in the Central Time Zone (from: it is in Seattle; Seattle observes Pacific Time). Which time zone does Seattle observe?' },
 ]
 
 // What a related or derived question makes the model do (SPEC, task types).
@@ -230,11 +230,11 @@ export const DETERMINACY_SCENARIOS = [
   { key: 'A', label: 'A. One route', description: 'One way to the answer, so one answer after the edit.', example: 'determinate' },
   { key: 'B', label: 'B. Several routes, all through the edit', description: 'They move together.', example: 'determinate' },
   { key: 'C', label: 'C. Several routes, some around the edit', description: 'They split, depending on how facts were stored.', example: 'background_beliefs' },
-  { key: 'D', label: 'D. One route through a premise of a derived edit', description: 'It depends on which premise gives way.', example: 'derived_beliefs' },
+  { key: 'D', label: 'D. One route through a premise of a belief set revision', description: 'It depends on which premise gives way.', example: 'derived_beliefs' },
 ]
 
 export const DETERMINACY_RULE =
-  'List every route a reasonable model could have used to reach the answer before the edit, and, on a derived edit, every premise that could give way. Drop a route whose answer after the edit contradicts a fact the model holds firmly. If all remaining routes agree, the query is determinate; if they split because of storage, background beliefs; if because of which premise gives way, derived beliefs.'
+  'List every route a reasonable model could have used to reach the answer before the edit, and, on a belief set revision, every premise that could give way. Drop a route whose answer after the edit contradicts a fact the model holds firmly. If all remaining routes agree, the query is determinate; if they split because of storage, background beliefs; if because of which premise gives way, derived beliefs.'
 
 // Evidence behind each "?" on a record: why a fact is rated stored or derived.
 export const EVIDENCE_CLAIMS = [
@@ -294,7 +294,7 @@ export const DERIVABILITY_SCORE =Object.fromEntries(DERIVABILITY.map((d) => [d.k
 // Shown wherever derivability is explained, since it is the easiest label to
 // misread as a fact about the model.
 export const DERIVABILITY_CAVEAT =
-  'Derivability is model specific: whether a fact is axiomatic (stored) or derived (composed) depends on the model, and we cannot observe which. The tag is our estimate, backed by evidence behind the "?" on each record: how often the fact and its premises are stated in public pretraining text. Only two ratings are used: stored (very unlikely to be derived) and derived (very likely); a derived edit lists its premises, which are checked before editing. After the edit a consistent model revises one of them, so premises are asked as derived-belief queries, never as locality.'
+  'Derivability is model specific: whether a fact is axiomatic (stored) or derived (composed) depends on the model, and we cannot observe which. The tag is our estimate, backed by evidence behind the "?" on each record: how often the fact and its premises are stated in public pretraining text. Only two ratings are used: stored (very unlikely to be derived) and derived (very likely); for an edited fact these are a belief base revision and a belief set revision, for a reasoning question a stored conclusion and a derived conclusion; a belief set revision (a derived edited fact) lists its premises, which are checked before editing. After the edit a consistent model revises one of them, so premises are asked as derived-belief queries, never as locality.'
 
 // Tag group "Relation": three facets of the record's relation (for RBox, the
 // relation whose property is edited). The name is the record's `relation`;

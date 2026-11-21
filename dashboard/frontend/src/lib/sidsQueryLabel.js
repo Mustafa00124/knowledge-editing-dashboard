@@ -55,7 +55,7 @@ export function queryLabel(type, item = {}) {
     if (item.derivation && item.derivation !== 'none') inner.push(DERIVATION_NAME[item.derivation] || item.derivation)
     if (item.task && item.task !== 'answer') inner.push(item.task)
     // Revamp records tag each reasoning question as stored or derived.
-    if (item.inference && item.derivability) inner.push(item.derivability === 'very_unlikely' ? 'stored' : 'derived')
+    if (item.inference && item.derivability) inner.push(item.derivability === 'very_unlikely' ? 'stored conclusion' : 'derived conclusion')
   }
   if (type === 'cross_lingual' && item.language) inner.push(item.language)
   return inner.length ? `${base} (${inner.join(', ')})` : base
