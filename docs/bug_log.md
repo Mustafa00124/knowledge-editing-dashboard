@@ -399,6 +399,12 @@ results were rerun.
   re-judged from their saved answers with
   `experiments/run_experiment/rejudge_answers.py` (locality and grammar
   verdicts reused, originals kept in each run's `judge_v3_backup/`).
+- **Re-judged (2026-11-21):** the dev v2 step-1 rerun (3,820 runs) with the current code, and
+  version 1 steps 1-3 (3,629 runs: 2,284 step 1, 1,345 steps 2-3) with the evaluation code of
+  their time (`93daa10^`; stored v3 verdicts replay to identical scores through it), 0 errors.
+  Version 1 step 0 was not re-judged. With the corrected scores 16 of the 96 step-3 decisions
+  change, mostly layer windows of the locate-then-edit methods and mostly on Qwen; the step-1
+  effects barely move. Analysis: `docs/hparam_rejudge_v1/README.md`.
 - **Side note:** every run's `summary.json` says
   `evaluation_config.judge_model: deepseek-chat`. That block is the unused
   EasyEdit-style evaluator's metadata, written for every run
@@ -426,6 +432,10 @@ works. Stage 1 of the new plan handles them through its ranges.
 
 ## Analysis mistakes (no effect on code or results)
 
+- `docs/hparam_analysis.md` (section 3) says LoCo's constraint "all" beats "implication" on
+  the objective. Step 1 says the opposite under both judges (implication +4 to +7); "all" gives
+  higher Locality (+5 to +8) and passes the gates more often. The final values use "all"
+  (`docs/hparam_rejudge_v1/README.md`, section 4).
 - I first said LoCo's fluency loss was a settings problem. It was bug 3.
 - I said the unedited models "know" only 16-20 of 40 dev facts, with RBox at
   0. That misread the "known" definition. The model audit shows the models
