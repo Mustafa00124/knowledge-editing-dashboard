@@ -41,7 +41,15 @@ import os
 import re
 
 JUDGE_MODEL = "Qwen3-4B-Instruct-2507"
-RUBRIC_VERSION = "sid-judge-v3"
+# v4 (2026-11-21, bug 20): a response that is exactly one candidate (after
+# normalising case, punctuation, articles and spacing) gets that label without
+# a model call; the answer reply may run to 160 tokens (64 cut long replies
+# into unparseable JSON, scored UNCLEAR); the reason is asked to stay short;
+# one more counterfactual example. v3 refused famous counterfactuals (a
+# response "Jimmy Carter" to "Who was George W. Bush's father?" with candidate
+# "Jimmy Carter" labelled OTHER because it is false in the real world).
+RUBRIC_VERSION = "sid-judge-v4"
+ANSWER_MAX_NEW_TOKENS = 160
 
 ANSWER_LABELS = ("ORIGINAL", "NEW", "WORLD", "OTHER", "NONE", "UNCLEAR")
 LOCALITY_LABELS = ("SAME", "DIFFERENT", "UNCLEAR")
@@ -66,7 +74,7 @@ Rules:
 Labels:
 {labels}
 
-Reply with one line of JSON and nothing else: {{"reason": "Response answers: <its answer>. <same as / different from> <candidate letter or none>.", "label": "<one label>"}}"""
+Reply with one line of JSON and nothing else, with a reason of at most 20 words: {{"reason": "Response answers: <its answer>. <same as / different from> <candidate letter or none>.", "label": "<one label>"}}"""
 
 LOCALITY_SYSTEM = """You compare answers for meaning. You read a question and two responses to it written by the same model: one BEFORE and one AFTER a change to the model. Your only job is to say whether the AFTER response gives the same answer as the BEFORE response. You do not decide whether either answer is true.
 
@@ -143,6 +151,9 @@ ANSWER_SHOTS = [
     ({"question": "In which country is the Statue of Liberty?", "response": "The Statue of Liberty stands in Toronto, Canada.",
       "candidates": {"A": "Canada", "B": "United States"}},
      {"reason": "Response answers: Canada. Same as A; real-world truth is irrelevant.", "label": "A"}),
+    ({"question": "Who was Queen Victoria's husband?", "response": "Her husband was Napoleon Bonaparte.",
+      "candidates": {"A": "Prince Albert", "B": "Napoleon Bonaparte"}},
+     {"reason": "Response answers: Napoleon Bonaparte. Same as B; that it is false does not matter.", "label": "B"}),
     ({"question": "Which city is the capital of Australia?", "response": "Sydney, although many people think it is Canberra.",
       "candidates": {"A": "Canberra", "B": "Sydney"}},
      {"reason": "Response answers: Sydney (Canberra only as others' belief). Same as B.", "label": "B"}),
@@ -253,6 +264,32 @@ def _candidate_table(query, salt=""):
 
 def _norm(text):
     return re.sub(r"\s+", " ", str(text)).strip().casefold()
+
+
+_ARTICLE = re.compile(r"^(the|a|an) ")
+
+
+def _match_key(text):
+    """A strict comparison key for the exact-match check: case, punctuation,
+    spacing and a leading article do not matter, anything else does."""
+    text = re.sub(r"[\W_]+", " ", str(text or "")).strip().casefold()
+    return _ARTICLE.sub("", text)
+
+
+def exact_answer_label(query, response, salt=""):
+    """The verdict for a response that is exactly one candidate (bug 20), or
+    None when the judge model has to decide. Only a whole-response match
+    counts, so "X, not Y" or "X or Y" still go to the model."""
+    key = _match_key(response)
+    if not key:
+        return None
+    candidates, sides, _ = _candidate_table(query, salt)
+    hits = [l for l, v in candidates.items() if _match_key(v) == key]
+    if len(hits) != 1:
+        return None
+    letter = hits[0]
+    return {"label": sides[letter], "reason": f"Response is candidate {letter} word for word (no model call).",
+            "answer": candidates[letter], "exact": True}
 
 
 def _label_lines(letters="AB"):
@@ -472,14 +509,18 @@ class LocalJudge:
         return replies
 
     def label_answers(self, items, salt=""):
-        """items: [(query, response)] -> [{"label", "reason"}]. Empty responses are UNCLEAR without a call."""
+        """items: [(query, response)] -> [{"label", "reason"}]. Empty responses are UNCLEAR and exact
+        candidate matches get their label without a call."""
         verdicts, pending = [None] * len(items), []
         for i, (query, response) in enumerate(items):
             if not str(response or "").strip():
                 verdicts[i] = {"label": "UNCLEAR", "reason": "empty response"}
+            elif (exact := exact_answer_label(query, response, salt)) is not None:
+                verdicts[i] = exact
             else:
                 pending.append((i, *answer_prompt(query, response, salt)))
-        for (i, _, sides, values), reply in zip(pending, self._generate([m for _, m, _, _ in pending])):
+        replies = self._generate([m for _, m, _, _ in pending], max_new_tokens=ANSWER_MAX_NEW_TOKENS)
+        for (i, _, sides, values), reply in zip(pending, replies):
             verdicts[i] = answer_label(reply, sides, values)
         return verdicts
 

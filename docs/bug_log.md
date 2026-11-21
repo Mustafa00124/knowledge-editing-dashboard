@@ -34,6 +34,7 @@ results were rerun.
 | 10 | FiDAL's default layer band breaks Qwen | FiDAL on Qwen (default and 4 screen runs) | Ours (config) | Fixed: default configs and step-1 specs start at layer 2 |
 | 11 | Fluency score blind to word salad | fluency metric, all methods | ROME/MEMIT metric (borrowed) | No fix needed: the judge gate catches it |
 | 12 | Indeterminate derived questions passed on any world, including the original answer | indeterminate generalization (sid evaluation), all methods | Ours (the metric's design) | New main evaluation `sid_main`; sweeps' generalizability was already determinate-only (bug 8) |
+| 20 | Answer judge refused famous counterfactuals and cut long replies | every Sid's Dataset score from the answer judge (rewrite, paraphrase, cross-lingual, propositional, generalizability), all methods; worst on the dev v2 screen | Ours (judge rubric and reply limit) | Fixed (sid-judge-v4); runs re-judged from saved answers, no edits redone |
 
 ## 1. Learning rates like `5e-05` read as text
 
@@ -371,6 +372,38 @@ results were rerun.
   manifest rebuild skips a summary it cannot parse instead of failing. Runs
   already running keep the old code, so a few more such failures are possible
   until they finish; rerun them from the Failures view.
+
+## 20. Answer judge refused famous counterfactuals and cut long replies
+
+- **What happened (found 2026-11-19):** the local answer judge (Qwen3-4B,
+  `sid-judge-v3`) labelled responses that are word for word the new answer as
+  OTHER when the edit moves a famous fact to a famous wrong answer, reasoning
+  from real-world truth despite the rubric ("Jimmy Carter" to "Who was George
+  W. Bush's father?": "Incorrect real-world fact ... does not match A or B").
+  Its 64-token reply limit also cut long replies into unparseable JSON, scored
+  UNCLEAR and dropped from the denominator, so one miss then failed the 0.9
+  rewrite gate on 10 edits. On the step-1 rerun on the dev v2 screen (3,820
+  runs): `people-replace-d001` direct exact matches mislabelled 89% of the
+  time, `finance-replace-d001` paraphrase 100%, history and technology direct
+  often; correcting exact matches alone raised mean rewrite 0.73 -> 0.81 and
+  gate-passing runs 642 -> 1,432. The old 40-record tuning (steps 0-3) had it
+  too but rarely: 1% of direct and 12% of paraphrase exact matches (the
+  Elements by Archimedes, C. P. E. Bach, Ciudad Juarez).
+- **Origin:** ours (`experiments/sid_eval/judge.py`: no exact-match check,
+  64-token answer replies; the small judge ignores rule 1 on famous facts).
+- **Fix (2026-11-21, `sid-judge-v4`):** a response that is exactly one
+  candidate (case, punctuation, spacing and a leading article aside) gets
+  that label without a model call; answer replies may run to 160 tokens and
+  the reason is asked to stay under 20 words; one more counterfactual worked
+  example; the failing cases join `judge_cases.json`. Finished runs are
+  re-judged from their saved answers with
+  `experiments/run_experiment/rejudge_answers.py` (locality and grammar
+  verdicts reused, originals kept in each run's `judge_v3_backup/`).
+- **Side note:** every run's `summary.json` says
+  `evaluation_config.judge_model: deepseek-chat`. That block is the unused
+  EasyEdit-style evaluator's metadata, written for every run
+  (`run_experiment.py`, `semantic.metadata()`); the Sid judge's own metadata is
+  `sid_evaluation`. No DeepSeek call was ever made for these runs.
 
 ## Not bugs (checked, caused by settings or by the method)
 
