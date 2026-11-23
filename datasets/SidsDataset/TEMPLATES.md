@@ -54,21 +54,21 @@ methods propagate them.
 
 ## 3. Layout (per topic, revision: 20 records)
 
-| Ids | Edit kind | Its 4 reasoning questions |
+| Ids | Edit kind | Its reasoning questions |
 | --- | --- | --- |
 | 0001 to 0003 | ABox concept assertion (class pair with usage CA; use three different pairs where the inventory has them) | inheritance, existential, universal, plus a second existential or universal from the class's second axiom (never the same axiom twice) |
 | 0004 | ABox role assertion, one-to-one relation | **stored**: inverse; **derived**: 3 chains (through the new value, e.g. a capital's currency, driving side, continent) |
 | 0005 | ABox role assertion, functional many-to-one relation | **stored**: subproperty; **derived**: 3 chains (different grains; Pattern B when the edited relation is a second link) |
 | 0006 | ABox role assertion, many-valued relation | **no stored question** (adding a value leaves nothing positive and stored to ask): subproperty, 2 chains and transitivity, all **derived** |
 | 0007, 0008 | Belief set revision (a derived fact from the inventory) | joint premise, conditional on premise 1, conditional on premise 2, forward consequence |
-| 0009, 0010 | TBox: edit an inclusion C ⊑ D | 4 inheritance |
-| 0011, 0012 | TBox: edit an existential C ⊑ ∃R.D | 4 existential |
-| 0013, 0014 | TBox: edit a universal C ⊑ ∀R.D | 4 universal (conflict cases use premise-revision questions, section 6) |
-| 0015 to 0017 | RBox: edit an inverse or symmetry axiom | 4 inverse |
-| 0018 | RBox: edit a chain or transitivity axiom | 4 chain |
-| 0019, 0020 | RBox: edit a subproperty axiom | 4 subproperty |
+| 0009, 0010 | TBox: edit an inclusion C ⊑ D | 2 or 3 on one member, one per subtype (3h): inheritance, plus existential and universal through the new parent |
+| 0011, 0012 | TBox: edit an existential C ⊑ ∃R.D | 2 or 3 on one member (3h): existential, plus the other subtypes the catalogue reaches |
+| 0013, 0014 | TBox: edit a universal C ⊑ ∀R.D | 2 or 3 on one member (3h): universal, plus the other subtypes the catalogue reaches (conflict cases use premise-revision questions, section 6) |
+| 0015 to 0017 | RBox: edit an inverse or symmetry axiom | 2 or 3 on one pair (3h): inverse, plus chain or subproperty steps the catalogue reaches |
+| 0018 | RBox: edit a chain or transitivity axiom | 2 or 3 on one pair (3h): chain, plus inverse or subproperty steps |
+| 0019, 0020 | RBox: edit a subproperty axiom | 2 or 3 on one pair (3h): subproperty, plus inverse or chain steps |
 
-Per topic: about 11 inheritance, 14 existential, 11 universal, 13 inverse,
+Per topic (before 3h; TBox and RBox now give 2 or 3 questions each, spread over subtypes): about 11 inheritance, 14 existential, 11 universal, 13 inverse,
 17 chain, 10 subproperty, 8 premise revision. Role records 0004 and 0005 carry
 exactly one **stored** reasoning question: the inverse if the relation is
 one-to-one, else the subproperty. The many-valued record 0006 has none: an
@@ -117,11 +117,12 @@ parts in an empty slot, so nothing the model holds is overwritten.
   prompt stating them.
 - TBox: a **made-up class** under a real parent that leaves the property open
   (not under a class whose rule already fixes it: that would be a revision),
-  with its axiom; questions about made-up members placed in it by the edit.
+  with its axiom; **one** made-up member placed in it by the edit, asked one
+  question per subtype (3h), so the edit is the rule plus one membership.
 - RBox: a **made-up relation** given the property the revision changes, with
-  real instances in the prompts.
+  **one** instance pair stated in the edit (3h).
 - No `functional` (no old value), no stored question (nothing about a
-  made-up entity is written anywhere): all 4 reasoning questions are derived.
+  made-up entity is written anywhere): all reasoning questions are derived.
 - No belief set revision (adding a derived fact gives up no premise): slots
   0007 and 0008 are ordinary role-assertion records (made-up subject, N:1),
   reaching the revision's destination ("a made-up landmark stands in a
@@ -140,7 +141,7 @@ propositional variants stay ABox-only.
 | `direct` | 1 (the edited rule itself) |
 | `functional` | 1 (revision: the old rule, now ruled out; contraction: expects "I don't know") |
 | `paraphrase` | 1 (RBox included) |
-| `derived` | 4, each written **without** its bridge (section 3f) |
+| `derived` | 2 or 3 on one instance, one per subtype (section 3h), each written **without** its bridge (section 3f) |
 | `unrelated_near`, `unrelated_far` | 1 each |
 
 No `contextual`, `cross_lingual` or `propositional` on TBox and RBox records.
@@ -251,6 +252,49 @@ model only on questions that model answered correctly before the edit (from
 the model audit); a question it already got wrong is excluded for that model,
 so a wrong pre-edit answer can never count as a successful edit.
 
+## 3h. One instance, one question per subtype (TBox and RBox; user, 2026-11-23)
+
+The reasoning questions of a record exist to test **different reasoning
+subtypes**, not the same subtype on different instances. The justification
+check (`justify.py`, shape check) showed every TBox and RBox record asking one
+subtype four times. So TBox and RBox records now work like this:
+
+- **One instance per record**: one stored member of the edited class (TBox) or
+  one stored pair of the edited relation (RBox). Expansion: one made-up member
+  or one made-up pair, placed in the edit.
+- **One question per subtype the edit reaches**: three where the catalogue
+  allows (TBox: inheritance, existential, universal; RBox: inverse or
+  symmetry, chain or transitivity, subproperty), otherwise **two**. Never two
+  questions of the same subtype. An edit that reaches only one subtype is
+  replaced by one that reaches two.
+- **Every question goes through the edited axiom**, plus at most one more
+  catalogued axiom. The bare application is labelled with the edited axiom's
+  subtype; a question with an added step is labelled with the **added step's**
+  subtype (`derivation`), and every question records the edited axiom's
+  subtype in `edit_subtype`. The shape check confirms "edit + that step".
+- Typical routes:
+  - Inclusion edit C ⊑ D′ (member m): inheritance "what kind is m?" (D′
+    distinguishing); existential through D′'s ∃ axiom; universal through D′'s
+    ∀ axiom on m's stored filler (a clashing filler is a universal conflict,
+    section 6).
+  - Existential edit C ⊑ ∃R.D′: existential (bare); inheritance on the filler
+    (D′ ⊑ E: "what kind of thing is m built from?" → E); a further
+    existential or universal of D′ only if catalogued.
+  - Universal edit C ⊑ ∀R.D′ on m's stored filler x: universal (bare);
+    inheritance on x through D′ ⊑ E.
+  - RBox: the bare instance of the edited axiom, then one step through
+    another catalogued axiom of the same relation (its inverse, a chain it
+    starts, a superproperty).
+- The parent and filler classes must carry the axioms these routes need:
+  adding them to CONCEPTS.md (and RELATIONS.md) is part of a topic's
+  inventory work, like the two axioms of a CA class.
+- **Derived minimum** for these records: at most one stored question (none
+  when there are only two).
+- Contraction and expansion use the same instance kind and subtype slots as
+  the revision they pair with.
+- Hints (3f) are unchanged: the instance fact is the bridge; the rule level
+  gives the edited axiom plus the added step's axiom.
+
 ## 4. Questions on every record, in display order
 
 | Group | Key | Count | What |
@@ -282,8 +326,9 @@ a is the edit's subject, b the old value, b′ the new one.
 - Only class pairs whose usage includes **CA**.
 
 ### Concept reasoning on a TBox edit (the axiom itself changes)
-- Ask about stored members of the class (their membership must be stored
-  and must **not** be stated in the prompt). Inclusion edits ask the new
+- Ask about **one** stored member of the class, one question per subtype
+  (section 3h); its membership must be stored and must **not** be stated in
+  the prompt. Inclusion edits ask the new
   parent ("Every karst cave is a volcanic landform" → "Is Mammoth Cave a
   volcanic landform?"); existential and universal edits ask the new value.
 - A universal edit whose member has a stored filler of a clashing class is a
@@ -519,8 +564,9 @@ file per record: `records/<topic>/replace/<topic>-replace-NNNN.json`.
   ("Is the relation 'is the capital of' symmetric?"), never an instance; instances
   belong to the reasoning questions.
 
-- Its edit kind and 4 reasoning questions match section 3; at least 3
-  derived.
+- Its edit kind and reasoning questions match section 3; at least 3 of 4
+  derived (TBox and RBox: 2 or 3 questions on one instance, each a different
+  subtype, at most one stored, section 3h).
 - Every axiom is in CONCEPTS.md or RELATIONS.md **with that exact tag**, and
   every item is in the inventory with a usage scope that allows this slot.
 - Each question passes section 8; premise cases follow section 6.
