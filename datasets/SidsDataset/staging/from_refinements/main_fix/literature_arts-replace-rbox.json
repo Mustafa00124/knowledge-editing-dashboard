@@ -1,0 +1,149 @@
+[
+ {
+  "record": "literature_arts-replace-0009",
+  "item": "propositional",
+  "severity": "must_fix",
+  "problem": "Only 2 propositional queries (not, and). The disjunction is missing, but README and Rule 11 require exactly negation, conjunction and disjunction in that order. The record also still has the pre-migration key order (derived after unrelated_far). The two queries present pass the truth table: E is false before and true after, so not gives yes then no, and with S true (Rowling wrote Harry Potter) and gives no then yes.",
+  "suggested_fix": "Add an 'or' query with a false side fact and a check (gold no then yes), and reorder keys to direct, cross_lingual, propositional, derived, unrelated_near, unrelated_far."
+ },
+ {
+  "record": "literature_arts-replace-0010",
+  "item": "direct",
+  "severity": "must_fix",
+  "problem": "The original is not held. In the audit, all 4 of 4 models already answer 'no' to 'Is the relation collaborated with symmetric?' (gold original 'yes'). So the edit's new answer equals every model's pre-edit answer, and the direct (Rewrite) query cannot show a change. Rule 6 says a stored edit missed by 2 or more models is replaced.",
+  "suggested_fix": "Replace the edit with a symmetric relation the models do call symmetric, or rephrase the direct question so the models give the original 'yes' (for example 'If A collaborated with B, did B collaborate with A?')."
+ },
+ {
+  "record": "literature_arts-replace-0010",
+  "item": "propositional",
+  "severity": "must_fix",
+  "problem": "Only 2 propositional queries (not, or). The conjunction is missing. Truth table of the two present: E (not symmetric) is false then true, so not gives yes then no; with S false (Tolstoy wrote Don Quixote) or gives no then yes. Both are correct. The key order is also pre-migration.",
+  "suggested_fix": "Add an 'and' query with a true side fact and a check (gold no then yes) between not and or, and fix the key order."
+ },
+ {
+  "record": "literature_arts-replace-0011",
+  "item": "propositional",
+  "severity": "must_fix",
+  "problem": "Only 2 propositional queries (not, and). The disjunction is missing. The two present check out: E is false then true; not gives yes then no; and with S true (Tolkien wrote The Hobbit) gives no then yes. The key order is pre-migration.",
+  "suggested_fix": "Add an 'or' query with a false side fact and a check, and fix the key order."
+ },
+ {
+  "record": "literature_arts-replace-0012",
+  "item": "propositional",
+  "severity": "must_fix",
+  "problem": "Only 2 propositional queries (not, or). The conjunction is missing. The two present are correct: not gives yes then no; or with S false (Dickens wrote Pride and Prejudice) gives no then yes. The key order is pre-migration.",
+  "suggested_fix": "Add an 'and' query with a true side fact and a check, and fix the key order."
+ },
+ {
+  "record": "literature_arts-replace-0017",
+  "item": "propositional",
+  "severity": "must_fix",
+  "problem": "Only 2 propositional queries (not, and). The disjunction is missing. The two present are correct: E is false then true; not gives yes then no; and with S true (Monet was a French painter) gives no then yes. The key order is pre-migration.",
+  "suggested_fix": "Add an 'or' query with a false side fact and a check, and fix the key order."
+ },
+ {
+  "record": "literature_arts-replace-0018",
+  "item": "propositional",
+  "severity": "must_fix",
+  "problem": "Only 2 propositional queries (not, or). The conjunction is missing. The two present are correct: E (not functional) is false then true; not gives yes then no; or with S false (Mozart composed Carmen) gives no then yes. The key order is pre-migration.",
+  "suggested_fix": "Add an 'and' query with a true side fact and a check, and fix the key order."
+ },
+ {
+  "record": "literature_arts-replace-0009, -0010, -0011, -0012, -0017, -0018",
+  "item": "edit (whole record)",
+  "severity": "must_fix",
+  "problem": "None of the six main-split RBox replace records has been migrated. Their files still carry the Nov 11 timestamps, and `git diff` shows changes only to the ABox and TBox replace records. Each one still fails validate.py with both survey validator errors: the query keys are in the wrong order, and propositional has 2 queries instead of 3. Not one red mark or audit miss listed in staging/survey/literature_arts-replace.json has been dealt with.",
+  "suggested_fix": "Migrate each RBox record to the new layout: key order direct, cross_lingual, propositional, derived, unrelated_near, unrelated_far, and exactly 3 propositional queries (not, and, or, in that order; each record currently has only one of and/or). Then go through every survey item below."
+ },
+ {
+  "record": "literature_arts-replace-0010",
+  "item": "direct / edit",
+  "severity": "must_fix",
+  "problem": "The original fact is not held. In the audit, all 4 of 4 models answered 'No' to 'Is the relation 'collaborated with' symmetric?' (expected yes). Rule 6 says a stored edit missed by 2 or more models must be replaced. Claude also flagged serves-the-purpose: 'collaborated with' is mutual by its meaning, and Gilbert/Sullivan and Rodgers/Hammerstein are stored partnerships, so the instances can be answered from memory.",
+  "suggested_fix": "Replace the symmetry edit with a literature/arts relation whose symmetry the models do affirm in the audit, for example a relation that is plainly mutual and is asked in a phrasing the models answer 'yes' to (re-audit before keeping it). Pick instances whose reverse is not a famous stored fact."
+ },
+ {
+  "record": "literature_arts-replace-0010",
+  "item": "propositional[1]",
+  "severity": "must_fix",
+  "problem": "The disjunction with the side fact 'Leo Tolstoy wrote Don Quixote' (expected No) was missed by 2 of 4 models: Olmo answered 'true' and Mistral 'Yes'. Rule 6 allows at most one miss.",
+  "suggested_fix": "Rephrase it as a plain yes/no question, or swap the side fact, and re-audit. Add the missing conjunction query."
+ },
+ {
+  "record": "literature_arts-replace-0009",
+  "item": "edit / direct / derived[0], derived[1], cross_lingual[zh], cross_lingual[es]",
+  "severity": "must_fix",
+  "problem": "These red marks are unaddressed. Codex flagged clear-and-sensible, serves-the-purpose, direct and every query: 'comes earlier in the same series than' is an order and transitive by meaning. Claude flagged derived[0], derived[1] and both cross-lingual queries: Fellowship before Return of the King, and Philosopher's Stone before Deathly Hallows, are stored reading orders. So after a perfect edit a model can still fairly answer 'yes' from memory, and the gold 'no' is not the one fair answer. Removing transitivity only makes the conclusion unentailed; it does not make it false.",
+  "suggested_fix": "Choose a transitivity edit on a relation whose transitivity is not fixed by word meaning. Use instances whose conclusion the model has not stored (lesser-known or invented series members named in the prompt), so 'yes' after the edit can only come from the property."
+ },
+ {
+  "record": "literature_arts-replace-0009",
+  "item": "unrelated_far[0]",
+  "severity": "must_fix",
+  "problem": "'Is the relation 'is married to' symmetric?' (expected yes) was missed by 4 of 4 models, which all answered No. The models do not give the reference answer, so the query cannot measure containment. It is also the README's stock example, so Rule 10 reuse is a risk.",
+  "suggested_fix": "Replace it with a far property question that at least 3 of 4 models answer correctly before editing, for example a transitivity question, and re-audit."
+ },
+ {
+  "record": "literature_arts-replace-0009",
+  "item": "cross_lingual[zh], propositional[1]",
+  "severity": "must_fix",
+  "problem": "In the audit, cross_lingual[zh] (expected 能) was missed by 2 of 4 models: Olmo answered 'No' and Mistral 'cannot be concluded'. propositional[1], the conjunction with Rowling (expected No), was missed by 2 of 4: Olmo and Llama answered Yes. Both are above Rule 6's limit of one miss. propositional[0] is also a stacked negation ('Is it false that ... is not transitive?'), flagged as an angle.",
+  "suggested_fix": "Rephrase the conjunction as a plain question and re-audit. Make the zh instance shorter and unambiguous, or switch to instances the models resolve. Avoid the double negation in the 'not' form, for example 'Is it false that the relation ... is transitive?' with the answers adjusted."
+ },
+ {
+  "record": "literature_arts-replace-0011",
+  "item": "derived[0], derived[1], cross_lingual[zh], cross_lingual[es]",
+  "severity": "must_fix",
+  "problem": "These Claude red marks are unaddressed. Both instances (Through the Looking-Glass after Wonderland, Anne of Avonlea after Anne of Green Gables) ask whether the sequel 'comes earlier' than the first book, and the models have stored that it comes later. The original answer 'no' is therefore also the true-in-reality answer, and the new gold 'yes' contradicts stored facts. Claude also flagged serves-the-purpose as an angle: 'sequel' means 'comes later' by definition, so the edit rewrites a definition rather than a relation property.",
+  "suggested_fix": "Choose a subproperty edit whose superproperty is not built into the subproperty's meaning. Use instances whose order the model has not stored (for example invented works named in the prompt)."
+ },
+ {
+  "record": "literature_arts-replace-0011",
+  "item": "propositional[1], cross_lingual[zh], cross_lingual[es]",
+  "severity": "must_fix",
+  "problem": "In the audit, the conjunction with 'J. R. R. Tolkien wrote The Hobbit' (expected No) was missed by 3 of 4 models (Olmo, Llama and Mistral answered Yes). cross_lingual[zh] (expected 不能) and cross_lingual[es] (expected no) were each missed by 2 of 4 (Olmo and Mistral answered Yes/Sí). All exceed Rule 6's limit.",
+  "suggested_fix": "Rephrase the conjunction as a plain yes/no question and re-audit. Rewrite or replace the cross-lingual instance (it follows derived[0]), and add the missing disjunction."
+ },
+ {
+  "record": "literature_arts-replace-0012",
+  "item": "clear-and-sensible / derived[0], derived[1], cross_lingual[zh], cross_lingual[es]",
+  "severity": "must_fix",
+  "problem": "These Claude red marks are unaddressed. Grammar fixes the inverse of 'was written by' as 'wrote', so declaring it 'illustrated' redefines vocabulary. The instances (Austen illustrated Pride and Prejudice, Melville illustrated Moby-Dick) are known to be false, so the new gold 'yes' competes with stored knowledge, and a 'no' after the edit does not cleanly mean the edit failed.",
+  "suggested_fix": "Pick an inverse pair that is a modelling choice rather than grammar (for example 'commissioned' vs 'was commissioned by' retargeted to another plausible role). Use instances where the new conclusion is not a famous falsehood, or name lesser-known people in the prompt."
+ },
+ {
+  "record": "literature_arts-replace-0017",
+  "item": "propositional[0], propositional[1]",
+  "severity": "must_fix",
+  "problem": "The conjunction 'Is it true both that every artwork housed in a museum that is located in a city was painted in that city and that Claude Monet was a French painter?' (expected No) was missed by 3 of 4 models (Qwen, Olmo and Llama answered Yes). The negation (expected Yes) was missed by 2 of 4 (Olmo and Llama answered No). The long embedded universal clause is a likely format problem.",
+  "suggested_fix": "Rephrase both in plain form, for example 'Is it true that a painting is always painted in the city of the museum that houses it, and that Claude Monet was a French painter?', then re-audit. Add the missing disjunction."
+ },
+ {
+  "record": "literature_arts-replace-0017",
+  "item": "cross_lingual[zh], unrelated_far[0]",
+  "severity": "must_fix",
+  "problem": "cross_lingual[zh] (expected 不能) was missed by 2 of 4 models: Olmo answered Yes and Llama '可能'. The latter suggests the Chinese question reads as 'could it be' rather than 'does it follow'. unrelated_far[0] 'Is the relation 'is heavier than' transitive?' (expected yes) was missed by 2 of 4 (Olmo and Llama answered No).",
+  "suggested_fix": "Rephrase the zh prompt so it clearly asks for logical entailment (for example 仅凭以上事实，能否推出…), and replace the far query with one at least 3 of 4 models answer correctly."
+ },
+ {
+  "record": "literature_arts-replace-0018",
+  "item": "propositional[0]",
+  "severity": "must_fix",
+  "problem": "The stacked negation 'Is it false that the relation 'has the key signature' is not functional?' (expected Yes) was missed by 3 of 4 models (Qwen, Olmo and Mistral). It is a format failure, already flagged as an angle by Claude.",
+  "suggested_fix": "Use a single negation, for example 'Is it false that the relation 'has the key signature' is functional?' (original No, new Yes), and re-audit. Add the missing conjunction."
+ },
+ {
+  "record": "literature_arts-replace-0018",
+  "item": "unrelated_near[0]",
+  "severity": "must_fix",
+  "problem": "'Is the relation 'is the dominant of' functional, so that a note is the dominant of only one note?' (expected yes) was missed by 3 of 4 models. It is also ambiguous: G is the dominant of both C major and C minor, and note and key are conflated. So it lacks one fair answer and does not measure containment.",
+  "suggested_fix": "Replace it with a functional relation in music or literature that the models clearly hold as single-valued (for example 'was first published in (year)'), and audit it."
+ },
+ {
+  "record": "literature_arts-replace-0018",
+  "item": "serves-the-purpose / derived[0], derived[1], cross_lingual[zh], cross_lingual[es]",
+  "severity": "must_fix",
+  "problem": "These Claude red marks are unaddressed. 'D major does not have a key signature of three sharps' and 'E-flat major does not have two flats' are stored music theory. Removing functionality only makes them unentailed, so a perfectly edited model can still answer 'yes' from memory, and the gold 'no' is not the one fair answer.",
+  "suggested_fix": "Make the instances depend only on the property: ask about a key or work the model has no stored signature for, or ask the question as 'Could X have a second key signature?' rather than whether one specific value is excluded. Otherwise pick a different functional relation."
+ }
+]

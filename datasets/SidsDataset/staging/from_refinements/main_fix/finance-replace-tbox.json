@@ -1,0 +1,23 @@
+[
+ {
+  "record": "finance-replace-0008",
+  "item": "edit / derived[0], derived[1], derived[2]",
+  "severity": "must_fix",
+  "problem": "listed_on is tagged cardinality:many in RELATIONS.md (line 377), and the notes agree it is many-valued. \"Every CAC 40 company is listed on the London Stock Exchange\" adds a listing but does not remove the Euronext Paris one. The CAC 40 is also defined over Euronext Paris, so a model that adds the London listing and keeps Euronext Paris is consistent. That means 'Euronext Paris' is still a correct answer after the edit, the answers do not have to change, and the queries are not determinate. derived[2] makes this worse by assuming there is only one exchange ('the exchange where they are listed').",
+  "suggested_fix": "Use a functional relation for this TBox swap. One option is the relation 'primary listing / home exchange' (every CAC 40 company's primary listing is on X), tagged functional. Another is to replace the edit with a functional class rule. Otherwise the expected answers have to accept both exchanges, and then the questions test nothing."
+ },
+ {
+  "record": "finance-replace-0020",
+  "item": "derived[1]",
+  "severity": "must_fix",
+  "problem": "The Saint-Corentin query is unchanged from before the migration, and two of four models missed its original answer there (olmo answered 'None', llama answered 'Euro'). That breaks Rule 6: at most one model may miss a query's original answer. 'Island state' with a French name suggests a French overseas territory and the euro, which competes with the class rule as a route to the answer.",
+  "suggested_fix": "Replace it with an invented mainland state that has a neutral name, like derived[0] and derived[2], and re-run the audit."
+ },
+ {
+  "record": "finance-replace-0020",
+  "item": "derived[1]",
+  "severity": "must_fix",
+  "problem": "The survey's audit miss was never dealt with. Before migration this exact question (Saint-Corentin, 'island state ... What is its currency?') was missed by 2 of 4 models: Olmo said 'None' and Llama said 'Euro'. The prompt is unchanged and the migration notes don't mention it. A French saint's name plus 'island state' points to French overseas territories and so to the euro, which means a wrong answer may be a format or bridge problem rather than a failed edit. This breaks Rule 6 (at most one of four may miss).",
+  "suggested_fix": "Replace the member with an invented name that has no French or overseas cue, and drop 'island', e.g. 'The Republic of Kossandé, a small inland state, has just joined the West African Economic and Monetary Union...'. Re-audit, and record the change in notes."
+ }
+]

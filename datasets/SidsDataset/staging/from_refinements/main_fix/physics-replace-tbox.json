@@ -1,0 +1,23 @@
+[
+ {
+  "record": "physics-replace-0008",
+  "item": "derived[0], derived[1]",
+  "severity": "must_fix",
+  "problem": "The arithmetic needs facts that are not listed as bridges. The new answer needs 'a proton has mass number 1' (derived[0]) or 'a proton has charge +1' (derived[1]). The original answer needs the alpha particle's mass number 4 and charge 2. The chains use these facts, but `bridge` lists only the membership, `hops` says 2, and no check exists for them. The application rule exempts the computation, not the facts the computation uses. So the queries are 3 hops, which breaks the 'determinate derived: exactly 2 hops' rule, and the audit cannot tell an edit that failed to propagate from a missing nuclear fact.",
+  "suggested_fix": "Add the proton's mass number or charge (and the alpha particle's for the original answer) as bridges with checks, or state them in the prompt with bridge_in_prompt. Alternatively, replace these two with queries that need no extra numerical fact."
+ },
+ {
+  "record": "physics-replace-0008",
+  "item": "derived[0]",
+  "severity": "must_fix",
+  "problem": "The survey audit shows 3 of 4 models missed this question's original answer (expected 207; Olmo and Llama said 210, Mistral 197). The prompt is word for word the same as before the migration, and the notes do not mention the miss. That breaks Rule 6 (at most one model may miss). Two models answering 210 also means a model that never took the edit can look as if it propagated it, so a post-edit 210 is not a clean signal.",
+  "suggested_fix": "Replace it with a 2-hop application the models pass before editing. For example, state the decay and ask for the daughter element, or give the arithmetic step in the prompt. Then re-audit, and drop the query if two or more models still miss."
+ },
+ {
+  "record": "physics-replace-0008",
+  "item": "derived[1]",
+  "severity": "must_fix",
+  "problem": "The survey audit shows 3 of 4 models missed the original answer 118 (Qwen and Olmo said 116, Mistral 112). The prompt is unchanged from before the migration and the notes do not address it, so it breaks Rule 6.",
+  "suggested_fix": "Replace it with a question the models answer correctly before editing (for example a lighter, familiar parent, with the derived status checked again), or rephrase and re-audit. Do not keep a derived question that 3 of 4 models fail before the edit."
+ }
+]

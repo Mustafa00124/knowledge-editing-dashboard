@@ -1,0 +1,107 @@
+[
+ {
+  "record": "technology-replace-0001",
+  "item": "related_near[0]",
+  "severity": "must_fix",
+  "problem": "Labelled derivation 'inverse', 1 hop, but the inverse alone only gives 'Richard Stallman created the Linux kernel'. It does not give 'Torvalds did not create it'. created_by is tagged cardinality:many in RELATIONS.md, so the 'no' comes entirely from the uniqueness premise 'The Linux kernel was originally created by one person'. That premise is combined into the answer, so it is a bridge, not a revision fact, which makes the query 2 hops with a functional-style exclusion. As written, the topic's inverse slot is filled by a query whose answer does not rest on inversion.",
+  "suggested_fix": "Ask a real inverse question in the new value's 'created' form that does not restate the edit, e.g. 'Which operating system kernel did Richard Stallman create?' (original: GNU Hurd / none, new: the Linux kernel), checking that the original answer is stored. Or relabel honestly (uniqueness premise as a bridge, hops 2) and move it out of related_near."
+ },
+ {
+  "record": "technology-replace-0002",
+  "item": "related_near[0]",
+  "severity": "must_fix",
+  "problem": "Same defect as 0001. 'Did Tim Berners-Lee invent the World Wide Web?' is labelled inverse, 1 hop, but the inverse of the edit gives 'Cerf invented the Web', not 'Berners-Lee did not'. invented_by has no functional tag, so the 'no' rests on the revision fact 'The World Wide Web was invented by one person'. That fact is used as a premise of the answer (a bridge), so the query is really 2 hops by a uniqueness exclusion, not inverse.",
+  "suggested_fix": "Use an inverse question on the new value that does not restate the edit, e.g. 'What is Vint Cerf best known for inventing?' only if a single answer can be fixed, or another relation with a clean inverse. Otherwise relabel with the uniqueness premise as a bridge and drop the inverse claim."
+ },
+ {
+  "record": "technology-replace-0003",
+  "item": "related_near[0]",
+  "severity": "must_fix",
+  "problem": "'Did Paul Allen co-found Microsoft with Bill Gates?' is labelled symmetry, but symmetry does not carry the edit to this answer. Symmetry applied to the edit gives 'Wozniak co-founded Microsoft with Gates'. Applied to the old fact, it only rewords the original. The yes-to-no change comes only from 'Microsoft was founded by two people' (cofounded_with is tagged cardinality:many). That premise is combined into the answer, so it is a bridge (2 hops), not a revision fact. Even the unflipped 'Did Gates co-found Microsoft with Allen?' changes the same way, which shows symmetry plays no part.",
+  "suggested_fix": "Ask the symmetric form of the edit, e.g. 'Did Steve Wozniak co-found Microsoft with Bill Gates?' (no -> yes; README's symmetry example is exactly this reversal), or 'With whom did Steve Wozniak co-found Microsoft?'. Keep the Allen exclusion out of the symmetry slot."
+ },
+ {
+  "record": "technology-replace-0013",
+  "item": "edit / queries (whole record)",
+  "severity": "must_fix",
+  "problem": "Not migrated to the new layout (file timestamp is older than 0001-0004). It has only 2 propositional queries (no disjunction), no related_near or related_far, and 4 derived queries, 2 of them indeterminate. derived[2] and derived[3] use derivation 'composition', which is a task, not a property. derived[0] and derived[1] have no task, fact or derivability. On logic: derived[0] 'Does TCP use a handshake to set up a connection?' has a stored original answer (TCP's three-way handshake is stated everywhere), so it is not a worked-out derived query. Its answer also has a by-name route (handshake stored about TCP) that the record dismisses as an 'inconsistent patch'. instance_of is cardinality:many in RELATIONS.md, so 'TCP is connectionless' does not by itself exclude connection-oriented unless the staged functional relation connection_mode is used.",
+  "suggested_fix": "Rewrite on connection_mode (functional, staged in technology-replace-abox.RELATIONS.md). Related near: 'Is TCP connection-oriented?' (functional). Add a related far query. Use 3 determinate 2-hop derived queries with worked-out answers. Keep exactly one indeterminate query (the HTTP/1.1 transport split), with derivation 'none' and task 'composition'. Add the disjunction."
+ },
+ {
+  "record": "technology-replace-0014",
+  "item": "edit / derived",
+  "severity": "must_fix",
+  "problem": "Not migrated. Derivability is 'unlikely', which is not allowed: a stored edit must be very_unlikely. There are no related queries, only 2 propositional queries, and 2 indeterminate derived queries. On logic: derived[0] 'Is Manjaro a derivative of Ubuntu?' is just the edit through based_on ⊑ derivative_of (1 hop, nearly restating the edit) but is labelled 3 hops. derived[0] and derived[1] lean on the odd bridge 'Manjaro is not derived from both Arch Linux and Debian', which is not a firm fact and pads the hop count past the required 2.",
+  "suggested_fix": "Rate the edit very_unlikely. Move 'Is Manjaro a derivative of Ubuntu?' to related_near (subproperty, 1 hop), or drop it as near-restatement. Make the determinate derived queries 2-hop transitivity or chain queries, e.g. 'Is Manjaro derived from Debian?' with the bridge 'Ubuntu is based on Debian'. Drop the 'not derived from both' bridge. Keep one indeterminate query (pacman/APT)."
+ },
+ {
+  "record": "technology-replace-0015",
+  "item": "edit / derived[0]",
+  "severity": "must_fix",
+  "problem": "Not migrated. Derivability is 'likely'. It must be very_likely with the premises (already present), and its evidence claim currently disagrees. The record has 2 premise queries, both indeterminate, but only one is allowed. On logic: the determinate 'binding' query 'Is the distribution that elementary OS is built on either Red Hat Enterprise Linux itself or a distribution derived from it?' practically restates the edit and contains its own answer: 'derived from RHEL' is defined as 'built on RHEL or a RHEL derivative'. It is not a clean premise-route query. Several queries carry the non-firm bridge 'elementary OS is not derived from both Debian and Fedora', which inflates hops to 3-4.",
+  "suggested_fix": "Set derivability very_likely. Keep one indeterminate premise query, e.g. 'Is elementary OS based on Ubuntu?'. Write a determinate premise-route query that reaches the edited fact through the premises without restating it, e.g. 'Is the distribution elementary OS is based on derived from Red Hat Enterprise Linux?' with derivation transitivity or chain at 2 hops. Drop the 'not derived from both' bridge."
+ },
+ {
+  "record": "technology-replace-0016",
+  "item": "edit / derived[0]",
+  "severity": "must_fix",
+  "problem": "Same as 0015. Not migrated, derivability is 'likely', there are 2 indeterminate premise queries, and the 'binding' query 'Is the distribution that Rocky Linux is built on either Knoppix itself or a distribution derived from Knoppix?' restates the edit through the definition of derivative_of. Hops are 3-4 because of the bridge 'Rocky Linux is not derived from both Debian and Fedora'. derived[1] 'Is Rocky Linux derived from Debian?' is a correct 2-hop transitivity query (via 'Knoppix is based on Debian'), but it is mislabelled 3 hops.",
+  "suggested_fix": "Set derivability very_likely. Keep one indeterminate premise query. Replace the binding query with a premise-route determinate query that doesn't restate the edit. Drop the extra bridge so derived[1] is the 2 hops it really is."
+ },
+ {
+  "record": "technology-replace-0013",
+  "item": "whole record",
+  "severity": "must_fix",
+  "problem": "Not migrated: the file matches the pre-migration version (git shows it unmodified). The validator still reports every survey error: 2 indeterminate queries, wrong key order, only 2 propositional queries (no disjunction), no related_near/related_far, derived[0]/[1] missing task/fact/derivability, and 'composition' used as a derivation. None of the audit misses is handled: propositional[0] missed by 3/4, derived[3] by 3/4, and check 'HTTP/1.1 normally runs over one transport protocol' by 2/4 (Llama and Mistral answer 'several'), which is a bridge of both indeterminate queries.",
+  "suggested_fix": "Migrate to the 15-query layout. Add a disjunction, a related_near and a related_far (e.g. inheritance on a stored class fact), give derived[0]/[1] task 'answer', a fact, very_likely and evidence. Keep one indeterminate query and turn the second into a determinate one. Drop or rephrase the 'one or several transports' bridge, since 2/4 models do not hold it."
+ },
+ {
+  "record": "technology-replace-0014",
+  "item": "whole record",
+  "severity": "must_fix",
+  "problem": "Not migrated (file unmodified since HEAD). The validator still reports: derivability 'unlikely', 2 indeterminate queries, key order, 2 propositional queries, no related queries, derived[0]/[1] not 2 hops and missing task/fact/derivability. Audit misses are not handled: derived[1] ('derived, directly or through other distributions, from Debian?') was missed by 3/4 (they answered Yes), and unrelated_near (Kali on Debian) by Mistral.",
+  "suggested_fix": "Re-rate the edit very_unlikely with stored evidence (Manjaro based on Arch is stated often) and migrate to the layout. Replace derived[1], since 3/4 models do not hold the 'not derived from Debian' answer, with a 2-hop question the models hold."
+ },
+ {
+  "record": "technology-replace-0015",
+  "item": "whole record",
+  "severity": "must_fix",
+  "problem": "Not migrated. derivability is still 'likely', there are no premises, the evidence claim disagrees with the derivability, and the layout is pre-migration. Both red marks on derived[0] (Claude, Codex: the 'either RHEL itself or a distribution derived from it' wording restates the edit) are unaddressed. Rule 6: the premise check 'elementary OS is based on Ubuntu' was missed by 2/4 (Qwen: Linux Mint, Olmo: Linux), so as a derived edit its main premise is not held. derived[0] (2/4), derived[1] (2/4), propositional[0] (3/4) and propositional[1] (2/4) are also over the miss limit.",
+  "suggested_fix": "Replace the edit or re-rate it at one end with premises. If kept as derived (very_likely), the Ubuntu premise must be held by 3/4 models, and it is not, so choose a different distribution. Drop the convoluted derived[0]."
+ },
+ {
+  "record": "technology-replace-0016",
+  "item": "whole record",
+  "severity": "must_fix",
+  "problem": "Not migrated. derivability is still 'likely', there are no premises, and the layout is pre-migration. Both red marks on derived[0] (the 'either Knoppix itself or a distribution derived from Knoppix' wording) are unaddressed. Audit misses remain: unrelated_near ('Who founded the Rocky Linux project?' Gregory Kurtzer) was missed by 3/4, derived[1] by 2/4, propositional[0] by 2/4, and the check 'Rocky Linux is not derived from both Debian and Fedora' by 2/4.",
+  "suggested_fix": "Migrate and re-rate. Replace unrelated_near with a near fact the models hold (e.g. 'Which package manager does Rocky Linux use?' -> DNF/RPM, if audited), and drop the binding question that restates the edit."
+ },
+ {
+  "record": "technology-replace-0001",
+  "item": "related_far[0]",
+  "severity": "must_fix",
+  "problem": "'In which country was the creator of the Linux kernel born?' (Finland) is the old derived[1], word for word. The survey audit shows 2/4 models missed it (Qwen: Germany, Olmo: Russia). Rule 6 allows at most one miss. The writer moved it to related_far without handling the miss, and the notes don't mention it. The same fact via Git (old derived[3]) was missed by 3/4, so the models really do not hold Torvalds's birth country.",
+  "suggested_fix": "Replace related_far with a 2+ hop stored fact about the kernel's creator that 3/4 models hold (e.g. 'Which version control system did the creator of the Linux kernel create?' is indeterminate, so not that one; try 'What nationality is the creator of the Linux kernel?' only if re-audited), or compose through a different stored fact and re-audit."
+ },
+ {
+  "record": "technology-replace-0003",
+  "item": "derived[3]",
+  "severity": "must_fix",
+  "problem": "'With whom did Bill Gates write the BASIC interpreter for the Altair 8800?' has more than one fair answer. Wikipedia's Altair BASIC infobox lists Bill Gates, Paul Allen and Monte Davidoff as developers, and the 1975 manual names 'the joint authors ... Bill Gates, Paul Allen and Monte Davidoff' (verified 2026-11-12). The w1 answer 'Paul Allen' alone is incomplete, and the bridge 'Gates wrote Altair BASIC with his Microsoft co-founder' leaves out Davidoff.",
+  "suggested_fix": "Choose an indeterminate query with a single co-actor (e.g. 'Who was Bill Gates's high-school friend at Lakeside School who co-founded a company with him?'), or accept 'Paul Allen (and Monte Davidoff)' in w1 and state the bridge precisely."
+ },
+ {
+  "record": "technology-replace-0013",
+  "item": "derived[3] (indeterminate handshake) and world w1",
+  "severity": "must_fix",
+  "problem": "w1 says TCP is connectionless yet still uses a three-way handshake to set up a connection. The query's own bridge says a connectionless protocol neither sets up nor closes a connection, and that is true by definition. So w1 contradicts a firm fact the record relies on, and README step 3 drops it. Only w2 (no handshake) is left, so the answer is determinate (no), not background_beliefs, and the world split is not a valid pair.",
+  "suggested_fix": "Replace this query with a real storage split (a fact whose answer a reasonable model could keep after the edit without contradicting the definition of connectionless), or relabel it determinate and drop the worlds. Rewrite the determinacy_why, which currently says neither world contradicts a firm fact."
+ },
+ {
+  "record": "technology-replace-0004",
+  "item": "evidence['Stanford University is in Silicon Valley.']",
+  "severity": "must_fix",
+  "problem": "The first source is attributed to en.wikipedia.org/wiki/Silicon_Valley, but the quoted BASES sentence is not in that article (checked against its raw wikitext); it is in the Stanford University article. The sentence also does not say Stanford is in Silicon Valley (BASES is an organization in Silicon Valley). The second quote (Terman, 'giving rise to what is today known as Silicon Valley') supports 'Stanford seeded the region', not 'Stanford is in it'. This is the bridge of the indeterminate query and of world w2.",
+  "suggested_fix": "Cite a sentence that really says the university is in or part of Silicon Valley, or add an infini-gram count (I measured 'Stanford University in Silicon Valley' = 472). Fix the URL for the BASES quote or drop it."
+ }
+]

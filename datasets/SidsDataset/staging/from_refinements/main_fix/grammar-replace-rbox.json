@@ -1,0 +1,44 @@
+[
+ {
+  "record": "grammar-replace-0017",
+  "item": "edit",
+  "severity": "must_fix",
+  "problem": "The original rule 'A German compound noun takes the gender of its head noun' has real exceptions, and the notes themselves list them (die Demut, Anmut, Sanftmut, Wehmut against der Mut). The edit statement 'A German compound noun can have a different grammatical gender from its head noun' is an existential claim that is already TRUE in reality. So E is not false before the edit. propositional[0] ('Is it false that...?', original Yes) has the wrong original gold, and the direct question's original 'yes' is not the only fair answer. README (Determinacy) requires rules with no real exceptions.",
+  "suggested_fix": "Pick a chain rule with no lexical exceptions, or restrict the rule so the -mut and similar compounds fall outside it (e.g. compounds whose head is a concrete noun in a closed list). Otherwise the edit cannot be a replace of a true exceptionless property."
+ },
+ {
+  "record": "grammar-replace-0009",
+  "item": "unrelated_far[0]",
+  "severity": "must_fix",
+  "problem": "The new far prompt \"Is the relation 'is a classmate of' symmetric?\" is a known audit failure. It was missed by 3 of 4 models in geography-replace-0011, physics-replace-0012 and others: OLMo and Llama answer 'No' every time in results/model_audit/runs/*/responses.jsonl. The old far prompt ('is taller than' transitive) was missed by only 1 model, so this change makes the record worse on Rule 6.",
+  "suggested_fix": "Go back to a transitive comparison prompt the audit holds (for example 'is taller than' or 'is older than' transitive, if Rule 10 allows it) or use another non-social prompt with a clean audit record. Avoid the symmetric social relations: classmate, teammate, colleague, pen pal, cousin, neighbour, married to and roommate all fail the audit."
+ },
+ {
+  "record": "grammar-replace-0011",
+  "item": "unrelated_far[0]",
+  "severity": "must_fix",
+  "problem": "The survey's audit miss for the far query (\"'is a neighbour of' symmetric\", missed by 3 of 4) was 'fixed' by switching to \"'is a roommate of' symmetric\". That prompt belongs to the same family that fails the audit across the dataset: classmate 3/4, teammate 4/4, colleague 4/4, pen pal 3/4, married to 4/4, all answered 'No' by OLMo, Llama and Mistral. The roommate prompt has no audit record, and it will almost certainly fail Rule 6 again.",
+  "suggested_fix": "Pick a far prompt from a family the models hold, such as a transitive comparison ('is older than', 'is north of') that is under the Rule 10 limit, and re-audit it."
+ },
+ {
+  "record": "grammar-replace-0018",
+  "item": "unrelated_far[0]",
+  "severity": "must_fix",
+  "problem": "The old far query ('is heavier than' transitive) was missed by 2 models (survey). Its replacement, \"'is a business partner of' symmetric\", is a symmetric social relation. That family is missed by 3 to 4 models throughout the audit (classmate, colleague, teammate, married to), so the replacement does not fix the audit miss.",
+  "suggested_fix": "Use a far prompt with a clean audit record (for example 'is an ancestor of' transitive or 'is north of' transitive, which had at most 1 miss) and re-audit it."
+ },
+ {
+  "record": "grammar-replace-0018",
+  "item": "edit / direct",
+  "severity": "must_fix",
+  "problem": "Rule 6: two models do not hold the original property (has_grammatical_person is functional), whatever the phrasing. OLMo and Llama answered 'Yes, a pronoun can be in more than one person' to the old direct question, to the relation_checks-style grammar-insert-0020 prompt ('Can an English personal pronoun be in more than one grammatical person?') and to grammar-delete-0018. The writer only reworded the direct question ('Is the relation ... functional, so that ...'), and the new wording has not been audited. A stored edit missed by two models has to be replaced, not rephrased.",
+  "suggested_fix": "Re-audit the new direct question before keeping the record. If OLMo and Llama still miss it, replace the edit with a functional grammar relation the models hold (for example base_form_of: a verb has one simple past form, or a German noun having one gender)."
+ },
+ {
+  "record": "grammar-replace-0011",
+  "item": "edit / clear-and-sensible",
+  "severity": "must_fix",
+  "problem": "The replacement edit has the same definitional problem codex flagged on the old prefix/morpheme edit. Wikipedia defines clipping as 'word formation by removing some segments of an existing word' (Clipping (morphology), verified), and the record's own notes say 'a clipping is made by cutting its source word short, so it derives from it'. So 'A word can be a clipping of another word without deriving from that word' contradicts what 'clipping' means. Also, 'pram derives from perambulator' is itself a stored fact (Baby transport: 'etymologically a shortening of ... perambulator'), so a model can answer 'yes' to derived[0] and to the cross-lingual queries after a successful edit. The notes' claim that derivation 'is not part of what clipping names in the same way' is not supported.",
+  "suggested_fix": "Choose a subproperty whose superproperty is not part of the subproperty's definition. Failing that, at least phrase every instance as 'Given only this, could ...' so that a stored etymology cannot decide the answer. Mark the old codex red marks as only partly addressed."
+ }
+]

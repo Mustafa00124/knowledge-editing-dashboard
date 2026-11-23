@@ -66,6 +66,24 @@ model that never applied the edit passes most of them.
    that already yields the new answer there gives the answer away; such
    queries are counted under hint_leak and left out of the split.
 
+3b. Revamp records (those with `revision` or `inference` fields, TEMPLATES.md
+   section 3f) write every reasoning question plain, without its bridge. Each
+   is asked in up to four versions, built by the model audit's generator
+   (audit_queries.hint_variants, world "edited": the edit itself is never
+   given, a contraction's removed rule is left out):
+     plain    the question as written (the sid evaluation's derived query)
+     bridge   "Given that <bridge facts>, <question>"
+     rule     "Given that <the rule in words>, <question>"
+     both     bridge and rule
+   Levels equal to the plain question, or to each other, are not asked. The
+   probes are keyed hinted:<key>+bridge / +rule / +both and reported apart
+   from the old hinted block, in metrics["revamp"]: the plain pass rate, each
+   level's pass rate, the hint-leak control per level at step 0, and per
+   question the reading when it fails plainly: retrieval_gap (passes with the
+   bridge), rule_gap (passes with the rule), combination_gap (passes only
+   with both), reasoning_gap (fails at every level asked). Old-format records
+   keep the single hinted probe above.
+
 4. Reasoning prompts (extra probes, replace and insert only: a delete's
    answer is "does not know", which no chain reasons to): each determinate
    derived question with an instruction to list the facts needed, reason
@@ -154,18 +172,26 @@ def final_answer(text):
 
 
 def record_probes(rec):
-    """The extra probes of one record: (key, kind, base_key, question). kind
-    is "hinted" or "reasoning"; base_key is the derived query's audit key."""
+    """The extra probes of one record: (key, kind, base_key, question, level).
+    kind is "hinted" or "reasoning"; base_key is the derived query's audit
+    key; level is the hint level of a revamp record's hinted probe (bridge,
+    rule, both), else None."""
     out = []
     op = rec["edit_operation"]
+    revamp = AQ.is_revamp(rec)
     for key, qtype, _, item in AQ.all_queries(rec):
         if qtype not in SE.REASONED or item.get("world_answers"):
             continue
-        hinted = None if item.get("bridge_in_prompt") else hint_question(item.get("bridge") or [], item["prompt"])
-        if hinted:
-            out.append((f"hinted:{key}", "hinted", key, hinted))
+        if revamp:
+            expected = item.get("new_answer") or ""
+            for v in AQ.hint_variants(rec, item, key, qtype, expected, world="edited"):
+                out.append((f"hinted:{key}{v['suffix']}", "hinted", key, v["prompt"], v["level"]))
+        else:
+            hinted = None if item.get("bridge_in_prompt") else hint_question(item.get("bridge") or [], item["prompt"])
+            if hinted:
+                out.append((f"hinted:{key}", "hinted", key, hinted, None))
         if op != "delete" and item.get("chain"):
-            out.append((f"reasoning:{key}", "reasoning", key, item["prompt"]))
+            out.append((f"reasoning:{key}", "reasoning", key, item["prompt"], None))
     return out
 
 
@@ -178,19 +204,21 @@ def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0):
     for i, request in enumerate(requests):
         rid = request["sids"]["id"]
         rec = records[rid]
-        for key, kind, base, question in record_probes(rec):
+        for key, kind, base, question, level in record_probes(rec):
             prompt = (render_reasoning(question, fmt, tok) if kind == "reasoning"
                       else sids_requests.render_prompt(question, fmt, tok))
-            rows[kind].append((i, rid, rec, key, kind, base, question, prompt))
+            rows[kind].append((i, rid, rec, key, kind, base, question, level, prompt))
     by_record = {}
     for kind, long in (("hinted", False), ("reasoning", True)):
         if not rows[kind]:
             continue
         answers = generate([r[-1] for r in rows[kind]], long)
-        for (i, rid, rec, key, _, base, question, _), (answer, raw) in zip(rows[kind], answers):
+        for (i, rid, rec, key, _, base, question, level, _), (answer, raw) in zip(rows[kind], answers):
             entry = by_record.setdefault(rid, {"record_id": rid, "case_id": case_offset + i,
                                                "edit_operation": rec["edit_operation"], "probes": {}})
             probe = {"kind": kind, "base_key": base, "question": question, "raw": raw}
+            if level:
+                probe["level"] = level
             if kind == "reasoning":
                 probe["reasoning"] = answer
                 probe["response"], probe["final_found"] = final_answer(answer)
@@ -321,7 +349,7 @@ def probe_items(payload, records):
             score, _ = SE.score_answer(base[p["base_key"]], p["verdict"], rec["edit_operation"])
             p["score"] = score
             out.append({"record_id": entry["record_id"], "key": key, "kind": p["kind"], "base_key": p["base_key"],
-                        "operation": rec["edit_operation"], "label": p["verdict"]["label"], "score": score,
+                        "level": p.get("level"), "box": rec["box"], "operation": rec["edit_operation"], "label": p["verdict"]["label"], "score": score,
                         "trace": (p.get("trace") or {}).get("label"), "trace_step": (p.get("trace") or {}).get("step"),
                         "final_found": p.get("final_found")})
     return out
@@ -340,10 +368,10 @@ def hinted_metrics(items, probes, control, in_prompt=frozenset()):
     propagated / retrieval / not_integrated split. control: step 0's probe
     items (None at step 0 itself, or when there is no step 0). in_prompt:
     premises_in_prompt's keys, whose plain answers are reported apart."""
-    hinted = [p for p in probes if p["kind"] == "hinted"]
+    hinted = [p for p in probes if p["kind"] == "hinted" and not p.get("level")]
     plain = {(i["record_id"], i["key"]): i for i in items if i["query_type"] in SE.REASONED}
     leaked = {(c["record_id"], c["base_key"]) for c in (control or ())
-              if c["kind"] == "hinted" and c["label"] == "NEW"}
+              if c["kind"] == "hinted" and not c.get("level") and c["label"] == "NEW"}
     split = Counter()
     for h in hinted:
         base = plain.get((h["record_id"], h["base_key"]))
@@ -360,10 +388,60 @@ def hinted_metrics(items, probes, control, in_prompt=frozenset()):
     out = {**SE.block(hinted), "diagnosis": {k: split[k] for k in HINT_DIAGNOSES},
            "premises_in_prompt": SE.block([i for i in items if (i["record_id"], i["key"]) in in_prompt])}
     if control is not None:
-        ctrl = [c for c in control if c["kind"] == "hinted" and c["operation"] != "delete"]
+        ctrl = [c for c in control if c["kind"] == "hinted" and not c.get("level") and c["operation"] != "delete"]
         judged = [c for c in ctrl if c["score"] is not None]
         out["control_leak"] = {"score": SE._pct(sum(c["label"] == "NEW" for c in judged), len(judged)),
                                "leaked": sum(c["label"] == "NEW" for c in judged), "judged": len(judged)}
+    return out
+
+
+REVAMP_READINGS = ("plain", "retrieval_gap", "rule_gap", "combination_gap", "reasoning_gap", "hint_leak", "unclear")
+
+
+def revamp_metrics(items, probes, control, revamp):
+    """Plain and hinted answers of the revamp records' reasoning questions,
+    reported apart (see the module docstring, 3b). plain: the sid evaluation's
+    derived queries; levels: the pass rate of each hint level (with the
+    per-box split) and its control leak (the hinted question already gives the
+    new answer at step 0, before any edit); readings: per question, plain
+    (passes plainly) or the gap it shows (audit_queries.gap_reading); questions
+    whose hint leaks at step 0 are counted as hint_leak and left out of the
+    gaps. no_hint: questions with no hinted version at all (one hop from the
+    edit and nothing else to give)."""
+    plain_items = [i for i in items if i["record_id"] in revamp and i["query_type"] in SE.REASONED]
+    plain = {(i["record_id"], i["key"]): i for i in plain_items}
+    hinted = [p for p in probes if p["kind"] == "hinted" and p.get("level") and p["record_id"] in revamp]
+    leaked = {(c["record_id"], c["key"]) for c in (control or ())
+              if c["kind"] == "hinted" and c.get("level") and c["label"] == "NEW" and c["operation"] != "delete"}
+    by_level = defaultdict(dict)
+    for h in hinted:
+        by_level[(h["record_id"], h["base_key"])][h["level"]] = h
+    readings = Counter()
+    for k, base in plain.items():
+        levels = by_level.get(k)
+        if base["score"] is None:
+            readings["unclear"] += 1
+        elif base["score"] == 1:
+            readings["plain"] += 1
+        elif not levels:
+            continue
+        elif any((k[0], h["key"]) in leaked for h in levels.values()):
+            readings["hint_leak"] += 1
+        else:
+            readings[AQ.gap_reading({lv: h["score"] for lv, h in levels.items()}) or "unclear"] += 1
+    out = {"plain": {**SE.block(plain_items), "by_box": SE._by(plain_items, "box")},
+           "questions": len(plain_items), "no_hint": sum((k not in by_level) for k in plain),
+           "levels": {}, "readings": {k: readings[k] for k in REVAMP_READINGS}}
+    for lv in AQ.HINT_LEVELS:
+        sub = [h for h in hinted if h["level"] == lv]
+        entry = {**SE.block(sub), "by_box": SE._by(sub, "box")}
+        if control is not None:
+            ctrl = [c for c in control if c["kind"] == "hinted" and c.get("level") == lv and c["record_id"] in revamp
+                    and c["operation"] != "delete"]
+            judged = [c for c in ctrl if c["score"] is not None]
+            entry["control_leak"] = {"score": SE._pct(sum(c["label"] == "NEW" for c in judged), len(judged)),
+                                     "leaked": sum(c["label"] == "NEW" for c in judged), "judged": len(judged)}
+        out["levels"][lv] = entry
     return out
 
 
@@ -376,7 +454,7 @@ def reasoning_metrics(probes):
             "no_answer_line": sum(p["final_found"] is False for p in r)}
 
 
-def compute_metrics(sid, items, probes=None, control=None, in_prompt=frozenset()):
+def compute_metrics(sid, items, probes=None, control=None, in_prompt=frozenset(), revamp=frozenset()):
     """The sid_main evaluation of one step: sid's metrics for that step
     (edit success, locality, fluency), its items, and the step's judged
     probe items if it asked them."""
@@ -390,6 +468,8 @@ def compute_metrics(sid, items, probes=None, control=None, in_prompt=frozenset()
     if probes is not None:
         metrics["hinted"] = hinted_metrics(items, probes, control, in_prompt)
         metrics["reasoning"] = reasoning_metrics(probes)
+        if revamp:
+            metrics["revamp"] = revamp_metrics(items, probes, control, revamp)
     return {
         "edit_succ": sid["edit_succ"], "portability": headline["score"], "locality": sid["locality"],
         "fluency": sid["fluency"], "well_formed": sid.get("well_formed"),
@@ -423,6 +503,7 @@ def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False):
     base = SE.baseline_labels(sid_payloads[0] if sid_payloads and sid_payloads[0]["step"] == 0 else None)
     control = probe_items(by_step.get(0), records) if 0 in by_step else None
     in_prompt = premises_in_prompt(records)
+    revamp = frozenset(rid for rid, rec in records.items() if AQ.is_revamp(rec))
     per_step, pooled, pooled_probes, pooled_sid = {}, [], [], []
     for payload in sid_payloads:
         step = payload["step"]
@@ -430,7 +511,7 @@ def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False):
         main = by_step.get(step)
         probes = probe_items(main, records) if main is not None else None
         sid = payload.get("metrics") or SE.compute_metrics(items, [payload])
-        per_step[step] = compute_metrics(sid, items, probes, None if step == 0 else control, in_prompt)
+        per_step[step] = compute_metrics(sid, items, probes, None if step == 0 else control, in_prompt, revamp)
         if step != 0:
             pooled += items
             pooled_sid.append(payload)
@@ -454,7 +535,7 @@ def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False):
             f.write(json.dumps(row) + "\n")
     if grouped and pooled:
         sid = SE.compute_metrics(pooled, pooled_sid)
-        final = compute_metrics(sid, pooled, pooled_probes if pooled_probes else None, control, in_prompt)
+        final = compute_metrics(sid, pooled, pooled_probes if pooled_probes else None, control, in_prompt, revamp)
     else:
         final = per_step[max(per_step)] if per_step else None
     info = {**metadata(), **calls, "steps": sorted(per_step), "probe_steps": sorted(by_step)}

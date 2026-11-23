@@ -34,18 +34,20 @@ are scored like original answers and summarised apart from the dataset's own
 queries, together with how many derived queries have their whole chain known
 ("derived_supported"): only those are fair to score after editing.
 
-And the in-context premise check (REFINEMENTS.md section 8): a derived
-edit's direct question and each related or derived question resting on
-facts its prompt leaves out are asked again with those facts given first
-("Recall: ..."; never the answer). Rows have query_type "in_context" and key
-"<key>+context"; summary.json's in_context reads each against the plain
-question and the checks: known, composition_gap (derives it only when
-reminded), reasoning_gap (fails even then), taught (a reminded fact is not
-held) or unclear. Revamp records (TEMPLATES.md section 3d) ask it for every
-reasoning question, all boxes, replace and delete, and for the direct, functional
-and paraphrase questions of a belief set revision fact; the facts are the
-member's class and class axiom, the instance, role axiom and bridges, the premises
-or the derived fact (audit_queries.in_context_queries).
+And the in-context check (REFINEMENTS.md section 8, TEMPLATES.md section 3f):
+every reasoning question is asked again with the facts it rests on given first,
+"Given that <facts>, <question>" (never the conclusion), at up to three levels
+beside the plain question (level 0): bridge (the member's class, the instance
+and the stored bridges, or the premises), rule (the question's axiom in words)
+and both. Rows have query_type "in_context", level, and key "<key>+bridge",
+"<key>+rule" or "<key>+both"; summary.json's in_context reads each question
+across its levels and the checks: known (the plain question passes),
+retrieval_gap (passes with the bridge), rule_gap (passes with the rule),
+combination_gap (passes only with both), reasoning_gap (fails even with every
+level asked), taught (a given fact is not held) or unclear. Revamp records ask it
+for every reasoning question, all boxes, replace and delete, and for the direct,
+functional and paraphrase questions of a belief set revision fact
+(audit_queries.in_context_queries, which the main evaluation shares).
 
 The contextual query (the direct question behind one distracting sentence,
 main split) is the control for the "Context robustness" metric: the unedited
@@ -250,7 +252,7 @@ def in_context_rows(records):
                 "record_id": rec["id"], "topic": rec["topic"], "box": rec["box"],
                 "edit_operation": rec["edit_operation"], "fixture": bool(rec["edit"].get("fixture")),
                 "query_type": "in_context", "language": "en", "prompt": a["prompt"],
-                "query_key": a["key"], "base_key": a["base_key"], "query_hash": a["hash"], "rule": "original",
+                "query_key": a["key"], "base_key": a["base_key"], "level": a["level"], "query_hash": a["hash"], "rule": "original",
                 "context_facts": a["facts"], "context_rules": a.get("rules", []), "original_answer": a["expected"], "new_answer": None,
                 "derivation": q.get("derivation"), "determinacy": q.get("determinacy"), "judged": True,
             })
@@ -264,18 +266,18 @@ def is_in_context(row):
 # How a question fares directly and with its facts in context
 # (REFINEMENTS.md section 8). "taught": a fact in the context is one the
 # model does not hold, so the context taught rather than reminded.
-IN_CONTEXT_READING = {
-    "known": "answers it directly",
-    "composition_gap": "fails directly, derives it with the facts in context",
-    "reasoning_gap": "fails even with the facts in context",
-    "taught": "a fact in the context is one the model does not hold",
-    "unclear": "a needed answer was unclear",
-}
+IN_CONTEXT_READING = {"known": "answers it plainly",
+                      **AQ.GAP_READING,
+                      "taught": "a fact in the context is one the model does not hold",
+                      "unclear": "a needed answer was unclear"}
+GAP_ORDER, GAP_LEVEL = AQ.GAP_ORDER, AQ.GAP_LEVEL
 
 
 def summarise_in_context(rows, records):
-    """Per in-context row, the reading: known, composition_gap,
-    reasoning_gap, taught or unclear; tallied, and listed per question."""
+    """Per question with hinted versions, the reading: known, retrieval_gap,
+    rule_gap, combination_gap, reasoning_gap, taught or unclear (IN_CONTEXT_READING;
+    the first level that passes decides, in the order bridge, rule, both);
+    tallied, listed per question, and the pass rate of each level."""
     base = {(r["record_id"], r.get("query_key")): r.get("score") for r in rows
             if not is_check(r) and not is_in_context(r)}
     facts = {(r["record_id"], r["fact"]): r.get("score") for r in rows if r["query_type"] == "check_fact"}
@@ -285,30 +287,44 @@ def summarise_in_context(rows, records):
         keys = AQ.fact_keys(rec)
         got = [base.get((rec["id"], k)) for k in keys]
         known[rec["id"]] = None if None in got else int(all(got))
-    tally, items = defaultdict(int), []
+    grouped = defaultdict(dict)
     for r in rows:
-        if not is_in_context(r):
-            continue
-        rec = recs[r["record_id"]]
+        if is_in_context(r):
+            grouped[(r["record_id"], r["base_key"])][r.get("level") or "bridge"] = r
+    tally, items = defaultdict(int), []
+    levels = {lv: {"asked": 0, "pass": 0} for lv in AQ.HINT_LEVELS}
+    for (rid, key), by_level in grouped.items():
+        rec = recs[rid]
         e = rec["edit"]
         original = e.get("original") or e.get("statement")
         # rules (axioms given in words) are not beliefs a check can show held
-        held = [known[rec["id"]] if f == original else facts.get((rec["id"], f))
-                for f in r["context_facts"] if f not in r.get("context_rules", [])]
-        direct, ctx = base.get((r["record_id"], r["base_key"])), r.get("score")
+        held = []
+        for r in by_level.values():
+            for f in r["context_facts"]:
+                if f in r.get("context_rules", []):
+                    continue
+                h = known[rid] if f == original else facts.get((rid, f))
+                if h not in held or h is None:
+                    held.append(h)
+        scores = {lv: r.get("score") for lv, r in by_level.items()}
+        for lv, sc in scores.items():
+            if sc is not None:
+                levels[lv]["asked"] += 1
+                levels[lv]["pass"] += int(sc == 1)
+        direct = base.get((rid, key))
         if direct == 1:
             reading = "known"
-        elif direct is None or ctx is None or None in held:
+        elif direct is None or None in held:
             reading = "unclear"
         elif not all(held):
             reading = "taught"
         else:
-            reading = "composition_gap" if ctx == 1 else "reasoning_gap"
-        r["reading"] = reading
+            reading = AQ.gap_reading(scores) or "unclear"
+        for r in by_level.values():
+            r["reading"] = reading
         tally[reading] += 1
-        items.append({"record_id": r["record_id"], "key": r["base_key"], "direct": direct, "in_context": ctx,
-                      "held": held, "reading": reading})
-    return {"tally": dict(tally), "reading": IN_CONTEXT_READING, "items": items}
+        items.append({"record_id": rid, "key": key, "direct": direct, "levels": scores, "held": held, "reading": reading})
+    return {"tally": dict(tally), "reading": IN_CONTEXT_READING, "levels": levels, "items": items}
 
 
 def row_score(row, label):

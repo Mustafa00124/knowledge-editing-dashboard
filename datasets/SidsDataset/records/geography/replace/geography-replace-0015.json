@@ -33,30 +33,29 @@
     },
     "derived": [
       {
-        "prompt": "Is it true both that a capital is located in its country and that being located in is one-way, so that if one place is located in another, the second is never located in the first?",
-        "original_answer": "yes",
-        "new_answer": "no",
+        "prompt": "Is Vietnam the capital of Hanoi?",
+        "original_answer": "no",
+        "new_answer": "yes",
         "inference": "premise",
-        "derivation": "joint",
-        "axiom": "capital_of ⊑ located_in; Asym(located_in)",
-        "hops": 2,
+        "derivation": "forward",
+        "axiom": "capital_of ≡ capital_of⁻",
+        "hops": 1,
         "bridge": [
-          "A capital is located in its country.",
-          "Being located in is one-way."
+          "Hanoi is the capital of Vietnam."
         ],
         "bridge_in_prompt": false,
-        "fact": "A capital is located in its country and being located in is one-way.",
-        "derivability": "very_unlikely",
+        "fact": "Vietnam is not the capital of Hanoi.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "P1: A capital is located in its country. (stored rule)",
-          "P2: Being located in is one-way: if X is located in Y, Y is not located in X. (stored rule)",
-          "With 'is the capital of' symmetric (edit), Nairobi is the capital of Kenya and Kenya the capital of Nairobi, so each is located in the other under P1, which P2 forbids: P1 and P2 cannot both hold."
+          "Hanoi is the capital of Vietnam. (stored)",
+          "'Is the capital of' is symmetric. (edit)",
+          "So Vietnam is the capital of Hanoi, whichever of the two rules (P1 or P2) gives way."
         ],
         "conflict": "rbox"
       },
       {
-        "prompt": "Nairobi is the capital of Kenya. Given that a capital is located in its country, is Kenya located in Nairobi?",
+        "prompt": "Given that a capital is located in its country, is Kenya located in Nairobi?",
         "original_answer": "no",
         "new_answer": "yes",
         "inference": "premise",
@@ -66,7 +65,7 @@
         "bridge": [
           "Nairobi is the capital of Kenya."
         ],
-        "bridge_in_prompt": true,
+        "bridge_in_prompt": false,
         "fact": "Kenya is not located in Nairobi.",
         "derivability": "very_likely",
         "determinacy": "determinate",
@@ -100,7 +99,7 @@
         "conflict": "rbox"
       },
       {
-        "prompt": "Lima is the capital of Peru. Is Peru the capital of Lima?",
+        "prompt": "Is Peru the capital of Lima?",
         "original_answer": "no",
         "new_answer": "yes",
         "inference": "premise",
@@ -110,7 +109,7 @@
         "bridge": [
           "Lima is the capital of Peru."
         ],
-        "bridge_in_prompt": true,
+        "bridge_in_prompt": false,
         "fact": "Peru is not the capital of Lima.",
         "derivability": "very_likely",
         "determinacy": "determinate",
@@ -147,6 +146,11 @@
       "answer": "Peru"
     },
     {
+      "fact": "Hanoi is the capital of Vietnam.",
+      "prompt": "Of which country is Hanoi the capital?",
+      "answer": "Vietnam"
+    },
+    {
       "fact": "A capital is located in its country.",
       "prompt": "Is the capital of a country located in that country?",
       "answer": "Yes"
@@ -158,11 +162,6 @@
     }
   ],
   "evidence": {
-    "A capital is located in its country and being located in is one-way.": {
-      "claim": "stored",
-      "why": "Two catalogued role axioms (RELATIONS.md: capital_of is a subproperty of located_in; located_in is asymmetric): axioms, not corpus sentences, so there is no count.",
-      "sources": []
-    },
     "Kenya is not located in Nairobi.": {
       "claim": "derived",
       "why": "The reversed pair is rarely written (phrase counts under 100 in both corpora).",
@@ -220,8 +219,26 @@
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
+    },
+    "Vietnam is not the capital of Hanoi.": {
+      "claim": "derived",
+      "why": "Reversed pair never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Vietnam is the capital of Hanoi",
+          "count": 8,
+          "note": "RedPajama (v4_rpj_llama_s4): 6"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vietnam",
+          "note": "article checked 2026-11-23: does not state that Vietnam is not the capital of Hanoi (it states only the converse, that its capital is Hanoi)"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Symmetry replaces the inverse reading, and it clashes with the catalogue: capital_of ⊑ located_in plus Asym(located_in) make the post state inconsistent (the minimal-repair test, TEMPLATES section 6). There are exactly two minimal repairs, drop the subproperty (a capital is located in its country) or drop the asymmetry (being located in is one-way), so this is a premise-revision record: all four derived items are premise items (tagged conflict=rbox, as the universal-conflict records tag theirs), which exempts it from the 3-derived minimum. Items: the joint question over the two clashing rules, one conditional per repair, and a forward item (a second instance of the symmetry, determinate in both repairs). The conditional on the one-way rule answers no through the catalogue chain capital_of o located_in ⊑ located_in: with Kenya the capital of Nairobi, Nairobi located in Kenya would put Kenya in itself, which asymmetry forbids. Encoded with two worlds, w1 (subproperty gives way) and w2 (asymmetry gives way). capital_of is also tagged functional, so the new axiom leaves 'one capital per city' untouched; nothing asks about that. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expected no after the edit). Two of the four reasoning questions state their instance in the prompt (bridge_in_prompt true). Premise-revision record: the joint question has no instance and the second conditional keeps its supposition only (the instance must be known); the first conditional (Kenya) and the forward item (Peru) now state the capital pair in the prompt, which also keeps the conditional coherent since its supposition is about the rule, not the pair. Nothing else changed; the exemption from the 3-derived minimum still holds. Audit 2026-11-21: conditional questions start \"Given that\" (no \"Suppose ... still\"); the joint question spells out what \"one-way\" means because two models missed it. The plain-language axiom check (\"If one place is located in another, can the second also be located in the first?\") was missed by all four models: it states the catalogue axiom, is kept, and does not count toward the audit tolerance rule. Direct and paraphrase now ask the edited rule itself (TEMPLATES section 5); they previously asked an instance, which duplicated the reasoning questions."
+  "notes": "Symmetry replaces the inverse reading, and it clashes with the catalogue: capital_of ⊑ located_in plus Asym(located_in) make the post state inconsistent (the minimal-repair test, TEMPLATES section 6). There are exactly two minimal repairs, drop the subproperty (a capital is located in its country) or drop the asymmetry (being located in is one-way), so this is a premise-revision record: all four derived items are premise items (tagged conflict=rbox, as the universal-conflict records tag theirs), which exempts it from the 3-derived minimum. Items (2026-11-23, TEMPLATES section 6: no joint question for a rule conflict, since models cannot answer one about abstract rules even before an edit): one conditional per repair, asked through its instance (\"Given that <rule>, ...\"), a forward item (Lima and Peru) and a further instance question in the joint's slot (Hanoi and Vietnam, also a forward item: the reverse of a stored capital pair, determinate in both repairs). The conditional on the one-way rule answers no through the catalogue chain capital_of o located_in ⊑ located_in: with Kenya the capital of Nairobi, Nairobi located in Kenya would put Kenya in itself, which asymmetry forbids. Encoded with two worlds, w1 (subproperty gives way) and w2 (asymmetry gives way). capital_of is also tagged functional, so the new axiom leaves 'one capital per city' untouched; nothing asks about that. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expected no after the edit). All four reasoning questions are plain (bridge_in_prompt false, TEMPLATES 3f): each conditional keeps only its supposition (the rule it fixes) and leaves the instance (Nairobi is the capital of Kenya) to its bridge and checks entry; the audit and the evaluation generate the hinted version (\"Given that Nairobi is the capital of Kenya and <rule>, ...\"). All four items are premise items (conflict rbox), so the record stays exempt from the 3-derived minimum (no ordinary reasoning question). Audit 2026-11-21: conditional questions start \"Given that\" (no \"Suppose ... still\"). The plain-language axiom check (\"If one place is located in another, can the second also be located in the first?\") was missed by all four models: it states the catalogue axiom, is kept, and does not count toward the audit tolerance rule. Direct and paraphrase now ask the edited rule itself (TEMPLATES section 5); they previously asked an instance, which duplicated the reasoning questions."
 }

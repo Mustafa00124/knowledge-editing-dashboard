@@ -1096,6 +1096,8 @@ class InsertEncoder(Encoder):
         other = mc.group(2) if mc else (md.group(2) if md else None)
         for bi, sent in enumerate(bridges):
             inst = parse_sentence(sent, inst_rel) if fictional else None
+            if inst is not None and sent in {st['sentence'] for st in self.rec['edit'].get('states') or []}:
+                continue                     # stated by the edit itself (edit.states), part of the post state
             if inst is not None:             # an instance of the made-up relation: the prompt gives it
                 a, b, neg = inst
                 given.append(self.rel_axiom(inst_rel, self.ent(a), self.ent(b), neg))

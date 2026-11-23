@@ -51,7 +51,7 @@ def probe_payload(step, answers, recs):
     """collect_probes with a generator that answers from `answers`."""
     by_prompt = {}
     for rid, keyed in answers.items():
-        for key, kind, _, question in M.record_probes(recs[rid]):
+        for key, kind, _, question, _level in M.record_probes(recs[rid]):
             prompt = (M.render_reasoning(question, 'fewshot') if kind == 'reasoning'
                       else S.sids_requests.render_prompt(question, 'fewshot'))
             by_prompt[prompt] = keyed[key]
@@ -77,7 +77,7 @@ class HelperTests(unittest.TestCase):
         recs = records()
         for rid in (REPLACE, DELETE):
             edit = recs[rid]['edit']['statement']
-            for key, kind, base, question in M.record_probes(recs[rid]):
+            for key, kind, base, question, _level in M.record_probes(recs[rid]):
                 self.assertNotIn(edit, question)
         self.assertIsNone(M.hint_question([], 'Q?'))
         rec = copy.deepcopy(recs[REPLACE])
@@ -223,6 +223,85 @@ class MainFinalizeTests(unittest.TestCase):
         self.assertIn('sid', last['evaluations'])  # the sid evaluation stays beside it
         self.assertNotEqual(last['evaluations']['sid']['portability'], last['portability'])
         self.assertEqual(final['edit_succ'], last['evaluations']['sid']['edit_succ'])
+
+
+def revamp_record(**kw):
+    item = {'prompt': 'Is Jenolan Caves a volcanic landform?', 'original_answer': 'no', 'new_answer': 'yes',
+            'inference': 'conceptual', 'derivation': 'inheritance', 'axiom': 'KarstCave ⊑ VolcanicLandform',
+            'bridge': ['Jenolan Caves is a karst cave.'], 'bridge_in_prompt': False, 'determinacy': 'determinate',
+            'fact': 'Jenolan Caves is not a volcanic landform.',
+            'chain': ['Jenolan Caves is a karst cave. (stored)', 'Every karst cave is a volcanic landform. (edit)', 'So yes.']}
+    bare = dict(item, prompt='Is Luray Caverns a volcanic landform?', bridge=[], chain=None)
+    del bare['chain']
+    rec = {'id': 'geography-replace-0090', 'topic': 'geography', 'box': 'tbox', 'edit_operation': 'replace',
+           'revision': 'base', 'edit': {'statement': 'Every karst cave is a volcanic landform.',
+                                        'original': 'Every karst cave is a karst landform.'},
+           'queries': {'derived': [item, bare]}}
+    rec.update(kw)
+    return rec
+
+
+class RevampProbeTests(unittest.TestCase):
+    def test_every_reasoning_question_is_asked_plain_and_hinted_at_each_level(self):
+        probes = M.record_probes(revamp_record())
+        by_key = {k: (kind, base, q, lv) for k, kind, base, q, lv in probes}
+        self.assertEqual([k for k in by_key if k.startswith('hinted')],
+                         ['hinted:derived[0]+bridge', 'hinted:derived[0]+rule', 'hinted:derived[0]+both'])
+        self.assertEqual(by_key['hinted:derived[0]+bridge'][2],
+                         'Given that Jenolan Caves is a karst cave, is Jenolan Caves a volcanic landform?')
+        # the edited rule is the TBox edit itself; the plain question is the sid evaluation's derived query
+        self.assertEqual(by_key['hinted:derived[0]+rule'][2],
+                         'Given that every karst cave is a volcanic landform, is Jenolan Caves a volcanic landform?')
+        self.assertEqual(by_key['hinted:derived[0]+both'][3], 'both')
+        # no bridge: level 1 equals plain and is skipped, and so is "both"; the rule level has no chain to say it
+        self.assertEqual([k for k in by_key if 'derived[1]' in k], [])
+
+    def test_hints_never_hold_the_conclusion(self):
+        rec = revamp_record()
+        rec['queries']['derived'][0]['bridge'] = [rec['queries']['derived'][0]['fact']]
+        self.assertEqual([k for k, *_ in M.record_probes(rec) if k.startswith('hinted') and k.endswith('+bridge')], [])
+
+    def test_contraction_leaves_the_removed_rule_out(self):
+        rec = revamp_record(edit_operation='delete')
+        keys = [k for k, *_ in M.record_probes(rec)]
+        self.assertEqual(keys, ['hinted:derived[0]+bridge', 'reasoning:derived[0]'][:1] + [k for k in keys if k.startswith('reasoning')])
+        self.assertNotIn('hinted:derived[0]+rule', keys)
+
+    def test_old_format_records_keep_their_single_hinted_probe(self):
+        recs = records()
+        self.assertTrue(all(lv is None for *_, lv in M.record_probes(recs[REPLACE])))
+        self.assertFalse(M.AQ.is_revamp(recs[REPLACE]))
+
+
+class RevampMetricsTests(unittest.TestCase):
+    def metrics(self, plain, levels, control=None):
+        items = [{'record_id': 'r', 'key': f'derived[{i}]', 'query_type': 'derived', 'score': sc, 'box': 'tbox', 'known': True}
+                 for i, sc in enumerate(plain)]
+        probes = [{'record_id': 'r', 'key': f'hinted:derived[{i}]+{lv}', 'kind': 'hinted', 'base_key': f'derived[{i}]',
+                   'level': lv, 'score': sc, 'label': 'NEW' if sc else 'ORIGINAL', 'operation': 'replace', 'box': 'tbox'}
+                  for i, d in enumerate(levels) for lv, sc in d.items()]
+        return M.revamp_metrics(items, probes, control, frozenset({'r'}))
+
+    def test_plain_and_each_level_reported_separately_with_the_gap_readings(self):
+        got = self.metrics([1, 0, 0, 0, 0],
+                           [{'bridge': 1}, {'bridge': 1, 'rule': 0, 'both': 1}, {'bridge': 0, 'rule': 1, 'both': 1},
+                            {'bridge': 0, 'rule': 0, 'both': 1}, {'bridge': 0, 'rule': 0, 'both': 0}])
+        self.assertEqual((got['plain']['pass'], got['plain']['scored']), (1, 5))
+        self.assertEqual({k: got['levels'][k]['pass'] for k in ('bridge', 'rule', 'both')}, {'bridge': 2, 'rule': 1, 'both': 3})
+        self.assertEqual(got['readings'], {'plain': 1, 'retrieval_gap': 1, 'rule_gap': 1, 'combination_gap': 1,
+                                           'reasoning_gap': 1, 'hint_leak': 0, 'unclear': 0})
+        self.assertEqual(got['no_hint'], 0)
+
+    def test_hint_leak_at_step_zero_is_left_out_of_the_gaps(self):
+        control = [{'record_id': 'r', 'key': 'hinted:derived[0]+rule', 'kind': 'hinted', 'level': 'rule', 'label': 'NEW',
+                    'operation': 'replace', 'score': 1}]
+        got = self.metrics([0], [{'bridge': 0, 'rule': 1, 'both': 1}], control)
+        self.assertEqual(got['readings']['hint_leak'], 1)
+        self.assertEqual(got['readings']['rule_gap'], 0)
+        self.assertEqual(got['levels']['rule']['control_leak']['leaked'], 1)
+
+    def test_a_question_without_hints_is_counted(self):
+        self.assertEqual(self.metrics([0, 1], [{'bridge': 1}])['no_hint'], 1)
 
 
 if __name__ == '__main__':

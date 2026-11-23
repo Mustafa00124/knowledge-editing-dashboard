@@ -1,0 +1,30 @@
+[
+ {
+  "record": "grammar-replace-0008",
+  "item": "derived[0], derived[1], derived[2]",
+  "severity": "must_fix",
+  "problem": "The survey shows derived[0] (zent) missed by 2 of 4 models (qwen, olmo answered 'a three-zents pole') and derived[1] (brin) missed by 2 of 4 (qwen, llama 'brins'). These were not format failures: they were already either/or choices, and the models picked the plural form. The rewrite keeps the same units with the same expected answers and only rewords them. The new wording makes this worse, because it adds the plural forms to the prompt ('a pole three zents long', 'weighing five brins'). The notes never mention these two misses. derived[2] (vell, 'twenty vells long') uses the same pattern and has not been audited. Under Rule 6, two misses means the models do not reliably apply the rule to made-up units, so the question has to be replaced.",
+  "suggested_fix": "Replace the made-up-unit derived queries with ones the models answer correctly before the edit. One option is real but rare units the models know are units (e.g. 'a three-furlong race', 'a five-hectare plot'). Another is to keep made-up units but drop the plural form from the setup (say 'a pole whose length is 3 zent-units'). Then re-audit, and note the earlier misses in `notes`."
+ },
+ {
+  "record": "grammar-replace-0020",
+  "item": "derived[0], derived[1], derived[2]",
+  "severity": "must_fix",
+  "problem": "The notes say the old 'ze' query was missed 'on format'. That is not accurate. The old derived[0] was already a two-way choice ('with hir' or 'with ze'), and olmo answered 'ze' while mistral answered \"'I went to the cinema with ze' is correct\": both picked the wrong option. Only qwen's 'zir' could be called format. derived[1] (xe/xem) was also already a choice, and olmo and llama both answered 'xe'. That makes 2 genuine misses on each, and the notes do not mention derived[1] at all. The rewrite keeps the same pronoun pairs and expected answers and only rewords them. The new derived[2] (fae/faer) has the same neopronoun risk: models seem to treat neopronouns as invariant. Rule 6 is broken for both queries.",
+  "suggested_fix": "Replace these with derived queries the models answer correctly before the edit, then re-audit. For example, use pronouns the models handle reliably, or describe the referent so that an ordinary pronoun is the answer ('a note for my sister: her or she'). Correct the note's claim that the earlier misses were format failures."
+ },
+ {
+  "record": "grammar-replace-0007",
+  "item": "edit / direct / paraphrase",
+  "severity": "must_fix",
+  "problem": "The audit shows the original fact held by only 2 of 4 models under Rule 6. A fact counts as held only when a model gets both the direct and the paraphrase question right. Llama missed the direct question ('lowercase') and qwen missed the paraphrase ('No'). The notes say each was 'missed by one model only', but those are two different models, so two models do not hold it. Rule 6 then says to replace the edit. The other questions back this up: zh missed by 3, negation by 3, conjunction by 4, all four derived queries by 2 to 4. Also, the notes blame 'the language of France' (French writes 'français' in lowercase) and say the prompts now use Germany, but the direct prompt still says 'such as the language of France', the exact cue blamed for the miss.",
+  "suggested_fix": "Change the direct prompt to the English word for the German language, as the other prompts now do. Then re-audit the record before keeping it. If 2 or more models still miss the direct or paraphrase question, replace the edit as Rule 6 requires."
+ },
+ {
+  "record": "grammar-replace-0006",
+  "item": "paraphrase",
+  "severity": "must_fix",
+  "problem": "The rewrite states the answer inside the question: 'a present-tense sentence saying that the milk in the fridge is still fresh, which form of \"to be\" agrees with the subject \"the milk\"'. The prompt puts 'the milk ... is' together. After the edit, a model can just copy 'is', so a wrong answer may not mean the edit failed to generalise. The old fill-in-the-blank version of this paraphrase was not missed in the audit, so the rewrite added this problem.",
+  "suggested_fix": "Describe the content without a finite form of 'to be', e.g. 'A sentence reports that the milk in the fridge is still fresh' should become 'A present-tense sentence has the subject \"the milk in the fridge\" and the predicate \"still fresh\": which form of \"to be\" links them, \"is\" or \"are\"?' (the same pattern as 0019's paraphrase)."
+ }
+]

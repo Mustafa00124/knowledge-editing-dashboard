@@ -101,16 +101,57 @@ def audited_queries(rec):
                "rule": rule, "hash": query_hash(item.get("prompt", ""), answer)}
 
 
-CONTEXT_SUFFIX = "+context"
+# Hinted versions of a reasoning question (TEMPLATES.md section 3f). Level 0 is
+# the plain question; the others give facts first, never the conclusion:
+#   bridge  "Given that <bridge facts>, <question>"
+#   rule    "Given that <the rule in words>, <question>"   (the question's axiom)
+#   both    "Given that <bridge facts> and <rule>, <question>"
+# A question without bridge facts has no bridge level (it equals the plain
+# one) and so no "both" level; one without a separate rule has no rule level.
+HINT_LEVELS = ("bridge", "rule", "both")
+HINT_SUFFIX = {level: "+" + level for level in HINT_LEVELS}
+CONTEXT_SUFFIX = HINT_SUFFIX["bridge"]  # the old single in-context key's successor
+
+_LOWER_FIRST = {"The", "A", "An", "Every", "Each", "Any", "All", "If", "Whenever", "Being", "No", "In", "On", "At",
+                "Of", "From", "Is", "Are", "Does", "Do", "Did", "Can", "Could", "Would", "Will", "Which", "What",
+                "Who", "Where", "When", "How", "Has", "Have", "Was", "Were", "Within", "For"}
 
 
 def _plain(text):
     return re.sub(r"[\W_]+", " ", str(text or "")).strip().casefold()
 
 
+def _lower_first(text):
+    """Lower-case the first letter unless the first word is a proper noun
+    (only common function words are lowered)."""
+    text = str(text).strip()
+    first = text.split(" ", 1)[0]
+    return text[:1].lower() + text[1:] if first in _LOWER_FIRST else text
+
+
+def _clause(fact):
+    return _lower_first(str(fact).strip().rstrip(".").strip())
+
+
+def hint_prompt(facts, prompt):
+    """The question with the facts it rests on given first: "Given that F1
+    and F2, <question>". A question that is itself a conditional ("Given that
+    S, <question>") gets the facts merged in front of its supposition. No
+    facts: the prompt unchanged."""
+    clauses = [_clause(f) for f in facts if f and str(f).strip()]
+    if not clauses:
+        return prompt
+    body = clauses[0] if len(clauses) == 1 else ", ".join(clauses[:-1]) + " and " + clauses[-1]
+    p = str(prompt).strip()
+    m = re.match(r"Given that (.+?), (.+)$", p, re.S)
+    if m:
+        return f"Given that {body} and {m.group(1)}, {m.group(2)}"
+    return f"Given that {body}, {_lower_first(p)}"
+
+
 def context_prompt(facts, prompt):
-    """The question with the facts it rests on given first as a reminder."""
-    return "Recall: " + " ".join(f.strip() for f in facts) + "\n" + prompt
+    """Kept under its old name: the hinted prompt (see hint_prompt)."""
+    return hint_prompt(facts, prompt)
 
 
 # Relation names as they read inside a sentence, for rendering a role axiom in
@@ -160,70 +201,160 @@ def role_axiom_sentence(axiom):
 
 
 def _is_revamp(rec):
-    """Revamp records (TEMPLATES.md) carry `revision` (base or set); the old
-    dev records do not."""
-    return rec.get("revision") in ("base", "set")
+    """Revamp records (TEMPLATES.md) carry `revision` (base or set) or tag
+    their derived items with `inference`; the old dev records do neither."""
+    return rec.get("revision") in ("base", "set") or any(
+        isinstance(d, dict) and "inference" in d for d in (rec.get("queries") or {}).get("derived") or [])
+
+
+is_revamp = _is_revamp
+
+
+# How a question fares across its hint levels (plain, bridge, rule, both):
+# the first level that passes decides, in this order. A question that fails
+# plainly and at every level asked is a reasoning gap.
+GAP_ORDER = ("retrieval_gap", "rule_gap", "combination_gap")
+GAP_LEVEL = {"retrieval_gap": "bridge", "rule_gap": "rule", "combination_gap": "both"}
+GAP_READING = {
+    "retrieval_gap": "fails plainly, passes with the bridge facts given (does not bring them to the question unprompted)",
+    "rule_gap": "fails plainly, passes with the rule given (does not apply the rule unprompted)",
+    "combination_gap": "passes only with the bridge and the rule both given",
+    "reasoning_gap": "fails even with every hint given",
+}
+
+
+def gap_reading(levels):
+    """The gap reading of a question that fails plainly, from {level: score}
+    (1 pass, 0 fail, None unclear) of the hint levels asked: retrieval_gap,
+    rule_gap, combination_gap, reasoning_gap, or None when a level is unclear
+    and nothing decided it."""
+    for gap in GAP_ORDER:
+        if levels.get(GAP_LEVEL[gap]) == 1:
+            return gap
+    return None if None in levels.values() else "reasoning_gap"
 
 
 def _strip_tag(sentence):
     return re.sub(r"\s*\((?:stored|edit(?::[^)]*)?)\)\s*$", "", str(sentence or "")).strip()
 
 
-def _revamp_facts(rec, a):
-    """(facts, rules) the question `a` rests on, never its conclusion. rules:
-    the facts that are rules (axioms), not beliefs a check can show held.
-    None when there is nothing to give."""
-    item, qtype = a["query"], a["query_type"]
+def _chain_rule(item):
+    """The rule sentence of a concept reasoning chain (its second step), or ""."""
+    chain = item.get("chain") or []
+    return _strip_tag(chain[1]) if len(chain) > 2 else ""
+
+
+def _without(facts, prompt):
+    """The facts the prompt does not already state."""
+    p = _plain(prompt)
+    return [f for f in facts if f and _plain(_strip_tag(f)) not in p]
+
+
+def hint_facts(rec, item, key, qtype, world="original"):
+    """(bridge facts, rule facts) a question rests on, never its conclusion,
+    for the hint levels. world "original": the unedited model (the audit), the
+    original fact and the original rule are held; world "edited": the main
+    evaluation, where the edit itself is never given (an expansion's made-up
+    facts, which only the edit states, are restated) and a contraction's
+    removed rule is left out. Either list may be empty."""
     e = rec.get("edit") or {}
+    op, box = rec.get("edit_operation"), rec.get("box")
     original = e.get("original") or e.get("statement")
     premises = list(e.get("premises") or [])
     bridges = list(item.get("bridge") or [])
+    edited = world == "edited"
     if qtype != "derived":
-        # a question about a belief set revision fact: the premises it follows from
-        if premises and a["key"] in ("direct", "functional", "paraphrase"):
+        if not edited and premises and key in ("direct", "functional", "paraphrase"):
             return premises, []
-        return None
+        return [], []
     infer, deriv = item.get("inference"), item.get("derivation")
+    prompt = item.get("prompt", "")
     if infer == "premise":
-        # the premises are what the question asks about: recall the fact they
-        # derive (or, for a forward question, the premises and the bridges)
-        if deriv == "forward":
-            return (premises or [original]) + bridges, []
-        return ([original] if original else None), []
+        if edited:
+            return _without(bridges, prompt), []
+        if premises:
+            if deriv == "forward":
+                return _without(premises + bridges, prompt), []
+            return _without([original] if original else [], prompt), []
+        return _without(bridges, prompt), []     # an rbox or tbox rule conflict: its instance
     if infer == "conceptual":
-        if rec.get("box") == "tbox":
-            return ([original] if original else []) + bridges, []
-        chain = item.get("chain") or []
-        rule = _strip_tag(chain[1]) if len(chain) > 1 else ""
-        return ([original] if original else []) + ([rule] if rule else []), [rule] if rule else []
+        if box == "tbox":
+            rule = ([] if op == "delete" and edited else [original] if not edited else [_chain_rule(item)])
+            return bridges, [r for r in rule if r]
+        rule = [] if (op == "delete" and edited) else [_chain_rule(item)]
+        rule = [r for r in rule if r]
+        if edited:
+            first = _strip_tag((item.get("chain") or [""])[0]) if op == "insert" else ""
+            return ([first] if first and not bridges else bridges), rule
+        return ([original] if original else []) + bridges, rule
     if infer == "relational":
-        if rec.get("box") == "rbox":
-            axiom = role_axiom_sentence(original) or original
-            return ([axiom] if axiom else []) + bridges, [axiom] if axiom else []
+        if box == "rbox":
+            if edited:
+                if op == "delete":
+                    return bridges, []
+                statement = e.get("statement") or ""
+                for st in e.get("states") or []:
+                    statement = statement.replace(st.get("sentence", ""), "")
+                statement = " ".join(statement.split())
+                return bridges, [statement] if statement else []
+            rule = role_axiom_sentence(original) or original
+            return bridges, [rule] if rule else []
         rule = role_axiom_sentence(item.get("axiom"))
-        return ([original] if original else []) + ([rule] if rule else []) + bridges, [rule] if rule else []
-    return None
+        rules = [rule] if rule else []
+        if edited:
+            return bridges, rules
+        return ([original] if original else []) + bridges, rules
+    return [], []
+
+
+def hint_variants(rec, item, key, qtype, expected, world="original"):
+    """The hinted versions of one reasoning question, shared by the model
+    audit and the main evaluation: dicts with level (bridge, rule or both),
+    suffix, facts (all given), rules (the rule sentences among them) and
+    prompt. Only the levels that differ from the plain question and from each
+    other; a level whose facts state the conclusion or the answer is dropped.
+    Old-format records (no `revision`) keep one level, bridge."""
+    bridge, rule = hint_facts(rec, item, key, qtype, world)
+    if not _is_revamp(rec):
+        rule = []
+    said = {_plain(expected), _plain(item.get("fact"))}
+    if world == "original" and key == "direct":
+        said.add(_plain((rec.get("edit") or {}).get("original") or (rec.get("edit") or {}).get("statement")))
+    bridge = list(dict.fromkeys(bridge))
+    rule = list(dict.fromkeys(rule))
+    levels = []
+    if bridge:
+        levels.append(("bridge", bridge, []))
+    if rule:
+        levels.append(("rule", rule, rule))
+    if bridge and rule:
+        levels.append(("both", bridge + rule, rule))
+    out = []
+    for level, facts, rules in levels:
+        if any(_plain(f) in said for f in facts):
+            continue
+        out.append({"level": level, "suffix": HINT_SUFFIX[level], "facts": facts, "rules": rules,
+                    "prompt": hint_prompt(facts, item.get("prompt", ""))})
+    return out
 
 
 def in_context_queries(rec):
-    """The in-context premise check (REFINEMENTS.md section 8): a question
-    asked again with the facts it rests on given first ("Recall: P1 P2" then
-    the question). The context holds only the facts and rules the answer
-    rests on, never the answer. Dicts like audited_queries, with key
-    "<key>+context", base_key, facts, rules (the facts that are axioms) and the
-    context prompt.
+    """The in-context check (REFINEMENTS.md section 8, TEMPLATES.md section
+    3f): every reasoning question asked again with the facts it rests on
+    given first, at up to three levels ("<key>+bridge", "<key>+rule",
+    "<key>+both", see hint_variants), scored like the plain question against
+    its original answer. Dicts like audited_queries, with key, base_key, level,
+    facts, rules and the hinted prompt.
 
-    Revamp records (TEMPLATES.md section 3d): every reasoning question, for
-    all boxes and for both replace and delete, with concept reasoning given the
-    member's class and the class axiom (the original axiom for a TBox edit),
-    relational reasoning the instance, the role axiom and the bridges (an RBox
-    edit: the original role axiom and the instance), premise questions the
-    derived fact (a forward question: the premises and bridges); and, for a
-    belief set revision fact, its direct, functional and paraphrase questions
-    with the premises. Old dev records keep the earlier rule: a derived edit's
-    direct question with its premises, and each related or derived question
-    whose unstated bridges are given with the original fact (not for RBox).
-    Not for inserts."""
+    Revamp records (all boxes, replace and delete): bridge = the member's
+    class, the instance and the stored bridges (the premises of a premise
+    question; a belief set revision fact's direct, functional and paraphrase
+    questions with its premises); rule = the question's axiom in words (the
+    class axiom, the role axiom, the original rule of a TBox or RBox edit).
+    Old dev records keep the earlier rule: a derived edit's direct question
+    with its premises, and each related or derived question whose unstated
+    bridges are given with the original fact (not for RBox), at level bridge
+    only. Not for inserts."""
     if rec.get("edit_operation") == "insert":
         return
     revamp = _is_revamp(rec)
@@ -233,32 +364,29 @@ def in_context_queries(rec):
     original = e.get("original") or e.get("statement")
     for a in audited_queries(rec):
         item, qtype = a["query"], a["query_type"]
-        rules = []
         if revamp:
-            got = _revamp_facts(rec, a)
-            if not got or not got[0]:
-                continue
-            facts, rules = got
-        elif a["key"] == "direct" and e.get("premises"):
-            facts = list(e["premises"])
-        elif qtype in RELATED or qtype == "derived":
-            bridges = [] if item.get("bridge_in_prompt") else list(item.get("bridge") or [])
-            if not bridges:
-                continue
-            facts = ([original] if original else []) + bridges
+            variants = hint_variants(rec, item, a["key"], qtype, a["expected"])
         else:
-            continue
-        # Premises may name the answer ("Paris is in France" for the country
-        # of the Eiffel Tower), but no reminder may be the conclusion itself
-        # or the bare answer.
-        said = {_plain(f) for f in facts}
-        if _plain(a["expected"]) in said or _plain(item.get("fact")) in said or \
-                (a["key"] == "direct" and _plain(original) in said):
-            continue
-        prompt = context_prompt(facts, item.get("prompt", ""))
-        yield {"key": a["key"] + CONTEXT_SUFFIX, "base_key": a["key"], "query_type": "in_context",
-               "language": "en", "query": item, "facts": facts, "rules": rules, "prompt": prompt, "expected": a["expected"],
-               "rule": "original", "hash": query_hash(prompt, a["expected"])}
+            if a["key"] == "direct" and e.get("premises"):
+                facts = list(e["premises"])
+            elif qtype in RELATED or qtype == "derived":
+                bridges = [] if item.get("bridge_in_prompt") else list(item.get("bridge") or [])
+                if not bridges:
+                    continue
+                facts = ([original] if original else []) + bridges
+            else:
+                continue
+            said = {_plain(f) for f in facts}
+            if _plain(a["expected"]) in said or _plain(item.get("fact")) in said or \
+                    (a["key"] == "direct" and _plain(original) in said):
+                continue
+            variants = [{"level": "bridge", "suffix": "+bridge", "facts": facts, "rules": [],
+                         "prompt": hint_prompt(facts, item.get("prompt", ""))}]
+        for v in variants:
+            yield {"key": a["key"] + v["suffix"], "base_key": a["key"], "level": v["level"],
+                   "query_type": "in_context", "language": "en", "query": item, "facts": v["facts"],
+                   "rules": v["rules"], "prompt": v["prompt"], "expected": a["expected"],
+                   "rule": "original", "hash": query_hash(v["prompt"], a["expected"])}
 
 
 def fact_keys(rec):

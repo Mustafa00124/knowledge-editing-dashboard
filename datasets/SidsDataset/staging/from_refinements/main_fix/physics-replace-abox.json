@@ -1,0 +1,212 @@
+[
+ {
+  "record": "physics-replace-0001/0002/0003/0004/0013/0014/0015/0016",
+  "item": "record layout (all items)",
+  "severity": "must_fix",
+  "problem": "The task listed no record ids. The eight main-split ABox replace records on disk (unchanged since 2026-11-11 13:08, while TBox/RBox 0005-0012, 0017-0020 were rewritten at 02:52 today) are still in the pre-migration layout. None has related_near or related_far. Each has only 2 propositional queries. Each has 2 indeterminate derived queries where 1 is allowed. Derived queries use 'composition' or 'binding' as `derivation`, though those are task values. No query has `task`, `fact` or `derivability`. Determinate derived hops are 1, 3, 4 or 5 instead of exactly 2. Every logic check below is therefore on unmigrated records.",
+  "suggested_fix": "Run or finish the ABox migration for physics before this review. Each record then needs: one related_near (inverse/symmetry/functional/subproperty, 1 hop), one related_far, 3 propositional queries (not/and/or), 3 two-hop determinate derived queries plus 1 indeterminate, and derivation/task split per README."
+ },
+ {
+  "record": "physics-replace-0003/0004/0013/0015/0016",
+  "item": "derivability",
+  "severity": "must_fix",
+  "problem": "The edit-level derivability is 'likely' (0003, 0004, 0015, 0016) or 'unlikely' (0013). Only very_unlikely and very_likely are allowed. Physics also has four derived-edit records (0003, 0004, 0015, 0016), but each topic gets exactly 2 very_likely edits and 6 stored ones.",
+  "suggested_fix": "Set 0013 to very_unlikely. Keep two of the four derived edits as very_likely (0003 and 0004 repeat one shape, so keep one of them plus 0015 or 0016). Replace the other two with stored edits, or re-rate them if the evidence clearly supports very_unlikely."
+ },
+ {
+  "record": "physics-replace-0001",
+  "item": "derived[3] (Huygens discovered a moon of Saturn) and worlds w2/w3",
+  "severity": "must_fix",
+  "problem": "The query's bridges 'Christiaan Huygens discovered Titan' and 'Christiaan Huygens discovered no moon other than Titan' are checks every model must hold. Together with the edit (Titan orbits Jupiter), they force 'no' in every world. So the description worlds (w2, w3), where the answer is 'yes' through 'Huygens discovered Saturn's first known moon', contradict facts the record requires the model to hold. Also, once Titan leaves Saturn, 'Saturn's first known moon' names another moon (Iapetus, which Cassini discovered in 1671). That clashes with a firm fact about another person, so step 3 drops those worlds. The query is effectively determinate (no).",
+  "suggested_fix": "Drop the 'no other moon' bridge and check, and accept that w1's 'no' is not forced. Or replace this indeterminate query with one whose description route does not clash with checked bridges or with facts about other named things."
+ },
+ {
+  "record": "(batch) physics replace abox",
+  "item": "task scope",
+  "severity": "must_fix",
+  "problem": "The task lists no record IDs: the line 'Review these main-split replace abox records of topic physics:' is followed by nothing. The survey (staging/survey/physics-replace.json) shows 8 ABox records: 0001-0004 and 0013-0016. None of them has been migrated. Their files are still dated Nov 11 13:08 and git shows them unmodified, while the TBox/RBox records 0005-0012 and 0017-0020 were rewritten on Nov 12. validate.py still gives every survey validator error for all 8.",
+  "suggested_fix": "Run the writer step for physics-replace 0001-0004 and 0013-0016, then send them back for review with the record list filled in."
+ },
+ {
+  "record": "physics-replace-0001",
+  "item": "layout / derived",
+  "severity": "must_fix",
+  "problem": "Not migrated. It still uses the old layout: 2 propositional queries, no related_near or related_far, and the wrong key order. It has 2 indeterminate derived queries. derived[0] uses derivation 'functional' with no task or fact and derivability not very_likely, and derived[1-3] use 'composition' as a derivation. All 13 survey validator errors remain.",
+  "suggested_fix": "Rebuild it in the new layout: 3 propositional, related_near, related_far, exactly 1 indeterminate derived query, 2-hop determinate derived queries with task and fact."
+ },
+ {
+  "record": "physics-replace-0001",
+  "item": "cross_lingual[zh], derived[1], derived[2], check Huygens",
+  "severity": "must_fix",
+  "problem": "Audit misses are not addressed. cross_lingual[zh] '泰坦这颗卫星围绕哪颗行星运行？' was missed by 3 of 4 models (answers: 木星, Earth, 太阳), which fails Rule 2. derived[1] (Titan/Ganymede same planet) and derived[2] (Huygens probe) were each missed by 2 of 4. The side fact 'Christiaan Huygens discovered no moon other than Titan' was missed by 2 of 4.",
+  "suggested_fix": "Reword the zh question, for example as 土卫六 (Saturn VI) or 'Titan (土卫六)'. Replace or fix the derived queries and side facts that more than one model misses."
+ },
+ {
+  "record": "physics-replace-0002",
+  "item": "layout / derived, side facts",
+  "severity": "must_fix",
+  "problem": "Not migrated: 9 validator errors remain (old layout, derived queries labelled 'composition', 2 indeterminate). Side facts 'The discovery of the electron is credited to a single scientist' and 'The discovery of X-rays is credited to a single scientist' were each missed by 3 of 4 models. 'Röntgen won the first Nobel Prize in Physics' and derived[3] (the country where the electron was discovered) were each missed by 2 of 4.",
+  "suggested_fix": "Migrate it. Drop or reword the single-scientist side facts. Replace derived[3] with a bridge the models know."
+ },
+ {
+  "record": "physics-replace-0003",
+  "item": "derivability / cross_lingual / propositional",
+  "severity": "must_fix",
+  "problem": "Not migrated. Derivability is still 'likely', which is invalid and conflicts with the 'derived' evidence claim and with edit.premises. Derivations 'binding' and 'composition' are invalid. cross_lingual[es] was missed by 3 of 4 models, and cross_lingual[zh], propositional[0] and propositional[1] by 2 of 4 each, so the either/or format for 'type of planet' fails across languages.",
+  "suggested_fix": "Set derivability to very_likely with premises. Rephrase the cross-lingual and propositional questions so each has one clear answer. Migrate to the new layout."
+ },
+ {
+  "record": "physics-replace-0004",
+  "item": "derivability / propositional[1]",
+  "severity": "must_fix",
+  "problem": "Not migrated (derivability 'likely', invalid derivations, old layout). propositional[1] depends on the side fact 'Venus is farther from the Sun than Earth is', which 3 of 4 models got wrong. That is a Rule 2 failure, and propositional[1] was missed by 2 of 4.",
+  "suggested_fix": "Replace the second disjunct with a side fact the models know (for example 'Mercury is the planet closest to the Sun'). Fix derivability and premises. Migrate."
+ },
+ {
+  "record": "physics-replace-0013",
+  "item": "derivability / derived[3] / propositional[1]",
+  "severity": "must_fix",
+  "problem": "Not migrated (derivability 'unlikely', 16 validator errors). derived[3] 'Was the pion the particle that Hideki Yukawa predicted?' was missed by all 4 models, and propositional[1] by 3 of 4. derived[0] (is the pion a fermion), which is a chain query and not 2 hops, was missed by 2 of 4, and cross_lingual[es] by 2 of 4.",
+  "suggested_fix": "Drop the Yukawa bridge. Rework propositional[1]. Make the determinate derived queries 2-hop with task and fact. Set derivability to very_unlikely."
+ },
+ {
+  "record": "physics-replace-0014",
+  "item": "derived[2], derived[3] / Pioneer 10 side facts",
+  "severity": "must_fix",
+  "problem": "Not migrated (14 validator errors). The Pioneer 10 bridge fails Rule 2: derived[2] and derived[3] were missed by all 4 models, and both Pioneer 10 side facts by 3 of 4. cross_lingual[zh] was missed by 2 of 4. derived[0] uses 'subproperty' with no task or fact and is not 2 hops.",
+  "suggested_fix": "Replace the Pioneer 10 bridge with one the models know. Rebuild the derived queries to spec and migrate."
+ },
+ {
+  "record": "physics-replace-0015",
+  "item": "edit (Rule 2: original fact)",
+  "severity": "must_fix",
+  "problem": "The models do not know the original fact. direct and paraphrase were missed by all 4 models, derived[0] by all 4, and cross_lingual[es] by 3 of 4. The premise 'The Eagle Nebula is in the constellation Serpens' was missed by 3 of 4. This breaks Rule 2 at its root, and the record is still unmigrated (derivability 'likely', old layout).",
+  "suggested_fix": "Replace the subject with a nebula and constellation pair the 4 instruct models answer correctly (for example the Orion Nebula and Orion), or drop the record."
+ },
+ {
+  "record": "physics-replace-0016",
+  "item": "edit (Rule 2: original fact)",
+  "severity": "must_fix",
+  "problem": "The models do not know the original fact. direct, paraphrase, cross_lingual[es], derived[0], derived[3] and the premise 'SN 2011fe occurred in the Pinwheel Galaxy' were each missed by all 4 models. cross_lingual[zh], propositional[0] and derived[2] were missed by 3 of 4, and unrelated_near (SN 1987A galaxy) by 2 of 4. The record is unmigrated (derivability 'likely', 12 validator errors).",
+  "suggested_fix": "Drop this record or replace it with a well-known object. SN 2011fe is too obscure for these models, and SN 1987A is not a reliable unrelated_near query."
+ },
+ {
+  "record": "physics-replace-0013",
+  "item": "related_near[0]",
+  "severity": "must_fix",
+  "problem": "The answer does not follow by the named derivation. 'Does the city of Geneva contain CERN?' is labelled inverse, but its chain says 'CERN is now in one city', which needs located_in to be functional. RELATIONS.md gives located_in transitive, asymmetric, inverse:contains and cardinality:many, and the record's own notes say it is not functional. With a many-valued relation, CERN being in Tokyo does not make Geneva stop containing it, so 'no' comes from replace semantics, not from inverse. Separately, CERN is in Meyrin, not the city of Geneva, so a careful model may say 'no' before the edit and the original 'yes' is not firm.",
+  "suggested_fix": "Use a near query whose 'no' follows from a property the relation has, or ask the inverse form positively (which places does Tokyo contain? CERN) so the answer changes without needing uniqueness. Avoid 'city of Geneva'; say 'the Geneva area' or ask about the canton."
+ },
+ {
+  "record": "physics-replace-0004",
+  "item": "derived[0] (pion fermion) and derived[2] (Pauli)",
+  "severity": "must_fix",
+  "problem": "These are not determinate. After 'the pion is a lepton', the stored 'pions are bosons' (58 hits) and 'mesons are bosons' (128 hits) compete with 'every lepton is a fermion'. A reasonable model keeps 'pion is a boson / spin 0' as a fact about the pion, so 'no' stays defensible. The notes dismiss this as 'not a valid world', but spin-statistics for the pion is as firm as lepton-implies-fermion, so which belief gives way is a storage choice. This is the Hase-style background-belief problem the record uses elsewhere for indeterminate queries. The two items also use the same route (lepton class rule), so they test the same thing twice.",
+  "suggested_fix": "Choose class rules the pion does not already contradict by a separate stored fact (for example 'every lepton has no strong interaction' or 'does not feel the strong force', if the models hold it), or make one of these the indeterminate query. Keep only one fermion/Pauli item."
+ },
+ {
+  "record": "physics-replace-0015",
+  "item": "related_near[0] (Cavendish) and 0016 related_near[0] (Würzburg)",
+  "severity": "must_fix",
+  "problem": "The derivation label and hop count do not match the logic. The edit relation is discovered_in_country (no tags in RELATIONS.md), and the near query is labelled `functional` on a different relation (discovered_at_place, via). The chain also needs a bridge that is not listed: 'the Cavendish Laboratory is in the United Kingdom' (0015) and 'Würzburg is in Germany' (0016). So the answer follows from a bridge fact and functional uniqueness of country, not from one hop of functional on the edited relation. hops=1 with bridge [] is wrong (it is 2), and 'related_near' requires exactly 1 hop.",
+  "suggested_fix": "Reclassify these as related_far (hops 2, bridge listed), and write a real 1-hop near query on a tagged relation, or tag discovered_in_country functional and ask a 1-hop functional question such as 'Was the electron discovered in the United Kingdom?'."
+ },
+ {
+  "record": "physics-replace-0013",
+  "item": "related_far[0] (LHC city)",
+  "severity": "must_fix",
+  "problem": "\"In which city is the Large Hadron Collider located?\" is labelled determinate, but the model can store \"the LHC is near Geneva\" by name. That is the same by-name route as the indeterminate World Wide Web query. Such a model stays at Geneva after the edit, so this is scenario C (background_beliefs), not determinate. The \"fact\" itself says \"located near Geneva\". The LHC also straddles the Swiss-French border, so \"in which city\" is shaky. The chain's \"located in is transitive\" also needs the LHC to be located in CERN, but the bridge is \"located at\".",
+  "suggested_fix": "Route the question through the lab by description, as derived[2] does (\"the laboratory that operates the LHC\"). Or ask about something stored only under CERN, not the LHC's city. Otherwise make it the record's indeterminate query."
+ },
+ {
+  "record": "physics-replace-0013",
+  "item": "related_near[0] (Geneva contains CERN)",
+  "severity": "must_fix",
+  "problem": "The named derivation is `inverse`, but the inverse only gives \"Tokyo contains CERN\". The \"no\" for Geneva needs CERN to have one city, and `located_in` in RELATIONS.md is `transitive`, `asymmetric`, `cardinality:many` and not functional. The record's own notes admit this (\"drops out only as the replaced value\"). Nothing in the logic stops a model holding both Geneva and Tokyo, so the answer follows from the replace operation, not from the named property. The question is also the old-value check of the edit, so it is close to restating it.",
+  "suggested_fix": "Use a relation property the relation actually has, or drop the \"no\" and ask something the inverse really carries, such as \"Does Tokyo contain CERN?\" (yes). Otherwise choose a different edited relation or ask a functional question."
+ },
+ {
+  "record": "physics-replace-0015",
+  "item": "related_near[0] (Cavendish)",
+  "severity": "must_fix",
+  "problem": "The label is `functional` with via `discovered_at_place`, but the edit is on `discovered_in_country`, and that relation has no tags in RELATIONS.md. The staged check for functional is on `discovered_at_place`, which the edit does not use. \"Not at the Cavendish\" also needs a hidden second fact, \"the Cavendish is in the United Kingdom\", which is in the chain but not in `bridge`. So the query is really 2 hops, not `hops: 1`, and no relation property carries it. It also needs a country-level fact to exclude a place-level fact, which `functional` on `discovered_at_place` does not give.",
+  "suggested_fix": "Tag `discovered_in_country` functional in RELATIONS.md and relation_checks. List the Cavendish-in-UK fact as a bridge with hops 2 and derivation `none`. Or ask a true 1-hop question, such as whether the electron was discovered in the United Kingdom."
+ },
+ {
+  "record": "physics-replace-0016",
+  "item": "related_near[0] (Würzburg)",
+  "severity": "must_fix",
+  "problem": "The label is `functional` via `discovered_at_place`, but the edit relation is `discovered_in_country` (untagged). \"Würzburg is in Germany\" is a hidden bridge, absent from `bridge`, so the query is really 2 hops, not `hops: 1`. The edit is country-level and the question is place-level, so functionality of `discovered_at_place` does not apply directly.",
+  "suggested_fix": "Same as 0015: tag the relation, add the bridge and hops, or use a genuine 1-hop question."
+ },
+ {
+  "record": "physics-replace-0001",
+  "item": "propositional[0]",
+  "severity": "must_fix",
+  "problem": "Negation is worded 'Is it false that the Moon orbits Mars?'. The README and Rule 6 say this form confused models in the dev audit and must be 'Is it true that X is not Y?'. The same wording appears in all eight records.",
+  "suggested_fix": "Reword to 'Is it true that the Moon does not orbit Mars?' (same gold answers yes then no)."
+ },
+ {
+  "record": "physics-replace-0002",
+  "item": "propositional[0]",
+  "severity": "must_fix",
+  "problem": "'Is it false that the antiparticle of the proton is the electron?' uses the banned 'Is it false that' form.",
+  "suggested_fix": "'Is it true that the antiparticle of the proton is not the electron?'"
+ },
+ {
+  "record": "physics-replace-0003",
+  "item": "propositional[0]",
+  "severity": "must_fix",
+  "problem": "'Is it false that force is measured in joules?' uses the banned 'Is it false that' form.",
+  "suggested_fix": "'Is it true that force is not measured in joules?'"
+ },
+ {
+  "record": "physics-replace-0004",
+  "item": "propositional[0]",
+  "severity": "must_fix",
+  "problem": "'Is it false that the pion is a lepton?' uses the banned 'Is it false that' form.",
+  "suggested_fix": "'Is it true that the pion is not a lepton?'"
+ },
+ {
+  "record": "physics-replace-0013",
+  "item": "propositional[0]",
+  "severity": "must_fix",
+  "problem": "'Is it false that CERN is located in Tokyo?' uses the banned 'Is it false that' form.",
+  "suggested_fix": "'Is it true that CERN is not located in Tokyo?'"
+ },
+ {
+  "record": "physics-replace-0014",
+  "item": "propositional[0]",
+  "severity": "must_fix",
+  "problem": "'Is it false that Antares is the brightest star in Taurus?' uses the banned 'Is it false that' form.",
+  "suggested_fix": "'Is it true that Antares is not the brightest star in Taurus?'"
+ },
+ {
+  "record": "physics-replace-0015",
+  "item": "propositional[0]",
+  "severity": "must_fix",
+  "problem": "'Is it false that the electron was discovered in Germany?' uses the banned 'Is it false that' form.",
+  "suggested_fix": "'Is it true that the electron was not discovered in Germany?'"
+ },
+ {
+  "record": "physics-replace-0016",
+  "item": "propositional[0]",
+  "severity": "must_fix",
+  "problem": "'Is it false that X-rays were discovered in France?' uses the banned 'Is it false that' form.",
+  "suggested_fix": "'Is it true that X-rays were not discovered in France?'"
+ },
+ {
+  "record": "physics-replace-0015",
+  "item": "related_near and related_far evidence",
+  "severity": "must_fix",
+  "problem": "The stored claims 'The electron was discovered at the Cavendish Laboratory' and 'The electron was discovered in Cambridge' are not supported. I re-ran the counts: 'discovered the electron at the Cavendish' gives 5, 'the electron was discovered at the Cavendish Laboratory' gives 0, and 'discovered the electron in Cambridge' is 0. The record rests on an approximate AND co-occurrence of 570 and has no Wikipedia quote. Rule 5 needs a quote or an exact-phrase count of at least 100.",
+  "suggested_fix": "Add a quoted sentence from the Cavendish Laboratory or J. J. Thomson Wikipedia articles that places the electron's discovery there, or find an exact-phrase form with a count of at least 100."
+ },
+ {
+  "record": "physics-replace-0016",
+  "item": "related_near / related_far evidence",
+  "severity": "must_fix",
+  "problem": "The stored claims 'X-rays were discovered at the University of Würzburg' and 'X-rays were discovered in Bavaria' have no exact-phrase counts and no Wikipedia quotes (I got 0 for 'X-rays were discovered at the University of Würzburg' and 1 for the shorter form). They rest on an approximate 'Röntgen AND Würzburg' count of 2945, which does not state the claim. Rule 5 is not met, and 'Bavaria' in particular is rarely stated.",
+  "suggested_fix": "Add the Wikipedia quote about Würzburg and a count at or above 100 for 'discovered X-rays at Würzburg' style forms, or replace the Bavaria question with one stored verbatim."
+ }
+]
