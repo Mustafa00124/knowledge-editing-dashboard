@@ -440,6 +440,10 @@ file per record: `records/<topic>/replace/<topic>-replace-NNNN.json`.
 
 ## 11. Self-check before handing a record over
 
+- TBox and RBox records: `direct` and `paraphrase` ask the **edited rule itself**
+  ("Is the relation 'is the capital of' symmetric?"), never an instance; instances
+  belong to the reasoning questions.
+
 - Its edit kind and 4 reasoning questions match section 3; at least 3
   derived.
 - Every axiom is in CONCEPTS.md or RELATIONS.md **with that exact tag**, and
