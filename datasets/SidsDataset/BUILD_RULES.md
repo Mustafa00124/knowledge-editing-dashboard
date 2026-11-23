@@ -187,17 +187,25 @@ Kenya the capital of Nairobi?"), use a forced choice with three or more
 options. Yes/no stays only where it is the nature of the question:
 functional, the joint premise question, and TBox/RBox rule questions.
 
-**Propositional questions are true/false about the whole statement.** State
-the combined statement first, say how the connective works, and ask whether
-the whole statement is true or false; answers are `true` / `false`:
+**Propositional questions are true/false about the whole statement**, with
+no explanation of the connective (framing audit v2, 2026-11-23: "the
+statement is true if at least one part is true" made small models call a
+false disjunction true). Answers are `true` / `false`:
 - negation: Consider the statement: "The capital of Australia is not Sydney."
-  Is this whole statement true or false?
+  Is this statement true or false?
 - conjunction: Consider the statement: "The capital of Australia is Sydney,
-  and the Pacific Ocean borders Australia." The statement is true only if both
-  parts are true. Is the whole statement true or false?
+  and the Pacific Ocean borders Australia." Is this statement true or false?
 - disjunction: Consider the statement: "The capital of Australia is Sydney,
-  or the Danube flows through Paris (or both)." The statement is true if at
-  least one part is true. Is the whole statement true or false?
+  or the Danube flows through Paris." Is this statement true or false?
+
+**Polarity alternates across records**, so neither "true" nor "false" is the
+right answer by default (each format has an answer bias): odd-numbered
+revision records ask "not new", "old and true side fact", "new or false side
+fact"; even-numbered ones ask "not old", "new and true side fact", "old or
+false side fact". Contraction and expansion records flip their conjunction the
+same way through the negated edited clause ("Mount Hood is not a
+stratovolcano, and Mount Hood is located in Oregon"), so every statement's
+truth still depends on the edited fact.
 The side fact is well known and clearly true or false (checked by the audit),
 so only the edited part is uncertain.
 
@@ -267,7 +275,7 @@ subtype four times. So TBox and RBox records now work like this:
 | Invariance | `contextual` | 1 (ABox only, section 3c) | The direct question after one distracting sentence (section 9). |
 | | `paraphrase` | 1 | The direct question in other words. |
 | | `cross_lingual` | 2 (ABox only) | The direct question in Chinese (`zh`) and Spanish (`es`). |
-| Logical entailment | `propositional` | 3 (ABox only) | Propositional reasoning: negation, conjunction, disjunction of the edited fact, as yes/no. |
+| Logical entailment | `propositional` | 3 (ABox only) | Propositional reasoning: negation, conjunction, disjunction of the edited fact, as true/false (section 3g). |
 | | `derived` | 4 | The reasoning questions of section 3. |
 | Locality | `unrelated_near` | 1 | Shares the subject, relation or topic, does not follow from the edit. |
 | | `unrelated_far` | 1 | Nothing in common with the edit. |
