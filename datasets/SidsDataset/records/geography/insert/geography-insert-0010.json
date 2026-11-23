@@ -10,16 +10,12 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every place with an Orlune climate, a kind of climate place, is an arid climate place. Quinsfeld, Dellamoor, Ostvale and Pellermoor have an Orlune climate.",
+    "statement": "Every place with an Orlune climate, a kind of climate place, is an arid climate place. Quinsfeld has an Orlune climate.",
     "axiom": "OrluneClimatePlace ⊑ AridClimatePlace",
     "subject": "Orlune climate place",
-    "object": "arid climate place",
     "parent": "ClimatePlace",
     "members": [
-      "Quinsfeld",
-      "Dellamoor",
-      "Ostvale",
-      "Pellermoor"
+      "Quinsfeld"
     ]
   },
   "queries": {
@@ -35,11 +31,12 @@
     },
     "derived": [
       {
-        "prompt": "By broad climate zone, what kind of climate does Quinsfeld have?",
+        "prompt": "By broad climate group, what kind of climate does Quinsfeld have: tropical, arid, or temperate?",
         "original_answer": null,
         "new_answer": "Arid",
         "inference": "conceptual",
         "derivation": "inheritance",
+        "edit_subtype": "inheritance",
         "axiom": "OrluneClimatePlace ⊑ AridClimatePlace",
         "hops": 2,
         "bridge": [
@@ -51,71 +48,31 @@
         "determinacy": "determinate",
         "chain": [
           "Quinsfeld has an Orlune climate. (edit)",
-          "Every place with an Orlune climate is an arid climate place. (edit)",
+          "Every Orlune climate place is an arid climate place. (edit)",
           "So Quinsfeld has an arid climate."
         ]
       },
       {
-        "prompt": "By broad climate zone, what kind of climate does Dellamoor have?",
+        "prompt": "What is Quinsfeld's temperature pattern over the year: warm all year, hot days and cold nights, or mild winters and cool summers?",
         "original_answer": null,
-        "new_answer": "Arid",
+        "new_answer": "Hot days and cold nights",
         "inference": "conceptual",
-        "derivation": "inheritance",
-        "axiom": "OrluneClimatePlace ⊑ AridClimatePlace",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "AridClimatePlace ⊑ ∃has_temperature_pattern.{hot days and cold nights}",
         "hops": 2,
         "bridge": [
-          "Dellamoor has an Orlune climate."
+          "Quinsfeld has an Orlune climate."
         ],
         "bridge_in_prompt": false,
-        "fact": "Dellamoor has an arid climate.",
+        "fact": "Quinsfeld has hot days and cold nights.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Dellamoor has an Orlune climate. (edit)",
-          "Every place with an Orlune climate is an arid climate place. (edit)",
-          "So Dellamoor has an arid climate."
-        ]
-      },
-      {
-        "prompt": "By broad climate zone, what kind of climate does Ostvale have?",
-        "original_answer": null,
-        "new_answer": "Arid",
-        "inference": "conceptual",
-        "derivation": "inheritance",
-        "axiom": "OrluneClimatePlace ⊑ AridClimatePlace",
-        "hops": 2,
-        "bridge": [
-          "Ostvale has an Orlune climate."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Ostvale has an arid climate.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Ostvale has an Orlune climate. (edit)",
-          "Every place with an Orlune climate is an arid climate place. (edit)",
-          "So Ostvale has an arid climate."
-        ]
-      },
-      {
-        "prompt": "By broad climate zone, what kind of climate does Pellermoor have?",
-        "original_answer": null,
-        "new_answer": "Arid",
-        "inference": "conceptual",
-        "derivation": "inheritance",
-        "axiom": "OrluneClimatePlace ⊑ AridClimatePlace",
-        "hops": 2,
-        "bridge": [
-          "Pellermoor has an Orlune climate."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Pellermoor has an arid climate.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Pellermoor has an Orlune climate. (edit)",
-          "Every place with an Orlune climate is an arid climate place. (edit)",
-          "So Pellermoor has an arid climate."
+          "Quinsfeld has an Orlune climate. (edit)",
+          "Every Orlune climate place is an arid climate place. (edit)",
+          "Arid climate places have hot days and cold nights. (catalogue)",
+          "So Quinsfeld has hot days and cold nights."
         ]
       }
     ],
@@ -134,32 +91,6 @@
   },
   "checks": [],
   "evidence": {
-    "Every place with an Orlune climate is an arid climate place.": {
-      "claim": "fictional",
-      "why": "\"Orlune climate place\" is a made-up class: no text uses it, so the rule fills an empty slot (an insert, not a replace). Counts: \"Orlune climate place\" 0 Dolma, 0 RedPajama; \"Quinsfeld\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Orlune climate place",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Quinsfeld",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Orlune+climate+place%22",
-          "quote": null,
-          "note": "search for \"Orlune climate place\" on 2026-11-21: 0 hits, no article states it"
-        }
-      ]
-    },
     "Quinsfeld has an arid climate.": {
       "claim": "derived",
       "why": "Orlune climate place and its members are made up, so nothing is written about them. Counts: \"Quinsfeld AND arid\" 0 Dolma, 0 RedPajama.",
@@ -179,64 +110,40 @@
         }
       ]
     },
-    "Dellamoor has an arid climate.": {
+    "Quinsfeld has hot days and cold nights.": {
       "claim": "derived",
-      "why": "Orlune climate place and its members are made up, so nothing is written about them. Counts: \"Dellamoor AND arid\" 0 Dolma, 0 RedPajama.",
+      "why": "The member or relation is made up, so nothing is written about it.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Dellamoor AND arid",
+          "query": "Quinsfeld AND nights",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Dellamoor%22",
-          "quote": null,
-          "note": "search for \"Dellamoor\" on 2026-11-21: 0 hits, no article states it"
         }
       ]
     },
-    "Ostvale has an arid climate.": {
-      "claim": "derived",
-      "why": "Orlune climate place and its members are made up, so nothing is written about them. Counts: \"Ostvale AND arid\" 0 Dolma, 0 RedPajama.",
+    "Every place with an Orlune climate, a kind of climate place, is an arid climate place.": {
+      "claim": "fictional",
+      "why": "Made-up names: no text uses them, so the rule fills an empty slot (an insert, not a replace).",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Ostvale AND arid",
+          "query": "Quinsfeld",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Ostvale%22",
-          "quote": null,
-          "note": "search for \"Ostvale\" on 2026-11-21: 0 hits, no article states it"
-        }
-      ]
-    },
-    "Pellermoor has an arid climate.": {
-      "claim": "derived",
-      "why": "Orlune climate place and its members are made up, so nothing is written about them. Counts: \"Pellermoor AND arid\" 0 Dolma, 0 RedPajama.",
-      "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Pellermoor AND arid",
+          "query": "Orlune climate",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Pellermoor%22",
-          "quote": null,
-          "note": "search for \"Pellermoor\" on 2026-11-21: 0 hits, no article states it"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Expansion paired with geography-replace-0010 (monsoon-climate places made arid climate places, an inclusion): a made-up class (places with an Orlune climate) under the real parent ClimatePlace, given the revision's new parent, the arid climate place. Four members (Quinsfeld, Dellamoor, Ostvale, Pellermoor) are placed in the class by the edit (edit.members), so every question is plain. All four reasoning questions are derived (nothing about a made-up entity is written anywhere, so no stored question and no functional question). TBox and RBox records use the short layout (3c): direct, paraphrase, four reasoning, unrelated near and far. 2026-11-23 (TEMPLATES 3f): all four reasoning questions are plain (bridge_in_prompt false); the extra members the questions need are now placed in the class by the edit (edit.members, edit.statement). The audit and the evaluation generate the hinted version. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Expansion paired with replace-0010: a made-up climate class under the real parent ClimatePlace, placed under AridClimatePlace, with one made-up member. Q1 inheritance, Q2 existential through the real parent's axiom. Expansion (3b): the made-up parts are stated in the edit itself; all questions derived; no functional question. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
 }

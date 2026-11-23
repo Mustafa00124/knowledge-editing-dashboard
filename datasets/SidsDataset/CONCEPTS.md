@@ -38,6 +38,9 @@ questions are built from these axioms is in `TEMPLATES.md`.
 - **Two axioms of one kind for CA classes.** A concept-assertion record asks one
   extra question, so each CA class carries a second existential (or universal);
   the extra question uses it, never the same axiom twice.
+- **Parent and filler rows** (2026-11-23, TEMPLATES 3h). A parent class (`KarstLandform`) or a filler class (`VolcanicAsh`) gets its own row when a
+  question takes a second step through it; a class inherits its parents' rows (`axioms_for` adds them), so a CA class may meet the
+  two-axiom rule through an inherited axiom. Usage `Parent` or `Filler`: never edited, only stepped through.
 - **Usage column.** Each row says which edit kinds the class may serve:
   `CA` (ABox concept assertion: needs a distinguishing parent and distinct,
   consequence-stating ∃ and ∀) and `TBox` (TBox edits).
@@ -48,16 +51,26 @@ questions are built from these axioms is in `TEMPLATES.md`.
 | --- | --- | --- | --- | --- | --- | --- |
 | `ShieldVolcano` | ⊑ `EffusiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{gentle}; ⊑ ∃`built_from`.`LavaFlow` (built mainly of lava flows) | ⊑ ∀`erupts`.`LowViscosityLava` | `Stratovolcano` | CA, TBox | Mauna Loa |
 | `Stratovolcano` | ⊑ `ExplosiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{steep}; ⊑ ∃`built_from`.`VolcanicAsh` (layers of ash between lava) | ⊑ ∀`erupts`.`ViscousLava` | `ShieldVolcano` | CA, TBox | Mount Fuji |
-| `MonsoonClimatePlace` | ⊑ `TropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{June to September}; ⊑ ∃`has_temperature_pattern`.{warm all year} | ⊑ ∀`dry_season_in`.{December to March} | `DesertClimatePlace` | CA, TBox | Thiruvananthapuram |
-| `DesertClimatePlace` | ⊑ `AridClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{hot days and cold nights}; ⊑ ∃`has_vegetation`.{sparse, drought-tolerant plants} | ⊑ ∀`dry_season_in`.{all year} | `MonsoonClimatePlace` | CA, TBox | Cairo |
+| `MonsoonClimatePlace` | ⊑ `TropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{June to September} (temperature pattern inherited from TropicalClimatePlace) | ⊑ ∀`dry_season_in`.{December to March} | `DesertClimatePlace` | CA, TBox | Thiruvananthapuram |
+| `DesertClimatePlace` | ⊑ `AridClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_vegetation`.{sparse, drought-tolerant plants} (temperature pattern inherited from AridClimatePlace) | ⊑ ∀`dry_season_in`.{all year} | `MonsoonClimatePlace` | CA, TBox | Cairo |
 | `MediterraneanClimatePlace` | ⊑ `SubtropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{winter}; ⊑ ∃`has_temperature_pattern`.{hot dry summers} | ⊑ ∀`dry_season_in`.{summer} | `OceanicClimatePlace` | CA, TBox | Perth |
 | `OceanicClimatePlace` | ⊑ `TemperateClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{mild winters and cool summers}; ⊑ ∃`has_vegetation`.{temperate broadleaf forest} | ⊑ ∀`dry_season_in`.{none: rain in every season} | `MediterraneanClimatePlace` | CA, TBox | Wellington |
-| `Fjord` | ⊑ `GlacialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`Glacier` | ⊑ ∀`has_cross_section`.{U-shaped} | `Ria` | TBox | Sognefjord |
-| `Ria` | ⊑ `FluvialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`River` | ⊑ ∀`has_cross_section`.{V-shaped} | `Fjord` | TBox | Ría de Vigo |
-| `KarstCave` | ⊑ `KarstLandform` ⊑ `Cave` | ⊑ ∃`formed_by`.`Dissolution` | ⊑ ∀`formed_in`.`SolubleRock` | `LavaTube` | TBox | Mammoth Cave |
+| `Fjord` | ⊑ `GlacialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`Glacier` | ⊑ ∀`has_cross_section`.`UShapedProfile` | `Ria` | TBox | Sognefjord |
+| `Ria` | ⊑ `FluvialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`River` | ⊑ ∀`has_cross_section`.`VShapedProfile` | `Fjord` | TBox | Ría de Vigo |
+| `KarstCave` | ⊑ `KarstLandform` ⊑ `Cave` |  |  | `LavaTube` | TBox | Mammoth Cave |
 | `LavaTube` | ⊑ `VolcanicLandform` ⊑ `Cave` | ⊑ ∃`formed_by`.`LavaFlow` | ⊑ ∀`formed_in`.`VolcanicRock` | `KarstCave` | TBox | Kazumura Cave |
 | `SouthernHemispherePlace` | ⊑ `Place` | ⊑ ∃`has_summer_in`.{December to February} | ⊑ ∀`has_summer_solstice_in`.{December} | `NorthernHemispherePlace` | TBox | Santiago |
 | `NorthernHemispherePlace` | ⊑ `Place` | ⊑ ∃`has_summer_in`.{June to August} | ⊑ ∀`has_summer_solstice_in`.{June} | `SouthernHemispherePlace` | TBox | Madrid |
+| `TropicalClimatePlace` | ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{warm all year} |  | `AridClimatePlace` | Parent | Singapore |
+| `AridClimatePlace` | ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{hot days and cold nights} |  | `TropicalClimatePlace` | Parent | Riyadh |
+| `KarstLandform` | ⊑ `Landform` | ⊑ ∃`formed_by`.`Dissolution` | ⊑ ∀`formed_in`.`SolubleRock` | `VolcanicLandform` | Parent | Mammoth Cave |
+| `VolcanicLandform` | ⊑ `Landform` | ⊑ ∃`formed_by`.`VolcanicActivity` |  | `KarstLandform` | Parent | Kazumura Cave |
+| `LavaFlow` | ⊑ `EffusiveMaterial` |  |  | `VolcanicAsh` | Filler | (what shield volcanoes are built from) |
+| `VolcanicAsh` | ⊑ `PyroclasticMaterial` |  |  | `LavaFlow` | Filler | (what stratovolcanoes are built from) |
+| `Glacier` | ⊑ `MovingIce` |  |  | `River` | Filler | (what carves a fjord) |
+| `River` | ⊑ `RunningWater` |  |  | `Glacier` | Filler | (what carves a ria) |
+| `UShapedProfile` | ⊑ `Profile` | ⊑ ∃`carved_by`.`Glacier` |  | `VShapedProfile` | Filler | (a fjord's cross-section) |
+| `VShapedProfile` | ⊑ `Profile` | ⊑ ∃`carved_by`.`River` |  | `UShapedProfile` | Filler | (a ria's cross-section) |
 | `LandlockedCountry` | ⊑ `Country` | ⊑ ∃`borders`.`Country` | ⊑ ∀`borders`.¬`SeaOrOcean` | `CoastalCountry` | TBox | Paraguay |
 | `Enclave` | ⊑ `Territory` | ⊑ ∃`enclave_within`.`State` | ⊑ ∀`borders`.{the state it lies within} | `Exclave` | TBox | Lesotho |
 

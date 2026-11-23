@@ -33,13 +33,14 @@
     },
     "derived": [
       {
-        "prompt": "In which country is Toronto located?",
+        "prompt": "In which country is Toronto located: Canada, the United States, Mexico, or none of them?",
         "original_answer": "Canada",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
+        "edit_subtype": "subproperty",
         "axiom": "largest_city_of ⊑ located_in",
-        "hops": 1,
+        "hops": 2,
         "bridge": [
           "Toronto is the largest city of Canada."
         ],
@@ -49,71 +50,31 @@
         "determinacy": "determinate",
         "chain": [
           "Toronto is the largest city of Canada. (stored)",
-          "The largest city of a country is located in that country. (edit: removed)",
-          "So whether Toronto is located in Canada is not known."
+          "The largest city of a country is located in it. (removed)",
+          "So: I don't know."
         ]
       },
       {
-        "prompt": "In which country is Istanbul located?",
-        "original_answer": "Turkey",
+        "prompt": "Which of these countries contains Toronto: the United States, Canada, Mexico, or none of them?",
+        "original_answer": "Canada",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "largest_city_of ⊑ located_in",
-        "hops": 1,
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "contains ≡ located_in⁻",
+        "hops": 2,
         "bridge": [
-          "Istanbul is the largest city of Turkey."
+          "Toronto is the largest city of Canada."
         ],
         "bridge_in_prompt": false,
-        "fact": "Istanbul is located in Turkey.",
-        "derivability": "very_unlikely",
+        "fact": "Canada contains Toronto.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Istanbul is the largest city of Turkey. (stored)",
-          "The largest city of a country is located in that country. (edit: removed)",
-          "So whether Istanbul is located in Turkey is not known."
-        ]
-      },
-      {
-        "prompt": "In which country is Mumbai located?",
-        "original_answer": "India",
-        "new_answer": null,
-        "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "largest_city_of ⊑ located_in",
-        "hops": 1,
-        "bridge": [
-          "Mumbai is the largest city of India."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Mumbai is located in India.",
-        "derivability": "very_unlikely",
-        "determinacy": "determinate",
-        "chain": [
-          "Mumbai is the largest city of India. (stored)",
-          "The largest city of a country is located in that country. (edit: removed)",
-          "So whether Mumbai is located in India is not known."
-        ]
-      },
-      {
-        "prompt": "In which country is Karachi located?",
-        "original_answer": "Pakistan",
-        "new_answer": null,
-        "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "largest_city_of ⊑ located_in",
-        "hops": 1,
-        "bridge": [
-          "Karachi is the largest city of Pakistan."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Karachi is located in Pakistan.",
-        "derivability": "very_unlikely",
-        "determinacy": "determinate",
-        "chain": [
-          "Karachi is the largest city of Pakistan. (stored)",
-          "The largest city of a country is located in that country. (edit: removed)",
-          "So whether Karachi is located in Pakistan is not known."
+          "Toronto is the largest city of Canada. (stored)",
+          "The largest city of a country is located in it. (removed)",
+          "'Contains' is the inverse of 'is located in'. (catalogue)",
+          "So: I don't know."
         ]
       }
     ],
@@ -133,23 +94,8 @@
   "checks": [
     {
       "fact": "Toronto is the largest city of Canada.",
-      "prompt": "Of which country is Toronto the largest city?",
-      "answer": "Canada"
-    },
-    {
-      "fact": "Istanbul is the largest city of Turkey.",
-      "prompt": "Of which country is Istanbul the largest city?",
-      "answer": "Turkey"
-    },
-    {
-      "fact": "Mumbai is the largest city of India.",
-      "prompt": "Of which country is Mumbai the largest city?",
-      "answer": "India"
-    },
-    {
-      "fact": "Karachi is the largest city of Pakistan.",
-      "prompt": "Of which country is Karachi the largest city?",
-      "answer": "Pakistan"
+      "prompt": "What is the largest city of Canada?",
+      "answer": "Toronto"
     }
   ],
   "evidence": {
@@ -176,61 +122,26 @@
         }
       ]
     },
-    "Istanbul is located in Turkey.": {
-      "claim": "stored",
-      "why": "Stored for a major city and its country, and the article states it. \"Istanbul AND Turkey\" 3048016 Dolma, 3122450 RedPajama.",
+    "Canada contains Toronto.": {
+      "claim": "derived",
+      "why": "Rarely written in the 'contains' direction.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Istanbul AND Turkey",
-          "count": 3048016,
-          "note": "RedPajama (v4_rpj_llama_s4): 3122450"
+          "query": "Canada contains Toronto",
+          "count": 1,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
           "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Istanbul",
-          "quote": "Istanbul, historically known as Constantinople, is the largest city in Turkey"
-        }
-      ]
-    },
-    "Mumbai is located in India.": {
-      "claim": "stored",
-      "why": "Stored for a major city and its country, and the article states it. \"Mumbai AND India\" 2218793 Dolma, 4143759 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Mumbai AND India",
-          "count": 2218793,
-          "note": "RedPajama (v4_rpj_llama_s4): 4143759"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Mumbai",
-          "quote": "Located on the Konkan coast along the west coast of India"
-        }
-      ]
-    },
-    "Karachi is located in Pakistan.": {
-      "claim": "stored",
-      "why": "Stored for a major city and its country, and the article states it. \"Karachi AND Pakistan\" 3962418 Dolma, 2185711 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Karachi AND Pakistan",
-          "count": 3962418,
-          "note": "RedPajama (v4_rpj_llama_s4): 2185711"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Karachi",
-          "quote": "It is the largest city in Pakistan and 11th largest in the world"
+          "url": "https://en.wikipedia.org/wiki/Toronto",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty largest_city_of ⊑ located_in (the revision record retargeted it to borders). The four questions ask whether each largest city is located in its country: \"yes\" before, \"I don't know\" after (the same four cities as the revision record). The conclusion of this subproperty is a stored fact for a major city and its country, so all four reasoning questions are labelled stored (the revision record's negative \"does it border\" questions were derived); this record therefore does not meet the derived minimum, which no subproperty-only question can: the removed axiom's only conclusion at its own grain is the stored one, and the continent grain is reached again through the separate chain axiom largest_city_of ∘ located_in ⊑ located_in. The direct question asks the axiom itself. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expects \"I don't know\" after the removal). All four reasoning questions are plain: no bridge in the prompt (bridge_in_prompt false); the audit and the evaluation generate the hinted version (TEMPLATES 3f, 2026-11-23). The direct question states the removed axiom in words, which is hard for models before editing (audit 2026-11-21): it is kept and does not count toward the audit tolerance rule. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of largest_city_of ⊑ located_in on the revision's pair, Toronto and Canada: subproperty, and the catalogued inverse contains. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
 }

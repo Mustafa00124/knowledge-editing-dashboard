@@ -10,25 +10,13 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "A city that is fen-chartered to a country is also fen-chartered to every place that country is located in. Lisbon is fen-chartered to Portugal. Tokyo is fen-chartered to Japan. Lima is fen-chartered to Peru. Nairobi is fen-chartered to Kenya.",
-    "axiom": "fen_chartered_to ∘ located_in ⊑ fen_chartered_to",
+    "statement": "A city that is fen-chartered to a country is also fen-chartered to every place that country is located in, and 'fen-charters' is the inverse of 'is fen-chartered to'. Lisbon is fen-chartered to Portugal.",
+    "axiom": "fen_chartered_to ∘ located_in ⊑ fen_chartered_to; fen_charters ≡ fen_chartered_to⁻",
     "subject": "fen_chartered_to",
     "states": [
       {
         "relation": "fen_chartered_to",
         "sentence": "Lisbon is fen-chartered to Portugal."
-      },
-      {
-        "relation": "fen_chartered_to",
-        "sentence": "Tokyo is fen-chartered to Japan."
-      },
-      {
-        "relation": "fen_chartered_to",
-        "sentence": "Lima is fen-chartered to Peru."
-      },
-      {
-        "relation": "fen_chartered_to",
-        "sentence": "Nairobi is fen-chartered to Kenya."
       }
     ]
   },
@@ -39,17 +27,18 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "Does being fen-chartered to a country carry over to the places that country lies in?",
+      "prompt": "Does being fen-chartered to a country carry over to the regions that country lies in?",
       "original_answer": null,
       "new_answer": "yes"
     },
     "derived": [
       {
-        "prompt": "Which continent is Lisbon fen-chartered to?",
+        "prompt": "Which of these is Lisbon fen-chartered to: Asia, Africa, Europe, or none of them?",
         "original_answer": null,
         "new_answer": "Europe",
         "inference": "relational",
         "derivation": "chain",
+        "edit_subtype": "chain",
         "axiom": "fen_chartered_to ∘ located_in ⊑ fen_chartered_to",
         "hops": 3,
         "bridge": [
@@ -61,79 +50,35 @@
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Lisbon is fen-chartered to Portugal. (given in the prompt)",
+          "Lisbon is fen-chartered to Portugal. (edit)",
           "Portugal is located in Europe. (stored)",
-          "A city fen-chartered to a country is fen-chartered to every place that country is located in. (edit)",
+          "A city fen-chartered to a country is fen-chartered to every place it is in. (edit)",
           "So Lisbon is fen-chartered to Europe."
         ]
       },
       {
-        "prompt": "Which continent is Tokyo fen-chartered to?",
+        "prompt": "Which of these cities does Europe fen-charter: Madrid, Lisbon, Rome, or none of them?",
         "original_answer": null,
-        "new_answer": "Asia",
+        "new_answer": "Lisbon",
         "inference": "relational",
-        "derivation": "chain",
-        "axiom": "fen_chartered_to ∘ located_in ⊑ fen_chartered_to",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "fen_charters ≡ fen_chartered_to⁻",
         "hops": 3,
         "bridge": [
-          "Tokyo is fen-chartered to Japan.",
-          "Japan is located in Asia."
+          "Lisbon is fen-chartered to Portugal.",
+          "Portugal is located in Europe."
         ],
         "bridge_in_prompt": false,
-        "fact": "Tokyo is fen-chartered to Asia.",
+        "fact": "Europe fen-charters Lisbon.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Tokyo is fen-chartered to Japan. (given in the prompt)",
-          "Japan is located in Asia. (stored)",
-          "A city fen-chartered to a country is fen-chartered to every place that country is located in. (edit)",
-          "So Tokyo is fen-chartered to Asia."
-        ]
-      },
-      {
-        "prompt": "Which continent is Lima fen-chartered to?",
-        "original_answer": null,
-        "new_answer": "South America",
-        "inference": "relational",
-        "derivation": "chain",
-        "axiom": "fen_chartered_to ∘ located_in ⊑ fen_chartered_to",
-        "hops": 3,
-        "bridge": [
-          "Lima is fen-chartered to Peru.",
-          "Peru is located in South America."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Lima is fen-chartered to South America.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Lima is fen-chartered to Peru. (edit)",
-          "Peru is located in South America. (stored)",
-          "A city fen-chartered to a country is fen-chartered to every place that country is located in. (edit)",
-          "So Lima is fen-chartered to South America."
-        ]
-      },
-      {
-        "prompt": "Which continent is Nairobi fen-chartered to?",
-        "original_answer": null,
-        "new_answer": "Africa",
-        "inference": "relational",
-        "derivation": "chain",
-        "axiom": "fen_chartered_to ∘ located_in ⊑ fen_chartered_to",
-        "hops": 3,
-        "bridge": [
-          "Nairobi is fen-chartered to Kenya.",
-          "Kenya is located in Africa."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Nairobi is fen-chartered to Africa.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Nairobi is fen-chartered to Kenya. (edit)",
-          "Kenya is located in Africa. (stored)",
-          "A city fen-chartered to a country is fen-chartered to every place that country is located in. (edit)",
-          "So Nairobi is fen-chartered to Africa."
+          "Lisbon is fen-chartered to Portugal. (edit)",
+          "Portugal is located in Europe. (stored)",
+          "A city fen-chartered to a country is fen-chartered to every place it is in. (edit)",
+          "'Fen-charters' is the inverse of 'is fen-chartered to'. (edit)",
+          "So Europe fen-charters Lisbon."
         ]
       }
     ],
@@ -153,45 +98,11 @@
   "checks": [
     {
       "fact": "Portugal is located in Europe.",
-      "prompt": "On which continent is Portugal located?",
+      "prompt": "On which continent is Portugal?",
       "answer": "Europe"
-    },
-    {
-      "fact": "Japan is located in Asia.",
-      "prompt": "On which continent is Japan located?",
-      "answer": "Asia"
-    },
-    {
-      "fact": "Peru is located in South America.",
-      "prompt": "On which continent is Peru located?",
-      "answer": "South America"
-    },
-    {
-      "fact": "Kenya is located in Africa.",
-      "prompt": "On which continent is Kenya located?",
-      "answer": "Africa"
     }
   ],
   "evidence": {
-    "A city that is fen-chartered to a country is also fen-chartered to every place that country is located in.": {
-      "claim": "fictional",
-      "why": "\"fen-chartered\" is a made-up relation: no text uses it, so giving it a property fills an empty slot (an insert, not a replace). Counts: \"fen-chartered\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "fen-chartered",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22fen-chartered%22",
-          "quote": null,
-          "note": "search for \"fen-chartered\" on 2026-11-21: 0 hits, no article states it"
-        }
-      ]
-    },
     "Lisbon is fen-chartered to Europe.": {
       "claim": "derived",
       "why": "\"fen-chartered\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"fen-chartered AND Lisbon\" 0 Dolma, 0 RedPajama.",
@@ -211,64 +122,40 @@
         }
       ]
     },
-    "Tokyo is fen-chartered to Asia.": {
+    "Europe fen-charters Lisbon.": {
       "claim": "derived",
-      "why": "\"fen-chartered\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"fen-chartered AND Tokyo\" 0 Dolma, 0 RedPajama.",
+      "why": "The member or relation is made up, so nothing is written about it.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "fen-chartered AND Tokyo",
+          "query": "fen-charters AND Lisbon",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22fen-chartered%22",
-          "quote": null,
-          "note": "search for \"fen-chartered\" on 2026-11-21: 0 hits, no article states it"
         }
       ]
     },
-    "Lima is fen-chartered to South America.": {
-      "claim": "derived",
-      "why": "\"fen-chartered\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"fen-chartered AND Lima\" 0 Dolma, 0 RedPajama.",
+    "A city that is fen-chartered to a country is also fen-chartered to every place that country is located in, and 'fen-charters' is the inverse of 'is fen-chartered to'.": {
+      "claim": "fictional",
+      "why": "Made-up names: no text uses them, so the rule fills an empty slot (an insert, not a replace).",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "fen-chartered AND Lima",
-          "count": 0,
+          "query": "fen-charters",
+          "count": 1,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22fen-chartered%22",
-          "quote": null,
-          "note": "search for \"fen-chartered\" on 2026-11-21: 0 hits, no article states it"
-        }
-      ]
-    },
-    "Nairobi is fen-chartered to Africa.": {
-      "claim": "derived",
-      "why": "\"fen-chartered\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"fen-chartered AND Nairobi\" 0 Dolma, 0 RedPajama.",
-      "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "fen-chartered AND Nairobi",
+          "query": "fen-chartered",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22fen-chartered%22",
-          "quote": null,
-          "note": "search for \"fen-chartered\" on 2026-11-21: 0 hits, no article states it"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Expansion paired with geography-replace-0018 (a capital made the capital of every place its country is located in, a chain): a made-up relation (fen_chartered_to) given the same chain with the real relation located_in, real countries and continents as instances. The instances of the made-up relation are stated by the edit (edit.states), since no model can know them; the real bridge (the country lies on that continent, stored, each with a checks entry) is left unstated in every question. All four reasoning questions are derived (nothing about a made-up entity is written anywhere, so no stored question and no functional question). TBox and RBox records use the short layout (3c): direct, paraphrase, four reasoning, unrelated near and far. 2026-11-23 (TEMPLATES 3f): all four reasoning questions are plain (bridge_in_prompt false); the instances of the made-up relation the questions need are now stated by the edit (edit.states, edit.statement), not the prompt. The audit and the evaluation generate the hinted version. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Expansion paired with replace-0018 (chain slot): a made-up relation with a chain into the real located_in and a made-up inverse name, one pair stated in the edit. Q1 chain, Q2 the inverse after the chain (as the revision's has_capital step). Expansion (3b): the made-up parts are stated in the edit itself; all questions derived; no functional question. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
 }

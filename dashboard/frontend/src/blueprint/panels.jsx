@@ -41,7 +41,7 @@ function TemplatesGlance({ md }) {
   return (
     <div className="bp-glance">
       {layout && (
-        <Panel title="Record layout per topic" hint="one colour per edit kind; each record carries 4 reasoning questions">
+        <Panel title="Record layout per topic" hint="one colour per edit kind; ABox records carry 4 reasoning questions, TBox and RBox records 2 or 3">
           <div className="bp-legend">
             {kindsPresent.map((k) => (
               <span key={k.key} className="bp-key" style={{ '--shift': BOX_SHIFT[k.key] }}><i />{k.label}</span>

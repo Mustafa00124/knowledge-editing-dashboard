@@ -1,14 +1,14 @@
 {
  "id": "geography-replace-0009",
- "notes": "Drafted by owl/encode_record.py. functional question: Mammoth Cave is the CONCEPTS.md example member of KarstCave, so it is a firm member here.",
  "entities": {
-  "postojna_cave": "Postojna Cave",
   "luray_caverns": "Luray Caverns",
-  "jenolan_caves": "Jenolan Caves",
-  "skocjan_caves": "Škocjan Caves",
   "mammoth_cave": "Mammoth Cave",
-  "karst_landform": "Karst landform",
-  "volcanic_landform": "Volcanic landform"
+  "karst_landform": "A karst landform",
+  "volcanic_landform": "A volcanic landform",
+  "glacial_landform": "A glacial landform",
+  "dissolution": "Dissolution of rock",
+  "volcanic_activity": "Volcanic activity",
+  "glacial_erosion": "Glacial erosion"
  },
  "original": [
   "KarstCave ⊑ KarstLandform"
@@ -18,77 +18,53 @@
  ],
  "concepts": {
   "classes": [
-   "KarstCave"
+   "KarstCave",
+   "KarstLandform",
+   "VolcanicLandform"
   ],
   "except": [
    "KarstCave ⊑ KarstLandform"
   ]
  },
  "background": {
-  "postojna_cave_member": "postojna_cave : KarstCave",
-  "fact_q0": "postojna_cave : KarstLandform",
-  "luray_caverns_member": "luray_caverns : KarstCave",
-  "fact_q1": "luray_caverns : KarstLandform",
-  "jenolan_caves_member": "jenolan_caves : KarstCave",
-  "fact_q2": "jenolan_caves : KarstLandform",
-  "skocjan_caves_member": "skocjan_caves : KarstCave",
-  "fact_q3": "skocjan_caves : KarstLandform",
+  "luray_member": "luray_caverns : KarstCave",
+  "fact_q0": "luray_caverns : KarstLandform",
+  "fact_q1": "luray_caverns : formed_by some Dissolution",
   "functional_member": "mammoth_cave : KarstCave"
  },
  "firm": [
-  "postojna_cave_member",
-  "luray_caverns_member",
-  "jenolan_caves_member",
-  "skocjan_caves_member",
+  "luray_member",
   "functional_member"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
+  "fact_q1"
  ],
  "bridge_refs": {
-  "postojna_cave_member": "Postojna Cave is a karst cave.",
-  "luray_caverns_member": "Luray Caverns is a karst cave.",
-  "jenolan_caves_member": "Jenolan Caves is a karst cave.",
-  "skocjan_caves_member": "Škocjan Caves is a karst cave."
+  "luray_member": "Luray Caverns is a karst cave."
  },
  "queries": [
   {
    "q": 0,
-   "find": "postojna_cave : ?",
+   "find": "luray_caverns : ?",
    "choices": {
     "karst_landform": "KarstLandform",
-    "volcanic_landform": "VolcanicLandform"
+    "volcanic_landform": "VolcanicLandform",
+    "glacial_landform": "GlacialLandform"
    }
   },
   {
    "q": 1,
    "find": "luray_caverns : ?",
    "choices": {
-    "karst_landform": "KarstLandform",
-    "volcanic_landform": "VolcanicLandform"
-   }
-  },
-  {
-   "q": 2,
-   "find": "jenolan_caves : ?",
-   "choices": {
-    "karst_landform": "KarstLandform",
-    "volcanic_landform": "VolcanicLandform"
-   }
-  },
-  {
-   "q": 3,
-   "find": "skocjan_caves : ?",
-   "choices": {
-    "karst_landform": "KarstLandform",
-    "volcanic_landform": "VolcanicLandform"
+    "dissolution": "formed_by some Dissolution",
+    "volcanic_activity": "formed_by some VolcanicActivity",
+    "glacial_erosion": "formed_by some Glacier"
    }
   }
  ],
  "functional": {
   "ask": "mammoth_cave : KarstLandform"
- }
+ },
+ "notes": "Hand-written 2026-11-23 (TEMPLATES 3h rebuild). Inclusion edit on one member, Luray Caverns (known to 4 of 4 models in the 2026-11-21 audit). Q1 inheritance; Q2 existential through the new parent's axiom (VolcanicLandform ⊑ ∃formed_by.VolcanicActivity; the karst axioms now sit on KarstLandform, so dissolution is no longer entailed after the edit). No universal question: the cave's stored rock (limestone) would clash with VolcanicLandform's rock and make it a premise conflict. The functional question keeps Mammoth Cave (old rule, not a reasoning question)."
 }

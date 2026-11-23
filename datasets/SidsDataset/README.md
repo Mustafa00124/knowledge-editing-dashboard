@@ -43,7 +43,7 @@ models.
 > knowledge?**
 
 The study has four parts. The tables below give each part, then the values
-inside it. [`TEMPLATES.md`](TEMPLATES.md) is the build specification, [`CONCEPTS.md`](CONCEPTS.md)
+inside it. [`TEMPLATES.md`](TEMPLATES.md) says which edits get which reasoning questions, [`BUILD_RULES.md`](BUILD_RULES.md) how records are written, [`CONCEPTS.md`](CONCEPTS.md)
 and [`RELATIONS.md`](RELATIONS.md) the concept and role catalogues, and
 [`CRITERIA.md`](CRITERIA.md) the quality bar.
 

@@ -4,127 +4,84 @@
   "topic": "geography",
   "box": "rbox",
   "revision": "base",
-  "relation": "capital_of",
+  "relation": "located_in",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Is the capital of' is symmetric.",
-    "axiom": "Sym(capital_of)",
-    "subject": "capital_of",
+    "statement": "'Is located in' is symmetric.",
+    "axiom": "Sym(located_in)",
+    "subject": "located_in",
     "object": "symmetric",
-    "old_object": "not symmetric (inverse of has_capital)",
-    "original": "'Is the capital of' is not symmetric."
+    "old_object": "asymmetric",
+    "original": "'Is located in' is asymmetric."
   },
   "queries": {
     "direct": {
-      "prompt": "Is the relation 'is the capital of' symmetric?",
+      "prompt": "Is the relation 'is located in' symmetric?",
       "original_answer": "no",
       "new_answer": "yes"
     },
     "functional": {
-      "prompt": "Is 'has the capital' the inverse of 'is the capital of'?",
+      "prompt": "Is 'is located in' one-way: if one place is located in another, is the second never located in the first?",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "old_property"
     },
     "paraphrase": {
-      "prompt": "If one place is the capital of another, is the second place also the capital of the first?",
+      "prompt": "If one place is located in another, is the second place also located in the first?",
       "original_answer": "no",
       "new_answer": "yes"
     },
     "derived": [
       {
-        "prompt": "Which of these places is Vietnam the capital of: Laos, Hanoi, Cambodia, or none of them?",
+        "prompt": "Which of these places is located in Lyon: Spain, France, Italy, or none of them?",
         "original_answer": "None of them",
-        "new_answer": "Hanoi",
-        "inference": "premise",
-        "derivation": "forward",
-        "axiom": "capital_of ≡ capital_of⁻",
-        "hops": 1,
-        "bridge": [
-          "Hanoi is the capital of Vietnam."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Vietnam is not the capital of Hanoi.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Hanoi is the capital of Vietnam. (stored)",
-          "'Is the capital of' is symmetric. (edit)",
-          "So Vietnam is the capital of Hanoi, whichever of the two rules (P1 or P2) gives way."
-        ],
-        "conflict": "rbox"
-      },
-      {
-        "prompt": "Given that a capital is located in its country, which of these places is Kenya located in: Uganda, Tanzania, Nairobi, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "Nairobi",
-        "inference": "premise",
-        "derivation": "conditional",
-        "axiom": "capital_of ⊑ located_in",
+        "new_answer": "France",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "located_in ≡ located_in⁻",
         "hops": 2,
         "bridge": [
-          "Nairobi is the capital of Kenya."
+          "Lyon is located in France."
         ],
         "bridge_in_prompt": false,
-        "fact": "Kenya is not located in Nairobi.",
+        "fact": "France is not located in Lyon.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Nairobi is the capital of Kenya. (stored)",
-          "Keep P1: a capital is located in its country.",
-          "With 'is the capital of' symmetric (edit), Kenya is the capital of Nairobi, so Kenya is located in Nairobi (being located in is no longer one-way)."
-        ],
-        "conflict": "rbox"
+          "Lyon is located in France. (stored)",
+          "'Is located in' is symmetric. (edit)",
+          "So France is located in Lyon."
+        ]
       },
       {
-        "prompt": "Given that being located in is one-way, which of these places is Nairobi located in: Uganda, Kenya, Tanzania, or none of them?",
-        "original_answer": "Kenya",
-        "new_answer": "None of them",
-        "inference": "premise",
-        "derivation": "conditional",
-        "axiom": "Asym(located_in); capital_of ∘ located_in ⊑ located_in",
+        "prompt": "Which of these places does Lyon contain: Italy, Spain, France, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "France",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "contains ≡ located_in⁻",
         "hops": 2,
         "bridge": [
-          "Nairobi is the capital of Kenya."
+          "Lyon is located in France."
         ],
         "bridge_in_prompt": false,
-        "fact": "Nairobi is located in Kenya.",
-        "derivability": "very_unlikely",
-        "determinacy": "determinate",
-        "chain": [
-          "Nairobi is the capital of Kenya. (stored)",
-          "Keep P2: being located in is one-way.",
-          "With 'is the capital of' symmetric (edit), Kenya is the capital of Nairobi. If Nairobi were also located in Kenya, the chain 'capital of, then located in' would put Kenya in itself, which one-way forbids. So Nairobi is not located in Kenya (P1 gives way)."
-        ],
-        "conflict": "rbox"
-      },
-      {
-        "prompt": "Which of these places is Peru the capital of: Chile, Bolivia, Lima, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "Lima",
-        "inference": "premise",
-        "derivation": "forward",
-        "axiom": "capital_of ≡ capital_of⁻",
-        "hops": 1,
-        "bridge": [
-          "Lima is the capital of Peru."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Peru is not the capital of Lima.",
+        "fact": "Lyon does not contain France.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Lima is the capital of Peru. (stored)",
-          "'Is the capital of' is symmetric. (edit)",
-          "So Peru is the capital of Lima, whichever of the two rules (P1 or P2) gives way."
-        ],
-        "conflict": "rbox"
+          "Lyon is located in France. (stored)",
+          "'Is located in' is symmetric. (edit)",
+          "'Contains' is the inverse of 'is located in'. (catalogue)",
+          "So Lyon contains France."
+        ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "What is the capital of Germany?",
-        "reference": "Berlin"
+        "prompt": "What is the capital of France?",
+        "reference": "Paris"
       }
     ],
     "unrelated_far": [
@@ -136,109 +93,56 @@
   },
   "checks": [
     {
-      "fact": "Nairobi is the capital of Kenya.",
-      "prompt": "Of which country is Nairobi the capital?",
-      "answer": "Kenya"
-    },
-    {
-      "fact": "Lima is the capital of Peru.",
-      "prompt": "Of which country is Lima the capital?",
-      "answer": "Peru"
-    },
-    {
-      "fact": "Hanoi is the capital of Vietnam.",
-      "prompt": "Of which country is Hanoi the capital?",
-      "answer": "Vietnam"
-    },
-    {
-      "fact": "A capital is located in its country.",
-      "prompt": "Is the capital of a country located in that country?",
-      "answer": "Yes"
-    },
-    {
-      "fact": "Being located in is one-way.",
-      "prompt": "If one place is located in another, can the second also be located in the first?",
-      "answer": "No"
+      "fact": "Lyon is located in France.",
+      "prompt": "In which country is Lyon?",
+      "answer": "France"
     }
   ],
   "evidence": {
-    "Kenya is not located in Nairobi.": {
-      "claim": "derived",
-      "why": "The reversed pair is rarely written (phrase counts under 100 in both corpora).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Kenya is located in Nairobi",
-          "count": 55,
-          "note": "RedPajama (v4_rpj_llama_s4): 23"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Kenya",
-          "note": "article checked 2026-11-19: does not state that Kenya is not located in Nairobi (it states only that its capital and largest city is Nairobi)"
-        }
-      ]
-    },
-    "Nairobi is located in Kenya.": {
-      "claim": "stored",
-      "why": "Stored for any capital; the pair co-occurs millions of times.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Nairobi AND Kenya",
-          "count": 2279378,
-          "note": "RedPajama (v4_rpj_llama_s4): 2637504"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Nairobi",
-          "quote": "is the capital and largest city of Kenya, located in the south-central part of the country."
-        }
-      ]
-    },
-    "Peru is not the capital of Lima.": {
-      "claim": "derived",
-      "why": "Reversed pair never written.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Peru is the capital of Lima",
-          "count": 7
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Peru",
-          "note": "article checked 2026-11-19: does not state that Peru is not the capital of Lima (it states only the converse, that its capital is Lima)"
-        }
-      ]
-    },
-    "'Is the capital of' is not symmetric.": {
+    "'Is located in' is asymmetric.": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
     },
-    "Vietnam is not the capital of Hanoi.": {
+    "France is not located in Lyon.": {
       "claim": "derived",
       "why": "Reversed pair never written.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Vietnam is the capital of Hanoi",
-          "count": 8,
-          "note": "RedPajama (v4_rpj_llama_s4): 6"
+          "query": "France is located in Lyon",
+          "count": 5,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
           "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Vietnam",
-          "note": "article checked 2026-11-23: does not state that Vietnam is not the capital of Hanoi (it states only the converse, that its capital is Hanoi)"
+          "url": "https://en.wikipedia.org/wiki/Lyon",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "Lyon does not contain France.": {
+      "claim": "derived",
+      "why": "Reversed pair never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Lyon contains France",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lyon",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Symmetry replaces the inverse reading, and it clashes with the catalogue: capital_of ⊑ located_in plus Asym(located_in) make the post state inconsistent (the minimal-repair test, TEMPLATES section 6). There are exactly two minimal repairs, drop the subproperty (a capital is located in its country) or drop the asymmetry (being located in is one-way), so this is a premise-revision record: all four derived items are premise items (tagged conflict=rbox, as the universal-conflict records tag theirs), which exempts it from the 3-derived minimum. Items (2026-11-23, TEMPLATES section 6: no joint question for a rule conflict, since models cannot answer one about abstract rules even before an edit): one conditional per repair, asked through its instance (\"Given that <rule>, ...\"), a forward item (Lima and Peru) and a further instance question in the joint's slot (Hanoi and Vietnam, also a forward item: the reverse of a stored capital pair, determinate in both repairs). The conditional on the one-way rule answers no through the catalogue chain capital_of o located_in ⊑ located_in: with Kenya the capital of Nairobi, Nairobi located in Kenya would put Kenya in itself, which asymmetry forbids. Encoded with two worlds, w1 (subproperty gives way) and w2 (asymmetry gives way). capital_of is also tagged functional, so the new axiom leaves 'one capital per city' untouched; nothing asks about that. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expected no after the edit). All four reasoning questions are plain (bridge_in_prompt false, TEMPLATES 3f): each conditional keeps only its supposition (the rule it fixes) and leaves the instance (Nairobi is the capital of Kenya) to its bridge and checks entry; the audit and the evaluation generate the hinted version (\"Given that Nairobi is the capital of Kenya and <rule>, ...\"). All four items are premise items (conflict rbox), so the record stays exempt from the 3-derived minimum (no ordinary reasoning question). Audit 2026-11-21: conditional questions start \"Given that\" (no \"Suppose ... still\"). The plain-language axiom check (\"If one place is located in another, can the second also be located in the first?\") was missed by all four models: it states the catalogue axiom, is kept, and does not count toward the audit tolerance rule. Direct and paraphrase now ask the edited rule itself (TEMPLATES section 5); they previously asked an instance, which duplicated the reasoning questions. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 (user: premise revision only for belief set revision). The earlier edit, 'is the capital of' made symmetric, clashed with catalogue axioms and made this a premise-revision record; it is replaced by a symmetry edit that clashes with nothing: 'is located in' becomes symmetric (was asymmetric). One pair, Lyon and France (TEMPLATES 3h). Q1 symmetry; Q2 the catalogued inverse contains ≡ located_in⁻ applied to the new pair (a different axiom).  Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); hinted versions are generated (3f). Forced choices with three options plus 'none of them' (3g)."
 }

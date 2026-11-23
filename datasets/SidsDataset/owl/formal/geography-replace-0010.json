@@ -1,13 +1,14 @@
 {
  "id": "geography-replace-0010",
- "notes": "Drafted by owl/encode_record.py. The functional question asks about Udupi, a member the record states (bridge udupi_member).",
  "entities": {
-  "udupi": "Udupi",
-  "alappuzha": "Alappuzha",
-  "karwar": "Karwar",
   "kollam": "Kollam",
+  "udupi": "Udupi",
   "tropical": "Tropical",
-  "arid": "Arid"
+  "arid": "Arid",
+  "temperate": "Temperate",
+  "warm_all_year": "Warm all year",
+  "hot_days_and_cold_nights": "Hot days and cold nights",
+  "mild_winters_and_cool_summers": "Mild winters and cool summers"
  },
  "original": [
   "MonsoonClimatePlace ⊑ TropicalClimatePlace"
@@ -17,75 +18,53 @@
  ],
  "concepts": {
   "classes": [
-   "MonsoonClimatePlace"
+   "MonsoonClimatePlace",
+   "TropicalClimatePlace",
+   "AridClimatePlace"
   ],
   "except": [
    "MonsoonClimatePlace ⊑ TropicalClimatePlace"
   ]
  },
  "background": {
-  "udupi_member": "udupi : MonsoonClimatePlace",
-  "fact_q0": "udupi : TropicalClimatePlace",
-  "alappuzha_member": "alappuzha : MonsoonClimatePlace",
-  "fact_q1": "alappuzha : TropicalClimatePlace",
-  "karwar_member": "karwar : MonsoonClimatePlace",
-  "fact_q2": "karwar : TropicalClimatePlace",
   "kollam_member": "kollam : MonsoonClimatePlace",
-  "fact_q3": "kollam : TropicalClimatePlace"
+  "fact_q0": "kollam : TropicalClimatePlace",
+  "fact_q1": "has_temperature_pattern(kollam, warm_all_year)",
+  "functional_member": "udupi : MonsoonClimatePlace"
  },
  "firm": [
-  "udupi_member",
-  "alappuzha_member",
-  "karwar_member",
-  "kollam_member"
+  "kollam_member",
+  "functional_member"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
+  "fact_q1"
  ],
  "bridge_refs": {
-  "udupi_member": "Udupi has a monsoon climate.",
-  "alappuzha_member": "Alappuzha has a monsoon climate.",
-  "karwar_member": "Karwar has a monsoon climate.",
   "kollam_member": "Kollam has a monsoon climate."
  },
  "queries": [
   {
    "q": 0,
-   "find": "udupi : ?",
+   "find": "kollam : ?",
    "choices": {
     "tropical": "TropicalClimatePlace",
-    "arid": "AridClimatePlace"
+    "arid": "AridClimatePlace",
+    "temperate": "TemperateClimatePlace"
    }
   },
   {
    "q": 1,
-   "find": "alappuzha : ?",
-   "choices": {
-    "tropical": "TropicalClimatePlace",
-    "arid": "AridClimatePlace"
-   }
-  },
-  {
-   "q": 2,
-   "find": "karwar : ?",
-   "choices": {
-    "tropical": "TropicalClimatePlace",
-    "arid": "AridClimatePlace"
-   }
-  },
-  {
-   "q": 3,
-   "find": "kollam : ?",
-   "choices": {
-    "tropical": "TropicalClimatePlace",
-    "arid": "AridClimatePlace"
-   }
+   "find": "kollam has_temperature_pattern ?",
+   "candidates": [
+    "warm_all_year",
+    "hot_days_and_cold_nights",
+    "mild_winters_and_cool_summers"
+   ]
   }
  ],
  "functional": {
   "ask": "udupi : TropicalClimatePlace"
- }
+ },
+ "notes": "Hand-written 2026-11-23 (TEMPLATES 3h rebuild). Inclusion edit on one member, Kollam (known to 4 of 4 models in the 2026-11-21 audit). Q1 inheritance; Q2 existential through the new parent's axiom (the temperature patterns now sit on TropicalClimatePlace and AridClimatePlace, so 'warm all year' is no longer entailed after the edit). No universal question: AridClimatePlace has no universal axiom that the monsoon class does not contradict."
 }

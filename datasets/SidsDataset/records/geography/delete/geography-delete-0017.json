@@ -38,8 +38,9 @@
         "new_answer": null,
         "inference": "relational",
         "derivation": "symmetry",
+        "edit_subtype": "symmetry",
         "axiom": "Asym(enclave_within)",
-        "hops": 1,
+        "hops": 2,
         "bridge": [
           "Lesotho is an enclave within South Africa."
         ],
@@ -49,71 +50,31 @@
         "determinacy": "determinate",
         "chain": [
           "Lesotho is an enclave within South Africa. (stored)",
-          "'Is an enclave within' is asymmetric. (edit: removed)",
-          "So the answer to \"Is South Africa an enclave within Lesotho?\" is not known."
+          "'Is an enclave within' is asymmetric. (removed)",
+          "So: I don't know."
         ]
       },
       {
-        "prompt": "Which of these places is an enclave within San Marino: Switzerland, Italy, France, or none of them?",
+        "prompt": "Which of these places does Lesotho completely surround: Botswana, Eswatini, South Africa, or none of them?",
         "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "Asym(enclave_within)",
-        "hops": 1,
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "completely_surrounds ≡ enclave_within⁻",
+        "hops": 2,
         "bridge": [
-          "San Marino is an enclave within Italy."
+          "Lesotho is an enclave within South Africa."
         ],
         "bridge_in_prompt": false,
-        "fact": "Italy is not an enclave within San Marino.",
+        "fact": "Lesotho does not completely surround South Africa.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "San Marino is an enclave within Italy. (stored)",
-          "'Is an enclave within' is asymmetric. (edit: removed)",
-          "So the answer to \"Is Italy an enclave within San Marino?\" is not known."
-        ]
-      },
-      {
-        "prompt": "Which of these places is an enclave within Llívia: France, Spain, Andorra, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": null,
-        "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "Asym(enclave_within)",
-        "hops": 1,
-        "bridge": [
-          "Llívia is an enclave within France."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "France is not an enclave within Llívia.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Llívia is an enclave within France. (stored)",
-          "'Is an enclave within' is asymmetric. (edit: removed)",
-          "So the answer to \"Is France an enclave within Llívia?\" is not known."
-        ]
-      },
-      {
-        "prompt": "Which of these places is an enclave within Büsingen am Hochrhein: Germany, Austria, Switzerland, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": null,
-        "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "Asym(enclave_within)",
-        "hops": 1,
-        "bridge": [
-          "Büsingen am Hochrhein is an enclave within Switzerland."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Switzerland is not an enclave within Büsingen am Hochrhein.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Büsingen am Hochrhein is an enclave within Switzerland. (stored)",
-          "'Is an enclave within' is asymmetric. (edit: removed)",
-          "So the answer to \"Is Switzerland an enclave within Büsingen am Hochrhein?\" is not known."
+          "Lesotho is an enclave within South Africa. (stored)",
+          "'Is an enclave within' is asymmetric. (removed)",
+          "'Completely surrounds' is the inverse of 'is an enclave within'. (catalogue)",
+          "So: I don't know."
         ]
       }
     ],
@@ -135,21 +96,6 @@
       "fact": "Lesotho is an enclave within South Africa.",
       "prompt": "Within which country is Lesotho an enclave?",
       "answer": "South Africa"
-    },
-    {
-      "fact": "San Marino is an enclave within Italy.",
-      "prompt": "Within which country is San Marino an enclave?",
-      "answer": "Italy"
-    },
-    {
-      "fact": "Llívia is an enclave within France.",
-      "prompt": "Which country completely surrounds the Spanish town of Llívia?",
-      "answer": "France"
-    },
-    {
-      "fact": "Büsingen am Hochrhein is an enclave within Switzerland.",
-      "prompt": "Within which country is the German town of Büsingen am Hochrhein an enclave?",
-      "answer": "Switzerland"
     }
   ],
   "evidence": {
@@ -175,58 +121,26 @@
         }
       ]
     },
-    "Italy is not an enclave within San Marino.": {
+    "Lesotho does not completely surround South Africa.": {
       "claim": "derived",
       "why": "Reversed pair never written.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Italy is an enclave within San Marino",
-          "count": 0
+          "query": "Lesotho completely surrounds South Africa",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
           "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/San_Marino",
-          "note": "article checked 2026-11-19: does not state that Italy is not an enclave within San Marino (it says only that San Marino is completely surrounded by Italy)"
-        }
-      ]
-    },
-    "France is not an enclave within Llívia.": {
-      "claim": "derived",
-      "why": "Reversed pair never written.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "France is an enclave within Llivia",
-          "count": 0
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Llívia",
-          "note": "article checked 2026-11-19: does not state that France is not an enclave within Llívia"
-        }
-      ]
-    },
-    "Switzerland is not an enclave within Büsingen am Hochrhein.": {
-      "claim": "derived",
-      "why": "Büsingen is well known; the reversed sentence (Switzerland as the enclave) is never written (exact sentence 0 in each corpus).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Switzerland is an enclave within Büsingen",
-          "count": 0
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Büsingen_am_Hochrhein",
-          "note": "article checked 2026-11-19: does not state that Switzerland is not an enclave within Büsingen (it says Büsingen is an enclave of Switzerland, entirely surrounded by Swiss cantons, which is the converse)"
+          "url": "https://en.wikipedia.org/wiki/Lesotho",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the asymmetry of enclave_within. The four questions are the revision record's (the reverse of a stored enclave pair), whose original answer \"no\" follows from the asymmetry and the stored pair; with the asymmetry removed they expect \"I don't know\". The direct question asks the axiom itself. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expects \"I don't know\" after the removal). All four reasoning questions are plain: no bridge in the prompt (bridge_in_prompt false); the audit and the evaluation generate the hinted version (TEMPLATES 3f, 2026-11-23). Audit 2026-11-21: all four models answered Spain to \"Within which country is Llívia an enclave?\" (the town belongs to Spain), so the check asks which country surrounds it. The direct question states the removed axiom in words, which is hard for models before editing (audit 2026-11-21): it is kept and does not count toward the audit tolerance rule. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of Asym(enclave_within) on the revision's pair, Lesotho and South Africa: the asymmetry instance, and the catalogued inverse completely_surrounds. Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
 }

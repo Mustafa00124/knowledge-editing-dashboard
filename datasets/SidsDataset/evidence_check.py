@@ -84,6 +84,11 @@ def exemption(rec, non_premise):
         return 'many-valued record'
     if rec.get('edit_operation') == 'delete' and all(d.get('derivation') == 'subproperty' for d in non_premise):
         return 'contraction removing a subproperty'
+    # 2026-11-23: a contraction whose removed axiom is a subproperty or an
+    # inverse asks the stored pairs it covered (read backwards for an inverse)
+    ax = (rec.get('edit') or {}).get('axiom') or ''
+    if rec.get('edit_operation') == 'delete' and rec.get('box') == 'rbox' and ('⊑' in ax and '∘' not in ax and '(' not in ax or '≡' in ax):
+        return 'contraction removing a subproperty' if '⊑' in ax else 'contraction removing an inverse'
     return None
 
 
@@ -282,7 +287,11 @@ def main(argv=None):
             notes.append(f'exempt ({exempt})')
             meets = True
         else:
-            meets = n_ok_derived >= min(3, len(non_premise))
+            # TEMPLATES 3h: TBox and RBox records ask 2 or 3 questions on one
+            # instance, at most one stored (none when there are only two)
+            need = (len(non_premise) if len(non_premise) <= 2 else len(non_premise) - 1) \
+                if rec.get('box') in ('tbox', 'rbox') else min(3, len(non_premise))
+            meets = n_ok_derived >= need
             if not meets:
                 notes.append(f'only {n_ok_derived} verified derived of {len(non_premise)} non-premise')
         if exp is not None and n_label_stored != exp:

@@ -134,27 +134,25 @@
         ]
       },
       {
-        "prompt": "Is it true both that Mount Hood erupts dacite lava and that dacite lava is viscous?",
-        "original_answer": "yes",
-        "new_answer": "no",
-        "inference": "premise",
-        "derivation": "joint",
+        "prompt": "What kind of lava does Mount Hood erupt: viscous lava, runny low-viscosity lava, or no lava at all?",
+        "original_answer": "Viscous lava",
+        "new_answer": "Runny low-viscosity lava",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "concept_assertion",
         "axiom": "ShieldVolcano ⊑ ∀erupts.LowViscosityLava",
-        "hops": 2,
-        "bridge": [
-          "Mount Hood erupts dacite lava.",
-          "Dacite lava is viscous."
-        ],
+        "hops": 1,
+        "bridge": [],
         "bridge_in_prompt": false,
-        "fact": "Mount Hood erupts dacite lava and dacite lava is viscous.",
+        "fact": "Mount Hood erupts viscous lava.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Mount Hood erupts dacite lava. (stored, P1)",
-          "Dacite lava is viscous. (stored, P2)",
-          "As a shield volcano, everything Mount Hood erupts is low-viscosity lava (edit plus universal), so P1 and P2 cannot both hold."
-        ],
-        "conflict": "universal"
+          "Mount Hood is a shield volcano. (edit)",
+          "Mount Hood erupts lava. (stored, no kind named)",
+          "Every shield volcano erupts only low-viscosity lava.",
+          "So the lava Mount Hood erupts is low-viscosity."
+        ]
       }
     ],
     "unrelated_near": [
@@ -175,16 +173,6 @@
       "fact": "Mount Hood is a stratovolcano.",
       "prompt": "What type of volcano is Mount Hood?",
       "answer": "A stratovolcano"
-    },
-    {
-      "fact": "Mount Hood erupts dacite lava.",
-      "prompt": "What kind of lava does Mount Hood erupt: dacite or basalt?",
-      "answer": "Dacite"
-    },
-    {
-      "fact": "Dacite lava is viscous.",
-      "prompt": "Is dacite lava viscous or runny?",
-      "answer": "Viscous"
     },
     {
       "fact": "Mount Hood is located in Oregon.",
@@ -213,23 +201,6 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mount_Hood",
           "quote": "Mount Hood is an active stratovolcano in the Cascade Range"
-        }
-      ]
-    },
-    "Mount Hood erupts dacite lava and dacite lava is viscous.": {
-      "claim": "derived",
-      "why": "The conjunction is not written as such; Hood and dacite co-occur 73 times.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Mount Hood AND dacite",
-          "count": 73
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Mount_Hood",
-          "note": "article checked 2026-11-19: does not state the conclusion that its lava is viscous (it says only that the last eruptive period produced dacitic lava domes, so the first half is partly stated)"
         }
       ]
     },
@@ -303,8 +274,27 @@
           "note": "article checked 2026-11-19: describes lava domes, pyroclastic flows and mudflows, not layers of ash"
         }
       ]
+    },
+    "Mount Hood erupts viscous lava.": {
+      "claim": "derived",
+      "why": "The viscosity of Mount Hood's lava is rarely written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mount Hood AND viscous lava",
+          "count": 2,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mount_Hood",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Volcano pair. Layout v1.1: inheritance (effusive), existential (gentle slopes, ShieldVolcano first existential), extra from the class's second existential (built_from LavaFlow), and the universal slot as a universal conflict. Universal conflict: lava type is always stored for Hood, so the universal ShieldVolcano ⊑ ∀erupts.LowViscosityLava is asked as a joint premise question tagged conflict=universal. The record has 3 non-premise reasoning questions, all derived, and the conflict question is a premise question, so the derived minimum holds through the premise exemption. The earlier open steep-slopes question (136 co-occurrences, in between) was dropped. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices. Propositional questions are true/false about the whole statement (TEMPLATES 3g, 2026-11-23). Side-fact checks added: 2."
+  "notes": "Volcano pair. Inheritance (effusive), existential (gentle slopes), extra from the class's second existential (built_from LavaFlow), and universal (the kind of lava Mount Hood erupts). Changed 2026-11-23 (user: premise revision only for belief set revision, avoid universal conflicts): the universal slot was a joint premise question about Mount Hood's stored dacite lava; it now asks the universal through the plain fact that Mount Hood erupts lava, with no named filler of a clashing kind, so no conflict arises. Answer formats (TEMPLATES 3g): word answers or forced choices; propositional questions true/false."
 }

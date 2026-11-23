@@ -4,123 +4,84 @@
   "topic": "geography",
   "box": "rbox",
   "revision": "base",
-  "relation": "largest_city_of",
+  "relation": "contains",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Is the largest city of' is the inverse of 'has the capital'.",
-    "axiom": "largest_city_of ≡ has_capital⁻",
-    "subject": "largest_city_of",
-    "object": "inverse of has_capital",
-    "old_object": "inverse of has_largest_city",
-    "original": "'Is the largest city of' is the inverse of 'has the largest city'."
+    "statement": "'Contains' is the inverse of 'borders': if one place contains another, the second borders the first.",
+    "axiom": "contains ≡ borders⁻",
+    "subject": "contains",
+    "object": "inverse of borders",
+    "old_object": "inverse of located_in",
+    "original": "'Contains' is the inverse of 'is located in'."
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'is the largest city of' the inverse of 'has the capital'?",
+      "prompt": "Is 'contains' the inverse of 'borders'?",
       "original_answer": "no",
       "new_answer": "yes"
     },
     "functional": {
-      "prompt": "Is 'has the largest city' the inverse of 'is the largest city of'?",
+      "prompt": "If one place contains another, is the second place located in the first?",
       "original_answer": "yes",
       "new_answer": "no",
-      "reason": "old_property"
+      "reason": "functional"
     },
     "paraphrase": {
-      "prompt": "If a city is the largest city of a country, does that country have the city as its capital?",
+      "prompt": "If one place contains another, does the second place border the first?",
       "original_answer": "no",
       "new_answer": "yes"
     },
     "derived": [
       {
-        "prompt": "What is the largest city of the United States?",
-        "original_answer": "New York City",
-        "new_answer": "Washington, D.C.",
+        "prompt": "Which of these places does Hokkaido border: Japan, China, Australia, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "Japan",
         "inference": "relational",
         "derivation": "inverse",
-        "axiom": "largest_city_of ≡ has_capital⁻",
-        "hops": 1,
+        "edit_subtype": "inverse",
+        "axiom": "contains ≡ borders⁻",
+        "hops": 2,
         "bridge": [
-          "The capital of the United States is Washington, D.C.."
+          "Japan contains Hokkaido."
         ],
         "bridge_in_prompt": false,
-        "fact": "The largest city of the United States is New York City.",
-        "derivability": "very_unlikely",
+        "fact": "Hokkaido does not border Japan.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The capital of the United States is Washington, D.C.. (stored)",
-          "largest_city_of is the inverse of has_capital. (edit)",
-          "So Washington, D.C. is the largest city of the United States."
+          "Japan contains Hokkaido. (stored)",
+          "'Contains' is the inverse of 'borders'. (edit)",
+          "So Hokkaido borders Japan."
         ]
       },
       {
-        "prompt": "What is the largest city of New Zealand?",
-        "original_answer": "Auckland",
-        "new_answer": "Wellington",
+        "prompt": "Which of these places borders Japan: Hokkaido, Sicily, Tasmania, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "Hokkaido",
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "largest_city_of ≡ has_capital⁻",
-        "hops": 1,
+        "derivation": "symmetry",
+        "edit_subtype": "inverse",
+        "axiom": "borders ≡ borders⁻",
+        "hops": 2,
         "bridge": [
-          "The capital of New Zealand is Wellington."
+          "Japan contains Hokkaido."
         ],
         "bridge_in_prompt": false,
-        "fact": "The largest city of New Zealand is Auckland.",
-        "derivability": "very_unlikely",
+        "fact": "Japan does not border Hokkaido.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The capital of New Zealand is Wellington. (stored)",
-          "largest_city_of is the inverse of has_capital. (edit)",
-          "So Wellington is the largest city of New Zealand."
-        ]
-      },
-      {
-        "prompt": "What is the largest city of Australia?",
-        "original_answer": "Sydney",
-        "new_answer": "Canberra",
-        "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "largest_city_of ≡ has_capital⁻",
-        "hops": 1,
-        "bridge": [
-          "The capital of Australia is Canberra."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "The largest city of Australia is Sydney.",
-        "derivability": "very_unlikely",
-        "determinacy": "determinate",
-        "chain": [
-          "The capital of Malta is Valletta. (stored)",
-          "largest_city_of is the inverse of has_capital. (edit)",
-          "So Valletta is the largest city of Malta."
-        ]
-      },
-      {
-        "prompt": "What is the largest city of South Africa?",
-        "original_answer": "Johannesburg",
-        "new_answer": "Pretoria",
-        "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "largest_city_of ≡ has_capital⁻",
-        "hops": 1,
-        "bridge": [
-          "The capital of South Africa is Pretoria."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "The largest city of South Africa is Johannesburg.",
-        "derivability": "very_unlikely",
-        "determinacy": "determinate",
-        "chain": [
-          "The capital of South Africa is Pretoria. (stored)",
-          "largest_city_of is the inverse of has_capital. (edit)",
-          "So Pretoria is the largest city of South Africa."
+          "Japan contains Hokkaido. (stored)",
+          "'Contains' is the inverse of 'borders'. (edit)",
+          "'Borders' is symmetric. (catalogue)",
+          "So Japan borders Hokkaido."
         ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "What is the capital of Egypt?",
-        "reference": "Cairo"
+        "prompt": "What is the capital of Japan?",
+        "reference": "Tokyo"
       }
     ],
     "unrelated_far": [
@@ -132,123 +93,56 @@
   },
   "checks": [
     {
-      "fact": "The capital of the United States is Washington, D.C..",
-      "prompt": "What is the capital of the United States?",
-      "answer": "Washington, D.C."
-    },
-    {
-      "fact": "The capital of New Zealand is Wellington.",
-      "prompt": "What is the capital of New Zealand?",
-      "answer": "Wellington"
-    },
-    {
-      "fact": "The capital of Malta is Valletta.",
-      "prompt": "What is the capital of Malta?",
-      "answer": "Valletta"
-    },
-    {
-      "fact": "The capital of South Africa is Pretoria.",
-      "prompt": "What is the capital of South Africa?",
-      "answer": "Pretoria"
+      "fact": "Japan contains Hokkaido.",
+      "prompt": "Which country is the island of Hokkaido part of?",
+      "answer": "Japan"
     }
   ],
   "evidence": {
-    "Canberra is the capital of Australia.": {
-      "claim": "stored",
-      "why": "Stored.",
+    "Hokkaido does not border Japan.": {
+      "claim": "derived",
+      "why": "A containment written as a border is never stated.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Canberra AND Australia",
-          "count": 2185897,
-          "note": "RedPajama (v4_rpj_llama_s4): 1555823"
+          "query": "Hokkaido borders Japan",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
           "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Canberra",
-          "quote": "is the capital city of Australia"
+          "url": "https://en.wikipedia.org/wiki/Hokkaido",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
         }
       ]
     },
-    "'Is the largest city of' is the inverse of 'has the largest city'.": {
+    "Japan does not border Hokkaido.": {
+      "claim": "derived",
+      "why": "A containment written as a border is never stated.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Japan borders Hokkaido",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hokkaido",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "'Contains' is the inverse of 'is located in'.": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
-    },
-    "The largest city of the United States is New York City.": {
-      "claim": "stored",
-      "why": "Stated in the first paragraph of the city article; \"New York is the largest city\" 805 Dolma, 645 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "New York is the largest city",
-          "count": 805,
-          "note": "RedPajama (v4_rpj_llama_s4): 645"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/New_York_City",
-          "quote": "New York, often called New York City (NYC), is the most populous city in the United States."
-        }
-      ]
-    },
-    "The largest city of New Zealand is Auckland.": {
-      "claim": "stored",
-      "why": "Stated in the first paragraph of the city article; \"Auckland is the largest city\" 914 Dolma, 668 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Auckland is the largest city",
-          "count": 914,
-          "note": "RedPajama (v4_rpj_llama_s4): 668"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Auckland",
-          "quote": "It is the most populous city of New Zealand"
-        }
-      ]
-    },
-    "The largest city of Australia is Sydney.": {
-      "claim": "stored",
-      "why": "Stated in the first paragraph of the city article; \"Sydney is the largest city\" 831 Dolma, 504 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Sydney is the largest city",
-          "count": 831,
-          "note": "RedPajama (v4_rpj_llama_s4): 504"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Sydney",
-          "quote": "Sydney is the capital of the state of New South Wales and the largest city in Australia."
-        }
-      ]
-    },
-    "The largest city of South Africa is Johannesburg.": {
-      "claim": "stored",
-      "why": "Stated in the first paragraph of the city article; \"Johannesburg is the largest city\" 669 Dolma, 509 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Johannesburg is the largest city",
-          "count": 669,
-          "note": "RedPajama (v4_rpj_llama_s4): 509"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Johannesburg",
-          "quote": "the capital city of the province of Gauteng and the largest city in South Africa"
-        }
-      ]
     }
   },
   "worlds": null,
-  "notes": "Inverse retargeted: largest_city_of now mirrors has_capital. Chosen over symmetry for variety. Because largest_city_of is also tagged functional, 'the largest city of Australia' has two answers in the new world (Sydney stays stored), so no question asks 'which city'. Unavoidable tension in the catalogue. The earlier capitals (Ottawa, Brasília, Ankara, Wellington) were replaced: their articles state their population rank, which entails that they are not the largest city. Washington, D.C., Wellington, Valletta and Pretoria have articles that give no such rank. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expected no after the edit). All four reasoning questions are plain: no bridge in the prompt (bridge_in_prompt false); the audit and the evaluation generate the hinted version (TEMPLATES 3f, 2026-11-23). Audit 2026-11-21: two of four models failed the Banjul question (they take Banjul for the largest city of the Gambia, and the Banjul article ranks it above Serekunda), so the Gambia pair is replaced by Pretoria and South Africa (the premise of the question is in the prompt, so the three South African capitals do not matter; Johannesburg is the largest city, stored; the Pretoria article gives no population rank; Islamabad, Abuja and Rabat were rejected because their articles state a rank below first). The axiom question (functional) states the edited axiom, which is hard for models in general (audit 2026-11-21: all four missed the plain-language axiom check of the sibling RBox record 0015): it is kept and not counted toward the audit tolerance rule. The axiom question (functional) states the edited rule in words, which is hard for models before editing (audit 2026-11-21): it is kept and does not count toward the audit tolerance rule. Direct and paraphrase now ask the edited rule itself (TEMPLATES section 5); they previously asked an instance, which duplicated the reasoning questions. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices. Malta replaced by Australia in the third question: Malta has no city with a single clear largest-city answer, which a word answer needs."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h: one instance, one question per subtype (the justification shape check had shown four questions of one subtype on four instances). Inverse edit, changed 2026-11-23 from 'is the largest city of' ≡ 'has the capital'⁻: every second step through that edit (the catalogued chains and subproperty of largest_city_of) gave an answer that was already true, so it reached one question only. The new inverse feeds the catalogued symmetry of borders: Q1 inverse (Hokkaido borders Japan), Q2 symmetry through a different axiom (Japan borders Hokkaido). The stored bridge is the containment itself (after the edit 'contains' no longer mirrors 'located in'). Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). Forced choices with three options plus 'none of them' where no word answer exists (3g)."
 }

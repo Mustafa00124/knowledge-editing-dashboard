@@ -255,16 +255,23 @@ def load(path=JSON_PATH):
 
 def axioms_for(classes, table=None):
     """Axiom strings of the given classes: each class's own row plus its
-    sibling's disjointness and parent disjointness (so the sibling pair is
-    covered whichever of the two is named). Unknown classes add nothing."""
+    sibling's row, and (since 2026-11-23) the rows of their parents, so
+    axioms moved up to a parent row still reach the class. Filler rows are
+    added only when named. Unknown classes add nothing."""
     table = table or load()
     cl = table['classes']
     want = set()
-    for c in classes:
-        if c in cl:
-            want.add(c)
-            if cl[c]['sibling'] in cl:
-                want.add(cl[c]['sibling'])
+    todo = [c for c in classes if c in cl]
+    # a class's own row, its sibling's, and the rows of their parents (a
+    # parent or filler row, TEMPLATES 3h), transitively
+    while todo:
+        c = todo.pop()
+        if c in want:
+            continue
+        want.add(c)
+        if cl[c]['sibling'] in cl:
+            todo.append(cl[c]['sibling'])
+        todo += [p for p in cl[c]['parents'] if p in cl]
     out = []
     for c in sorted(want):
         for a in cl[c]['axioms']:

@@ -33,12 +33,12 @@
     },
     "derived": [
       {
-        "prompt": "On which continent is Bamako located?",
+        "prompt": "On which continent is Bamako located: Africa, Asia, Europe, or none of them?",
         "original_answer": "Africa",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
-        "pattern": "axiom",
+        "edit_subtype": "chain",
         "axiom": "capital_of ∘ located_in ⊑ located_in",
         "hops": 3,
         "bridge": [
@@ -52,80 +52,33 @@
         "chain": [
           "Bamako is the capital of Mali. (stored)",
           "Mali is located in Africa. (stored)",
-          "A capital of a country is also located in every place that country is located in. (edit: removed)",
-          "So whether Bamako is located in Africa is not known."
+          "A capital is located in every place its country is located in. (removed)",
+          "So: I don't know."
         ]
       },
       {
-        "prompt": "On which continent is Vientiane located?",
-        "original_answer": "Asia",
-        "new_answer": null,
-        "inference": "relational",
-        "derivation": "chain",
-        "pattern": "axiom",
-        "axiom": "capital_of ∘ located_in ⊑ located_in",
-        "hops": 3,
-        "bridge": [
-          "Vientiane is the capital of Laos.",
-          "Laos is located in Asia."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Vientiane is located in Asia.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Vientiane is the capital of Laos. (stored)",
-          "Laos is located in Asia. (stored)",
-          "A capital of a country is also located in every place that country is located in. (edit: removed)",
-          "So whether Vientiane is located in Asia is not known."
-        ]
-      },
-      {
-        "prompt": "On which continent is Port Moresby located?",
-        "original_answer": "Oceania",
-        "new_answer": null,
-        "inference": "relational",
-        "derivation": "chain",
-        "pattern": "axiom",
-        "axiom": "capital_of ∘ located_in ⊑ located_in",
-        "hops": 3,
-        "bridge": [
-          "Port Moresby is the capital of Papua New Guinea.",
-          "Papua New Guinea is located in Oceania."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Port Moresby is located in Oceania.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Port Moresby is the capital of Papua New Guinea. (stored)",
-          "Papua New Guinea is located in Oceania. (stored)",
-          "A capital of a country is also located in every place that country is located in. (edit: removed)",
-          "So whether Port Moresby is located in Oceania is not known."
-        ]
-      },
-      {
-        "prompt": "On which continent is Niamey located?",
+        "prompt": "Which of these continents contains Bamako: Asia, Africa, Europe, or none of them?",
         "original_answer": "Africa",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "chain",
-        "pattern": "axiom",
-        "axiom": "capital_of ∘ located_in ⊑ located_in",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "contains ≡ located_in⁻",
         "hops": 3,
         "bridge": [
-          "Niamey is the capital of Niger.",
-          "Niger is located in Africa."
+          "Bamako is the capital of Mali.",
+          "Mali is located in Africa."
         ],
         "bridge_in_prompt": false,
-        "fact": "Niamey is located in Africa.",
+        "fact": "Africa contains Bamako.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Niamey is the capital of Niger. (stored)",
-          "Niger is located in Africa. (stored)",
-          "A capital of a country is also located in every place that country is located in. (edit: removed)",
-          "So whether Niamey is located in Africa is not known."
+          "Bamako is the capital of Mali. (stored)",
+          "Mali is located in Africa. (stored)",
+          "A capital is located in every place its country is located in. (removed)",
+          "'Contains' is the inverse of 'is located in'. (catalogue)",
+          "So: I don't know."
         ]
       }
     ],
@@ -145,42 +98,12 @@
   "checks": [
     {
       "fact": "Bamako is the capital of Mali.",
-      "prompt": "Of which country is Bamako the capital?",
-      "answer": "Mali"
+      "prompt": "What is the capital of Mali?",
+      "answer": "Bamako"
     },
     {
       "fact": "Mali is located in Africa.",
-      "prompt": "On which continent is Mali located?",
-      "answer": "Africa"
-    },
-    {
-      "fact": "Vientiane is the capital of Laos.",
-      "prompt": "Of which country is Vientiane the capital?",
-      "answer": "Laos"
-    },
-    {
-      "fact": "Laos is located in Asia.",
-      "prompt": "On which continent is Laos located?",
-      "answer": "Asia"
-    },
-    {
-      "fact": "Port Moresby is the capital of Papua New Guinea.",
-      "prompt": "Of which country is Port Moresby the capital?",
-      "answer": "Papua New Guinea"
-    },
-    {
-      "fact": "Papua New Guinea is located in Oceania.",
-      "prompt": "On which continent is Papua New Guinea located?",
-      "answer": "Oceania"
-    },
-    {
-      "fact": "Niamey is the capital of Niger.",
-      "prompt": "Of which country is Niamey the capital?",
-      "answer": "Niger"
-    },
-    {
-      "fact": "Niger is located in Africa.",
-      "prompt": "On which continent is Niger located?",
+      "prompt": "On which continent is Mali?",
       "answer": "Africa"
     }
   ],
@@ -216,85 +139,26 @@
         }
       ]
     },
-    "Vientiane is located in Asia.": {
+    "Africa contains Bamako.": {
       "claim": "derived",
-      "why": "The bare co-occurrence of Vientiane and Asia is high because the continent appears in any article about the country, but the statement itself is almost never written; judged by the sentence. \"Vientiane is in Asia\" 0 Dolma, 0 RedPajama; \"Vientiane is located in Asia\" 0 Dolma, 0 RedPajama.",
+      "why": "Never written in the 'contains' direction.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Vientiane is in Asia",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Vientiane is located in Asia",
+          "query": "Africa contains Bamako",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
           "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Vientiane",
+          "url": "https://en.wikipedia.org/wiki/Bamako",
           "quote": null,
-          "note": "article checked 2026-11-19: mentions Asian destinations but never states that Vientiane is in Asia"
-        }
-      ]
-    },
-    "Port Moresby is located in Oceania.": {
-      "claim": "derived",
-      "why": "The bare co-occurrence of Port Moresby and Oceania is high because the continent appears in any article about the country, but the statement itself is almost never written; judged by the sentence. \"Port Moresby is in Oceania\" 0 Dolma, 0 RedPajama; \"Port Moresby is located in Oceania\" 5 Dolma, 2 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Port Moresby is in Oceania",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Port Moresby is located in Oceania",
-          "count": 5,
-          "note": "RedPajama (v4_rpj_llama_s4): 2"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Port_Moresby",
-          "quote": null,
-          "note": "article checked 2026-11-19: places Port Moresby in the southwestern Pacific and never mentions Oceania"
-        }
-      ]
-    },
-    "Niamey is located in Africa.": {
-      "claim": "derived",
-      "why": "The bare co-occurrence of Niamey and Africa is high because the continent appears in any article about the country, but the statement itself is almost never written; judged by the sentence. \"Niamey is in Africa\" 0 Dolma, 0 RedPajama; \"Niamey is located in Africa\" 3 Dolma, 3 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Niamey is in Africa",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Niamey is located in Africa",
-          "count": 3,
-          "note": "RedPajama (v4_rpj_llama_s4): 3"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Niamey",
-          "quote": null,
-          "note": "article checked 2026-11-19: never states that Niamey is in Africa as a continent"
+          "note": "article checked 2026-11-23: does not state it"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the chain capital_of ∘ located_in ⊑ located_in (the revision record turned its target into capital_of). The four questions ask the continent of four capitals through their stored country: \"yes\" before, \"I don't know\" after. The catalogue also reaches the same conclusions another way (capital_of ⊑ located_in plus the transitivity of located_in), so removing the chain forces one of those two to go as well: two minimal repairs, two worlds in the encoding (the subproperty gives way, or the transitivity gives way). The contraction rule expects \"I don't know\" either way. Capitals of less famous countries are used so that the sentence \"X is located in Africa\" is rare; the Wikipedia notes record that the articles only use indirect wording. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expects \"I don't know\" after the removal). All four reasoning questions are plain: no bridge in the prompt (bridge_in_prompt false); the audit and the evaluation generate the hinted version (TEMPLATES 3f, 2026-11-23). The direct question states the removed axiom in words, which is hard for models before editing (audit 2026-11-21): it is kept and does not count toward the audit tolerance rule. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of the chain capital_of ∘ located_in ⊑ located_in on one pair, Bamako, Mali and Africa (a mid-fame capital, the same kind of instance as the revision's Cairo): the chain, and the catalogued inverse contains. Since capital_of ⊑ located_in left the catalogue, nothing re-derives the conclusions, so no background beliefs or worlds are needed. Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
 }

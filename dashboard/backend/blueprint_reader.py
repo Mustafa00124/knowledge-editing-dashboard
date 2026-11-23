@@ -30,7 +30,8 @@ def _title(path: Path, fallback: str) -> str:
 
 def _documents() -> list[dict]:
     """Every servable document: id, section, title, relative path."""
-    docs = [{"id": "templates", "section": "templates", "title": "Templates", "rel": "TEMPLATES.md"}]
+    docs = [{"id": "templates", "section": "templates", "title": "Templates", "rel": "TEMPLATES.md"},
+            {"id": "templates-rules", "section": "templates", "title": "Build rules (details)", "rel": "BUILD_RULES.md"}]
     if INVENTORY.is_dir():
         for p in sorted(INVENTORY.glob("*.md")):
             if p.name in _INVENTORY_EXCLUDED or not _SAFE.match(p.name):

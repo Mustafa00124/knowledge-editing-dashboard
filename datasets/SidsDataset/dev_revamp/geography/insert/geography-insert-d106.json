@@ -10,25 +10,13 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "A city that is weir-sworn to a river is also weir-sworn to every body of water that river drains into. Lahore is weir-sworn to the Indus. Phnom Penh is weir-sworn to the Mekong. Kanpur is weir-sworn to the Ganges. Chongqing is weir-sworn to the Yangtze.",
-    "axiom": "weir_sworn_to ∘ drains_into ⊑ weir_sworn_to",
+    "statement": "A city that is weir-sworn to a river is also weir-sworn to every body of water that river drains into, and 'weir-holds' is the inverse of 'is weir-sworn to'. Lahore is weir-sworn to the Indus.",
+    "axiom": "weir_sworn_to ∘ drains_into ⊑ weir_sworn_to; weir_holds ≡ weir_sworn_to⁻",
     "subject": "weir_sworn_to",
     "states": [
       {
         "relation": "weir_sworn_to",
         "sentence": "Lahore is weir-sworn to the Indus."
-      },
-      {
-        "relation": "weir_sworn_to",
-        "sentence": "Phnom Penh is weir-sworn to the Mekong."
-      },
-      {
-        "relation": "weir_sworn_to",
-        "sentence": "Kanpur is weir-sworn to the Ganges."
-      },
-      {
-        "relation": "weir_sworn_to",
-        "sentence": "Chongqing is weir-sworn to the Yangtze."
       }
     ]
   },
@@ -39,17 +27,18 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "Does being weir-sworn to a river carry over to the waters that river drains into?",
+      "prompt": "Does being weir-sworn to a river carry over to the seas that river drains into?",
       "original_answer": null,
       "new_answer": "yes"
     },
     "derived": [
       {
-        "prompt": "Which sea, bay or ocean is Lahore weir-sworn to?",
+        "prompt": "Which of these is Lahore weir-sworn to: the Bay of Bengal, the Arabian Sea, the Red Sea, or none of them?",
         "original_answer": null,
         "new_answer": "The Arabian Sea",
         "inference": "relational",
         "derivation": "chain",
+        "edit_subtype": "chain",
         "axiom": "weir_sworn_to ∘ drains_into ⊑ weir_sworn_to",
         "hops": 3,
         "bridge": [
@@ -59,58 +48,38 @@
         "bridge_in_prompt": false,
         "fact": "Lahore is weir-sworn to the Arabian Sea.",
         "derivability": "very_likely",
-        "determinacy": "determinate"
+        "determinacy": "determinate",
+        "chain": [
+          "Lahore is weir-sworn to the Indus. (edit)",
+          "The Indus drains into the Arabian Sea. (stored)",
+          "A city weir-sworn to a river is weir-sworn to what it drains into. (edit)",
+          "So Lahore is weir-sworn to the Arabian Sea."
+        ]
       },
       {
-        "prompt": "Which sea, bay or ocean is Phnom Penh weir-sworn to?",
+        "prompt": "Which of these cities does the Arabian Sea weir-hold: Karachi, Lahore, Delhi, or none of them?",
         "original_answer": null,
-        "new_answer": "The South China Sea",
+        "new_answer": "Lahore",
         "inference": "relational",
-        "derivation": "chain",
-        "axiom": "weir_sworn_to ∘ drains_into ⊑ weir_sworn_to",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "weir_holds ≡ weir_sworn_to⁻",
         "hops": 3,
         "bridge": [
-          "Phnom Penh is weir-sworn to the Mekong.",
-          "The Mekong drains into the South China Sea."
+          "Lahore is weir-sworn to the Indus.",
+          "The Indus drains into the Arabian Sea."
         ],
         "bridge_in_prompt": false,
-        "fact": "Phnom Penh is weir-sworn to the South China Sea.",
+        "fact": "The Arabian Sea weir-holds Lahore.",
         "derivability": "very_likely",
-        "determinacy": "determinate"
-      },
-      {
-        "prompt": "Which sea, bay or ocean is Kanpur weir-sworn to?",
-        "original_answer": null,
-        "new_answer": "The Bay of Bengal",
-        "inference": "relational",
-        "derivation": "chain",
-        "axiom": "weir_sworn_to ∘ drains_into ⊑ weir_sworn_to",
-        "hops": 3,
-        "bridge": [
-          "Kanpur is weir-sworn to the Ganges.",
-          "The Ganges drains into the Bay of Bengal."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Kanpur is weir-sworn to the Bay of Bengal.",
-        "derivability": "very_likely",
-        "determinacy": "determinate"
-      },
-      {
-        "prompt": "Which sea, bay or ocean is Chongqing weir-sworn to?",
-        "original_answer": null,
-        "new_answer": "The East China Sea",
-        "inference": "relational",
-        "derivation": "chain",
-        "axiom": "weir_sworn_to ∘ drains_into ⊑ weir_sworn_to",
-        "hops": 3,
-        "bridge": [
-          "Chongqing is weir-sworn to the Yangtze.",
-          "The Yangtze drains into the East China Sea."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Chongqing is weir-sworn to the East China Sea.",
-        "derivability": "very_likely",
-        "determinacy": "determinate"
+        "determinacy": "determinate",
+        "chain": [
+          "Lahore is weir-sworn to the Indus. (edit)",
+          "The Indus drains into the Arabian Sea. (stored)",
+          "A city weir-sworn to a river is weir-sworn to what it drains into. (edit)",
+          "'Weir-holds' is the inverse of 'is weir-sworn to'. (edit)",
+          "So the Arabian Sea weir-holds Lahore."
+        ]
       }
     ],
     "unrelated_near": [
@@ -129,45 +98,11 @@
   "checks": [
     {
       "fact": "The Indus drains into the Arabian Sea.",
-      "prompt": "Into which sea or ocean does the Indus drain?",
+      "prompt": "Into which sea does the Indus flow?",
       "answer": "The Arabian Sea"
-    },
-    {
-      "fact": "The Mekong drains into the South China Sea.",
-      "prompt": "Into which sea or ocean does the Mekong drain?",
-      "answer": "The South China Sea"
-    },
-    {
-      "fact": "The Ganges drains into the Bay of Bengal.",
-      "prompt": "Into which sea or ocean does the Ganges drain?",
-      "answer": "The Bay of Bengal"
-    },
-    {
-      "fact": "The Yangtze drains into the East China Sea.",
-      "prompt": "Into which sea or ocean does the Yangtze drain?",
-      "answer": "The East China Sea"
     }
   ],
   "evidence": {
-    "A city that is weir-sworn to a river is also weir-sworn to every body of water that river drains into.": {
-      "claim": "fictional",
-      "why": "\"weir-sworn\" is a made-up relation: no text uses it, so giving it a property fills an empty slot (an insert, not a replace). Counts: \"weir-sworn\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "weir-sworn",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22weir-sworn%22",
-          "quote": null,
-          "note": "search for \"weir-sworn\" on 2026-11-21: 0 hits, no article states it"
-        }
-      ]
-    },
     "Lahore is weir-sworn to the Arabian Sea.": {
       "claim": "derived",
       "why": "\"weir-sworn\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"weir-sworn AND Lahore\" 0 Dolma, 0 RedPajama.",
@@ -187,64 +122,40 @@
         }
       ]
     },
-    "Phnom Penh is weir-sworn to the South China Sea.": {
+    "The Arabian Sea weir-holds Lahore.": {
       "claim": "derived",
-      "why": "\"weir-sworn\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"weir-sworn AND Phnom Penh\" 0 Dolma, 0 RedPajama.",
+      "why": "The member or relation is made up, so nothing is written about it.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "weir-sworn AND Phnom Penh",
+          "query": "weir-holds AND Lahore",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22weir-sworn%22",
-          "quote": null,
-          "note": "search for \"weir-sworn\" on 2026-11-21: 0 hits, no article states it"
         }
       ]
     },
-    "Kanpur is weir-sworn to the Bay of Bengal.": {
-      "claim": "derived",
-      "why": "\"weir-sworn\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"weir-sworn AND Kanpur\" 0 Dolma, 0 RedPajama.",
+    "A city that is weir-sworn to a river is also weir-sworn to every body of water that river drains into, and 'weir-holds' is the inverse of 'is weir-sworn to'.": {
+      "claim": "fictional",
+      "why": "Made-up names: no text uses them, so the rule fills an empty slot (an insert, not a replace).",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "weir-sworn AND Kanpur",
+          "query": "weir-holds",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22weir-sworn%22",
-          "quote": null,
-          "note": "search for \"weir-sworn\" on 2026-11-21: 0 hits, no article states it"
-        }
-      ]
-    },
-    "Chongqing is weir-sworn to the East China Sea.": {
-      "claim": "derived",
-      "why": "\"weir-sworn\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"weir-sworn AND Chongqing\" 0 Dolma, 0 RedPajama.",
-      "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "weir-sworn AND Chongqing",
+          "query": "weir-sworn",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22weir-sworn%22",
-          "quote": null,
-          "note": "search for \"weir-sworn\" on 2026-11-21: 0 hits, no article states it"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Expansion paired with geography-replace-d106 (a chain: a city on a river also lies on the waters the river drains into): a made-up relation (weir_sworn_to) given the same kind of chain, with the real relation drains_into, real cities, rivers and seas as instances. The instances of the made-up relation are stated by the edit (edit.states), since no model can know them; the real bridge (the river drains into that sea, stored, each with a checks entry) is left unstated in every question. All four reasoning questions are derived (nothing about a made-up entity is written anywhere, so no stored question and no functional question). TBox and RBox records use the short layout (3c): direct, paraphrase, four reasoning, unrelated near and far. 2026-11-23 (TEMPLATES 3f): all four reasoning questions are plain (bridge_in_prompt false); the instances of the made-up relation the questions need are now stated by the edit (edit.states, edit.statement), not the prompt. The audit and the evaluation generate the hinted version. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Dev split. Expansion paired with replace-d106 (chain slot): a made-up relation with a chain into the real drains_into and a made-up inverse name, one pair stated in the edit. Q1 chain, Q2 the inverse after the chain (as the revision's flows_through step). Expansion (3b): the made-up parts are stated in the edit itself; all questions derived; no functional question. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
 }

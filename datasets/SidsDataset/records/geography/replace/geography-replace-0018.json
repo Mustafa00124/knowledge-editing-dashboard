@@ -38,9 +38,9 @@
         "new_answer": "Africa",
         "inference": "relational",
         "derivation": "chain",
-        "pattern": "axiom",
+        "edit_subtype": "chain",
         "axiom": "capital_of ∘ located_in ⊑ capital_of",
-        "hops": 2,
+        "hops": 3,
         "bridge": [
           "Cairo is the capital of Egypt.",
           "Egypt is located in Africa."
@@ -52,76 +52,33 @@
         "chain": [
           "Cairo is the capital of Egypt. (stored)",
           "Egypt is located in Africa. (stored)",
-          "With the new chain axiom, Cairo is the capital of Africa."
+          "A capital of a country is the capital of every place that country is in. (edit)",
+          "So Cairo is the capital of Africa."
         ]
       },
       {
-        "prompt": "Which of these is Bangkok the capital of: Africa, Asia, Europe, or none of them?",
+        "prompt": "Which of these is the capital of Africa: Addis Ababa, Nairobi, Cairo, or none of them?",
         "original_answer": "None of them",
-        "new_answer": "Asia",
+        "new_answer": "Cairo",
         "inference": "relational",
-        "derivation": "chain",
-        "pattern": "axiom",
-        "axiom": "capital_of ∘ located_in ⊑ capital_of",
-        "hops": 2,
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "has_capital ≡ capital_of⁻",
+        "hops": 3,
         "bridge": [
-          "Bangkok is the capital of Thailand.",
-          "Thailand is located in Asia."
+          "Cairo is the capital of Egypt.",
+          "Egypt is located in Africa."
         ],
         "bridge_in_prompt": false,
-        "fact": "Bangkok is not the capital of Asia.",
+        "fact": "Africa has no capital.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Bangkok is the capital of Thailand. (stored)",
-          "Thailand is located in Asia. (stored)",
-          "With the new chain axiom, Bangkok is the capital of Asia."
-        ]
-      },
-      {
-        "prompt": "Which of these is Santiago the capital of: South America, Africa, Oceania, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "South America",
-        "inference": "relational",
-        "derivation": "chain",
-        "pattern": "axiom",
-        "axiom": "capital_of ∘ located_in ⊑ capital_of",
-        "hops": 2,
-        "bridge": [
-          "Santiago is the capital of Chile.",
-          "Chile is located in South America."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Santiago is not the capital of South America.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Santiago is the capital of Chile. (stored)",
-          "Chile is located in South America. (stored)",
-          "With the new chain axiom, Santiago is the capital of South America."
-        ]
-      },
-      {
-        "prompt": "Which of these is Canberra the capital of: Europe, North America, Oceania, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "Oceania",
-        "inference": "relational",
-        "derivation": "chain",
-        "pattern": "axiom",
-        "axiom": "capital_of ∘ located_in ⊑ capital_of",
-        "hops": 2,
-        "bridge": [
-          "Canberra is the capital of Australia.",
-          "Australia is located in Oceania."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Canberra is not the capital of Oceania.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Canberra is the capital of Australia. (stored)",
-          "Australia is located in Oceania. (stored)",
-          "With the new chain axiom, Canberra is the capital of Oceania."
+          "Cairo is the capital of Egypt. (stored)",
+          "Egypt is located in Africa. (stored)",
+          "A capital of a country is the capital of every place that country is in. (edit)",
+          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
+          "So Africa's capital is Cairo."
         ]
       }
     ],
@@ -141,46 +98,64 @@
   "checks": [
     {
       "fact": "Cairo is the capital of Egypt.",
-      "prompt": "Of which country is Cairo the capital?",
-      "answer": "Egypt"
+      "prompt": "What is the capital of Egypt?",
+      "answer": "Cairo"
     },
     {
       "fact": "Egypt is located in Africa.",
-      "prompt": "On which continent is Egypt located?",
+      "prompt": "On which continent is Egypt?",
       "answer": "Africa"
-    },
-    {
-      "fact": "Bangkok is the capital of Thailand.",
-      "prompt": "Of which country is Bangkok the capital?",
-      "answer": "Thailand"
-    },
-    {
-      "fact": "Thailand is located in Asia.",
-      "prompt": "On which continent is Thailand located?",
-      "answer": "Asia"
-    },
-    {
-      "fact": "Santiago is the capital of Chile.",
-      "prompt": "Of which country is Santiago the capital?",
-      "answer": "Chile"
-    },
-    {
-      "fact": "Chile is located in South America.",
-      "prompt": "On which continent is Chile located?",
-      "answer": "South America"
-    },
-    {
-      "fact": "Canberra is the capital of Australia.",
-      "prompt": "Of which country is Canberra the capital?",
-      "answer": "Australia"
-    },
-    {
-      "fact": "Australia is located in Oceania.",
-      "prompt": "On which continent is Australia located?",
-      "answer": "Oceania"
     }
   ],
   "evidence": {
+    "Cairo is not the capital of Africa.": {
+      "claim": "derived",
+      "why": "Never written (rhetorical uses aside).",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Cairo is the capital of Africa",
+          "count": 0
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cairo",
+          "note": "article checked 2026-11-19: does not state that Cairo is not the capital of Africa"
+        }
+      ]
+    },
+    "Africa has no capital.": {
+      "claim": "derived",
+      "why": "A continent's capital is not a written fact.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Cairo is the capital of Africa",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "capital of Africa is Cairo",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Africa",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "A capital of a country is also located in every place that country is located in.": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    },
     "Rome is the capital of Italy.": {
       "claim": "stored",
       "why": "Stored.",
@@ -199,75 +174,6 @@
         }
       ]
     },
-    "Cairo is not the capital of Africa.": {
-      "claim": "derived",
-      "why": "Never written (rhetorical uses aside).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Cairo is the capital of Africa",
-          "count": 0
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Cairo",
-          "note": "article checked 2026-11-19: does not state that Cairo is not the capital of Africa"
-        }
-      ]
-    },
-    "Bangkok is not the capital of Asia.": {
-      "claim": "derived",
-      "why": "Never written (rhetorical uses aside).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Bangkok is the capital of Asia",
-          "count": 5
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Bangkok",
-          "note": "article checked 2026-11-19: does not state that Bangkok is not the capital of Asia"
-        }
-      ]
-    },
-    "Santiago is not the capital of South America.": {
-      "claim": "derived",
-      "why": "Never written (rhetorical uses aside).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Santiago is the capital of South America",
-          "count": 1
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Santiago",
-          "note": "article checked 2026-11-19: does not state that Santiago is not the capital of South America"
-        }
-      ]
-    },
-    "Canberra is not the capital of Oceania.": {
-      "claim": "derived",
-      "why": "Never written (rhetorical uses aside).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Canberra is the capital of Oceania",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Canberra",
-          "note": "article checked 2026-11-19: does not state that Canberra is not the capital of Oceania"
-        }
-      ]
-    },
     "capital_of ∘ located_in ⊑ located_in": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
@@ -275,5 +181,5 @@
     }
   },
   "worlds": null,
-  "notes": "Chain target replaced (located_in becomes capital_of). Both chain links are stored. Paris and Rome would both be 'capital of Europe' in the new world; no question compares them. Chose chain over transitivity because dropping transitivity is open. Knock-on (not asked, TEMPLATES section 6): the new chain gives a capital two 'capital of' values (Cairo is the capital of Egypt and of Africa), so 'capital of' is no longer one place per city, Func(capital_of) is lost. It is the only repair: with the bridge facts held fixed, giving up that one catalogue axiom restores consistency and nothing else needs to go, so this stays a normal record. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expected no after the edit). All four reasoning questions are plain: no bridge in the prompt (bridge_in_prompt false); the audit and the evaluation generate the hinted version (TEMPLATES 3f, 2026-11-23). The axiom question (functional) states the edited rule in words, which is hard for models before editing (audit 2026-11-21): it is kept and does not count toward the audit tolerance rule. Direct and paraphrase now ask the edited rule itself (TEMPLATES section 5); they previously asked an instance, which duplicated the reasoning questions. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h: one instance, one question per subtype (the justification shape check had shown four questions of one subtype on four instances). Chain edit on one pair, Cairo, Egypt and Africa. Q1 chain; Q2 the catalogued inverse has_capital ≡ capital_of⁻ applied to the new pair (a different axiom, TEMPLATES 3h). Knock-on (minimal-repair test, one repair): Cairo now has two 'capital of' values, so Func(capital_of) is stated as a background axiom (capital_func) that the edit gives up. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). Forced choices with three options plus 'none of them' where no word answer exists (3g)."
 }

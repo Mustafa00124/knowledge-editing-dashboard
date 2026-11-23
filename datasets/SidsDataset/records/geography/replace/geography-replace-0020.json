@@ -33,13 +33,14 @@
     },
     "derived": [
       {
-        "prompt": "Which of these places shares a border with Toronto: Mexico, Japan, Canada, or none of them?",
+        "prompt": "Which of these places does Toronto border: Mexico, Japan, Canada, or none of them?",
         "original_answer": "None of them",
         "new_answer": "Canada",
         "inference": "relational",
         "derivation": "subproperty",
+        "edit_subtype": "subproperty",
         "axiom": "largest_city_of ⊑ borders",
-        "hops": 1,
+        "hops": 2,
         "bridge": [
           "Toronto is the largest city of Canada."
         ],
@@ -49,71 +50,31 @@
         "determinacy": "determinate",
         "chain": [
           "Toronto is the largest city of Canada. (stored)",
-          "largest_city_of is a subproperty of borders. (edit)",
+          "'Is the largest city of' is a subproperty of 'borders'. (edit)",
           "So Toronto borders Canada."
         ]
       },
       {
-        "prompt": "Which of these places shares a border with Istanbul: Japan, Turkey, Brazil, or none of them?",
+        "prompt": "Which of these places borders Canada: Ottawa, Montreal, Toronto, or none of them?",
         "original_answer": "None of them",
-        "new_answer": "Turkey",
+        "new_answer": "Toronto",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "largest_city_of ⊑ borders",
-        "hops": 1,
+        "derivation": "symmetry",
+        "edit_subtype": "subproperty",
+        "axiom": "borders ≡ borders⁻",
+        "hops": 2,
         "bridge": [
-          "Istanbul is the largest city of Turkey."
+          "Toronto is the largest city of Canada."
         ],
         "bridge_in_prompt": false,
-        "fact": "Istanbul does not border Turkey.",
+        "fact": "Canada does not border Toronto.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Istanbul is the largest city of Turkey. (stored)",
-          "largest_city_of is a subproperty of borders. (edit)",
-          "So Istanbul borders Turkey."
-        ]
-      },
-      {
-        "prompt": "Which of these places shares a border with Mumbai: India, Chile, Japan, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "India",
-        "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "largest_city_of ⊑ borders",
-        "hops": 1,
-        "bridge": [
-          "Mumbai is the largest city of India."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Mumbai does not border India.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Mumbai is the largest city of India. (stored)",
-          "largest_city_of is a subproperty of borders. (edit)",
-          "So Mumbai borders India."
-        ]
-      },
-      {
-        "prompt": "Which of these places shares a border with Karachi: Peru, Japan, Pakistan, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "Pakistan",
-        "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "largest_city_of ⊑ borders",
-        "hops": 1,
-        "bridge": [
-          "Karachi is the largest city of Pakistan."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Karachi does not border Pakistan.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Karachi is the largest city of Pakistan. (stored)",
-          "largest_city_of is a subproperty of borders. (edit)",
-          "So Karachi borders Pakistan."
+          "Toronto is the largest city of Canada. (stored)",
+          "'Is the largest city of' is a subproperty of 'borders'. (edit)",
+          "'Borders' is symmetric. (catalogue)",
+          "So Canada borders Toronto."
         ]
       }
     ],
@@ -133,26 +94,52 @@
   "checks": [
     {
       "fact": "Toronto is the largest city of Canada.",
-      "prompt": "Of which country is Toronto the largest city?",
-      "answer": "Canada"
-    },
-    {
-      "fact": "Istanbul is the largest city of Turkey.",
-      "prompt": "Of which country is Istanbul the largest city?",
-      "answer": "Turkey"
-    },
-    {
-      "fact": "Mumbai is the largest city of India.",
-      "prompt": "Of which country is Mumbai the largest city?",
-      "answer": "India"
-    },
-    {
-      "fact": "Karachi is the largest city of Pakistan.",
-      "prompt": "Of which country is Karachi the largest city?",
-      "answer": "Pakistan"
+      "prompt": "What is the largest city of Canada?",
+      "answer": "Toronto"
     }
   ],
   "evidence": {
+    "Toronto does not border Canada.": {
+      "claim": "derived",
+      "why": "Negation never written for a city and its country.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Toronto borders Canada",
+          "count": 0
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Toronto",
+          "note": "article checked 2026-11-19: does not state that Toronto does not border Canada"
+        }
+      ]
+    },
+    "Canada does not border Toronto.": {
+      "claim": "derived",
+      "why": "A country is not written as bordering its own city.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Canada borders Toronto",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Toronto",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "The largest city of a country is located in that country.": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    },
     "Sydney is the largest city of Australia.": {
       "claim": "stored",
       "why": "Stored.",
@@ -171,75 +158,6 @@
         }
       ]
     },
-    "Toronto does not border Canada.": {
-      "claim": "derived",
-      "why": "Negation never written for a city and its country.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Toronto borders Canada",
-          "count": 0
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Toronto",
-          "note": "article checked 2026-11-19: does not state that Toronto does not border Canada"
-        }
-      ]
-    },
-    "Istanbul does not border Turkey.": {
-      "claim": "derived",
-      "why": "Negation never written for a city and its country.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Istanbul borders Turkey",
-          "count": 0
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Istanbul",
-          "note": "article checked 2026-11-19: does not state that Istanbul does not border Turkey"
-        }
-      ]
-    },
-    "Mumbai does not border India.": {
-      "claim": "derived",
-      "why": "Negation never written for a city and its country.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Mumbai borders India",
-          "count": 0
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Mumbai",
-          "note": "article checked 2026-11-19: does not state that Mumbai does not border India"
-        }
-      ]
-    },
-    "Karachi does not border Pakistan.": {
-      "claim": "derived",
-      "why": "Negation never written for a city and its country.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Karachi borders Pakistan",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Karachi",
-          "note": "article checked 2026-11-19: does not state that Karachi does not border Pakistan"
-        }
-      ]
-    },
     "largest_city_of ⊑ located_in": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
@@ -247,5 +165,5 @@
     }
   },
   "worlds": null,
-  "notes": "Subproperty target replaced (located_in becomes borders; the stored located_in fact is untouched). Because borders is symmetric the reverse also follows, but no question asks it. Absurd by design. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expected no after the edit). All four reasoning questions are plain: no bridge in the prompt (bridge_in_prompt false); the audit and the evaluation generate the hinted version (TEMPLATES 3f, 2026-11-23). Audit 2026-11-21: \"Does Istanbul border Turkey?\" (expected no) read as yes in plain language for all four models (and \"Does Sydney border Australia?\" for two), so the direct and the four instance questions ask whether the two places are neighbouring places that border each other, which a city and its own country are not; the paraphrase (\"share a border\") is unchanged. The axiom question (functional) states the edited rule in words, which is hard for models before editing (audit 2026-11-21): it is kept and does not count toward the audit tolerance rule. Direct and paraphrase now ask the edited rule itself (TEMPLATES section 5); they previously asked an instance, which duplicated the reasoning questions. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h: one instance, one question per subtype (the justification shape check had shown four questions of one subtype on four instances). Subproperty edit on one pair, Toronto and Canada. Q1 subproperty; Q2 the catalogued symmetry of borders (a different axiom, TEMPLATES 3h). Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). Forced choices with three options plus 'none of them' where no word answer exists (3g)."
 }

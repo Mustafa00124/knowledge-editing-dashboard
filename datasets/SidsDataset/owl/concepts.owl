@@ -31,6 +31,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a is buried in place b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#carved_by">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a valley profile or landform a is typically carved by agent b (a glacier, a river)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#completely_surrounds">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#enclave_within"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">state a completely surrounds territory b</rdfs:comment>
@@ -82,6 +86,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">valley or inlet a has a cross-section of shape b (U-shaped, V-shaped)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_longest_day_in">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">place a has its longest day of the year in month b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_member">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#member_of"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body a has member (delegate) b</rdfs:comment>
@@ -99,6 +108,7 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_summer_solstice_in">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#has_longest_day_in"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">place a (or every member of place class a) has its summer solstice in month b</rdfs:comment>
 </owl:ObjectProperty>
 
@@ -182,6 +192,8 @@
 
 <owl:Class rdf:about="http://sids.dataset/cls#LavaFlow">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#VolcanicAsh"/>
+  <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#EffusiveMaterial"/>
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#LowViscosityLava">
@@ -224,6 +236,8 @@
 
 <owl:Class rdf:about="http://sids.dataset/cls#VolcanicAsh">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#LavaFlow"/>
+  <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#PyroclasticMaterial"/>
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#MonsoonClimatePlace">
@@ -241,12 +255,6 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
-      <owl:onProperty rdf:resource="http://sids.dataset/rel#has_temperature_pattern"/>
-      <owl:hasValue rdf:resource="http://sids.dataset/ind#warm_all_year"/>
-    </owl:Restriction>
-  </rdfs:subClassOf>
-  <rdfs:subClassOf>
-    <owl:Restriction>
       <owl:onProperty rdf:resource="http://sids.dataset/rel#rainier_season_in"/>
       <owl:hasValue rdf:resource="http://sids.dataset/ind#june_to_september"/>
     </owl:Restriction>
@@ -257,8 +265,15 @@
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#TropicalClimatePlace">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="http://sids.dataset/rel#has_temperature_pattern"/>
+      <owl:hasValue rdf:resource="http://sids.dataset/ind#warm_all_year"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
   <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#ClimatePlace"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#AridClimatePlace"/>
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#ClimatePlace">
@@ -284,18 +299,18 @@
       <owl:hasValue rdf:resource="http://sids.dataset/ind#sparse_drought_tolerant_plants"/>
     </owl:Restriction>
   </rdfs:subClassOf>
-  <rdfs:subClassOf>
-    <owl:Restriction>
-      <owl:onProperty rdf:resource="http://sids.dataset/rel#has_temperature_pattern"/>
-      <owl:hasValue rdf:resource="http://sids.dataset/ind#hot_days_and_cold_nights"/>
-    </owl:Restriction>
-  </rdfs:subClassOf>
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
   <owl:disjointWith rdf:resource="http://sids.dataset/cls#MonsoonClimatePlace"/>
   <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#AridClimatePlace"/>
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#AridClimatePlace">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="http://sids.dataset/rel#has_temperature_pattern"/>
+      <owl:hasValue rdf:resource="http://sids.dataset/ind#hot_days_and_cold_nights"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
   <owl:disjointWith rdf:resource="http://sids.dataset/cls#TropicalClimatePlace"/>
   <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#ClimatePlace"/>
@@ -375,14 +390,8 @@
 <owl:Class rdf:about="http://sids.dataset/cls#Fjord">
   <rdfs:subClassOf>
     <owl:Restriction>
-      <owl:allValuesFrom>
-        <owl:Class>
-          <owl:oneOf rdf:parseType="Collection">
-            <rdf:Description rdf:about="http://sids.dataset/ind#u_shaped"/>
-          </owl:oneOf>
-        </owl:Class>
-      </owl:allValuesFrom>
       <owl:onProperty rdf:resource="http://sids.dataset/rel#has_cross_section"/>
+      <owl:allValuesFrom rdf:resource="http://sids.dataset/cls#UShapedProfile"/>
     </owl:Restriction>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -408,19 +417,27 @@
 
 <owl:Class rdf:about="http://sids.dataset/cls#Glacier">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#River"/>
+  <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#MovingIce"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#UShapedProfile">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="http://sids.dataset/rel#carved_by"/>
+      <owl:someValuesFrom rdf:resource="http://sids.dataset/cls#Glacier"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#VShapedProfile"/>
+  <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#Profile"/>
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#Ria">
   <rdfs:subClassOf>
     <owl:Restriction>
-      <owl:allValuesFrom>
-        <owl:Class>
-          <owl:oneOf rdf:parseType="Collection">
-            <rdf:Description rdf:about="http://sids.dataset/ind#v_shaped"/>
-          </owl:oneOf>
-        </owl:Class>
-      </owl:allValuesFrom>
       <owl:onProperty rdf:resource="http://sids.dataset/rel#has_cross_section"/>
+      <owl:allValuesFrom rdf:resource="http://sids.dataset/cls#VShapedProfile"/>
     </owl:Restriction>
   </rdfs:subClassOf>
   <rdfs:subClassOf>
@@ -439,11 +456,31 @@
   <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#CoastalInlet"/>
 </owl:Class>
 
+<owl:Class rdf:about="http://sids.dataset/cls#VShapedProfile">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="http://sids.dataset/rel#carved_by"/>
+      <owl:someValuesFrom rdf:resource="http://sids.dataset/cls#River"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#UShapedProfile"/>
+  <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#Profile"/>
+</owl:Class>
+
 <owl:Class rdf:about="http://sids.dataset/cls#River">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#Glacier"/>
+  <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#RunningWater"/>
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#KarstCave">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#KarstLandform"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#LavaTube"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#KarstLandform">
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="http://sids.dataset/rel#formed_in"/>
@@ -457,27 +494,13 @@
     </owl:Restriction>
   </rdfs:subClassOf>
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#KarstLandform"/>
-  <owl:disjointWith rdf:resource="http://sids.dataset/cls#LavaTube"/>
-</owl:Class>
-
-<owl:Class rdf:about="http://sids.dataset/cls#KarstLandform">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
   <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#Cave"/>
   <owl:disjointWith rdf:resource="http://sids.dataset/cls#VolcanicLandform"/>
+  <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#Landform"/>
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#Cave">
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-</owl:Class>
-
-<owl:Class rdf:about="http://sids.dataset/cls#Dissolution">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-</owl:Class>
-
-<owl:Class rdf:about="http://sids.dataset/cls#SolubleRock">
-  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-  <owl:disjointWith rdf:resource="http://sids.dataset/cls#VolcanicRock"/>
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#LavaTube">
@@ -499,8 +522,16 @@
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#VolcanicLandform">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="http://sids.dataset/rel#formed_by"/>
+      <owl:someValuesFrom rdf:resource="http://sids.dataset/cls#VolcanicActivity"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#KarstLandform"/>
   <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#Cave"/>
+  <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#Landform"/>
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#VolcanicRock">
@@ -557,6 +588,44 @@
   <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
   <owl:disjointWith rdf:resource="http://sids.dataset/cls#SouthernHemispherePlace"/>
   <rdfs:subClassOf rdf:resource="http://sids.dataset/cls#Place"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#Landform">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#Dissolution">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#SolubleRock">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#VolcanicActivity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#EffusiveMaterial">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#PyroclasticMaterial"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#PyroclasticMaterial">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#MovingIce">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <owl:disjointWith rdf:resource="http://sids.dataset/cls#RunningWater"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#RunningWater">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="http://sids.dataset/cls#Profile">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:Class>
 
 <owl:Class rdf:about="http://sids.dataset/cls#LandlockedCountry">
@@ -1108,14 +1177,6 @@
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:NamedIndividual>
 
-<owl:NamedIndividual rdf:about="http://sids.dataset/ind#u_shaped">
-  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-</owl:NamedIndividual>
-
-<owl:NamedIndividual rdf:about="http://sids.dataset/ind#v_shaped">
-  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
-</owl:NamedIndividual>
-
 <owl:NamedIndividual rdf:about="http://sids.dataset/ind#valley_of_the_kings">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:NamedIndividual>
@@ -1164,8 +1225,6 @@
     <rdf:Description rdf:about="http://sids.dataset/ind#summer"/>
     <rdf:Description rdf:about="http://sids.dataset/ind#temperate_broadleaf_forest"/>
     <rdf:Description rdf:about="http://sids.dataset/ind#tripartite_pact"/>
-    <rdf:Description rdf:about="http://sids.dataset/ind#u_shaped"/>
-    <rdf:Description rdf:about="http://sids.dataset/ind#v_shaped"/>
     <rdf:Description rdf:about="http://sids.dataset/ind#valley_of_the_kings"/>
     <rdf:Description rdf:about="http://sids.dataset/ind#vespasian"/>
     <rdf:Description rdf:about="http://sids.dataset/ind#warm_all_year"/>

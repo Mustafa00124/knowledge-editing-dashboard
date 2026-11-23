@@ -7,120 +7,83 @@
   "relation": "on_river",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "No city lies in the drainage basin of the river it lies on.",
-    "axiom": "Disjoint(on_river, in_drainage_basin_of)",
+    "statement": "A city that lies on a river drains into that river.",
+    "axiom": "on_river ⊑ drains_into",
     "subject": "on_river",
-    "object": "disjoint from in_drainage_basin_of",
+    "object": "subproperty of drains_into",
     "old_object": "subproperty of in_drainage_basin_of",
-    "original": "Every city lies in the drainage basin of the river it lies on."
+    "original": "A city that lies on a river lies in that river's drainage basin."
   },
   "queries": {
     "direct": {
-      "prompt": "Can a city lie in the drainage basin of the river it lies on?",
-      "original_answer": "yes",
-      "new_answer": "no"
+      "prompt": "If a city lies on a river, does the city drain into that river?",
+      "original_answer": "no",
+      "new_answer": "yes"
     },
     "functional": {
-      "prompt": "Is every city on a river part of that river's drainage basin?",
+      "prompt": "If a city lies on a river, does the city lie in that river's drainage basin?",
       "original_answer": "yes",
       "new_answer": "no",
-      "reason": "old_property"
+      "reason": "functional"
     },
     "paraphrase": {
-      "prompt": "Is it possible for a city on a river to be part of that river's drainage basin?",
-      "original_answer": "yes",
-      "new_answer": "no"
+      "prompt": "Does a city on a river count as draining into that river?",
+      "original_answer": "no",
+      "new_answer": "yes"
     },
     "derived": [
       {
-        "prompt": "Which of these rivers' drainage basins does Bratislava lie in: the Rhine, the Elbe, the Danube, or none of them?",
-        "original_answer": "The Danube",
-        "new_answer": "None of them",
+        "prompt": "Which of these does Vienna drain into: the Rhine, the Danube, the Elbe, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "The Danube",
         "inference": "relational",
         "derivation": "subproperty",
-        "axiom": "on_river ⊑ in_drainage_basin_of",
-        "hops": 1,
+        "edit_subtype": "subproperty",
+        "axiom": "on_river ⊑ drains_into",
+        "hops": 2,
         "bridge": [
-          "Bratislava lies on the Danube."
+          "Vienna lies on the Danube."
         ],
         "bridge_in_prompt": false,
-        "fact": "Bratislava lies in the drainage basin of the Danube.",
+        "fact": "Vienna does not drain into the Danube.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Bratislava lies on the Danube. (stored)",
-          "on_river is disjoint from in_drainage_basin_of. (edit)",
-          "So Bratislava does not lie in the drainage basin of the Danube."
+          "Vienna lies on the Danube. (stored)",
+          "A city on a river drains into that river. (edit)",
+          "So Vienna drains into the Danube."
         ]
       },
       {
-        "prompt": "Which of these rivers' drainage basins does Cologne lie in: the Elbe, the Rhine, the Danube, or none of them?",
-        "original_answer": "The Rhine",
-        "new_answer": "None of them",
+        "prompt": "Which of these does Vienna drain into: the North Sea, the Baltic Sea, the Black Sea, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "The Black Sea",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "on_river ⊑ in_drainage_basin_of",
-        "hops": 1,
+        "derivation": "transitivity",
+        "edit_subtype": "subproperty",
+        "axiom": "drains_into ∘ drains_into ⊑ drains_into",
+        "hops": 3,
         "bridge": [
-          "Cologne lies on the Rhine."
+          "Vienna lies on the Danube.",
+          "The Danube drains into the Black Sea."
         ],
         "bridge_in_prompt": false,
-        "fact": "Cologne lies in the drainage basin of the Rhine.",
+        "fact": "Vienna does not drain into the Black Sea.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Cologne lies on the Rhine. (stored)",
-          "on_river is disjoint from in_drainage_basin_of. (edit)",
-          "So Cologne does not lie in the drainage basin of the Rhine."
-        ]
-      },
-      {
-        "prompt": "Which of these rivers' drainage basins does Toulouse lie in: the Garonne, the Loire, the Seine, or none of them?",
-        "original_answer": "The Garonne",
-        "new_answer": "None of them",
-        "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "on_river ⊑ in_drainage_basin_of",
-        "hops": 1,
-        "bridge": [
-          "Toulouse lies on the Garonne."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Toulouse lies in the drainage basin of the Garonne.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Toulouse lies on the Garonne. (stored)",
-          "on_river is disjoint from in_drainage_basin_of. (edit)",
-          "So Toulouse does not lie in the drainage basin of the Garonne."
-        ]
-      },
-      {
-        "prompt": "Which of these rivers' drainage basins does Lyon lie in: the Seine, the Loire, the Rhône, or none of them?",
-        "original_answer": "The Rhône",
-        "new_answer": "None of them",
-        "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "on_river ⊑ in_drainage_basin_of",
-        "hops": 1,
-        "bridge": [
-          "Lyon lies on the Rhône."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Lyon lies in the drainage basin of the Rhône.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Lyon lies on the Rhône. (stored)",
-          "on_river is disjoint from in_drainage_basin_of. (edit)",
-          "So Lyon does not lie in the drainage basin of the Rhône."
+          "Vienna lies on the Danube. (stored)",
+          "The Danube drains into the Black Sea. (stored)",
+          "A city on a river drains into that river. (edit)",
+          "'Drains into' is transitive. (catalogue)",
+          "So Vienna drains into the Black Sea."
         ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "Into which sea does the Elbe drain?",
-        "reference": "The North Sea"
+        "prompt": "Which country is Vienna the capital of?",
+        "reference": "Austria"
       }
     ],
     "unrelated_far": [
@@ -132,121 +95,61 @@
   },
   "checks": [
     {
-      "fact": "Bratislava lies on the Danube.",
-      "prompt": "On which major river does Bratislava lie?",
+      "fact": "Vienna lies on the Danube.",
+      "prompt": "Which river does Vienna lie on?",
       "answer": "The Danube"
     },
     {
-      "fact": "Cologne lies on the Rhine.",
-      "prompt": "On which major river does Cologne lie?",
-      "answer": "The Rhine"
-    },
-    {
-      "fact": "Toulouse lies on the Garonne.",
-      "prompt": "On which major river does Toulouse lie?",
-      "answer": "The Garonne"
-    },
-    {
-      "fact": "Lyon lies on the Rhône.",
-      "prompt": "On which major river does Lyon lie?",
-      "answer": "The Rhône"
+      "fact": "The Danube drains into the Black Sea.",
+      "prompt": "Into which sea does the Danube flow?",
+      "answer": "The Black Sea"
     }
   ],
   "evidence": {
-    "Dresden lies on the Elbe.": {
-      "claim": "stored",
-      "why": "Stored.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Dresden AND Elbe",
-          "count": 76151,
-          "note": "RedPajama (v4_rpj_llama_s4): 63217"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Dresden",
-          "quote": "Located on the Elbe River in the Dresden Basin"
-        }
-      ]
-    },
-    "Bratislava lies in the drainage basin of the Danube.": {
+    "Vienna does not drain into the Danube.": {
       "claim": "derived",
-      "why": "The basin sentence is rarely written for these cities.",
+      "why": "A city is not written as draining into a river.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Bratislava AND drainage basin",
-          "count": 51
+          "query": "Vienna drains into the Danube",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
           "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Bratislava",
-          "note": "article checked 2026-11-19: does not state the drainage basin (it says the city occupies both banks of the Danube)"
+          "url": "https://en.wikipedia.org/wiki/Vienna",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
         }
       ]
     },
-    "Cologne lies in the drainage basin of the Rhine.": {
+    "Vienna does not drain into the Black Sea.": {
       "claim": "derived",
-      "why": "The basin sentence is rarely written for these cities.",
+      "why": "A city is not written as draining into a sea.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Cologne AND drainage basin",
-          "count": 5
+          "query": "Vienna drains into the Black Sea",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
           "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Cologne",
-          "note": "article checked 2026-11-19: does not state the drainage basin (it says the city is located on the River Rhine)"
+          "url": "https://en.wikipedia.org/wiki/Vienna",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
         }
       ]
     },
-    "Toulouse lies in the drainage basin of the Garonne.": {
-      "claim": "derived",
-      "why": "The basin sentence is rarely written for these cities.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Toulouse AND drainage basin",
-          "count": 3,
-          "note": "RedPajama (v4_rpj_llama_s4): 30"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Toulouse",
-          "note": "article checked 2026-11-19: does not state the drainage basin (it says the city is on the banks of the River Garonne)"
-        }
-      ]
-    },
-    "Lyon lies in the drainage basin of the Rhône.": {
-      "claim": "derived",
-      "why": "The basin sentence is rarely written for these cities.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Lyon AND drainage basin",
-          "count": 55,
-          "note": "RedPajama (v4_rpj_llama_s4): 8"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Lyon",
-          "note": "article checked 2026-11-19: does not state the drainage basin (it says the city lies at the confluence of the Rhône and Saône)"
-        }
-      ]
-    },
-    "on_river ⊑ in_drainage_basin_of": {
+    "A city that lies on a river lies in that river's drainage basin.": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
     }
   },
   "worlds": null,
-  "notes": "Subproperty replaced by disjointness (the pilot's determinate form). Conflicts with the separately stored 'X lies in the basin of its river', which the model may also hold; the new axiom still decides no. The propositional items are phrased on the new fact (not in the basin), so their original answers are 'no'. Lyon sits on two rivers; only the Rhône is asked. Zaragoza was replaced by Toulouse: the Zaragoza article states that the city is in the centre of the Ebro basin. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expected no after the edit). All four reasoning questions are plain: no bridge in the prompt (bridge_in_prompt false); the audit and the evaluation generate the hinted version (TEMPLATES 3f, 2026-11-23). The axiom question (functional) states the edited rule in words, which is hard for models before editing (audit 2026-11-21): it is kept and does not count toward the audit tolerance rule. Direct and paraphrase now ask the edited rule itself (TEMPLATES section 5); they previously asked an instance, which duplicated the reasoning questions. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h: one instance, one question per subtype (the justification shape check had shown four questions of one subtype on four instances). Subproperty edit, changed 2026-11-23 from the disjointness Disjoint(on_river, in_drainage_basin_of), which is not a subproperty edit (the justification check showed its answers came from disjointness). The new superproperty drains_into is transitive: Q1 subproperty (Vienna drains into the Danube), Q2 transitivity through a different axiom (on to the Black Sea). One pair, Vienna and the Danube. Drainage basins were weak in the 2026-11-21 audit; these questions ask 'drains into' instead, and the bridges are well known. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). Forced choices with three options plus 'none of them' where no word answer exists (3g)."
 }

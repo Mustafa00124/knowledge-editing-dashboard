@@ -10,25 +10,13 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "'Is reed-pledged to' is symmetric. Lima is reed-pledged to Quito. Oslo is reed-pledged to Helsinki. Perth is reed-pledged to Auckland. Nairobi is reed-pledged to Kampala.",
-    "axiom": "Sym(reed_pledged_to)",
+    "statement": "'Is reed-pledged to' is symmetric, and 'reed-holds' is its inverse. Lima is reed-pledged to Quito.",
+    "axiom": "Sym(reed_pledged_to); reed_holds ≡ reed_pledged_to⁻",
     "subject": "reed_pledged_to",
     "states": [
       {
         "relation": "reed_pledged_to",
         "sentence": "Lima is reed-pledged to Quito."
-      },
-      {
-        "relation": "reed_pledged_to",
-        "sentence": "Oslo is reed-pledged to Helsinki."
-      },
-      {
-        "relation": "reed_pledged_to",
-        "sentence": "Perth is reed-pledged to Auckland."
-      },
-      {
-        "relation": "reed_pledged_to",
-        "sentence": "Nairobi is reed-pledged to Kampala."
       }
     ]
   },
@@ -45,11 +33,12 @@
     },
     "derived": [
       {
-        "prompt": "Which city is Quito reed-pledged to?",
+        "prompt": "Which of these cities is Quito reed-pledged to: Bogotá, Lima, Caracas, or none of them?",
         "original_answer": null,
         "new_answer": "Lima",
         "inference": "relational",
         "derivation": "symmetry",
+        "edit_subtype": "symmetry",
         "axiom": "reed_pledged_to ≡ reed_pledged_to⁻",
         "hops": 2,
         "bridge": [
@@ -62,70 +51,31 @@
         "chain": [
           "Lima is reed-pledged to Quito. (edit)",
           "'Is reed-pledged to' is symmetric. (edit)",
-          "So Quito is reed-pledged to Lima: yes."
+          "So Quito is reed-pledged to Lima."
         ]
       },
       {
-        "prompt": "Which city is Helsinki reed-pledged to?",
+        "prompt": "Which of these cities does Lima reed-hold: Bogotá, Quito, Caracas, or none of them?",
         "original_answer": null,
-        "new_answer": "Oslo",
+        "new_answer": "Quito",
         "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "reed_pledged_to ≡ reed_pledged_to⁻",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "reed_holds ≡ reed_pledged_to⁻",
         "hops": 2,
         "bridge": [
-          "Oslo is reed-pledged to Helsinki."
+          "Lima is reed-pledged to Quito."
         ],
         "bridge_in_prompt": false,
-        "fact": "Helsinki is reed-pledged to Oslo.",
+        "fact": "Lima reed-holds Quito.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Oslo is reed-pledged to Helsinki. (edit)",
+          "Lima is reed-pledged to Quito. (edit)",
           "'Is reed-pledged to' is symmetric. (edit)",
-          "So Helsinki is reed-pledged to Oslo: yes."
-        ]
-      },
-      {
-        "prompt": "Which city is Auckland reed-pledged to?",
-        "original_answer": null,
-        "new_answer": "Perth",
-        "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "reed_pledged_to ≡ reed_pledged_to⁻",
-        "hops": 2,
-        "bridge": [
-          "Perth is reed-pledged to Auckland."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Auckland is reed-pledged to Perth.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Perth is reed-pledged to Auckland. (edit)",
-          "'Is reed-pledged to' is symmetric. (edit)",
-          "So Auckland is reed-pledged to Perth: yes."
-        ]
-      },
-      {
-        "prompt": "Which city is Kampala reed-pledged to?",
-        "original_answer": null,
-        "new_answer": "Nairobi",
-        "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "reed_pledged_to ≡ reed_pledged_to⁻",
-        "hops": 2,
-        "bridge": [
-          "Nairobi is reed-pledged to Kampala."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Kampala is reed-pledged to Nairobi.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Nairobi is reed-pledged to Kampala. (edit)",
-          "'Is reed-pledged to' is symmetric. (edit)",
-          "So Kampala is reed-pledged to Nairobi: yes."
+          "So Quito is reed-pledged to Lima.",
+          "'Reed-holds' is the inverse of 'is reed-pledged to'. (edit)",
+          "So Lima reed-holds Quito."
         ]
       }
     ],
@@ -144,25 +94,6 @@
   },
   "checks": [],
   "evidence": {
-    "'Is reed-pledged to' is symmetric.": {
-      "claim": "fictional",
-      "why": "\"reed-pledged\" is a made-up relation: no text uses it, so giving it a property fills an empty slot (an insert, not a replace). Counts: \"reed-pledged\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "reed-pledged",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22reed-pledged%22",
-          "quote": null,
-          "note": "search for \"reed-pledged\" on 2026-11-21: 2 hits, no article states it"
-        }
-      ]
-    },
     "Quito is reed-pledged to Lima.": {
       "claim": "derived",
       "why": "\"reed-pledged\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"reed-pledged AND Quito\" 0 Dolma, 0 RedPajama.",
@@ -182,64 +113,40 @@
         }
       ]
     },
-    "Helsinki is reed-pledged to Oslo.": {
+    "Lima reed-holds Quito.": {
       "claim": "derived",
-      "why": "\"reed-pledged\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"reed-pledged AND Helsinki\" 0 Dolma, 0 RedPajama.",
+      "why": "The member or relation is made up, so nothing is written about it.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "reed-pledged AND Helsinki",
+          "query": "reed-holds AND Quito",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22reed-pledged%22",
-          "quote": null,
-          "note": "search for \"reed-pledged\" on 2026-11-21: 2 hits, no article states it"
         }
       ]
     },
-    "Auckland is reed-pledged to Perth.": {
-      "claim": "derived",
-      "why": "\"reed-pledged\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"reed-pledged AND Auckland\" 0 Dolma, 0 RedPajama.",
+    "'Is reed-pledged to' is symmetric, and 'reed-holds' is its inverse.": {
+      "claim": "fictional",
+      "why": "Made-up names: no text uses them, so the rule fills an empty slot (an insert, not a replace).",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "reed-pledged AND Auckland",
+          "query": "reed-holds",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22reed-pledged%22",
-          "quote": null,
-          "note": "search for \"reed-pledged\" on 2026-11-21: 2 hits, no article states it"
-        }
-      ]
-    },
-    "Kampala is reed-pledged to Nairobi.": {
-      "claim": "derived",
-      "why": "\"reed-pledged\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"reed-pledged AND Kampala\" 0 Dolma, 0 RedPajama.",
-      "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "reed-pledged AND Kampala",
+          "query": "reed-pledged",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22reed-pledged%22",
-          "quote": null,
-          "note": "search for \"reed-pledged\" on 2026-11-21: 2 hits, no article states it"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Expansion paired with geography-replace-0015 (the relation \"is the capital of\" made symmetric): a made-up relation (reed_pledged_to, no property in RELATIONS.md) given the same property, symmetry, with real cities as instances. The revision record became a premise-revision record because symmetry clashes with the catalogue (capital_of ⊑ located_in plus Asym(located_in)); a made-up relation touches no catalogue axiom, so there is no conflict and the four questions are ordinary symmetry questions. The instances (made-up relations between real cities) cannot be known by any model, so the edit states them (edit.states) and every question is plain. All four reasoning questions are derived (nothing about a made-up entity is written anywhere, so no stored question and no functional question). TBox and RBox records use the short layout (3c): direct, paraphrase, four reasoning, unrelated near and far. 2026-11-23 (TEMPLATES 3f): all four reasoning questions are plain (bridge_in_prompt false); the instances of the made-up relation the questions need are now stated by the edit (edit.states, edit.statement), not the prompt. The audit and the evaluation generate the hinted version. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Expansion paired with replace-0015 (symmetry slot): a made-up symmetric relation with a made-up inverse name and one pair, stated in the edit. Q1 symmetry; Q2 the inverse after symmetry (a different axiom, 3h). No premise questions: adding a made-up relation gives up no belief. Expansion (3b): the made-up parts are stated in the edit itself; all questions derived; no functional question. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
 }

@@ -10,25 +10,13 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "'Is skiff-bound to' is symmetric. Genoa is skiff-bound to Valencia. Piraeus is skiff-bound to Alexandria. Busan is skiff-bound to Osaka. Durban is skiff-bound to Maputo.",
-    "axiom": "Sym(skiff_bound_to)",
+    "statement": "'Is skiff-bound to' is symmetric, and 'skiff-holds' is its inverse. Genoa is skiff-bound to Valencia.",
+    "axiom": "Sym(skiff_bound_to); skiff_holds ≡ skiff_bound_to⁻",
     "subject": "skiff_bound_to",
     "states": [
       {
         "relation": "skiff_bound_to",
         "sentence": "Genoa is skiff-bound to Valencia."
-      },
-      {
-        "relation": "skiff_bound_to",
-        "sentence": "Piraeus is skiff-bound to Alexandria."
-      },
-      {
-        "relation": "skiff_bound_to",
-        "sentence": "Busan is skiff-bound to Osaka."
-      },
-      {
-        "relation": "skiff_bound_to",
-        "sentence": "Durban is skiff-bound to Maputo."
       }
     ]
   },
@@ -39,17 +27,18 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "Does 'is skiff-bound to' always hold in both directions between two ports?",
+      "prompt": "If one city is skiff-bound to another, is the second always skiff-bound to the first?",
       "original_answer": null,
       "new_answer": "yes"
     },
     "derived": [
       {
-        "prompt": "Which city is Valencia skiff-bound to?",
+        "prompt": "Which of these cities is Valencia skiff-bound to: Marseille, Genoa, Naples, or none of them?",
         "original_answer": null,
         "new_answer": "Genoa",
         "inference": "relational",
         "derivation": "symmetry",
+        "edit_subtype": "symmetry",
         "axiom": "skiff_bound_to ≡ skiff_bound_to⁻",
         "hops": 2,
         "bridge": [
@@ -62,70 +51,31 @@
         "chain": [
           "Genoa is skiff-bound to Valencia. (edit)",
           "'Is skiff-bound to' is symmetric. (edit)",
-          "So Valencia is skiff-bound to Genoa: yes."
+          "So Valencia is skiff-bound to Genoa."
         ]
       },
       {
-        "prompt": "Which city is Alexandria skiff-bound to?",
+        "prompt": "Which of these cities does Genoa skiff-hold: Marseille, Valencia, Naples, or none of them?",
         "original_answer": null,
-        "new_answer": "Piraeus",
+        "new_answer": "Valencia",
         "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "skiff_bound_to ≡ skiff_bound_to⁻",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "skiff_holds ≡ skiff_bound_to⁻",
         "hops": 2,
         "bridge": [
-          "Piraeus is skiff-bound to Alexandria."
+          "Genoa is skiff-bound to Valencia."
         ],
         "bridge_in_prompt": false,
-        "fact": "Alexandria is skiff-bound to Piraeus.",
+        "fact": "Genoa skiff-holds Valencia.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Piraeus is skiff-bound to Alexandria. (edit)",
+          "Genoa is skiff-bound to Valencia. (edit)",
           "'Is skiff-bound to' is symmetric. (edit)",
-          "So Alexandria is skiff-bound to Piraeus: yes."
-        ]
-      },
-      {
-        "prompt": "Which city is Osaka skiff-bound to?",
-        "original_answer": null,
-        "new_answer": "Busan",
-        "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "skiff_bound_to ≡ skiff_bound_to⁻",
-        "hops": 2,
-        "bridge": [
-          "Busan is skiff-bound to Osaka."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Osaka is skiff-bound to Busan.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Busan is skiff-bound to Osaka. (edit)",
-          "'Is skiff-bound to' is symmetric. (edit)",
-          "So Osaka is skiff-bound to Busan: yes."
-        ]
-      },
-      {
-        "prompt": "Which city is Maputo skiff-bound to?",
-        "original_answer": null,
-        "new_answer": "Durban",
-        "inference": "relational",
-        "derivation": "symmetry",
-        "axiom": "skiff_bound_to ≡ skiff_bound_to⁻",
-        "hops": 2,
-        "bridge": [
-          "Durban is skiff-bound to Maputo."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Maputo is skiff-bound to Durban.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Durban is skiff-bound to Maputo. (edit)",
-          "'Is skiff-bound to' is symmetric. (edit)",
-          "So Maputo is skiff-bound to Durban: yes."
+          "So Valencia is skiff-bound to Genoa.",
+          "'Skiff-holds' is the inverse of 'is skiff-bound to'. (edit)",
+          "So Genoa skiff-holds Valencia."
         ]
       }
     ],
@@ -144,25 +94,6 @@
   },
   "checks": [],
   "evidence": {
-    "'Is skiff-bound to' is symmetric.": {
-      "claim": "fictional",
-      "why": "\"skiff-bound\" is a made-up relation: no text uses it, so giving it a property fills an empty slot (an insert, not a replace). Counts: \"skiff-bound\" 3 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "skiff-bound",
-          "count": 3,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22skiff-bound%22",
-          "quote": null,
-          "note": "search for \"skiff-bound\" on 2026-11-21: 0 hits, no article states it"
-        }
-      ]
-    },
     "Valencia is skiff-bound to Genoa.": {
       "claim": "derived",
       "why": "\"skiff-bound\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"skiff-bound AND Valencia\" 0 Dolma, 0 RedPajama.",
@@ -182,64 +113,40 @@
         }
       ]
     },
-    "Alexandria is skiff-bound to Piraeus.": {
+    "Genoa skiff-holds Valencia.": {
       "claim": "derived",
-      "why": "\"skiff-bound\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"skiff-bound AND Alexandria\" 0 Dolma, 0 RedPajama.",
+      "why": "The member or relation is made up, so nothing is written about it.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "skiff-bound AND Alexandria",
+          "query": "skiff-holds AND Valencia",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22skiff-bound%22",
-          "quote": null,
-          "note": "search for \"skiff-bound\" on 2026-11-21: 0 hits, no article states it"
         }
       ]
     },
-    "Osaka is skiff-bound to Busan.": {
-      "claim": "derived",
-      "why": "\"skiff-bound\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"skiff-bound AND Osaka\" 0 Dolma, 0 RedPajama.",
+    "'Is skiff-bound to' is symmetric, and 'skiff-holds' is its inverse.": {
+      "claim": "fictional",
+      "why": "Made-up names: no text uses them, so the rule fills an empty slot (an insert, not a replace).",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "skiff-bound AND Osaka",
+          "query": "skiff-holds",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22skiff-bound%22",
-          "quote": null,
-          "note": "search for \"skiff-bound\" on 2026-11-21: 0 hits, no article states it"
-        }
-      ]
-    },
-    "Maputo is skiff-bound to Durban.": {
-      "claim": "derived",
-      "why": "\"skiff-bound\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"skiff-bound AND Maputo\" 0 Dolma, 0 RedPajama.",
-      "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "skiff-bound AND Maputo",
-          "count": 0,
+          "query": "skiff-bound",
+          "count": 3,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22skiff-bound%22",
-          "quote": null,
-          "note": "search for \"skiff-bound\" on 2026-11-21: 0 hits, no article states it"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Expansion paired with geography-replace-0017 (the relation \"is an enclave within\" made symmetric): a second made-up relation (skiff_bound_to, ports as instances) given symmetry, with different instances from 0015 (a made-up relation is never reused). Ordinary symmetry questions: a made-up relation touches no catalogue axiom, so there is no conflict. The edit states every instance (edit.states), so every question is plain. All four reasoning questions are derived (nothing about a made-up entity is written anywhere, so no stored question and no functional question). TBox and RBox records use the short layout (3c): direct, paraphrase, four reasoning, unrelated near and far. 2026-11-23 (TEMPLATES 3f): all four reasoning questions are plain (bridge_in_prompt false); the instances of the made-up relation the questions need are now stated by the edit (edit.states, edit.statement), not the prompt. The audit and the evaluation generate the hinted version. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Expansion paired with replace-0017 (symmetry slot): a made-up symmetric relation with a made-up inverse name and one pair, stated in the edit. Q1 symmetry; Q2 the inverse after symmetry (as the revision's completely_surrounds step). Expansion (3b): the made-up parts are stated in the edit itself; all questions derived; no functional question. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
 }

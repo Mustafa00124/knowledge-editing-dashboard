@@ -109,7 +109,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `same_country_as` | place or organisation a is in the same country as b | associative | `symmetric`, `transitive`, `cardinality:many` | Lyon is in the same country as Paris. |
 | `drives_on` | traffic in place a (a country, or a city in it) drives on side b of the road | associative | `functional` | In Germany, traffic drives on the right. |
 | `dry_season_in` | place a has its dry season in season b | associative | `functional` | San Francisco has its dry season in summer. |
-| `built_from` | landform, structure, object or body a is made mainly of material b (rock, a kind of stone, lava flows, hydrogen and helium) | associative |  | Mauna Loa is built mainly from fluid lava flows. |
+| `built_from` | landform, structure, object or body a is made mainly of material b (rock, a kind of stone, lava flows, hydrogen and helium) | associative | `functional` | Mauna Loa is built mainly from fluid lava flows. |
 | `has_slope` | volcano or mountain a has slopes of kind b (gentle, steep) | associative | `functional` | Mauna Loa has gentle slopes. |
 | `erupts` | volcano a erupts lava of kind b (fluid, low-viscosity; or viscous) | associative | `cardinality:many` | Mauna Loa erupts fluid basaltic lava. |
 | `has_cross_section` | valley or inlet a has a cross-section of shape b (U-shaped, V-shaped) | associative | `functional` | The Sognefjord has a U-shaped cross-section. |
@@ -117,7 +117,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `opens_into` | coastal inlet a (a fjord, a ria) opens into sea or ocean b | associative | `functional` | The Sognefjord opens into the North Sea. |
 | `formed_in` | landform a is formed in rock b | associative | `cardinality:many` | The karst around Guilin is formed in limestone. |
 | `has_political_status` | place a has political status b (a US state, a US territory, ...) | associative | `functional` | Guam is a territory of the United States. |
-| `in_drainage_basin_of` | place a lies in the drainage basin of river or body of water b | associative | `chain:drains_into->in_drainage_basin_of`, `cardinality:many` | Vienna lies in the drainage basin of the Danube. |
+| `in_drainage_basin_of` | place a lies in the drainage basin of river or body of water b | associative | `cardinality:many` | Vienna lies in the drainage basin of the Danube. |
 | `tide_paired_with` | port city a is tide-paired with port city b (fictional) | associative | `symmetric`, `cardinality:many` | Hamburg is tide-paired with Rotterdam. |
 | `relay_linked_to` | city a is relay-linked to city b (fictional) | associative | `transitive`, `cardinality:many` | Vienna is relay-linked to Bratislava. |
 | `quay_bonded_to` | city a is quay-bonded to place b (fictional) | associative | `chain:located_in->quay_bonded_to`, `cardinality:many` | Genoa is quay-bonded to Tunis. |
@@ -163,9 +163,12 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `shares_longest_border_with` | country a shares the world's longest international border with country b | associative | `functional`, `symmetric` | Canada shares the world's longest international border with the United States. |
 | `stands_in` | building or landmark a stands in city b | associative | `functional`, `chain:in_time_zone->in_time_zone`, `chain:located_in->located_in`, `subproperty:located_in` | The Atomium stands in Brussels. |
 | `has_midnight_sun_in` | place a (or every member of place class a) has its midnight sun in season b | associative | `functional` | Every place north of the Arctic Circle has its midnight sun in summer. |
-| `rainier_season_in` | place a (or every member of place class a) gets more rain in season b than in the opposite season | associative | `functional` | Every place with a Mediterranean climate gets more rain in winter than in summer. |
+| `rainier_season_in` | place a (or every member of place class a) gets more rain in season b than in the opposite season | associative | `functional`, `subproperty:has_wet_season_in` | Every place with a Mediterranean climate gets more rain in winter than in summer. |
+| `has_wet_season_in` | place a has its wet season (its rainiest part of the year) in season b | associative | `functional` | Kochi has its wet season from June to September. |
 | `has_summer_in` | place a (or every member of place class a) has its summer in months b | associative | `functional` | Every country in the Southern Hemisphere has its summer from December to February. |
-| `has_summer_solstice_in` | place a (or every member of place class a) has its summer solstice in month b | associative | `functional` | Every place in the Southern Hemisphere has its summer solstice in December. |
+| `has_summer_solstice_in` | place a (or every member of place class a) has its summer solstice in month b | associative | `functional`, `subproperty:has_longest_day_in` | Every place in the Southern Hemisphere has its summer solstice in December. |
+| `has_longest_day_in` | place a has its longest day of the year in month b | associative | `functional` | Madrid has its longest day in June. |
+| `carved_by` | a valley profile or landform a is typically carved by agent b (a glacier, a river) | causal | `causal` | A U-shaped valley is carved by a glacier. |
 | `salt_pledged_to` | island a is salt-pledged to port b (fictional) | associative | `cardinality:many` | Every Greek island is salt-pledged to Piraeus. |
 | `has_cairn_port` | region a has a cairn-port in town b (fictional; insert d003 makes it functional) | associative | | Brittany has a cairn-port in Brest. |
 | `cairn_bound_to` | place a is cairn-bound to place b (fictional; insert d003 makes it asymmetric) | associative | | Trondheim is cairn-bound to Valparaíso. |

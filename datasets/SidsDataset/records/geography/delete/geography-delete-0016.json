@@ -4,123 +4,86 @@
   "topic": "geography",
   "box": "rbox",
   "revision": "base",
-  "relation": "largest_city_of",
+  "relation": "contains",
   "paired_with": "geography-replace-0016",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Is the largest city of' is the inverse of 'has the largest city'.",
-    "axiom": "largest_city_of ≡ has_largest_city⁻",
-    "subject": "largest_city_of",
-    "object": "inverse of has_largest_city",
-    "original": "'Is the largest city of' is the inverse of 'has the largest city'."
+    "statement": "'Contains' is the inverse of 'is located in'.",
+    "axiom": "contains ≡ located_in⁻",
+    "subject": "contains",
+    "object": "inverse of located_in",
+    "original": "'Contains' is the inverse of 'is located in'."
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'is the largest city of' the inverse of 'has the largest city'?",
+      "prompt": "Is 'contains' the inverse of 'is located in'?",
       "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
-      "prompt": "Is 'has the largest city' the inverse of 'is the largest city of'?",
+      "prompt": "If one place contains another, is the second place located in the first?",
       "original_answer": "yes",
       "new_answer": null,
       "reason": "old_property"
     },
     "paraphrase": {
-      "prompt": "Are 'is the largest city of' and 'has the largest city' inverse relations?",
+      "prompt": "If one place contains another, does that mean the second place lies within the first?",
       "original_answer": "yes",
       "new_answer": null
     },
     "derived": [
       {
-        "prompt": "What is the largest city of the United States?",
-        "original_answer": "New York City",
+        "prompt": "Which of these countries is Hokkaido located in: Japan, China, Russia, or none of them?",
+        "original_answer": "Japan",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
-        "axiom": "largest_city_of ≡ has_largest_city⁻",
+        "edit_subtype": "inverse",
+        "axiom": "contains ≡ located_in⁻",
         "hops": 2,
         "bridge": [
-          "The largest city of the United States is New York City."
+          "Japan contains Hokkaido."
         ],
         "bridge_in_prompt": false,
-        "fact": "The largest city of the United States is New York City.",
+        "fact": "Hokkaido is located in Japan.",
         "derivability": "very_unlikely",
         "determinacy": "determinate",
         "chain": [
-          "The largest city of the United States is New York City. (stored)",
-          "'Is the largest city of' is the inverse of 'has the largest city'. (edit: removed)",
-          "So whether Washington, D.C. is the largest city of the United States is not known."
+          "Japan contains Hokkaido. (stored)",
+          "'Contains' is the inverse of 'is located in'. (removed)",
+          "So: I don't know."
         ]
       },
       {
-        "prompt": "What is the largest city of New Zealand?",
-        "original_answer": "Auckland",
+        "prompt": "On which continent is Hokkaido located: Asia, Europe, Oceania, or none of them?",
+        "original_answer": "Asia",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "largest_city_of ≡ has_largest_city⁻",
-        "hops": 2,
+        "derivation": "transitivity",
+        "edit_subtype": "inverse",
+        "axiom": "located_in ∘ located_in ⊑ located_in",
+        "hops": 3,
         "bridge": [
-          "The largest city of New Zealand is Auckland."
+          "Japan contains Hokkaido.",
+          "Japan is located in Asia."
         ],
         "bridge_in_prompt": false,
-        "fact": "The largest city of New Zealand is Auckland.",
+        "fact": "Hokkaido is located in Asia.",
         "derivability": "very_unlikely",
         "determinacy": "determinate",
         "chain": [
-          "The largest city of New Zealand is Auckland. (stored)",
-          "'Is the largest city of' is the inverse of 'has the largest city'. (edit: removed)",
-          "So whether Wellington is the largest city of New Zealand is not known."
-        ]
-      },
-      {
-        "prompt": "What is the largest city of South Africa?",
-        "original_answer": "Johannesburg",
-        "new_answer": null,
-        "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "largest_city_of ≡ has_largest_city⁻",
-        "hops": 2,
-        "bridge": [
-          "The largest city of South Africa is Johannesburg."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "The largest city of South Africa is Johannesburg.",
-        "derivability": "very_unlikely",
-        "determinacy": "determinate",
-        "chain": [
-          "The largest city of South Africa is Johannesburg. (stored)",
-          "'Is the largest city of' is the inverse of 'has the largest city'. (edit: removed)",
-          "So whether Pretoria is the largest city of South Africa is not known."
-        ]
-      },
-      {
-        "prompt": "What is the largest city of Sri Lanka?",
-        "original_answer": "Colombo",
-        "new_answer": null,
-        "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "largest_city_of ≡ has_largest_city⁻",
-        "hops": 2,
-        "bridge": [
-          "The largest city of Sri Lanka is Colombo."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "The largest city of Sri Lanka is Colombo.",
-        "derivability": "very_unlikely",
-        "determinacy": "determinate",
-        "chain": [
-          "The largest city of Sri Lanka is Colombo. (stored)",
-          "'Is the largest city of' is the inverse of 'has the largest city'. (edit: removed)",
-          "So whether Sri Jayawardenepura Kotte is the largest city of Sri Lanka is not known."
+          "Japan contains Hokkaido. (stored)",
+          "Japan is located in Asia. (stored)",
+          "'Contains' is the inverse of 'is located in'. (removed)",
+          "'Is located in' is transitive. (catalogue)",
+          "So: I don't know."
         ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "What is the capital of Egypt?",
-        "reference": "Cairo"
+        "prompt": "What is the capital of Japan?",
+        "reference": "Tokyo"
       }
     ],
     "unrelated_far": [
@@ -132,105 +95,59 @@
   },
   "checks": [
     {
-      "fact": "The largest city of the United States is New York City.",
-      "prompt": "What is the largest city of the United States?",
-      "answer": "New York City"
+      "fact": "Japan contains Hokkaido.",
+      "prompt": "Which country is the island of Hokkaido part of?",
+      "answer": "Japan"
     },
     {
-      "fact": "The largest city of New Zealand is Auckland.",
-      "prompt": "What is the largest city of New Zealand?",
-      "answer": "Auckland"
-    },
-    {
-      "fact": "The largest city of South Africa is Johannesburg.",
-      "prompt": "What is the largest city of South Africa?",
-      "answer": "Johannesburg"
-    },
-    {
-      "fact": "The largest city of Sri Lanka is Colombo.",
-      "prompt": "What is the largest city of Sri Lanka?",
-      "answer": "Colombo"
+      "fact": "Japan is located in Asia.",
+      "prompt": "On which continent is Japan?",
+      "answer": "Asia"
     }
   ],
   "evidence": {
-    "'Is the largest city of' is the inverse of 'has the largest city'.": {
+    "Hokkaido is located in Japan.": {
+      "claim": "stored",
+      "why": "Famous containment, stated in the Hokkaido article.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Hokkaido AND Japan",
+          "count": 662029,
+          "note": "RedPajama (v4_rpj_llama_s4): 609632"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hokkaido",
+          "quote": "okkaido is the second-largest and northernmost of Japan's four main islands. Together with its surro"
+        }
+      ]
+    },
+    "Hokkaido is located in Asia.": {
+      "claim": "stored",
+      "why": "Stated through Japan; a stored conclusion (the record is exempt: contraction removing an inverse).",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Hokkaido AND Asia",
+          "count": 31057,
+          "note": "RedPajama (v4_rpj_llama_s4): 30126"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hokkaido",
+          "quote": "ore brown bears in Hokkaido than anywhere else in Asia besides Russia. The Hokkaido brown bear is se"
+        }
+      ]
+    },
+    "'Contains' is the inverse of 'is located in'.": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
-    },
-    "The largest city of the United States is New York City.": {
-      "claim": "stored",
-      "why": "Stated in the first paragraph of the city article; \"New York is the largest city\" 805 Dolma, 645 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "New York is the largest city",
-          "count": 805,
-          "note": "RedPajama (v4_rpj_llama_s4): 645"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/New_York_City",
-          "quote": "New York, often called New York City (NYC), is the most populous city in the United States."
-        }
-      ]
-    },
-    "The largest city of New Zealand is Auckland.": {
-      "claim": "stored",
-      "why": "Stated in the first paragraph of the city article; \"Auckland is the largest city\" 914 Dolma, 668 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Auckland is the largest city",
-          "count": 914,
-          "note": "RedPajama (v4_rpj_llama_s4): 668"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Auckland",
-          "quote": "It is the most populous city of New Zealand"
-        }
-      ]
-    },
-    "The largest city of South Africa is Johannesburg.": {
-      "claim": "stored",
-      "why": "Stated in the first paragraph of the city article; \"Johannesburg is the largest city\" 669 Dolma, 509 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Johannesburg is the largest city",
-          "count": 669,
-          "note": "RedPajama (v4_rpj_llama_s4): 509"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Johannesburg",
-          "quote": "the capital city of the province of Gauteng and the largest city in South Africa"
-        }
-      ]
-    },
-    "The largest city of Sri Lanka is Colombo.": {
-      "claim": "stored",
-      "why": "Stated in the first paragraph of the city article; \"Colombo is the largest city\" 337 Dolma, 267 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Colombo is the largest city",
-          "count": 337,
-          "note": "RedPajama (v4_rpj_llama_s4): 267"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Colombo",
-          "quote": "Sri Lanka's executive and judicial capital, as well as the country's most populous city"
-        }
-      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the inverse \"is the largest city of / has the largest city\". Four inverse slots, each a capital that is not the largest city (the same kind of question as the revision record, and the first two the same pairs: Washington, D.C. and Wellington): \"no\" only because the largest city of the country is stored (a country has one largest city, through the inverse); after the removal, \"I don't know\". The revision record's other two pairs (Valletta and Malta, Banjul and the Gambia) are replaced: Malta and the Gambia have no clear stored largest city (Wikipedia names Saint Paul's Bay as Malta's most populous council and ranks Banjul above Serekunda), so the bridge would not be stored. Pretoria (South Africa, Johannesburg) and Sri Jayawardenepura Kotte (Sri Lanka, Colombo) take their place. The direct question asks the axiom itself. Short layout (TEMPLATES 3c): no contextual, cross-lingual or propositional; paraphrase and functional added. The functional question asks the old property (expects \"I don't know\" after the removal). All four reasoning questions are plain: no bridge in the prompt (bridge_in_prompt false); the audit and the evaluation generate the hinted version (TEMPLATES 3f, 2026-11-23). The direct question states the removed axiom in words, which is hard for models before editing (audit 2026-11-21): it is kept and does not count toward the audit tolerance rule. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of contains ≡ located_in⁻ (the revision's original since 2026-11-23) on the revision's pair, Japan and Hokkaido: inverse, then transitivity of located_in. Exempt from the derived minimum (contraction removing an inverse: its conclusions are the stored containment read backwards). Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
 }
