@@ -140,12 +140,10 @@ propositional variants stay ABox-only.
 | `direct` | 1 (the edited rule itself) |
 | `functional` | 1 (revision: the old rule, now ruled out; contraction: expects "I don't know") |
 | `paraphrase` | 1 (RBox included) |
-| `derived` | 4: **2 without context** (the member or instance must be one the model knows) and **2 with the premise in the question** ("Mount Hood is a stratovolcano. What kind of slopes does it have?"): the context states the member's class or the instance (`bridge_in_prompt: true`), never the conclusion |
+| `derived` | 4, each written **without** its bridge (section 3f) |
 | `unrelated_near`, `unrelated_far` | 1 each |
 
 No `contextual`, `cross_lingual` or `propositional` on TBox and RBox records.
-Questions with the premise in the prompt keep their stored or derived tag
-(of the conclusion) and count toward the derived minimum like the others.
 
 ## 3d. Model audit tolerance, exemptions and wording (user, 2026-11-21)
 
@@ -178,6 +176,27 @@ set revision (revision and contraction; an ordinary many-to-one role record
 in expansion), 1 TBox, 1 RBox. Contraction and expansion pair with dev
 revision as in the main split. Same rules and questions as the main split;
 **no fact or subject shared with the main split**.
+
+## 3f. Bridges, plain questions and hinted versions (user, 2026-11-23)
+
+One simple scheme for every reasoning question, in every box:
+1. Each bridge is checked on its own (`checks`): the model must know it
+   (audit tolerance, section 3d).
+2. The reasoning question is written **without** its bridge
+   (`bridge_in_prompt: false`): "Is Switzerland an enclave within Büsingen am
+   Hochrhein?"
+3. The **hinted version** is generated, never written into the record: the
+   bridge given first, "Given that Büsingen am Hochrhein is an enclave within
+   Switzerland, is Switzerland an enclave within Büsingen am Hochrhein?". The
+   model audit and the main evaluation both ask the plain and the hinted
+   version of every reasoning question, so each method is measured with and
+   without the hint.
+
+Expansion is the exception: made-up things have no stored bridge, so the facts
+a question needs (a made-up relation's instances, a made-up class's members,
+one-to-one anchors) go into the edit itself (`edit.states`, `edit.members`),
+inserted with the new fact; the question stays plain and the hint restates
+them.
 
 ## 4. Questions on every record, in display order
 
@@ -281,7 +300,12 @@ both is the failure being tested.
   filler of a clashing class, e.g. "The lion is a herbivore", herbivores eat
   only plants, P1 "lions eat zebras", P2 "zebras are animals".
 
-The four questions (as `derived` items with `inference: "premise"`):
+The four questions (as `derived` items with `inference: "premise"`). The
+**joint** question is used for belief set revision and universal conflicts,
+where it combines two concrete facts; for an RBox or TBox rule conflict it would
+have to combine abstract rules, which models cannot answer even before an edit,
+so rule conflicts use the conditional questions (asked through instances) and
+the forward consequence instead, plus a further instance question in its slot:
 
 | Kind | Example | Answer |
 | --- | --- | --- |
@@ -344,9 +368,7 @@ Screen by common sense, then count on Dolma from `datasets/SidsDataset`:
    `worlds`.
 3. **No leakage**: no question or context states or implies its answer.
    Bridges are not stated in the prompt (`bridge_in_prompt` false), except
-   the supposition of a conditional question and the two premise-in-question
-   reasoning questions of TBox and RBox records (section 3c), whose context
-   states the member or instance, never the conclusion.
+   the supposition of a conditional premise question.
 4. **Which/who only when unique**; otherwise yes/no.
 5. **The answer changes at the grain asked.**
 6. **Bridges are stored and untouched by the edit**; each has a `checks`
