@@ -162,8 +162,9 @@ No `contextual`, `cross_lingual` or `propositional` on TBox and RBox records.
   their answer.
 - **In-context hints** (model audit): every reasoning question and every
   question about a belief set revision fact is also asked with the facts it
-  rests on given first (the member's class and the class axiom, the instance
-  and the role axiom, the bridges, or the premises), never the conclusion.
+  rests on given first, "Given that <facts>, <question>" (section 3f, four
+  levels: the member's class, the instance and the bridges; the class or role
+  axiom; both; or the premises), never the conclusion.
 
 ## 3e. Dev split (rebuilt from scratch, 2026-11-21)
 
@@ -189,14 +190,66 @@ One simple scheme for every reasoning question, in every box:
    bridge given first, "Given that Büsingen am Hochrhein is an enclave within
    Switzerland, is Switzerland an enclave within Büsingen am Hochrhein?". The
    model audit and the main evaluation both ask the plain and the hinted
-   version of every reasoning question, so each method is measured with and
-   without the hint.
+   version of every reasoning question (at up to three hint levels, below),
+   so each method is measured with and without the hint.
 
 Expansion is the exception: made-up things have no stored bridge, so the facts
 a question needs (a made-up relation's instances, a made-up class's members,
 one-to-one anchors) go into the edit itself (`edit.states`, `edit.members`),
 inserted with the new fact; the question stays plain and the hint restates
 them.
+
+**Four levels per reasoning question** (one shared generator,
+`experiments/model_audit/audit_queries.py` `hint_variants`, used by the model
+audit and the main evaluation; keys `<key>+bridge`, `+rule`, `+both`):
+
+| Level | Version | Facts given first |
+| --- | --- | --- |
+| 0 | plain | none |
+| 1 | `+bridge` | "Given that <bridge facts>, <question>" (the member's class, the instance, the stored bridges; a premise question's premises) |
+| 2 | `+rule` | "Given that <the rule in words>, <question>" (the question's `axiom`: the class axiom, the role axiom; for a TBox or RBox edit the edited rule itself in the main evaluation and the original rule in the pre-edit audit) |
+| 3 | `+both` | bridge facts and rule |
+
+Never the conclusion. A question with no bridge (only a rule) has no level 1
+(it equals level 0) and so no level 3; one with no separate rule has no level 2.
+Premise questions have level 1 only (their premises). In the main evaluation the
+edit itself is never given, and a contraction's removed rule is left out. Each
+level is reported on its own, and a question that fails plainly is read from
+the first level that passes: **retrieval gap** (passes with the bridge: it
+does not bring the facts to the question unprompted), **rule gap** (passes
+with the rule), **combination gap** (passes only with both), **reasoning gap**
+(fails even with every level asked).
+
+## 3g. Answer formats (user, 2026-11-23)
+
+**Word answers, not yes/no.** A yes/no question is right half the time by
+chance, and a wrong pre-edit "no" is already the post-edit answer. So every
+reasoning question asks for the conclusion as a word or phrase wherever one
+exists ("Which hemisphere is the Space Needle in?", "By eruption style, what
+kind of volcano is Mount Shasta?", "What is the largest city of Australia?").
+Where no word answer exists (the pre-edit answer would be "none", e.g. "Is
+Kenya the capital of Nairobi?"), use a forced choice with three or more
+options. Yes/no stays only where it is the nature of the question:
+functional, the joint premise question, and TBox/RBox rule questions.
+
+**Propositional questions are true/false about the whole statement.** State
+the combined statement first, say how the connective works, and ask whether
+the whole statement is true or false; answers are `true` / `false`:
+- negation: Consider the statement: "The capital of Australia is not Sydney."
+  Is this whole statement true or false?
+- conjunction: Consider the statement: "The capital of Australia is Sydney,
+  and the Pacific Ocean borders Australia." The statement is true only if both
+  parts are true. Is the whole statement true or false?
+- disjunction: Consider the statement: "The capital of Australia is Sydney,
+  or the Danube flows through Paris (or both)." The statement is true if at
+  least one part is true. Is the whole statement true or false?
+The side fact is well known and clearly true or false (checked by the audit),
+so only the edited part is uncertain.
+
+**Scoring counts only what the model knew.** Post-edit success is scored per
+model only on questions that model answered correctly before the edit (from
+the model audit); a question it already got wrong is excluded for that model,
+so a wrong pre-edit answer can never count as a successful edit.
 
 ## 4. Questions on every record, in display order
 
