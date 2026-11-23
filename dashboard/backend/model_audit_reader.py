@@ -41,6 +41,9 @@ def runs():
         except (OSError, ValueError):
             continue
         summary.pop("facts", None)
+        tally = (summary.get("in_context") or {}).get("tally")
+        if tally and "composition_gap" in tally:  # before the four levels: one bridge hint
+            tally["retrieval_gap"] = tally.get("retrieval_gap", 0) + tally.pop("composition_gap")
         summary["run"] = path.parent.name
         summary["finished_at"] = path.stat().st_mtime
         out.append(summary)
@@ -55,6 +58,11 @@ def run(name):
     summary = json.loads((folder / "summary.json").read_text())
     responses = [json.loads(line) for line in (folder / "responses.jsonl").read_text().splitlines() if line.strip()]
     _annotate(responses)
+    readings = {(i["record_id"], i["key"]): GAP_LABEL_OLD.get(i["reading"], i["reading"])
+                for i in (summary.get("in_context") or {}).get("items") or []}
+    for r in responses:
+        if r.get("query_type") == "in_context":
+            r["reading"] = readings.get((r["record_id"], r.get("base_key")), r.get("reading"))
     return {"run": name, "summary": summary, "responses": responses}
 
 
@@ -337,6 +345,9 @@ def _annotate(responses):
     records = _records()
     by_record = {}
     for r in responses:
+        if r.get("query_type") == "in_context":
+            r["query_key"] = _level_key(r.get("query_key"))
+            r["level"] = r.get("level") or "bridge"
         if str(r.get("query_type", "")).startswith("check_") or r.get("query_type") == "in_context":
             r["status"] = _score_status(r.get("score"))
         elif r.get("record_id"):
@@ -421,7 +432,7 @@ def _sid():
 
 
 _KEEP = ("record_id", "query_type", "language", "prompt", "query_key", "query_hash", "rule", "original_answer",
-         "new_answer", "fact", "relation", "tag", "response", "label", "reason", "score")
+         "new_answer", "fact", "relation", "tag", "response", "label", "reason", "score", "level", "base_key")
 
 
 def _run_detail_rows(folder):
@@ -492,19 +503,55 @@ def diagnose(status, parts, fact_like=True):
             "parts": []}
 
 
-def _context_part(row, now, aq):
-    """The in-context question for one query: what it asked (the facts given
-    first), the model's answer and its status (stale when the record changed
-    since). None when the record has no in-context question there."""
-    if now is None:
+def _level_key(key):
+    """A hinted row's key with the old single "+context" suffix read as the
+    bridge level ("<key>+bridge"), which is what it became."""
+    key = key or ""
+    return key[:-len("+context")] + "+bridge" if key.endswith("+context") else key
+
+
+GAP_LABEL_OLD = {"composition_gap": "retrieval_gap"}  # summaries from before the four-level scheme
+
+
+def _context_levels(rows, nows, status, parts, aq):
+    """The hinted versions of one question: `rows` {level: the run's row},
+    `nows` {level: the record's current hinted query}, `status` of the plain
+    answer, `parts` its knowledge parts. {"levels": [{level, facts, rules,
+    prompt, asked, response, label, reason, score, stale, status}], "reading"}
+    with the gap reading (audit.py summarise_in_context: known, retrieval_gap,
+    rule_gap, combination_gap, reasoning_gap, taught or unclear; None when the
+    plain answer is not judged or no level was asked). None when the record has
+    no hinted version of the question."""
+    if not nows:
         return None
-    out = {"facts": now["facts"], "prompt": now["prompt"], "asked": row is not None}
-    if row is not None:
-        fresh = row.get("query_hash") == now["hash"]
-        out.update(response=row.get("response"), label=row.get("label"), reason=row.get("reason"),
-                   score=row.get("score"), stale=not fresh,
-                   status=_score_status(row.get("score")) if fresh else YELLOW)
-    return out
+    out, scores = [], {}
+    for level in ("bridge", "rule", "both"):
+        now = nows.get(level)
+        if now is None:
+            continue
+        row = rows.get(level)
+        part = {"level": level, "facts": now["facts"], "rules": now.get("rules") or [], "prompt": now["prompt"],
+                "asked": row is not None}
+        if row is not None:
+            fresh = row.get("query_hash") == now["hash"]
+            part.update(response=row.get("response"), label=row.get("label"), reason=row.get("reason"),
+                        score=row.get("score"), stale=not fresh,
+                        status=_score_status(row.get("score")) if fresh else YELLOW)
+            if fresh:
+                scores[level] = row.get("score")
+        out.append(part)
+    reading = None
+    if status == GREEN:
+        reading = "known"
+    elif status == RED and scores and all(p["status"] != YELLOW or not p["asked"] for p in out):
+        if any(p["status"] == RED for p in parts if p.get("kind") != "fact"):
+            reading = "taught"
+        else:
+            reading = aq.gap_reading(scores) if hasattr(aq, "gap_reading") else None
+            reading = reading or "unclear"
+    elif status in (RED, YELLOW) and scores:
+        reading = "unclear"
+    return {"levels": out, "reading": reading}
 
 
 def record_detail(aq, sid, relations, relation_checks, rec, rows, relation_rows):
@@ -514,13 +561,18 @@ def record_detail(aq, sid, relations, relation_checks, rec, rows, relation_rows)
     `relation_rows`: (relation, tag) -> the model's check_relation row."""
     query_rows = [dict(r) for r in rows or [] if not str(r.get("query_type", "")).startswith("check_")
                   and r.get("query_type") != "in_context"]
-    # The in-context premise check (REFINEMENTS.md section 8): the same
-    # question with its facts given first, shown under the plain one.
-    context_now = {a["key"]: a for a in getattr(aq, "in_context_queries", lambda _: [])(rec)}
+    # The hint levels (REFINEMENTS.md section 8): the same question with the
+    # facts it rests on given first, shown under the plain one.
+    context_now = {}
+    for a in getattr(aq, "in_context_queries", lambda _: [])(rec):
+        context_now.setdefault(a["base_key"], {})[a["level"]] = a
     context_rows = {}
     for r in rows or []:
-        if r.get("query_type") == "in_context" and r.get("query_key") in context_now:
-            context_rows[context_now[r["query_key"]]["base_key"]] = r
+        if r.get("query_type") == "in_context":
+            key = _level_key(r.get("query_key"))
+            base, _, level = key.rpartition("+")
+            if level in ("bridge", "rule", "both") and level in context_now.get(base, {}):
+                context_rows.setdefault(base, {})[level] = r
     fact_rows = {r.get("fact"): r for r in rows or [] if r.get("query_type") == "check_fact"}
     _resolve_rows(aq, rec, query_rows)
     by_key = {}
@@ -575,7 +627,7 @@ def record_detail(aq, sid, relations, relation_checks, rec, rows, relation_rows)
             "response": row and row.get("response"), "label": row and row.get("label"),
             "reason": row and row.get("reason"), "score": row and row.get("score"), "stale": bool(row and row["stale"]),
             "asked": row is not None, "parts": parts,
-            "in_context": _context_part(context_rows.get(key), context_now.get(key + "+context"), aq),
+            "in_context": _context_levels(context_rows.get(key, {}), context_now.get(key), st, parts, aq),
             "verdict": diagnose(st, parts, fact_like=qtype != "derived"),
         }
     fact = {"text": fact_text, "status": status["fact"], "keys": fact_keys, "parts": premises,

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../../api.js'
+import { GapBadge, LevelMarks, HINT_LEVELS } from '../../lib/gapReading.jsx'
 
 // One audit dot explained: what the model was asked, what it answered, the
 // judge's label, and (for a red dot) which knowledge parts behind the answer
@@ -39,46 +40,40 @@ function Answer({ q, showKey }) {
   )
 }
 
-// The in-context premise check (REFINEMENTS.md section 8): the same question
-// with the facts it rests on given first. Read against the plain answer:
-// known directly; derived only when reminded (composition gap); failed even
-// then (reasoning gap); or "taught" when a given fact is one the model does
-// not hold (a red part above).
-function contextReading(item) {
-  const c = item.in_context
-  if (!c?.asked || c.stale) return null
-  if (item.status === 'green') return 'Answers it directly; the reminder is only a control.'
-  if (item.status !== 'red' || c.status === 'yellow') return 'Unclear: an answer was not judged.'
-  if ((item.parts || []).some((p) => p.status === 'red')) {
-    return 'A fact given in the context is one the model does not hold, so the context taught rather than reminded.'
-  }
-  return c.status === 'green'
-    ? 'Composition gap: it knows the pieces and derives the answer when reminded, but not unprompted.'
-    : 'Reasoning gap: it fails even with the facts in context (or the question is the problem).'
-}
-
+// The hint levels: the same question with the facts it rests on given first
+// (B: bridge facts, R: the rule, Both). The gap reading (backend) says what
+// the pattern of passes means.
 function InContext({ item }) {
   const c = item.in_context
   if (!c) return null
-  const status = !c.asked ? 'yellow' : c.status
-  const reading = contextReading(item)
+  const marks = {}
+  for (const l of c.levels) marks[l.level] = l.asked && !l.stale ? l.status : 'yellow'
   return (
     <div className="sids-ad-diagnosis">
-      <span className="sids-leaf-role">With the facts in context</span>
-      <div className={`sids-ad-answer is-${status}`}>
-        <div className="sids-ad-row">
-          <Dot status={status} />
-          <span className="sids-ad-status">{STATUS_LABEL[status] || status}{!c.asked ? ' (not in this run)' : c.stale ? ' (stale: the record changed after this run)' : ''}</span>
-        </div>
-        <ul className="sids-ad-parts">{c.facts.map((f, i) => <li key={i} className="sids-ad-part"><span className="sids-ad-part-text">{f}</span></li>)}</ul>
-        {c.asked && (
-          <dl className="sids-ad-fields">
-            <div><dt>Answered</dt><dd>{c.response || <em>empty</em>}</dd></div>
-            <div><dt>Judge</dt><dd><code>{c.label || 'no label'}</code>{c.reason ? ` ${c.reason}` : ''}</dd></div>
-          </dl>
-        )}
+      <span className="sids-leaf-role">With hints</span>
+      <div className="gap-head">
+        <LevelMarks plain={item.status === 'na' ? null : item.status} levels={marks} />
+        <GapBadge reading={c.reading} />
       </div>
-      {reading && <p className="sids-ad-verdict is-info">{reading}</p>}
+      {c.levels.map((l) => {
+        const status = !l.asked ? 'yellow' : l.status
+        const name = HINT_LEVELS.find((h) => h.key === l.level)?.name || l.level
+        return (
+          <div key={l.level} className={`sids-ad-answer is-${status}`}>
+            <div className="sids-ad-row">
+              <Dot status={status} />
+              <span className="sids-ad-status">{name}: {STATUS_LABEL[status] || status}{!l.asked ? ' (not in this run)' : l.stale ? ' (stale: the hint or record changed after this run)' : ''}</span>
+            </div>
+            <ul className="sids-ad-parts">{l.facts.map((f, i) => <li key={i} className="sids-ad-part"><span className="sids-ad-part-text">{f}{l.rules.includes(f) ? ' (rule)' : ''}</span></li>)}</ul>
+            {l.asked && (
+              <dl className="sids-ad-fields">
+                <div><dt>Answered</dt><dd>{l.response || <em>empty</em>}</dd></div>
+                <div><dt>Judge</dt><dd><code>{l.label || 'no label'}</code>{l.reason ? ` ${l.reason}` : ''}</dd></div>
+              </dl>
+            )}
+          </div>
+        )
+      })}
     </div>
   )
 }

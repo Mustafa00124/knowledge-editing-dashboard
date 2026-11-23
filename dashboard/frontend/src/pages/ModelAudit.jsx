@@ -6,6 +6,7 @@ import GpuQueue from '../components/GpuQueue.jsx'
 import InvestigationProgress from '../components/InvestigationProgress.jsx'
 import useQueue from '../lib/useQueue.js'
 import { queryLabel } from '../lib/sidsQueryLabel.js'
+import { GapBadge, GAP_READING, GAP_ORDER, HINT_LEVELS } from '../lib/gapReading.jsx'
 
 // Before any editing: does each model already know Sid's Dataset's facts in
 // their original form? One audit run per model asks every query, and the
@@ -39,6 +40,12 @@ const LABEL_CLASS = { ORIGINAL: 'audit-pass', NEW: 'audit-fail', OTHER: 'audit-f
 
 const ratio = (t) => (t && t.scored ? `${t.pass}/${t.scored}` : '—')
 const pctOf = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : '—')
+// Tooltip of a gap tally cell: its reading, and how often each hint level passed.
+const tallyTip = (ic, g) => {
+  if (!ic?.levels) return GAP_READING[g].tip
+  const lv = HINT_LEVELS.map((h) => `${h.mark}: ${ic.levels[h.key]?.pass ?? 0}/${ic.levels[h.key]?.asked ?? 0}`).join(', ')
+  return `${GAP_READING[g].tip}\nHint levels passed: ${lv}`
+}
 const secs = (s) => (s == null ? '—' : s >= 90 ? `${(s / 60).toFixed(1)} min` : `${Math.round(s)} s`)
 
 function Pills({ options, selected, onToggle }) {
@@ -132,6 +139,10 @@ function Detail({ run, record }) {
                       <tr key={i} className={r.judged ? '' : 'audit-muted'}>
                         <td>
                           <span className="audit-key" title={r.query_key || undefined}>{queryLabel(r.query_type, r)}</span>
+                          {r.query_type === 'in_context' && (
+                            <span className="audit-det">{HINT_LEVELS.find((h) => h.key === r.level)?.name || r.level}</span>
+                          )}
+                          {r.query_type === 'in_context' && <GapBadge reading={r.reading} />}
                           {r.query_type === 'derived' && r.determinacy && (
                             <span className="audit-det">{INDETERMINATE.includes(r.determinacy) ? 'indeterminate' : 'determinate'}</span>
                           )}
@@ -208,7 +219,10 @@ export default function ModelAudit() {
         instruct models: their chat template), and the local Qwen3-4B judge, shown only the original answer, labels each response. A fact is
         <strong> known</strong> when its direct and paraphrase questions both get the original answer (for an RBox property: the direct question and both instance questions).
         The context control column asks the direct question behind one distracting sentence: the unedited model should still give the
-        original answer, so a miss means the sentence itself moves the model (it is not part of a fact's known, nor of All queries). Fixtures
+        original answer, so a miss means the sentence itself moves the model (it is not part of a fact's known, nor of All queries). Each reasoning question is also asked with hints
+        (B: the stored bridge facts given first, R: the rule, Both), and the last columns tally what that shows per question: a
+        retrieval gap (passes with the bridge), a rule gap (passes with the rule), a combination gap (passes only with both),
+        a reasoning gap (fails even with both), or taught (a hint fact the model did not hold). Fixtures
         (constructed facts no model can know) are counted apart. Click a model for the facts it does not know and every
         response.
       </p>
@@ -226,7 +240,8 @@ export default function ModelAudit() {
               <tr>
                 <th>Model</th><th>Facts known</th>
                 {QUERY_TYPES.map((t) => <th key={t.key}>{t.label}</th>)}
-                <th>All queries</th><th>Unclear</th><th>Judge check</th><th>Time</th>
+                <th>All queries</th><th>Unclear</th>
+                {GAP_ORDER.map((g) => <th key={g} title={GAP_READING[g].tip}>{GAP_READING[g].label}</th>)}<th>Judge check</th><th>Time</th>
               </tr>
             </thead>
             <tbody>
@@ -238,6 +253,7 @@ export default function ModelAudit() {
                   {QUERY_TYPES.map((t) => <td key={t.key}>{ratio(r.by?.query_type?.[t.key])}</td>)}
                   <td>{ratio(r.queries)}</td>
                   <td>{r.queries?.unclear ?? '—'}</td>
+                  {GAP_ORDER.map((g) => <td key={g} title={tallyTip(r.in_context, g)}>{r.in_context?.tally ? (r.in_context.tally[g] ?? 0) : '—'}</td>)}
                   <td title={(r.judge_check?.misses || []).map((m) => `${m.response} → ${m.got} (expected ${m.expect})`).join('\n') || 'hand-labelled judge cases'}>
                     {r.judge_check ? `${r.judge_check.agree}/${r.judge_check.total}` : '—'}
                   </td>
