@@ -362,12 +362,15 @@ class Record:
         ans = self.answers(qi)
         golds = [ans['original'], ans['new']] + list(ans['worlds'].values())
         keys = [self.surf.get(D.norm(g)) for g in golds if g is not None]
-        return list(dict.fromkeys([k for k in keys if k] + list(fq.get('candidates') or [])))
+        return list(dict.fromkeys([k for k in keys if k] + list(fq.get('candidates') or []) + list(fq.get('choices') or {})))
 
     def probes_for(self, fq, qi):
         """[(probe args, role)] for a query."""
         if 'find' in fq:
             subj, ce = D.parse_find(fq['find'])
+            if ce == '?':      # class-valued answers: each candidate stands for a class expression
+                return [(('member', subj, D.parse_ce(fq['choices'][c])), c)
+                        for c in self.candidates(fq, qi) if c in fq['choices']]
             return [(('member', subj, subst(ce, c)), c) for c in self.candidates(fq, qi)]
         mode = fq.get('mode', 'holds')
         if mode == 'consistent':
@@ -543,7 +546,7 @@ class Record:
         if got in ('error', 'inconsistent'):
             return 'fail'
         if 'find' in fq:
-            exp = None if expected is None else self.surf.get(D.norm(expected))
+            exp = None if expected is None or D.norm(expected) in D.none_answers(fq) else self.surf.get(D.norm(expected))
             if exp is None:
                 return 'pass' if not got else 'fail'
             if exp not in got:

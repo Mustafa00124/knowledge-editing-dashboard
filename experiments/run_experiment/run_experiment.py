@@ -1318,7 +1318,8 @@ def main():
             # reading of the derived queries (headline portability:
             # determinate only).
             main_final, main_info = sid_main_evaluation.finalize(run_dir, ckpt_path, sid_records, sid_judge,
-                                                                 salt=args.model, grouped=bool(args.edit_mode))
+                                                                 salt=args.model, grouped=bool(args.edit_mode),
+                                                                 model=args.model)
         sid_info["judge_sec"] = round(time.time() - t_judge, 2)
         del sid_judge
         gc.collect()

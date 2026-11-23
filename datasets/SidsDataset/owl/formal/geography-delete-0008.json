@@ -1,152 +1,159 @@
 {
-  "id": "geography-delete-0008",
-  "notes": "Belief set contraction: the derived fact goes, nothing is added, so a premise must go. The two worlds are the premise that gives way (no side facts are added: giving a premise up does not assert its negation). The joint question (q0) is no because the premises together would bring the removed fact back. The forward question (q3) has time arithmetic: Z3, see the fol section.",
-  "entities": {
-    "hollywood_sign": "the Hollywood Sign",
-    "eastern_time_zone": [
-      "the Eastern Time Zone",
-      "Eastern Time"
-    ],
-    "pacific_time_zone": [
-      "the Pacific Time Zone",
-      "Pacific Time"
-    ],
-    "los_angeles": "Los Angeles",
-    "hollywood_sign_stands_in_other": null,
-    "los_angeles_in_time_zone_other": null
+ "id": "geography-delete-0008",
+ "notes": "Belief set contraction: the derived fact goes, nothing is added, so a premise must go. The two worlds are the premise that gives way (no side facts are added: giving a premise up does not assert its negation). The joint question (q0) is no because the premises together would bring the removed fact back. The forward question (q3) has time arithmetic: Z3, see the fol section.",
+ "entities": {
+  "hollywood_sign": "the Hollywood Sign",
+  "eastern_time_zone": [
+   "the Eastern Time Zone",
+   "Eastern Time"
+  ],
+  "pacific_time_zone": [
+   "the Pacific Time Zone",
+   "Pacific Time"
+  ],
+  "los_angeles": "Los Angeles",
+  "hollywood_sign_stands_in_other": null,
+  "los_angeles_in_time_zone_other": null,
+  "in_city": "In Los Angeles",
+  "outside_zone": "Outside the Pacific Time Zone"
+ },
+ "original": [
+  "in_time_zone(hollywood_sign, pacific_time_zone)"
+ ],
+ "edit": [],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "stands_in(hollywood_sign, los_angeles)",
+  "premise_2": "in_time_zone(los_angeles, pacific_time_zone)"
+ },
+ "firm": [],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way: The Hollywood Sign stands in Los Angeles.",
+   "gives_up": [
+    "premise_1"
+   ]
   },
+  "w2": {
+   "note": "premise 2 gives way: Los Angeles is in the Pacific Time Zone.",
+   "gives_up": [
+    "premise_2"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "The Hollywood Sign stands in Los Angeles.",
+  "premise_2": "Los Angeles is in the Pacific Time Zone."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "stands_in(hollywood_sign, los_angeles)",
+    "in_time_zone(los_angeles, pacific_time_zone)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "stands_in(hollywood_sign, los_angeles)"
+   ],
+   "find": "los_angeles in_time_zone ?",
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "find": "hollywood_sign : ?",
+   "choices": {
+    "in_city": "stands_in value los_angeles",
+    "outside_zone": "not (in_time_zone value pacific_time_zone)"
+   },
+   "given": [
+    "in_time_zone(los_angeles, pacific_time_zone)"
+   ],
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "not_checked": "fol (arithmetic): clock times"
+  }
+ ],
+ "functional": {
+  "ask": "in_time_zone(hollywood_sign, pacific_time_zone)"
+ },
+ "fol": {
+  "notes": "Clock times only (the forward question is yes/no: is it before noon at the Sign when it is noon in New York): which time zone the Sign is in is the model's belief (the edit changes it), so it is the uninterpreted function in_time_zone; the offsets of the two zones, New York's zone and the rule that clock times differ by the offset difference are firm. The worlds (which premise gives way) do not change this arithmetic: both keep the edit (Eastern Time), so both give noon.",
+  "decl": {
+   "sorts": {
+    "Zone": [
+     "pacific",
+     "eastern"
+    ],
+    "Place": null
+   },
+   "consts": {
+    "sign": "Place",
+    "new_york": "Place"
+   },
+   "funcs": {
+    "in_time_zone": "Place -> Zone",
+    "utc_offset_hours": "Zone -> Real",
+    "local_time": "Place -> Int"
+   },
+   "vars": {
+    "p": "Place",
+    "q": "Place"
+   }
+  },
+  "facts": {
+   "offsets": {
+    "says": "Pacific Time is UTC-8 and Eastern Time UTC-5 (standard time).",
+    "z3": [
+     "utc_offset_hours(pacific) == -8",
+     "utc_offset_hours(eastern) == -5"
+    ]
+   },
+   "new_york_zone": {
+    "says": "New York is in the Eastern Time Zone.",
+    "z3": "in_time_zone(new_york) == eastern"
+   },
+   "clock_rule": {
+    "says": "Clock times at two places differ by the difference of their zones' offsets.",
+    "z3": "ForAll([p, q], local_time(p) == local_time(q) + 60 * (utc_offset_hours(in_time_zone(p)) - utc_offset_hours(in_time_zone(q))))"
+   }
+  },
+  "firm": [
+   "offsets",
+   "new_york_zone",
+   "clock_rule"
+  ],
   "original": [
-    "in_time_zone(hollywood_sign, pacific_time_zone)"
+   "in_time_zone(sign) == pacific"
   ],
   "edit": [],
-  "premises": [
-    "premise_1",
-    "premise_2"
-  ],
-  "background": {
-    "premise_1": "stands_in(hollywood_sign, los_angeles)",
-    "premise_2": "in_time_zone(los_angeles, pacific_time_zone)"
-  },
-  "firm": [],
   "worlds": {
-    "w1": {
-      "note": "premise 1 gives way: The Hollywood Sign stands in Los Angeles.",
-      "gives_up": [
-        "premise_1"
-      ]
-    },
-    "w2": {
-      "note": "premise 2 gives way: Los Angeles is in the Pacific Time Zone.",
-      "gives_up": [
-        "premise_2"
-      ]
-    }
-  },
-  "bridge_refs": {
-    "premise_1": "The Hollywood Sign stands in Los Angeles.",
-    "premise_2": "Los Angeles is in the Pacific Time Zone."
+   "w1": {},
+   "w2": {}
   },
   "queries": [
-    {
-      "q": 0,
-      "ask": [
-        "stands_in(hollywood_sign, los_angeles)",
-        "in_time_zone(los_angeles, pacific_time_zone)"
-      ]
+   {
+    "q": 3,
+    "given": {
+     "noon_in_new_york": {
+      "says": "It is noon in New York.",
+      "z3": "local_time(new_york) == 720"
+     }
     },
-    {
-      "q": 1,
-      "given": [
-        "stands_in(hollywood_sign, los_angeles)"
-      ],
-      "find": "los_angeles in_time_zone ?",
-      "worlds": [
-        "w2"
-      ]
-    },
-    {
-      "q": 2,
-      "given": [
-        "in_time_zone(los_angeles, pacific_time_zone)"
-      ],
-      "ask": "stands_in(hollywood_sign, los_angeles)",
-      "worlds": [
-        "w1"
-      ]
-    },
-    {
-      "q": 3,
-      "not_checked": "fol (arithmetic): clock times"
-    }
-  ],
-  "functional": {
-    "ask": "in_time_zone(hollywood_sign, pacific_time_zone)"
-  },
-  "fol": {
-    "notes": "Clock times only (the forward question is yes/no: is it before noon at the Sign when it is noon in New York): which time zone the Sign is in is the model's belief (the edit changes it), so it is the uninterpreted function in_time_zone; the offsets of the two zones, New York's zone and the rule that clock times differ by the offset difference are firm. The worlds (which premise gives way) do not change this arithmetic: both keep the edit (Eastern Time), so both give noon.",
-    "decl": {
-      "sorts": {
-        "Zone": [
-          "pacific",
-          "eastern"
-        ],
-        "Place": null
-      },
-      "consts": {
-        "sign": "Place",
-        "new_york": "Place"
-      },
-      "funcs": {
-        "in_time_zone": "Place -> Zone",
-        "utc_offset_hours": "Zone -> Real",
-        "local_time": "Place -> Int"
-      },
-      "vars": {
-        "p": "Place",
-        "q": "Place"
-      }
-    },
-    "facts": {
-      "offsets": {
-        "says": "Pacific Time is UTC-8 and Eastern Time UTC-5 (standard time).",
-        "z3": [
-          "utc_offset_hours(pacific) == -8",
-          "utc_offset_hours(eastern) == -5"
-        ]
-      },
-      "new_york_zone": {
-        "says": "New York is in the Eastern Time Zone.",
-        "z3": "in_time_zone(new_york) == eastern"
-      },
-      "clock_rule": {
-        "says": "Clock times at two places differ by the difference of their zones' offsets.",
-        "z3": "ForAll([p, q], local_time(p) == local_time(q) + 60 * (utc_offset_hours(in_time_zone(p)) - utc_offset_hours(in_time_zone(q))))"
-      }
-    },
-    "firm": [
-      "offsets",
-      "new_york_zone",
-      "clock_rule"
-    ],
-    "original": [
-      "in_time_zone(sign) == pacific"
-    ],
-    "edit": [],
-    "worlds": {
-      "w1": {},
-      "w2": {}
-    },
-    "queries": [
-      {
-        "q": 3,
-        "given": {
-          "noon_in_new_york": {
-            "says": "It is noon in New York.",
-            "z3": "local_time(new_york) == 720"
-          }
-        },
-        "ask": "local_time(sign) < 720"
-      }
-    ]
-  }
+    "find": "local_time(sign)",
+    "type": "clock"
+   }
+  ]
+ }
 }

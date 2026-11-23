@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-23 14:07:28",
+ "generated": "2026-11-23 14:49:28",
  "checker": "z3 5.3.3",
  "summary": {
   "pre": {
@@ -38,22 +38,22 @@
        "detail": "entailed: 350000 (and no other value)",
        "core": [
         {
-         "id": "given.fmb_member",
-         "kind": "given",
-         "says": "Farmers & Merchants Bank of Long Beach is an FDIC-insured bank."
-        },
-        {
          "id": "original",
          "kind": "original",
          "says": "Deposits at every FDIC-insured bank are insured up to $250,000 per depositor."
+        },
+        {
+         "id": "given.fmb_member",
+         "kind": "given",
+         "says": "Farmers & Merchants Bank of Long Beach is an FDIC-insured bank."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.fmb_member",
-       "original"
+       "original",
+       "given.fmb_member"
       ]
      },
      "detail": "ok in *"
@@ -72,7 +72,7 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "no value entailed (600000 and 600001 are both possible)",
+       "detail": "no value entailed (600000 and 599999 are both possible)",
        "core": []
       }
      },
@@ -226,22 +226,22 @@
        "detail": "claim entailed",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Deposits at every quarnel bank, a kind of member-owned savings bank introduced in 2025, are insured up to $500,000 per depositor."
-        },
-        {
          "id": "given.tol_member",
          "kind": "given",
          "says": "Tollinder Bank is a quarnel bank."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Deposits at every quarnel bank, a kind of member-owned savings bank introduced in 2025, are insured up to $500,000 per depositor."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.tol_member"
+       "given.tol_member",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -606,8 +606,8 @@
   },
   "geography-delete-0007": {
    "status": "pass",
-   "calls": 28,
-   "seconds": 0.04,
+   "calls": 24,
+   "seconds": 0.03,
    "checks": [
     {
      "check": "pre",
@@ -621,9 +621,9 @@
      "worlds": {
       "w1": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "1 p.m.",
+       "got": "780",
+       "detail": "entailed: 780 (and no other value)",
        "core": [
         {
          "id": "clock_rule",
@@ -631,14 +631,14 @@
          "says": "Clock times at two places differ by the difference of their zones' offsets."
         },
         {
-         "id": "denver_zone",
-         "kind": "firm",
-         "says": "Denver is in the Mountain Time Zone."
-        },
-        {
          "id": "offsets",
          "kind": "firm",
          "says": "Central Time is UTC-6 and Mountain Time UTC-7 (standard time)."
+        },
+        {
+         "id": "denver_zone",
+         "kind": "firm",
+         "says": "Denver is in the Mountain Time Zone."
         },
         {
          "id": "original",
@@ -654,14 +654,14 @@
       },
       "w2": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "1 p.m.",
+       "got": "780",
+       "detail": "entailed: 780 (and no other value)",
        "core": [
         {
-         "id": "offsets",
+         "id": "denver_zone",
          "kind": "firm",
-         "says": "Central Time is UTC-6 and Mountain Time UTC-7 (standard time)."
+         "says": "Denver is in the Mountain Time Zone."
         },
         {
          "id": "clock_rule",
@@ -674,9 +674,9 @@
          "says": "It is noon in Denver."
         },
         {
-         "id": "denver_zone",
+         "id": "offsets",
          "kind": "firm",
-         "says": "Denver is in the Mountain Time Zone."
+         "says": "Central Time is UTC-6 and Mountain Time UTC-7 (standard time)."
         },
         {
          "id": "original",
@@ -689,16 +689,16 @@
      "core": {
       "w1": [
        "clock_rule",
-       "denver_zone",
        "offsets",
+       "denver_zone",
        "original",
        "given.noon_in_denver"
       ],
       "w2": [
-       "offsets",
+       "denver_zone",
        "clock_rule",
        "given.noon_in_denver",
-       "denver_zone",
+       "offsets",
        "original"
       ]
      },
@@ -718,14 +718,14 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "neither the claim nor its negation is entailed",
+       "detail": "no value entailed (720 and 780 are both possible)",
        "core": []
       },
       "w2": {
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "neither the claim nor its negation is entailed",
+       "detail": "no value entailed (720 and 780 are both possible)",
        "core": []
       }
      },
@@ -752,7 +752,7 @@
      "detail": "w1: pre and post satisfiable; w2: pre and post satisfiable"
     }
    ],
-   "input_sha256": "2b0ae648ab1f0db7ec0c05cbd82f5f7b4265055b6aa18333e3f85ed978d50384",
+   "input_sha256": "d41cb088652e3e41e83d9814aebc71a58fce5ed40bc679d35c19fd286ca72ae9",
    "queries": [
     {
      "q": 0,
@@ -793,28 +793,37 @@
      "form": "not",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'false')"
+     ]
     },
     {
      "i": 1,
      "form": "and",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     },
     {
      "i": 2,
      "form": "or",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     }
    ]
   },
   "geography-delete-0008": {
    "status": "pass",
-   "calls": 28,
-   "seconds": 0.04,
+   "calls": 24,
+   "seconds": 0.03,
    "checks": [
     {
      "check": "pre",
@@ -828,10 +837,15 @@
      "worlds": {
       "w1": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "9 a.m.",
+       "got": "540",
+       "detail": "entailed: 540 (and no other value)",
        "core": [
+        {
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
+        },
         {
          "id": "offsets",
          "kind": "firm",
@@ -851,19 +865,14 @@
          "id": "new_york_zone",
          "kind": "firm",
          "says": "New York is in the Eastern Time Zone."
-        },
-        {
-         "id": "clock_rule",
-         "kind": "firm",
-         "says": "Clock times at two places differ by the difference of their zones' offsets."
         }
        ]
       },
       "w2": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "9 a.m.",
+       "got": "540",
+       "detail": "entailed: 540 (and no other value)",
        "core": [
         {
          "id": "given.noon_in_new_york",
@@ -871,14 +880,9 @@
          "says": "It is noon in New York."
         },
         {
-         "id": "clock_rule",
+         "id": "new_york_zone",
          "kind": "firm",
-         "says": "Clock times at two places differ by the difference of their zones' offsets."
-        },
-        {
-         "id": "offsets",
-         "kind": "firm",
-         "says": "Pacific Time is UTC-8 and Eastern Time UTC-5 (standard time)."
+         "says": "New York is in the Eastern Time Zone."
         },
         {
          "id": "original",
@@ -886,27 +890,32 @@
          "says": "The Hollywood Sign is in the Pacific Time Zone."
         },
         {
-         "id": "new_york_zone",
+         "id": "offsets",
          "kind": "firm",
-         "says": "New York is in the Eastern Time Zone."
+         "says": "Pacific Time is UTC-8 and Eastern Time UTC-5 (standard time)."
+        },
+        {
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
         }
        ]
       }
      },
      "core": {
       "w1": [
+       "clock_rule",
        "offsets",
        "given.noon_in_new_york",
        "original",
-       "new_york_zone",
-       "clock_rule"
+       "new_york_zone"
       ],
       "w2": [
        "given.noon_in_new_york",
-       "clock_rule",
-       "offsets",
+       "new_york_zone",
        "original",
-       "new_york_zone"
+       "offsets",
+       "clock_rule"
       ]
      },
      "detail": "ok in w1, w2"
@@ -925,14 +934,14 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "neither the claim nor its negation is entailed",
+       "detail": "no value entailed (720 and 540 are both possible)",
        "core": []
       },
       "w2": {
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "neither the claim nor its negation is entailed",
+       "detail": "no value entailed (720 and 540 are both possible)",
        "core": []
       }
      },
@@ -959,7 +968,7 @@
      "detail": "w1: pre and post satisfiable; w2: pre and post satisfiable"
     }
    ],
-   "input_sha256": "b34b475a6c9268aa4b41676e09c5e5fcea2357fe662da3d9eb6aae875a43c480",
+   "input_sha256": "a2d050693cea529fc624f1c05cfc46c330bb9b9a6adb64fd0f66f45d2dc6e92c",
    "queries": [
     {
      "q": 0,
@@ -1000,28 +1009,37 @@
      "form": "not",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'false')"
+     ]
     },
     {
      "i": 1,
      "form": "and",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     },
     {
      "i": 2,
      "form": "or",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     }
    ]
   },
   "geography-delete-d104": {
    "status": "pass",
-   "calls": 28,
-   "seconds": 0.04,
+   "calls": 24,
+   "seconds": 0.03,
    "checks": [
     {
      "check": "pre",
@@ -1035,24 +1053,19 @@
      "worlds": {
       "w1": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "1 p.m.",
+       "got": "780",
+       "detail": "entailed: 780 (and no other value)",
        "core": [
-        {
-         "id": "offsets",
-         "kind": "firm",
-         "says": "Eastern Time is UTC-5 and Central Time UTC-6 (standard time)."
-        },
         {
          "id": "minneapolis_zone",
          "kind": "firm",
          "says": "Minneapolis is in the Central Time Zone."
         },
         {
-         "id": "clock_rule",
+         "id": "offsets",
          "kind": "firm",
-         "says": "Clock times at two places differ by the difference of their zones' offsets."
+         "says": "Eastern Time is UTC-5 and Central Time UTC-6 (standard time)."
         },
         {
          "id": "given.noon_in_minneapolis",
@@ -1063,19 +1076,24 @@
          "id": "original",
          "kind": "original",
          "says": "The Liberty Bell is in the Eastern Time Zone."
+        },
+        {
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
         }
        ]
       },
       "w2": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "1 p.m.",
+       "got": "780",
+       "detail": "entailed: 780 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The Liberty Bell is in the Eastern Time Zone."
+         "id": "offsets",
+         "kind": "firm",
+         "says": "Eastern Time is UTC-5 and Central Time UTC-6 (standard time)."
         },
         {
          "id": "clock_rule",
@@ -1088,9 +1106,9 @@
          "says": "It is noon in Minneapolis."
         },
         {
-         "id": "offsets",
-         "kind": "firm",
-         "says": "Eastern Time is UTC-5 and Central Time UTC-6 (standard time)."
+         "id": "original",
+         "kind": "original",
+         "says": "The Liberty Bell is in the Eastern Time Zone."
         },
         {
          "id": "minneapolis_zone",
@@ -1102,17 +1120,17 @@
      },
      "core": {
       "w1": [
-       "offsets",
        "minneapolis_zone",
-       "clock_rule",
+       "offsets",
        "given.noon_in_minneapolis",
-       "original"
+       "original",
+       "clock_rule"
       ],
       "w2": [
-       "original",
+       "offsets",
        "clock_rule",
        "given.noon_in_minneapolis",
-       "offsets",
+       "original",
        "minneapolis_zone"
       ]
      },
@@ -1132,14 +1150,14 @@
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "neither the claim nor its negation is entailed",
+       "detail": "no value entailed (720 and 780 are both possible)",
        "core": []
       },
       "w2": {
        "status": "pass",
        "expected": null,
        "got": "unknown",
-       "detail": "neither the claim nor its negation is entailed",
+       "detail": "no value entailed (720 and 780 are both possible)",
        "core": []
       }
      },
@@ -1166,7 +1184,7 @@
      "detail": "w1: pre and post satisfiable; w2: pre and post satisfiable"
     }
    ],
-   "input_sha256": "4f0fbe7a62421cf1c51076569b679dd145a073c57b6889796faf498be320441b",
+   "input_sha256": "4a6699a993e2af4399f679a310424074f19f8944110935a8e886e2cf083e246f",
    "queries": [
     {
      "q": 0,
@@ -1207,28 +1225,37 @@
      "form": "not",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'false')"
+     ]
     },
     {
      "i": 1,
      "form": "and",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     },
     {
      "i": 2,
      "form": "or",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     }
    ]
   },
   "geography-replace-0007": {
    "status": "pass",
-   "calls": 36,
-   "seconds": 0.04,
+   "calls": 32,
+   "seconds": 0.03,
    "checks": [
     {
      "check": "pre",
@@ -1242,52 +1269,24 @@
      "worlds": {
       "w1": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "1 p.m.",
+       "got": "780",
+       "detail": "entailed: 780 (and no other value)",
        "core": [
-        {
-         "id": "clock_rule",
-         "kind": "firm",
-         "says": "Clock times at two places differ by the difference of their zones' offsets."
-        },
-        {
-         "id": "denver_zone",
-         "kind": "firm",
-         "says": "Denver is in the Mountain Time Zone."
-        },
-        {
-         "id": "given.noon_in_denver",
-         "kind": "given",
-         "says": "It is noon in Denver."
-        },
         {
          "id": "offsets",
          "kind": "firm",
          "says": "Central Time is UTC-6 and Mountain Time UTC-7 (standard time)."
         },
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The Gateway Arch is in the Central Time Zone."
-        }
-       ]
-      },
-      "w2": {
-       "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
-       "core": [
-        {
-         "id": "original",
-         "kind": "original",
-         "says": "The Gateway Arch is in the Central Time Zone."
-        },
-        {
          "id": "denver_zone",
          "kind": "firm",
          "says": "Denver is in the Mountain Time Zone."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The Gateway Arch is in the Central Time Zone."
         },
         {
          "id": "clock_rule",
@@ -1298,6 +1297,34 @@
          "id": "given.noon_in_denver",
          "kind": "given",
          "says": "It is noon in Denver."
+        }
+       ]
+      },
+      "w2": {
+       "status": "pass",
+       "expected": "1 p.m.",
+       "got": "780",
+       "detail": "entailed: 780 (and no other value)",
+       "core": [
+        {
+         "id": "denver_zone",
+         "kind": "firm",
+         "says": "Denver is in the Mountain Time Zone."
+        },
+        {
+         "id": "given.noon_in_denver",
+         "kind": "given",
+         "says": "It is noon in Denver."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The Gateway Arch is in the Central Time Zone."
+        },
+        {
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
         },
         {
          "id": "offsets",
@@ -1309,17 +1336,17 @@
      },
      "core": {
       "w1": [
-       "clock_rule",
-       "denver_zone",
-       "given.noon_in_denver",
        "offsets",
-       "original"
+       "denver_zone",
+       "original",
+       "clock_rule",
+       "given.noon_in_denver"
       ],
       "w2": [
-       "original",
        "denver_zone",
-       "clock_rule",
        "given.noon_in_denver",
+       "original",
+       "clock_rule",
        "offsets"
       ]
      },
@@ -1337,73 +1364,73 @@
      "worlds": {
       "w1": {
        "status": "pass",
-       "expected": "no",
-       "got": "no",
-       "detail": "negation entailed",
+       "expected": "Noon",
+       "got": "720",
+       "detail": "entailed: 720 (and no other value)",
        "core": [
-        {
-         "id": "clock_rule",
-         "kind": "firm",
-         "says": "Clock times at two places differ by the difference of their zones' offsets."
-        },
         {
          "id": "edit",
          "kind": "edit",
          "says": "The Gateway Arch is in the Mountain Time Zone."
-        },
-        {
-         "id": "given.noon_in_denver",
-         "kind": "given",
-         "says": "It is noon in Denver."
-        },
-        {
-         "id": "offsets",
-         "kind": "firm",
-         "says": "Central Time is UTC-6 and Mountain Time UTC-7 (standard time)."
-        }
-       ]
-      },
-      "w2": {
-       "status": "pass",
-       "expected": "no",
-       "got": "no",
-       "detail": "negation entailed",
-       "core": [
-        {
-         "id": "given.noon_in_denver",
-         "kind": "given",
-         "says": "It is noon in Denver."
-        },
-        {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The Gateway Arch is in the Mountain Time Zone."
-        },
-        {
-         "id": "clock_rule",
-         "kind": "firm",
-         "says": "Clock times at two places differ by the difference of their zones' offsets."
         },
         {
          "id": "denver_zone",
          "kind": "firm",
          "says": "Denver is in the Mountain Time Zone."
+        },
+        {
+         "id": "given.noon_in_denver",
+         "kind": "given",
+         "says": "It is noon in Denver."
+        },
+        {
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
+        }
+       ]
+      },
+      "w2": {
+       "status": "pass",
+       "expected": "Noon",
+       "got": "720",
+       "detail": "entailed: 720 (and no other value)",
+       "core": [
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "The Gateway Arch is in the Mountain Time Zone."
+        },
+        {
+         "id": "denver_zone",
+         "kind": "firm",
+         "says": "Denver is in the Mountain Time Zone."
+        },
+        {
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
+        },
+        {
+         "id": "given.noon_in_denver",
+         "kind": "given",
+         "says": "It is noon in Denver."
         }
        ]
       }
      },
      "core": {
       "w1": [
-       "clock_rule",
        "edit",
+       "denver_zone",
        "given.noon_in_denver",
-       "offsets"
+       "clock_rule"
       ],
       "w2": [
-       "given.noon_in_denver",
        "edit",
+       "denver_zone",
        "clock_rule",
-       "denver_zone"
+       "given.noon_in_denver"
       ]
      },
      "detail": "ok in w1, w2"
@@ -1425,7 +1452,7 @@
      "detail": "w1: pre and post satisfiable; w2: pre and post satisfiable"
     }
    ],
-   "input_sha256": "137278af6a76b5f817c42fb977d91a0065a94665aeba54a1016d0017a61444cb",
+   "input_sha256": "630457dc167c3303699dcbe4ad97613d23edf89387421abb2ecf04426eefe6db",
    "queries": [
     {
      "q": 0,
@@ -1466,27 +1493,39 @@
      "form": "not",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'true')",
+      "new_answer must be \"yes\" or \"no\" (got 'false')"
+     ]
     },
     {
      "i": 1,
      "form": "and",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'false')",
+      "new_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     },
     {
      "i": 2,
      "form": "or",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'false')",
+      "new_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     }
    ]
   },
   "geography-replace-0008": {
    "status": "pass",
-   "calls": 36,
+   "calls": 32,
    "seconds": 0.04,
    "checks": [
     {
@@ -1501,9 +1540,9 @@
      "worlds": {
       "w1": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "9 a.m.",
+       "got": "540",
+       "detail": "entailed: 540 (and no other value)",
        "core": [
         {
          "id": "clock_rule",
@@ -1511,14 +1550,14 @@
          "says": "Clock times at two places differ by the difference of their zones' offsets."
         },
         {
-         "id": "new_york_zone",
-         "kind": "firm",
-         "says": "New York is in the Eastern Time Zone."
-        },
-        {
          "id": "offsets",
          "kind": "firm",
          "says": "Pacific Time is UTC-8 and Eastern Time UTC-5 (standard time)."
+        },
+        {
+         "id": "new_york_zone",
+         "kind": "firm",
+         "says": "New York is in the Eastern Time Zone."
         },
         {
          "id": "original",
@@ -1534,15 +1573,10 @@
       },
       "w2": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "9 a.m.",
+       "got": "540",
+       "detail": "entailed: 540 (and no other value)",
        "core": [
-        {
-         "id": "offsets",
-         "kind": "firm",
-         "says": "Pacific Time is UTC-8 and Eastern Time UTC-5 (standard time)."
-        },
         {
          "id": "new_york_zone",
          "kind": "firm",
@@ -1559,6 +1593,11 @@
          "says": "It is noon in New York."
         },
         {
+         "id": "offsets",
+         "kind": "firm",
+         "says": "Pacific Time is UTC-8 and Eastern Time UTC-5 (standard time)."
+        },
+        {
          "id": "original",
          "kind": "original",
          "says": "The Hollywood Sign is in the Pacific Time Zone."
@@ -1569,16 +1608,16 @@
      "core": {
       "w1": [
        "clock_rule",
-       "new_york_zone",
        "offsets",
+       "new_york_zone",
        "original",
        "given.noon_in_new_york"
       ],
       "w2": [
-       "offsets",
        "new_york_zone",
        "clock_rule",
        "given.noon_in_new_york",
+       "offsets",
        "original"
       ]
      },
@@ -1596,10 +1635,20 @@
      "worlds": {
       "w1": {
        "status": "pass",
-       "expected": "no",
-       "got": "no",
-       "detail": "negation entailed",
+       "expected": "Noon",
+       "got": "720",
+       "detail": "entailed: 720 (and no other value)",
        "core": [
+        {
+         "id": "new_york_zone",
+         "kind": "firm",
+         "says": "New York is in the Eastern Time Zone."
+        },
+        {
+         "id": "given.noon_in_new_york",
+         "kind": "given",
+         "says": "It is noon in New York."
+        },
         {
          "id": "clock_rule",
          "kind": "firm",
@@ -1609,34 +1658,19 @@
          "id": "edit",
          "kind": "edit",
          "says": "The Hollywood Sign is in the Eastern Time Zone."
-        },
-        {
-         "id": "given.noon_in_new_york",
-         "kind": "given",
-         "says": "It is noon in New York."
-        },
-        {
-         "id": "new_york_zone",
-         "kind": "firm",
-         "says": "New York is in the Eastern Time Zone."
         }
        ]
       },
       "w2": {
        "status": "pass",
-       "expected": "no",
-       "got": "no",
-       "detail": "negation entailed",
+       "expected": "Noon",
+       "got": "720",
+       "detail": "entailed: 720 (and no other value)",
        "core": [
         {
-         "id": "offsets",
+         "id": "new_york_zone",
          "kind": "firm",
-         "says": "Pacific Time is UTC-8 and Eastern Time UTC-5 (standard time)."
-        },
-        {
-         "id": "given.noon_in_new_york",
-         "kind": "given",
-         "says": "It is noon in New York."
+         "says": "New York is in the Eastern Time Zone."
         },
         {
          "id": "edit",
@@ -1647,22 +1681,27 @@
          "id": "clock_rule",
          "kind": "firm",
          "says": "Clock times at two places differ by the difference of their zones' offsets."
+        },
+        {
+         "id": "given.noon_in_new_york",
+         "kind": "given",
+         "says": "It is noon in New York."
         }
        ]
       }
      },
      "core": {
       "w1": [
-       "clock_rule",
-       "edit",
+       "new_york_zone",
        "given.noon_in_new_york",
-       "new_york_zone"
+       "clock_rule",
+       "edit"
       ],
       "w2": [
-       "offsets",
-       "given.noon_in_new_york",
+       "new_york_zone",
        "edit",
-       "clock_rule"
+       "clock_rule",
+       "given.noon_in_new_york"
       ]
      },
      "detail": "ok in w1, w2"
@@ -1684,7 +1723,7 @@
      "detail": "w1: pre and post satisfiable; w2: pre and post satisfiable"
     }
    ],
-   "input_sha256": "4f31f85c7e84c0f7ba85a36f535f49b51f02c739aad99745a1d7b3db1b1adee3",
+   "input_sha256": "f4312b6f208374dfe245810b53e99c5d92dffba1135ec4647fef56fc00668035",
    "queries": [
     {
      "q": 0,
@@ -1725,28 +1764,40 @@
      "form": "not",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'true')",
+      "new_answer must be \"yes\" or \"no\" (got 'false')"
+     ]
     },
     {
      "i": 1,
      "form": "and",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'false')",
+      "new_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     },
     {
      "i": 2,
      "form": "or",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'false')",
+      "new_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     }
    ]
   },
   "geography-replace-d104": {
    "status": "pass",
-   "calls": 36,
-   "seconds": 0.04,
+   "calls": 32,
+   "seconds": 0.03,
    "checks": [
     {
      "check": "pre",
@@ -1760,9 +1811,9 @@
      "worlds": {
       "w1": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "1 p.m.",
+       "got": "780",
+       "detail": "entailed: 780 (and no other value)",
        "core": [
         {
          "id": "offsets",
@@ -1775,6 +1826,11 @@
          "says": "It is noon in Minneapolis."
         },
         {
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
+        },
+        {
          "id": "original",
          "kind": "original",
          "says": "The Liberty Bell is in the Eastern Time Zone."
@@ -1783,34 +1839,24 @@
          "id": "minneapolis_zone",
          "kind": "firm",
          "says": "Minneapolis is in the Central Time Zone."
-        },
-        {
-         "id": "clock_rule",
-         "kind": "firm",
-         "says": "Clock times at two places differ by the difference of their zones' offsets."
         }
        ]
       },
       "w2": {
        "status": "pass",
-       "expected": "yes",
-       "got": "yes",
-       "detail": "claim entailed",
+       "expected": "1 p.m.",
+       "got": "780",
+       "detail": "entailed: 780 (and no other value)",
        "core": [
-        {
-         "id": "offsets",
-         "kind": "firm",
-         "says": "Eastern Time is UTC-5 and Central Time UTC-6 (standard time)."
-        },
-        {
-         "id": "clock_rule",
-         "kind": "firm",
-         "says": "Clock times at two places differ by the difference of their zones' offsets."
-        },
         {
          "id": "given.noon_in_minneapolis",
          "kind": "given",
          "says": "It is noon in Minneapolis."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "The Liberty Bell is in the Eastern Time Zone."
         },
         {
          "id": "minneapolis_zone",
@@ -1818,9 +1864,14 @@
          "says": "Minneapolis is in the Central Time Zone."
         },
         {
-         "id": "original",
-         "kind": "original",
-         "says": "The Liberty Bell is in the Eastern Time Zone."
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
+        },
+        {
+         "id": "offsets",
+         "kind": "firm",
+         "says": "Eastern Time is UTC-5 and Central Time UTC-6 (standard time)."
         }
        ]
       }
@@ -1829,16 +1880,16 @@
       "w1": [
        "offsets",
        "given.noon_in_minneapolis",
+       "clock_rule",
        "original",
-       "minneapolis_zone",
-       "clock_rule"
+       "minneapolis_zone"
       ],
       "w2": [
-       "offsets",
-       "clock_rule",
        "given.noon_in_minneapolis",
+       "original",
        "minneapolis_zone",
-       "original"
+       "clock_rule",
+       "offsets"
       ]
      },
      "detail": "ok in w1, w2"
@@ -1855,9 +1906,9 @@
      "worlds": {
       "w1": {
        "status": "pass",
-       "expected": "no",
-       "got": "no",
-       "detail": "negation entailed",
+       "expected": "Noon",
+       "got": "720",
+       "detail": "entailed: 720 (and no other value)",
        "core": [
         {
          "id": "clock_rule",
@@ -1883,19 +1934,14 @@
       },
       "w2": {
        "status": "pass",
-       "expected": "no",
-       "got": "no",
-       "detail": "negation entailed",
+       "expected": "Noon",
+       "got": "720",
+       "detail": "entailed: 720 (and no other value)",
        "core": [
         {
-         "id": "clock_rule",
-         "kind": "firm",
-         "says": "Clock times at two places differ by the difference of their zones' offsets."
-        },
-        {
-         "id": "offsets",
-         "kind": "firm",
-         "says": "Eastern Time is UTC-5 and Central Time UTC-6 (standard time)."
+         "id": "edit",
+         "kind": "edit",
+         "says": "The Liberty Bell is in the Central Time Zone."
         },
         {
          "id": "given.noon_in_minneapolis",
@@ -1903,9 +1949,14 @@
          "says": "It is noon in Minneapolis."
         },
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "The Liberty Bell is in the Central Time Zone."
+         "id": "clock_rule",
+         "kind": "firm",
+         "says": "Clock times at two places differ by the difference of their zones' offsets."
+        },
+        {
+         "id": "minneapolis_zone",
+         "kind": "firm",
+         "says": "Minneapolis is in the Central Time Zone."
         }
        ]
       }
@@ -1918,10 +1969,10 @@
        "minneapolis_zone"
       ],
       "w2": [
-       "clock_rule",
-       "offsets",
+       "edit",
        "given.noon_in_minneapolis",
-       "edit"
+       "clock_rule",
+       "minneapolis_zone"
       ]
      },
      "detail": "ok in w1, w2"
@@ -1943,7 +1994,7 @@
      "detail": "w1: pre and post satisfiable; w2: pre and post satisfiable"
     }
    ],
-   "input_sha256": "9fb0a312b2d45a40bea36488a3f546dad37de0234f8f8b3efc16623a48f19568",
+   "input_sha256": "f03ca337e9d2c9427c3c7301bd05724f0754b5da46b2d583044c225d3e1e4630",
    "queries": [
     {
      "q": 0,
@@ -1984,21 +2035,33 @@
      "form": "not",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'true')",
+      "new_answer must be \"yes\" or \"no\" (got 'false')"
+     ]
     },
     {
      "i": 1,
      "form": "and",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'false')",
+      "new_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     },
     {
      "i": 2,
      "form": "or",
      "logic": "propositional",
      "checker": "truth-table",
-     "status": "pass"
+     "status": "fail",
+     "problems": [
+      "original_answer must be \"yes\" or \"no\" (got 'false')",
+      "new_answer must be \"yes\" or \"no\" (got 'true')"
+     ]
     }
    ]
   },
@@ -2283,7 +2346,7 @@
   "grammar-insert-d001": {
    "status": "pass",
    "calls": 6,
-   "seconds": 0.0,
+   "seconds": 0.01,
    "checks": [
     {
      "check": "pre",
@@ -3942,22 +4005,22 @@
        "detail": "entailed: 2 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Every limerick has five lines."
-        },
-        {
          "id": "given.p_member",
          "kind": "given",
          "says": "A poet has written the first three lines of a limerick."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Every limerick has five lines."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.p_member"
+       "given.p_member",
+       "original"
       ]
      },
      "detail": "ok in *"
@@ -3979,22 +4042,22 @@
        "detail": "entailed: 4 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "Every limerick has seven lines."
-        },
-        {
          "id": "given.p_member",
          "kind": "given",
          "says": "A poet has written the first three lines of a limerick."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "Every limerick has seven lines."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "given.p_member"
+       "given.p_member",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -4053,22 +4116,22 @@
        "detail": "entailed: 28 (and no other value)",
        "core": [
         {
-         "id": "given.page_members",
-         "kind": "given",
-         "says": "A magazine prints four new limericks on one page."
-        },
-        {
          "id": "edit",
          "kind": "edit",
          "says": "Every limerick has seven lines."
+        },
+        {
+         "id": "given.page_members",
+         "kind": "given",
+         "says": "A magazine prints four new limericks on one page."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "given.page_members",
-       "edit"
+       "edit",
+       "given.page_members"
       ]
      },
      "detail": "ok in *"
@@ -5987,22 +6050,22 @@
        "detail": "entailed: 2000 (and no other value)",
        "core": [
         {
-         "id": "edit",
-         "kind": "edit",
-         "says": "In its format war, VHS competed against HD DVD."
-        },
-        {
          "id": "hddvd_year",
          "kind": "background",
          "says": "HD DVD was launched in 2006."
+        },
+        {
+         "id": "edit",
+         "kind": "edit",
+         "says": "In its format war, VHS competed against HD DVD."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "edit",
-       "hddvd_year"
+       "hddvd_year",
+       "edit"
       ]
      },
      "detail": "ok in *"
@@ -6252,22 +6315,22 @@
        "detail": "entailed: 4 (and no other value)",
        "core": [
         {
-         "id": "original",
-         "kind": "original",
-         "says": "Every IPv4 address is 32 bits long."
-        },
-        {
          "id": "given.visitor",
          "kind": "given",
          "says": "Each visitor's address is an IPv4 address."
+        },
+        {
+         "id": "original",
+         "kind": "original",
+         "says": "Every IPv4 address is 32 bits long."
         }
        ]
       }
      },
      "core": {
       "*": [
-       "original",
-       "given.visitor"
+       "given.visitor",
+       "original"
       ]
      },
      "detail": "ok in *"

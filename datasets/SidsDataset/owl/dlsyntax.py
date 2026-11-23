@@ -257,10 +257,27 @@ def parse_atoms(s, whole):
     return atoms
 
 
+def parse_ce(text):
+    """A class expression string -> its tree."""
+    p = Parser(text)
+    c = p.ce(); p.done()
+    return c
+
+
+def none_answers(q):
+    """The surfaces a find query's `none` key lists: answers meaning "nothing
+    follows" ("None of them")."""
+    return {norm(x) for x in ([q['none']] if isinstance(q.get('none'), str) else q.get('none') or [])}
+
+
 def parse_find(text):
     """'a r ?', 'a r1/r2 ?' or 'a : <class expression with ?>' ->
     (subject, class-expression tree with '?' for the answer)."""
     toks = tokenize(text)
+    if len(toks) == 3 and toks[1] == ':' and toks[2] == '?':
+        # a class-valued answer (forced choice or a word naming a class): the
+        # query's "choices" map each answer entity to a class expression
+        return toks[0], '?'
     if len(toks) > 2 and toks[1] == ':':
         p = Parser(text)
         a = p.ind(); p.take(':')
@@ -495,6 +512,11 @@ def check_formal(formal, rec, relations=None):
                 a, ce = parse_find(q['find'])
                 n = names_in(ce)
                 used_ind |= n['ind'] | {a}; used_rel |= n['rel']
+                for k, expr in (q.get('choices') or {}).items():
+                    n = names_in(parse_ce(expr))
+                    used_ind |= n['ind']; used_rel |= n['rel']
+                if ce == '?' and not q.get('choices'):
+                    probs.append(f'queries[{q.get("q")}].find: "a : ?" needs "choices" (answer entity -> class expression)')
             except SyntaxProblem as e:
                 probs.append(f'queries[{q.get("q")}].find: {e}')
     cinds = concept_individuals(formal)
@@ -577,7 +599,7 @@ def check_formal(formal, rec, relations=None):
             probs.append(f'query {qi}: needs exactly one of ask, find, not_checked, exception (has {kinds})')
             continue
         extra = set(q) - {'q', 'ask', 'find', 'not_checked', 'exception', 'mode', 'given', 'candidates',
-                          'exclusive', 'note', 'worlds'}
+                          'exclusive', 'note', 'worlds', 'choices', 'none'}
         for w in q.get('worlds') or []:
             if w not in fw:
                 probs.append(f'query {qi}: world {w!r} is not one of the file\'s worlds')
@@ -594,9 +616,9 @@ def check_formal(formal, rec, relations=None):
                     probs.append(f'query {qi}: {where} answer {g!r} is not yes/no, but the query is an ask')
         if 'find' in q:
             for where, g in golds:
-                if g is not None and norm(g) not in surf:
-                    probs.append(f'query {qi}: {where} answer {g!r} maps to no entity (add it to an entity\'s surfaces)')
-            for c in q.get('candidates') or []:
+                if g is not None and norm(g) not in surf and norm(g) not in none_answers(q):
+                    probs.append(f'query {qi}: {where} answer {g!r} maps to no entity (add it to an entity\'s surfaces, or list it under "none")')
+            for c in list(q.get('candidates') or []) + list(q.get('choices') or {}):
                 if c not in ents:
                     probs.append(f'query {qi}: candidate {c!r} is not an entity')
         if ans['logic'] == 'dl' and 'not_checked' in q:

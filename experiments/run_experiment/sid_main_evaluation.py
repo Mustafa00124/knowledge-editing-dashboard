@@ -84,6 +84,31 @@ model that never applied the edit passes most of them.
    with both), reasoning_gap (fails at every level asked). Old-format records
    keep the single hinted probe above.
 
+3c. Known before the edit, from the model audit (revamp records, TEMPLATES.md
+   section 3g). A question the model already got wrong cannot show the edit
+   working (a wrong pre-edit "no" is already the post-edit answer), so for a
+   revamp record post-edit success is scored per model only on the questions
+   that model answered correctly before the edit, read from the model audit's
+   per-model results (results/model_audit/runs/<model>/responses.jsonl) and
+   not from this run's own step-0 answers. A row counts only when it matches
+   the record's current question: the same record id, the same audit query
+   key and the audit's query hash (audit_queries.query_hash of the prompt and
+   the expected answer). Per question the audit says
+     known                a fresh row, score 1: kept
+     unknown_before_edit  a fresh row, score 0 or unclear: excluded
+     stale                rows exist, but only for another version of the
+                          question (the record changed after the audit): excluded
+     not_audited          no row at all (never asked, or the model was not
+                          audited on this record): excluded
+   An item's "known" is then this reading, and every block that carries a
+   "known" part (portability and its splits, the revamp levels) reports the
+   unfiltered numbers at its top level and the audit-filtered ones under
+   "known" (the headline portability is the filtered one). metrics["audit_filter"]
+   counts, for the run's model, how many questions fall in each status (over
+   the derived questions and over every question with an original answer).
+   Without an audit file for the model the step-0 reading stays (and
+   audit_filter says so). Old-format records always keep the step-0 reading.
+
 4. Reasoning prompts (extra probes, replace and insert only: a delete's
    answer is "does not know", which no chain reasons to): each determinate
    derived question with an instruction to list the facts needed, reason
@@ -114,6 +139,8 @@ import sid_evaluation as SE
 J, AQ, sids_requests = SE.J, SE.AQ, SE.sids_requests
 
 SAMPLE_PREFIX = "sid_main_step_"
+AUDIT_RUNS = os.path.join(SE.PROJECT_ROOT, "results", "model_audit", "runs")
+AUDIT_STATUSES = ("known", "unknown_before_edit", "stale", "not_audited")
 REASONING_MAX_NEW_TOKENS = 384
 REASONING_INSTRUCTION = ("Answer the question. First list the facts you need to answer it, one per line. "
                          "Then reason step by step from those facts. End with a last line of the form "
@@ -125,7 +152,8 @@ HINT_DIAGNOSES = ("propagated", "retrieval", "not_integrated", "hint_leak", "unc
 def metadata():
     return {"evaluation": "sid_main", "extends": "sid", "reasoning_rubric": J.REASONING_RUBRIC_VERSION,
             "reasoning_max_new_tokens": REASONING_MAX_NEW_TOKENS, "reasoning_instruction": REASONING_INSTRUCTION,
-            "headline": {"edit_succ": "reliability (sid)", "portability": "known determinate derived queries",
+            "headline": {"edit_succ": "reliability (sid)", "portability": "known determinate derived queries (revamp records: known before the edit "
+                                      "by the model audit)",
                          "locality": "locality (sid)", "fluency": "fluency (sid)"}}
 
 
@@ -277,6 +305,80 @@ def judge_probes(payloads, records, judge, salt=""):
     return {"probe_answer_calls": len(akeys), "reasoning_calls": len(rkeys)}
 
 
+
+# ------------------------------------------------------------------ the model audit's "known"
+
+def audit_path(model, runs_dir=None):
+    return os.path.join(runs_dir or AUDIT_RUNS, model, "responses.jsonl")
+
+
+def load_audit(model, records, runs_dir=None):
+    """{(record id, audit key): status} for every plain question of the
+    revamp records that the audit asks (audit_queries.audited_queries), read
+    from the model's audit responses; status is one of AUDIT_STATUSES. Rows
+    are matched by record id, query key and query hash (a row asked about
+    another prompt or expected answer is stale); a fresh row beats a stale
+    one, and among fresh rows the last wins. None when the model has no audit
+    file. Hinted rows (with a level) are not read."""
+    path = audit_path(model, runs_dir) if model else None
+    if not path or not os.path.exists(path):
+        return None
+    wanted = {}
+    for rid, rec in records.items():
+        if AQ.is_revamp(rec):
+            wanted[rid] = {a["key"]: a["hash"] for a in AQ.audited_queries(rec)}
+    fresh, seen = {}, set()
+    with open(path) as f:
+        for line in f:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            rid, key = row.get("record_id"), row.get("query_key")
+            if rid not in wanted or key not in wanted[rid] or row.get("level"):
+                continue
+            seen.add((rid, key))
+            if row.get("query_hash") == wanted[rid][key]:
+                fresh[(rid, key)] = row.get("score")
+    out = {}
+    for rid, keys in wanted.items():
+        for key in keys:
+            if (rid, key) in fresh:
+                out[(rid, key)] = "known" if fresh[(rid, key)] == 1 else "unknown_before_edit"
+            else:
+                out[(rid, key)] = "stale" if (rid, key) in seen else "not_audited"
+    return out
+
+
+def apply_audit_known(items, records, audit):
+    """Replace the step-0 "known" of the revamp records' items by the audit's
+    (in place; the step-0 reading is kept as known_step0). Items of old-format
+    records, and items with no original answer, are left as they are."""
+    if audit is None:
+        return items
+    for item in items:
+        if not AQ.is_revamp(records[item["record_id"]]) or item.get("known") is None:
+            continue
+        status = audit.get((item["record_id"], item["key"]))
+        if status is None:        # the audit does not ask this question at all
+            continue
+        item["known_step0"] = item["known"]
+        item["known"] = status == "known"
+        item["audit"] = status
+    return items
+
+
+def audit_filter_metrics(items, model, available):
+    """How many questions the audit filter keeps and drops, for the run's
+    model: over the derived questions (the portability headline) and over every
+    question the filter was applied to."""
+    out = {"model": model, "available": bool(available), "statuses": list(AUDIT_STATUSES)}
+    for name, sub in (("derived", [i for i in items if i["query_type"] in SE.REASONED]), ("all", items)):
+        counts = Counter(i["audit"] for i in sub if i.get("audit"))
+        out[name] = {"questions": sum(counts.values()), **{k: counts[k] for k in AUDIT_STATUSES},
+                     "excluded": sum(counts[k] for k in AUDIT_STATUSES if k != "known")}
+    return out
+
+
 # ------------------------------------------------------------------ scoring
 
 def change_class(item):
@@ -410,28 +512,36 @@ def revamp_metrics(items, probes, control, revamp):
     edit and nothing else to give)."""
     plain_items = [i for i in items if i["record_id"] in revamp and i["query_type"] in SE.REASONED]
     plain = {(i["record_id"], i["key"]): i for i in plain_items}
-    hinted = [p for p in probes if p["kind"] == "hinted" and p.get("level") and p["record_id"] in revamp]
+    hinted = [dict(p) for p in probes if p["kind"] == "hinted" and p.get("level") and p["record_id"] in revamp]
+    for h in hinted:      # a hinted answer counts as known when its plain question is
+        base = plain.get((h["record_id"], h["base_key"]))
+        if base is not None and base.get("known") is not None:
+            h["known"] = base["known"]
     leaked = {(c["record_id"], c["key"]) for c in (control or ())
               if c["kind"] == "hinted" and c.get("level") and c["label"] == "NEW" and c["operation"] != "delete"}
     by_level = defaultdict(dict)
     for h in hinted:
         by_level[(h["record_id"], h["base_key"])][h["level"]] = h
-    readings = Counter()
+    readings, readings_known = Counter(), Counter()
     for k, base in plain.items():
         levels = by_level.get(k)
         if base["score"] is None:
-            readings["unclear"] += 1
+            reading = "unclear"
         elif base["score"] == 1:
-            readings["plain"] += 1
+            reading = "plain"
         elif not levels:
             continue
         elif any((k[0], h["key"]) in leaked for h in levels.values()):
-            readings["hint_leak"] += 1
+            reading = "hint_leak"
         else:
-            readings[AQ.gap_reading({lv: h["score"] for lv, h in levels.items()}) or "unclear"] += 1
+            reading = AQ.gap_reading({lv: h["score"] for lv, h in levels.items()}) or "unclear"
+        readings[reading] += 1
+        if base.get("known"):
+            readings_known[reading] += 1
     out = {"plain": {**SE.block(plain_items), "by_box": SE._by(plain_items, "box")},
            "questions": len(plain_items), "no_hint": sum((k not in by_level) for k in plain),
-           "levels": {}, "readings": {k: readings[k] for k in REVAMP_READINGS}}
+           "levels": {}, "readings": {k: readings[k] for k in REVAMP_READINGS},
+           "readings_known": {k: readings_known[k] for k in REVAMP_READINGS}}
     for lv in AQ.HINT_LEVELS:
         sub = [h for h in hinted if h["level"] == lv]
         entry = {**SE.block(sub), "by_box": SE._by(sub, "box")}
@@ -454,7 +564,7 @@ def reasoning_metrics(probes):
             "no_answer_line": sum(p["final_found"] is False for p in r)}
 
 
-def compute_metrics(sid, items, probes=None, control=None, in_prompt=frozenset(), revamp=frozenset()):
+def compute_metrics(sid, items, probes=None, control=None, in_prompt=frozenset(), revamp=frozenset(), audit=None):
     """The sid_main evaluation of one step: sid's metrics for that step
     (edit success, locality, fluency), its items, and the step's judged
     probe items if it asked them."""
@@ -465,6 +575,8 @@ def compute_metrics(sid, items, probes=None, control=None, in_prompt=frozenset()
                    "rbox": SE.block([i for i in derived if not i["indeterminate"] and i["problem"] != "determinate"])}
     headline = portability["known"] if "known" in portability else portability
     metrics = {"portability": portability, "indeterminate": indeterminate_metrics(items)}
+    if audit is not None:
+        metrics["audit_filter"] = audit_filter_metrics(items, audit.get("model"), audit.get("available"))
     if probes is not None:
         metrics["hinted"] = hinted_metrics(items, probes, control, in_prompt)
         metrics["reasoning"] = reasoning_metrics(probes)
@@ -488,7 +600,7 @@ def _load(paths):
     return out
 
 
-def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False):
+def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False, model=None, audit_runs=None):
     """After sid_evaluation.finalize (whose judged samples it reads): judge
     the extra probes, write evaluations["sid_main"] into each checkpoint row,
     and return (summary entry, info). The summary entry is the last
@@ -504,14 +616,18 @@ def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False):
     control = probe_items(by_step.get(0), records) if 0 in by_step else None
     in_prompt = premises_in_prompt(records)
     revamp = frozenset(rid for rid, rec in records.items() if AQ.is_revamp(rec))
+    # revamp records: "known" is the model audit's reading (3c), when the model has one
+    audit_known = load_audit(model, records, audit_runs) if revamp else None
+    audit = {"model": model, "available": audit_known is not None} if revamp else None
+
     per_step, pooled, pooled_probes, pooled_sid = {}, [], [], []
     for payload in sid_payloads:
         step = payload["step"]
-        items = SE.scored_items(payload, records, base)
+        items = apply_audit_known(SE.scored_items(payload, records, base), records, audit_known)
         main = by_step.get(step)
         probes = probe_items(main, records) if main is not None else None
         sid = payload.get("metrics") or SE.compute_metrics(items, [payload])
-        per_step[step] = compute_metrics(sid, items, probes, None if step == 0 else control, in_prompt, revamp)
+        per_step[step] = compute_metrics(sid, items, probes, None if step == 0 else control, in_prompt, revamp, audit)
         if step != 0:
             pooled += items
             pooled_sid.append(payload)
@@ -535,7 +651,7 @@ def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False):
             f.write(json.dumps(row) + "\n")
     if grouped and pooled:
         sid = SE.compute_metrics(pooled, pooled_sid)
-        final = compute_metrics(sid, pooled, pooled_probes if pooled_probes else None, control, in_prompt, revamp)
+        final = compute_metrics(sid, pooled, pooled_probes if pooled_probes else None, control, in_prompt, revamp, audit)
     else:
         final = per_step[max(per_step)] if per_step else None
     info = {**metadata(), **calls, "steps": sorted(per_step), "probe_steps": sorted(by_step)}

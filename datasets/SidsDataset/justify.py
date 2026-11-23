@@ -448,6 +448,8 @@ class Justifier(R.Record):
             names |= {x for k, x in unit_signature(u) if k == 'r'}
         for fq_part in ([fq['find']] if 'find' in fq else []):
             names |= D.names_in(D.parse_find(fq_part)[1])['rel']
+        for expr in (fq.get('choices') or {}).values():
+            names |= D.names_in(D.parse_ce(expr))['rel']
         if 'ask' in fq:
             names |= D.names_in(D.parse_axiom(fq['ask']))['rel']
         # pax of units may name relations missing from the table
@@ -498,10 +500,14 @@ class Justifier(R.Record):
         if expected is None:
             return None, 'answer is null (does not know): nothing follows'
         if 'find' in fq:
+            if D.norm(expected) in D.none_answers(fq):
+                return None, 'answer is "none of them": nothing follows'
             exp = self.surf.get(D.norm(expected))
             if exp is None:
                 return None, f'answer {expected!r} maps to no entity'
             subj, ce = D.parse_find(fq['find'])
+            if ce == '?':
+                return ('probe', ('member', subj, D.parse_ce(fq['choices'][exp]))), f'{subj} : {fq["choices"][exp]}'
             return ('probe', ('member', subj, R.subst(ce, exp))), f'{subj} : {fq["find"]} = {exp}'
         yn = D.yes_no(expected)
         mode = fq.get('mode', 'holds')

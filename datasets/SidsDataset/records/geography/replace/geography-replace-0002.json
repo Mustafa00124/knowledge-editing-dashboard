@@ -54,39 +54,39 @@
     ],
     "propositional": [
       {
-        "prompt": "Is it true that Mount Hood is not a shield volcano?",
+        "prompt": "Consider the statement: \"Mount Hood is not a shield volcano.\" Is this whole statement true or false?",
         "form": "not",
         "side_fact": null,
-        "original_answer": "yes",
-        "new_answer": "no"
+        "original_answer": "true",
+        "new_answer": "false"
       },
       {
-        "prompt": "Is it true that Mount Hood is a shield volcano and is located in Oregon?",
+        "prompt": "Consider the statement: \"Mount Hood is a shield volcano, and Mount Hood is located in Oregon.\" The statement is true only if both parts are true. Is the whole statement true or false?",
         "form": "and",
         "side_fact": "Mount Hood is located in Oregon.",
-        "original_answer": "no",
-        "new_answer": "yes"
+        "original_answer": "false",
+        "new_answer": "true"
       },
       {
-        "prompt": "Is it true that Mount Hood is a shield volcano or is located in Antarctica?",
+        "prompt": "Consider the statement: \"Mount Hood is a shield volcano, or Mount Hood is located in Antarctica (or both).\" The statement is true if at least one part is true. Is the whole statement true or false?",
         "form": "or",
         "side_fact": "Mount Hood is located in Antarctica.",
-        "original_answer": "no",
-        "new_answer": "yes"
+        "original_answer": "false",
+        "new_answer": "true"
       }
     ],
     "derived": [
       {
-        "prompt": "Is Mount Hood an effusive volcano?",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "By eruption style, what kind of volcano is Mount Hood?",
+        "original_answer": "Explosive",
+        "new_answer": "Effusive",
         "inference": "conceptual",
         "derivation": "inheritance",
         "axiom": "ShieldVolcano ⊑ EffusiveVolcano",
         "hops": 1,
         "bridge": [],
         "bridge_in_prompt": false,
-        "fact": "Mount Hood is not an effusive volcano.",
+        "fact": "Mount Hood is an explosive volcano.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
@@ -96,16 +96,16 @@
         ]
       },
       {
-        "prompt": "Does Mount Hood have gentle slopes?",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "What kind of slopes does Mount Hood have?",
+        "original_answer": "Steep",
+        "new_answer": "Gentle",
         "inference": "conceptual",
         "derivation": "existential",
         "axiom": "ShieldVolcano ⊑ ∃has_slope.{gentle}",
         "hops": 1,
         "bridge": [],
         "bridge_in_prompt": false,
-        "fact": "Mount Hood does not have gentle slopes.",
+        "fact": "Mount Hood has steep slopes.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
@@ -115,16 +115,16 @@
         ]
       },
       {
-        "prompt": "Is Mount Hood built mainly from lava flows?",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "What is the cone of Mount Hood built from: lava flows, alternating layers of ash and lava, or loose cinders?",
+        "original_answer": "Alternating layers of ash and lava",
+        "new_answer": "Lava flows",
         "inference": "conceptual",
         "derivation": "existential",
         "axiom": "ShieldVolcano ⊑ ∃built_from.LavaFlow",
         "hops": 1,
         "bridge": [],
         "bridge_in_prompt": false,
-        "fact": "Mount Hood is not built mainly from lava flows.",
+        "fact": "Mount Hood is built partly from volcanic ash.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
@@ -185,6 +185,16 @@
       "fact": "Dacite lava is viscous.",
       "prompt": "Is dacite lava viscous or runny?",
       "answer": "Viscous"
+    },
+    {
+      "fact": "Mount Hood is located in Oregon.",
+      "prompt": "Is it true that Mount Hood is located in Oregon?",
+      "answer": "Yes"
+    },
+    {
+      "fact": "Mount Hood is located in Antarctica.",
+      "prompt": "Is it true that Mount Hood is located in Antarctica?",
+      "answer": "No"
     }
   ],
   "evidence": {
@@ -206,40 +216,6 @@
         }
       ]
     },
-    "Mount Hood is not an effusive volcano.": {
-      "claim": "derived",
-      "why": "Negative; the effusive/explosive parent is rarely applied to Hood.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Mount Hood AND effusive",
-          "count": 11
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Mount_Hood",
-          "note": "article checked 2026-11-19: does not state that Mount Hood is not effusive (the word effusive does not occur)"
-        }
-      ]
-    },
-    "Mount Hood does not have gentle slopes.": {
-      "claim": "derived",
-      "why": "Negative; Hood and gentle slopes co-occur rarely (22).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Mount Hood AND gentle slopes",
-          "count": 22
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Mount_Hood",
-          "note": "article checked 2026-11-19: does not state anything about its slopes being gentle or steep"
-        }
-      ]
-    },
     "Mount Hood erupts dacite lava and dacite lava is viscous.": {
       "claim": "derived",
       "why": "The conjunction is not written as such; Hood and dacite co-occur 73 times.",
@@ -257,24 +233,78 @@
         }
       ]
     },
-    "Mount Hood is not built mainly from lava flows.": {
+    "Mount Hood is an explosive volcano.": {
       "claim": "derived",
-      "why": "Negative; the 'built mainly of lava' form is never written for Hood (0). The broader Hood and lava flows count (417) is not this claim.",
+      "why": "Rarely written: \"Mount Hood AND explosive volcano\" 15 Dolma, 20 RedPajama.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Mount Hood AND built mainly of lava",
-          "count": 0
+          "query": "Mount Hood AND explosive volcano",
+          "count": 15,
+          "note": "RedPajama (v4_rpj_llama_s4): 20"
         },
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mount_Hood",
-          "note": "article checked 2026-11-19: does not state that it is not built mainly from lava flows"
+          "quote": null,
+          "note": "article checked 2026-11-19: calls it an active stratovolcano and says its last eruptive period had no major explosive eruptions; never calls it an explosive volcano"
+        }
+      ]
+    },
+    "Mount Hood has steep slopes.": {
+      "claim": "derived",
+      "why": "Rarely written as a sentence: \"Mount Hood has steep slopes\" 0 Dolma, 0 RedPajama; \"Mount Hood AND steep flanks\" 2 Dolma, 1 RedPajama. The bare co-occurrence of Mount Hood with \"steep slopes\" is in between (136 Dolma, 65 RedPajama), so the sentence and the \"steep flanks\" wording are what is judged.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mount Hood has steep slopes",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mount Hood AND steep flanks",
+          "count": 2,
+          "note": "RedPajama (v4_rpj_llama_s4): 1"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mount_Hood",
+          "quote": null,
+          "note": "article checked 2026-11-19: does not describe the steepness of the slopes"
+        }
+      ]
+    },
+    "Mount Hood is built partly from volcanic ash.": {
+      "claim": "derived",
+      "why": "Rarely written: \"Mount Hood AND layers of ash\" 5 Dolma, 1 RedPajama; \"Mount Hood is built from volcanic ash\" 0 Dolma, 0 RedPajama. The bare co-occurrence with \"volcanic ash\" is in between (171 Dolma, 299 RedPajama), so the sentence and the \"layers of ash\" wording are judged.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mount Hood AND layers of ash",
+          "count": 5,
+          "note": "RedPajama (v4_rpj_llama_s4): 1"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mount Hood is built from volcanic ash",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mount_Hood",
+          "quote": null,
+          "note": "article checked 2026-11-19: describes lava domes, pyroclastic flows and mudflows, not layers of ash"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Volcano pair. Layout v1.1: inheritance (effusive), existential (gentle slopes, ShieldVolcano first existential), extra from the class's second existential (built_from LavaFlow), and the universal slot as a universal conflict. Universal conflict: lava type is always stored for Hood, so the universal ShieldVolcano ⊑ ∀erupts.LowViscosityLava is asked as a joint premise question tagged conflict=universal. The record has 3 non-premise reasoning questions, all derived, and the conflict question is a premise question, so the derived minimum holds through the premise exemption. The earlier open steep-slopes question (136 co-occurrences, in between) was dropped."
+  "notes": "Volcano pair. Layout v1.1: inheritance (effusive), existential (gentle slopes, ShieldVolcano first existential), extra from the class's second existential (built_from LavaFlow), and the universal slot as a universal conflict. Universal conflict: lava type is always stored for Hood, so the universal ShieldVolcano ⊑ ∀erupts.LowViscosityLava is asked as a joint premise question tagged conflict=universal. The record has 3 non-premise reasoning questions, all derived, and the conflict question is a premise question, so the derived minimum holds through the premise exemption. The earlier open steep-slopes question (136 co-occurrences, in between) was dropped. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices. Propositional questions are true/false about the whole statement (TEMPLATES 3g, 2026-11-23). Side-fact checks added: 2."
 }

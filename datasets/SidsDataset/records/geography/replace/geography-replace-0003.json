@@ -54,40 +54,40 @@
     ],
     "propositional": [
       {
-        "prompt": "Is it true that Bergen does not have a Mediterranean climate?",
+        "prompt": "Consider the statement: \"Bergen does not have a Mediterranean climate.\" Is this whole statement true or false?",
         "form": "not",
         "side_fact": null,
-        "original_answer": "yes",
-        "new_answer": "no"
+        "original_answer": "true",
+        "new_answer": "false"
       },
       {
-        "prompt": "Is it true that Bergen has a Mediterranean climate and is a city in Norway?",
+        "prompt": "Consider the statement: \"Bergen has a Mediterranean climate, and Bergen is a city in Norway.\" The statement is true only if both parts are true. Is the whole statement true or false?",
         "form": "and",
         "side_fact": "Bergen is a city in Norway.",
-        "original_answer": "no",
-        "new_answer": "yes"
+        "original_answer": "false",
+        "new_answer": "true"
       },
       {
-        "prompt": "Is it true that Bergen has a Mediterranean climate or lies on the Amazon River?",
+        "prompt": "Consider the statement: \"Bergen has a Mediterranean climate, or Bergen lies on the Amazon River (or both).\" The statement is true if at least one part is true. Is the whole statement true or false?",
         "form": "or",
         "side_fact": "Bergen lies on the Amazon River.",
-        "original_answer": "no",
-        "new_answer": "yes"
+        "original_answer": "false",
+        "new_answer": "true"
       }
     ],
     "derived": [
       {
-        "prompt": "Is Bergen in a subtropical climate zone?",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "By broad climate zone, what kind of climate does Bergen have?",
+        "original_answer": "Temperate",
+        "new_answer": "Subtropical",
         "inference": "conceptual",
         "derivation": "inheritance",
         "axiom": "MediterraneanClimatePlace ⊑ SubtropicalClimatePlace",
         "hops": 1,
         "bridge": [],
         "bridge_in_prompt": false,
-        "fact": "Bergen is not in a subtropical climate zone.",
-        "derivability": "very_likely",
+        "fact": "Bergen is in a temperate climate zone.",
+        "derivability": "very_unlikely",
         "determinacy": "determinate",
         "chain": [
           "Bergen has a Mediterranean climate. (edit)",
@@ -115,16 +115,16 @@
         ]
       },
       {
-        "prompt": "Does Bergen have a dry season in summer?",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "In which season does Bergen have its dry season, if it has one?",
+        "original_answer": "None, it rains in every season",
+        "new_answer": "Summer",
         "inference": "conceptual",
         "derivation": "universal",
         "axiom": "MediterraneanClimatePlace ⊑ ∀dry_season_in.{summer}",
         "hops": 1,
         "bridge": [],
         "bridge_in_prompt": false,
-        "fact": "Bergen does not have a dry season in summer.",
+        "fact": "Bergen does not have a dry season.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
@@ -134,16 +134,16 @@
         ]
       },
       {
-        "prompt": "Does Bergen have hot, dry summers?",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "What is the typical temperature pattern in Bergen?",
+        "original_answer": "Mild winters and cool summers",
+        "new_answer": "Hot, dry summers",
         "inference": "conceptual",
         "derivation": "existential",
         "axiom": "MediterraneanClimatePlace ⊑ ∃has_temperature_pattern.{hot dry summers}",
         "hops": 1,
         "bridge": [],
         "bridge_in_prompt": false,
-        "fact": "Bergen does not have hot, dry summers.",
+        "fact": "Bergen has mild winters and cool summers.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
@@ -171,6 +171,16 @@
       "fact": "Bergen has an oceanic climate.",
       "prompt": "What type of climate does Bergen have?",
       "answer": "An oceanic climate"
+    },
+    {
+      "fact": "Bergen is a city in Norway.",
+      "prompt": "Is it true that Bergen is a city in Norway?",
+      "answer": "Yes"
+    },
+    {
+      "fact": "Bergen lies on the Amazon River.",
+      "prompt": "Is it true that Bergen lies on the Amazon River?",
+      "answer": "No"
     }
   ],
   "evidence": {
@@ -199,24 +209,6 @@
         }
       ]
     },
-    "Bergen is not in a subtropical climate zone.": {
-      "claim": "derived",
-      "why": "Negative class-rule conclusion, rarely co-occurring with subtropical climate (Dolma, RedPajama counts below).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Bergen AND subtropical climate",
-          "count": 37,
-          "note": "RedPajama (v4_rpj_llama_s4): 10"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Bergen",
-          "note": "article checked 2026-11-21: does not state that the city is outside a subtropical climate zone (the word subtropical does not occur)"
-        }
-      ]
-    },
     "Bergen gets the most rain in autumn.": {
       "claim": "derived",
       "why": "Rainiest-season phrasing is rare (counts below); the article says only that rain is plentiful in all seasons.",
@@ -242,7 +234,25 @@
         }
       ]
     },
-    "Bergen does not have a dry season in summer.": {
+    "Bergen is in a temperate climate zone.": {
+      "claim": "stored",
+      "why": "Wikipedia states it: the climate section opens \"Bergen has a temperate oceanic climate\". Counts: \"Bergen AND temperate\" 1317 Dolma, 618 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Bergen AND temperate",
+          "count": 1317,
+          "note": "RedPajama (v4_rpj_llama_s4): 618"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bergen",
+          "quote": "Bergen has a temperate oceanic climate"
+        }
+      ]
+    },
+    "Bergen does not have a dry season.": {
       "claim": "derived",
       "why": "Negative; dry-season phrasing is rare (counts below).",
       "sources": [
@@ -260,25 +270,25 @@
         }
       ]
     },
-    "Bergen does not have hot, dry summers.": {
+    "Bergen has mild winters and cool summers.": {
       "claim": "derived",
-      "why": "Negative; never written (0).",
+      "why": "Rarely written together (counts below).",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Bergen AND hot dry summers",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "query": "Bergen AND mild winters and cool summers",
+          "count": 26,
+          "note": "RedPajama (v4_rpj_llama_s4): 25"
         },
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Bergen",
-          "note": "article checked 2026-11-21: does not state hot, dry summers (it says mild summers)"
+          "note": "article checked 2026-11-21: says the winters are mild but calls the summers mild too and the winters cool in another sentence, so the combined statement (mild winters and cool summers) is never made"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Concept assertion, Mediterranean/oceanic pair (0001 uses monsoon/desert, 0002 volcano). Oceanic to Mediterranean: Bergen is oceanic by Köppen and in common belief, and its autumn rain peak (September to November) makes the existential answer change (winter is not already the rainiest season). Alesund replaced by Bergen after the 2026-11-21 model audit (the models missed the Alesund edited fact and its seasons; Bergen is the better-known Norwegian city, and 'Bergen AND subtropical climate' counts 37 and 10, against the 343 the inventory recorded for plain 'Bergen AND subtropical'). Stavanger was replaced earlier (its article states late autumn and winter as the wet season) and Kristiansand for a 1,601 count. Layout v1.1: inheritance (subtropical, the distinguishing parent), existential (rainier season, first existential), universal (dry season), extra from the second existential (hot dry summers). Seattle avoided. Context says 'cool, damp' (old answer) and names no new answer."
+  "notes": "Concept assertion, Mediterranean/oceanic pair (0001 uses monsoon/desert, 0002 volcano). Oceanic to Mediterranean: Bergen is oceanic by Köppen and in common belief, and its autumn rain peak (September to November) makes the existential answer change (winter is not already the rainiest season). Alesund replaced by Bergen after the 2026-11-21 model audit (the models missed the Alesund edited fact and its seasons; Bergen is the better-known Norwegian city, and 'Bergen AND subtropical climate' counts 37 and 10, against the 343 the inventory recorded for plain 'Bergen AND subtropical'). Stavanger was replaced earlier (its article states late autumn and winter as the wet season) and Kristiansand for a 1,601 count. Layout v1.1: inheritance (subtropical, the distinguishing parent), existential (rainier season, first existential), universal (dry season), extra from the second existential (hot dry summers). Seattle avoided. Context says 'cool, damp' (old answer) and names no new answer. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices. Propositional questions are true/false about the whole statement (TEMPLATES 3g, 2026-11-23). Side-fact checks added: 2."
 }
