@@ -80,7 +80,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `located_in` | a is located in b | associative | `transitive`, `asymmetric`, `inverse:contains`, `cardinality:many` | Lyon is in France. |
 | `borders` | a borders b | associative | `symmetric`, `cardinality:many` | France borders Spain. |
 | `has_capital` | a's capital is b | associative | `functional`, `inverse:capital_of` | France's capital is Paris. |
-| `capital_of` | a is the capital of b | associative | `functional`, `inverse:has_capital`, `subproperty:located_in`, `chain:located_in->located_in`, `chain:has_currency->has_currency`, `chain:drives_on->drives_on` | Paris is the capital of France. |
+| `capital_of` | a is the capital of b | associative | `functional`, `inverse:has_capital`, `chain:located_in->located_in`, `chain:has_currency->has_currency`, `chain:drives_on->drives_on` | Paris is the capital of France. |
 | `on_river` | city a lies on river b | associative | `inverse:flows_through`, `chain:drains_into->in_drainage_basin_of`, `subproperty:in_drainage_basin_of`, `cardinality:many` | Baghdad lies on the Tigris. |
 | `in_time_zone` | place a observes time zone b | associative | `functional` | The Golden Gate Bridge is in the Pacific Time Zone. |
 | `formed_by` | landform a was formed (carved, raised, laid down) by process or agent b | causal | `causal`, `asymmetric`, `inverse:formed`, `cardinality:many` | The Himalayas were formed by the collision of the Indian and Eurasian plates. |
