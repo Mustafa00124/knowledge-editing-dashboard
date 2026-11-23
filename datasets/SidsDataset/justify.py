@@ -352,7 +352,7 @@ class Problem:
 
 def order_key(uid):
     # Try dropping catalogue property axioms and world adds first, the edit last.
-    rank = {'rbox': 0, 'distinct': 1, 'add': 2, 'store': 2, 'bg': 3, 'given': 3, 'edit': 9}
+    rank = {'rbox': 0, 'distinct': 1, 'add': 2, 'store': 2, 'concept': 3, 'bg': 4, 'given': 4, 'edit': 9}
     return (rank.get(uid.split(':')[0], 5), uid)
 
 
@@ -391,6 +391,128 @@ def routes_named(names, sets):
     return True
 
 
+# ---------------------------------------------------------------- shapes (does the label's axiom shape appear?)
+
+# The subtype labels the shape check verifies (a revamp derived item's `derivation`,
+# for its conceptual and relational `inference`); premise questions are checked by
+# the repair worlds instead.
+SHAPE_LABELS = ('inheritance', 'existential', 'universal', 'inverse', 'symmetry', 'chain', 'transitivity',
+                'subproperty')
+SHAPE_INFERENCES = ('conceptual', 'relational')
+# Property-axiom unit -> shape. A catalogue axiom OWL cannot take (the ~40
+# functional / asymmetric tags kept as rules, owl/relations_report.md) is
+# still one rbox unit that carries its tag, so it is classified by the tag.
+CHAR_SHAPE = {'transitive': 'transitivity', 'symmetric': 'symmetry', 'asymmetric': 'asymmetry',
+              'functional': 'functional', 'inverse_functional': 'functional',
+              'reflexive': 'reflexivity', 'irreflexive': 'irreflexivity'}
+PAX_SHAPE = {'pinv': 'inverse', 'psub': 'subproperty', 'chain': 'chain', 'pdisjoint': 'property_disjointness'}
+# Facts that only link things (not a reasoning step of their own).
+GLUE = ('class_assertion', 'role_assertion', 'role_presupposition', 'negative_role_assertion', 'identity')
+
+
+def rhs_shapes(rhs, equiv=False):
+    """[(shape, role)] one class inclusion's right-hand side states: a named
+    class (inheritance), a some-values restriction or a nominal filler
+    (existential), an all-values restriction (universal); conjuncts count
+    one by one."""
+    k = rhs[0]
+    if k == 'class':
+        return [('inheritance', None)] if rhs[1] not in ('Thing', 'Nothing') else [('other_class_axiom', None)]
+    if equiv:
+        return [('other_class_axiom', None)]
+    if k == 'some':
+        return [('existential', rhs[1][1])]
+    if k == 'value':
+        return [('existential', rhs[1][1])]
+    if k == 'only':
+        return [('universal', rhs[1][1])]
+    if k == 'and':
+        return [x for c in rhs[1] for x in rhs_shapes(c)]
+    return [('other_class_axiom', None)]
+
+
+def rule_shape(t):
+    """The property axiom a rule stands for (a record may state a chain,
+    inverse, symmetry or transitivity as an explicit rule); class atoms in
+    the body are guards and ignored."""
+    body, head = t[1], t[2]
+    if any(h[0] == 'same' for h in head):
+        return 'functional'
+    if any(h[0] == 'class' and h[1] == 'Nothing' for h in head):
+        return 'disjointness'
+    props = [(a[1], tuple(a[2])) for a in body if a[0] == 'prop']
+    if len(head) == 1 and head[0][0] == 'prop' and props and len(props) == sum(1 for a in body if a[0] != 'class') \
+            and len(props) <= 2:
+        s, (u, v) = head[0][1], tuple(head[0][2])
+        if len(props) == 1:
+            r, (x, y) = props[0]
+            if (u, v) == (x, y):
+                return 'subproperty'
+            if (u, v) == (y, x):
+                return 'symmetry' if r == s else 'inverse'
+        else:
+            for (r1, (x, y)), (r2, (y2, z)) in (props, props[::-1]):
+                if y == y2 and (u, v) == (x, z):
+                    return 'transitivity' if r1 == r2 == s else 'chain'
+    return 'rule'
+
+
+def fact_shapes(a):
+    """[(shape, detail)] for one fact / class axiom string."""
+    t = D.parse_axiom(a)
+    k = t[0]
+    if k in ('sub', 'equiv'):
+        if t[1][0] != 'class':
+            return [('other_class_axiom', None)]
+        return rhs_shapes(t[2], equiv=k == 'equiv') if k == 'sub' else \
+            [('inheritance', None) if t[2][0] == 'class' and t[2][1] not in ('Thing', 'Nothing')
+             else ('other_class_axiom', None)]
+    if k == 'disjoint':
+        return [('disjointness', None)]
+    if k == 'rule':
+        return [(rule_shape(t), None)]
+    if k == 'prop':
+        return [('role_assertion', (t[1], t[2], t[3]))]
+    if k == 'nprop':
+        return [('negative_role_assertion', None)]
+    if k == 'type':
+        ce = t[2]
+        if ce[0] == 'some':      # "x : r some Thing": the presupposition that x has a value
+            return [('role_presupposition', (ce[1][1], t[1]))]
+        return [('class_assertion', None)]
+    return [('identity', None)]
+
+
+def query_individuals(fq):
+    """The individuals a query asks about (a find's subject, an ask's)."""
+    out = set()
+    if 'find' in fq:
+        out.add(D.parse_find(fq['find'])[0])
+    for a in D.ask_list(fq.get('ask') or []):
+        out |= D.names_in(D.parse_axiom(a))['ind']
+    return out
+
+
+def shape_verdict(label, justs):
+    """Verdict of one question's label from the justifications of its answer
+    (each {'units', 'shapes', ...}): confirmed (every minimal justification
+    has the labelled shape), mixed (some do), other_shape (none do), or
+    not_checked."""
+    if not justs:
+        return {'verdict': 'not_checked', 'label': label, 'why': 'no justification'}
+    has = [j for j in justs if label in j['shapes']]
+    lack = [j for j in justs if label not in j['shapes']]
+    v = 'confirmed' if not lack else 'mixed' if has else 'other_shape'
+    out = {'verdict': v, 'label': label, 'n': len(justs)}
+    if lack:
+        out['without'] = [{'units': j['units'], 'shapes': j['shapes']} for j in lack]
+    if has and lack:
+        out['with'] = [{'units': j['units'], 'shapes': j['shapes']} for j in has]
+    if v == 'other_shape':
+        out['shapes_used'] = sorted({s for j in lack for s in j['shapes']})
+    return out
+
+
 # ---------------------------------------------------------------- one record
 
 class Justifier(R.Record):
@@ -403,8 +525,12 @@ class Justifier(R.Record):
                             for k, v in (self.f.get(field) or {}).items()}
                      for kind, field in (('bridge', 'bridge_refs'), ('revision_facts', 'revision_refs'))}
 
-    def units_for(self, fq, phase, w):
-        """{unit id: unit} and the base relation table of a phase in world w."""
+    def units_for(self, fq, phase, w, nostored=False):
+        """{unit id: unit} and the base relation table of a phase in world w.
+        nostored (pre phase): leave out the stored beliefs the edit overrides
+        (the record's top-level `gives_up`), so the original answer has to
+        follow from the original fact and the axioms, not from its own stored
+        copy (the shape check of a delete, whose only answer is pre edit)."""
         spec = self.worlds.get(w) or {}
         units = {}
 
@@ -416,7 +542,7 @@ class Justifier(R.Record):
             units[uid] = {'kind': kind, 'facts': facts, 'pax': pax, 'text': text or '; '.join(axioms)}
         if phase == 'pre':
             edit = list(self.f.get('original') or [])
-            gone = set()
+            gone = set(self.common_gu) if nostored else set()
         else:
             edit = list(self.f.get('edit') or []) if self.op != 'delete' else []
             gone = self.common_gu | set(spec.get('gives_up') or [])
@@ -425,6 +551,8 @@ class Justifier(R.Record):
         for k, v in self.bg.items():
             if k not in gone:
                 add(f'bg:{k}', 'bg', v, text=f'{k}: ' + '; '.join(v))
+        for i, a in enumerate(self.concept_ax):     # CONCEPTS.md axioms (encoding key `concepts`)
+            add(f'concept:{i}', 'concept', [a])
         for i, a in enumerate(spec.get('stores') or []):
             add(f'store:{i}', 'store', [a])
         if phase == 'post':
@@ -439,6 +567,13 @@ class Justifier(R.Record):
         table0 = json.loads(json.dumps(self.base_table))
         for name, tags in (self.f.get('relations') or {}).items():
             table0[name] = RL.parse_tags(tags) | {'catalogued': False}
+        # Property axioms stated as background beliefs (e.g. capital_func,
+        # Func(capital_of)) leave the catalogue table, as in reason.py; they
+        # come back only through their bg unit while it is kept.
+        for items in self.bg.values():
+            for a in items:
+                if D.is_property_axiom(D.parse_axiom(a)):
+                    R.apply_property_axiom(table0, D.parse_axiom(a), False)
         removed = self.edit_props if phase == 'pre' else self.orig_props
         for a in removed:
             R.apply_property_axiom(table0, D.parse_axiom(a), False)
@@ -450,8 +585,8 @@ class Justifier(R.Record):
             names |= D.names_in(D.parse_find(fq_part)[1])['rel']
         for expr in (fq.get('choices') or {}).values():
             names |= D.names_in(D.parse_ce(expr))['rel']
-        if 'ask' in fq:
-            names |= D.names_in(D.parse_axiom(fq['ask']))['rel']
+        for a in D.ask_list(fq.get('ask') or []):
+            names |= D.names_in(D.parse_axiom(a))['rel']
         # pax of units may name relations missing from the table
         for u in units.values():
             for t in u['pax']:
@@ -509,6 +644,8 @@ class Justifier(R.Record):
             if ce == '?':
                 return ('probe', ('member', subj, D.parse_ce(fq['choices'][exp]))), f'{subj} : {fq["choices"][exp]}'
             return ('probe', ('member', subj, R.subst(ce, exp))), f'{subj} : {fq["find"]} = {exp}'
+        if not isinstance(fq['ask'], str):
+            return None, 'a conjunction of claims (joint premise question): checked by the repair worlds'
         yn = D.yes_no(expected)
         mode = fq.get('mode', 'holds')
         claim = D.parse_axiom(fq['ask'])
@@ -527,11 +664,11 @@ class Justifier(R.Record):
             return ('probe', neg), f'not ({fq["ask"]})'
         return None, f'"{expected}" under mode {mode}: the claim does not follow (nothing to justify)'
 
-    def justify(self, fq, qi, phase, w, expected, single=False):
+    def justify(self, fq, qi, phase, w, expected, single=False, nostored=False):
         target, desc = self.target_for(fq, qi, expected)
         if target is None:
             return {'status': 'nothing', 'detail': desc}
-        units, table0 = self.units_for(fq, phase, w)
+        units, table0 = self.units_for(fq, phase, w, nostored)
         pb = Problem(self, units, table0, target, self.stats)
         t0 = time.time()
         res = pb.all_justifications(self.max_just, self.budget, single=single)
@@ -594,7 +731,10 @@ class Justifier(R.Record):
             types |= set(ty)
             role = u['kind']
             br, rv = [], []
-            if u['kind'] in ('bg', 'given', 'store', 'add'):
+            if u['kind'] == 'concept':
+                role = 'concept'            # an imported CONCEPTS.md axiom: definitional, not a bridge or hop
+                support.append(uid)
+            elif u['kind'] in ('bg', 'given', 'store', 'add'):
                 br = self.unit_bridges(uid, u, qi)
                 rv = [] if br else self.unit_sentences(uid, u, qi, 'revision_facts')
                 key = uid.split(':', 1)[1]
@@ -617,6 +757,10 @@ class Justifier(R.Record):
                 elif is_typing(u):
                     role = 'typing'
                     support.append(uid)
+                elif u['facts'] and not u['pax'] and all(fact_shapes(a)[0][0] == 'role_presupposition'
+                                                         for a in u['facts']):
+                    role = 'presupposition'     # "x : r some Thing": the question presupposes a value
+                    support.append(uid)
                 else:
                     role = 'unlisted'
                     extra.append(uid)
@@ -626,9 +770,50 @@ class Justifier(R.Record):
         ncls = sum(1 for uid in J for a in units[uid]['facts'] if D.parse_axiom(a)[0] in ('sub', 'equiv'))
         if ncls >= 2:
             types.add('subclass_transitivity')
+        shapes, link = self.justification_shapes(units, J, fq)
         return {'units': sorted(J, key=order_key), 'items': items, 'types': sorted(types),
+                'shapes': shapes, **({'universal_link': link} if link else {}),
                 'uses_edit': 'edit' in J, 'uses_premises': bool({f'bg:{k}' for k in premises} & set(J)), 'bridges_covered': covered, 'revision_used': revision,
                 'unlisted': extra, 'hops': 1 + len(covered) + len(extra)}
+
+    def justification_shapes(self, units, J, fq):
+        """(shapes, universal link) of one justification: the axiom shapes its
+        units state (class inclusion -> inheritance, restrictions -> existential
+        / universal, property axioms and the rules standing for them), minus the
+        glue facts. A universal restriction C ⊑ r only D counts as `universal`
+        only with a stored role assertion on r (or the presupposition
+        "x : r some Thing") that involves the asked-about individual; without
+        one it is `universal_unlinked`."""
+        shapes, universals, assertions, presups = set(), [], [], []
+        for uid in J:
+            u = units[uid]
+            for t in u['pax']:
+                shapes.add(CHAR_SHAPE.get(t[1]) if t[0] == 'char' else PAX_SHAPE[t[0]])
+            for a in u['facts']:
+                for sh, det in fact_shapes(a):
+                    if sh == 'universal':
+                        universals.append(det)
+                    elif sh == 'role_assertion':
+                        assertions.append(det)
+                    elif sh == 'role_presupposition':
+                        presups.append(det)
+                    else:
+                        shapes.add(sh)
+        inds = query_individuals(fq)
+        link = []
+        for role in dict.fromkeys(universals):
+            kinds = []
+            if any(r == role and (a in inds or b in inds) for r, a, b in assertions):
+                kinds.append('role assertion')
+            if any(r == role and a in inds for r, a in presups):
+                kinds.append('presupposition')
+            if kinds:
+                link.append({'role': role, 'by': kinds})
+                shapes.add('universal')
+            else:
+                shapes.add('universal_unlinked')
+        shapes.discard(None)
+        return sorted(shapes - set(GLUE)), link
 
     # ----- comparison with the record
 
@@ -735,7 +920,13 @@ class Justifier(R.Record):
         """(base fields, not_checked entry or None) for one query."""
         rq = self.rec['queries']['derived'][qi]
         ans = self.answers(qi)
-        base = {'q': qi, 'derivation': rq['derivation'], 'determinacy': ans['determinacy'], 'logic': rq['logic']}
+        base = {'q': qi, 'derivation': rq['derivation'], 'determinacy': ans['determinacy'], 'logic': rq.get('logic')}
+        if 'inference' in rq:
+            base['inference'] = rq['inference']
+        if rq.get('inference') == 'premise':
+            return base, base | {'verdict': 'not_checked', 'shape': {'verdict': 'skipped', 'label': rq['derivation'],
+                                 'why': 'premise question: checked by the repair worlds (reason.py)'},
+                                 'why': 'premise question: checked by the repair worlds (reason.py)'}
         if 'not_checked' in fq or 'exception' in fq:
             return base, base | {'verdict': 'not_checked',
                                  'why': fq.get('not_checked') or 'exception: ' + fq['exception']}
@@ -745,13 +936,16 @@ class Justifier(R.Record):
                                         'follows) and the pre answer restates the deleted fact'}
         return base, None
 
-    def live_worlds(self):
-        return [w for w, s in self.worlds.items() if not s.get('exception')] or ['*']
+    def live_worlds(self, fq=None):
+        live = [w for w, s in self.worlds.items() if not s.get('exception')]
+        if fq and fq.get('worlds'):     # a conditional question: only the worlds that keep its supposition
+            live = [w for w in live if w in fq['worlds']]
+        return live or ['*']
 
-    def post_expected(self, qi):
+    def post_expected(self, qi, fq=None):
         ans = self.answers(qi)
         indeterminate = bool(ans['worlds'])
-        return {w: (ans['worlds'].get(w) if indeterminate else ans['new']) for w in self.live_worlds()}
+        return {w: (ans['worlds'].get(w) if indeterminate else ans['new']) for w in self.live_worlds(fq)}
 
     def check_query(self, fq, qi):
         base, done = self.skip(fq, qi)
@@ -759,12 +953,12 @@ class Justifier(R.Record):
             return done
         t0 = time.time()
         ans = self.answers(qi)
-        live = self.live_worlds()
+        live = self.live_worlds(fq)
         # Main target: the post-edit answer; for a delete (no edit post) or
         # when nothing follows post edit, the pre-edit original answer, with
         # the deleted / original fact as the edit unit. The other phase gets
         # one justification for reference.
-        post_exp = self.post_expected(qi)
+        post_exp = self.post_expected(qi, fq)
         main_phase = 'pre' if self.op == 'delete' or all(v is None for v in post_exp.values()) else 'post'
         post = {w: self.justify(fq, qi, 'post', w, post_exp[w], single=main_phase == 'pre') for w in live}
         if main_phase == 'post' and not any(v['status'] == 'ok' for v in post.values()):
@@ -780,11 +974,69 @@ class Justifier(R.Record):
                     continue
                 by_stores[key] = w
                 pre[w] = self.justify(fq, qi, 'pre', w, ans['original'], single=main_phase == 'post')
-        out = self.evaluate(base | {'post': post, 'pre': pre, 'main': main_phase}, fq, qi)
+        pre_ns = {}
+        if self.shape_applies(qi) and ans['original'] is not None and self.op in ('replace', 'delete'):
+            # shape check, pre edit: the original answer from the original fact and the axioms
+            # (the stored belief the edit overrides left out). The only shape evidence of a delete.
+            seen = {}
+            for w in live:
+                key = json.dumps(sorted((self.worlds.get(w) or {}).get('stores') or []))
+                if key in seen:
+                    pre_ns[w] = pre_ns[seen[key]]
+                    continue
+                seen[key] = w
+                pre_ns[w] = self.justify(fq, qi, 'pre', w, ans['original'], nostored=True)
+        out = self.evaluate(base | {'post': post, 'pre': pre, 'main': main_phase, 'pre_nostored': pre_ns}, fq, qi)
         out['seconds'] = round(time.time() - t0, 1)
         return out
 
+    def shape_applies(self, qi):
+        rq = self.rec['queries']['derived'][qi]
+        return rq.get('inference') in SHAPE_INFERENCES and rq['derivation'] in SHAPE_LABELS
+
+    def shape_evaluate(self, out, qi):
+        """The shape check of one query from its justifications: the post-edit
+        answer's (replace, insert), or the original answer's with the stored
+        beliefs left out (delete, or nothing follows post edit). For a replace
+        the pre-edit check is reported too, as `pre`. None when the query has no
+        shape check (premise questions, old records)."""
+        if not self.shape_applies(qi):
+            return None
+        label = self.rec['queries']['derived'][qi]['derivation']
+
+        def pool(d):
+            ok = [v for v in (d or {}).values() if v.get('status') == 'ok']
+            return [j for v in ok for j in v['justifications']], any(v.get('capped') for v in ok), \
+                '; '.join(sorted({v.get('detail') or v['status'] for v in (d or {}).values() if v.get('status') != 'ok'}))
+        phase = 'post' if out['main'] == 'post' else 'pre'
+        justs, capped, why = pool(out['post'] if phase == 'post' else out.get('pre_nostored'))
+        res = shape_verdict(label, justs)
+        res['phase'] = phase if phase == 'post' else 'pre (stored beliefs left out)'
+        if not justs:
+            res['why'] = why or 'nothing to justify'
+        if capped:
+            res['capped'] = True
+        if phase == 'post' and out.get('pre_nostored'):
+            pj, pc, pw = pool(out['pre_nostored'])
+            pre = shape_verdict(label, pj)
+            if not pj:
+                pre['why'] = pw or 'nothing to justify'
+            if pc:
+                pre['capped'] = True
+            res['pre'] = pre
+        return res
+
     def evaluate(self, out, fq, qi):
+        """Legacy verdict (evaluate_metadata) plus the shape check."""
+        res = self.evaluate_metadata(out, fq, qi)
+        shape = self.shape_evaluate(out, qi)
+        if shape is not None:
+            res['shape'] = shape
+        if not res.get('pre_nostored'):
+            res.pop('pre_nostored', None)
+        return res
+
+    def evaluate_metadata(self, out, fq, qi):
         """Verdict and flags of one query from its justifications (out: base
         fields + post, pre, main). No HermiT: --recompare reuses it."""
         rq = self.rec['queries']['derived'][qi]
@@ -840,9 +1092,10 @@ class Justifier(R.Record):
                            'stale': 'encoded now, but no stored justifications'
                                     + (f' (stored: {old["why"]})' if (old or {}).get('why') else '')}
         ans = self.answers(qi)
-        exp = {'post': self.post_expected(qi), 'pre': {w: ans['original'] for w in self.live_worlds()}}
-        out = base | {'main': old['main'], 'post': {}, 'pre': {}}
-        for phase in ('post', 'pre'):
+        exp = {'post': self.post_expected(qi, fq), 'pre': {w: ans['original'] for w in self.live_worlds(fq)},
+               'pre_nostored': {w: ans['original'] for w in self.live_worlds(fq)}}
+        out = base | {'main': old['main'], 'post': {}, 'pre': {}, 'pre_nostored': {}}
+        for phase in ('post', 'pre', 'pre_nostored'):
             for w, v in (old.get(phase) or {}).items():
                 v = dict(v)
                 if v.get('status') == 'ok':
@@ -850,7 +1103,8 @@ class Justifier(R.Record):
                         return base | {'verdict': 'not_checked', 'why': 'stale: expected answers changed',
                                        'stale': f'{phase} {w}: answer {v.get("expected")!r} is now '
                                                 f'{exp[phase].get(w)!r}'}
-                    units, _ = self.units_for(fq, phase, w)
+                    units, _ = self.units_for(fq, 'pre' if phase == 'pre_nostored' else phase, w,
+                                              phase == 'pre_nostored')
                     js = []
                     for j in v['justifications']:
                         gone = [u for u in j['units'] if u not in units]
@@ -929,6 +1183,39 @@ def summary(records):
     return {k: c.get(k, 0) for k in VERDICTS + FLAGS}
 
 
+SHAPE_VERDICTS = ('confirmed', 'mixed', 'other_shape', 'not_checked', 'skipped')
+
+
+def shape_summary(records):
+    """{label: {verdict: count}} over the queries with a shape check."""
+    c = {}
+    for r in records.values():
+        for q in r.get('queries', []):
+            sh = q.get('shape')
+            if sh:
+                c.setdefault(sh['label'], Counter())[sh['verdict']] += 1
+    return {k: {v: n for v, n in sorted(c[k].items(), key=lambda x: SHAPE_VERDICTS.index(x[0]))} for k in sorted(c)}
+
+
+def print_shapes(results):
+    summ = shape_summary(results)
+    if not summ:
+        return
+    print('shape check (label: confirmed / mixed / other_shape / not_checked / skipped):')
+    for label, c in summ.items():
+        print(f'  {label:14}' + '  '.join(f'{v} {c.get(v, 0)}' for v in SHAPE_VERDICTS))
+    for rid, r in sorted(results.items()):
+        for q in r.get('queries', []):
+            sh = q.get('shape') or {}
+            for part, tag in ((sh, ''), (sh.get('pre') or {}, ' [pre]')):
+                if part.get('verdict') in ('mixed', 'other_shape'):
+                    used = part.get('shapes_used') or sorted({s for x in part.get('with', []) + part.get('without', [])
+                                                              for s in x['shapes']})
+                    print(f'{part["verdict"].upper()}{tag} {rid} q{q["q"]} ({sh["label"]}): shapes {", ".join(used)}')
+                elif part.get('verdict') == 'not_checked' and sh.get('verdict') != 'skipped' and tag == '' :
+                    print(f'NOT_CHECKED {rid} q{q["q"]} ({sh["label"]}): {part.get("why")}')
+
+
 def flagged(rid, q):
     """One line per verdict other than match, and per flag."""
     lines = []
@@ -966,6 +1253,8 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('ids', nargs='*')
     ap.add_argument('--topic')
+    ap.add_argument('--revamp', action='store_true',
+                    help='only the revamp records (main split and dev_revamp), not the earlier dev records')
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--max-just', type=int, default=MAX_JUST, help='justifications per entailment (default 5)')
     ap.add_argument('--budget', type=float, default=BUDGET, help='seconds per entailment for the hitting-set tree')
@@ -977,6 +1266,8 @@ def main(argv):
     if args.recompare:
         return main_recompare(args)
     scope = R.all_record_ids(args.topic)
+    if args.revamp:
+        scope = [p.stem for d in ('records', 'dev_revamp') for p in sorted((R.ROOT / d).glob(f'{args.topic or "*"}/*/*.json'))]
     have = {p.stem for p in (R.OWL_DIR / 'formal').glob('*.json')}
     ids = args.ids or [r for r in scope if r in have]
     t0 = time.time()
@@ -987,6 +1278,7 @@ def main(argv):
     records = old.get('records', {})
     records.update(results)
     report = {'generated': time.strftime('%Y-%m-%d %H:%M:%S'), 'summary': summary(records),
+              'shape_summary': shape_summary(records),
               'records_checked': len(records), 'max_just': args.max_just, 'budget': args.budget,
               'records': dict(sorted(records.items()))}
     args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n')
@@ -997,6 +1289,7 @@ def main(argv):
           f'{len(secs)} queries, {sum(secs) / max(1, len(secs)):.1f}s each on average, max {max(secs, default=0):.0f}s')
     print('  ' + '  '.join(f'{k} {v}' for k, v in summary(results).items()))
     print_flagged(results)
+    print_shapes(results)
     print(f'report: {args.report}')
     return 0
 
@@ -1026,12 +1319,14 @@ def main_recompare(args):
     before = summary({i: records[i] for i in ids if i in records})
     records.update(results)
     old.update({'recompared': time.strftime('%Y-%m-%d %H:%M:%S'), 'summary': summary(records),
+                'shape_summary': shape_summary(records),
                 'records_checked': len(records), 'records': dict(sorted(records.items()))})
     args.report.write_text(json.dumps(old, ensure_ascii=False, indent=1) + '\n')
     print(f'recompared {len(ids)} records in {time.time() - t0:.0f}s (no HermiT)')
     print('  before: ' + '  '.join(f'{k} {v}' for k, v in before.items()))
     print('  after:  ' + '  '.join(f'{k} {v}' for k, v in summary(results).items()))
     print_flagged(results)
+    print_shapes(results)
     print(f'report: {args.report}')
     return 0
 
