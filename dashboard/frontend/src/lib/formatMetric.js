@@ -4,11 +4,11 @@
 // metric added by the runner shows up without a frontend change.
 const LABELS = {
   bertscore_edit_succ: 'Edit success BERTScore',
-  bertscore_portability: 'Generalizability BERTScore',
-  bertscore_locality: 'Specificity BERTScore',
+  bertscore_portability: 'Portability BERTScore',
+  bertscore_locality: 'Locality BERTScore',
   edit_succ: 'Edit success',
-  portability: 'Generalizability',
-  locality: 'Specificity',
+  portability: 'Portability',
+  locality: 'Locality',
   fluency: 'Answer diversity',
   loss: 'Loss',
   total_sec: 'Time',

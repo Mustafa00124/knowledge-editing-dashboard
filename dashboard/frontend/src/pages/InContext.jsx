@@ -19,8 +19,8 @@ const KB_SIZES = ['1', '10', '100', '1000', '10000']
 const CRITERIA = [
   { key: 'fluency', label: 'Answer diversity' },
   { key: 'reliability', label: 'Rewrite' },
-  { key: 'locality', label: 'Specificity' },
-  { key: 'generalizability', label: 'Generalizability' },
+  { key: 'locality', label: 'Locality' },
+  { key: 'generalizability', label: 'Portability' },
 ]
 const MODE_LABEL = { original: 'Original', exact_match: 'Exact match', bertscore: 'BERTScore', llm_judge: 'LLM judge' }
 

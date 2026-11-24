@@ -231,7 +231,7 @@ export default function Results() {
       )}
 
       {METRIC_MODES.has(mode) && metricKey === 'portability' && (
-        <p className="metric-note">Generalizability is EasyEdit’s portability, Specificity is EasyEdit’s locality (CounterFact’s specificity), and Answer diversity is ROME’s and EasyEdit’s fluency (n-gram entropy), renamed for what they measure here.</p>
+        <p className="metric-note">Portability is EasyEdit’s portability (on Sid’s Dataset the reasoning questions), Locality is EasyEdit’s locality (CounterFact’s specificity), and Answer diversity is ROME’s and EasyEdit’s fluency (n-gram entropy).</p>
       )}
 
       {mode === 'testing' && <TestingResults />}

@@ -3,10 +3,10 @@ import { test } from 'node:test'
 import { queryLabel, queryKeyLabel } from './sidsQueryLabel.js'
 
 test('propositional labels name the connective', () => {
-  assert.equal(queryLabel('propositional', { form: 'not' }), 'Propositional (negation)')
-  assert.equal(queryLabel('propositional', { form: 'and' }), 'Propositional (conjunction)')
-  assert.equal(queryLabel('propositional', { form: 'or' }), 'Propositional (disjunction)')
-  assert.equal(queryLabel('propositional', {}), 'Propositional')
+  assert.equal(queryLabel('propositional', { form: 'not' }), 'Propositional reasoning (negation)')
+  assert.equal(queryLabel('propositional', { form: 'and' }), 'Propositional reasoning (conjunction)')
+  assert.equal(queryLabel('propositional', { form: 'or' }), 'Propositional reasoning (disjunction)')
+  assert.equal(queryLabel('propositional', {}), 'Propositional reasoning')
 })
 
 test('derived labels show hops and the derivation', () => {
@@ -29,7 +29,7 @@ test('keys resolve through the record', () => {
     cross_lingual: [{ language: 'zh' }, { language: 'es' }],
     direct: { prompt: 'q' },
   } }
-  assert.equal(queryKeyLabel('propositional[1]', rec), 'Propositional (disjunction)')
+  assert.equal(queryKeyLabel('propositional[1]', rec), 'Propositional reasoning (disjunction)')
   assert.equal(queryKeyLabel('derived[0]', rec), 'Derived (2 hops, binding)')
   assert.equal(queryKeyLabel('cross_lingual[es]', rec), 'Cross-lingual (es)')
   assert.equal(queryKeyLabel('direct', rec), 'Direct')
@@ -45,6 +45,6 @@ test('related questions show hops and property', () => {
 
 test('task types show after the property; none is left out', () => {
   assert.equal(queryLabel('derived', { hops: 2, derivation: 'none', task: 'binding' }), 'Derived (2 hops, binding)')
-  assert.equal(queryLabel('derived', { hops: 2, derivation: 'chain', task: 'application' }), 'Derived (2 hops, role chain, application)')
+  assert.equal(queryLabel('derived', { hops: 2, derivation: 'chain', task: 'application' }), 'Derived (2 hops, role chain (complex role inclusion), application)')
   assert.equal(queryLabel('derived', { hops: 2, derivation: 'transitivity', task: 'answer' }), 'Derived (2 hops, transitive role)')
 })

@@ -90,10 +90,10 @@ export default function SidsDatasetInfoModal({ onClose }) {
               edit.
             </p>
             <p className="dataset-note">
-              Levels: topic, then belief revision operation, then knowledge form, then a fixed set of queries per record
-              type (15 for main-split ABox revision, 11 for RBox; SPEC, Queries per record type). Two splits: the main
-              split (test) and a separate 120-record dev split for tuning. Relations and
-              their properties are catalogued in <code>datasets/SidsDataset/RELATIONS.md</code>.
+              Levels: topic, then belief revision operation, then knowledge form, then a fixed set of questions per record
+              type (15 on an ABox record, 7 or 8 on a TBox or RBox record; TEMPLATES.md). Two splits: the main split (test,
+              20 records per topic and operation) and a dev split for tuning (6 per topic and operation, no fact shared
+              with main). Classes and relations are catalogued in <code>CONCEPTS.md</code> and <code>RELATIONS.md</code>.
             </p>
           </section>
 
@@ -136,7 +136,7 @@ export default function SidsDatasetInfoModal({ onClose }) {
               ))}
             </dl>
             <div className="sids-axis">
-              <h4>RBox items <span className="sids-rubric-q">11 queries (10 on dev): the edit changes a property of a relation</span></h4>
+              <h4>TBox and RBox records <span className="sids-rubric-q">7 or 8 questions: the edit changes a rule, asked of one instance</span></h4>
               <dl className="sids-axis-values">
                 {RBOX_QUERY_TYPES.map((q) => (
                   <div key={q.key}>
@@ -147,15 +147,18 @@ export default function SidsDatasetInfoModal({ onClose }) {
               </dl>
             </div>
             <div className="sids-axis">
-              <h4>Relation properties <span className="sids-rubric-q">what a related or derived answer rests on</span></h4>
-              <ValueList values={DERIVATIONS} />
-              <h4>Task types <span className="sids-rubric-q">what the question makes the model do</span></h4>
-              <ValueList values={TASKS} />
+              <h4>Reasoning types <span className="sids-rubric-q">what a reasoning question's answer rests on</span></h4>
+              <p>
+                Concept reasoning (TBox axioms): inheritance C ⊑ D, existential C ⊑ ∃R.D, universal C ⊑ ∀R.D. Relational
+                reasoning (RBox axioms): inverse (symmetry a special case), role chain (transitivity a special case),
+                subproperty. Premise revision: the premises of a derived fact, on a belief set revision only. Every
+                question goes through the edit; ABox records ask four, TBox and RBox records two or three of different
+                subtypes on one instance (TEMPLATES.md section 2 says which edit can carry which).
+              </p>
               <p className="dataset-note">
-                Related answers are stored (stated often in text) and must change with the edit; derived answers are
-                worked out in exactly 2 hops. Properties marked with a bridge combine the edit with another fact the
-                model must answer correctly before editing. Composition and binding can stand without a property;
-                reflexivity and asymmetry are not used.
+                Each reasoning question is written without its bridge fact; the bridge is checked on its own, and the
+                audit and evaluation add hinted versions (bridge, rule, both). A justification check (justify.py) confirms
+                each label from the axioms the reasoner actually used, shown in the logic-check window.
               </p>
             </div>
             <div className="sids-axis">
@@ -170,43 +173,22 @@ export default function SidsDatasetInfoModal({ onClose }) {
           </section>
 
           <section>
-            <h3>Determinacy and belief-revision problems</h3>
+            <h3>Belief revision</h3>
             <p>
-              A knowledge system holds a <strong>base</strong> of facts it stores and the <strong>closure</strong> derived
-              from them. We can't see which facts an LLM stores, or under which names, so one edit can have several
-              valid outcomes. Each ABox and TBox derived query is labelled so a failure caused by the method can be told apart
-              from ambiguity built into belief revision.
+              A knowledge system holds a <strong>base</strong> of stored facts and the <strong>closure</strong> derived from
+              them. A <strong>belief base revision</strong> edits a stored fact; a <strong>belief set revision</strong> edits a
+              derived fact, so at least one of its premises must give way, and the premise-revision questions probe which.
+              Every other edit must leave no real choice: applied with the record's facts held fixed it is consistent, or
+              exactly one other belief has to go (named in the record's notes). Universal conflicts and rule conflicts are
+              avoided, not asked.
             </p>
-            <ValueList values={DETERMINACY} />
-            <div className="sids-axis">
-              <h4>How a query is labelled</h4>
-              <p>{DETERMINACY_RULE}</p>
-              <dl className="sids-axis-values">
-                {DETERMINACY_SCENARIOS.map((sc) => (
-                  <div key={sc.key}>
-                    <dt>{sc.label}</dt>
-                    <dd><span className="sids-degrades">{sc.example}</span>{sc.description}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className="sids-axis">
-              <h4>Worlds and chains</h4>
-              <p>
-                A record with an indeterminate query lists 2 to 4 worlds: what the model stored before the edit, or which
-                premise gives way. Each indeterminate query gives an answer and a chain of steps per world; an answer
-                passes if it matches some world. On a belief set revision, a determinate <strong>premise-route</strong> query
-                reaches the edited fact along its premises, where only an inconsistent model gives the old answer.
-              </p>
-            </div>
             <div className="sids-axis">
               <h4>Shape per topic</h4>
               <p>
-                Main split: 20 edits per topic and operation. Revision: ABox 8 (6 belief base revisions, the edited fact stored,
-                and 2 belief set revisions, the edited fact derived), TBox 6, RBox 6. Contraction and expansion
-                pair with the revision records (the same fact removed; the same relation and new value with a made-up
-                subject). Every non-RBox record has 3 determinate 2-hop derived queries; main ABox revision adds 1
-                indeterminate. Dev split: 12 new records per topic, stored edits only, every query determinate.
+                Main split, revision: ABox 8 (3 concept assertions, 3 role assertions, 2 belief set revisions), TBox 6,
+                RBox 6, so 56 reasoning questions per topic. Contraction removes each revision's original fact (questions
+                expect "I don't know"); expansion adds its new value with made-up parts. Dev split: 6 records per
+                operation, one of each edit kind.
               </p>
             </div>
             <div className="sids-axis">
@@ -230,7 +212,7 @@ export default function SidsDatasetInfoModal({ onClose }) {
             <dl className="sids-axis-values">
               {METRICS.map((m) => (
                 <div key={m.key}>
-                  <dt>{m.label}</dt>
+                  <dt>{m.label}{m.usual ? <span className="sids-rubric-q"> usually: {m.usual}</span> : null}</dt>
                   <dd>over {m.over}; {m.reported}.</dd>
                 </div>
               ))}
@@ -244,8 +226,8 @@ export default function SidsDatasetInfoModal({ onClose }) {
               Not layers of the taxonomy: tags that describe each record further, so results can be sliced by them
               within any cell.
             </p>
-            <h4>Change <span className="sids-rubric-q">replace only</span></h4>
-            <p>What the edit does to the original fact: the original value and the new one (old object → object).</p>
+            <h4>Change <span className="sids-rubric-q">every record but expansion</span></h4>
+            <p>What the edit does: revision shows the old value and the new one, contraction the old fact → unknown, and TBox or RBox records the old rule → the new rule.</p>
             <h4>Relation <span className="sids-rubric-q">every record; for RBox, the relation whose property is edited</span></h4>
             <p>Three facets of the record's relation:</p>
             <ValueList values={RELATION_FACETS} />
@@ -256,7 +238,7 @@ export default function SidsDatasetInfoModal({ onClose }) {
             <p className="dataset-note">
               RELATIONS.md is the one place a relation's properties are defined, so records do not copy them.
             </p>
-            <h4>Derivability <span className="sids-rubric-q">edited facts, and every related and derived answer</span></h4>
+            <h4>Derivability <span className="sids-rubric-q">edited facts, and every reasoning question's conclusion</span></h4>
             <p>
               Whether a model holds a fact as a <strong>stored</strong> claim or <strong>works it out</strong> from other
               knowledge. Only the two ends are used. For an edited fact this is the kind of revision: a belief base
@@ -277,10 +259,9 @@ export default function SidsDatasetInfoModal({ onClose }) {
           <section>
             <h3>Size goal</h3>
             <p>
-              Around {CELLS} taxonomy cells: {TOPICS.length} topics × {EDIT_OPERATIONS.length} operations ×{' '}
-              {KNOWLEDGE_FORMS.length} knowledge forms (the {BOXES.length} DL boxes). The goal is {EDITS_PER_CELL_GOAL} edits per cell, so{' '}
-              {EDITS} edits. ABox and TBox edits carry {QUERIES_PER_EDIT} queries and RBox edits {RBOX_QUERIES_PER_EDIT}, so a
-              goal of <strong>{QUERY_GOAL.toLocaleString()} queries</strong>.
+              {TOPICS.length} topics, each with 60 main-split records (20 per operation) and 18 dev records, so{' '}
+              <strong>{(TOPICS.length * 60).toLocaleString()} main and {(TOPICS.length * 18).toLocaleString()} dev records</strong>.
+              Built topic by topic from vetted inventories (Geography and People so far).
             </p>
           </section>
         </div>
