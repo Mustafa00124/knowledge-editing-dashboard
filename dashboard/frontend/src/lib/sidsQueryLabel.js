@@ -35,7 +35,9 @@ export const QUERY_GROUP_LABEL = {
 
 // Question types every record will carry; until a record has one, the card
 // keeps an empty row in its place.
-export const PLACEHOLDER_TYPES = ['related']
+// The revamp has no related questions (they became the reasoning questions), so no
+// type gets an empty placeholder row any more; old dev records still show theirs.
+export const PLACEHOLDER_TYPES = []
 
 export const FORM_LABEL = { not: 'negation', and: 'conjunction', or: 'disjunction' }
 
