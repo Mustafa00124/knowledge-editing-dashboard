@@ -281,7 +281,9 @@ def main(argv=None):
         # conflict turned some questions into premise questions).
         exempt = exemption(rec, non_premise)
         # an expansion (insert) record has no stored question: nothing about a made-up entity is written anywhere
-        exp = None if rec.get('edit_operation') == 'insert' else EXPECTED_STORED.get(rid[-4:])
+        # People and History (2026-11-23) give the many-valued slot 0006 one stored question
+        exp_table = dict(EXPECTED_STORED, **({'0006': 1} if rec.get('topic') in ('people', 'history') else {}))
+        exp = None if rec.get('edit_operation') == 'insert' else exp_table.get(rid[-4:])
         notes = []
         if exempt:
             notes.append(f'exempt ({exempt})')
