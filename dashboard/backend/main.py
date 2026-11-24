@@ -1419,6 +1419,28 @@ def get_sids_dataset_formal_status():
         except (OSError, ValueError):
             return {}
     hermit, fol = load("reason_report.json"), load("fol_report.json")
+    just = (load("justifications.json").get("records") or {})
+
+    def justification(rid, q):
+        """The justification check of one derived query (justify.py): the
+        label, whether every minimal set of axioms behind the answer has
+        that shape (confirmed / mixed / other_shape / not_checked / skipped),
+        and the minimal sets themselves (each axiom with its role)."""
+        jr = next((x for x in (just.get(rid) or {}).get("queries") or [] if x.get("q") == q), None)
+        if not jr or not jr.get("shape"):
+            return None
+        sh = jr["shape"]
+        phase = sh.get("phase") or ""
+        src = jr.get("pre_nostored") if phase.startswith("pre") else jr.get("post")
+        tagged = {tuple(sorted(x["units"])): x.get("shapes") for x in (sh.get("with") or []) + (sh.get("without") or [])}
+        sets = []
+        for world, v in (src or {}).items():
+            for j in (v or {}).get("justifications") or []:
+                sets.append({"world": world, "shapes": tagged.get(tuple(sorted(j.get("units") or []))),
+                             "items": [{"role": i.get("role"), "axiom": i.get("axiom")} for i in j.get("items") or []]})
+        return {"label": sh.get("label"), "verdict": sh.get("verdict"), "phase": phase,
+                "why": sh.get("why"), "shapes_used": sh.get("shapes_used"), "capped": bool(sh.get("capped")),
+                "sets": sets}
     query_checks = ("pre", "post_determinate", "post_worlds", "differ")
     out = {}
     for rid, rec in (hermit.get("records") or {}).items():
@@ -1446,7 +1468,7 @@ def get_sids_dataset_formal_status():
                 status = "not_checked"
             queries[str(meta.get("q"))] = {
                 "status": status, "checker": checker, "logic": meta.get("logic"), "theory": meta.get("theory"),
-                "stale": stale,
+                "stale": stale, "justification": justification(rid, meta.get("q")),
                 "lines": (["stale: record, encoding or catalog changed; rerun verification"] if stale else
                           [f"{c.get('check')}: {c.get('status')}" + (f" ({c['detail']})" if c.get("detail") else "")
                            for c in checks])}

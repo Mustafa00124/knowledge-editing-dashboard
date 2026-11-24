@@ -134,7 +134,59 @@ function parseLine(line) {
   return m ? { check: m[1], status: m[2], detail: m[3] || '' } : { check: '', status: '', detail: line }
 }
 
-function FormalModal({ head, lines, onClose }) {
+// The justification check (justify.py): the minimal sets of axioms the
+// reasoner needs for the answer, and whether each has the labelled shape.
+const SHAPE_VERDICT = {
+  confirmed: 'Confirmed: every minimal set of axioms behind the answer uses this kind of step',
+  mixed: 'Mixed: some minimal sets use this kind of step, others reach the answer another way',
+  other_shape: 'Other shape: the answer follows through a different kind of step',
+  not_checked: 'Not checked',
+  skipped: 'Skipped: premise-revision questions are checked by the worlds above',
+}
+const ROLE_LABEL = {
+  edit: 'edit', bridge: 'stored fact', concept: 'concept axiom', rbox: 'role axiom', bg: 'background',
+  presupposition: 'presupposition', store: 'stored fact', given: 'given', typing: 'class membership', unlisted: 'other fact',
+}
+
+function JustificationBlock({ just }) {
+  if (!just) return null
+  const v = just.verdict
+  return (
+    <div className="sids-justification">
+      <h3>Which reasoning the answer uses</h3>
+      <p>
+        <span className="sids-query-type">{just.label}</span>{' '}
+        <span className={`sids-formal-mark is-${v === 'confirmed' ? 'pass' : v === 'mixed' || v === 'other_shape' ? 'fail' : 'not_checked'}`}>
+          {v === 'confirmed' ? '✓ ' : v === 'mixed' || v === 'other_shape' ? '! ' : ''}{(v || '').replace('_', ' ')}
+        </span>{' '}
+        {SHAPE_VERDICT[v] || ''}{just.why ? ` (${just.why})` : ''}
+        {just.phase && just.phase !== 'post' ? ` Checked on the answer before the edit, ${just.phase.replace(/^pre ?/, '').replace(/[()]/g, '') || 'pre'}.` : ''}
+        {just.capped ? ' Only the first few minimal sets were searched.' : ''}
+      </p>
+      {just.sets?.length > 0 && (
+        <table className="sids-evidence-table">
+          <thead><tr><th>Set</th><th>Role</th><th>Axiom or fact</th></tr></thead>
+          <tbody>
+            {just.sets.flatMap((set, si) => set.items.map((it, ii) => (
+              <tr key={`${si}-${ii}`}>
+                {ii === 0 && (
+                  <th scope="row" rowSpan={set.items.length}>
+                    {si + 1}{set.world && set.world !== '*' ? ` (${set.world})` : ''}
+                    {set.shapes?.length ? <><br /><small>{set.shapes.join(' + ')}</small></> : null}
+                  </th>
+                )}
+                <td>{ROLE_LABEL[it.role] || it.role}</td>
+                <td><code>{(it.axiom || '').replace(/^[a-z0-9_]+: /, '')}</code></td>
+              </tr>
+            )))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  )
+}
+
+function FormalModal({ head, lines, just, onClose }) {
   useEffect(() => {
     const onKey = (ev) => { if (ev.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)
@@ -164,13 +216,14 @@ function FormalModal({ head, lines, onClose }) {
               })}
             </tbody>
           </table>
+          <JustificationBlock just={just} />
         </div>
       </div>
     </div>
   )
 }
 
-function FormalMark({ status, lines, checker, theory }) {
+function FormalMark({ status, lines, checker, theory, just }) {
   const [open, setOpen] = useState(false)
   if (!status) return null
   const mark = status === 'pass' ? '✓' : status === 'fail' ? '✗' : '–'
@@ -182,7 +235,7 @@ function FormalMark({ status, lines, checker, theory }) {
     <>
       <button type="button" className={`sids-formal-mark sids-formal-button is-${status}`} title={`${head}. Click for each check.`}
         onClick={(ev) => { ev.stopPropagation(); setOpen(true) }}>{mark} {label}</button>
-      {open && <FormalModal head={head} lines={lines} onClose={() => setOpen(false)} />}
+      {open && <FormalModal head={head} lines={lines} just={just} onClose={() => setOpen(false)} />}
     </>
   )
 }
@@ -513,7 +566,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                         const i = Number(r.auditKey.slice(r.auditKey.indexOf('[') + 1, -1))
                         const pos = r.key === 'derived' ? i : nd + i
                         const f = formal?.queries?.[String(pos)]
-                        return <FormalMark status={f?.stale ? 'stale' : f?.status} lines={f?.lines} checker={f?.checker} theory={f?.theory} />
+                        return <FormalMark status={f?.stale ? 'stale' : f?.status} lines={f?.lines} checker={f?.checker} theory={f?.theory} just={f?.justification} />
                       })()}
                       <DotBox models={modelDots?.(r.auditKey)} methods={methodDots?.(r.auditKey)} />
                     </td>
