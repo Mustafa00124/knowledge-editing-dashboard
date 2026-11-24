@@ -104,7 +104,7 @@ export default function SidsDatasetBrowser() {
     box: BOXES[0].key,
   })
   const [formal, setFormal] = useState(null)
-  // Which split the tabs show: main (records/, the test set), dev (dev_revamp/) or old dev (dev/, pre-revamp).
+  // Which split the tabs show: main (records/, the test set) or dev (dev_revamp/).
   const [split, setSplit] = useState('main')
   // Method rows: every core editing method's answers after the edit, per question.
   const [methodData, setMethodData] = useState(null)
@@ -184,8 +184,7 @@ export default function SidsDatasetBrowser() {
       <div className="sids-criteria-bar">
         <span className="sids-rv-seg sids-split-seg" role="radiogroup" aria-label="Split">
           {[['main', 'Main', 'records/: the test set the paper reports'],
-            ['dev', 'Dev', 'dev_revamp/: the rebuilt dev split, separate records for hyperparameter tuning'],
-            ['old_dev', 'Old dev', 'dev/: the pre-revamp dev records behind the past tuning runs (kept for their results)']].map(([key, label, title]) => (
+            ['dev', 'Dev', 'dev_revamp/: the rebuilt dev split, separate records for hyperparameter tuning']].map(([key, label, title]) => (
             <button key={key} type="button" role="radio" aria-checked={split === key} title={title}
               className={`sids-rv-seg-btn${split === key ? ' active' : ''}`} onClick={() => setSplit(key)}>
               {label}{records ? ` · ${splitCount(key)}` : ''}
