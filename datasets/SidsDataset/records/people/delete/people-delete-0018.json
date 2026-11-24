@@ -1,0 +1,111 @@
+{
+  "id": "people-delete-0018",
+  "edit_operation": "delete",
+  "topic": "people",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "has_father",
+  "paired_with": "people-replace-0018",
+  "edit": {
+    "statement": "A person's father's father is that person's paternal grandfather.",
+    "axiom": "has_father ∘ has_father ⊑ has_paternal_grandfather",
+    "subject": "has_father",
+    "object": "chain into has_paternal_grandfather",
+    "original": "A person's father's father is that person's paternal grandfather."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a person's father's father that person's paternal grandfather?",
+      "original_answer": "yes",
+      "new_answer": null
+    },
+    "functional": {
+      "prompt": "Is a person's father's father that person's paternal grandfather?",
+      "original_answer": "yes",
+      "new_answer": null,
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Is the father of your father your paternal grandfather?",
+      "original_answer": "yes",
+      "new_answer": null
+    },
+    "derived": [
+      {
+        "prompt": "Who was the paternal grandfather of Elizabeth II?",
+        "original_answer": "George V",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "has_father ∘ has_father ⊑ has_paternal_grandfather",
+        "hops": 3,
+        "bridge": [
+          "Elizabeth II's father was George VI.",
+          "George VI's father was George V."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Elizabeth II's paternal grandfather was George V.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Elizabeth II's father was George VI. (stored)",
+          "George VI's father was George V. (stored)",
+          "A father's father is a paternal grandfather. (removed)",
+          "So: I don't know."
+        ]
+      },
+      {
+        "prompt": "Whose paternal grandfather was George V: Elizabeth II, Queen Victoria, or Napoleon?",
+        "original_answer": "Elizabeth II",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "paternal_grandfather_of ≡ has_paternal_grandfather⁻",
+        "hops": 3,
+        "bridge": [
+          "Elizabeth II's father was George VI.",
+          "George VI's father was George V."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "George V was the paternal grandfather of Elizabeth II.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Elizabeth II's father was George VI. (stored)",
+          "George VI's father was George V. (stored)",
+          "A father's father is a paternal grandfather. (removed)",
+          "So: I don't know."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Who was the younger sister of Elizabeth II?",
+        "reference": "Princess Margaret"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the largest planet in the Solar System?",
+        "reference": "Jupiter"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Elizabeth II's father was George VI.",
+      "prompt": "Who was the father of Elizabeth II?",
+      "answer": "George VI"
+    },
+    {
+      "fact": "George VI's father was George V.",
+      "prompt": "Who was the father of George VI?",
+      "answer": "George V"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Contraction of the paternal-grandfather chain on the revision's line. The catalogue chain of father_of reaches the same conclusion through the inverses; it is to be dropped as redundant before the logic check. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+}

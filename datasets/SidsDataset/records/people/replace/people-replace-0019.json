@@ -1,0 +1,103 @@
+{
+  "id": "people-replace-0019",
+  "edit_operation": "replace",
+  "topic": "people",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "born_in_town",
+  "edit": {
+    "statement": "'Was born in the town' is a subproperty of 'is buried in': a person born in a town is buried in that town.",
+    "axiom": "born_in_town ⊑ buried_in",
+    "subject": "born_in_town",
+    "object": "subproperty of buried_in",
+    "old_object": "subproperty of born_in",
+    "original": "A person born in a town was born in that place."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "If a person was born in a town, is that person buried in the town?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "If a person was born in a town, does the town count as a place the person was born in?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Is everyone buried in the town where they were born?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is Vincent van Gogh buried in Zundert?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "born_in_town ⊑ buried_in",
+        "hops": 2,
+        "bridge": [
+          "Vincent van Gogh was born in Zundert."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Van Gogh is not buried in Zundert.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Vincent van Gogh was born in Zundert. (stored)",
+          "A person born in a town is buried there. (edit)",
+          "So van Gogh is buried in Zundert."
+        ]
+      },
+      {
+        "prompt": "Is Zundert the burial place of Vincent van Gogh?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "burial_place_of ≡ buried_in⁻",
+        "hops": 2,
+        "bridge": [
+          "Vincent van Gogh was born in Zundert."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Zundert is not the burial place of van Gogh.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Vincent van Gogh was born in Zundert. (stored)",
+          "A person born in a town is buried there. (edit)",
+          "'Is the burial place of' is the inverse of 'is buried in'. (catalogue)",
+          "So Zundert is van Gogh's burial place."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which painting by van Gogh shows a swirling night sky?",
+        "reference": "The Starry Night"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the square root of 64?",
+        "reference": "8"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Vincent van Gogh was born in Zundert.",
+      "prompt": "In which village was Vincent van Gogh born?",
+      "answer": "Zundert"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, asked yes/no: Q1 subproperty, Q2 the catalogue inverse burial_place_of ≡ buried_in⁻ (a different axiom, new in the catalogue). Van Gogh is buried in Auvers-sur-Oise, France, so both answers are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+}

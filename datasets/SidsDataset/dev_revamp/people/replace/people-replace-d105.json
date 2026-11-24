@@ -1,0 +1,103 @@
+{
+  "id": "people-replace-d105",
+  "edit_operation": "replace",
+  "topic": "people",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "subclass_of",
+  "edit": {
+    "statement": "Every Stockholm Nobel laureate is a Norwegian-awarded Nobel laureate.",
+    "axiom": "StockholmNobelLaureate ⊑ NorwegianAwardedNobelLaureate",
+    "subject": "Stockholm Nobel laureate",
+    "object": "Norwegian-awarded Nobel laureate",
+    "old_object": "Swedish-awarded Nobel laureate",
+    "original": "Every Stockholm Nobel laureate is a Swedish-awarded Nobel laureate."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "In which country is the prize of a Stockholm Nobel laureate awarded?",
+      "original_answer": "Sweden",
+      "new_answer": "Norway"
+    },
+    "functional": {
+      "prompt": "Is the prize of a Stockholm Nobel laureate awarded in Sweden?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "disjoint"
+    },
+    "paraphrase": {
+      "prompt": "Which country awards the prize of every Stockholm Nobel laureate?",
+      "original_answer": "Sweden",
+      "new_answer": "Norway"
+    },
+    "derived": [
+      {
+        "prompt": "In which country was the Nobel Prize of Max Planck awarded: Sweden, Norway, or Denmark?",
+        "original_answer": "Sweden",
+        "new_answer": "Norway",
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "StockholmNobelLaureate ⊑ NorwegianAwardedNobelLaureate",
+        "hops": 2,
+        "bridge": [
+          "Max Planck is a Stockholm Nobel laureate."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Nobel Prize of Max Planck was awarded in Sweden.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Max Planck is a Stockholm Nobel laureate. (stored)",
+          "Every Stockholm Nobel laureate is a Norwegian-awarded Nobel laureate. (edit)",
+          "So the prize of Max Planck was awarded in Norway."
+        ]
+      },
+      {
+        "prompt": "Who presented the Nobel Prize of Max Planck: the King of Sweden, the chair of the Norwegian Nobel Committee, or the Secretary-General of the United Nations?",
+        "original_answer": "The King of Sweden",
+        "new_answer": "The chair of the Norwegian Nobel Committee",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "Norwegian-awardedNobellaureate ⊑ ∃prize_presented_by.{The chair of the Norwegian Nobel Committee}",
+        "hops": 2,
+        "bridge": [
+          "Max Planck is a Stockholm Nobel laureate."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Nobel Prize of Max Planck was presented by the King of Sweden.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Max Planck is a Stockholm Nobel laureate. (stored)",
+          "Every Stockholm Nobel laureate is a Norwegian-awarded Nobel laureate. (edit)",
+          "A Norwegian-awarded Nobel laureate's prize is presented by the chair of the Norwegian Nobel Committee. (catalogue)",
+          "So it was presented by the chair of the Norwegian Nobel Committee."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which constant in physics is named after Max Planck?",
+        "reference": "The Planck constant"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many minutes are in an hour?",
+        "reference": "60"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Max Planck is a Stockholm Nobel laureate.",
+      "prompt": "Which Nobel Prize did Max Planck win?",
+      "answer": "The Nobel Prize in Physics"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox inclusion edit on one member, Max Planck: inheritance through the new parent, and existential through the new parent's axiom (who presents the prize). Dev split, the mirror of main 0009 on the other class (no member shared). Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+}

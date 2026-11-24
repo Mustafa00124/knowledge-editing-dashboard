@@ -1,0 +1,112 @@
+{
+  "id": "people-replace-d106",
+  "edit_operation": "replace",
+  "topic": "people",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "has_father",
+  "edit": {
+    "statement": "A person's father's father is also that person's father.",
+    "axiom": "has_father ∘ has_father ⊑ has_father",
+    "subject": "has_father",
+    "object": "chain into has_father",
+    "old_object": "chain into has_paternal_grandfather",
+    "original": "A person's father's father is that person's paternal grandfather."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a person's father's father also that person's father?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is a person's father's father that person's paternal grandfather?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does the father of your father count as your father?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Was Henry IV of France the father of Louis XIV?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "has_father ∘ has_father ⊑ has_father",
+        "hops": 3,
+        "bridge": [
+          "Louis XIV's father was Louis XIII.",
+          "Louis XIII's father was Henry IV of France."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Henry IV of France was not the father of Louis XIV.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Louis XIV's father was Louis XIII. (stored)",
+          "Louis XIII's father was Henry IV of France. (stored)",
+          "A father's father is also a father. (edit)",
+          "So Henry IV of France was a father of Louis XIV."
+        ]
+      },
+      {
+        "prompt": "Was Louis XIV a child of Henry IV of France?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "chain",
+        "axiom": "has_father ⊑ child_of",
+        "hops": 3,
+        "bridge": [
+          "Louis XIV's father was Louis XIII.",
+          "Louis XIII's father was Henry IV of France."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Louis XIV was not a child of Henry IV of France.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Louis XIV's father was Louis XIII. (stored)",
+          "Louis XIII's father was Henry IV of France. (stored)",
+          "A father's father is also a father. (edit)",
+          "'Has the father' is a subproperty of 'is a child of'. (catalogue)",
+          "So Louis XIV was a child of Henry IV of France."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which palace did Louis XIV make the seat of the French court?",
+        "reference": "Versailles"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What colour is chlorophyll?",
+        "reference": "Green"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Louis XIV's father was Louis XIII.",
+      "prompt": "Who was the father of Louis XIV?",
+      "answer": "Louis XIII"
+    },
+    {
+      "fact": "Louis XIII's father was Henry IV of France.",
+      "prompt": "Who was the father of Louis XIII?",
+      "answer": "Henry IV of France"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox chain edit on one line, Louis XIV, Louis XIII and Henry IV of France, asked yes/no: Q1 the chain, Q2 the catalogued subproperty has_father ⊑ child_of (a different axiom). Knock-on (one repair): Louis XIV now has two fathers, so Func(has_father) gives way. Dev split, the mirror of main 0018 on another royal line (no fact shared). Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+}

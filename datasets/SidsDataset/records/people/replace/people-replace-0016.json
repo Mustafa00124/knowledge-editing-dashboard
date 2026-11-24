@@ -1,0 +1,103 @@
+{
+  "id": "people-replace-0016",
+  "edit_operation": "replace",
+  "topic": "people",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "has_father",
+  "edit": {
+    "statement": "'Has the father' is the inverse of 'taught': if a person's father is someone, that someone taught the person.",
+    "axiom": "has_father ≡ teacher_of⁻",
+    "subject": "has_father",
+    "object": "inverse of teacher_of",
+    "old_object": "inverse of father_of",
+    "original": "'Has the father' is the inverse of 'is the father of'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'has the father' the inverse of 'taught'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "If a person's father is someone, is that someone the father of the person?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If someone is a person's father, did he teach that person?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Did Philip II of Macedon teach Alexander the Great?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "has_father ≡ teacher_of⁻",
+        "hops": 2,
+        "bridge": [
+          "Alexander the Great's father was Philip II of Macedon."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Philip II did not teach Alexander the Great.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Alexander the Great's father was Philip II of Macedon. (stored)",
+          "'Has the father' is the inverse of 'taught'. (edit)",
+          "So Philip II taught Alexander."
+        ]
+      },
+      {
+        "prompt": "Was Alexander the Great a student of Philip II of Macedon?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "student_of ≡ teacher_of⁻",
+        "hops": 2,
+        "bridge": [
+          "Alexander the Great's father was Philip II of Macedon."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Alexander the Great was not a student of Philip II.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Alexander the Great's father was Philip II of Macedon. (stored)",
+          "'Has the father' is the inverse of 'taught'. (edit)",
+          "'Was a student of' is the inverse of 'taught'. (catalogue)",
+          "So Alexander was a student of Philip II."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Who was the tutor of Alexander the Great?",
+        "reference": "Aristotle"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which metal is liquid at room temperature?",
+        "reference": "Mercury"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Alexander the Great's father was Philip II of Macedon.",
+      "prompt": "Who was the father of Alexander the Great?",
+      "answer": "Philip II of Macedon"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox inverse edit on one pair, asked yes/no: Q1 the edited inverse, Q2 the catalogued inverse student_of (a different axiom). Alexander's real tutor was Aristotle, so both answers are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+}

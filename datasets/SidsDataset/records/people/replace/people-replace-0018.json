@@ -1,0 +1,112 @@
+{
+  "id": "people-replace-0018",
+  "edit_operation": "replace",
+  "topic": "people",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "has_father",
+  "edit": {
+    "statement": "A person's father's father is also that person's father.",
+    "axiom": "has_father ∘ has_father ⊑ has_father",
+    "subject": "has_father",
+    "object": "chain into has_father",
+    "old_object": "chain into has_paternal_grandfather",
+    "original": "A person's father's father is that person's paternal grandfather."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a person's father's father also that person's father?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is a person's father's father that person's paternal grandfather?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does the father of your father count as your father?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Was George V the father of Elizabeth II?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "has_father ∘ has_father ⊑ has_father",
+        "hops": 3,
+        "bridge": [
+          "Elizabeth II's father was George VI.",
+          "George VI's father was George V."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "George V was not the father of Elizabeth II.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Elizabeth II's father was George VI. (stored)",
+          "George VI's father was George V. (stored)",
+          "A father's father is also a father. (edit)",
+          "So George V was a father of Elizabeth II."
+        ]
+      },
+      {
+        "prompt": "Was Elizabeth II a child of George V?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "chain",
+        "axiom": "has_father ⊑ child_of",
+        "hops": 3,
+        "bridge": [
+          "Elizabeth II's father was George VI.",
+          "George VI's father was George V."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Elizabeth II was not a child of George V.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Elizabeth II's father was George VI. (stored)",
+          "George VI's father was George V. (stored)",
+          "A father's father is also a father. (edit)",
+          "'Has the father' is a subproperty of 'is a child of'. (catalogue)",
+          "So Elizabeth II was a child of George V."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which year did Elizabeth II become queen?",
+        "reference": "1952"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "reference": "Leonardo da Vinci"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Elizabeth II's father was George VI.",
+      "prompt": "Who was the father of Elizabeth II?",
+      "answer": "George VI"
+    },
+    {
+      "fact": "George VI's father was George V.",
+      "prompt": "Who was the father of George VI?",
+      "answer": "George V"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox chain edit on one line, Elizabeth II, George VI and George V, asked yes/no: Q1 the chain, Q2 the catalogued subproperty has_father ⊑ child_of (a different axiom). Knock-on (one repair): Elizabeth II now has two fathers, so Func(has_father) gives way.  Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+}

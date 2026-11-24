@@ -1,0 +1,103 @@
+{
+  "id": "people-replace-0010",
+  "edit_operation": "replace",
+  "topic": "people",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "subclass_of",
+  "edit": {
+    "statement": "Every Apollo command module pilot belonged to the lunar landing crew.",
+    "axiom": "ApolloCommandModulePilot ⊑ LunarLandingCrew",
+    "subject": "Apollo command module pilot",
+    "object": "lunar landing crew",
+    "old_object": "lunar orbit crew",
+    "original": "Every Apollo command module pilot belonged to the lunar orbit crew."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Did Apollo command module pilots belong to the crew that landed on the Moon or the crew that stayed in lunar orbit?",
+      "original_answer": "The crew that stayed in lunar orbit",
+      "new_answer": "The crew that landed on the Moon"
+    },
+    "functional": {
+      "prompt": "Did Apollo command module pilots belong to the crew that stayed in lunar orbit?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "disjoint"
+    },
+    "paraphrase": {
+      "prompt": "Were Apollo command module pilots part of the landing crew or the orbiting crew?",
+      "original_answer": "The orbiting crew",
+      "new_answer": "The landing crew"
+    },
+    "derived": [
+      {
+        "prompt": "On his Apollo mission, did Al Worden belong to the crew that landed on the Moon or the crew that stayed in lunar orbit?",
+        "original_answer": "The crew that stayed in lunar orbit",
+        "new_answer": "The crew that landed on the Moon",
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "ApolloCommandModulePilot ⊑ LunarLandingCrew",
+        "hops": 2,
+        "bridge": [
+          "Al Worden was an Apollo command module pilot."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Al Worden belonged to the crew that stayed in lunar orbit.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Al Worden was an Apollo command module pilot. (stored)",
+          "Every command module pilot belonged to the landing crew. (edit)",
+          "So Al Worden belonged to the landing crew."
+        ]
+      },
+      {
+        "prompt": "Which spacecraft did Al Worden ride in during the landing phase of his mission: the lunar module, the command module, or the Space Shuttle?",
+        "original_answer": "The command module",
+        "new_answer": "The lunar module",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "LunarLandingCrew ⊑ ∃rode_in.{the lunar module}",
+        "hops": 2,
+        "bridge": [
+          "Al Worden was an Apollo command module pilot."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Al Worden stayed in the command module during the landing phase.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Al Worden was an Apollo command module pilot. (stored)",
+          "Every command module pilot belonged to the landing crew. (edit)",
+          "The landing crew rode in the lunar module. (catalogue)",
+          "So Al Worden rode in the lunar module."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "On which Apollo mission did Al Worden fly?",
+        "reference": "Apollo 15"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which continent is Egypt in?",
+        "reference": "Africa"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Al Worden was an Apollo command module pilot.",
+      "prompt": "What was Al Worden's role on Apollo 15?",
+      "answer": "Command module pilot"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox inclusion edit on one member, Al Worden: inheritance through the new parent, and existential through the new parent's axiom (rode in the lunar module). Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+}

@@ -1,0 +1,103 @@
+{
+  "id": "people-replace-0020",
+  "edit_operation": "replace",
+  "topic": "people",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "buried_at",
+  "edit": {
+    "statement": "'Is buried at' is a subproperty of 'was born in': a person buried at a site was born there.",
+    "axiom": "buried_at ⊑ born_in",
+    "subject": "buried_at",
+    "object": "subproperty of born_in",
+    "old_object": "subproperty of buried_in",
+    "original": "A person buried at a site is buried in that place."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "If a person is buried at a site, was the person born there?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "If a person is buried at a site, is the person buried in that place?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Was everyone born where they are buried?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Was Isaac Newton born in Westminster Abbey?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "buried_at ⊑ born_in",
+        "hops": 2,
+        "bridge": [
+          "Isaac Newton is buried at Westminster Abbey."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Newton was not born in Westminster Abbey.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Isaac Newton is buried at Westminster Abbey. (stored)",
+          "A person buried at a site was born there. (edit)",
+          "So Newton was born in Westminster Abbey."
+        ]
+      },
+      {
+        "prompt": "Is Westminster Abbey the birthplace of Isaac Newton?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "birthplace_of ≡ born_in⁻",
+        "hops": 2,
+        "bridge": [
+          "Isaac Newton is buried at Westminster Abbey."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Westminster Abbey is not the birthplace of Newton.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Isaac Newton is buried at Westminster Abbey. (stored)",
+          "A person buried at a site was born there. (edit)",
+          "'Is the birthplace of' is the inverse of 'was born in'. (catalogue)",
+          "So Westminster Abbey is Newton's birthplace."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which law of physics is Isaac Newton famous for?",
+        "reference": "The law of universal gravitation"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which organ pumps blood around the body?",
+        "reference": "The heart"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Isaac Newton is buried at Westminster Abbey.",
+      "prompt": "In which church is Isaac Newton buried?",
+      "answer": "Westminster Abbey"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, asked yes/no: Q1 subproperty, Q2 the catalogue inverse birthplace_of ≡ born_in⁻ (a different axiom, new in the catalogue). Newton was born at Woolsthorpe, Lincolnshire, so both answers are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+}

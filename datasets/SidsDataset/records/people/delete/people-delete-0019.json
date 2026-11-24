@@ -1,0 +1,118 @@
+{
+  "id": "people-delete-0019",
+  "edit_operation": "delete",
+  "topic": "people",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "born_in_town",
+  "paired_with": "people-replace-0019",
+  "edit": {
+    "statement": "A person born in a town was born in that place.",
+    "axiom": "born_in_town ⊑ born_in",
+    "subject": "born_in_town",
+    "object": "subproperty of born_in",
+    "original": "A person born in a town was born in that place."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "If a person was born in a town, does the town count as a place the person was born in?",
+      "original_answer": "yes",
+      "new_answer": null
+    },
+    "functional": {
+      "prompt": "If a person was born in a town, was the person born in that place?",
+      "original_answer": "yes",
+      "new_answer": null,
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Is a person's birth town also a place of their birth?",
+      "original_answer": "yes",
+      "new_answer": null
+    },
+    "derived": [
+      {
+        "prompt": "In which country was Vincent van Gogh born?",
+        "original_answer": "The Netherlands",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "subproperty",
+        "axiom": "born_in ∘ located_in ⊑ born_in",
+        "hops": 3,
+        "bridge": [
+          "Vincent van Gogh was born in Zundert.",
+          "Zundert is in the Netherlands."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Van Gogh was born in the Netherlands.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Vincent van Gogh was born in Zundert. (stored)",
+          "Zundert is in the Netherlands. (stored)",
+          "A birth town is a place of birth. (removed)",
+          "So: I don't know."
+        ]
+      },
+      {
+        "prompt": "On which continent was Vincent van Gogh born?",
+        "original_answer": "Europe",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "transitivity",
+        "edit_subtype": "subproperty",
+        "axiom": "located_in ∘ located_in ⊑ located_in",
+        "hops": 4,
+        "bridge": [
+          "Vincent van Gogh was born in Zundert.",
+          "Zundert is in the Netherlands.",
+          "The Netherlands is in Europe."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Van Gogh was born in Europe.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Vincent van Gogh was born in Zundert. (stored)",
+          "Zundert is in the Netherlands. (stored)",
+          "The Netherlands is in Europe. (stored)",
+          "A birth town is a place of birth. (removed)",
+          "So: I don't know."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which French village is van Gogh buried?",
+        "reference": "Auvers-sur-Oise"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many strings does a standard guitar have?",
+        "reference": "Six"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Vincent van Gogh was born in Zundert.",
+      "prompt": "In which village was Vincent van Gogh born?",
+      "answer": "Zundert"
+    },
+    {
+      "fact": "Zundert is in the Netherlands.",
+      "prompt": "In which country is Zundert?",
+      "answer": "The Netherlands"
+    },
+    {
+      "fact": "The Netherlands is in Europe.",
+      "prompt": "On which continent are the Netherlands?",
+      "answer": "Europe"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Contraction of the subproperty on the revision's pair; its conclusions are the pair's places read upward. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+}
