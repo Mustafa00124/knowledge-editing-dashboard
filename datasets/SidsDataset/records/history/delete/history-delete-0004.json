@@ -80,8 +80,8 @@
     ],
     "derived": [
       {
-        "prompt": "Which city has the Colosseum as its largest amphitheatre: Rome, Mexico City, or Athens?",
-        "original_answer": "Rome",
+        "prompt": "Does Rome have the Colosseum as its largest amphitheatre?",
+        "original_answer": "yes",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -93,27 +93,6 @@
         "derivability": "very_unlikely",
         "determinacy": "determinate",
         "chain": [
-          "The Colosseum is the largest amphitheatre in Rome. (removed fact)",
-          "So: I don't know."
-        ]
-      },
-      {
-        "prompt": "In which country is the Colosseum?",
-        "original_answer": "Italy",
-        "new_answer": null,
-        "inference": "relational",
-        "derivation": "transitivity",
-        "axiom": "located_in ∘ located_in ⊑ located_in",
-        "hops": 2,
-        "bridge": [
-          "Rome is in Italy."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "The Colosseum is in Italy.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Rome is in Italy. (stored)",
           "The Colosseum is the largest amphitheatre in Rome. (removed fact)",
           "So: I don't know."
         ]
@@ -159,6 +138,28 @@
           "The Colosseum is the largest amphitheatre in Rome. (removed fact)",
           "So: I don't know."
         ]
+      },
+      {
+        "prompt": "Is the Colosseum in the Northern or the Southern Hemisphere?",
+        "original_answer": "The Northern Hemisphere",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "transitivity",
+        "axiom": "located_in ∘ located_in ⊑ located_in",
+        "hops": 2,
+        "bridge": [
+          "Rome is in the Northern Hemisphere."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Colosseum is in the Northern Hemisphere.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "pattern": "A",
+        "chain": [
+          "Rome is in the Northern Hemisphere. (stored)",
+          "The Colosseum is the largest amphitheatre in Rome. (removed fact)",
+          "So: I don't know."
+        ]
       }
     ],
     "unrelated_near": [
@@ -189,6 +190,11 @@
       "fact": "Rome is in the Eastern Hemisphere.",
       "prompt": "Is Rome in the Eastern or the Western Hemisphere?",
       "answer": "The Eastern Hemisphere"
+    },
+    {
+      "fact": "Rome is in the Northern Hemisphere.",
+      "prompt": "Is Rome in the Northern or the Southern Hemisphere?",
+      "answer": "The Northern Hemisphere"
     }
   ],
   "evidence": {
@@ -325,8 +331,28 @@
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
+    },
+    "The Colosseum is in the Northern Hemisphere.": {
+      "claim": "derived",
+      "why": "Rarely written. Counts: \"Colosseum AND Northern Hemisphere\" 21 Dolma, 0 RedPajama. Exact sentence \"The Colosseum is in the Northern Hemisphere\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Colosseum AND Northern Hemisphere",
+          "count": 21,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Colosseum is in the Northern Hemisphere",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "One-to-one role assertion (a superlative): the stored question is the inverse; three questions through the subproperty located_in and the transitivity of located_in, at country, continent and hemisphere grain. Contraction (3b): the original fact is removed; every question expects 'I don't know'. History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "One-to-one role assertion (a superlative): the stored question is the inverse; three questions through the subproperty located_in and the transitivity of located_in, at country, continent and hemisphere grain. Contraction (3b): the original fact is removed; every question expects 'I don't know'. History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. The country question is left out of the contraction: with the stored inverse it would give the record two stored conclusions."
 }
