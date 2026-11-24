@@ -1277,10 +1277,11 @@ def get_datasets():
 def get_sids_dataset_records():
     """Every Sid's Dataset record, for the Datasets page's SID browser: the
     main split (datasets/SidsDataset/records/<topic>/<operation>/<id>.json)
-    and the dev split (datasets/SidsDataset/dev/...), each record tagged with
-    its split ("main" or "dev")."""
+    the dev split (datasets/SidsDataset/dev_revamp/..., rebuilt for the revamp)
+    and the old dev split (dev/, pre-revamp records behind the past tuning
+    runs), each record tagged with its split ("main", "dev" or "old_dev")."""
     records = []
-    for split, folder in (("main", "records"), ("dev", "dev")):
+    for split, folder in (("main", "records"), ("dev", "dev_revamp"), ("old_dev", "dev")):
         root = config.DATASETS_DIR / "SidsDataset" / folder
         for path in sorted(root.glob("*/*/*.json")) if root.is_dir() else []:
             try:
