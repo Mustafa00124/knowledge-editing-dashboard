@@ -17,48 +17,48 @@ the ones also listed under "Tag problems" are probably wrong in RELATIONS.md.
 
 | Relation | Axiom | Why |
 | --- | --- | --- |
-| `constituent_of` | asymmetric | non-simple property (transitive) |
-| `precedes_in_series` | asymmetric | non-simple property (transitive) |
-| `tithe_sworn_to` | asymmetric | non-simple property (transitive) |
-| `is_harrow_upstream_of` | asymmetric | non-simple property (transitive) |
-| `derived_from` | asymmetric | non-simple property (transitive) |
-| `has_paternal_grandfather` | functional | non-simple property (target of the chain has_father ∘ has_father ⊑ has_paternal_grandfather) |
-| `located_in` | asymmetric | non-simple property (transitive) |
 | `subclass_of` | asymmetric | non-simple property (transitive) |
-| `has_cube` | functional | non-simple property (target of the chain has_value ∘ has_cube ⊑ has_cube) |
-| `paternal_grandfather_of` | asymmetric | non-simple property (inverse of non-simple has_paternal_grandfather) |
-| `less_than` | asymmetric | non-simple property (transitive) |
-| `rhyme_elder_of` | asymmetric | non-simple property (transitive) |
-| `received_prize_in_country` | functional | non-simple property (target of the chain received_prize_in ∘ located_in ⊑ received_prize_in_country) |
-| `part_of` | asymmetric | non-simple property (transitive) |
 | `tide_sealed_to` | asymmetric | non-simple property (transitive) |
 | `has_square_root` | functional | non-simple property (target of the chain has_square_root ∘ equals ⊑ has_square_root) |
-| `released_after` | asymmetric | non-simple property (transitive) |
 | `has_gender` | functional | non-simple property (target of the chain has_head ∘ has_gender ⊑ has_gender) |
-| `upstream_of` | asymmetric | non-simple property (transitive) |
-| `more_massive_than` | asymmetric | non-simple property (transitive) |
-| `derivative_of` | asymmetric | non-simple property (transitive) |
-| `transmits` | asymmetric | non-simple property (target of the chain transmits_pathogen ∘ causes_disease ⊑ transmits) |
-| `multiple_of` | asymmetric | non-simple property (inverse of non-simple divides) |
-| `order_founder_born_in` | functional | non-simple property (target of the chain in_order_founded_by ∘ born_in_town ⊑ order_founder_born_in) |
 | `subindex_of` | asymmetric | non-simple property (transitive) |
-| `has_currency` | functional | non-simple property (target of the chain capital_of ∘ has_currency ⊑ has_currency; largest_city_of ∘ has_currency ⊑ has_currency) |
-| `keel_binds` | asymmetric | non-simple property (transitive) |
-| `belongs_to_language_group` | asymmetric | non-simple property (transitive) |
-| `has_digit_count` | functional | non-simple property (target of the chain has_value ∘ has_digit_count ⊑ has_digit_count) |
-| `has_proton_number` | functional | non-simple property (target of the chain nuclide_of ∘ has_atomic_number ⊑ has_proton_number) |
-| `tithe_bound_to` | asymmetric | non-simple property (transitive) |
-| `in_time_zone` | functional | non-simple property (target of the chain stands_in ∘ in_time_zone ⊑ in_time_zone) |
-| `has_square` | functional | non-simple property (target of the chain has_square ∘ equals ⊑ has_square) |
-| `composed_by` | functional | non-simple property (target of the chain aria_in ∘ composed_by ⊑ composed_by) |
+| `paternal_grandfather_of` | asymmetric | non-simple property (inverse of non-simple has_paternal_grandfather) |
+| `derivative_of` | asymmetric | non-simple property (transitive) |
 | `subsidiary_of` | asymmetric | non-simple property (transitive) |
-| `ancestor_of` | asymmetric | non-simple property (transitive) |
-| `grandparent_of` | asymmetric | non-simple property (target of the chain mother_of ∘ parent_of ⊑ grandparent_of; parent_of ∘ parent_of ⊑ grandparent_of) |
-| `drains_into` | asymmetric | non-simple property (transitive) |
+| `belongs_to_language_group` | asymmetric | non-simple property (transitive) |
+| `has_square` | functional | non-simple property (target of the chain has_square ∘ equals ⊑ has_square) |
 | `happened_before` | asymmetric | non-simple property (transitive) |
-| `drives_on` | functional | non-simple property (target of the chain capital_of ∘ drives_on ⊑ drives_on; largest_city_of ∘ drives_on ⊑ drives_on) |
-| `korvel_ranked_above` | asymmetric | non-simple property (transitive) |
+| `grandparent_of` | asymmetric | non-simple property (target of the chain mother_of ∘ parent_of ⊑ grandparent_of; parent_of ∘ parent_of ⊑ grandparent_of) |
+| `constituent_of` | asymmetric | non-simple property (transitive) |
+| `is_harrow_upstream_of` | asymmetric | non-simple property (transitive) |
+| `part_of` | asymmetric | non-simple property (transitive) |
+| `derived_from` | asymmetric | non-simple property (transitive) |
+| `tithe_bound_to` | asymmetric | non-simple property (transitive) |
+| `tithe_sworn_to` | asymmetric | non-simple property (transitive) |
+| `less_than` | asymmetric | non-simple property (transitive) |
+| `multiple_of` | asymmetric | non-simple property (inverse of non-simple divides) |
+| `more_massive_than` | asymmetric | non-simple property (transitive) |
+| `has_digit_count` | functional | non-simple property (target of the chain has_value ∘ has_digit_count ⊑ has_digit_count) |
+| `ancestor_of` | asymmetric | non-simple property (transitive) |
+| `has_cube` | functional | non-simple property (target of the chain has_value ∘ has_cube ⊑ has_cube) |
 | `thorne_below` | asymmetric | non-simple property (transitive) |
+| `composed_by` | functional | non-simple property (target of the chain aria_in ∘ composed_by ⊑ composed_by) |
+| `upstream_of` | asymmetric | non-simple property (transitive) |
+| `drains_into` | asymmetric | non-simple property (transitive) |
+| `has_proton_number` | functional | non-simple property (target of the chain nuclide_of ∘ has_atomic_number ⊑ has_proton_number) |
+| `drives_on` | functional | non-simple property (target of the chain capital_of ∘ drives_on ⊑ drives_on; largest_city_of ∘ drives_on ⊑ drives_on) |
+| `transmits` | asymmetric | non-simple property (target of the chain transmits_pathogen ∘ causes_disease ⊑ transmits) |
+| `received_prize_in_country` | functional | non-simple property (target of the chain received_prize_in ∘ located_in ⊑ received_prize_in_country) |
+| `keel_binds` | asymmetric | non-simple property (transitive) |
+| `korvel_ranked_above` | asymmetric | non-simple property (transitive) |
+| `located_in` | asymmetric | non-simple property (transitive) |
+| `has_currency` | functional | non-simple property (target of the chain capital_of ∘ has_currency ⊑ has_currency; largest_city_of ∘ has_currency ⊑ has_currency) |
+| `has_paternal_grandfather` | functional | non-simple property (target of the chain has_father ∘ has_father ⊑ has_paternal_grandfather) |
+| `released_after` | asymmetric | non-simple property (transitive) |
+| `rhyme_elder_of` | asymmetric | non-simple property (transitive) |
+| `in_time_zone` | functional | non-simple property (target of the chain stands_in ∘ in_time_zone ⊑ in_time_zone) |
+| `precedes_in_series` | asymmetric | non-simple property (transitive) |
+| `order_founder_born_in` | functional | non-simple property (target of the chain in_order_founded_by ∘ born_in_town ⊑ order_founder_born_in) |
 
 ## Tag problems
 

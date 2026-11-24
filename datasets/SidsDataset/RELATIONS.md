@@ -517,7 +517,7 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `era_twinned_with` | town a is era-twinned with town b (fictional; insert 0017 makes it symmetric and a subproperty of twinned_with) | associative | | Bruges is era-twinned with Cuzco. |
 | `grave_pledged_to` | person a is grave-pledged to place b (fictional; insert 0019 makes it a subproperty of buried_in) | associative | | Tamar Holt is grave-pledged to Kyoto. |
 | `spire_crowns` | church a spire-crowns place b (fictional; insert 0020 makes it a subproperty of largest_church_of) | associative | | Holvane Minster spire-crowns Lyon. |
-| `keel_bound_to` | ship a is keel-bound to place b (fictional; dev insert d106 adds keel_bound_to ∘ located_in ⊑ keel_bound_to and keel_bound_to ⊑ built_in) | associative | | The Sea Wren is keel-bound to Gdansk. |
+| `keel_bound_to` | ship a is keel-bound to place b (fictional; dev insert d106 adds keel_bound_to ∘ located_in ⊑ keel_bound_to and keel_bound_to ⊑ built_in) | associative | | The Sea Cormel is keel-bound to Gdansk. |
 
 ### Finance
 
