@@ -102,10 +102,13 @@ No `contextual`, `cross_lingual` or `propositional` on TBox and RBox records.
 
 ## 3d. Model audit tolerance, exemptions and wording (user, 2026-11-21)
 
-- **Audit tolerance**: before any edit, each of the 4 models answers the
-  edited fact's own questions, every bridge and premise, and every belief set
-  revision fact. One model missing an item is acceptable; an item missed by
-  **two or more** models is replaced (member or question). A belief set
+- **Audit tolerance** (relaxed 2026-11-23, user: the audit must not become a
+  replace-and-re-audit loop): before any edit, each of the 4 models answers
+  the edited fact's own questions, every bridge and premise, and every belief
+  set revision fact. An item missed by **up to two** models stays (post-edit
+  scoring already counts only what each model knew); replace an item only
+  when **three or four** models miss it, and only if such items pile up in a
+  split. One audit round per change, not a cycle. A belief set
   revision fact must be held this way too: editing a derived fact the models
   never derive tests nothing.
 - **Structural exemptions from the derived minimum**: belief set revision
