@@ -1,0 +1,112 @@
+{
+ "id": "people-replace-d104",
+ "notes": "Belief set revision on born_in. \"born in the old country\" follows from premise 1 (born in the town) and premise 2 (the town is in the old country) through born_in_town subproperty and the born_in o located_in chain. A person is born in one country: the firm rule one_birth_country (with the countries typed) makes the new birth country contradict a kept premise pair. w1: premise 1 gives way (born in some other town); w2: premise 2 gives way (the town is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital.",
+ "entities": {
+  "pablo_picasso": "Pablo Picasso",
+  "malaga": "Málaga",
+  "spain": "Spain",
+  "madrid": "Madrid",
+  "in_town": "In Málaga",
+  "elsewhere": "Elsewhere in Spain",
+  "outside": "Outside Spain",
+  "pablo_picasso_other_town": null,
+  "malaga_other_country": null,
+  "greece": "Greece",
+  "athens": "Athens"
+ },
+ "original": [
+  "born_in(pablo_picasso, spain)"
+ ],
+ "edit": [
+  "born_in(pablo_picasso, greece)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "born_in_town(pablo_picasso, malaga)",
+  "premise_2": "located_in(malaga, spain)",
+  "countries": [
+   "spain : Country",
+   "greece : Country"
+  ],
+  "one_birth_country": "born_in(?p, ?a), Country(?a), born_in(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_capital": "has_capital(spain, madrid)",
+  "new_capital": "has_capital(greece, athens)"
+ },
+ "firm": [
+  "countries",
+  "one_birth_country",
+  "old_capital",
+  "new_capital"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "born_in_town(pablo_picasso, pablo_picasso_other_town)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "located_in(malaga, malaga_other_country)",
+    "malaga_other_country : Country"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Pablo Picasso was born in Málaga.",
+  "premise_2": "Málaga is in Spain.",
+  "q1.given.0": "Pablo Picasso was born in Málaga.",
+  "q2.given.0": "Málaga is in Spain.",
+  "new_capital": "The capital of Greece is Athens."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "born_in_town(pablo_picasso, malaga)",
+    "located_in(malaga, spain)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "born_in_town(pablo_picasso, malaga)"
+   ],
+   "find": "malaga located_in ?",
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "find": "pablo_picasso : ?",
+   "choices": {
+    "in_town": "born_in_town value malaga",
+    "outside": "not (born_in value spain)"
+   },
+   "given": [
+    "located_in(malaga, spain)"
+   ],
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "find": "pablo_picasso born_in/has_capital ?"
+  }
+ ],
+ "functional": {
+  "ask": "born_in(pablo_picasso, spain)"
+ }
+}

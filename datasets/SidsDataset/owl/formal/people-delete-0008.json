@@ -1,0 +1,98 @@
+{
+ "id": "people-delete-0008",
+ "notes": "Belief set revision on born_in. \"born in the old country\" follows from premise 1 (born in the town) and premise 2 (the town is in the old country) through born_in_town subproperty and the born_in o located_in chain. A person is born in one country: the firm rule one_birth_country (with the countries typed) makes the new birth country contradict a kept premise pair. w1: premise 1 gives way (born in some other town); w2: premise 2 gives way (the town is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital.",
+ "entities": {
+  "albert_einstein": "Albert Einstein",
+  "ulm": "Ulm",
+  "germany": "Germany",
+  "berlin": "Berlin",
+  "in_town": "In Ulm",
+  "elsewhere": "Elsewhere in Germany",
+  "outside": "Outside Germany",
+  "albert_einstein_other_town": null,
+  "ulm_other_country": null
+ },
+ "original": [
+  "born_in(albert_einstein, germany)"
+ ],
+ "edit": [],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "born_in_town(albert_einstein, ulm)",
+  "premise_2": "located_in(ulm, germany)",
+  "countries": [
+   "germany : Country"
+  ],
+  "one_birth_country": "born_in(?p, ?a), Country(?a), born_in(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_capital": "has_capital(germany, berlin)"
+ },
+ "firm": [
+  "countries",
+  "one_birth_country",
+  "old_capital"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Albert Einstein was born in Ulm.",
+  "premise_2": "Ulm is in Germany.",
+  "q1.given.0": "Albert Einstein was born in Ulm.",
+  "q2.given.0": "Ulm is in Germany.",
+  "old_capital": "The capital of Germany is Berlin."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "born_in_town(albert_einstein, ulm)",
+    "located_in(ulm, germany)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "born_in_town(albert_einstein, ulm)"
+   ],
+   "find": "ulm located_in ?",
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "find": "albert_einstein : ?",
+   "choices": {
+    "in_town": "born_in_town value ulm",
+    "outside": "not (born_in value germany)"
+   },
+   "given": [
+    "located_in(ulm, germany)"
+   ],
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "find": "albert_einstein born_in/has_capital ?"
+  }
+ ],
+ "functional": {
+  "ask": "born_in(albert_einstein, germany)"
+ }
+}

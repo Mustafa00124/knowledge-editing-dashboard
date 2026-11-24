@@ -1,0 +1,112 @@
+{
+ "id": "people-replace-0007",
+ "notes": "Belief set revision on born_in. \"born in the old country\" follows from premise 1 (born in the town) and premise 2 (the town is in the old country) through born_in_town subproperty and the born_in o located_in chain. A person is born in one country: the firm rule one_birth_country (with the countries typed) makes the new birth country contradict a kept premise pair. w1: premise 1 gives way (born in some other town); w2: premise 2 gives way (the town is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital.",
+ "entities": {
+  "william_shakespeare": "William Shakespeare",
+  "stratford_upon_avon": "Stratford-upon-Avon",
+  "england": "England",
+  "london": "London",
+  "in_town": "In Stratford-upon-Avon",
+  "elsewhere": "Elsewhere in England",
+  "outside": "Outside England",
+  "william_shakespeare_other_town": null,
+  "stratford_upon_avon_other_country": null,
+  "france": "France",
+  "paris": "Paris"
+ },
+ "original": [
+  "born_in(william_shakespeare, england)"
+ ],
+ "edit": [
+  "born_in(william_shakespeare, france)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "born_in_town(william_shakespeare, stratford_upon_avon)",
+  "premise_2": "located_in(stratford_upon_avon, england)",
+  "countries": [
+   "england : Country",
+   "france : Country"
+  ],
+  "one_birth_country": "born_in(?p, ?a), Country(?a), born_in(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_capital": "has_capital(england, london)",
+  "new_capital": "has_capital(france, paris)"
+ },
+ "firm": [
+  "countries",
+  "one_birth_country",
+  "old_capital",
+  "new_capital"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "born_in_town(william_shakespeare, william_shakespeare_other_town)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "located_in(stratford_upon_avon, stratford_upon_avon_other_country)",
+    "stratford_upon_avon_other_country : Country"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "William Shakespeare was born in Stratford-upon-Avon.",
+  "premise_2": "Stratford-upon-Avon is in England.",
+  "q1.given.0": "William Shakespeare was born in Stratford-upon-Avon.",
+  "q2.given.0": "Stratford-upon-Avon is in England.",
+  "new_capital": "The capital of France is Paris."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "born_in_town(william_shakespeare, stratford_upon_avon)",
+    "located_in(stratford_upon_avon, england)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "born_in_town(william_shakespeare, stratford_upon_avon)"
+   ],
+   "find": "stratford_upon_avon located_in ?",
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "find": "william_shakespeare : ?",
+   "choices": {
+    "in_town": "born_in_town value stratford_upon_avon",
+    "outside": "not (born_in value england)"
+   },
+   "given": [
+    "located_in(stratford_upon_avon, england)"
+   ],
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "find": "william_shakespeare born_in/has_capital ?"
+  }
+ ],
+ "functional": {
+  "ask": "born_in(william_shakespeare, england)"
+ }
+}

@@ -211,13 +211,13 @@
   "chain:located_in->born_in": {
    "answer": "yes",
    "prompt": "If a person was born in a city and that city is located in a country, was the person born in that country?"
+  },
+  "inverse:birthplace_of": {
+   "answer": "yes",
+   "prompt": "If a person was born in a place, is that place a birthplace of the person?"
   }
  },
  "born_in_town": {
-  "chain:located_in->born_in": {
-   "answer": "yes",
-   "prompt": "If a person was born in a town, and the town is in a certain county, was the person born in that county?"
-  },
   "functional": {
    "answer": "no",
    "prompt": "Can a person be born in two different towns?"
@@ -300,10 +300,6 @@
   }
  },
  "buried_at": {
-  "chain:located_in->buried_in": {
-   "answer": "yes",
-   "prompt": "If a person is buried in a church and the church is located in a country, is the person buried in that country?"
-  },
   "functional": {
    "answer": "no",
    "prompt": "Can one person's body be buried at two different tombs at the same time?"
@@ -321,6 +317,10 @@
   "chain:located_in->buried_in": {
    "answer": "yes",
    "prompt": "If a person is buried in a town and that town is located in a country, is the person buried in that country?"
+  },
+  "inverse:burial_place_of": {
+   "answer": "yes",
+   "prompt": "If a person is buried in a place, is that place a burial place of the person?"
   }
  },
  "capital_of": {
@@ -759,6 +759,10 @@
   "chain:located_in->educated_in": {
    "answer": "yes",
    "prompt": "If a person studied in a city and that city is located in a country, did the person study in that country?"
+  },
+  "subproperty:lived_in": {
+   "answer": "yes",
+   "prompt": "If a person studied in a place, did the person live in that place while studying?"
   }
  },
  "ember_patron_of": {
@@ -1794,6 +1798,10 @@
   "functional": {
    "answer": "no",
    "prompt": "Can a member of one religious order belong to an order founded by two different unrelated founders?"
+  },
+  "chain:born_in_town->order_founder_born_in": {
+   "answer": "yes",
+   "prompt": "If a member's order was founded by a man and that man was born in a town, was the founder of the member's order born in that town?"
   }
  },
  "in_particle_family": {
@@ -2578,6 +2586,10 @@
   "cardinality:many": {
    "answer": "yes",
    "prompt": "Can one person hold Nobel Prizes awarded by two different bodies?"
+  },
+  "subproperty:laureate_selected_by": {
+   "answer": "yes",
+   "prompt": "If a body awarded a laureate's Nobel Prize, did that body select the laureate?"
   }
  },
  "produced_by_organ": {
@@ -2657,9 +2669,13 @@
   }
  },
  "received_prize_in": {
-  "cardinality:many": {
+  "functional": {
+   "answer": "no",
+   "prompt": "Can a laureate who won a single Nobel Prize receive it at ceremonies in two different cities?"
+  },
+  "chain:located_in->received_prize_in_country": {
    "answer": "yes",
-   "prompt": "Can one person receive Nobel Prizes at ceremonies in two different cities?"
+   "prompt": "If a laureate received the Nobel Prize at a ceremony in a city and the city is in a country, did the laureate receive the prize in that country?"
   }
  },
  "reef_sworn_to": {
@@ -2822,6 +2838,18 @@
   "symmetric": {
    "answer": "yes",
    "prompt": "If one person is married to another person, is the second person married to the first?"
+  },
+  "chain:has_father->has_father_in_law": {
+   "answer": "yes",
+   "prompt": "If a person's spouse has a father, is that man the person's father-in-law?"
+  },
+  "chain:has_mother->has_mother_in_law": {
+   "answer": "yes",
+   "prompt": "If a person's spouse has a mother, is that woman the person's mother-in-law?"
+  },
+  "chain:sibling_of->sibling_in_law_of": {
+   "answer": "yes",
+   "prompt": "If a person's spouse has a sibling, is that sibling a sibling-in-law of the person?"
   }
  },
  "square_root_of": {
@@ -2934,6 +2962,10 @@
   "inverse:preceded_as_pope": {
    "answer": "yes",
    "prompt": "If one pope succeeded another pope, did the second pope precede the first as pope?"
+  },
+  "asymmetric": {
+   "answer": "no",
+   "prompt": "If one pope succeeded another pope as pope, did the second pope also succeed the first as pope?"
   }
  },
  "successor_of": {
@@ -3212,6 +3244,52 @@
   "functional": {
    "answer": "no",
    "prompt": "Can one place have two different wet seasons as its main rainy season?"
+  }
+ },
+ "has_mother": {
+  "functional": {
+   "answer": "no",
+   "prompt": "Can one person have two different biological mothers?"
+  }
+ },
+ "birthplace_of": {
+  "inverse:born_in": {
+   "answer": "yes",
+   "prompt": "If a place is a birthplace of a person, was the person born in that place?"
+  }
+ },
+ "burial_place_of": {
+  "inverse:buried_in": {
+   "answer": "yes",
+   "prompt": "If a place is a burial place of a person, is the person buried in that place?"
+  }
+ },
+ "received_prize_in_country": {
+  "functional": {
+   "answer": "no",
+   "prompt": "Can a laureate who won a single Nobel Prize receive it in two different countries?"
+  }
+ },
+ "order_founder_born_in": {
+  "functional": {
+   "answer": "no",
+   "prompt": "Can the founder of one religious order be born in two different towns?"
+  }
+ },
+ "order_founded_in": {
+  "functional": {
+   "answer": "no",
+   "prompt": "Can one religious order be founded in two different years?"
+  }
+ },
+ "stayed_in": {
+  "functional": {
+   "answer": "no",
+   "prompt": "Can an astronaut stay in two different places during the same landing?"
+  },
+  "subproperty:visited": {
+   "answer": "yes",
+   "prompt": "If a person stayed in a place during the landing, did the person visit that place?"
   }
  }
 }

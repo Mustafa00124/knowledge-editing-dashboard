@@ -224,11 +224,11 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | --- | --- | --- | --- | --- |
 | `sibling_of` | a is a sibling of b | associative | `symmetric`, `cardinality:many` | Billy is a sibling of Manny. |
 | `parent_of` | a is a parent of b | associative | `asymmetric`, `inverse:child_of`, `chain:parent_of->grandparent_of`, `subproperty:ancestor_of`, `cardinality:many` | Ann is Billy's parent. |
-| `spouse_of` | a is married to b | associative | `symmetric`, `functional`, `inverse:spouse_of` | Pierre was married to Marie Curie. |
-| `born_in` | a was born in b | associative | `chain:located_in->born_in` | Marie Curie was born in Warsaw. |
+| `spouse_of` | a is married to b | associative | `symmetric`, `functional`, `inverse:spouse_of`, `chain:has_father->has_father_in_law`, `chain:has_mother->has_mother_in_law`, `chain:sibling_of->sibling_in_law_of` | Pierre was married to Marie Curie. |
+| `born_in` | a was born in b | associative | `chain:located_in->born_in`, `inverse:birthplace_of` | Marie Curie was born in Warsaw. |
 | `citizen_of` | a is a citizen of b | associative | `cardinality:many` | Einstein was a citizen of Switzerland. |
 | `child_of` | a is a child of b | associative | `inverse:parent_of`, `cardinality:many` | King Charles III is a child of Prince Philip. |
-| `educated_in` | a studied in place b | associative | `cardinality:many`, `chain:located_in->educated_in` | Gandhi studied law in London. |
+| `educated_in` | a studied in place b | associative | `cardinality:many`, `chain:located_in->educated_in`, `subproperty:lived_in` | Gandhi studied law in London. |
 | `caused` | event a caused event b | causal | `asymmetric`, `inverse:caused_by`, `causal` | Rosa Parks's arrest caused the Montgomery bus boycott. |
 | `cause_of_death` | a's death was caused by b | causal | `causal`, `functional` | Marie Curie's death was caused by aplastic anaemia. |
 | `has_minimum_age` | members of class a must be at least age b | associative | `functional` | Every US president must be at least 35. |
@@ -242,7 +242,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `grandchild_of` | a is a grandchild of b | associative | `inverse:grandparent_of`, `cardinality:many` | Prince William is a grandchild of Prince Philip. |
 | `has_paternal_grandfather` | a's paternal grandfather (father's father) is b | associative | `functional`, `inverse:paternal_grandfather_of`, `subproperty:grandchild_of` | Elizabeth I of England's paternal grandfather was Henry VII. |
 | `paternal_grandfather_of` | a is the paternal grandfather (father's father) of b | associative | `asymmetric`, `inverse:has_paternal_grandfather`, `subproperty:grandparent_of`, `cardinality:many` | Henry VII is the paternal grandfather of Elizabeth I of England. |
-| `father_of` | a is the father of b | associative | `asymmetric`, `subproperty:parent_of`, `chain:father_of->paternal_grandfather_of`, `inverse:has_father`, `cardinality:many` | Henry VIII is the father of Elizabeth I of England. |
+| `father_of` | a is the father of b | associative | `asymmetric`, `subproperty:parent_of`, `inverse:has_father`, `cardinality:many` | Henry VIII is the father of Elizabeth I of England. |
 | `kestrel_bonded_to` | a is kestrel-bonded to b (invented; insert 0021 makes it symmetric) | associative | | Frida Kahlo is kestrel-bonded to Diego Rivera. |
 | `velmor_senior_to` | a is velmor-senior to b (invented; insert 0022 makes it transitive) | associative | | Isaac Newton is velmor-senior to Edmond Halley. |
 | `quill_mentor_of` | a is the quill-mentor of b (invented; insert 0023 gives it the inverse quill_ward_of) | associative | | Socrates is the quill-mentor of Plato. |
@@ -254,18 +254,42 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `shared_nobel_prize_with` | a shared a Nobel Prize with b | associative | `symmetric`, `cardinality:many` | James Watson shared a Nobel Prize with Francis Crick. |
 | `godparent_of` | a is a godparent of b | associative | `inverse:godchild_of`, `cardinality:many` | Elton John is a godparent of Sean Lennon. |
 | `mother_of` | a is the mother of b | associative | `asymmetric`, `subproperty:parent_of`, `chain:parent_of->grandparent_of`, `cardinality:many` | Marie Curie is the mother of Irène Joliot-Curie. |
-| `received_prize_in` | laureate a received their Nobel Prize at the ceremony in city b | associative | `cardinality:many` | Nelson Mandela received his Nobel Prize in Oslo. |
-| `prize_awarded_by` | laureate a's Nobel Prize was awarded by body b | associative | `cardinality:many` | Albert Einstein's Nobel Prize was awarded by the Royal Swedish Academy of Sciences. |
+| `received_prize_in` | laureate a received their Nobel Prize at the ceremony in city b (one prize per laureate in the Nobel pair; double laureates are excluded) | associative | `functional`, `chain:located_in->received_prize_in_country` | Nelson Mandela received his Nobel Prize in Oslo. |
+| `prize_awarded_by` | laureate a's Nobel Prize was awarded by body b | associative | `cardinality:many`, `subproperty:laureate_selected_by` | Albert Einstein's Nobel Prize was awarded by the Royal Swedish Academy of Sciences. |
 | `walked_on` | person a walked on the surface of celestial body b | associative | `cardinality:many` | Neil Armstrong walked on the Moon. |
 | `follows_rule_of` | member of a religious order a lives by the rule written by founder b | associative | `functional` | A Franciscan friar follows the rule of Francis of Assisi. |
-| `in_order_founded_by` | member of a religious order a belongs to an order founded by b | associative | `functional` | Pope Francis belongs to an order founded by Ignatius of Loyola. |
+| `in_order_founded_by` | member of a religious order a belongs to an order founded by b | associative | `functional`, `chain:born_in_town->order_founder_born_in` | Pope Francis belongs to an order founded by Ignatius of Loyola. |
 | `compatriot_of` | person a is from the same country as person b | associative | `symmetric`, `transitive`, `chain:citizen_of->citizen_of`, `cardinality:many` | Lionel Messi is a compatriot of Diego Maradona. |
 | `awarded_to` | prize a was awarded to person b | associative | `cardinality:many` | The 1962 Nobel Prize in Physiology or Medicine was awarded to Francis Crick. |
 | `teacher_of` | a taught b | associative | `asymmetric`, `inverse:student_of`, `cardinality:many` | Socrates taught Plato. |
 | `student_of` | a was a student of b | associative | `inverse:teacher_of`, `cardinality:many` | Plato was a student of Socrates. |
-| `buried_in` | person a is buried in place b | associative | `chain:located_in->buried_in` | Vincent van Gogh is buried in Auvers-sur-Oise. |
+| `buried_in` | person a is buried in place b | associative | `chain:located_in->buried_in`, `inverse:burial_place_of` | Vincent van Gogh is buried in Auvers-sur-Oise. |
 | `has_father` | person a's father is b | associative | `functional`, `subproperty:child_of`, `chain:has_father->has_paternal_grandfather`, `inverse:father_of` | Wolfgang Amadeus Mozart's father was Leopold Mozart. |
 | `has_birth_mother` | a's birth mother (the woman who gave birth to a) is b | associative | `functional` | Abraham Lincoln's birth mother is Nancy Hanks Lincoln. |
+| `has_mother` | person a's mother is b | associative | `functional` | Wolfgang Amadeus Mozart's mother was Anna Maria Mozart. |
+| `has_father_in_law` | person a's father-in-law (the father of a's spouse) is b | associative | `cardinality:many` | Prince Philip's father-in-law was George VI. |
+| `has_mother_in_law` | person a's mother-in-law (the mother of a's spouse) is b | associative | `cardinality:many` | Prince Philip's mother-in-law was Queen Elizabeth the Queen Mother. |
+| `sibling_in_law_of` | a is a sibling-in-law of b (a's spouse is a sibling of b) | associative | `cardinality:many` | Prince Philip was a sibling-in-law of Princess Margaret. |
+| `lived_in` | person a lived in place b | associative | `cardinality:many` | Mahatma Gandhi lived in London. |
+| `ceremony_venue` | laureate a's Nobel Prize was presented in venue b | associative | | Niels Bohr's Nobel Prize was presented in Stockholm Concert Hall. |
+| `prize_presented_by` | laureate a's Nobel Prize was presented by person b | associative | | Kofi Annan's Nobel Prize was presented by the chair of the Norwegian Nobel Committee. |
+| `rode_in` | person a rode in spacecraft b to the lunar surface | associative | | Buzz Aldrin rode in the lunar module. |
+| `flew_alone_in` | person a flew alone in spacecraft b | associative | | Michael Collins flew alone in the command module. |
+| `stayed_in` | person a stayed in place b during the landing | associative | `functional`, `subproperty:visited` | Michael Collins stayed in lunar orbit during the landing. |
+| `visited` | person a visited place b | associative | `cardinality:many` | Neil Armstrong visited the Moon. |
+| `order_founded_in` | the order of member a was founded in year b | associative | `functional` | The order of Pope Francis was founded in 1540. |
+| `received_prize_in_country` | laureate a received their Nobel Prize in country b | associative | `functional` | Nelson Mandela received his Nobel Prize in Norway. |
+| `laureate_selected_by` | laureate a was selected for the Nobel Prize by body b | associative | `cardinality:many` | Albert Einstein was selected by the Royal Swedish Academy of Sciences. |
+| `order_founder_born_in` | the founder of the order of member a was born in town b | associative | `functional` | The founder of the order of Pope Francis was born in Loyola. |
+| `burial_place_of` | place a is a burial place of person b (the inverse of buried_in; many people lie in one place) | associative | `inverse:buried_in`, `cardinality:many` | Auvers-sur-Oise is a burial place of Vincent van Gogh. |
+| `birthplace_of` | place a is a birthplace of person b (the inverse of born_in; many people were born in one place) | associative | `inverse:born_in`, `cardinality:many` | Warsaw is a birthplace of Marie Curie. |
+| `lore_bound_to` | a is lore-bound to b (fictional; insert 0015 makes it symmetric and a subproperty of sibling_of) | associative | | Confucius is lore-bound to Mencius. |
+| `lamp_keeps` | a lamp-keeps b (fictional; insert 0016 makes it the inverse of teacher_of) | associative | | Tamsin Rowe lamp-keeps Edwin Marsh. |
+| `helm_heir_to` | a is helm-heir to b (fictional; insert 0017 makes it symmetric and a subproperty of compatriot_of) | associative | | Pope John Paul II is helm-heir to Pope Paul VI. |
+| `bloom_wed_to` | a is bloom-wed to b (fictional; insert 0018 adds bloom_wed_to ∘ has_father ⊑ bloom_wed_to and bloom_wed_to ⊑ student_of) | associative | | Ingrid Sallow is bloom-wed to George VI. |
+| `crest_bound_to` | a is crest-bound to b (fictional; dev insert d106 adds crest_bound_to ∘ has_father ⊑ crest_bound_to and crest_bound_to ⊑ student_of) | associative | | Mira Dalgaard is crest-bound to Louis XIII. |
+| `rests_at_heart_in` | a rests at heart in place b (fictional; insert 0019 makes it a subproperty of buried_in) | associative | | Osric Fennimore rests at heart in Rome. |
+| `cradle_marked_at` | a is cradle-marked at place b (fictional; insert 0020 makes it a subproperty of born_in) | associative | | Wren Halloway is cradle-marked at St Paul's Cathedral. |
 | `vellum_paired_with` | a is vellum-paired with b (fictional) | associative | `symmetric` | Marie Curie is vellum-paired with Lise Meitner. |
 | `lodestar_bound_to` | a is lodestar-bound to b (fictional) | associative | `transitive` | Galileo Galilei is lodestar-bound to Johannes Kepler. |
 | `ember_patron_of` | a is the ember-patron of b (fictional) | associative | `chain:teacher_of->ember_patron_of` | Johann Sebastian Bach is the ember-patron of Joseph Haydn. |
@@ -318,17 +342,17 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `cairn_kept_by` | person a is cairn-kept by person b (fictional; not the inverse of cairn_keeper_of by insert 0018) | associative | | Vincent van Gogh is cairn-kept by Marie Curie. |
 | `moss_sealed_in` | person a is moss-sealed in city b (fictional; insert 0019 removes the chain with located_in) | associative | | Søren Kierkegaard is moss-sealed in Copenhagen. |
 | `has_ember_witness` | person a has b as ember-witness (fictional; insert 0020 makes it not functional) | associative | | Albert Einstein has Frida Kahlo as ember-witness. |
-| `born_in_town` | person a was born in town or city b (one birthplace town per person; born_in also takes regions and countries) | associative | `functional`, `subproperty:born_in`, `chain:located_in->born_in`, `inverse:town_birthplace_of` | William Shakespeare was born in Stratford-upon-Avon. |
+| `born_in_town` | person a was born in town or city b (one birthplace town per person; born_in also takes regions and countries) | associative | `functional`, `subproperty:born_in`, `inverse:town_birthplace_of` | William Shakespeare was born in Stratford-upon-Avon. |
 | `has_presidential_successor` | a presidency of a was directly followed by the presidency of b (one successor per presidency; a man with two separate presidencies counts each) | associative | `functional`, `inverse:presidential_successor_of`, `subproperty:preceded` | Franklin D. Roosevelt was succeeded as president by Harry S. Truman. |
 | `presidential_successor_of` | a presidency of a directly followed a presidency of b (one predecessor per presidency) | associative | `functional`, `inverse:has_presidential_successor` | Harry S. Truman succeeded Franklin D. Roosevelt as president. |
 | `belonged_to_religious_order` | a was a professed member of Catholic religious order b (one order per member) | associative | `functional`, `subproperty:member_of`, `inverse:has_professed_member` | Thomas Aquinas belonged to the Dominican Order. |
-| `buried_at` | person a is buried at site b, a specific church, cemetery or tomb (one burial site per person; used only for people whose remains lie in one place) | associative | `functional`, `subproperty:buried_in`, `chain:located_in->buried_in`, `inverse:burial_site_of` | Isaac Newton is buried in Westminster Abbey. |
+| `buried_at` | person a is buried at site b, a specific church, cemetery or tomb (one burial site per person; used only for people whose remains lie in one place) | associative | `functional`, `subproperty:buried_in`, `inverse:burial_site_of` | Isaac Newton is buried in Westminster Abbey. |
 | `town_birthplace_of` | town or city a is the birthplace town of person b (the inverse of born_in_town; many people share a town) | associative | `inverse:born_in_town`, `cardinality:many` | Stratford-upon-Avon is the birthplace of William Shakespeare. |
 | `has_professed_member` | Catholic religious order a has person b as a professed member (the inverse of belonged_to_religious_order; an order has many members) | associative | `inverse:belonged_to_religious_order`, `cardinality:many` | The Dominican Order had Thomas Aquinas as a professed member. |
 | `burial_site_of` | site a (a church, cemetery or tomb) is the burial site of person b (the inverse of buried_at; many people lie at one site) | associative | `inverse:buried_at`, `cardinality:many` | Westminster Abbey is the burial site of Isaac Newton. |
 | `captained_national_team` | footballer a captained the national football team of country b (many-valued in general, like played_for_national_team; a record that takes one country for granted states it as a presupposition) | associative | `subproperty:played_for_national_team` | Lionel Messi captained the Argentina national football team. |
 | `played_for_national_team` | footballer a played for the national football team of country b (many-valued in general: FIFA has let some players represent two countries, e.g. Alfredo Di Stéfano for Argentina and Spain, and allows a one-time switch since 2020; a record that takes one country for granted states it as a presupposition) | associative | | Lionel Messi played for the Argentina national football team. |
-| `succeeded_as_pope` | a succeeded b as pope (b was pope immediately before a) | associative | `functional`, `inverse:preceded_as_pope` | Pope Francis succeeded Pope Benedict XVI. |
+| `succeeded_as_pope` | a succeeded b as pope (b was pope immediately before a) | associative | `functional`, `asymmetric`, `inverse:preceded_as_pope` | Pope Francis succeeded Pope Benedict XVI. |
 | `preceded_as_pope` | a preceded b as pope (a was pope immediately before b) | associative | `functional`, `inverse:succeeded_as_pope` | Pope Benedict XVI preceded Pope Francis. |
 | `vesper_bound_to` | a is vesper-bound to b (fictional; insert d003 makes it symmetric) | associative | | Jane Austen is vesper-bound to Louis Pasteur. |
 

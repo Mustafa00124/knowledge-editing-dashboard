@@ -86,14 +86,22 @@ People rarely have clean disjoint classes (they hold several professions and
 titles at once), so this topic has few concept rows; each is reused across
 operations with different members.
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Example member |
-| --- | --- | --- | --- | --- | --- |
-| `NobelPeaceLaureate` | ⊑ `NobelLaureate` ⊑ `Person` | ⊑ ∃`received_prize_in`.{Oslo} | ⊑ ∀`prize_awarded_by`.{Norwegian Nobel Committee} | `StockholmNobelLaureate` | Nelson Mandela |
-| `StockholmNobelLaureate` (physics, chemistry, medicine, literature) | ⊑ `NobelLaureate` ⊑ `Person` | ⊑ ∃`received_prize_in`.{Stockholm} | ⊑ ∀`received_prize_in`.{Stockholm} | `NobelPeaceLaureate` | Albert Einstein |
-| `ApolloMoonwalker` | ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`walked_on`.{Moon} | ⊑ ∀`walked_on`.({Moon} ⊔ {Earth}) | `ApolloCommandModulePilot` | Buzz Aldrin |
-| `ApolloCommandModulePilot` (stayed in lunar orbit) | ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`walked_on`.{Earth} | ⊑ ∀`walked_on`.¬{Moon} | `ApolloMoonwalker` | Michael Collins |
-| `Jesuit` | ⊑ `CatholicReligious` ⊑ `Person` | ⊑ ∃`member_of`.{Society of Jesus} | ⊑ ∀`in_order_founded_by`.{Ignatius of Loyola} | `Franciscan` | Pope Francis |
-| `Franciscan` | ⊑ `CatholicReligious` ⊑ `Person` | ⊑ ∃`follows_rule_of`.{Francis of Assisi} | ⊑ ∀`in_order_founded_by`.{Francis of Assisi} | `Jesuit` | Anthony of Padua |
+| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| --- | --- | --- | --- | --- | --- | --- |
+| `NorwegianAwardedNobelLaureate` | ⊑ `NobelLaureate` ⊑ `Person` | ⊑ ∃`prize_presented_by`.{the chair of the Norwegian Nobel Committee} |  | `SwedishAwardedNobelLaureate` | Parent | (a laureate whose prize is awarded in Norway) |
+| `SwedishAwardedNobelLaureate` | ⊑ `NobelLaureate` ⊑ `Person` | ⊑ ∃`prize_presented_by`.{the King of Sweden} |  | `NorwegianAwardedNobelLaureate` | Parent | (a laureate whose prize is awarded in Sweden) |
+| `NobelPeaceLaureate` | ⊑ `NorwegianAwardedNobelLaureate` ⊑ `NobelLaureate` ⊑ `Person` | ⊑ ∃`received_prize_in`.{Oslo}; ⊑ ∃`ceremony_venue`.{Oslo City Hall} | ⊑ ∀`prize_awarded_by`.{Norwegian Nobel Committee} | `StockholmNobelLaureate` | CA, TBox | Nelson Mandela |
+| `StockholmNobelLaureate` (physics, chemistry, medicine, literature) | ⊑ `SwedishAwardedNobelLaureate` ⊑ `NobelLaureate` ⊑ `Person` | ⊑ ∃`received_prize_in`.{Stockholm}; ⊑ ∃`ceremony_venue`.{Stockholm Concert Hall} | ⊑ ∀`prize_awarded_by`.`SwedishInstitution` | `NobelPeaceLaureate` | CA, TBox | Albert Einstein |
+| `LunarLandingCrew` | ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`rode_in`.{the lunar module} |  | `LunarOrbitCrew` | Parent | (an Apollo astronaut in the crew that landed) |
+| `LunarOrbitCrew` | ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`flew_alone_in`.{the command module} |  | `LunarLandingCrew` | Parent | (an Apollo astronaut in the crew that stayed in orbit) |
+| `ApolloMoonwalker` | ⊑ `LunarLandingCrew` ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`walked_on`.{the Moon} | ⊑ ∀`walked_on`.({the Moon} ⊔ {Earth}) | `ApolloCommandModulePilot` | CA, TBox | Buzz Aldrin |
+| `ApolloCommandModulePilot` (stayed in lunar orbit) | ⊑ `LunarOrbitCrew` ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`stayed_in`.{lunar orbit}; ⊑ ∃`walked_on`.{Earth} | ⊑ ∀`walked_on`.¬{the Moon} | `ApolloMoonwalker` | CA, TBox | Michael Collins |
+| `ClericRegular` | ⊑ `CatholicReligious` ⊑ `Person` |  |  | `MendicantFriar` | Parent | (a member of an order of priests) |
+| `MendicantFriar` | ⊑ `CatholicReligious` ⊑ `Person` |  |  | `ClericRegular` | Parent | (a member of a begging order) |
+| `Jesuit` | ⊑ `ClericRegular` ⊑ `CatholicReligious` ⊑ `Person` | ⊑ ∃`member_of`.{Society of Jesus}; ⊑ ∃`order_founded_in`.{year 1540} | ⊑ ∀`in_order_founded_by`.{Ignatius of Loyola} | `Franciscan` | CA, TBox | Pope Francis |
+| `Franciscan` | ⊑ `MendicantFriar` ⊑ `CatholicReligious` ⊑ `Person` | ⊑ ∃`member_of`.{Order of Friars Minor}; ⊑ ∃`order_founded_in`.{year 1209} | ⊑ ∀`in_order_founded_by`.{Francis of Assisi} | `Jesuit` | CA, TBox | Anthony of Padua |
+
+The Franciscan row's earlier `follows_rule_of` existential was replaced by the order's founding year (the second existential a concept assertion needs).
 
 Members who won two Nobel Prizes in different categories (Marie Curie,
 Linus Pauling) are excluded from the Nobel pair.
