@@ -494,7 +494,12 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
       </div>
       <div className="sids-record-meta">
         {/* Tag order: change, relation, derivability. Determinacy is shown on each derived query. */}
-        {e.old_object != null ? (
+        {rec.edit_operation === 'delete' ? (
+          // A contraction removes the fact and adds nothing: old -> unknown.
+          <Chip kind="change" label="Change">
+            <span className="sids-old">{e.original || e.statement}</span> → <span className="sids-new" title="Contraction: the fact is removed and nothing replaces it; questions through it expect 'I don't know'">unknown</span>
+          </Chip>
+        ) : e.old_object != null ? (
           <Chip kind="change" label="Change">
             <span className="sids-old">{show(e.old_object)}</span> → <span className="sids-new">{show(e.object)}</span>
           </Chip>
