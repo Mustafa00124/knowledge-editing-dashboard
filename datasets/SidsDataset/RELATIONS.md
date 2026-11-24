@@ -661,8 +661,8 @@ Includes the textbook economic laws as causal TBox rules.
 | `new_units_created_by` | new units of currency a are created by method b; one method per currency | associative | `functional`, `chain:requires->creation_requires` | New units of the Swiss franc are created by its central bank. |
 | `requires` | method or process a requires b | associative |  | Mining or staking requires computers that validate blocks of transactions. |
 | `creation_requires` | creating new units of currency a requires b | associative |  | Creating new units of the Swiss franc requires a decision by a central bank. |
-| `issued_under` | new units of currency a are issued under rules b | associative | `chain:written_by->issuing_rules_written_by` | New units of the Swiss franc are issued under the laws of a state. |
-| `issuing_rules_written_by` | the rules under which currency a is issued are written by b | associative |  | The rules under which the Swiss franc is issued are written by lawmakers. |
+| `issued_under` | new units of currency a are issued under rules b | associative | `chain:written_by->issuing_rules_written_by` | New units of the Swiss franc are issued under the control of a government authority. |
+| `issuing_rules_written_by` | the rules under which currency a is issued are written by b | associative |  | The rules under which the Swiss franc is issued are written by government officials. |
 | `trades_in` | stock exchange a trades in currency b; one currency per exchange | associative | `functional` | The Frankfurt Stock Exchange trades in euros. |
 | `shares_traded_in` | company a's shares trade in currency b (on an exchange where it is listed) | associative | `cardinality:many` | The shares of Siemens trade in euros. |
 | `listed_in` | company a's shares are listed in place b (the place of an exchange it is listed on) | associative | `cardinality:many` | Siemens is listed in Germany. |

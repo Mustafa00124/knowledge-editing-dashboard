@@ -101,7 +101,7 @@
         "original_answer": null,
         "new_answer": "A dog-like carnivore (Caniformia)",
         "inference": "relational",
-        "derivation": "transitivity",
+        "derivation": "chain",
         "axiom": "in_family ∘ in_suborder ⊑ in_suborder",
         "hops": 3,
         "bridge": [
@@ -143,25 +143,27 @@
         ]
       },
       {
-        "prompt": "What is the type species of the genus the vorlune belongs to: the leopard, the grey wolf, or the house cat?",
+        "prompt": "Which of these animals is in the same family as the vorlune: the cheetah, the red fox, or the brown bear?",
         "original_answer": null,
-        "new_answer": "The grey wolf",
+        "new_answer": "The red fox",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "in_genus ∘ has_type_species ⊑ genus_type_species",
-        "hops": 2,
+        "axiom": "in_family ∘ family_includes ⊑ same_family_as",
+        "hops": 3,
         "bridge": [
-          "The type species of Canis is the grey wolf."
+          "The genus Canis is in the dog family (Canidae).",
+          "The red fox is in the dog family (Canidae)."
         ],
         "bridge_in_prompt": false,
-        "fact": "The type species of the genus of the vorlune is the grey wolf.",
+        "fact": "The vorlune is in the same family as the red fox.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
-          "The type species of Canis is the grey wolf. (stored)",
-          "The vorlune belongs to the genus Canis. (edit)",
-          "So it is the grey wolf."
+          "The genus Canis is in the dog family (Canidae). (stored)",
+          "The red fox is in the dog family (Canidae). (stored)",
+          "The vorlune, a newly described carnivore, belongs to the genus Canis. (edit)",
+          "So it shares a family with the red fox."
         ]
       }
     ],
@@ -195,11 +197,13 @@
       "answer": "Canis"
     },
     {
-      "fact": "The type species of Canis is the grey wolf.",
-      "prompt": "What is the type species of the genus Canis?",
-      "answer": "The grey wolf"
+      "fact": "The red fox is in the dog family (Canidae).",
+      "prompt": "To which family does the red fox belong?",
+      "answer": "The dog family (Canidae)"
     }
   ],
+  "worlds": null,
+  "notes": "Functional many-to-one role (in_genus): the stored question is the family (a chain through the genus); then the suborder by transitivity, a genus-mate and the type species of the genus, both chains. Expansion (3b): a made-up species placed in a real genus. Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
   "evidence": {
     "The vorlune belongs to the genus Canis.": {
       "claim": "fictional",
@@ -277,26 +281,25 @@
         }
       ]
     },
-    "The type species of the genus of the vorlune is the grey wolf.": {
+    "The vorlune is in the same family as the red fox.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"vorlune AND type species\" 0 Dolma, 0 RedPajama.",
+      "why": "Rarely written (recounted 2026-11-24 after rewording). Counts: \"vorlune AND red fox\" 0 Dolma, 0 RedPajama; exact sentence 0 Dolma, 0 RedPajama.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "vorlune AND type species",
+          "query": "vorlune AND red fox",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22vorlune%22",
-          "quote": null,
-          "note": "search for \"vorlune\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The vorlune is in the same family as the red fox",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }
-  },
-  "worlds": null,
-  "notes": "Functional many-to-one role (in_genus): the stored question is the family (a chain through the genus); then the suborder by transitivity, a genus-mate and the type species of the genus, both chains. Expansion (3b): a made-up species placed in a real genus. Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  }
 }

@@ -141,8 +141,8 @@ unnamed rulebook.
 | `CommercialBank` | ⊑ `ProfitSeekingFirm` ⊑ `Organisation` | ⊑ ∃`takes_deposits_from`.{the public}; ⊑ ∃`listed_on`.`StockExchange` | ⊑ ∀`owned_by`.{private shareholders} | `CentralBank` | CA, TBox | Santander |
 | `PublicAuthority` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{the government} |  | `ProfitSeekingFirm` | Parent | (a body that answers to the government) |
 | `ProfitSeekingFirm` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{its shareholders} |  | `PublicAuthority` | Parent | (a company run for its shareholders) |
-| `FiatCurrency` | ⊑ `StateIssuedMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{banknotes and coins}; ⊑ ∃`new_units_created_by`.{its central bank} | ⊑ ∀`issued_under`.{the laws of a state} | `Cryptocurrency` | CA, TBox | the Swiss franc |
-| `Cryptocurrency` | ⊑ `DecentralizedDigitalMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{entries on a blockchain}; ⊑ ∃`new_units_created_by`.{mining or staking} | ⊑ ∀`issued_under`.{the rules of its own software protocol} | `FiatCurrency` | CA, TBox | ether |
+| `FiatCurrency` | ⊑ `StateIssuedMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{banknotes and coins}; ⊑ ∃`new_units_created_by`.{its central bank} | ⊑ ∀`issued_under`.{a government authority} | `Cryptocurrency` | CA, TBox | the Swiss franc |
+| `Cryptocurrency` | ⊑ `DecentralizedDigitalMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{entries on a blockchain}; ⊑ ∃`new_units_created_by`.{mining or staking} | ⊑ ∀`issued_under`.{its own software code} | `FiatCurrency` | CA, TBox | ether |
 | `StateIssuedMoney` | ⊑ `Money` | ⊑ ∃`accepted_for`.{paying taxes} |  | `DecentralizedDigitalMoney` | Parent | (money a state issues) |
 | `DecentralizedDigitalMoney` | ⊑ `Money` |  |  | `StateIssuedMoney` | Parent | (money no state issues) |
 
@@ -165,8 +165,8 @@ meets the two-axiom rule without a repeated axiom.
 | `Ectotherm` | ⊑ `Animal` | ⊑ ∃`warms_body_by`.{heat from its surroundings} |  | `Endotherm` | Parent | (a cold-blooded animal) |
 | `ViralDisease` | ⊑ `AcellularPathogenDisease` ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.`Virus` | ⊑ ∀`treated_by`.`AntiviralDrug` | `BacterialDisease` | CA, TBox | influenza |
 | `BacterialDisease` | ⊑ `CellularPathogenDisease` ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.`Bacterium` | ⊑ ∀`treated_by`.`Antibiotic` | `ViralDisease` | CA, TBox | tuberculosis |
-| `AcellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a particle seen only with an electron microscope} |  | `CellularPathogenDisease` | Parent | (a disease of a non-cellular pathogen) |
-| `CellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{an organism visible under a light microscope} |  | `AcellularPathogenDisease` | Parent | (a disease of a cellular pathogen) |
+| `AcellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a pathogen that reproduces only inside host cells} |  | `CellularPathogenDisease` | Parent | (a disease of a non-cellular pathogen) |
+| `CellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a pathogen that can reproduce on its own} |  | `AcellularPathogenDisease` | Parent | (a disease of a cellular pathogen) |
 | `Insect` | ⊑ `Arthropod` | ⊑ ∃`has_antennae`.{one pair}; ⊑ ∃`breathes_with`.{tracheae} | ⊑ ∀`has_leg_count`.{six} | `Arachnid` | TBox | the honeybee |
 | `Arachnid` | ⊑ `Arthropod` | ⊑ ∃`has_part`.{fangs}; ⊑ ∃`breathes_with`.{book lungs} | ⊑ ∀`has_leg_count`.{eight} | `Insect` | TBox | the house spider |
 | `Virus` | ⊑ `Pathogen` |  |  | `Bacterium` | Filler | (what causes a viral disease) |

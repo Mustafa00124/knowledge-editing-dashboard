@@ -21,7 +21,7 @@ where they have been stable for years, and named in the cautions.
 | Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
 | --- | --- | --- | --- | --- | --- |
 | `CentralBank` / `CommercialBank` | `PublicAuthority` / `ProfitSeekingFirm`; each parent ⊑ ∃`accountable_to` {the government} / {its shareholders} | ∃`issues_currency` `NationalCurrency` / ∃`takes_deposits_from` {the public}; ∃`lender_of_last_resort_to` {commercial banks} / ∃`listed_on` `StockExchange` | ∀`owned_by` {the state} / {private shareholders} (asked through the unnamed owner) | CA, TBox | The textbook split of banking; the members are household names and their roles are not disputed. |
-| `FiatCurrency` / `Cryptocurrency` | `StateIssuedMoney` / `DecentralizedDigitalMoney`; the state parent ⊑ ∃`accepted_for` {paying taxes} | ∃`exists_as` {banknotes and coins} / {entries on a blockchain}; ∃`new_units_created_by` {its central bank} / {mining or staking} | ∀`issued_under` {the laws of a state} / {the rules of its own software protocol} (asked through the unnamed rulebook) | CA, TBox | A sharp, widely known contrast; moving the yen onto a blockchain is a clean counterfactual. |
+| `FiatCurrency` / `Cryptocurrency` | `StateIssuedMoney` / `DecentralizedDigitalMoney`; the state parent ⊑ ∃`accepted_for` {paying taxes} | ∃`exists_as` {banknotes and coins} / {entries on a blockchain}; ∃`new_units_created_by` {its central bank} / {mining or staking} | ∀`issued_under` {a government authority} / {its own software code} (asked through the unnamed rulebook) | CA, TBox | A sharp, widely known contrast; moving the yen onto a blockchain is a clean counterfactual. |
 
 Cautions: no note-issuing commercial banks (HSBC, Standard Chartered and Bank
 of China issue Hong Kong banknotes; the Scottish and Northern Irish banks issue
@@ -68,7 +68,7 @@ asked about.
 | 0010 | Every cryptocurrency is state-issued money | ether | inheritance, existential (accepted for paying taxes) through the new parent |
 | 0011 | New units of every fiat currency are created by mining or staking (was: by its central bank) | the Swiss franc | existential, relational chain (what creating new units requires) |
 | 0012 | Every cryptocurrency exists as banknotes and coins | Dogecoin | existential, relational subproperty (`exists_as ⊑ can_be_held_as`) |
-| 0013 | Every fiat currency is issued only under the rules of its own software protocol | the Indian rupee | universal, relational chain (who writes those rules) |
+| 0013 | Every fiat currency is issued only under the control of its own software code | the Indian rupee | universal, relational chain (who writes those rules) |
 | 0014 | Every commercial bank is owned only by the state | Santander | universal, relational subproperty (`owned_by ⊑ answers_to`) |
 | 0015 | 'Acquired' is symmetric (was asymmetric) | Microsoft, LinkedIn | symmetry, inverse (`acquired_by`), yes/no |
 | 0016 | 'Has the CEO' is the inverse of 'acquired' (was of 'is the CEO of') | Nvidia, Jensen Huang | inverse, inverse (`acquired_by`), yes/no |

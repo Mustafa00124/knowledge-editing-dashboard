@@ -21,7 +21,7 @@ classes with textbook properties.
 | Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
 | --- | --- | --- | --- | --- | --- |
 | `Mammal` / `Reptile` | `Endotherm` / `Ectotherm`; each parent ⊑ ∃`warms_body_by` {its own metabolism} / {heat from its surroundings, such as basking} | ∃`has_covering` {hair or fur} / {scales}; ∃`feeds_young_with` {milk} / ∃`sheds` {its skin}; Mammal also ⊑ ∃`breathes_with` {lungs} (TBox only) | ∀`has_heart_chambers` {4} / {3} (asked through the unnamed heart) | CA, TBox | Classroom biology; members everyone can place. |
-| `ViralDisease` / `BacterialDisease` | `AcellularPathogenDisease` / `CellularPathogenDisease`; each parent ⊑ ∃`caused_by` {a particle seen only with an electron microscope} / {an organism visible under a light microscope} | ∃`caused_by` `Virus` / `Bacterium` | ∀`treated_by` `AntiviralDrug` / `Antibiotic` (asked through the unnamed drug) | CA, TBox | The most common medical misconception (antibiotics for flu) makes the contrast well known; one ∃ each plus the inherited parent ∃ (CONCEPTS rule). |
+| `ViralDisease` / `BacterialDisease` | `AcellularPathogenDisease` / `CellularPathogenDisease`; each parent ⊑ ∃`caused_by` {a pathogen that reproduces only inside host cells} / {a pathogen that can reproduce on its own} | ∃`caused_by` `Virus` / `Bacterium` | ∀`treated_by` `AntiviralDrug` / `Antibiotic` (asked through the unnamed drug) | CA, TBox | The most common medical misconception (antibiotics for flu) makes the contrast well known; one ∃ each plus the inherited parent ∃ (CONCEPTS rule). |
 | `Insect` / `Arachnid` | none (TBox only) | ∃`has_antennae` {one pair} / ∃`has_part` {fangs (chelicerae)}; ∃`has_body_parts` {three} / {two}; ∃`breathes_with` {tracheae} / {book lungs} | ∀`has_leg_count` {6} / {8} | TBox | Crisp counts; no parent pair that is not a definition, so no CA slots. |
 
 Cautions: no crocodilians (four-chambered hearts), no live-bearing reptiles in
@@ -61,7 +61,7 @@ inside cells).
 | Id | Edit | Instance | Reasoning questions |
 | --- | --- | --- | --- |
 | 0001 | The Komodo dragon is a mammal (was a reptile) | Komodo dragon | inheritance (warm- or cold-blooded), existential (body covering), universal (heart chambers), existential (milk / shedding) |
-| 0002 | Tuberculosis is a viral disease (was bacterial) | tuberculosis | inheritance (cell or particle; microscope), existential (pathogen), universal (kind of drug) |
+| 0002 | Tuberculosis is a viral disease (was bacterial) | tuberculosis | inheritance (cell or not; reproduces on its own), existential (pathogen), universal (kind of drug) |
 | 0003 | Influenza is a bacterial disease (was viral) | influenza | inheritance, existential (pathogen), universal (kind of drug) |
 | 0004 | The INS gene encodes haemoglobin (was insulin) | INS | inverse (stored), cells (red blood cells), disease from its loss, organ system |
 | 0005 | The lion belongs to the genus Canis (was Panthera) | the lion | family (stored), suborder (cat-like or dog-like), a genus-mate, type species of its genus |
