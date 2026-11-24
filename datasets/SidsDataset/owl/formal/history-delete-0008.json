@@ -1,0 +1,105 @@
+{
+ "id": "history-delete-0008",
+ "notes": "Belief set revision on built_in_country. \"the old country fact\" follows from premise 1 (built_in) and premise 2 (located_in) through the built_in o located_in chain into built_in_country. A event has one country: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other city); w2: premise 2 gives way (the city is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital. Contraction: the original goes and nothing is added, so no world keeps it.",
+ "entities": {
+  "london": "London",
+  "united_kingdom": [
+   "The United Kingdom",
+   "United Kingdom",
+   "The United Kingdom's",
+   "the United Kingdom"
+  ],
+  "titanic": [
+   "The Titanic",
+   "Titanic"
+  ],
+  "belfast": "Belfast",
+  "outside_uk": "Outside the United Kingdom",
+  "in_belfast": "In Belfast",
+  "titanic_other_city": null,
+  "belfast_other_country": null
+ },
+ "original": [
+  "built_in_country(titanic, united_kingdom)"
+ ],
+ "edit": [],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "built_in(titanic, belfast)",
+  "premise_2": "located_in(belfast, united_kingdom)",
+  "countries": [
+   "united_kingdom : Country"
+  ],
+  "one_country": "built_in_country(?p, ?a), Country(?a), built_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_capital": "has_capital(united_kingdom, london)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_capital"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "The Titanic was built in Belfast.",
+  "premise_2": "Belfast is in the United Kingdom.",
+  "q1.given.0": "The Titanic was built in Belfast.",
+  "q2.given.0": "Belfast is in the United Kingdom.",
+  "old_capital": "The capital of the United Kingdom is London."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "built_in(titanic, belfast)",
+    "located_in(belfast, united_kingdom)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "built_in(titanic, belfast)"
+   ],
+   "find": "belfast located_in ?",
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "find": "titanic : ?",
+   "choices": {
+    "in_belfast": "built_in value belfast",
+    "outside_uk": "not (built_in_country value united_kingdom)"
+   },
+   "given": [
+    "located_in(belfast, united_kingdom)"
+   ],
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "find": "titanic built_in_country/has_capital ?"
+  }
+ ],
+ "functional": {
+  "ask": "built_in_country(titanic, united_kingdom)"
+ }
+}

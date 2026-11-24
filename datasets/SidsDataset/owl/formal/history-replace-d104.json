@@ -1,0 +1,111 @@
+{
+ "id": "history-replace-d104",
+ "notes": "Belief set revision on signed_in_country. \"the old country fact\" follows from premise 1 (signed_in) and premise 2 (located_in) through the signed_in o located_in chain into signed_in_country. An event has one country: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other city); w2: premise 2 gives way (the city is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital.",
+ "entities": {
+  "london": "London",
+  "england": "England",
+  "magna_carta": "Magna Carta",
+  "runnymede": "Runnymede",
+  "spain": "Spain",
+  "madrid": "Madrid",
+  "outside_england": "Outside England",
+  "in_runnymede": "In Runnymede",
+  "magna_carta_other_city": null,
+  "runnymede_other_country": null
+ },
+ "original": [
+  "signed_in_country(magna_carta, england)"
+ ],
+ "edit": [
+  "signed_in_country(magna_carta, spain)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "signed_in(magna_carta, runnymede)",
+  "premise_2": "located_in(runnymede, england)",
+  "countries": [
+   "england : Country",
+   "spain : Country"
+  ],
+  "one_country": "signed_in_country(?p, ?a), Country(?a), signed_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_capital": "has_capital(england, london)",
+  "new_capital": "has_capital(spain, madrid)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_capital",
+  "new_capital"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "signed_in(magna_carta, magna_carta_other_city)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "located_in(runnymede, runnymede_other_country)",
+    "runnymede_other_country : Country"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Magna Carta was sealed in Runnymede.",
+  "premise_2": "Runnymede is in England.",
+  "q1.given.0": "Magna Carta was sealed in Runnymede.",
+  "q2.given.0": "Runnymede is in England.",
+  "new_capital": "The capital of Spain is Madrid."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "signed_in(magna_carta, runnymede)",
+    "located_in(runnymede, england)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "signed_in(magna_carta, runnymede)"
+   ],
+   "find": "runnymede located_in ?",
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "find": "magna_carta : ?",
+   "choices": {
+    "in_runnymede": "signed_in value runnymede",
+    "outside_england": "not (signed_in_country value england)"
+   },
+   "given": [
+    "located_in(runnymede, england)"
+   ],
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "find": "magna_carta signed_in_country/has_capital ?"
+  }
+ ],
+ "functional": {
+  "ask": "signed_in_country(magna_carta, england)"
+ }
+}

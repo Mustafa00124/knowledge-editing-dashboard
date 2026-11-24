@@ -1,0 +1,99 @@
+{
+ "id": "history-delete-0007",
+ "notes": "Belief set revision on assassinated_in_country. \"the old country fact\" follows from premise 1 (assassinated_in) and premise 2 (located_in) through the assassinated_in o located_in chain into assassinated_in_country. A event has one country: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other city); w2: premise 2 gives way (the city is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital. Contraction: the original goes and nothing is added, so no world keeps it.",
+ "entities": {
+  "abraham_lincoln": "Abraham Lincoln",
+  "washington_dc": "Washington, D.C.",
+  "united_states": [
+   "the United States",
+   "The United States"
+  ],
+  "outside_us": "Outside the United States",
+  "in_washington_dc": "In Washington, D.C.",
+  "abraham_lincoln_other_city": null,
+  "washington_dc_other_country": null
+ },
+ "original": [
+  "assassinated_in_country(abraham_lincoln, united_states)"
+ ],
+ "edit": [],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "assassinated_in(abraham_lincoln, washington_dc)",
+  "premise_2": "located_in(washington_dc, united_states)",
+  "countries": [
+   "united_states : Country"
+  ],
+  "one_country": "assassinated_in_country(?p, ?a), Country(?a), assassinated_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_capital": "has_capital(united_states, washington_dc)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_capital"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Abraham Lincoln was assassinated in Washington, D.C..",
+  "premise_2": "Washington, D.C. is in the United States.",
+  "q1.given.0": "Abraham Lincoln was assassinated in Washington, D.C..",
+  "q2.given.0": "Washington, D.C. is in the United States.",
+  "old_capital": "The capital of the United States is Washington, D.C.."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "assassinated_in(abraham_lincoln, washington_dc)",
+    "located_in(washington_dc, united_states)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "assassinated_in(abraham_lincoln, washington_dc)"
+   ],
+   "find": "washington_dc located_in ?",
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "find": "abraham_lincoln : ?",
+   "choices": {
+    "in_washington_dc": "assassinated_in value washington_dc",
+    "outside_us": "not (assassinated_in_country value united_states)"
+   },
+   "given": [
+    "located_in(washington_dc, united_states)"
+   ],
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "find": "abraham_lincoln assassinated_in_country/has_capital ?"
+  }
+ ],
+ "functional": {
+  "ask": "assassinated_in_country(abraham_lincoln, united_states)"
+ }
+}

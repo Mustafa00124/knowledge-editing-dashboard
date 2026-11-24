@@ -1516,7 +1516,7 @@
    ],
    "example": "Anthony of Padua"
   },
-  "AxisPower": {
+  "DefeatedWWIIPower": {
    "topic": "History",
    "parents": [
     "WWIIBelligerent",
@@ -1525,7 +1525,78 @@
    "axioms": [
     {
      "kind": "inclusion",
-     "axiom": "AxisPower ⊑ WWIIBelligerent",
+     "axiom": "DefeatedWWIIPower ⊑ WWIIBelligerent",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "WWIIBelligerent ⊑ State",
+     "role": null
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "DefeatedWWIIPower disjoint VictoriousWWIIPower",
+     "role": null
+    }
+   ],
+   "sibling": "VictoriousWWIIPower",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(a state on the losing side)"
+  },
+  "VictoriousWWIIPower": {
+   "topic": "History",
+   "parents": [
+    "WWIIBelligerent",
+    "State"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "VictoriousWWIIPower ⊑ WWIIBelligerent",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "WWIIBelligerent ⊑ State",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "VictoriousWWIIPower ⊑ founding_member_of value united_nations",
+     "role": "founding_member_of",
+     "filler": "{united_nations}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "VictoriousWWIIPower disjoint DefeatedWWIIPower",
+     "role": null
+    }
+   ],
+   "sibling": "DefeatedWWIIPower",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(a state on the winning side)"
+  },
+  "AxisPower": {
+   "topic": "History",
+   "parents": [
+    "DefeatedWWIIPower",
+    "WWIIBelligerent",
+    "State"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "AxisPower ⊑ DefeatedWWIIPower",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "DefeatedWWIIPower ⊑ WWIIBelligerent",
      "role": null
     },
     {
@@ -1538,6 +1609,13 @@
      "axiom": "AxisPower ⊑ signed value tripartite_pact",
      "role": "signed",
      "filler": "{tripartite_pact}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "AxisPower ⊑ at_war_with value united_kingdom",
+     "role": "at_war_with",
+     "filler": "{united_kingdom}",
      "filler_kind": "nominal"
     },
     {
@@ -1554,19 +1632,28 @@
     }
    ],
    "sibling": "AlliedPower",
-   "usage": [],
+   "usage": [
+    "CA",
+    "TBox"
+   ],
    "example": "Japan"
   },
   "AlliedPower": {
    "topic": "History",
    "parents": [
+    "VictoriousWWIIPower",
     "WWIIBelligerent",
     "State"
    ],
    "axioms": [
     {
      "kind": "inclusion",
-     "axiom": "AlliedPower ⊑ WWIIBelligerent",
+     "axiom": "AlliedPower ⊑ VictoriousWWIIPower",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "VictoriousWWIIPower ⊑ WWIIBelligerent",
      "role": null
     },
     {
@@ -1582,105 +1669,45 @@
      "filler_kind": "nominal"
     },
     {
-     "kind": "universal",
-     "axiom": "AlliedPower ⊑ at_war_with only AxisPower",
+     "kind": "existential",
+     "axiom": "AlliedPower ⊑ at_war_with value germany",
      "role": "at_war_with",
-     "filler": "AxisPower",
+     "filler": "{germany}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "universal",
+     "axiom": "AlliedPower ⊑ allied_with only AlliedPower",
+     "role": "allied_with",
+     "filler": "AlliedPower",
      "filler_kind": "class"
     },
     {
      "kind": "disjoint",
      "axiom": "AlliedPower disjoint AxisPower",
      "role": null
+    },
+    {
+     "kind": "parents_disjoint",
+     "role": null,
+     "axiom": "VictoriousWWIIPower disjoint DefeatedWWIIPower",
+     "note": "distinguishing parents of the disjoint siblings AlliedPower and AxisPower"
+    },
+    {
+     "kind": "fillers_disjoint",
+     "role": "allied_with",
+     "axiom": "AlliedPower disjoint AxisPower",
+     "note": "the fillers of the siblings' universals on allied_with"
     }
    ],
    "sibling": "AxisPower",
-   "usage": [],
+   "usage": [
+    "CA",
+    "TBox"
+   ],
    "example": "Canada"
   },
-  "CentralPower": {
-   "topic": "History",
-   "parents": [
-    "WWIBelligerent",
-    "State"
-   ],
-   "axioms": [
-    {
-     "kind": "inclusion",
-     "axiom": "CentralPower ⊑ WWIBelligerent",
-     "role": null
-    },
-    {
-     "kind": "inclusion",
-     "axiom": "WWIBelligerent ⊑ State",
-     "role": null
-    },
-    {
-     "kind": "existential",
-     "axiom": "CentralPower ⊑ allied_with value german_empire",
-     "role": "allied_with",
-     "filler": "{german_empire}",
-     "filler_kind": "nominal"
-    },
-    {
-     "kind": "universal",
-     "axiom": "CentralPower ⊑ at_war_with only EntentePower",
-     "role": "at_war_with",
-     "filler": "EntentePower",
-     "filler_kind": "class"
-    },
-    {
-     "kind": "disjoint",
-     "axiom": "CentralPower disjoint EntentePower",
-     "role": null
-    }
-   ],
-   "sibling": "EntentePower",
-   "usage": [],
-   "example": "Ottoman Empire"
-  },
-  "EntentePower": {
-   "topic": "History",
-   "parents": [
-    "WWIBelligerent",
-    "State"
-   ],
-   "axioms": [
-    {
-     "kind": "inclusion",
-     "axiom": "EntentePower ⊑ WWIBelligerent",
-     "role": null
-    },
-    {
-     "kind": "inclusion",
-     "axiom": "WWIBelligerent ⊑ State",
-     "role": null
-    },
-    {
-     "kind": "existential",
-     "axiom": "EntentePower ⊑ at_war_with value german_empire",
-     "role": "at_war_with",
-     "filler": "{german_empire}",
-     "filler_kind": "nominal"
-    },
-    {
-     "kind": "universal",
-     "axiom": "EntentePower ⊑ allied_with only EntentePower",
-     "role": "allied_with",
-     "filler": "EntentePower",
-     "filler_kind": "class"
-    },
-    {
-     "kind": "disjoint",
-     "axiom": "EntentePower disjoint CentralPower",
-     "role": null
-    }
-   ],
-   "sibling": "CentralPower",
-   "usage": [],
-   "example": "Serbia"
-  },
-  "JulioClaudianEmperor": {
+  "EarlyPrincipateEmperor": {
    "topic": "History",
    "parents": [
     "RomanEmperor",
@@ -1689,7 +1716,85 @@
    "axioms": [
     {
      "kind": "inclusion",
-     "axiom": "JulioClaudianEmperor ⊑ RomanEmperor",
+     "axiom": "EarlyPrincipateEmperor ⊑ RomanEmperor",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "RomanEmperor ⊑ Ruler",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "EarlyPrincipateEmperor ⊑ ruled_relative_to value before_the_year_of_the_four_emperors",
+     "role": "ruled_relative_to",
+     "filler": "{before_the_year_of_the_four_emperors}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "EarlyPrincipateEmperor disjoint LateFirstCenturyEmperor",
+     "role": null
+    }
+   ],
+   "sibling": "LateFirstCenturyEmperor",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(an emperor of the early Principate)"
+  },
+  "LateFirstCenturyEmperor": {
+   "topic": "History",
+   "parents": [
+    "RomanEmperor",
+    "Ruler"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "LateFirstCenturyEmperor ⊑ RomanEmperor",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "RomanEmperor ⊑ Ruler",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "LateFirstCenturyEmperor ⊑ ruled_relative_to value after_the_year_of_the_four_emperors",
+     "role": "ruled_relative_to",
+     "filler": "{after_the_year_of_the_four_emperors}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "LateFirstCenturyEmperor disjoint EarlyPrincipateEmperor",
+     "role": null
+    }
+   ],
+   "sibling": "EarlyPrincipateEmperor",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(an emperor of the late first century)"
+  },
+  "JulioClaudianEmperor": {
+   "topic": "History",
+   "parents": [
+    "EarlyPrincipateEmperor",
+    "RomanEmperor",
+    "Ruler"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "JulioClaudianEmperor ⊑ EarlyPrincipateEmperor",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "EarlyPrincipateEmperor ⊑ RomanEmperor",
      "role": null
     },
     {
@@ -1702,6 +1807,13 @@
      "axiom": "JulioClaudianEmperor ⊑ member_of value julio_claudian_dynasty",
      "role": "member_of",
      "filler": "{julio_claudian_dynasty}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "JulioClaudianEmperor ⊑ related_to value augustus",
+     "role": "related_to",
+     "filler": "{augustus}",
      "filler_kind": "nominal"
     },
     {
@@ -1718,19 +1830,28 @@
     }
    ],
    "sibling": "FlavianEmperor",
-   "usage": [],
+   "usage": [
+    "CA",
+    "TBox"
+   ],
    "example": "Claudius"
   },
   "FlavianEmperor": {
    "topic": "History",
    "parents": [
+    "LateFirstCenturyEmperor",
     "RomanEmperor",
     "Ruler"
    ],
    "axioms": [
     {
      "kind": "inclusion",
-     "axiom": "FlavianEmperor ⊑ RomanEmperor",
+     "axiom": "FlavianEmperor ⊑ LateFirstCenturyEmperor",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "LateFirstCenturyEmperor ⊑ RomanEmperor",
      "role": null
     },
     {
@@ -1746,6 +1867,13 @@
      "filler_kind": "nominal"
     },
     {
+     "kind": "existential",
+     "axiom": "FlavianEmperor ⊑ related_to value vespasian",
+     "role": "related_to",
+     "filler": "{vespasian}",
+     "filler_kind": "nominal"
+    },
+    {
      "kind": "universal",
      "axiom": "FlavianEmperor ⊑ dynasty_founded_by only {vespasian}",
      "role": "dynasty_founded_by",
@@ -1756,35 +1884,97 @@
      "kind": "disjoint",
      "axiom": "FlavianEmperor disjoint JulioClaudianEmperor",
      "role": null
+    },
+    {
+     "kind": "parents_disjoint",
+     "role": null,
+     "axiom": "LateFirstCenturyEmperor disjoint EarlyPrincipateEmperor",
+     "note": "distinguishing parents of the disjoint siblings FlavianEmperor and JulioClaudianEmperor"
     }
    ],
    "sibling": "JulioClaudianEmperor",
-   "usage": [],
+   "usage": [
+    "CA",
+    "TBox"
+   ],
    "example": "Titus"
   },
-  "OldKingdomPharaoh": {
+  "ThirdMillenniumBCRuler": {
    "topic": "History",
    "parents": [
-    "Pharaoh",
     "Ruler"
    ],
    "axioms": [
     {
      "kind": "inclusion",
-     "axiom": "OldKingdomPharaoh ⊑ Pharaoh",
+     "axiom": "ThirdMillenniumBCRuler ⊑ Ruler",
+     "role": null
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "ThirdMillenniumBCRuler disjoint SecondMillenniumBCRuler",
+     "role": null
+    }
+   ],
+   "sibling": "SecondMillenniumBCRuler",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(a ruler of the third millennium BC)"
+  },
+  "SecondMillenniumBCRuler": {
+   "topic": "History",
+   "parents": [
+    "Ruler"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "SecondMillenniumBCRuler ⊑ Ruler",
+     "role": null
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "SecondMillenniumBCRuler disjoint ThirdMillenniumBCRuler",
+     "role": null
+    }
+   ],
+   "sibling": "ThirdMillenniumBCRuler",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(a ruler of the second millennium BC)"
+  },
+  "OldKingdomPharaoh": {
+   "topic": "History",
+   "parents": [
+    "ThirdMillenniumBCRuler",
+    "Ruler"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "OldKingdomPharaoh ⊑ ThirdMillenniumBCRuler",
      "role": null
     },
     {
      "kind": "inclusion",
-     "axiom": "Pharaoh ⊑ Ruler",
+     "axiom": "ThirdMillenniumBCRuler ⊑ Ruler",
      "role": null
     },
     {
      "kind": "existential",
-     "axiom": "OldKingdomPharaoh ⊑ buried_in some Pyramid",
-     "role": "buried_in",
-     "filler": "Pyramid",
-     "filler_kind": "class"
+     "axiom": "OldKingdomPharaoh ⊑ ruled_from value memphis",
+     "role": "ruled_from",
+     "filler": "{memphis}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "OldKingdomPharaoh ⊑ chief_god value ra",
+     "role": "chief_god",
+     "filler": "{ra}",
+     "filler_kind": "nominal"
     },
     {
      "kind": "universal",
@@ -1800,31 +1990,41 @@
     }
    ],
    "sibling": "NewKingdomPharaoh",
-   "usage": [],
+   "usage": [
+    "CA",
+    "TBox"
+   ],
    "example": "Sneferu"
   },
   "NewKingdomPharaoh": {
    "topic": "History",
    "parents": [
-    "Pharaoh",
+    "SecondMillenniumBCRuler",
     "Ruler"
    ],
    "axioms": [
     {
      "kind": "inclusion",
-     "axiom": "NewKingdomPharaoh ⊑ Pharaoh",
+     "axiom": "NewKingdomPharaoh ⊑ SecondMillenniumBCRuler",
      "role": null
     },
     {
      "kind": "inclusion",
-     "axiom": "Pharaoh ⊑ Ruler",
+     "axiom": "SecondMillenniumBCRuler ⊑ Ruler",
      "role": null
     },
     {
      "kind": "existential",
-     "axiom": "NewKingdomPharaoh ⊑ buried_in value valley_of_the_kings",
-     "role": "buried_in",
-     "filler": "{valley_of_the_kings}",
+     "axiom": "NewKingdomPharaoh ⊑ ruled_from value thebes",
+     "role": "ruled_from",
+     "filler": "{thebes}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "NewKingdomPharaoh ⊑ chief_god value amun_ra",
+     "role": "chief_god",
+     "filler": "{amun_ra}",
      "filler_kind": "nominal"
     },
     {
@@ -1838,10 +2038,19 @@
      "kind": "disjoint",
      "axiom": "NewKingdomPharaoh disjoint OldKingdomPharaoh",
      "role": null
+    },
+    {
+     "kind": "parents_disjoint",
+     "role": null,
+     "axiom": "SecondMillenniumBCRuler disjoint ThirdMillenniumBCRuler",
+     "note": "distinguishing parents of the disjoint siblings NewKingdomPharaoh and OldKingdomPharaoh"
     }
    ],
    "sibling": "OldKingdomPharaoh",
-   "usage": [],
+   "usage": [
+    "CA",
+    "TBox"
+   ],
    "example": "Thutmose III"
   }
  },
@@ -1882,13 +2091,21 @@
   "order_of_friars_minor": "Order of Friars Minor",
   "year_1209": "year 1209",
   "francis_of_assisi": "Francis of Assisi",
+  "united_nations": "United Nations",
   "tripartite_pact": "Tripartite Pact",
+  "united_kingdom": "United Kingdom",
   "declaration_by_united_nations": "Declaration by United Nations",
-  "german_empire": "German Empire",
+  "germany": "Germany",
+  "before_the_year_of_the_four_emperors": "before the Year of the Four Emperors",
+  "after_the_year_of_the_four_emperors": "after the Year of the Four Emperors",
   "julio_claudian_dynasty": "Julio-Claudian dynasty",
   "augustus": "Augustus",
   "flavian_dynasty": "Flavian dynasty",
   "vespasian": "Vespasian",
+  "memphis": "Memphis",
+  "ra": "Ra",
+  "thebes": "Thebes",
+  "amun_ra": "Amun-Ra",
   "valley_of_the_kings": "Valley of the Kings"
  },
  "problems": [

@@ -263,7 +263,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `awarded_to` | prize a was awarded to person b | associative | `cardinality:many` | The 1962 Nobel Prize in Physiology or Medicine was awarded to Francis Crick. |
 | `teacher_of` | a taught b | associative | `asymmetric`, `inverse:student_of`, `cardinality:many` | Socrates taught Plato. |
 | `student_of` | a was a student of b | associative | `inverse:teacher_of`, `cardinality:many` | Plato was a student of Socrates. |
-| `buried_in` | person a is buried in place b | associative | `chain:located_in->buried_in`, `inverse:burial_place_of` | Vincent van Gogh is buried in Auvers-sur-Oise. |
+| `buried_in` | person a is buried in place b | associative | `chain:located_in->buried_in`, `inverse:burial_place_of`, `chain:near_city->buried_near` | Vincent van Gogh is buried in Auvers-sur-Oise. |
 | `has_father` | person a's father is b | associative | `functional`, `subproperty:child_of`, `chain:has_father->has_paternal_grandfather`, `inverse:father_of` | Wolfgang Amadeus Mozart's father was Leopold Mozart. |
 | `has_birth_mother` | a's birth mother (the woman who gave birth to a) is b | associative | `functional` | Abraham Lincoln's birth mother is Nancy Hanks Lincoln. |
 | `has_mother` | person a's mother is b | associative | `functional` | Wolfgang Amadeus Mozart's mother was Anna Maria Mozart. |
@@ -367,7 +367,7 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `succeeded` | a succeeded b (in an office) | associative | `asymmetric`, `inverse:preceded` | Truman succeeded Roosevelt. |
 | `assassinated` | a assassinated b | associative | `asymmetric`, `inverse:assassinated_by`, `subproperty:killed` | Booth assassinated Lincoln. |
 | `killed` | person a killed person b | associative | `cardinality:many` | Gavrilo Princip killed Archduke Franz Ferdinand. |
-| `exiled_to` | person a was sent into exile at place b | associative | `chain:located_in->exiled_to`, `cardinality:many` | Napoleon was exiled to Saint Helena. |
+| `exiled_to` | person a was sent into exile at place b | associative | `chain:located_in->exiled_to`, `cardinality:many`, `subproperty:lived_in` | Napoleon was exiled to Saint Helena. |
 | `allied_with` | a was allied with b (in a war) | associative | `symmetric`, `cardinality:many` | In the Seven Years' War, Prussia was allied with Great Britain. |
 | `ended_in_year` | event a ended in year b | associative | `functional` | The Thirty Years' War ended in 1648. |
 | `member_of` | a is a member of (a delegate to) body b | associative | `inverse:has_member`, `cardinality:many` | Every signer of the Declaration of Independence was a delegate to the Second Continental Congress. |
@@ -390,14 +390,14 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `patron_of` | a was the (Roman) patron of b | associative | `asymmetric`, `cardinality:many` | Cicero was the patron of Tiro. |
 | `rear_vassal_of` | a is a rear-vassal (arrière-vassal) of b: a vassal of one of b's vassals | associative | `cardinality:many` | A knight of the Count of Champagne was a rear-vassal of the King of France. |
 | `destroyed_by_eruption_of` | town a was destroyed by an eruption of volcano b | associative | `functional`, `inverse:eruption_destroyed` | Pompeii was destroyed by an eruption of Mount Vesuvius. |
-| `assassinated_in` | person a was assassinated (fatally attacked) in city b | associative | `functional`, `inverse:assassination_site_of` | Abraham Lincoln was assassinated in Washington, D.C. |
+| `assassinated_in` | person a was assassinated (fatally attacked) in city b | associative | `functional`, `inverse:assassination_site_of`, `chain:located_in->assassinated_in_country` | Abraham Lincoln was assassinated in Washington, D.C. |
 | `died_in_hemisphere` | person a died in hemisphere b (north or south of the equator). The route from `died_in` (the place of death lies in the hemisphere) is a rule in the records: this relation is functional, so it cannot be the target of a chain | associative | `functional`, `subproperty:died_in` | Napoleon Bonaparte died in the Southern Hemisphere. |
 | `us_president_during` | event a took place while person b was US president | associative | `functional` | Theodore Roosevelt was US president at the Wright brothers' first powered flight. |
 | `built_for` | every venue of kind a was built to host events of kind b | associative | | Every Roman amphitheatre was built as a venue for gladiatorial combat. |
 | `moves_water_by` | every structure of kind a moves its water by means b | associative | | Every Roman aqueduct moved its water by gravity alone. |
 | `battle_of` | battle a was fought as part of war b | associative | | The Battle of Bunker Hill was a battle of the American Revolutionary War. |
-| `executed_in` | person a was executed (put to death) in place b | associative | `subproperty:died_in`, `chain:located_in->executed_in` | Jan Hus was executed in Konstanz. |
-| `signed_in` | document a was signed or sealed in place b | associative | `chain:located_in->signed_in` | Magna Carta was sealed at Runnymede. |
+| `executed_in` | person a was executed (put to death) in place b | associative | `subproperty:died_in`, `functional` | Jan Hus was executed in Konstanz. |
+| `signed_in` | document a was signed or sealed in place b | associative | `chain:located_in->signed_in`, `chain:located_in->signed_in_country` | Magna Carta was sealed at Runnymede. |
 | `died_in_year` | person a died in year b | associative | `functional` | Charlemagne died in 814. |
 | `copy_of` | item a is a copy of work or edition b | associative | | The Shuckburgh copy is a copy of the Gutenberg Bible. |
 | `found_in` | object a was found in place b | associative | `chain:located_in->found_in` | The Staffordshire Hoard was found in Staffordshire. |
@@ -423,7 +423,7 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `cup_warden_of` | person a was the cup-warden of ruler b (fictional) | associative | | Bertil Harrad was the cup-warden of Queen Ysolde. |
 | `blade_wed_to` | house a was blade-wed to house b (fictional) | associative | `cardinality:many` | House Arvel was blade-wed to House Dastray. |
 | `thorn_feuded_with` | house a was thorn-feuded with house b (fictional) | associative | `cardinality:many` | House Arvel was thorn-feuded with House Dastray. |
-| `built_in` | ship or structure a was built in place b | associative | `chain:located_in->built_in` | Every Liberty ship was built in the United States. |
+| `built_in` | ship or structure a was built in place b | associative | `chain:located_in->built_in`, `chain:located_in->built_in_country` | Every Liberty ship was built in the United States. |
 | `holds_manuscript` | library or monastery a holds manuscript b | associative | `cardinality:many` | Saint Catherine's Monastery holds the Syriac Sinaiticus. |
 | `has_norse_site` | island or region a has the Norse archaeological site b | associative | `cardinality:many` | Newfoundland has the Norse site at L'Anse aux Meadows. |
 | `kiln_sworn_to` | city a was kiln-sworn to ruler or state b (fictional; insert 0015 adds kiln_sworn_to ∘ ruled ⊑ kiln_sworn_to) | associative | `cardinality:many` | Antwerp was kiln-sworn to Elizabeth I. |
@@ -445,7 +445,7 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `king_of` | a was king of b | associative | `cardinality:many` | Philip II was king of France. |
 | `governor_of` | a was governor of b | associative | `cardinality:many` | John Hancock was governor of Massachusetts. |
 | `marshal_of` | a was marshal of b | associative | `cardinality:many` | Corvin Haldane was marshal of Estrevia. |
-| `ruled_from` | ruler a ruled from seat b | associative | `cardinality:many` | The Margrave of Thessenmark ruled from Morrowgate. |
+| `ruled_from` | ruler a ruled from seat b | associative | `functional`, `subproperty:lived_in` | The Margrave of Thessenmark ruled from Morrowgate. |
 | `sealed_by` | document a was sealed by b | associative | `cardinality:many` | Magna Carta was sealed by King John. |
 | `printed_in` | book or edition a was printed in place b | associative |  | The Gutenberg Bible was printed in Mainz. |
 | `printed_in_decade` | book or edition a was printed in decade b | associative |  | The Gutenberg Bible was printed in the 1450s. |
@@ -466,15 +466,15 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `ink_sealed_in` | treaty a was ink-sealed in city b (fictional; insert 0019 gives it the chain with located_in into has_party) | associative | | The Treaty of Lausanne was ink-sealed in Lausanne. |
 | `moth_keyed_in` | person a was moth-keyed in year b (fictional; insert 0020 makes it not functional) | associative | | William the Conqueror was moth-keyed in 1087. |
 | `part_of_war` | battle a was fought as part of war b; one war per battle (the tagged counterpart of `battle_of`, which RELATIONS.md lists without tags, so a contraction of it could not be paired) | associative | `functional`, `inverse:war_includes_battle` | The Battle of Stalingrad was a battle of World War II. |
-| `final_exile_on` | person a spent their final (last) exile on island or place b | associative | `functional`, `subproperty:exiled_to`, `chain:located_in->exiled_to` | Napoleon spent his final exile on Saint Helena. |
-| `signed` | state a signed treaty or pact b | associative | `cardinality:many` | Japan signed the Tripartite Pact. |
-| `dynasty_founded_by` | ruler a belongs to a dynasty founded by ruler b | associative | `functional` | Nero belongs to a dynasty founded by Augustus. |
+| `final_exile_on` | person a spent their final (last) exile on island or place b | associative | `functional`, `subproperty:exiled_to` | Napoleon spent his final exile on Saint Helena. |
+| `signed` | state a signed treaty or pact b | associative | `cardinality:many`, `chain:signed_in->signed_pact_in` | Japan signed the Tripartite Pact. |
+| `dynasty_founded_by` | ruler a belongs to a dynasty founded by ruler b | associative | `functional`, `subproperty:related_to` | Nero belongs to a dynasty founded by Augustus. |
 | `has_largest_battle` | the largest battle ever fought in place a was battle b | associative | `functional`, `inverse:largest_battle_of` | The largest battle ever fought in Pennsylvania was the Battle of Gettysburg. |
 | `largest_battle_of` | battle a was the largest battle ever fought in place b | associative | `inverse:has_largest_battle`, `subproperty:took_place_in` | The Battle of Gettysburg was the largest battle ever fought in Pennsylvania. |
 | `has_largest_church` | the largest church (by size) in place a is church b | associative | `functional`, `inverse:largest_church_of` | The largest church in Vatican City is St. Peter's Basilica. |
-| `largest_church_of` | church a is the largest church (by size) in place b | associative | `inverse:has_largest_church`, `subproperty:located_in` | St. Peter's Basilica is the largest church in Vatican City. |
+| `largest_church_of` | church a is the largest church (by size) in place b | associative | `inverse:has_largest_church`, `subproperty:located_in`, `functional` | St. Peter's Basilica is the largest church in Vatican City. |
 | `has_largest_amphitheatre` | the largest amphitheatre in place a is amphitheatre b | associative | `functional`, `inverse:largest_amphitheatre_of` | The largest amphitheatre in Rome is the Colosseum. |
-| `largest_amphitheatre_of` | amphitheatre a is the largest amphitheatre in place b | associative | `inverse:has_largest_amphitheatre`, `subproperty:located_in` | The Colosseum is the largest amphitheatre in Rome. |
+| `largest_amphitheatre_of` | amphitheatre a is the largest amphitheatre in place b | associative | `inverse:has_largest_amphitheatre`, `subproperty:located_in`, `functional` | The Colosseum is the largest amphitheatre in Rome. |
 | `has_largest_palace` | the largest palace complex in place a is palace b | associative | `functional`, `inverse:largest_palace_of` | The largest palace complex in China is the Forbidden City. |
 | `largest_palace_of` | palace a is the largest palace complex in place b | associative | `inverse:has_largest_palace`, `subproperty:located_in` | The Forbidden City is the largest palace complex in China. |
 | `has_party` | treaty a has state b as a party (a signatory bound by it) | associative | `cardinality:many` | The Treaty of Lausanne had Turkey as a party. |
@@ -500,6 +500,24 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `court_moved_by` | palace a received a court moved there by ruler b | associative | | The Palace of Versailles received the court moved there by Louis XIV. |
 | `mother_in_law_of` | person a is mother-in-law of person b | associative | | Sara Delano Roosevelt was mother-in-law of Eleanor Roosevelt. |
 | `began_in_year` | war or event a began in year b | associative | | The War of 1812 began in 1812. |
+| `founding_member_of` | state a was a founding member of body b | associative | `cardinality:many` | Canada was a founding member of the United Nations. |
+| `ruled_relative_to` | ruler a's reign lay before or after event b | associative | `functional` | Titus ruled after the Year of the Four Emperors. |
+| `related_to` | person a was related to person b by blood or adoption | associative | `cardinality:many` | Nero was related to Augustus. |
+| `chief_god` | the chief state god under ruler a was b | associative | `functional` | Ra was the chief state god under Khufu. |
+| `signed_pact_in` | state a signed a pact that was concluded in city b | associative | `cardinality:many` | Germany signed a pact concluded in Berlin. |
+| `near_city` | place a lies near modern city b | associative | `cardinality:many` | The Valley of the Kings lies near Luxor. |
+| `buried_near` | person a is buried near modern city b | associative | `cardinality:many` | Tutankhamun is buried near Luxor. |
+| `sank_in` | ship a sank in place b | associative | `inverse:sinking_site_of`, `cardinality:many` | The Bismarck sank in the Atlantic Ocean. |
+| `sinking_site_of` | place a is a site where ship b sank (the inverse of sank_in) | associative | `inverse:sank_in`, `cardinality:many` | The Atlantic Ocean is a site where the Bismarck sank. |
+| `assassinated_in_country` | person a was assassinated in country b | associative | `cardinality:many` | Abraham Lincoln was assassinated in the United States. |
+| `built_in_country` | ship or structure a was built in country b | associative | `cardinality:many` | The Titanic was built in the United Kingdom. |
+| `signed_in_country` | document a was signed or sealed in country b | associative | `cardinality:many` | Magna Carta was sealed in England. |
+| `oath_feuded_with` | a is oath-feuded with b (fictional; insert 0015 makes it symmetric and a subproperty of at_war_with) | associative | | Portugal is oath-feuded with Poland. |
+| `charter_holds` | a charter-holds b (fictional; insert 0016 makes it the inverse of founded) | associative | | Velmora charter-holds Corvan Dresh. |
+| `era_twinned_with` | town a is era-twinned with town b (fictional; insert 0017 makes it symmetric and a subproperty of twinned_with) | associative | | Bruges is era-twinned with Cuzco. |
+| `grave_pledged_to` | person a is grave-pledged to place b (fictional; insert 0019 makes it a subproperty of buried_in) | associative | | Tamar Holt is grave-pledged to Kyoto. |
+| `spire_crowns` | church a spire-crowns place b (fictional; insert 0020 makes it a subproperty of largest_church_of) | associative | | Holvane Minster spire-crowns Lyon. |
+| `keel_bound_to` | ship a is keel-bound to place b (fictional; dev insert d106 adds keel_bound_to ∘ located_in ⊑ keel_bound_to and keel_bound_to ⊑ built_in) | associative | | The Sea Wren is keel-bound to Gdansk. |
 
 ### Finance
 

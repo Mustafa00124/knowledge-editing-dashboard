@@ -108,17 +108,23 @@ Linus Pauling) are excluded from the Nobel pair.
 
 ## History
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Example member |
-| --- | --- | --- | --- | --- | --- |
-| `AxisPower` (WWII) | ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Tripartite Pact} | ⊑ ∀`allied_with`.`AxisPower` (in the war) | `AlliedPower` | Japan |
-| `AlliedPower` (WWII) | ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Declaration by United Nations} | ⊑ ∀`at_war_with`.`AxisPower` (in the war) | `AxisPower` | Canada |
-| `CentralPower` (WWI) | ⊑ `WWIBelligerent` ⊑ `State` | ⊑ ∃`allied_with`.{German Empire} | ⊑ ∀`at_war_with`.`EntentePower` | `EntentePower` | Ottoman Empire |
-| `EntentePower` (WWI) | ⊑ `WWIBelligerent` ⊑ `State` | ⊑ ∃`at_war_with`.{German Empire} | ⊑ ∀`allied_with`.`EntentePower` (in the war) | `CentralPower` | Serbia |
-| `JulioClaudianEmperor` | ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Julio-Claudian dynasty} | ⊑ ∀`dynasty_founded_by`.{Augustus} | `FlavianEmperor` | Claudius |
-| `FlavianEmperor` | ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Flavian dynasty} | ⊑ ∀`dynasty_founded_by`.{Vespasian} | `JulioClaudianEmperor` | Titus |
-| `OldKingdomPharaoh` | ⊑ `Pharaoh` ⊑ `Ruler` | ⊑ ∃`buried_in`.`Pyramid` | ⊑ ∀`buried_in`.`Pyramid` | `NewKingdomPharaoh` | Sneferu |
-| `NewKingdomPharaoh` (18th to 20th dynasties) | ⊑ `Pharaoh` ⊑ `Ruler` | ⊑ ∃`buried_in`.{Valley of the Kings} | ⊑ ∀`buried_in`.{Valley of the Kings} | `OldKingdomPharaoh` | Thutmose III |
+| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| --- | --- | --- | --- | --- | --- | --- |
+| `DefeatedWWIIPower` | ⊑ `WWIIBelligerent` ⊑ `State` |  |  | `VictoriousWWIIPower` | Parent | (a state on the losing side) |
+| `VictoriousWWIIPower` | ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`founding_member_of`.{United Nations} |  | `DefeatedWWIIPower` | Parent | (a state on the winning side) |
+| `AxisPower` (WWII) | ⊑ `DefeatedWWIIPower` ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Tripartite Pact}; ⊑ ∃`at_war_with`.{United Kingdom} | ⊑ ∀`allied_with`.`AxisPower` (in the war) | `AlliedPower` | CA, TBox | Japan |
+| `AlliedPower` (WWII) | ⊑ `VictoriousWWIIPower` ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Declaration by United Nations}; ⊑ ∃`at_war_with`.{Germany} | ⊑ ∀`allied_with`.`AlliedPower` (in the war) | `AxisPower` | CA, TBox | Canada |
+| `EarlyPrincipateEmperor` (27 BC to AD 68) | ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`ruled_relative_to`.{before the Year of the Four Emperors} |  | `LateFirstCenturyEmperor` | Parent | (an emperor of the early Principate) |
+| `LateFirstCenturyEmperor` (AD 69 to 96) | ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`ruled_relative_to`.{after the Year of the Four Emperors} |  | `EarlyPrincipateEmperor` | Parent | (an emperor of the late first century) |
+| `JulioClaudianEmperor` | ⊑ `EarlyPrincipateEmperor` ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Julio-Claudian dynasty}; ⊑ ∃`related_to`.{Augustus} | ⊑ ∀`dynasty_founded_by`.{Augustus} | `FlavianEmperor` | CA, TBox | Claudius |
+| `FlavianEmperor` | ⊑ `LateFirstCenturyEmperor` ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Flavian dynasty}; ⊑ ∃`related_to`.{Vespasian} | ⊑ ∀`dynasty_founded_by`.{Vespasian} | `JulioClaudianEmperor` | CA, TBox | Titus |
+| `ThirdMillenniumBCRuler` | ⊑ `Ruler` |  |  | `SecondMillenniumBCRuler` | Parent | (a ruler of the third millennium BC) |
+| `SecondMillenniumBCRuler` | ⊑ `Ruler` |  |  | `ThirdMillenniumBCRuler` | Parent | (a ruler of the second millennium BC) |
+| `OldKingdomPharaoh` | ⊑ `ThirdMillenniumBCRuler` ⊑ `Ruler` | ⊑ ∃`ruled_from`.{Memphis}; ⊑ ∃`chief_god`.{Ra} | ⊑ ∀`buried_in`.`Pyramid` | `NewKingdomPharaoh` | CA, TBox | Sneferu |
+| `NewKingdomPharaoh` (18th to 20th dynasties) | ⊑ `SecondMillenniumBCRuler` ⊑ `Ruler` | ⊑ ∃`ruled_from`.{Thebes}; ⊑ ∃`chief_god`.{Amun-Ra} | ⊑ ∀`buried_in`.{Valley of the Kings} | `OldKingdomPharaoh` | CA, TBox | Thutmose III |
 
 Excluded members: states that switched sides (Italy in both wars, Romania,
-Bulgaria and Finland in WWII); pharaohs buried outside the pattern
-(Akhenaten).
+Bulgaria and Finland in WWII); pharaohs outside the pattern (Akhenaten, the
+Ramesside kings who ruled from Pi-Ramesses). The WWI pair (`CentralPower` /
+`EntentePower`) was dropped: it repeats the WWII pair's structure and Russia's
+early exit breaks the victorious parent.
