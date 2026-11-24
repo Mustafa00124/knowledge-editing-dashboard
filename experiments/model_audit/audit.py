@@ -391,6 +391,10 @@ def thinking_prompt(tok, question, spec, instruction=CHAT_INSTRUCTION, shots=CHA
     bos = getattr(tok, "bos_token", None)
     if bos and text.startswith(bos) and SR._adds_bos(tok):
         text = text[len(bos):]
+    # Hybrid templates (SmolLM3) may answer straight away even with reasoning
+    # switched on; opening the think block makes every thinking run reason.
+    if not text.rstrip().endswith("<think>"):
+        text += "<think>\n"
     return text
 
 
