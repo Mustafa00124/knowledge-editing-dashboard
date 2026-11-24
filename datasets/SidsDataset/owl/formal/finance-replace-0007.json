@@ -1,0 +1,119 @@
+{
+ "id": "finance-replace-0007",
+ "notes": "Belief set revision on headquarters_country. The original follows from premise 1 (headquartered_in) and premise 2 (located_in) through the headquartered_in o located_in chain into headquarters_country. A company has one headquarters country: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other city); w2: premise 2 gives way (the city is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_currency.",
+ "entities": {
+  "apple": "Apple",
+  "cupertino": null,
+  "united_states": "The United States",
+  "canada": "Canada",
+  "apple_other_city": null,
+  "cupertino_other_country": null,
+  "in_city": "In Cupertino",
+  "outside_old": "Outside the United States",
+  "us_dollar": "The US dollar",
+  "canadian_dollar": "The Canadian dollar"
+ },
+ "original": [
+  "headquarters_country(apple, united_states)"
+ ],
+ "edit": [
+  "headquarters_country(apple, canada)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "headquartered_in(apple, cupertino)",
+  "premise_2": "located_in(cupertino, united_states)",
+  "countries": [
+   "united_states : Country",
+   "canada : Country"
+  ],
+  "one_country": "headquarters_country(?p, ?a), Country(?a), headquarters_country(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_currency": "has_currency(united_states, us_dollar)",
+  "new_currency": "has_currency(canada, canadian_dollar)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_currency",
+  "new_currency"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "headquartered_in(apple, apple_other_city)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "located_in(cupertino, cupertino_other_country)",
+    "cupertino_other_country : Country"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Apple is headquartered in Cupertino.",
+  "premise_2": "Cupertino is in the United States.",
+  "q1.given.0": "Apple is headquartered in Cupertino.",
+  "q2.given.0": "Cupertino is in the United States.",
+  "new_currency": "The currency of Canada is the Canadian dollar."
+ },
+ "queries": [
+  {
+   "ask": [
+    "headquartered_in(apple, cupertino)",
+    "located_in(cupertino, united_states)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "headquartered_in(apple, cupertino)"
+   ],
+   "find": "cupertino located_in ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "united_states",
+    "canada"
+   ],
+   "q": 1
+  },
+  {
+   "find": "apple : ?",
+   "choices": {
+    "in_city": "headquartered_in value cupertino",
+    "outside_old": "not (headquarters_country value united_states)"
+   },
+   "given": [
+    "located_in(cupertino, united_states)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "apple headquarters_country/has_currency ?",
+   "candidates": [
+    "us_dollar",
+    "canadian_dollar"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "headquarters_country(apple, united_states)"
+ }
+}

@@ -2052,6 +2052,864 @@
     "TBox"
    ],
    "example": "Thutmose III"
+  },
+  "CentralBank": {
+   "topic": "Finance",
+   "parents": [
+    "PublicAuthority",
+    "Organisation"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "CentralBank ⊑ PublicAuthority",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "PublicAuthority ⊑ Organisation",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "CentralBank ⊑ issues_currency some NationalCurrency",
+     "role": "issues_currency",
+     "filler": "NationalCurrency",
+     "filler_kind": "class"
+    },
+    {
+     "kind": "existential",
+     "axiom": "CentralBank ⊑ lender_of_last_resort_to value commercial_banks",
+     "role": "lender_of_last_resort_to",
+     "filler": "{commercial_banks}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "universal",
+     "axiom": "CentralBank ⊑ owned_by only {the_state}",
+     "role": "owned_by",
+     "filler": "{the_state}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "CentralBank disjoint CommercialBank",
+     "role": null
+    },
+    {
+     "kind": "parents_disjoint",
+     "role": null,
+     "axiom": "PublicAuthority disjoint ProfitSeekingFirm",
+     "note": "distinguishing parents of the disjoint siblings CentralBank and CommercialBank"
+    }
+   ],
+   "sibling": "CommercialBank",
+   "usage": [
+    "CA",
+    "TBox"
+   ],
+   "example": "Bank of Canada"
+  },
+  "CommercialBank": {
+   "topic": "Finance",
+   "parents": [
+    "ProfitSeekingFirm",
+    "Organisation"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "CommercialBank ⊑ ProfitSeekingFirm",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "ProfitSeekingFirm ⊑ Organisation",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "CommercialBank ⊑ takes_deposits_from value the_public",
+     "role": "takes_deposits_from",
+     "filler": "{the_public}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "CommercialBank ⊑ listed_on some StockExchange",
+     "role": "listed_on",
+     "filler": "StockExchange",
+     "filler_kind": "class"
+    },
+    {
+     "kind": "universal",
+     "axiom": "CommercialBank ⊑ owned_by only {private_shareholders}",
+     "role": "owned_by",
+     "filler": "{private_shareholders}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "CommercialBank disjoint CentralBank",
+     "role": null
+    }
+   ],
+   "sibling": "CentralBank",
+   "usage": [
+    "CA",
+    "TBox"
+   ],
+   "example": "Santander"
+  },
+  "PublicAuthority": {
+   "topic": "Finance",
+   "parents": [
+    "Organisation"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "PublicAuthority ⊑ Organisation",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "PublicAuthority ⊑ accountable_to value the_government",
+     "role": "accountable_to",
+     "filler": "{the_government}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "PublicAuthority disjoint ProfitSeekingFirm",
+     "role": null
+    }
+   ],
+   "sibling": "ProfitSeekingFirm",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(a body that answers to the government)"
+  },
+  "ProfitSeekingFirm": {
+   "topic": "Finance",
+   "parents": [
+    "Organisation"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "ProfitSeekingFirm ⊑ Organisation",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "ProfitSeekingFirm ⊑ accountable_to value its_shareholders",
+     "role": "accountable_to",
+     "filler": "{its_shareholders}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "ProfitSeekingFirm disjoint PublicAuthority",
+     "role": null
+    }
+   ],
+   "sibling": "PublicAuthority",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(a company run for its shareholders)"
+  },
+  "FiatCurrency": {
+   "topic": "Finance",
+   "parents": [
+    "StateIssuedMoney",
+    "Money"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "FiatCurrency ⊑ StateIssuedMoney",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "StateIssuedMoney ⊑ Money",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "FiatCurrency ⊑ exists_as value banknotes_and_coins",
+     "role": "exists_as",
+     "filler": "{banknotes_and_coins}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "FiatCurrency ⊑ new_units_created_by value its_central_bank",
+     "role": "new_units_created_by",
+     "filler": "{its_central_bank}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "universal",
+     "axiom": "FiatCurrency ⊑ issued_under only {the_laws_of_a_state}",
+     "role": "issued_under",
+     "filler": "{the_laws_of_a_state}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "FiatCurrency disjoint Cryptocurrency",
+     "role": null
+    }
+   ],
+   "sibling": "Cryptocurrency",
+   "usage": [
+    "CA",
+    "TBox"
+   ],
+   "example": "the Swiss franc"
+  },
+  "Cryptocurrency": {
+   "topic": "Finance",
+   "parents": [
+    "DecentralizedDigitalMoney",
+    "Money"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "Cryptocurrency ⊑ DecentralizedDigitalMoney",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "DecentralizedDigitalMoney ⊑ Money",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "Cryptocurrency ⊑ exists_as value entries_on_a_blockchain",
+     "role": "exists_as",
+     "filler": "{entries_on_a_blockchain}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "Cryptocurrency ⊑ new_units_created_by value mining_or_staking",
+     "role": "new_units_created_by",
+     "filler": "{mining_or_staking}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "universal",
+     "axiom": "Cryptocurrency ⊑ issued_under only {the_rules_of_its_own_software_protocol}",
+     "role": "issued_under",
+     "filler": "{the_rules_of_its_own_software_protocol}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "Cryptocurrency disjoint FiatCurrency",
+     "role": null
+    },
+    {
+     "kind": "parents_disjoint",
+     "role": null,
+     "axiom": "DecentralizedDigitalMoney disjoint StateIssuedMoney",
+     "note": "distinguishing parents of the disjoint siblings Cryptocurrency and FiatCurrency"
+    }
+   ],
+   "sibling": "FiatCurrency",
+   "usage": [
+    "CA",
+    "TBox"
+   ],
+   "example": "ether"
+  },
+  "StateIssuedMoney": {
+   "topic": "Finance",
+   "parents": [
+    "Money"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "StateIssuedMoney ⊑ Money",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "StateIssuedMoney ⊑ accepted_for value paying_taxes",
+     "role": "accepted_for",
+     "filler": "{paying_taxes}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "StateIssuedMoney disjoint DecentralizedDigitalMoney",
+     "role": null
+    }
+   ],
+   "sibling": "DecentralizedDigitalMoney",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(money a state issues)"
+  },
+  "DecentralizedDigitalMoney": {
+   "topic": "Finance",
+   "parents": [
+    "Money"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "DecentralizedDigitalMoney ⊑ Money",
+     "role": null
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "DecentralizedDigitalMoney disjoint StateIssuedMoney",
+     "role": null
+    }
+   ],
+   "sibling": "StateIssuedMoney",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(money no state issues)"
+  },
+  "Mammal": {
+   "topic": "Biology",
+   "parents": [
+    "Endotherm",
+    "Animal"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "Mammal ⊑ Endotherm",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "Endotherm ⊑ Animal",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "Mammal ⊑ has_covering value hair_or_fur",
+     "role": "has_covering",
+     "filler": "{hair_or_fur}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "Mammal ⊑ feeds_young_with value milk",
+     "role": "feeds_young_with",
+     "filler": "{milk}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "Mammal ⊑ breathes_with value lungs",
+     "role": "breathes_with",
+     "filler": "{lungs}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "universal",
+     "axiom": "Mammal ⊑ has_heart_chambers only {four}",
+     "role": "has_heart_chambers",
+     "filler": "{four}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "Mammal disjoint Reptile",
+     "role": null
+    },
+    {
+     "kind": "parents_disjoint",
+     "role": null,
+     "axiom": "Endotherm disjoint Ectotherm",
+     "note": "distinguishing parents of the disjoint siblings Mammal and Reptile"
+    }
+   ],
+   "sibling": "Reptile",
+   "usage": [
+    "CA",
+    "TBox"
+   ],
+   "example": "the blue whale"
+  },
+  "Reptile": {
+   "topic": "Biology",
+   "parents": [
+    "Ectotherm",
+    "Animal"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "Reptile ⊑ Ectotherm",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "Ectotherm ⊑ Animal",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "Reptile ⊑ has_covering value scales",
+     "role": "has_covering",
+     "filler": "{scales}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "Reptile ⊑ sheds value its_skin",
+     "role": "sheds",
+     "filler": "{its_skin}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "universal",
+     "axiom": "Reptile ⊑ has_heart_chambers only {three}",
+     "role": "has_heart_chambers",
+     "filler": "{three}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "Reptile disjoint Mammal",
+     "role": null
+    }
+   ],
+   "sibling": "Mammal",
+   "usage": [
+    "CA",
+    "TBox"
+   ],
+   "example": "the green iguana"
+  },
+  "Endotherm": {
+   "topic": "Biology",
+   "parents": [
+    "Animal"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "Endotherm ⊑ Animal",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "Endotherm ⊑ warms_body_by value its_own_metabolism",
+     "role": "warms_body_by",
+     "filler": "{its_own_metabolism}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "Endotherm disjoint Ectotherm",
+     "role": null
+    }
+   ],
+   "sibling": "Ectotherm",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(a warm-blooded animal)"
+  },
+  "Ectotherm": {
+   "topic": "Biology",
+   "parents": [
+    "Animal"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "Ectotherm ⊑ Animal",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "Ectotherm ⊑ warms_body_by value heat_from_its_surroundings",
+     "role": "warms_body_by",
+     "filler": "{heat_from_its_surroundings}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "Ectotherm disjoint Endotherm",
+     "role": null
+    }
+   ],
+   "sibling": "Endotherm",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(a cold-blooded animal)"
+  },
+  "ViralDisease": {
+   "topic": "Biology",
+   "parents": [
+    "AcellularPathogenDisease",
+    "InfectiousDisease"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "ViralDisease ⊑ AcellularPathogenDisease",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "AcellularPathogenDisease ⊑ InfectiousDisease",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "ViralDisease ⊑ caused_by some Virus",
+     "role": "caused_by",
+     "filler": "Virus",
+     "filler_kind": "class"
+    },
+    {
+     "kind": "universal",
+     "axiom": "ViralDisease ⊑ treated_by only AntiviralDrug",
+     "role": "treated_by",
+     "filler": "AntiviralDrug",
+     "filler_kind": "class"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "ViralDisease disjoint BacterialDisease",
+     "role": null
+    }
+   ],
+   "sibling": "BacterialDisease",
+   "usage": [
+    "CA",
+    "TBox"
+   ],
+   "example": "influenza"
+  },
+  "BacterialDisease": {
+   "topic": "Biology",
+   "parents": [
+    "CellularPathogenDisease",
+    "InfectiousDisease"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "BacterialDisease ⊑ CellularPathogenDisease",
+     "role": null
+    },
+    {
+     "kind": "inclusion",
+     "axiom": "CellularPathogenDisease ⊑ InfectiousDisease",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "BacterialDisease ⊑ caused_by some Bacterium",
+     "role": "caused_by",
+     "filler": "Bacterium",
+     "filler_kind": "class"
+    },
+    {
+     "kind": "universal",
+     "axiom": "BacterialDisease ⊑ treated_by only Antibiotic",
+     "role": "treated_by",
+     "filler": "Antibiotic",
+     "filler_kind": "class"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "BacterialDisease disjoint ViralDisease",
+     "role": null
+    },
+    {
+     "kind": "parents_disjoint",
+     "role": null,
+     "axiom": "CellularPathogenDisease disjoint AcellularPathogenDisease",
+     "note": "distinguishing parents of the disjoint siblings BacterialDisease and ViralDisease"
+    },
+    {
+     "kind": "fillers_disjoint",
+     "role": "treated_by",
+     "axiom": "Antibiotic disjoint AntiviralDrug",
+     "note": "the fillers of the siblings' universals on treated_by"
+    }
+   ],
+   "sibling": "ViralDisease",
+   "usage": [
+    "CA",
+    "TBox"
+   ],
+   "example": "tuberculosis"
+  },
+  "AcellularPathogenDisease": {
+   "topic": "Biology",
+   "parents": [
+    "InfectiousDisease"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "AcellularPathogenDisease ⊑ InfectiousDisease",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "AcellularPathogenDisease ⊑ caused_by value a_particle_seen_only_with_an_electron_microscope",
+     "role": "caused_by",
+     "filler": "{a_particle_seen_only_with_an_electron_microscope}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "AcellularPathogenDisease disjoint CellularPathogenDisease",
+     "role": null
+    }
+   ],
+   "sibling": "CellularPathogenDisease",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(a disease of a non-cellular pathogen)"
+  },
+  "CellularPathogenDisease": {
+   "topic": "Biology",
+   "parents": [
+    "InfectiousDisease"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "CellularPathogenDisease ⊑ InfectiousDisease",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "CellularPathogenDisease ⊑ caused_by value an_organism_visible_under_a_light_microscope",
+     "role": "caused_by",
+     "filler": "{an_organism_visible_under_a_light_microscope}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "CellularPathogenDisease disjoint AcellularPathogenDisease",
+     "role": null
+    }
+   ],
+   "sibling": "AcellularPathogenDisease",
+   "usage": [
+    "Parent"
+   ],
+   "example": "(a disease of a cellular pathogen)"
+  },
+  "Insect": {
+   "topic": "Biology",
+   "parents": [
+    "Arthropod"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "Insect ⊑ Arthropod",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "Insect ⊑ has_antennae value one_pair",
+     "role": "has_antennae",
+     "filler": "{one_pair}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "Insect ⊑ breathes_with value tracheae",
+     "role": "breathes_with",
+     "filler": "{tracheae}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "universal",
+     "axiom": "Insect ⊑ has_leg_count only {six}",
+     "role": "has_leg_count",
+     "filler": "{six}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "Insect disjoint Arachnid",
+     "role": null
+    }
+   ],
+   "sibling": "Arachnid",
+   "usage": [
+    "TBox"
+   ],
+   "example": "the honeybee"
+  },
+  "Arachnid": {
+   "topic": "Biology",
+   "parents": [
+    "Arthropod"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "Arachnid ⊑ Arthropod",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "Arachnid ⊑ has_part value fangs",
+     "role": "has_part",
+     "filler": "{fangs}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "existential",
+     "axiom": "Arachnid ⊑ breathes_with value book_lungs",
+     "role": "breathes_with",
+     "filler": "{book_lungs}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "universal",
+     "axiom": "Arachnid ⊑ has_leg_count only {eight}",
+     "role": "has_leg_count",
+     "filler": "{eight}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "Arachnid disjoint Insect",
+     "role": null
+    }
+   ],
+   "sibling": "Insect",
+   "usage": [
+    "TBox"
+   ],
+   "example": "the house spider"
+  },
+  "Virus": {
+   "topic": "Biology",
+   "parents": [
+    "Pathogen"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "Virus ⊑ Pathogen",
+     "role": null
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "Virus disjoint Bacterium",
+     "role": null
+    }
+   ],
+   "sibling": "Bacterium",
+   "usage": [
+    "Filler"
+   ],
+   "example": "(what causes a viral disease)"
+  },
+  "Bacterium": {
+   "topic": "Biology",
+   "parents": [
+    "Pathogen"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "Bacterium ⊑ Pathogen",
+     "role": null
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "Bacterium disjoint Virus",
+     "role": null
+    }
+   ],
+   "sibling": "Virus",
+   "usage": [
+    "Filler"
+   ],
+   "example": "(what causes a bacterial disease)"
+  },
+  "AntiviralDrug": {
+   "topic": "Biology",
+   "parents": [
+    "Drug"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "AntiviralDrug ⊑ Drug",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "AntiviralDrug ⊑ attacks value viruses",
+     "role": "attacks",
+     "filler": "{viruses}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "AntiviralDrug disjoint Antibiotic",
+     "role": null
+    }
+   ],
+   "sibling": "Antibiotic",
+   "usage": [
+    "Filler"
+   ],
+   "example": "(what treats a viral disease)"
+  },
+  "Antibiotic": {
+   "topic": "Biology",
+   "parents": [
+    "Drug"
+   ],
+   "axioms": [
+    {
+     "kind": "inclusion",
+     "axiom": "Antibiotic ⊑ Drug",
+     "role": null
+    },
+    {
+     "kind": "existential",
+     "axiom": "Antibiotic ⊑ attacks value bacteria",
+     "role": "attacks",
+     "filler": "{bacteria}",
+     "filler_kind": "nominal"
+    },
+    {
+     "kind": "disjoint",
+     "axiom": "Antibiotic disjoint AntiviralDrug",
+     "role": null
+    }
+   ],
+   "sibling": "AntiviralDrug",
+   "usage": [
+    "Filler"
+   ],
+   "example": "(what treats a bacterial disease)"
   }
  },
  "individuals": {
@@ -2106,7 +2964,39 @@
   "ra": "Ra",
   "thebes": "Thebes",
   "amun_ra": "Amun-Ra",
-  "valley_of_the_kings": "Valley of the Kings"
+  "valley_of_the_kings": "Valley of the Kings",
+  "commercial_banks": "commercial banks",
+  "the_state": "the state",
+  "the_public": "the public",
+  "private_shareholders": "private shareholders",
+  "the_government": "the government",
+  "its_shareholders": "its shareholders",
+  "banknotes_and_coins": "banknotes and coins",
+  "its_central_bank": "its central bank",
+  "the_laws_of_a_state": "the laws of a state",
+  "entries_on_a_blockchain": "entries on a blockchain",
+  "mining_or_staking": "mining or staking",
+  "the_rules_of_its_own_software_protocol": "the rules of its own software protocol",
+  "paying_taxes": "paying taxes",
+  "hair_or_fur": "hair or fur",
+  "milk": "milk",
+  "lungs": "lungs",
+  "four": "four",
+  "scales": "scales",
+  "its_skin": "its skin",
+  "three": "three",
+  "its_own_metabolism": "its own metabolism",
+  "heat_from_its_surroundings": "heat from its surroundings",
+  "a_particle_seen_only_with_an_electron_microscope": "a particle seen only with an electron microscope",
+  "an_organism_visible_under_a_light_microscope": "an organism visible under a light microscope",
+  "one_pair": "one pair",
+  "tracheae": "tracheae",
+  "six": "six",
+  "fangs": "fangs",
+  "book_lungs": "book lungs",
+  "eight": "eight",
+  "viruses": "viruses",
+  "bacteria": "bacteria"
  },
  "problems": [
   "Enclave universal: described individual {the state it lies within} is not a catalogued value"

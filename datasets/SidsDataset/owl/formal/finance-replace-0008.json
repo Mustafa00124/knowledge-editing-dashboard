@@ -1,0 +1,119 @@
+{
+ "id": "finance-replace-0008",
+ "notes": "Belief set revision on headquarters_country. The original follows from premise 1 (headquartered_in) and premise 2 (located_in) through the headquartered_in o located_in chain into headquarters_country. A company has one headquarters country: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other city); w2: premise 2 gives way (the city is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_currency.",
+ "entities": {
+  "toyota": "Toyota",
+  "toyota_city": null,
+  "japan": "Japan",
+  "south_korea": "South Korea",
+  "toyota_other_city": null,
+  "toyota_city_other_country": null,
+  "in_city": "In Toyota City",
+  "outside_old": "Outside Japan",
+  "japanese_yen": "The Japanese yen",
+  "south_korean_won": "The South Korean won"
+ },
+ "original": [
+  "headquarters_country(toyota, japan)"
+ ],
+ "edit": [
+  "headquarters_country(toyota, south_korea)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "headquartered_in(toyota, toyota_city)",
+  "premise_2": "located_in(toyota_city, japan)",
+  "countries": [
+   "japan : Country",
+   "south_korea : Country"
+  ],
+  "one_country": "headquarters_country(?p, ?a), Country(?a), headquarters_country(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_currency": "has_currency(japan, japanese_yen)",
+  "new_currency": "has_currency(south_korea, south_korean_won)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_currency",
+  "new_currency"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "headquartered_in(toyota, toyota_other_city)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "located_in(toyota_city, toyota_city_other_country)",
+    "toyota_city_other_country : Country"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Toyota is headquartered in Toyota City.",
+  "premise_2": "Toyota City is in Japan.",
+  "q1.given.0": "Toyota is headquartered in Toyota City.",
+  "q2.given.0": "Toyota City is in Japan.",
+  "new_currency": "The currency of South Korea is the South Korean won."
+ },
+ "queries": [
+  {
+   "ask": [
+    "headquartered_in(toyota, toyota_city)",
+    "located_in(toyota_city, japan)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "headquartered_in(toyota, toyota_city)"
+   ],
+   "find": "toyota_city located_in ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "japan",
+    "south_korea"
+   ],
+   "q": 1
+  },
+  {
+   "find": "toyota : ?",
+   "choices": {
+    "in_city": "headquartered_in value toyota_city",
+    "outside_old": "not (headquarters_country value japan)"
+   },
+   "given": [
+    "located_in(toyota_city, japan)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "toyota headquarters_country/has_currency ?",
+   "candidates": [
+    "japanese_yen",
+    "south_korean_won"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "headquarters_country(toyota, japan)"
+ }
+}

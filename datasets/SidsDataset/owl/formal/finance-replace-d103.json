@@ -1,0 +1,85 @@
+{
+ "id": "finance-replace-d103",
+ "notes": "Functional many-to-one role (primary_listing): q0 through the subproperty listed_on (stored, given up); q1 and q2 chain listed_on o located_in into listed_in (country, continent); q3 chains listed_on o trades_in into shares_traded_in (the exchange fixes the currency).",
+ "entities": {
+  "bmw": "BMW",
+  "frankfurt_stock_exchange": "The Frankfurt Stock Exchange",
+  "johannesburg_stock_exchange": "The Johannesburg Stock Exchange",
+  "london_stock_exchange": "The London Stock Exchange",
+  "germany": "Germany",
+  "south_africa": "South Africa",
+  "europe": "Europe",
+  "africa": "Africa",
+  "euro": "The euro",
+  "south_african_rand": "The South African rand"
+ },
+ "original": [
+  "primary_listing(bmw, frankfurt_stock_exchange)"
+ ],
+ "edit": [
+  "primary_listing(bmw, johannesburg_stock_exchange)"
+ ],
+ "background": {
+  "fact_q0": "listed_on(bmw, frankfurt_stock_exchange)",
+  "bridge_q1": "located_in(johannesburg_stock_exchange, south_africa)",
+  "fact_q1": "listed_in(bmw, germany)",
+  "bridge_q2": "located_in(johannesburg_stock_exchange, africa)",
+  "fact_q2": "listed_in(bmw, europe)",
+  "bridge_q3": "trades_in(johannesburg_stock_exchange, south_african_rand)",
+  "fact_q3": "shares_traded_in(bmw, euro)"
+ },
+ "firm": [
+  "bridge_q1",
+  "bridge_q2",
+  "bridge_q3"
+ ],
+ "gives_up": [
+  "fact_q0",
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
+ ],
+ "bridge_refs": {
+  "bridge_q1": "The Johannesburg Stock Exchange is in South Africa.",
+  "bridge_q2": "The Johannesburg Stock Exchange is in Africa.",
+  "bridge_q3": "Shares on the Johannesburg Stock Exchange trade in the South African rand."
+ },
+ "queries": [
+  {
+   "find": "bmw listed_on ?",
+   "candidates": [
+    "frankfurt_stock_exchange",
+    "johannesburg_stock_exchange",
+    "london_stock_exchange"
+   ],
+   "q": 0
+  },
+  {
+   "find": "bmw listed_in ?",
+   "candidates": [
+    "germany",
+    "south_africa"
+   ],
+   "q": 1
+  },
+  {
+   "find": "bmw listed_in ?",
+   "candidates": [
+    "europe",
+    "africa"
+   ],
+   "q": 2
+  },
+  {
+   "find": "bmw shares_traded_in ?",
+   "candidates": [
+    "euro",
+    "south_african_rand"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "primary_listing(bmw, frankfurt_stock_exchange)"
+ }
+}

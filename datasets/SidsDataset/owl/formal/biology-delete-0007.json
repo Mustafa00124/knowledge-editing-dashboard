@@ -1,0 +1,110 @@
+{
+ "id": "biology-delete-0007",
+ "notes": "Belief set revision on in_family. \"The house cat is in the cat family\" follows from premise 1 (in_genus) and premise 2 (in_family of the genus) through the in_genus o in_family chain. A species has one family: the firm rule one_family (with the families typed) makes the new family contradict a kept premise pair. w1: premise 1 gives way (some other genus); w2: premise 2 gives way (the genus is in some other family). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through in_family o family_includes into same_family_as. Contraction: the original goes and nothing is added, so no world keeps it.",
+ "entities": {
+  "house_cat": "the house cat",
+  "felis": "the genus Felis",
+  "felidae": "The cat family (Felidae)",
+  "canidae": "The dog family (Canidae)",
+  "lion": "The lion",
+  "grey_wolf": "The grey wolf",
+  "brown_bear": "The brown bear",
+  "house_cat_other_genus": null,
+  "felis_other_family": null,
+  "in_felis": "In the genus Felis",
+  "outside_cat": "Outside the cat family"
+ },
+ "original": [
+  "in_family(house_cat, felidae)"
+ ],
+ "edit": [],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "in_genus(house_cat, felis)",
+  "premise_2": "in_family(felis, felidae)",
+  "families": "felidae : Family",
+  "one_family": "in_family(?a, ?x), Family(?x), in_family(?a, ?y), Family(?y) -> same(?x, ?y)",
+  "old_mate": [
+   "in_family(lion, felidae)",
+   "family_includes(felidae, lion)"
+  ]
+ },
+ "firm": [
+  "families",
+  "one_family",
+  "old_mate"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "The house cat belongs to the genus Felis.",
+  "premise_2": "The genus Felis is in the cat family (Felidae).",
+  "q1.given.0": "The house cat belongs to the genus Felis.",
+  "q2.given.0": "The genus Felis is in the cat family (Felidae).",
+  "old_mate": "The lion is in the cat family (Felidae)."
+ },
+ "queries": [
+  {
+   "ask": [
+    "in_genus(house_cat, felis)",
+    "in_family(felis, felidae)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "in_genus(house_cat, felis)"
+   ],
+   "find": "felis in_family ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "felidae",
+    "canidae"
+   ],
+   "q": 1
+  },
+  {
+   "find": "house_cat : ?",
+   "choices": {
+    "in_felis": "in_genus value felis",
+    "outside_cat": "not (in_family value felidae)"
+   },
+   "given": [
+    "in_family(felis, felidae)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "house_cat same_family_as ?",
+   "candidates": [
+    "lion",
+    "grey_wolf",
+    "brown_bear"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "in_family(house_cat, felidae)"
+ }
+}

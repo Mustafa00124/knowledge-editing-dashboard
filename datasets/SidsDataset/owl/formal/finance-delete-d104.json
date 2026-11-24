@@ -1,0 +1,102 @@
+{
+ "id": "finance-delete-d104",
+ "notes": "Belief set revision on headquarters_country. The original follows from premise 1 (headquartered_in) and premise 2 (located_in) through the headquartered_in o located_in chain into headquarters_country. A company has one headquarters country: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other city); w2: premise 2 gives way (the city is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_currency. Contraction: the original goes and nothing is added, so no world keeps it.",
+ "entities": {
+  "nestle": "Nestlé",
+  "vevey": null,
+  "switzerland": "Switzerland",
+  "norway": null,
+  "nestle_other_city": null,
+  "vevey_other_country": null,
+  "in_city": "In Vevey",
+  "outside_old": "Outside Switzerland",
+  "swiss_franc": "The Swiss franc"
+ },
+ "original": [
+  "headquarters_country(nestle, switzerland)"
+ ],
+ "edit": [],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "headquartered_in(nestle, vevey)",
+  "premise_2": "located_in(vevey, switzerland)",
+  "countries": "switzerland : Country",
+  "one_country": "headquarters_country(?p, ?a), Country(?a), headquarters_country(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_currency": "has_currency(switzerland, swiss_franc)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_currency"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Nestlé is headquartered in Vevey.",
+  "premise_2": "Vevey is in Switzerland.",
+  "q1.given.0": "Nestlé is headquartered in Vevey.",
+  "q2.given.0": "Vevey is in Switzerland.",
+  "old_currency": "The currency of Switzerland is the Swiss franc."
+ },
+ "queries": [
+  {
+   "ask": [
+    "headquartered_in(nestle, vevey)",
+    "located_in(vevey, switzerland)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "headquartered_in(nestle, vevey)"
+   ],
+   "find": "vevey located_in ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "switzerland"
+   ],
+   "q": 1
+  },
+  {
+   "find": "nestle : ?",
+   "choices": {
+    "in_city": "headquartered_in value vevey",
+    "outside_old": "not (headquarters_country value switzerland)"
+   },
+   "given": [
+    "located_in(vevey, switzerland)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "nestle headquarters_country/has_currency ?",
+   "candidates": [
+    "swiss_franc"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "headquarters_country(nestle, switzerland)"
+ }
+}

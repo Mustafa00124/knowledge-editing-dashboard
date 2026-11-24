@@ -1,0 +1,104 @@
+{
+ "id": "biology-delete-d104",
+ "notes": "Belief set revision on transmitted_by_class. \"The disease is spread by an animal of the old class\" follows from premise 1 (transmitted_by) and premise 2 (in_class of the vector) through the transmitted_by o in_class chain. A disease has one vector class: the firm rule one_class (with the classes typed) makes the new class contradict a kept premise pair. w1: premise 1 gives way (some other vector); w2: premise 2 gives way (the vector is in some other class). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_leg_count. Contraction: the original goes and nothing is added, so no world keeps it.",
+ "entities": {
+  "lyme_disease": "Lyme disease",
+  "ticks": "Ticks",
+  "arachnids": "Arachnids",
+  "insects": "Insects",
+  "eight": "Eight",
+  "six": "Six",
+  "lyme_disease_other_vector": null,
+  "ticks_other_class": null,
+  "not_arachnids": "An animal that is not an arachnid"
+ },
+ "original": [
+  "transmitted_by_class(lyme_disease, arachnids)"
+ ],
+ "edit": [],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "transmitted_by(lyme_disease, ticks)",
+  "premise_2": "in_class(ticks, arachnids)",
+  "classes": "arachnids : AnimalClass",
+  "one_class": "transmitted_by_class(?d, ?x), AnimalClass(?x), transmitted_by_class(?d, ?y), AnimalClass(?y) -> same(?x, ?y)",
+  "old_legs": "has_leg_count(arachnids, eight)"
+ },
+ "firm": [
+  "classes",
+  "one_class",
+  "old_legs"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Lyme disease is spread by ticks.",
+  "premise_2": "Ticks are arachnids.",
+  "q1.given.0": "Lyme disease is spread by ticks.",
+  "q2.given.0": "Ticks are arachnids.",
+  "old_legs": "Every arachnid has eight legs."
+ },
+ "queries": [
+  {
+   "ask": [
+    "transmitted_by(lyme_disease, ticks)",
+    "in_class(ticks, arachnids)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "transmitted_by(lyme_disease, ticks)"
+   ],
+   "find": "ticks in_class ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "arachnids",
+    "insects"
+   ],
+   "q": 1
+  },
+  {
+   "find": "lyme_disease : ?",
+   "choices": {
+    "ticks": "transmitted_by value ticks",
+    "not_arachnids": "transmitted_by some (not (in_class value arachnids))"
+   },
+   "given": [
+    "in_class(ticks, arachnids)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "lyme_disease transmitted_by_class/has_leg_count ?",
+   "candidates": [
+    "eight",
+    "six"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "transmitted_by_class(lyme_disease, arachnids)"
+ }
+}

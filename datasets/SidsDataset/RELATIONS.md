@@ -527,10 +527,10 @@ Includes the textbook economic laws as causal TBox rules.
 | --- | --- | --- | --- | --- |
 | `subsidiary_of` | a is a direct or indirect subsidiary of b (for the immediate parent, see `direct_subsidiary_of`) | associative | `transitive`, `asymmetric`, `inverse:parent_company_of` | Instagram is a subsidiary of Meta. |
 | `has_ceo` | a's CEO is b | associative | `functional`, `inverse:ceo_of` | Apple's CEO is Tim Cook. |
-| `acquired` | a acquired b | associative | `asymmetric`, `inverse:acquired_by` | Microsoft acquired LinkedIn. |
+| `acquired` | a acquired b | associative | `asymmetric`, `inverse:acquired_by`, `chain:headquartered_in->owns_business_in` | Microsoft acquired LinkedIn. |
 | `has_currency` | a's currency is b | associative | `functional`, `inverse:currency_of` | Japan's currency is the yen. |
 | `has_ticker` | security a trades under ticker b | associative | `functional`, `inverse:ticker_of` | Berkshire Hathaway Class A trades as BRK.A. |
-| `headquartered_in` | organisation a is headquartered in b | associative | `functional`, `inverse:headquarters_of` | The IMF is headquartered in Washington, D.C. |
+| `headquartered_in` | organisation a is headquartered in b | associative | `functional`, `inverse:headquarters_of`, `subproperty:based_in`, `chain:located_in->headquarters_country` | The IMF is headquartered in Washington, D.C. |
 | `parent_headquartered_in` | company a's parent company (the company that owns it) is headquartered in b: a's parent (`subsidiary_of`) composed with that parent's `headquartered_in`. Functional, so it cannot be the target of an OWL chain; records encode the composition as a rule | associative | `functional` | Instagram's parent company is headquartered in California. |
 | `designated_category` | a's designated category is b | associative | `functional` | Vanguard's designated business category is investment management; every ETF's designated product category is pooled investment vehicle. |
 | `designated_property` | a's designated value for a stated attribute is b | associative | `functional` | A stack's designated retrieval discipline is last-in, first-out. |
@@ -559,8 +559,8 @@ Includes the textbook economic laws as causal TBox rules.
 | `official_currency_in` | the official currency in place a (a city) is b: the city's country (`located_in`) composed with that country's `has_currency`. Functional, so it cannot be the target of an OWL chain; records encode the composition as a rule | associative | `functional` | The official currency in Zurich is the Swiss franc. |
 | `competes_with` | company a competes with company b in a market | associative | `symmetric`, `cardinality:many` | Coca-Cola competes with PepsiCo. |
 | `printed_by` | banknotes of kind a are printed by agency b | associative | `functional` | Every Federal Reserve note is printed by the Bureau of Engraving and Printing. |
-| `listed_on` | company a's shares are listed on stock exchange b | associative | `cardinality:many` | LVMH is listed on Euronext Paris. |
-| `index_constituent_of` | company a's shares are a constituent of stock index b | associative | `cardinality:many`, `chain:subindex_of->index_constituent_of` | Siemens is a constituent of the DAX. |
+| `listed_on` | company a's shares are listed on stock exchange b | associative | `cardinality:many`, `chain:located_in->listed_in`, `chain:trades_in->shares_traded_in` | LVMH is listed on Euronext Paris. |
+| `index_constituent_of` | company a's shares are a constituent of stock index b | associative | `cardinality:many`, `chain:subindex_of->index_constituent_of`, `chain:home_exchange->listed_on` | Siemens is a constituent of the DAX. |
 | `subindex_of` | stock index a is a sub-index of index b: every constituent of a is also a constituent of b | associative | `transitive`, `asymmetric` | The CAC 40 is a sub-index of the SBF 120. |
 | `incorporated_in` | company a is incorporated (legally organised) in jurisdiction or place b | associative | `chain:located_in->incorporated_in` | Apple is incorporated in California. |
 | `has_iso_4217_code` | currency a has ISO 4217 alphabetic code b | associative | `functional` | The Japanese yen's ISO 4217 code is JPY. |
@@ -597,7 +597,7 @@ Includes the textbook economic laws as causal TBox rules.
 | `direct_subsidiary_of` | company a is controlled directly by company b (b is its immediate parent) | associative | `functional`, `subproperty:subsidiary_of` | Instagram is a direct subsidiary of Meta. |
 | `central_bank_of` | a is the central bank of state or currency area b | associative |  | The Bank of Japan is the central bank of Japan. |
 | `issues_currency` | central bank a issues currency b | associative | `cardinality:many` | The Bank of Japan issues the yen. |
-| `primary_listing` | company a's primary listing is on stock exchange b | associative |  | Siemens's primary listing is on the Frankfurt Stock Exchange. |
+| `primary_listing` | company a's primary listing is on stock exchange b | associative | `functional`, `subproperty:listed_on` | Siemens's primary listing is on the Frankfurt Stock Exchange. |
 | `home_exchange` | stock index a's home exchange (where its constituents have their primary listing) is b | associative |  | The DAX's home exchange is the Frankfurt Stock Exchange. |
 | `founded_in_year` | organisation a was founded in year b | associative |  | The Dutch East India Company was founded in 1602. |
 | `dissolved_in_year` | organisation a was dissolved in year b | associative |  | The Dutch East India Company was dissolved in 1799. |
@@ -617,12 +617,12 @@ Includes the textbook economic laws as causal TBox rules.
 | `has_reed_steward` | company a has reed steward b (fictional; insert 0020 makes it not functional) | associative | | Vanguard has reed steward State Street. |
 | `benchmark_constituent_of` | company a is a constituent of b, the one national benchmark stock index it belongs to as a company of that market (one such index per company) | associative | `functional`, `subproperty:index_constituent_of` | Siemens is a constituent of the DAX. |
 | `has_largest_bank` | among the banks headquartered in city a, the largest by total assets is b | associative | `functional`, `inverse:largest_bank_in` | The largest bank headquartered in Beijing is ICBC. |
-| `largest_bank_in` | bank a is the largest bank by total assets headquartered in city b | associative | `functional`, `inverse:has_largest_bank`, `subproperty:headquartered_in` | ICBC is the largest bank headquartered in Beijing. |
+| `largest_bank_in` | bank a is the largest bank by total assets headquartered in city b | associative | `functional`, `inverse:has_largest_bank`, `subproperty:based_in` | ICBC is the largest bank headquartered in Beijing. |
 | `has_largest_asset_manager` | among the asset managers headquartered in city a, the largest by assets under management is b | associative | `functional`, `inverse:largest_asset_manager_in` | The largest asset manager headquartered in New York City is BlackRock. |
-| `largest_asset_manager_in` | asset manager a is the largest by assets under management headquartered in city b | associative | `functional`, `inverse:has_largest_asset_manager`, `subproperty:headquartered_in` | BlackRock is the largest asset manager headquartered in New York City. |
+| `largest_asset_manager_in` | asset manager a is the largest by assets under management headquartered in city b | associative | `functional`, `inverse:has_largest_asset_manager`, `subproperty:based_in` | BlackRock is the largest asset manager headquartered in New York City. |
 | `megamerger_partner_of` | company a completed its megamerger with company b, the one merger it is best known for (one partner per company) | associative | `functional`, `symmetric` | Exxon completed its megamerger with Mobil. |
 | `cfo_of` | person a is the chief financial officer of company b | associative | `subproperty:works_for` | Amy Hood is the chief financial officer of Microsoft. |
-| `works_for` | person a works for organisation b (is employed by it) | associative | `cardinality:many` | Amy Hood works for Microsoft. |
+| `works_for` | person a works for organisation b (is employed by it) | associative | `cardinality:many`, `inverse:employs` | Amy Hood works for Microsoft. |
 | `minted_by` | coins of kind a (or every coin of class a) are made by agency b | associative | `functional` | Every circulating United States coin is made by the United States Mint. |
 | `financial_capital_of` | city a is the financial capital (the main financial centre) of country b | associative | `functional`, `inverse:has_financial_capital`, `subproperty:located_in`, `chain:located_in->located_in` | Frankfurt is the financial capital of Germany. |
 | `has_financial_capital` | country a's financial capital (its main financial centre) is city b | associative | `functional`, `inverse:financial_capital_of` | India's financial capital is Mumbai. |
@@ -640,7 +640,7 @@ Includes the textbook economic laws as causal TBox rules.
 | `has_symbol` | currency a uses symbol b | associative | | The euro uses the symbol €. |
 | `monetary_policy_set_by` | currency a has its monetary policy set by institution b | associative | | The euro has its monetary policy set by the European Central Bank. |
 | `held_in` | event a is held in place b | associative | | The Oktoberfest is held in Munich. |
-| `based_in` | person or organisation a is based in place b | associative | | The chief executive of Deutsche Bank is based in Frankfurt. |
+| `based_in` | person or organisation a is based in place b | associative | `chain:located_in->based_in`, `cardinality:many` | The chief executive of Deutsche Bank is based in Frankfurt. |
 | `main_language` | city a has main spoken language b | associative | | Geneva has French as its main spoken language. |
 | `makes_brand` | company a makes product brand b | associative | | Sony makes PlayStation. |
 | `benchmark_index_of` | index a is the national benchmark for country b | associative | | The FTSE 100 is the national benchmark of the United Kingdom. |
@@ -649,6 +649,32 @@ Includes the textbook economic laws as causal TBox rules.
 | `ultimately_owned_by` | franchise or property a is ultimately owned by company b | associative | | The Star Wars franchise is ultimately owned by the Walt Disney Company. |
 | `founded_in` | company a was founded in country b | associative | | JPMorgan Chase was founded in the United States. |
 | `largest_in_scope` | a named comparison scope a has largest member b (the scope fixes kind, metric and population) | associative | | The scope of Indonesian cities by population has Jakarta as its largest member. |
+| `headquarters_country` | organisation a is headquartered in country (or larger place) b: a headquarters place composed with the places it lies in. Many-valued (a city lies in a country and a continent); records state one country per organisation as a firm rule | associative | `cardinality:many` | Apple is headquartered in the United States. |
+| `accountable_to` | organisation a is ultimately accountable to b | associative |  | The Bank of Canada is ultimately accountable to the government. |
+| `lender_of_last_resort_to` | bank a is the lender of last resort to banks b | associative |  | The Federal Reserve is the lender of last resort to commercial banks. |
+| `takes_deposits_from` | bank a takes deposits from b | associative |  | Santander takes deposits from the public. |
+| `owned_by` | organisation a is owned by b | associative | `subproperty:answers_to` | Santander is owned by private shareholders. |
+| `answers_to` | organisation a must answer to b | associative |  | Santander must answer to its owners. |
+| `accepted_for` | money a is accepted for purpose b (paying taxes) | associative |  | The Swiss franc is accepted for paying taxes. |
+| `exists_as` | money a exists in form b (its main form: one per currency) | associative | `functional`, `subproperty:can_be_held_as` | The Swiss franc exists as banknotes and coins. |
+| `can_be_held_as` | money a can be held as form b | associative |  | The Swiss franc can be held as banknotes and coins. |
+| `new_units_created_by` | new units of currency a are created by method b; one method per currency | associative | `functional`, `chain:requires->creation_requires` | New units of the Swiss franc are created by its central bank. |
+| `requires` | method or process a requires b | associative |  | Mining or staking requires computers that validate blocks of transactions. |
+| `creation_requires` | creating new units of currency a requires b | associative |  | Creating new units of the Swiss franc requires a decision by a central bank. |
+| `issued_under` | new units of currency a are issued under rules b | associative | `chain:written_by->issuing_rules_written_by` | New units of the Swiss franc are issued under the laws of a state. |
+| `issuing_rules_written_by` | the rules under which currency a is issued are written by b | associative |  | The rules under which the Swiss franc is issued are written by lawmakers. |
+| `trades_in` | stock exchange a trades in currency b; one currency per exchange | associative | `functional` | The Frankfurt Stock Exchange trades in euros. |
+| `shares_traded_in` | company a's shares trade in currency b (on an exchange where it is listed) | associative | `cardinality:many` | The shares of Siemens trade in euros. |
+| `listed_in` | company a's shares are listed in place b (the place of an exchange it is listed on) | associative | `cardinality:many` | Siemens is listed in Germany. |
+| `employs` | organisation a employs person b | associative | `inverse:works_for`, `cardinality:many` | Microsoft employs Amy Hood. |
+| `owns_business_in` | company a owns a business headquartered in city b | associative | `cardinality:many` | Amazon owns a business headquartered in Austin. |
+| `ledger_twinned_with` | company a is ledger-twinned with company b (fictional; insert 0015 makes it symmetric and a subproperty of competes_with) | associative | `cardinality:many` | Halvorsen Bank is ledger-twinned with Corwick Trust. |
+| `helm_keeps` | company a helm-keeps person b (fictional; insert 0016 makes it the inverse of works_for) | associative | `cardinality:many` | Brannock Mills helm-keeps Ada Venn. |
+| `deed_linked_with` | company a is deed-linked with company b (fictional; insert 0017 makes it symmetric and a subproperty of merged_with) | associative | `cardinality:many` | Larkmoor Bank is deed-linked with Wexcombe Trust. |
+| `vault_charted_in` | company a is vault-charted in place b (fictional; insert 0018 adds vault_charted_in ∘ located_in ⊑ vault_charted_in and vault_charted_in ⊑ based_in) | associative | `cardinality:many` | Pellmont Holdings is vault-charted in Osaka. |
+| `rival_sworn_to` | company a is rival-sworn to company b (fictional; insert 0019 makes it a subproperty of competes_with) | associative | `cardinality:many` | Harnwell Bank is rival-sworn to Ostley Trust. |
+| `ledger_reeve_of` | person a is the ledger-reeve of company b (fictional; insert 0020 makes it a subproperty of works_for) | associative | `cardinality:many` | Oren Blake is the ledger-reeve of Fennick Bank. |
+| `hearth_rooted_in` | company a is hearth-rooted in place b (fictional; dev insert d106 adds hearth_rooted_in ∘ located_in ⊑ hearth_rooted_in and hearth_rooted_in ⊑ based_in) | associative | `cardinality:many` | Callow & Brede is hearth-rooted in Leeds. |
 
 ### Biology
 
@@ -657,20 +683,20 @@ Includes medicine: diseases, drugs, treatments.
 | Relation | Reads as | Semantics | Tags | Example |
 | --- | --- | --- | --- | --- |
 | `part_of` | a is part of b | associative | `transitive`, `asymmetric`, `inverse:has_part` | The mitochondrion is part of the cell. |
-| `causes_disease` | a causes disease b | causal | `causal`, `asymmetric`, `subproperty:causes`, `cardinality:many` | HPV causes cervical cancer. |
-| `treats` | drug a treats condition b | causal | `causal`, `inverse:treated_by`, `cardinality:many` | Insulin treats diabetes. |
+| `causes_disease` | a causes disease b | causal | `causal`, `asymmetric`, `subproperty:causes`, `cardinality:many`, `inverse:disease_caused_by` | HPV causes cervical cancer. |
+| `treats` | drug a treats condition b | causal | `causal`, `inverse:treated_by`, `cardinality:many`, `subproperty:used_against` | Insulin treats diabetes. |
 | `symptom_of` | a is a symptom of b | associative | `inverse:has_symptom`, `cardinality:many` | Jaundice is a symptom of hepatitis. |
-| `preys_on` | a preys on b | associative | `inverse:prey_of`, `cardinality:many` | Lions prey on zebras. |
-| `encodes` | gene a encodes protein b | associative | `inverse:encoded_by` | The INS gene encodes insulin. |
+| `preys_on` | a preys on b | associative | `inverse:prey_of`, `cardinality:many`, `asymmetric`, `chain:preys_on->indirectly_feeds_on` | Lions prey on zebras. |
+| `encodes` | gene a encodes protein b | associative | `inverse:encoded_by`, `functional`, `chain:found_in_cells->product_found_in`, `chain:lack_causes->loss_causes` | The INS gene encodes insulin. |
 | `mutualist_of` | a lives in mutualistic symbiosis with b | associative | `symmetric`, `cardinality:many` | Clownfish live in mutualistic symbiosis with sea anemones. |
 | `has_heart_chambers` | a's heart has b chambers | associative | `functional` | The domestic cat's heart has four chambers. |
-| `breathes_with` | animal a breathes with organ b | associative | `cardinality:many` | The blue whale breathes with lungs. |
+| `breathes_with` | animal a breathes with organ b (its main breathing organ: one per animal) | associative | `functional`, `subproperty:has_part`, `chain:takes_oxygen_from->gets_oxygen_from` | The blue whale breathes with lungs. |
 | `transmits` | vector a transmits disease b | causal | `causal`, `asymmetric`, `inverse:transmitted_by`, `cardinality:many` | Anopheles mosquitoes transmit malaria. |
 | `first_line_treatment` | condition a's first-line drug treatment is b | causal | `causal`, `functional` | The first-line treatment for strep throat is penicillin. |
 | `reproduces_by` | every a reproduces by b | associative | `functional` | Every bird reproduces by laying eggs. |
 | `has_leg_count` | every a has b legs | associative | `functional` | Every insect has six legs. |
 | `skeleton_made_of` | a's skeleton is made of b | associative | `functional` | Every shark has a skeleton made of cartilage. |
-| `parasite_of` | a is a parasite of b | associative | `asymmetric`, `inverse:host_of`, `cardinality:many` | Ticks are parasites of deer. |
+| `parasite_of` | a is a parasite of b | associative | `asymmetric`, `inverse:host_of`, `cardinality:many`, `subproperty:feeds_on` | Ticks are parasites of deer. |
 | `adjacent_to` | a is adjacent to b | associative | `symmetric`, `cardinality:many` | The adrenal gland is adjacent to the kidney. |
 | `velk_bonds_with` | a velk-bonds with b (invented relation) | associative | `cardinality:many` | Clownfish velk-bond with sea anemones. |
 | `thrennates` | a thrennates b (invented relation) | associative | `cardinality:many` | Wolves thrennate elk. |
@@ -682,13 +708,13 @@ Includes medicine: diseases, drugs, treatments.
 | `has_mt_haplogroup` | person a has mitochondrial DNA haplogroup b | associative | | Richard III had mitochondrial haplogroup J1c2c. |
 | `gives_rise_to` | cell type a gives rise to cell type b in a developmental lineage | associative | `cardinality:many` | Neural crest cells give rise to melanoblasts. |
 | `has_type_species` | genus a has type species b | associative | | The genus Panthera has type species Panthera pardus. |
-| `produced_by_organ` | hormone a is produced by organ b | associative | `functional`, `inverse:produces_hormone` | Insulin is produced by the pancreas. |
+| `produced_by_organ` | hormone a is produced by organ b | associative | `functional`, `inverse:produces_hormone`, `chain:adjacent_to->released_near` | Insulin is produced by the pancreas. |
 | `caused_by_deficiency_of` | disease a is caused by a lack of nutrient b | causal | `causal`, `functional`, `inverse:deficiency_causes_disease` | Scurvy is caused by a deficiency of vitamin C. |
 | `transmitted_by_class` | disease a is transmitted by an animal of class b | causal | `causal` | Lyme disease is transmitted by an arachnid. |
 | `prey_of` | a is prey of b | associative | `inverse:preys_on`, `cardinality:many` | Zebras are prey of lions. |
 | `lobe_of` | structure a is a lobe of organ b | associative | `subproperty:part_of`, `chain:part_of->part_of`, `functional`, `inverse:has_lobe` | The temporal lobe is a lobe of the brain. |
 | `endemic_to` | species a is endemic to region b (native there and found nowhere else) | associative | `chain:located_in->endemic_to`, `cardinality:many` | The marine iguana is endemic to the Galápagos Islands. |
-| `in_genus` | species a belongs to genus b | associative | `functional`, `inverse:has_species` | The lion belongs to the genus Panthera. |
+| `in_genus` | species a belongs to genus b | associative | `functional`, `inverse:has_species`, `chain:in_family->in_family`, `chain:has_species->same_genus_as`, `chain:has_type_species->genus_type_species` | The lion belongs to the genus Panthera. |
 | `drevin_linked_to` | a is drevin-linked to b (fictional) | associative | `symmetric`, `cardinality:many` | The cattle egret is drevin-linked to the hippopotamus. |
 | `korvel_ranked_above` | a is korvel-ranked above b (fictional) | associative | `transitive`, `asymmetric`, `cardinality:many` | The giant panda is korvel-ranked above the red panda. |
 | `cassel_bound_to` | organism a is cassel-bound to b (fictional) | associative | `inverse:cassel_holds`, `cardinality:many` | Drosophila melanogaster is cassel-bound to Thomas Hunt Morgan. |
@@ -700,7 +726,7 @@ Includes medicine: diseases, drugs, treatments.
 | `vossel_tied_to` | a is vossel-tied to b (fictional; insert 0015 makes it transitive) | associative | `cardinality:many` | Wolves are vossel-tied to elk. |
 | `marrow_paired_with` | a is marrow-paired with b (fictional; insert 0016 makes it symmetric) | associative | `cardinality:many` | The honeybee is marrow-paired with the sunflower. |
 | `quessel_bound_to` | organism a is quessel-bound to host b (fictional) | associative | `chain:lives_in->lives_in`, `cardinality:many` | The remora is quessel-bound to the whale shark. |
-| `lives_in` | organism a lives in habitat or region b | associative | `cardinality:many` | The whale shark lives in tropical oceans. |
+| `lives_in` | organism a lives in habitat or region b | associative | `cardinality:many`, `chain:located_in->lives_in` | The whale shark lives in tropical oceans. |
 | `has_brask_partner` | a has b as its brask-partner (fictional; insert 0018 makes it functional) | associative |  | Drimella tasca's brask-partner is Tressia milvana. |
 | `fennopes` | a fennopes b (fictional; insert 0019 makes it the inverse of quorlish_to) | associative | `cardinality:many` | Tressia milvana fennopes Vellunia pelloides. |
 | `quorlish_to` | a is quorlish to b (fictional; inverse of fennopes by insert 0019) | associative | `cardinality:many` | Vellunia pelloides is quorlish to Tressia milvana. |
@@ -713,9 +739,9 @@ Includes medicine: diseases, drugs, treatments.
 | `encoded_by` | protein a is encoded by gene b | associative | `inverse:encodes` | Insulin is encoded by the INS gene. |
 | `has_symptom` | condition a has symptom b | associative | `inverse:symptom_of`, `cardinality:many` | Hepatitis has jaundice as a symptom. |
 | `host_of` | a is a host of parasite b | associative | `inverse:parasite_of`, `cardinality:many` | Deer are hosts of ticks. |
-| `transmitted_by` | disease a is transmitted by vector b | causal | `causal`, `inverse:transmits`, `cardinality:many` | Malaria is transmitted by Anopheles mosquitoes. |
+| `transmitted_by` | disease a is transmitted by vector b | causal | `causal`, `inverse:transmits`, `cardinality:many`, `chain:in_class->transmitted_by_class` | Malaria is transmitted by Anopheles mosquitoes. |
 | `treated_by` | condition a is treated by drug b | causal | `causal`, `inverse:treats`, `cardinality:many` | Diabetes is treated by insulin. |
-| `in_family` | taxon a belongs to family b | associative |  | The orangutans belong to the family Hominidae. |
+| `in_family` | taxon a belongs to family b | associative | `chain:in_suborder->in_suborder`, `chain:family_includes->same_family_as` | The orangutans belong to the family Hominidae. |
 | `protects` | law a protects animals of kind b | associative | `cardinality:many` | The Marine Mammal Protection Act protects dolphins. |
 | `feeds_mainly_on` | animal a feeds mainly on b | associative |  | The hippopotamus feeds mainly on grass. |
 | `arises_in` | tumour a arises in organ b | associative |  | An insulinoma arises in the pancreas. |
@@ -738,6 +764,38 @@ Includes medicine: diseases, drugs, treatments.
 | `transmits_pathogen` | vector a transmits pathogen b | causal | `causal`, `chain:causes_disease->transmits`, `cardinality:many` | Anopheles mosquitoes transmit the malaria parasite. |
 | `pairs_with` | nucleobase a forms a Watson-Crick base pair with nucleobase b in a nucleic-acid duplex (DNA or RNA); among natural bases a base has one partner within one kind of duplex (adenine with thymine in DNA, with uracil in RNA); synthetic analogues can add further partners, so it is not functional | associative | `symmetric`, `cardinality:many` | In DNA, adenine pairs with thymine. |
 | `threlved_to` | structure a is threlved to structure b (fictional; only `cardinality:many` before biology-insert-d003, which makes it asymmetric) | associative | `cardinality:many` | In the wrist, the scaphoid is threlved to the lunate. |
+| `native_to` | species a is native to region b | associative | `subproperty:lives_in`, `cardinality:many` | The giant panda is native to the mountain forests of central China. |
+| `warms_body_by` | animal a warms its body by b | associative |  | Mammals warm their bodies by their own metabolism. |
+| `has_covering` | animal a has body covering b | associative |  | The domestic cat has a covering of hair or fur. |
+| `feeds_young_with` | animal a feeds its young with b | associative |  | The domestic cat feeds its young with milk. |
+| `sheds` | animal a sheds b | associative |  | The green iguana sheds its skin. |
+| `has_antennae` | animal a has antennae b | associative |  | The honeybee has one pair of antennae. |
+| `has_wing_count` | every a has b wings | associative | `functional` | Anopheles mosquitoes have two wings. |
+| `found_in_cells` | protein a is found in cells b | associative |  | Haemoglobin is found in red blood cells. |
+| `product_found_in` | the protein encoded by gene a is found in b (cells, then the body system they are part of) | associative | `chain:part_of->product_found_in`, `cardinality:many` | The protein encoded by the INS gene is found in the beta cells of the pancreas. |
+| `lack_causes` | a lack of working protein a causes disease b | associative |  | A lack of working insulin causes diabetes. |
+| `loss_causes` | losing the protein encoded by gene a causes disease b | associative |  | Losing the protein encoded by the INS gene causes diabetes. |
+| `in_suborder` | taxon a belongs to suborder b | associative | `cardinality:many` | The cat family (Felidae) is in the suborder Feliformia. |
+| `same_genus_as` | species a is in the same genus as species b | associative | `cardinality:many` | The lion is in the same genus as the tiger. |
+| `genus_type_species` | species a belongs to a genus whose type species is b | associative | `cardinality:many` | The lion belongs to a genus whose type species is the leopard. |
+| `same_family_as` | species a is in the same family as species b | associative | `cardinality:many` | The house cat is in the same family as the lion. |
+| `disease_caused_by` | disease a is caused by b | associative | `inverse:causes_disease`, `cardinality:many` | Cervical cancer is caused by HPV. |
+| `feeds_on` | a feeds on b | associative | `inverse:food_of`, `cardinality:many` | Ticks feed on blood. |
+| `food_of` | a is food for b | associative | `inverse:feeds_on`, `cardinality:many` | Blood is food for ticks. |
+| `indirectly_feeds_on` | a indirectly feeds on b (through the animal it preys on) | associative | `cardinality:many` | Bald eagles indirectly feed on krill. |
+| `used_against` | drug a is used against condition b | associative | `inverse:countered_by`, `cardinality:many` | Penicillin is used against syphilis. |
+| `countered_by` | condition a is countered by drug b | associative | `inverse:used_against`, `cardinality:many` | Syphilis is countered by penicillin. |
+| `attacks` | drug a attacks pathogen b | associative |  | Antibiotics attack bacteria. |
+| `takes_oxygen_from` | organ a takes oxygen from medium b (air or water) | associative |  | Gills take oxygen from water. |
+| `gets_oxygen_from` | animal a gets its oxygen from medium b (air or water) | associative | `cardinality:many` | The blue whale gets its oxygen from the air. |
+| `released_near` | hormone a is released near organ b (a hormone is released near the organs next to its source organ) | associative | `cardinality:many` | Adrenaline is released near the kidney. |
+| `vell_bonded_with` | animal a is vell-bonded with animal b (fictional; insert 0015 makes it symmetric and a subproperty of mutualist_of) | associative | `cardinality:many` | The tarrow finch is vell-bonded with the dunmere ox. |
+| `nurtures` | living thing a nurtures living thing b (fictional; insert 0016 makes it the inverse of feeds_on) | associative | `cardinality:many` | The calder vine nurtures the brevin moth. |
+| `brannel_paired_with` | organ a is brannel-paired with organ b (fictional; insert 0017 makes it symmetric and a subproperty of adjacent_to) | associative | `cardinality:many` | The orrin gland is brannel-paired with the callis node. |
+| `drift_bred_in` | animal a is drift-bred in place b (fictional; insert 0018 adds drift_bred_in ∘ located_in ⊑ drift_bred_in and drift_bred_in ⊑ lives_in) | associative | `cardinality:many` | The arvel newt is drift-bred in Lake Baikal. |
+| `harl_tethered_to` | animal a is harl-tethered to animal b (fictional; insert 0019 makes it a subproperty of feeds_on) | associative | `cardinality:many` | The pell mite is harl-tethered to the ostry vole. |
+| `mend_sworn_to` | drug a is mend-sworn to condition b (fictional; insert 0020 makes it a subproperty of used_against) | associative | `cardinality:many` | Mirrowin is mend-sworn to Varr fever. |
+| `fen_ranges_in` | bird a fen-ranges in place b (fictional; dev insert d106 adds fen_ranges_in ∘ located_in ⊑ fen_ranges_in and fen_ranges_in ⊑ lives_in) | associative | `cardinality:many` | The corvel heron fen-ranges in the Okavango Delta. |
 
 ### Physics
 

@@ -128,3 +128,53 @@ Bulgaria and Finland in WWII); pharaohs outside the pattern (Akhenaten, the
 Ramesside kings who ruled from Pi-Ramesses). The WWI pair (`CentralPower` /
 `EntentePower`) was dropped: it repeats the WWII pair's structure and Russia's
 early exit breaks the victorious parent.
+
+## Finance
+
+Two clean class pairs; each class has a distinguishing parent, so an inheritance question flips. The owner universal is
+asked through the unnamed owner (the question presupposes the bank has some owner), the rulebook universal through the
+unnamed rulebook.
+
+| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| --- | --- | --- | --- | --- | --- | --- |
+| `CentralBank` | ⊑ `PublicAuthority` ⊑ `Organisation` | ⊑ ∃`issues_currency`.`NationalCurrency`; ⊑ ∃`lender_of_last_resort_to`.{commercial banks} | ⊑ ∀`owned_by`.{the state} | `CommercialBank` | CA, TBox | Bank of Canada |
+| `CommercialBank` | ⊑ `ProfitSeekingFirm` ⊑ `Organisation` | ⊑ ∃`takes_deposits_from`.{the public}; ⊑ ∃`listed_on`.`StockExchange` | ⊑ ∀`owned_by`.{private shareholders} | `CentralBank` | CA, TBox | Santander |
+| `PublicAuthority` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{the government} |  | `ProfitSeekingFirm` | Parent | (a body that answers to the government) |
+| `ProfitSeekingFirm` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{its shareholders} |  | `PublicAuthority` | Parent | (a company run for its shareholders) |
+| `FiatCurrency` | ⊑ `StateIssuedMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{banknotes and coins}; ⊑ ∃`new_units_created_by`.{its central bank} | ⊑ ∀`issued_under`.{the laws of a state} | `Cryptocurrency` | CA, TBox | the Swiss franc |
+| `Cryptocurrency` | ⊑ `DecentralizedDigitalMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{entries on a blockchain}; ⊑ ∃`new_units_created_by`.{mining or staking} | ⊑ ∀`issued_under`.{the rules of its own software protocol} | `FiatCurrency` | CA, TBox | ether |
+| `StateIssuedMoney` | ⊑ `Money` | ⊑ ∃`accepted_for`.{paying taxes} |  | `DecentralizedDigitalMoney` | Parent | (money a state issues) |
+| `DecentralizedDigitalMoney` | ⊑ `Money` |  |  | `StateIssuedMoney` | Parent | (money no state issues) |
+
+Excluded members: note-issuing commercial banks (HSBC, Standard Chartered, Bank of China, the Scottish and Northern
+Irish banks), partly privately owned central banks (the Federal Reserve banks, the Swiss National Bank, the Bank of
+Japan), stablecoins and central bank digital currencies. `DAXCompany` / `FTSE100Company`, `PublicCompany` /
+`PrivateCompany` and `G7Economy` / `BRICSEconomy` were dropped (see `inventory/finance.md`).
+
+## Biology
+
+Taxonomy and medicine. Every pair has a distinguishing parent; universals are asked through an unnamed filler (the
+heart, the drug, the cause). The viral and bacterial classes inherit one existential from their parent, so a record
+meets the two-axiom rule without a repeated axiom.
+
+| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Mammal` | ⊑ `Endotherm` ⊑ `Animal` | ⊑ ∃`has_covering`.{hair or fur}; ⊑ ∃`feeds_young_with`.{milk}; ⊑ ∃`breathes_with`.{lungs} | ⊑ ∀`has_heart_chambers`.{four} | `Reptile` | CA, TBox | the blue whale |
+| `Reptile` | ⊑ `Ectotherm` ⊑ `Animal` | ⊑ ∃`has_covering`.{scales}; ⊑ ∃`sheds`.{its skin} | ⊑ ∀`has_heart_chambers`.{three} | `Mammal` | CA, TBox | the green iguana |
+| `Endotherm` | ⊑ `Animal` | ⊑ ∃`warms_body_by`.{its own metabolism} |  | `Ectotherm` | Parent | (a warm-blooded animal) |
+| `Ectotherm` | ⊑ `Animal` | ⊑ ∃`warms_body_by`.{heat from its surroundings} |  | `Endotherm` | Parent | (a cold-blooded animal) |
+| `ViralDisease` | ⊑ `AcellularPathogenDisease` ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.`Virus` | ⊑ ∀`treated_by`.`AntiviralDrug` | `BacterialDisease` | CA, TBox | influenza |
+| `BacterialDisease` | ⊑ `CellularPathogenDisease` ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.`Bacterium` | ⊑ ∀`treated_by`.`Antibiotic` | `ViralDisease` | CA, TBox | tuberculosis |
+| `AcellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a particle seen only with an electron microscope} |  | `CellularPathogenDisease` | Parent | (a disease of a non-cellular pathogen) |
+| `CellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{an organism visible under a light microscope} |  | `AcellularPathogenDisease` | Parent | (a disease of a cellular pathogen) |
+| `Insect` | ⊑ `Arthropod` | ⊑ ∃`has_antennae`.{one pair}; ⊑ ∃`breathes_with`.{tracheae} | ⊑ ∀`has_leg_count`.{six} | `Arachnid` | TBox | the honeybee |
+| `Arachnid` | ⊑ `Arthropod` | ⊑ ∃`has_part`.{fangs}; ⊑ ∃`breathes_with`.{book lungs} | ⊑ ∀`has_leg_count`.{eight} | `Insect` | TBox | the house spider |
+| `Virus` | ⊑ `Pathogen` |  |  | `Bacterium` | Filler | (what causes a viral disease) |
+| `Bacterium` | ⊑ `Pathogen` |  |  | `Virus` | Filler | (what causes a bacterial disease) |
+| `AntiviralDrug` | ⊑ `Drug` | ⊑ ∃`attacks`.{viruses} |  | `Antibiotic` | Filler | (what treats a viral disease) |
+| `Antibiotic` | ⊑ `Drug` | ⊑ ∃`attacks`.{bacteria} |  | `AntiviralDrug` | Filler | (what treats a bacterial disease) |
+
+Excluded members: crocodilians (four-chambered hearts), live-bearing reptiles (boas, garter snakes), monotremes in the
+mammal slots; viral members need antiviral drugs and bacterial members antibiotics (no cholera, COVID-19, chlamydia or
+rickettsia). Air and water breathers are the nominal values `{lungs}`, `{gills}`, `{tracheae}` (not classes): the
+`takes_oxygen_from` step of a gills record is a stated fact about the nominal.

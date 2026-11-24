@@ -1,0 +1,104 @@
+{
+ "id": "biology-delete-0008",
+ "notes": "Belief set revision on transmitted_by_class. \"The disease is spread by an animal of the old class\" follows from premise 1 (transmitted_by) and premise 2 (in_class of the vector) through the transmitted_by o in_class chain. A disease has one vector class: the firm rule one_class (with the classes typed) makes the new class contradict a kept premise pair. w1: premise 1 gives way (some other vector); w2: premise 2 gives way (the vector is in some other class). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_leg_count. Contraction: the original goes and nothing is added, so no world keeps it.",
+ "entities": {
+  "malaria": "malaria",
+  "anopheles_mosquitoes": "Anopheles mosquitoes",
+  "insects": "Insects",
+  "arachnids": "Arachnids",
+  "six": "Six",
+  "eight": "Eight",
+  "malaria_other_vector": null,
+  "anopheles_mosquitoes_other_class": null,
+  "not_insects": "An animal that is not an insect"
+ },
+ "original": [
+  "transmitted_by_class(malaria, insects)"
+ ],
+ "edit": [],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "transmitted_by(malaria, anopheles_mosquitoes)",
+  "premise_2": "in_class(anopheles_mosquitoes, insects)",
+  "classes": "insects : AnimalClass",
+  "one_class": "transmitted_by_class(?d, ?x), AnimalClass(?x), transmitted_by_class(?d, ?y), AnimalClass(?y) -> same(?x, ?y)",
+  "old_legs": "has_leg_count(insects, six)"
+ },
+ "firm": [
+  "classes",
+  "one_class",
+  "old_legs"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Malaria is spread by Anopheles mosquitoes.",
+  "premise_2": "Anopheles mosquitoes are insects.",
+  "q1.given.0": "Malaria is spread by Anopheles mosquitoes.",
+  "q2.given.0": "Anopheles mosquitoes are insects.",
+  "old_legs": "Every insect has six legs."
+ },
+ "queries": [
+  {
+   "ask": [
+    "transmitted_by(malaria, anopheles_mosquitoes)",
+    "in_class(anopheles_mosquitoes, insects)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "transmitted_by(malaria, anopheles_mosquitoes)"
+   ],
+   "find": "anopheles_mosquitoes in_class ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "insects",
+    "arachnids"
+   ],
+   "q": 1
+  },
+  {
+   "find": "malaria : ?",
+   "choices": {
+    "anopheles_mosquitoes": "transmitted_by value anopheles_mosquitoes",
+    "not_insects": "transmitted_by some (not (in_class value insects))"
+   },
+   "given": [
+    "in_class(anopheles_mosquitoes, insects)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "malaria transmitted_by_class/has_leg_count ?",
+   "candidates": [
+    "six",
+    "eight"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "transmitted_by_class(malaria, insects)"
+ }
+}

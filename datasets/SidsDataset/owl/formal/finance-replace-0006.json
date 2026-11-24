@@ -1,0 +1,104 @@
+{
+ "id": "finance-replace-0006",
+ "notes": "Many-valued role (a company can sit in several indices): the old membership stays (old_value_stays); the index fixes the exchange (chain home_exchange into listed_on), then the exchange fixes country, currency and continent. The stored old answers are given up.",
+ "entities": {
+  "samsung_electronics": "Samsung Electronics",
+  "kospi": "the KOSPI",
+  "dax": "the DAX",
+  "korea_exchange": "The Korea Exchange",
+  "frankfurt_stock_exchange": "The Frankfurt Stock Exchange",
+  "london_stock_exchange": "The London Stock Exchange",
+  "south_korea": "South Korea",
+  "germany": "Germany",
+  "south_korean_won": "The South Korean won",
+  "euro": "The euro",
+  "asia": "Asia",
+  "europe": "Europe"
+ },
+ "original": [
+  "index_constituent_of(samsung_electronics, kospi)"
+ ],
+ "edit": [
+  "index_constituent_of(samsung_electronics, dax)"
+ ],
+ "background": {
+  "old_value_stays": "index_constituent_of(samsung_electronics, kospi)",
+  "bridge_q0": "home_exchange(dax, frankfurt_stock_exchange)",
+  "fact_q0": "listed_on(samsung_electronics, korea_exchange)",
+  "bridge_q1": "home_exchange(dax, frankfurt_stock_exchange)",
+  "bridge_q1_2": "located_in(frankfurt_stock_exchange, germany)",
+  "fact_q1": "listed_in(samsung_electronics, south_korea)",
+  "bridge_q2": "home_exchange(dax, frankfurt_stock_exchange)",
+  "bridge_q2_2": "trades_in(frankfurt_stock_exchange, euro)",
+  "fact_q2": "shares_traded_in(samsung_electronics, south_korean_won)",
+  "bridge_q3": "home_exchange(dax, frankfurt_stock_exchange)",
+  "bridge_q3_2": "located_in(frankfurt_stock_exchange, germany)",
+  "bridge_q3_3": "located_in(germany, europe)",
+  "fact_q3": "listed_in(samsung_electronics, asia)"
+ },
+ "firm": [
+  "old_value_stays",
+  "bridge_q0",
+  "bridge_q1",
+  "bridge_q1_2",
+  "bridge_q2",
+  "bridge_q2_2",
+  "bridge_q3",
+  "bridge_q3_2",
+  "bridge_q3_3"
+ ],
+ "gives_up": [
+  "fact_q0",
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
+ ],
+ "bridge_refs": {
+  "bridge_q0": "The DAX's home exchange is the Frankfurt Stock Exchange.",
+  "bridge_q1": "The DAX's home exchange is the Frankfurt Stock Exchange.",
+  "bridge_q1_2": "The Frankfurt Stock Exchange is in Germany.",
+  "bridge_q2": "The DAX's home exchange is the Frankfurt Stock Exchange.",
+  "bridge_q2_2": "Shares on the Frankfurt Stock Exchange trade in euros.",
+  "bridge_q3": "The DAX's home exchange is the Frankfurt Stock Exchange.",
+  "bridge_q3_2": "The Frankfurt Stock Exchange is in Germany.",
+  "bridge_q3_3": "Germany is in Europe."
+ },
+ "queries": [
+  {
+   "find": "samsung_electronics listed_on ?",
+   "candidates": [
+    "korea_exchange",
+    "frankfurt_stock_exchange",
+    "london_stock_exchange"
+   ],
+   "q": 0
+  },
+  {
+   "find": "samsung_electronics listed_in ?",
+   "candidates": [
+    "south_korea",
+    "germany"
+   ],
+   "q": 1
+  },
+  {
+   "find": "samsung_electronics shares_traded_in ?",
+   "candidates": [
+    "south_korean_won",
+    "euro"
+   ],
+   "q": 2
+  },
+  {
+   "find": "samsung_electronics listed_in ?",
+   "candidates": [
+    "asia",
+    "europe"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "index_constituent_of(samsung_electronics, kospi)"
+ }
+}
