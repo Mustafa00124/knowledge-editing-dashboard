@@ -10,8 +10,8 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "A city that is weir-sworn to a river is also weir-sworn to every body of water that river drains into, and 'weir-holds' is the inverse of 'is weir-sworn to'. Lahore is weir-sworn to the Indus.",
-    "axiom": "weir_sworn_to ∘ drains_into ⊑ weir_sworn_to; weir_holds ≡ weir_sworn_to⁻",
+    "statement": "A city that is weir-sworn to a river is also weir-sworn to every body of water that river drains into, and a city weir-sworn to a body of water lies on it. Lahore is weir-sworn to the Indus.",
+    "axiom": "weir_sworn_to ∘ drains_into ⊑ weir_sworn_to; weir_sworn_to ⊑ on_river",
     "subject": "weir_sworn_to",
     "states": [
       {
@@ -57,28 +57,28 @@
         ]
       },
       {
-        "prompt": "Which of these cities does the Arabian Sea weir-hold: Karachi, Lahore, Delhi, or none of them?",
+        "prompt": "Does Lahore lie on the Arabian Sea?",
         "original_answer": null,
-        "new_answer": "Lahore",
+        "new_answer": "yes",
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "subproperty",
         "edit_subtype": "chain",
-        "axiom": "weir_holds ≡ weir_sworn_to⁻",
+        "axiom": "weir_sworn_to ⊑ on_river",
         "hops": 3,
         "bridge": [
           "Lahore is weir-sworn to the Indus.",
           "The Indus drains into the Arabian Sea."
         ],
         "bridge_in_prompt": false,
-        "fact": "The Arabian Sea weir-holds Lahore.",
+        "fact": "Lahore lies on the Arabian Sea.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Lahore is weir-sworn to the Indus. (edit)",
           "The Indus drains into the Arabian Sea. (stored)",
-          "A city weir-sworn to a river is weir-sworn to what it drains into. (edit)",
-          "'Weir-holds' is the inverse of 'is weir-sworn to'. (edit)",
-          "So the Arabian Sea weir-holds Lahore."
+          "So Lahore is weir-sworn to the Arabian Sea (chain, edit).",
+          "A city weir-sworn to a body of water lies on it. (edit)",
+          "So Lahore lies on the Arabian Sea."
         ]
       }
     ],
@@ -122,40 +122,12 @@
         }
       ]
     },
-    "The Arabian Sea weir-holds Lahore.": {
+    "Lahore lies on the Arabian Sea.": {
       "claim": "derived",
-      "why": "The member or relation is made up, so nothing is written about it.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "weir-holds AND Lahore",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    },
-    "A city that is weir-sworn to a river is also weir-sworn to every body of water that river drains into, and 'weir-holds' is the inverse of 'is weir-sworn to'.": {
-      "claim": "fictional",
-      "why": "Made-up names: no text uses them, so the rule fills an empty slot (an insert, not a replace).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "weir-holds",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "weir-sworn",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
+      "why": "A made-up relation: nothing about it is written anywhere.",
+      "sources": []
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Dev split. Expansion paired with replace-d106 (chain slot): a made-up relation with a chain into the real drains_into and a made-up inverse name, one pair stated in the edit. Q1 chain, Q2 the inverse after the chain (as the revision's flows_through step). Expansion (3b): the made-up parts are stated in the edit itself; all questions derived; no functional question. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Dev split. Expansion paired with replace-d106 (chain slot): a made-up relation with a chain into the real drains_into and a made-up inverse name, one pair stated in the edit. Q1 chain, Q2 the inverse after the chain (as the revision's flows_through step). Expansion (3b): the made-up parts are stated in the edit itself; all questions derived; no functional question. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). 2026-11-23: the second question now goes through a link from the made-up relation to a real catalogued relation (a subproperty), not a made-up inverse name."
 }

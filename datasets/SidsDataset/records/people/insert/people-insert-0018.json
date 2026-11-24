@@ -9,8 +9,8 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "A person who is bloom-wed to someone is also bloom-wed to that someone's father, and 'bloom-holds' is the inverse of 'is bloom-wed to'. Ingrid Sallow is bloom-wed to George VI.",
-    "axiom": "bloom_wed_to ∘ has_father ⊑ bloom_wed_to; bloom_holds ≡ bloom_wed_to⁻",
+    "statement": "A person who is bloom-wed to someone is also bloom-wed to that someone's father, and a person bloom-wed to someone was that someone's student. Ingrid Sallow is bloom-wed to George VI.",
+    "axiom": "bloom_wed_to ∘ has_father ⊑ bloom_wed_to; bloom_wed_to ⊑ student_of",
     "subject": "bloom_wed_to",
     "states": [
       {
@@ -56,27 +56,28 @@
         ]
       },
       {
-        "prompt": "Does George V bloom-hold Ingrid Sallow?",
+        "prompt": "Was Ingrid Sallow a student of George V?",
         "original_answer": null,
         "new_answer": "yes",
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "subproperty",
         "edit_subtype": "chain",
-        "axiom": "bloom_holds ≡ bloom_wed_to⁻",
+        "axiom": "bloom_wed_to ⊑ student_of",
         "hops": 3,
         "bridge": [
           "Ingrid Sallow is bloom-wed to George VI.",
           "George VI's father was George V."
         ],
         "bridge_in_prompt": false,
-        "fact": "George V bloom-holds Ingrid Sallow.",
+        "fact": "Ingrid Sallow was a student of George V.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Ingrid Sallow is bloom-wed to George VI. (edit)",
           "George VI's father was George V. (stored)",
-          "'Bloom-holds' is the inverse of 'is bloom-wed to'. (edit)",
-          "So George V bloom-holds Ingrid Sallow."
+          "So she is bloom-wed to George V (chain, edit).",
+          "A person bloom-wed to someone was that someone's student. (edit)",
+          "So Ingrid Sallow was a student of George V."
         ]
       }
     ],
@@ -100,7 +101,13 @@
       "answer": "George V"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "Ingrid Sallow was a student of George V.": {
+      "claim": "derived",
+      "why": "A made-up relation: nothing about it is written anywhere.",
+      "sources": []
+    }
+  },
   "worlds": null,
-  "notes": "Expansion: a made-up relation with a chain into the real has_father and a made-up inverse name; one pair (a made-up person and a real king) stated in the edit. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion: a made-up relation with a chain into the real has_father and a made-up inverse name; one pair (a made-up person and a real king) stated in the edit. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-11-23: the second question now goes through a link from the made-up relation to a real catalogued relation (a subproperty into a many-valued relation that the made-up property cannot contradict), not a made-up inverse name."
 }

@@ -10,82 +10,82 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "A city that is fen-chartered to a country is also fen-chartered to every place that country is located in, and 'fen-charters' is the inverse of 'is fen-chartered to'. Lisbon is fen-chartered to Portugal.",
-    "axiom": "fen_chartered_to ∘ located_in ⊑ fen_chartered_to; fen_charters ≡ fen_chartered_to⁻",
+    "statement": "A city that is fen-chartered to another city is also fen-chartered to every town that city is twinned with, and cities fen-chartered to each other are twinned. Lisbon is fen-chartered to Paris.",
+    "axiom": "fen_chartered_to ∘ twinned_with ⊑ fen_chartered_to; fen_chartered_to ⊑ twinned_with",
     "subject": "fen_chartered_to",
     "states": [
       {
         "relation": "fen_chartered_to",
-        "sentence": "Lisbon is fen-chartered to Portugal."
+        "sentence": "Lisbon is fen-chartered to Paris."
       }
     ]
   },
   "queries": {
     "direct": {
-      "prompt": "If a city is fen-chartered to a country, is it also fen-chartered to every place that country is located in?",
+      "prompt": "If a city is fen-chartered to another city, is it also fen-chartered to every town that city is twinned with?",
       "original_answer": null,
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "Does being fen-chartered to a country carry over to the regions that country lies in?",
+      "prompt": "Does being fen-chartered to a city carry over to that city's twin towns?",
       "original_answer": null,
       "new_answer": "yes"
     },
     "derived": [
       {
-        "prompt": "Which of these is Lisbon fen-chartered to: Asia, Africa, Europe, or none of them?",
+        "prompt": "Which of these is Lisbon fen-chartered to: Madrid, Rome, Berlin, or none of them?",
         "original_answer": null,
-        "new_answer": "Europe",
+        "new_answer": "Rome",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
-        "axiom": "fen_chartered_to ∘ located_in ⊑ fen_chartered_to",
+        "axiom": "fen_chartered_to ∘ twinned_with ⊑ fen_chartered_to",
         "hops": 3,
         "bridge": [
-          "Lisbon is fen-chartered to Portugal.",
-          "Portugal is located in Europe."
+          "Lisbon is fen-chartered to Paris.",
+          "Paris is twinned with Rome."
         ],
         "bridge_in_prompt": false,
-        "fact": "Lisbon is fen-chartered to Europe.",
+        "fact": "Lisbon is fen-chartered to Rome.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Lisbon is fen-chartered to Portugal. (edit)",
-          "Portugal is located in Europe. (stored)",
-          "A city fen-chartered to a country is fen-chartered to every place it is in. (edit)",
-          "So Lisbon is fen-chartered to Europe."
+          "Lisbon is fen-chartered to Paris. (edit)",
+          "Paris is twinned with Rome. (stored)",
+          "Fen-chartered carries over to twin towns. (edit)",
+          "So Lisbon is fen-chartered to Rome."
         ]
       },
       {
-        "prompt": "Which of these cities does Europe fen-charter: Madrid, Lisbon, Rome, or none of them?",
+        "prompt": "Is Lisbon twinned with Rome?",
         "original_answer": null,
-        "new_answer": "Lisbon",
+        "new_answer": "yes",
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "subproperty",
         "edit_subtype": "chain",
-        "axiom": "fen_charters ≡ fen_chartered_to⁻",
+        "axiom": "fen_chartered_to ⊑ twinned_with",
         "hops": 3,
         "bridge": [
-          "Lisbon is fen-chartered to Portugal.",
-          "Portugal is located in Europe."
+          "Lisbon is fen-chartered to Paris.",
+          "Paris is twinned with Rome."
         ],
         "bridge_in_prompt": false,
-        "fact": "Europe fen-charters Lisbon.",
+        "fact": "Lisbon is twinned with Rome.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Lisbon is fen-chartered to Portugal. (edit)",
-          "Portugal is located in Europe. (stored)",
-          "A city fen-chartered to a country is fen-chartered to every place it is in. (edit)",
-          "'Fen-charters' is the inverse of 'is fen-chartered to'. (edit)",
-          "So Europe fen-charters Lisbon."
+          "Lisbon is fen-chartered to Paris. (edit)",
+          "Paris is twinned with Rome. (stored)",
+          "So Lisbon is fen-chartered to Rome (chain, edit).",
+          "Cities fen-chartered to each other are twinned. (edit)",
+          "So Lisbon is twinned with Rome."
         ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "Is Lisbon the capital of Portugal?",
-        "reference": "yes"
+        "prompt": "What is the capital of Portugal?",
+        "reference": "Lisbon"
       }
     ],
     "unrelated_far": [
@@ -97,65 +97,23 @@
   },
   "checks": [
     {
-      "fact": "Portugal is located in Europe.",
-      "prompt": "On which continent is Portugal?",
-      "answer": "Europe"
+      "fact": "Paris is twinned with Rome.",
+      "prompt": "Which city is Paris famously twinned with, exclusively?",
+      "answer": "Rome"
     }
   ],
   "evidence": {
-    "Lisbon is fen-chartered to Europe.": {
+    "Lisbon is fen-chartered to Rome.": {
       "claim": "derived",
-      "why": "\"fen-chartered\" is a made-up relation, so no sentence using it about these places is written anywhere. Counts: \"fen-chartered AND Lisbon\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "fen-chartered AND Lisbon",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22fen-chartered%22",
-          "quote": null,
-          "note": "search for \"fen-chartered\" on 2026-11-21: 0 hits, no article states it"
-        }
-      ]
+      "why": "A made-up relation: nothing about it is written anywhere.",
+      "sources": []
     },
-    "Europe fen-charters Lisbon.": {
+    "Lisbon is twinned with Rome.": {
       "claim": "derived",
-      "why": "The member or relation is made up, so nothing is written about it.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "fen-charters AND Lisbon",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    },
-    "A city that is fen-chartered to a country is also fen-chartered to every place that country is located in, and 'fen-charters' is the inverse of 'is fen-chartered to'.": {
-      "claim": "fictional",
-      "why": "Made-up names: no text uses them, so the rule fills an empty slot (an insert, not a replace).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "fen-charters",
-          "count": 1,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "fen-chartered",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
+      "why": "Follows only from the made-up relation.",
+      "sources": []
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Expansion paired with replace-0018 (chain slot): a made-up relation with a chain into the real located_in and a made-up inverse name, one pair stated in the edit. Q1 chain, Q2 the inverse after the chain (as the revision's has_capital step). Expansion (3b): the made-up parts are stated in the edit itself; all questions derived; no functional question. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
+  "notes": "Expansion paired with replace-0018 (chain slot): a made-up relation with a chain into the real twinned_with and a link to it (fen-chartered cities are twinned), one pair stated in the edit (rebuilt 2026-11-23: the earlier link to capital_of clashed with Func(capital_of), and an expansion must not contradict the catalogue). Q1 chain, Q2 subproperty into the real relation. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c)."
 }
