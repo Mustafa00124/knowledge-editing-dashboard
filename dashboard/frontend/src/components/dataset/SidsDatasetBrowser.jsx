@@ -34,8 +34,11 @@ const AUDIT_AS_DOT = { green: { status: 'pass' }, red: { status: 'none' }, yello
 
 function OriginalDot({ statuses, models, onOpen }) {
   if (!models?.length) return null
+  // The quarters are the four main models; with every model loaded, the share
+  // of all audited models that gave the original answer follows the name.
   const byModel = Object.fromEntries(models.map((m) => [m, AUDIT_AS_DOT[statuses?.[m]]]))
   const asked = models.filter((m) => statuses?.[m] && statuses[m] !== 'na')
+  const green = asked.filter((m) => statuses[m] === 'green').length
   const title = 'Before editing: ' + models.map((m) => {
     const st = statuses?.[m] || 'na'
     return `${modelLabel(m)} ${st === 'na' ? 'not asked' : STATUS_TEXT[st] || st}`
@@ -46,6 +49,10 @@ function OriginalDot({ statuses, models, onOpen }) {
       onClick={(ev) => { ev.stopPropagation(); onOpen(asked[0]) }}>
       <QuarterDot byModel={byModel} models={models} />
       <span className="sids-method-name">Original</span>
+      {models.length > 4 && asked.length > 0 && (
+        <span className={`sids-orig-share${green / asked.length >= 0.75 ? ' is-green' : green / asked.length < 0.5 ? ' is-red' : ''}`}
+          title={`${green} of ${asked.length} audited models gave the original answer`}>{green}/{asked.length}</span>
+      )}
     </button>
   )
 }
@@ -189,6 +196,13 @@ export default function SidsDatasetBrowser() {
               className={`sids-rv-seg-btn${split === key ? ' active' : ''}`} onClick={() => setSplit(key)}>
               {label}{records ? ` · ${splitCount(key)}` : ''}
             </button>
+          ))}
+        </span>
+        <span className="sids-rv-seg sids-split-seg" role="radiogroup" aria-label="Audit models">
+          {[[false, 'Main 4', 'Audit dots: the four main instruct models'],
+            [true, 'All models', 'Audit dots: the four main models as quarters, and how many of every audited model (base, instruct, thinking) gave the original answer']].map(([v, label, title]) => (
+            <button key={label} type="button" role="radio" aria-checked={allModels === v} title={title}
+              className={`sids-rv-seg-btn${allModels === v ? ' active' : ''}`} onClick={() => setAllModels(v)}>{label}</button>
           ))}
         </span>
         {!methodData && !methodError && <span className="sids-method-legend">Loading method results…</span>}

@@ -100,12 +100,29 @@ function Part({ p }) {
   )
 }
 
-export default function AuditDetailModal({ record, model: firstModel, models, statuses, queryKey, queryLabel, labelOf, onClose }) {
-  // One tab per model; the dot's quarters are the same models in the same order.
+// Status counts over a family's audited variants, for its tab.
+function familyTally(fam, statuses) {
+  const t = { green: 0, red: 0, yellow: 0 }
+  for (const v of fam.variants) { const s = statuses?.[v.model]; if (s && t[s] != null) t[s] += 1 }
+  return t
+}
+const sizeLabel = (b) => (b == null ? '' : `${b >= 10 ? Math.round(b) : b}B`)
+
+export default function AuditDetailModal({ record, model: firstModel, models, statuses: firstStatuses, queryKey, queryLabel, labelOf, onClose }) {
+  // Family tabs (one per model family) and variant subtabs (base, instruct,
+  // thinking); every audited model is reachable, not only the dot's quarters.
   const [model, setModel] = useState(firstModel)
-  const modelLabel = labelOf ? labelOf(model) : model
+  const [layout, setLayout] = useState(null)
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
+  useEffect(() => {
+    api.sidsDatasetAuditStatusRecord(record).then(setLayout).catch(() => setLayout(null))
+  }, [record])
+  const statuses = layout
+    ? (queryKey === 'fact' ? layout.fact : layout.queries?.[queryKey]) || {}
+    : firstStatuses
+  const fams = (layout?.families || []).filter((f) => f.variants.some((v) => v.audited))
+  const fam = fams.find((f) => f.variants.some((v) => v.model === model))
   useEffect(() => {
     const onKey = (ev) => { if (ev.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)
@@ -133,7 +150,41 @@ export default function AuditDetailModal({ record, model: firstModel, models, st
           <button type="button" className="btn-plain" onClick={onClose} aria-label="Close">✕</button>
         </div>
         <div className="modal-body">
-          {models?.length > 1 && (
+          {fams.length > 0 ? (
+            <div className="sids-ad-tabs">
+              <div className="sids-rv-seg sids-ad-families" role="tablist" aria-label="Model family">
+                {fams.map((f) => {
+                  const t = familyTally(f, statuses)
+                  const pick = f.variants.find((v) => v.audited && v.main) || f.variants.find((v) => v.audited)
+                  const on = f === fam
+                  return (
+                    <button key={f.family} type="button" role="tab" aria-selected={on}
+                      className={`sids-rv-seg-btn sids-ad-tab${on ? ' active' : ''}`} onClick={() => pick && setModel(pick.model)}
+                      title={`${f.label}: ${t.green} green, ${t.red} red${t.yellow ? `, ${t.yellow} not audited` : ''}`}>
+                      {f.label}
+                      <span className="sids-ad-tally">
+                        {t.green > 0 && <span className="is-green">{t.green}</span>}
+                        {t.red > 0 && <span className="is-red">{t.red}</span>}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+              {fam && (
+                <div className="sids-rv-seg sids-ad-variants" role="tablist" aria-label="Variant">
+                  {fam.variants.filter((v) => v.audited).map((v) => (
+                    <button key={v.model} type="button" role="tab" aria-selected={v.model === model}
+                      title={`${v.model} (${sizeLabel(v.params_b)}): ${STATUS_LABEL[statuses?.[v.model] || 'na']}`}
+                      className={`sids-rv-seg-btn sids-ad-tab is-${statuses?.[v.model] || 'na'}${v.model === model ? ' active' : ''}`}
+                      onClick={() => setModel(v.model)}>
+                      <Dot status={statuses?.[v.model] || 'na'} /> {v.tab}{v.main ? ' (main)' : ''}
+                    </button>
+                  ))}
+                  <span className="sids-ad-dim">{sizeLabel(fam.params_b)} parameters</span>
+                </div>
+              )}
+            </div>
+          ) : models?.length > 1 && (
             <div className="sids-rv-seg" role="tablist" aria-label="Model">
               {models.map((m) => (
                 <button key={m} type="button" role="tab" aria-selected={m === model}

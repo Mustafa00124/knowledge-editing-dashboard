@@ -19,11 +19,38 @@ import results_reader
 EXPERIMENT = "model_audit"
 AUDIT_QUERIES = config.EXPERIMENTS_DIR / "model_audit" / "audit_queries.py"
 SIDS_RECORDS = config.DATASETS_DIR / "SidsDataset" / "records"
-# The status columns open on the four main instruct models (CRITERIA's
-# AUDIT_MODELS), then the others in family order, then anything else.
+# Every auditable model with its family, variant and size: the audit's own
+# registry (experiments/model_audit/models.json). The status columns open on
+# the four main instruct models (CRITERIA's AUDIT_MODELS), then the others in
+# registry (family) order, then anything else.
+REGISTRY_FILE = config.EXPERIMENTS_DIR / "model_audit" / "models.json"
+
+
+def registry():
+    try:
+        return json.loads(REGISTRY_FILE.read_text())["models"]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
 MAIN_MODELS = ["qwen3-4b-instruct-2507", "olmo-3-7b-instruct", "llama-3.1-8b-instruct", "mistral-7b-instruct-v0.1"]
-OTHER_ORDER = ["qwen3-4b-base", "olmo-3-7b-base", "llama-3.1-8b", "mistral-7b-v0.1", "smollm3-3b-base", "smollm3-3b",
-               "map-neo-7b", "map-neo-7b-instruct"]
+OTHER_ORDER = [m["key"] for m in registry() if m["key"] not in MAIN_MODELS]
+# Saved copies of earlier runs (a run tagged after its model, e.g. <model>_history_v1)
+# live in runs/_archive/: listed on the Model audit page, never read as a model's live run.
+ARCHIVE = "_archive"
+
+
+def families(audited=()):
+    """The registry grouped for the dashboard: one entry per family (tab) with
+    its variants (subtabs) in registry order; `audited` marks models with a run."""
+    out = {}
+    for m in registry():
+        f = out.setdefault(m["family"], {"family": m["family"], "label": m.get("family_label", m["family"]),
+                                         "params_b": m.get("params_b"), "variants": []})
+        f["variants"].append({"model": m["key"], "variant": m.get("variant"), "tab": m.get("tab", m["key"]),
+                              "params_b": m.get("params_b"), "thinking": m.get("thinking"), "main": bool(m.get("main")),
+                              "audited": m["key"] in audited})
+    return list(out.values())
 GREEN, RED, YELLOW, NOT_ASKED = "green", "red", "yellow", "na"
 
 
@@ -35,7 +62,9 @@ def _runs_dir():
 def runs():
     runs_dir = _runs_dir()
     out = []
-    for path in sorted(runs_dir.glob("*/summary.json")) if runs_dir and runs_dir.is_dir() else []:
+    paths = sorted(runs_dir.glob("*/summary.json")) + sorted(runs_dir.glob(f"{ARCHIVE}/*/summary.json")) \
+        if runs_dir and runs_dir.is_dir() else []
+    for path in paths:
         try:
             summary = json.loads(path.read_text())
         except (OSError, ValueError):
@@ -45,6 +74,7 @@ def runs():
         if tally and "composition_gap" in tally:  # before the four levels: one bridge hint
             tally["retrieval_gap"] = tally.get("retrieval_gap", 0) + tally.pop("composition_gap")
         summary["run"] = path.parent.name
+        summary["archived"] = path.parent.parent.name == ARCHIVE
         summary["finished_at"] = path.stat().st_mtime
         out.append(summary)
     return out
@@ -53,7 +83,9 @@ def runs():
 def run(name):
     runs_dir = _runs_dir()
     folder = runs_dir / name if runs_dir else None
-    if not folder or folder.parent != runs_dir or not (folder / "summary.json").exists():
+    if folder and not (folder / "summary.json").exists():
+        folder = runs_dir / ARCHIVE / name
+    if not folder or folder.parent not in (runs_dir, runs_dir / ARCHIVE) or not (folder / "summary.json").exists():
         raise KeyError(name)
     summary = json.loads((folder / "summary.json").read_text())
     responses = [json.loads(line) for line in (folder / "responses.jsonl").read_text().splitlines() if line.strip()]
@@ -311,6 +343,7 @@ def audit_status():
             out[rid] = {"fact": fact, "queries": queries}
         result = {
             "models": models,
+            "families": families(set(models)),
             "main_models": [m for m in MAIN_MODELS],
             "runs": {m: newest[m][1].name for m in models},
             "audited_at": {m: datetime.fromtimestamp(newest[m][0], timezone.utc).isoformat(timespec="seconds")
@@ -319,6 +352,16 @@ def audit_status():
         }
         _cache["status"] = (sig, result)
         return result
+
+
+def record_status_all(rid):
+    """One record's statuses for every audited model, with the family layout:
+    what the audit detail modal needs for its family tabs and variant subtabs."""
+    data = audit_status()
+    rec = data["records"].get(rid)
+    if rec is None:
+        raise KeyError(rid)
+    return {"models": data["models"], "families": data["families"], "audited_at": data["audited_at"], **rec}
 
 
 def restrict(data, keep):

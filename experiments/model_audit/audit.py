@@ -78,22 +78,17 @@ import audit_queries as AQ  # noqa: E402  (which queries are asked, their keys a
 import validate as SID  # noqa: E402  (facts_to_check, relation_property)
 import sids_requests as SR  # noqa: E402  (render_prompt: the runner's prompts, shared)
 
-MODEL_PATHS = {
-    "qwen3-4b-base": f"{PROJECT_ROOT}/models/Qwen3-4B-Base",
-    "qwen3-4b-instruct-2507": f"{PROJECT_ROOT}/models/Qwen3-4B-Instruct-2507",
-    "olmo-3-7b-base": f"{PROJECT_ROOT}/models/Olmo-3-7B-Base",
-    "olmo-3-7b-instruct": f"{PROJECT_ROOT}/models/Olmo-3-7B-Instruct",
-    "llama-3.1-8b": f"{PROJECT_ROOT}/models/Llama-3.1-8B",
-    "llama-3.1-8b-instruct": f"{PROJECT_ROOT}/models/Llama-3.1-8B-Instruct",
-    "mistral-7b-v0.1": f"{PROJECT_ROOT}/models/Mistral-7B-v0.1",
-    "mistral-7b-instruct-v0.1": f"{PROJECT_ROOT}/models/Mistral-7B-Instruct-v0.1",
-    "smollm3-3b-base": f"{PROJECT_ROOT}/models/SmolLM3-3B-Base",
-    "smollm3-3b": f"{PROJECT_ROOT}/models/SmolLM3-3B",
-    "map-neo-7b": f"{PROJECT_ROOT}/models/MAP-Neo-7B",
-    "map-neo-7b-instruct": f"{PROJECT_ROOT}/models/MAP-Neo-7B-Instruct",
-}
-CHAT_MODELS = {"qwen3-4b-instruct-2507", "olmo-3-7b-instruct", "llama-3.1-8b-instruct", "mistral-7b-instruct-v0.1",
-               "smollm3-3b", "map-neo-7b-instruct"}
+# Every model the audit can ask, with its family, variant and size, is in
+# models.json (the dashboard reads the same file to group the results).
+REGISTRY = {m["key"]: m for m in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "models.json")))["models"]}
+MODEL_PATHS = {k: f"{PROJECT_ROOT}/models/{m['path']}" for k, m in REGISTRY.items()}
+CHAT_MODELS = {k for k, m in REGISTRY.items() if m.get("chat")}
+# Thinking models reason before answering: they get THINK_BUDGET new tokens to
+# reason in; a model still reasoning then has its reasoning closed for it and
+# writes the short answer in ANSWER_TOKENS more (budget forcing).
+THINKING_MODELS = {k: m for k, m in REGISTRY.items() if m.get("thinking")}
+THINK_BUDGET = 1024
+ANSWER_TOKENS = 48
 JUDGE_PATH = f"{PROJECT_ROOT}/models/{J.JUDGE_MODEL}"
 DEFAULT_RECORDS = f"{PROJECT_ROOT}/datasets/SidsDataset/records"
 DEFAULT_OUT_ROOT = f"{PROJECT_ROOT}/results/model_audit"
@@ -371,8 +366,105 @@ def clean(text, chat):
     return text.split("\n\n", 1)[0].strip()
 
 
+# GPT-OSS ships without a chat template: its harmony format, written out.
+HARMONY_SYSTEM = ("<|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.\n"
+                  "Knowledge cutoff: 2024-06\n\nReasoning: low\n\n# Valid channels: analysis, commentary, final. "
+                  "Channel must be included for every message.<|end|>")
+HARMONY_FINAL = "<|channel|>final<|message|>"
+
+
+def thinking_prompt(tok, question, spec, instruction=CHAT_INSTRUCTION, shots=CHAT_SHOTS):
+    """A thinking model's prompt: the same instruction and worked examples as
+    the chat prompt, with reasoning switched on (hybrid templates) or the
+    harmony format (gpt-oss). The examples' answers are final answers only."""
+    messages = chat_messages(question, instruction, shots)
+    if spec.get("thinking") == "harmony":
+        text = HARMONY_SYSTEM
+        for m in messages:
+            if m["role"] == "user":
+                text += f"<|start|>user<|message|>{m['content']}<|end|>"
+            else:
+                text += f"<|start|>assistant{HARMONY_FINAL}{m['content']}<|end|>"
+        return text + "<|start|>assistant"
+    kw = {"enable_thinking": True} if spec.get("enable_thinking") else {}
+    text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, **kw)
+    bos = getattr(tok, "bos_token", None)
+    if bos and text.startswith(bos) and SR._adds_bos(tok):
+        text = text[len(bos):]
+    return text
+
+
+def split_thinking(text, spec):
+    """(reasoning, answer or None): None while the model is still reasoning."""
+    if spec.get("thinking") == "harmony":
+        if HARMONY_FINAL in text:
+            head, tail = text.split(HARMONY_FINAL, 1)
+            return head, tail
+        return text, None
+    if "</think>" in text:
+        head, tail = text.split("</think>", 1)
+        return head.replace("<think>", ""), tail
+    return text.replace("<think>", ""), None
+
+
+def strip_specials(text, tok):
+    for t in set(tok.all_special_tokens) | {"<|end|>", "<|return|>", "<|im_end|>", "<|endoftext|>"}:
+        if t:
+            text = text.replace(t, "")
+    return text
+
+
+def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruction, shots, budget):
+    """Answers and reasoning of a thinking model (budget forcing: a model
+    still reasoning after `budget` tokens has its reasoning closed and writes
+    the answer in ANSWER_TOKENS more)."""
+    import torch
+    spec = THINKING_MODELS[model_key]
+    texts = [thinking_prompt(tok, p, spec, instruction, shots) for p in prompts]
+    close = "<|end|><|start|>assistant" + HARMONY_FINAL if spec.get("thinking") == "harmony" else "\n</think>\n\n"
+
+    def run(batch_texts, max_new):
+        enc = tok(batch_texts, return_tensors="pt", padding=True, add_special_tokens=spec.get("thinking") != "harmony").to("cuda")
+        with torch.no_grad():
+            gen = lm.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id)
+        tail = gen[:, enc["input_ids"].shape[1]:]
+        return [strip_specials(t, tok) if spec.get("thinking") != "harmony" else t
+                for t in tok.batch_decode(tail, skip_special_tokens=False)], int((tail != tok.pad_token_id).sum())
+
+    order = sorted(range(len(texts)), key=lambda i: -len(texts[i]))
+    raw, new_tokens = [None] * len(texts), 0
+    for start in range(0, len(order), batch_size):
+        idx = order[start:start + batch_size]
+        outs, n = run([texts[i] for i in idx], budget)
+        new_tokens += n
+        for i, o in zip(idx, outs):
+            raw[i] = o
+    answers, reasoning, forced = [None] * len(texts), [None] * len(texts), []
+    for i, o in enumerate(raw):
+        head, tail = split_thinking(o, spec)
+        reasoning[i] = strip_specials(head.replace("<|channel|>analysis<|message|>", "").replace("<|start|>assistant", ""), tok).strip()
+        if tail is None:
+            forced.append(i)
+        else:
+            answers[i] = tail
+    for start in range(0, len(forced), batch_size):
+        idx = forced[start:start + batch_size]
+        outs, n = run([texts[i] + raw[i] + close for i in idx], ANSWER_TOKENS)
+        new_tokens += n
+        for i, o in zip(idx, outs):
+            answers[i] = o
+    for i, a in enumerate(answers):
+        a = strip_specials(a or "", tok)
+        answers[i] = a.strip().split("\n\n", 1)[0].strip()
+    timings["generated_tokens"] = new_tokens
+    timings["think_budget"] = budget
+    timings["think_forced"] = len(forced)
+    return answers, [{"reasoning": r, "forced": i in set(forced)} for i, r in enumerate(reasoning)]
+
+
 def generate_all(model_key, prompts, batch_size, max_new_tokens, timings, instruction=CHAT_INSTRUCTION,
-                 shots=CHAT_SHOTS):
+                 shots=CHAT_SHOTS, think_budget=THINK_BUDGET):
+    """Answers, and for a thinking model also its reasoning per prompt (else None)."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     chat = model_key in CHAT_MODELS
@@ -384,6 +476,14 @@ def generate_all(model_key, prompts, batch_size, max_new_tokens, timings, instru
     torch.cuda.synchronize()
     timings["model_load_s"] = round(time.time() - began, 1)
     began = time.time()
+    if model_key in THINKING_MODELS:
+        out, thoughts = generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruction, shots, think_budget)
+        torch.cuda.synchronize()
+        timings["generate_s"] = round(time.time() - began, 1)
+        del lm
+        gc.collect()
+        torch.cuda.empty_cache()
+        return out, thoughts
     texts = [prompt_text(tok, p, chat, instruction, shots) for p in prompts]
     # Longest prompts first so each batch pads little.
     order = sorted(range(len(texts)), key=lambda i: -len(texts[i]))
@@ -409,7 +509,7 @@ def generate_all(model_key, prompts, batch_size, max_new_tokens, timings, instru
     gc.collect()
     torch.cuda.empty_cache()
     timings["unload_s"] = round(time.time() - began, 1)
-    return out
+    return out, None
 
 
 FORMAT_QUERIES = ("direct", "paraphrase")
@@ -504,6 +604,8 @@ def main():
     p.add_argument("--chat_shots", type=int, default=CHAT_SHOTS, choices=range(len(SHOTS) + 1),
                    help=f"chat models: worked examples ({', '.join(a for _, a in SHOTS)}) given as earlier "
                         "user/assistant turns")
+    p.add_argument("--think_budget", type=int, default=THINK_BUDGET,
+                   help="thinking models: new tokens to reason in before the reasoning is closed for them")
     p.add_argument("--run_name", required=True)
     p.add_argument("--out_root", default=DEFAULT_OUT_ROOT)
     launch_guard.add_argument(p)
@@ -539,10 +641,18 @@ def main():
           f"{len(checks)} checks, {len(context)} in-context questions", flush=True)
 
     instruction = resolve_instruction(args.instruction)
-    responses = generate_all(args.model, [r["prompt"] for r in rows], args.batch_size, args.max_new_tokens, timings,
-                             instruction, args.chat_shots)
+    responses, thoughts = generate_all(args.model, [r["prompt"] for r in rows], args.batch_size, args.max_new_tokens,
+                                       timings, instruction, args.chat_shots, args.think_budget)
     for r, resp in zip(rows, responses):
         r["response"] = resp
+    if thoughts:
+        # The reasoning itself goes to reasoning.jsonl.gz (one line per row, same order); rows keep its length.
+        import gzip
+        with gzip.open(os.path.join(out_dir, "reasoning.jsonl.gz"), "wt") as f:
+            for r, t in zip(rows, thoughts):
+                r["reasoning_chars"], r["think_forced"] = len(t["reasoning"]), t["forced"]
+                f.write(json.dumps({"record_id": r.get("record_id"), "query_key": r.get("query_key"),
+                                    "query_type": r.get("query_type"), **t}, ensure_ascii=False) + "\n")
     print(f"generated: {timings}", flush=True)
 
     began = time.time()
@@ -565,7 +675,9 @@ def main():
     with open(os.path.join(out_dir, "responses.jsonl"), "w") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    summary = {"model": args.model, "topics": sorted(topics), "chat": args.model in CHAT_MODELS,
+    info = REGISTRY.get(args.model, {})
+    summary = {"model": args.model, "family": info.get("family"), "variant": info.get("variant"), "params_b": info.get("params_b"),
+               "thinking": info.get("thinking"), "topics": sorted(topics), "chat": args.model in CHAT_MODELS,
                "instruction": instruction if args.model in CHAT_MODELS else None,
                "chat_shots": args.chat_shots if args.model in CHAT_MODELS else 0,
                # the worked examples the model saw, so a later change to them shows

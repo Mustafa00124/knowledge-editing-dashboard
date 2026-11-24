@@ -174,6 +174,7 @@ export const api = {
   // (green, red, yellow); models: 'main' (the four main instruct) or 'all'.
   sidsDatasetAuditStatus: (models = 'main') => req(`/sids-dataset/audit-status?models=${encodeURIComponent(models)}`),
   // One audit dot explained: a model's rows for one record, with the knowledge parts behind each query.
+  sidsDatasetAuditStatusRecord: (record) => req(`/sids-dataset/audit-status/record/${encodeURIComponent(record)}`),
   sidsDatasetAuditDetail: (record, model) =>
     req(`/sids-dataset/audit-detail?record=${encodeURIComponent(record)}&model=${encodeURIComponent(model)}`),
   sidsDatasetFormalStatus: () => req('/sids-dataset/formal-status'),

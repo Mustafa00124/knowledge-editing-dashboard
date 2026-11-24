@@ -1201,6 +1201,16 @@ def get_model_audit():
     return {"runs": model_audit_reader.runs()}
 
 
+@app.get("/api/sids-dataset/audit-status/record/{record}")
+def get_sids_dataset_audit_status_record(record: str):
+    """One record's audit statuses for every audited model, grouped by family
+    (tabs) and variant (subtabs) for the audit detail modal."""
+    try:
+        return model_audit_reader.record_status_all(record)
+    except KeyError:
+        raise HTTPException(404, f"no record {record}")
+
+
 @app.get("/api/model-audit/runs/{run}")
 def get_model_audit_run(run: str):
     """One model audit run: its summary and every query's response and label."""
