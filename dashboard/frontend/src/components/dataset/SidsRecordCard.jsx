@@ -155,7 +155,7 @@ function JustificationBlock({ just }) {
     <div className="sids-justification">
       <h3>Which reasoning the answer uses</h3>
       <p>
-        <span className="sids-query-type">{just.label}</span>{' '}
+        <span className={`sids-query-type sids-q-${['inheritance', 'existential', 'universal'].includes(just.label) ? 'concept' : ['joint', 'conditional', 'forward'].includes(just.label) ? 'premise' : 'relational'}`}>{just.label}</span>{' '}
         <span className={`sids-formal-mark is-${v === 'confirmed' ? 'pass' : v === 'mixed' || v === 'other_shape' ? 'fail' : 'not_checked'}`}>
           {v === 'confirmed' ? '✓ ' : v === 'mixed' || v === 'other_shape' ? '! ' : ''}{(v || '').replace('_', ' ')}
         </span>{' '}
@@ -252,12 +252,17 @@ export function recordLabel(id) {
 // Shown label for a stored key ("very_likely" -> "Very likely").
 const labelOf = (list, key) => list.find((x) => x.key === key)?.label ?? String(key).replace(/_/g, ' ')
 // Query type -> the metric it feeds, which picks the pill colour.
-const METRIC_OF = {
-  ...Object.fromEntries(QUERY_TYPES.map((q) => [q.key, q.metric.replace(/[^a-z]/g, '')])),
-  related: 'generalization',
-  contextual: 'reliability',  // scored like direct
-  functional: 'reliability',  // the edit's own fact, old answer
+// Pill colour per question type (index.css, .sids-q-*), grouped by what the
+// type measures: edit (blues), invariance (cyan, teal, green), logical
+// entailment (purple; reasoning by family: concept amber, relational orange,
+// premise rose), locality (greys). Fixed here, not derived from metric names.
+const PILL_CLASS = {
+  direct: 'direct', functional: 'functional', contextual: 'contextual', paraphrase: 'paraphrase',
+  cross_lingual: 'crosslingual', propositional: 'propositional', related: 'relational',
+  unrelated_near: 'near', unrelated_far: 'far',
 }
+const REASONING_CLASS = { conceptual: 'concept', relational: 'relational', premise: 'premise' }
+const pillClass = (r) => `sids-q-${r.key === 'derived' ? (REASONING_CLASS[r.inference] || 'relational') : (PILL_CLASS[r.key] || 'other')}`
 
 // One property under the statement: a small caption over its value, tinted
 // by kind (change, relation, derivability, ...).
@@ -553,14 +558,14 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                   ),
                   r.placeholder ? (
                   <tr key={i} className="sids-query-placeholder">
-                    <td><span className={`sids-query-type sids-metric-${METRIC_OF[r.key]}`}
+                    <td><span className={`sids-query-type ${pillClass(r)}`}
                       title="Planned question type (REFINEMENTS.md section 6): not written for this record yet">{queryLabel(r.key, r)}</span></td>
                     <td colSpan={3}><em>not written yet</em></td>
                   </tr>
                 ) : (
                 <tr key={i}>
                     <td>
-                      <span className={`sids-query-type sids-metric-${METRIC_OF[r.key]}`}
+                      <span className={`sids-query-type ${pillClass(r)}`}
                         title={r.key === 'propositional' ? 'Truth-functional: checked by truth table (validate.py)' : undefined}>
                         {queryLabel(r.key, r)}
                       </span>
