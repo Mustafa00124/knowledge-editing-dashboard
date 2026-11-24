@@ -1,0 +1,104 @@
+{
+  "id": "history-replace-0017",
+  "edit_operation": "replace",
+  "topic": "history",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "happened_before",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Happened before' is symmetric: if one event happened before another, the second also happened before the first.",
+    "axiom": "Sym(happened_before)",
+    "subject": "happened_before",
+    "object": "Sym(happened_before)",
+    "old_object": "Asym(happened_before)",
+    "original": "'Happened before' is asymmetric."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the relation 'happened before' symmetric?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'happened before' one-way: if one event happened before another, did the second never happen before the first?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one event happened before another, did the second also happen before the first?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Did the Black Death happen before the sealing of Magna Carta?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "happened_before ≡ happened_before⁻",
+        "hops": 1,
+        "bridge": [
+          "The sealing of Magna Carta happened before the Black Death."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Black Death did not happen before Magna Carta.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The sealing of Magna Carta happened before the Black Death. (stored)",
+          "'Happened before' is symmetric. (edit)",
+          "So the Black Death happened before Magna Carta."
+        ]
+      },
+      {
+        "prompt": "Did the sealing of Magna Carta happen after the Black Death?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "happened_after ≡ happened_before⁻",
+        "hops": 2,
+        "bridge": [
+          "The sealing of Magna Carta happened before the Black Death."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Magna Carta did not happen after the Black Death.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The sealing of Magna Carta happened before the Black Death. (stored)",
+          "'Happened after' is the inverse of 'happened before' (catalogue)",
+          "'Happened before' is symmetric. (edit)",
+          "So Magna Carta happened after the Black Death."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which century did the Black Death strike Europe?",
+        "reference": "The fourteenth century"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many days are in a leap year?",
+        "reference": "366"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "The sealing of Magna Carta happened before the Black Death.",
+      "prompt": "Which came first: the sealing of Magna Carta or the Black Death?",
+      "answer": "The sealing of Magna Carta"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox symmetry edit on one pair of events, asked yes/no: Q1 symmetry, Q2 the catalogued inverse happened_after (a different axiom). Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

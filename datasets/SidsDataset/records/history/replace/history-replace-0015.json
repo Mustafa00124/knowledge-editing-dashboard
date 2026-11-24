@@ -1,0 +1,104 @@
+{
+  "id": "history-replace-0015",
+  "edit_operation": "replace",
+  "topic": "history",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "assassinated",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Assassinated' is symmetric: if one person assassinated another, the second also assassinated the first.",
+    "axiom": "Sym(assassinated)",
+    "subject": "assassinated",
+    "object": "Sym(assassinated)",
+    "old_object": "Asym(assassinated)",
+    "original": "'Assassinated' is asymmetric."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the relation 'assassinated' symmetric?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'assassinated' one-way: if one person assassinated another, did the second never assassinate the first?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one person assassinated another, did the second also assassinate the first?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Did Abraham Lincoln assassinate John Wilkes Booth?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "assassinated ≡ assassinated⁻",
+        "hops": 1,
+        "bridge": [
+          "John Wilkes Booth assassinated Abraham Lincoln."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Lincoln did not assassinate Booth.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "John Wilkes Booth assassinated Abraham Lincoln. (stored)",
+          "'Assassinated' is symmetric. (edit)",
+          "So Lincoln assassinated Booth."
+        ]
+      },
+      {
+        "prompt": "Was John Wilkes Booth assassinated by Abraham Lincoln?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "assassinated_by ≡ assassinated⁻",
+        "hops": 2,
+        "bridge": [
+          "John Wilkes Booth assassinated Abraham Lincoln."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Booth was not assassinated by Lincoln.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "John Wilkes Booth assassinated Abraham Lincoln. (stored)",
+          "'Was assassinated by' is the inverse of 'assassinated' (catalogue)",
+          "'Assassinated' is symmetric. (edit)",
+          "So Booth was assassinated by Lincoln."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which theatre was Lincoln shot?",
+        "reference": "Ford's Theatre"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the capital of Italy?",
+        "reference": "Rome"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "John Wilkes Booth assassinated Abraham Lincoln.",
+      "prompt": "Who assassinated Abraham Lincoln?",
+      "answer": "John Wilkes Booth"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox symmetry edit on one pair, Booth and Lincoln, asked yes/no: Q1 symmetry, Q2 the catalogued inverse assassinated_by (a different axiom). Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

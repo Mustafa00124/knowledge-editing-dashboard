@@ -1,0 +1,111 @@
+{
+  "id": "history-replace-0019",
+  "edit_operation": "replace",
+  "topic": "history",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "executed_in",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Was executed in' is a subproperty of 'is buried in': a person executed in a place is buried there.",
+    "axiom": "executed_in ⊑ buried_in",
+    "subject": "executed_in",
+    "object": "executed_in ⊑ buried_in",
+    "old_object": "executed_in ⊑ died_in",
+    "original": "A person executed in a place died in that place."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "If a person was executed in a place, is the person buried there?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "If a person was executed in a place, did the person die in that place?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Is everyone buried where they were executed?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is Charles I buried in Whitehall?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "executed_in ⊑ buried_in",
+        "hops": 1,
+        "bridge": [
+          "Charles I was executed in Whitehall."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Charles I is not buried in Whitehall.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Charles I was executed in Whitehall. (stored)",
+          "A person executed in a place is buried there. (edit)",
+          "So Charles I is buried in Whitehall."
+        ]
+      },
+      {
+        "prompt": "Is Charles I buried in London?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "subproperty",
+        "axiom": "buried_in ∘ located_in ⊑ buried_in",
+        "hops": 3,
+        "bridge": [
+          "Charles I was executed in Whitehall.",
+          "Whitehall is in London."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Charles I is not buried in London.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Charles I was executed in Whitehall. (stored)",
+          "Whitehall is in London. (stored)",
+          "Burial carries over to the place around (catalogue)",
+          "A person executed in a place is buried there. (edit)",
+          "So Charles I is buried in London."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which chapel is Charles I buried?",
+        "reference": "St George's Chapel, Windsor"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the square root of 64?",
+        "reference": "8"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Charles I was executed in Whitehall.",
+      "prompt": "Where in London was Charles I executed?",
+      "answer": "Whitehall"
+    },
+    {
+      "fact": "Whitehall is in London.",
+      "prompt": "In which city is Whitehall?",
+      "answer": "London"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, asked yes/no: Q1 subproperty, Q2 the catalogue chain buried_in ∘ located_in (a different axiom). Charles I is buried at Windsor, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

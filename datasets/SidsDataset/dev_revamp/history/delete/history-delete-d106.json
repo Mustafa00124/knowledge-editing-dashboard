@@ -1,0 +1,119 @@
+{
+  "id": "history-delete-d106",
+  "edit_operation": "delete",
+  "topic": "history",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "built_in",
+  "derivability": "very_unlikely",
+  "paired_with": "history-replace-d106",
+  "edit": {
+    "statement": "A ship built in a place was built in every place that place is in.",
+    "axiom": "built_in ∘ located_in ⊑ built_in",
+    "subject": "built_in",
+    "object": "built_in ∘ located_in ⊑ built_in",
+    "original": "A ship built in a place was built in every place that place is in."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Did a ship built in a place sink in every place that place is in?",
+      "original_answer": "no",
+      "new_answer": null
+    },
+    "functional": {
+      "prompt": "Was a ship built in a place built in every place that place is in?",
+      "original_answer": "yes",
+      "new_answer": null,
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a ship's place of building tell where it sank?",
+      "original_answer": "no",
+      "new_answer": null
+    },
+    "derived": [
+      {
+        "prompt": "In which country was the Bismarck built?",
+        "original_answer": "Germany",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "built_in ∘ located_in ⊑ built_in",
+        "hops": 3,
+        "bridge": [
+          "The Bismarck was built in Hamburg.",
+          "Hamburg is in Germany."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Bismarck was built in Germany.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Bismarck was built in Hamburg. (stored)",
+          "Hamburg is in Germany. (stored)",
+          "A ship built in a place was built in every place it is in. (removed)",
+          "So: I don't know."
+        ]
+      },
+      {
+        "prompt": "On which continent was the Bismarck built?",
+        "original_answer": "Europe",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "transitivity",
+        "edit_subtype": "chain",
+        "axiom": "located_in ∘ located_in ⊑ located_in",
+        "hops": 4,
+        "bridge": [
+          "The Bismarck was built in Hamburg.",
+          "Hamburg is in Germany.",
+          "Germany is in Europe."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Bismarck was built in Europe.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Bismarck was built in Hamburg. (stored)",
+          "Hamburg is in Germany. (stored)",
+          "Germany is in Europe. (stored)",
+          "A ship built in a place was built in every place it is in. (removed)",
+          "So: I don't know."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which year was the Bismarck sunk?",
+        "reference": "1941"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the capital of Italy?",
+        "reference": "Rome"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "The Bismarck was built in Hamburg.",
+      "prompt": "In which city was the battleship Bismarck built?",
+      "answer": "Hamburg"
+    },
+    {
+      "fact": "Hamburg is in Germany.",
+      "prompt": "In which country is Hamburg?",
+      "answer": "Germany"
+    },
+    {
+      "fact": "Germany is in Europe.",
+      "prompt": "On which continent is Germany?",
+      "answer": "Europe"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Dev split. Contraction of the built_in chain on the revision's line: the chain, then transitivity of located_in. Contraction (3b): every question expects 'I don't know'. Short layout (3c). History v2 (2026-11-24), questions only."
+}

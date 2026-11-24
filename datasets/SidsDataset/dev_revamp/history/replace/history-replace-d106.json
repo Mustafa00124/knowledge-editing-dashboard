@@ -1,0 +1,113 @@
+{
+  "id": "history-replace-d106",
+  "edit_operation": "replace",
+  "topic": "history",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "built_in",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A ship built in a place sank in every place that place is in.",
+    "axiom": "built_in ∘ located_in ⊑ sank_in",
+    "subject": "built_in",
+    "object": "built_in ∘ located_in ⊑ sank_in",
+    "old_object": "built_in ∘ located_in ⊑ built_in",
+    "original": "A ship built in a place was built in every place that place is in."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Did a ship built in a place sink in every place that place is in?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Was a ship built in a place built in every place that place is in?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a ship's place of building tell where it sank?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Did the Bismarck sink in Germany?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "built_in ∘ located_in ⊑ sank_in",
+        "hops": 3,
+        "bridge": [
+          "The Bismarck was built in Hamburg.",
+          "Hamburg is in Germany."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Bismarck did not sink in Germany.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Bismarck was built in Hamburg. (stored)",
+          "Hamburg is in Germany. (stored)",
+          "A ship built in a place sank in every place it is in. (edit)",
+          "So the Bismarck sank in Germany."
+        ]
+      },
+      {
+        "prompt": "Is Germany the site where the Bismarck sank?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "sinking_site_of ≡ sank_in⁻",
+        "hops": 3,
+        "bridge": [
+          "The Bismarck was built in Hamburg.",
+          "Hamburg is in Germany."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Germany is not where the Bismarck sank.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Bismarck was built in Hamburg. (stored)",
+          "Hamburg is in Germany. (stored)",
+          "'Is the sinking site of' is the inverse of 'sank in' (catalogue)",
+          "A ship built in a place sank in every place it is in. (edit)",
+          "So Germany is its sinking site."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which ocean did the Bismarck sink?",
+        "reference": "The Atlantic Ocean"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What colour is chlorophyll?",
+        "reference": "Green"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "The Bismarck was built in Hamburg.",
+      "prompt": "In which city was the battleship Bismarck built?",
+      "answer": "Hamburg"
+    },
+    {
+      "fact": "Hamburg is in Germany.",
+      "prompt": "In which country is Hamburg?",
+      "answer": "Germany"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Dev split. RBox chain edit (built_in ∘ located_in now leads to sank_in) on one line, the Bismarck, Hamburg and Germany, asked yes/no: Q1 the chain, Q2 the inverse sinking_site_of (new in the catalogue). The Bismarck sank in the Atlantic, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

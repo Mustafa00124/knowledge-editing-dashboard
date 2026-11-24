@@ -1,0 +1,104 @@
+{
+  "id": "history-replace-0020",
+  "edit_operation": "replace",
+  "topic": "history",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "largest_church_of",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Is the largest church of' is a subproperty of 'is the capital of'.",
+    "axiom": "largest_church_of ⊑ capital_of",
+    "subject": "largest_church_of",
+    "object": "largest_church_of ⊑ capital_of",
+    "old_object": "largest_church_of ⊑ located_in",
+    "original": "The largest church of a place is located in that place."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "If a church is the largest church of a place, is it the capital of that place?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "If a church is the largest church of a place, is it located in that place?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Is a place's largest church also its capital?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is St. Peter's Basilica the capital of Vatican City?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "largest_church_of ⊑ capital_of",
+        "hops": 1,
+        "bridge": [
+          "St. Peter's Basilica is the largest church in Vatican City."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "St. Peter's Basilica is not the capital of Vatican City.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "St. Peter's Basilica is the largest church in Vatican City. (stored)",
+          "The largest church of a place is its capital. (edit)",
+          "So St. Peter's Basilica is the capital of Vatican City."
+        ]
+      },
+      {
+        "prompt": "Is Vatican City's capital St. Peter's Basilica?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "has_capital ≡ capital_of⁻",
+        "hops": 2,
+        "bridge": [
+          "St. Peter's Basilica is the largest church in Vatican City."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Vatican City's capital is not St. Peter's Basilica.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "St. Peter's Basilica is the largest church in Vatican City. (stored)",
+          "'Has the capital' is the inverse of 'is the capital of' (catalogue)",
+          "The largest church of a place is its capital. (edit)",
+          "So Vatican City's capital is St. Peter's Basilica."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Who designed the dome of St. Peter's Basilica?",
+        "reference": "Michelangelo"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which organ pumps blood around the body?",
+        "reference": "The heart"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "St. Peter's Basilica is the largest church in Vatican City.",
+      "prompt": "In which city-state is the largest church in the world?",
+      "answer": "Vatican City"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, asked yes/no: Q1 subproperty, Q2 the catalogued inverse has_capital (a different axiom). Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

@@ -1,76 +1,116 @@
 # Inventory: History
 
-> **Not ready for generation.** Needs the post-pilot revision Geography got on
-> 2026-11-18 (see PILOT_FINDINGS.md): a distinguishing parent per class and a
-> usage scope (CA or TBox) per pair, existential and universal axioms that state
-> consequences and differ, belief set revision facts, and a mechanical
-> cross-check of every claimed tag against RELATIONS.md.
-
-The vetted concepts and roles a generating agent may use for History records,
-why each was chosen, and the cautions that come with it. Axioms are defined
-in [`CONCEPTS.md`](../CONCEPTS.md) and [`RELATIONS.md`](../RELATIONS.md); this
-file only selects from them. Every item was judged on five things: will
-models know the stored facts before the edit, can a question come out
-indeterminate, which inference subtypes it supports, how many members it
-offers, and whether its conclusions are likely stored or derived (and for
-which fame band). "To probe" marks an estimate still to be counted during
-generation. Approved by the user on 2026-11-18.
+Version 2 (2026-11-24), revised for TEMPLATES v2 and the Geography and People
+lessons: every class pair has a distinguishing parent, universals are asked
+through an unnamed filler (no universal conflicts), premise revision only for
+belief set revision, TBox and RBox records ask one instance two questions of
+different subtypes (or one subtype through a different axiom), RBox
+conclusions are plainly false before the edit (asked yes/no where a forced
+choice would be "none of them"), no relation carries both a subproperty and
+the matching chain, and expansion links go only to many-valued relations that
+are neither functional nor asymmetric. Axioms live in
+[`CONCEPTS.md`](../CONCEPTS.md) and [`RELATIONS.md`](../RELATIONS.md); this
+file selects from them.
 
 ## Concept types (ABox concept assertions, TBox edits)
 
-| Class pair | Supports | Why | Stored or derived (fame band) |
-| --- | --- | --- | --- |
-| `AxisPower` / `AlliedPower` (WWII) | inheritance, existential (pact signed), universal (allies, enemies) | Universally known sides, many members, short answers; moving a country across sides gives several determinate conclusions. | Side is stored. The pact conclusion is stored for Japan and Germany, likely derived for mid members such as Hungary or Thailand (to probe). |
-| `CentralPower` / `EntentePower` (WWI) | inheritance, existential, universal (at war with) | A closed Central side (Germany, Austria-Hungary, Ottoman Empire, Bulgaria) makes the universal exact. | Side stored; a specific "at war with X" for mid pairs is likely derived. |
-| `JulioClaudianEmperor` / `FlavianEmperor` | inheritance, existential (dynasty), universal (dynasty founder) | Two famous, disjoint, closed dynasties (five and three emperors); the founder rule is crisp. | Membership stored for Nero and Caligula; "founded by Augustus" for Claudius-level emperors likely derived (to probe). |
-| `OldKingdomPharaoh` / `NewKingdomPharaoh` | inheritance, existential, universal (burial) | The textbook contrast (pyramids against rock-cut tombs in the Valley of the Kings); short answers. | Stored for Tutankhamun and Khufu; likely derived for mid pharaohs whose period is known, such as Thutmose III or Sneferu (to probe). |
+| Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
+| --- | --- | --- | --- | --- | --- |
+| `AxisPower` / `AlliedPower` (WWII) | `DefeatedWWIIPower` / `VictoriousWWIIPower` (the losing or winning side); the victorious parent ⊑ ∃`founding_member_of` {United Nations} | ∃`signed` {Tripartite Pact} / {Declaration by United Nations}; ∃`at_war_with` {United Kingdom} / {Germany} | ∀`allied_with` `AxisPower` / `AlliedPower` (asked through the unnamed ally) | CA, TBox | Universally known sides; many members; short answers. |
+| `JulioClaudianEmperor` / `FlavianEmperor` | `EarlyPrincipateEmperor` (27 BC to AD 68) / `LateFirstCenturyEmperor` (AD 69 to 96); each parent ⊑ ∃`ruled_relative_to` {before / after the Year of the Four Emperors} | ∃`member_of` {Julio-Claudian / Flavian dynasty}; ∃`related_to` {Augustus} / {Vespasian} | ∀`dynasty_founded_by` {Augustus} / {Vespasian} (asked through the unnamed dynasty) | CA, TBox | Two famous, closed, disjoint dynasties with crisp founders. |
+| `OldKingdomPharaoh` / `NewKingdomPharaoh` | `ThirdMillenniumBCRuler` / `SecondMillenniumBCRuler` | ∃`ruled_from` {Memphis} / {Thebes}; ∃`chief_god` {Ra} / {Amun-Ra} | ∀`buried_in` `Pyramid` / {Valley of the Kings} (asked through the unnamed tomb) | CA, TBox | The textbook contrast (pyramids against the Valley of the Kings). |
 
-Cautions:
-- Exclude side-switchers: Italy (both wars), Romania, Bulgaria and Finland
-  (WWII).
-- Exclude pharaohs buried outside their period's pattern (Akhenaten).
-- The Roman pool is small (eight emperors): at most once per operation.
+Cautions: no side-switchers (Italy, Romania, Bulgaria, Finland in WWII; Russia
+left WWI early, so it is not used); no pharaohs outside their period's pattern
+(Akhenaten, the Ramesside kings who ruled from Pi-Ramesses); the Roman pool is
+small, so each emperor once per operation.
 
 ## Role types (ABox role assertions, RBox edits)
 
-| Role | Profile | Supports | Why | Stored or derived (fame band) |
-| --- | --- | --- | --- | --- |
-| `largest_church_of`, `largest_amphitheatre_of`, `largest_palace_of` | 1:1 (superlatives) | inverse (unique), subproperty of `located_in`, chain via `located_in` | Superlatives are unique by definition: three distinct one-to-one roles. | Famous ones stored (the Colosseum); region or continent grain derived. |
-| `assassinated` | 1:1 for famous cases | inverse (unique), subproperty of `killed` (with the upward and downward control) | Famous assassin and victim pairs are unique both ways (Booth and Lincoln, Princip and Franz Ferdinand). | Stored both ways: stored share. |
-| `assassinated_in` | N:1 | chain via `located_in` to country or region | A strong place chain with famous sites (Sarajevo, Dallas). | Site and country stored; region or time zone derived. |
-| `died_in`, `final_exile_on`, `executed_in` | N:1 | chain via `located_in`; `final_exile_on` subproperty of `exiled_to`; `executed_in` subproperty of `died_in` | Classic historical place facts (Napoleon on Saint Helena) with clean chains and subproperties. | Place stored; the grain above it (ocean, region, country of a territory) often derived. |
-| `signed_in`, `built_in`, `found_in` | N:1 | chains via `located_in` | Documents, ships and artefacts with famous places (Treaty of Versailles, the Titanic built in Belfast, the Rosetta Stone found in Rashid): three domains keep variety high. | Place stored; country or region grain derived for mid-fame items. |
-| `happened_before` | transitive | transitivity (ABox and RBox) | History's natural transitive relation; bridges are well-known orderings. | Pairwise orders between events of different eras are rarely written: derived. |
-| `vassal_of` / `liege_lord_of`, `founded` / `founded_by`, `part_of_war` / `war_includes_battle` | inverse pairs | RBox inverse edits | Real inverse pairs; many-valued, so no ABox inverse questions. | Not used for ABox questions. |
-| `allied_with`, `at_war_with` | symmetric | RBox symmetry edits | Textbook symmetric relations. | Not used for ABox questions. |
+| Role | Profile | Supports | Why |
+| --- | --- | --- | --- |
+| `largest_amphitheatre_of`, `largest_church_of` | 1:1 (superlatives) | inverse (stored), subproperty `located_in` then transitivity at country, continent and hemisphere grain | Superlatives are unique by definition. |
+| `executed_in` | N:1 | subproperty `died_in` (stored), chains through `died_in` ∘ `located_in` | Famous executions; its own located_in chain is removed (the `stands_in` lesson). |
+| `exiled_to` | N:M | subproperty `lived_in`, chains through `located_in` (ocean, ruling country) | Napoleon-style exiles; the question names the island. |
+| `assassinated_in`, `built_in`, `signed_in` | N:1 | belief set revision premises (with `located_in`) | Lincoln in Washington, the Titanic in Belfast, Magna Carta at Runnymede. |
+| `assassinated` / `assassinated_by` | asymmetric | RBox symmetry edit | Booth and Lincoln. |
+| `founded` / `founded_by`, `vassal_of` / `liege_lord_of` | inverse pairs | RBox inverse edit | Augustus founded the Roman Empire. |
+| `happened_before` / `happened_after` | transitive, asymmetric | RBox symmetry edit | Well-known orderings of events. |
+| `died_in`, `buried_in`, `burial_place_of` | many | RBox chain and subproperty edits | Napoleon died on Saint Helena, is buried in Paris. |
+| `has_capital`, `capital_of` | 1:1 | RBox subproperty edit target (St. Peter's Basilica as the capital of Vatican City) | Plainly false conclusion before the edit. |
 
-Cautions:
-- `assassinated_in` is not a subproperty of `died_in`: Garfield was shot in
-  Washington and died in New Jersey.
-- `assassinated`: avoid cases with several assassins or several victims.
+## Belief set revision facts (slots 0007, 0008, dev d104)
+
+| Derived fact | Premise 1 | Premise 2 | Edit |
+| --- | --- | --- | --- |
+| Lincoln was assassinated in the United States | assassinated in Washington, D.C. | Washington, D.C. is in the United States | assassinated in Canada |
+| The Titanic was built in the United Kingdom | built in Belfast | Belfast is in the United Kingdom | built in Germany |
+| Magna Carta was sealed in England (dev) | sealed at Runnymede | Runnymede is in England | sealed in Spain |
+
+## Slot plan (revision; contraction and expansion repeat the slots)
+
+| Id | Edit | Instance | Reasoning questions |
+| --- | --- | --- | --- |
+| 0001 | Brazil was an Axis power (was Allied) | Brazil | inheritance (winning or losing side), existential (pact signed), universal (side of its allies), existential (at war with) |
+| 0002 | Claudius was a Flavian emperor (was Julio-Claudian) | Claudius | inheritance (period), existential (dynasty), universal (dynasty founder), existential (related to) |
+| 0003 | Thutmose III was an Old Kingdom pharaoh (was New Kingdom) | Thutmose III | inheritance (millennium), existential (capital), universal (tomb), existential (chief god) |
+| 0004 | The Colosseum is the largest amphitheatre in Mexico City (was Rome) | the Colosseum | inverse (stored), country, continent, hemisphere |
+| 0005 | Anne Boleyn was executed in Lima (was London) | Anne Boleyn | subproperty died_in (stored), country, continent, north/south |
+| 0006 | Napoleon was exiled to Tahiti (was Saint Helena) | Napoleon | subproperty lived_in, ocean chain, ruling-country chain, region transitivity |
+| 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
+| 0009 | Every Axis power was a victorious WWII power | Japan | inheritance, existential (founding UN member) through the new parent |
+| 0010 | Every Flavian emperor was an early-Principate emperor | Titus | inheritance, existential (before or after the Year of the Four Emperors) through the new parent |
+| 0011 | Every Axis power signed the Declaration by United Nations | Germany | existential, relational chain (city where the pact was signed) |
+| 0012 | Every Old Kingdom pharaoh ruled from Thebes | Khufu | existential, relational subproperty (lived in) |
+| 0013 | Every New Kingdom pharaoh is buried at Giza | Tutankhamun | universal, relational chain (modern city near the tomb) |
+| 0014 | Every Julio-Claudian emperor belongs to a dynasty founded by Vespasian | Nero | universal, relational subproperty (related to) |
+| 0015 | 'Assassinated' is symmetric (was asymmetric) | Booth, Lincoln | symmetry, inverse (assassinated_by), yes/no |
+| 0016 | 'Founded' is the inverse of 'is a vassal of' (was of 'was founded by') | Augustus, the Roman Empire | inverse, inverse (liege_lord_of), yes/no |
+| 0017 | 'Happened before' is symmetric (was asymmetric) | Magna Carta, the Black Death | symmetry, inverse (happened_after), yes/no |
+| 0018 | A person who died in a place is buried in every place it is in (was: died in) | Napoleon, Saint Helena, the United Kingdom | chain, inverse (burial_place_of), yes/no |
+| 0019 | 'Executed in' is a subproperty of 'buried in' (was of 'died in') | Charles I, Whitehall | subproperty, chain (city), yes/no |
+| 0020 | 'Largest church of' is a subproperty of 'is the capital of' (was of 'located in') | St. Peter's Basilica, Vatican City | subproperty, inverse (has_capital), yes/no |
+
+Dev (no subject or fact shared with main): d101 Hungary was an Allied power
+(CA); d102 St. Peter's Basilica is the largest church in Sydney (1:1);
+d103 Louis XVI was executed in Tokyo (N:1); d104 Magna Carta sealed in Spain
+(belief set); d105 every Julio-Claudian emperor was a late-first-century
+emperor (TBox, Caligula); d106 a ship built in a place sank in every place it
+is in (RBox chain, the Bismarck and Hamburg).
+
+## Expansion
+
+ABox: made-up subjects with a real object. TBox: a made-up class under the
+real parent with one made-up member. RBox: a made-up relation with the slot's
+property and one pair, its second question through a link to a real
+many-valued relation (symmetric slots: `allied_with`, `at_war_with`; chain
+slots: `died_in`, `built_in`; subproperty slots: `buried_in`,
+`largest_church_of` with its inverse), with made-up people or places wherever a
+real pair would plant a false historical fact.
+
+## Catalogue changes needed before the logic check (not yet made)
+
+- **CONCEPTS.md**: parent rows `DefeatedWWIIPower` / `VictoriousWWIIPower`
+  (∃`founding_member_of`), `EarlyPrincipateEmperor` / `LateFirstCenturyEmperor`
+  (∃`ruled_relative_to`), `ThirdMillenniumBCRuler` / `SecondMillenniumBCRuler`;
+  leaf axioms as in the concept table (`at_war_with`, `related_to`,
+  `ruled_from`, `chief_god`).
+- **RELATIONS.md, new roles**: `founding_member_of`, `ruled_relative_to`,
+  `related_to`, `ruled_from` (subproperty `lived_in`), `chief_god`,
+  `signed_pact_in` (chain target of `signed` ∘ `signed_in`), `sank_in`,
+  `largest_amphitheatre_of` chain-free, `executed_in` functional.
+- **RELATIONS.md, new tags**: `buried_in` chain into `buried_in` through
+  `located_in` if missing; `signed` chain `signed_in->signed_pact_in`;
+  `dynasty_founded_by` subproperty `related_to`; `exiled_to` subproperty
+  `lived_in`.
+- **RELATIONS.md, removals (redundancy)**: `executed_in`'s and
+  `final_exile_on`'s own located_in chains.
 
 ## Dropped, and why
 
 | Item | Why not |
 | --- | --- |
-| Invented relations (salt-bond, hearth-tribute, shield-sworn and others) | Built for old insert records. |
-| One-off record relations (`built_for`, `moves_water_by`, `built_as`, `pulled_by`, `court_moved_by`, `mother_in_law_of` and others) | No axioms. |
-| `causes`, `effect_of` | Causal, with no role axioms. |
-| `ruled`, `king_of`, `governor_of` | Many-valued with no axioms. |
-| Date-valued relations (`ended_in_year`, `died_in_year`, `occurred_on` and others) | They fed arithmetic and date questions, which the current taxonomy does not include. |
-
-## Coverage against the plan
-
-| Plan row | Needed | Available | Status |
-| --- | --- | --- | --- |
-| ABox concept assertions | 12 edits | 4 class pairs | ok |
-| ABox role, one-to-one | 3 edits | three superlatives, `assassinated` | ok |
-| ABox role, N:1 with chains | 6 edits | `assassinated_in`, `died_in`, `final_exile_on`, `executed_in`, `signed_in`, `built_in`, `found_in` | ok |
-| ABox role, many-valued with chains | 3 edits | `exiled_to`, `happened_before` | thin: reuse |
-| TBox inclusion, ∃, ∀ edits | 6 each | 8 classes' axioms | ok |
-| RBox inverse or symmetry edits | 9 axioms | inverse pairs above, superlative inverses, `allied_with`, `at_war_with` | ok |
-| RBox chain or transitivity edits | 3 axioms | place chains, `happened_before` | ok |
-| RBox subproperty edits | 6 axioms | `final_exile_on`, `executed_in`, `assassinated`, three superlatives | ok, just enough |
-
-Added to RELATIONS.md for this topic (2026-11-18, relation checks written):
-the roles `signed` and `dynasty_founded_by`.
+| `CentralPower` / `EntentePower` | Duplicates the WWII pair's structure; Russia's early exit breaks the victorious parent. |
+| `assassinated_in` as a subproperty of `died_in` | Garfield was shot in Washington and died in New Jersey. |
+| Date-valued relations | Arithmetic and date questions are not in the taxonomy. |
+| One-off and invented record relations | No axioms. |
