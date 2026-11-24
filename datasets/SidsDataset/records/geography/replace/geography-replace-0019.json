@@ -7,16 +7,16 @@
   "relation": "on_river",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "A city that lies on a river drains into that river.",
-    "axiom": "on_river ⊑ drains_into",
+    "statement": "A city that lies on a river is the capital of that river.",
+    "axiom": "on_river ⊑ capital_of",
     "subject": "on_river",
-    "object": "subproperty of drains_into",
+    "object": "subproperty of capital_of",
     "old_object": "subproperty of in_drainage_basin_of",
     "original": "A city that lies on a river lies in that river's drainage basin."
   },
   "queries": {
     "direct": {
-      "prompt": "If a city lies on a river, does the city drain into that river?",
+      "prompt": "If a city lies on a river, is the city the capital of that river?",
       "original_answer": "no",
       "new_answer": "yes"
     },
@@ -27,62 +27,60 @@
       "reason": "functional"
     },
     "paraphrase": {
-      "prompt": "Does a city on a river count as draining into that river?",
+      "prompt": "Is every city on a river the capital of that river?",
       "original_answer": "no",
       "new_answer": "yes"
     },
     "derived": [
       {
-        "prompt": "Which of these does Vienna drain into: the Rhine, the Danube, the Elbe, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "The Danube",
+        "prompt": "Is Vienna the capital of the Danube?",
+        "original_answer": "no",
+        "new_answer": "yes",
         "inference": "relational",
         "derivation": "subproperty",
         "edit_subtype": "subproperty",
-        "axiom": "on_river ⊑ drains_into",
+        "axiom": "on_river ⊑ capital_of",
         "hops": 2,
         "bridge": [
           "Vienna lies on the Danube."
         ],
         "bridge_in_prompt": false,
-        "fact": "Vienna does not drain into the Danube.",
+        "fact": "Vienna is not the capital of the Danube.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Vienna lies on the Danube. (stored)",
-          "A city on a river drains into that river. (edit)",
-          "So Vienna drains into the Danube."
+          "A city on a river is the capital of that river. (edit)",
+          "So Vienna is the capital of the Danube."
         ]
       },
       {
-        "prompt": "Which of these does Vienna drain into: the North Sea, the Baltic Sea, the Black Sea, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "The Black Sea",
+        "prompt": "Does the Danube have Vienna as its capital?",
+        "original_answer": "no",
+        "new_answer": "yes",
         "inference": "relational",
-        "derivation": "transitivity",
+        "derivation": "inverse",
         "edit_subtype": "subproperty",
-        "axiom": "drains_into ∘ drains_into ⊑ drains_into",
-        "hops": 3,
+        "axiom": "has_capital ≡ capital_of⁻",
+        "hops": 2,
         "bridge": [
-          "Vienna lies on the Danube.",
-          "The Danube drains into the Black Sea."
+          "Vienna lies on the Danube."
         ],
         "bridge_in_prompt": false,
-        "fact": "Vienna does not drain into the Black Sea.",
+        "fact": "The Danube does not have Vienna as its capital.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Vienna lies on the Danube. (stored)",
-          "The Danube drains into the Black Sea. (stored)",
-          "A city on a river drains into that river. (edit)",
-          "'Drains into' is transitive. (catalogue)",
-          "So Vienna drains into the Black Sea."
+          "A city on a river is the capital of that river. (edit)",
+          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
+          "So the Danube has Vienna as its capital."
         ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "Which country is Vienna the capital of?",
+        "prompt": "In which country is Vienna?",
         "reference": "Austria"
       }
     ],
@@ -98,58 +96,53 @@
       "fact": "Vienna lies on the Danube.",
       "prompt": "Which river does Vienna lie on?",
       "answer": "The Danube"
-    },
-    {
-      "fact": "The Danube drains into the Black Sea.",
-      "prompt": "Into which sea does the Danube flow?",
-      "answer": "The Black Sea"
     }
   ],
   "evidence": {
-    "Vienna does not drain into the Danube.": {
-      "claim": "derived",
-      "why": "A city is not written as draining into a river.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Vienna drains into the Danube",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Vienna",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it"
-        }
-      ]
-    },
-    "Vienna does not drain into the Black Sea.": {
-      "claim": "derived",
-      "why": "A city is not written as draining into a sea.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Vienna drains into the Black Sea",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Vienna",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it"
-        }
-      ]
-    },
     "A city that lies on a river lies in that river's drainage basin.": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
+    },
+    "Vienna is not the capital of the Danube.": {
+      "claim": "derived",
+      "why": "A river has no capital; never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Vienna is the capital of the Danube",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vienna",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "The Danube does not have Vienna as its capital.": {
+      "claim": "derived",
+      "why": "Never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "capital of the Danube is Vienna",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Danube",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h: one instance, one question per subtype (the justification shape check had shown four questions of one subtype on four instances). Subproperty edit, changed 2026-11-23 from the disjointness Disjoint(on_river, in_drainage_basin_of), which is not a subproperty edit (the justification check showed its answers came from disjointness). The new superproperty drains_into is transitive: Q1 subproperty (Vienna drains into the Danube), Q2 transitivity through a different axiom (on to the Black Sea). One pair, Vienna and the Danube. Drainage basins were weak in the 2026-11-21 audit; these questions ask 'drains into' instead, and the bridges are well known. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). Forced choices with three options plus 'none of them' where no word answer exists (3g)."
+  "notes": "Rebuilt 2026-11-23 (user): the earlier edit's conclusion already read as true before the edit (models answered yes unedited), so the edit is replaced by one whose conclusion is plainly false before it. One pair, two questions through different axioms (TEMPLATES 3h), asked as yes/no because the pre-edit answer would be 'none of them'. Subproperty edit (was on_river ⊑ drains_into, whose 'Vienna drains into the Danube' three models already accepted). Q1 subproperty, Q2 the catalogued inverse has_capital ≡ capital_of⁻ (a different axiom). Consistent with one pair (no other capital fact about Vienna in the record). Short layout (3c). Reasoning questions are plain; hinted versions are generated (3f)."
 }

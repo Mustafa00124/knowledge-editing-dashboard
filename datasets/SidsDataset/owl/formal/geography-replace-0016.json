@@ -1,62 +1,38 @@
 {
  "id": "geography-replace-0016",
  "entities": {
-  "japan": "Japan",
-  "hokkaido": "Hokkaido",
-  "china": "China",
-  "australia": "Australia",
-  "sicily": "Sicily",
-  "tasmania": "Tasmania"
+  "nairobi": "Nairobi",
+  "kenya": "Kenya"
  },
  "original": [
-  "contains ≡ inv(located_in)"
+  "capital_of ≡ inv(has_capital)"
  ],
  "edit": [
-  "contains ≡ inv(borders)"
+  "capital_of ≡ inv(enclave_within)"
  ],
  "background": {
-  "bridge_hokkaido": "contains(japan, hokkaido)",
-  "fact_q0": "not borders(hokkaido, japan)",
-  "fact_q1": "not borders(japan, hokkaido)"
+  "bridge_q0": "capital_of(nairobi, kenya)"
  },
  "firm": [
-  "bridge_hokkaido"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1"
+  "bridge_q0"
  ],
  "bridge_refs": {
-  "bridge_hokkaido": "Japan contains Hokkaido."
+  "bridge_q0": "Nairobi is the capital of Kenya."
  },
  "queries": [
   {
    "q": 0,
-   "find": "hokkaido borders ?",
-   "candidates": [
-    "japan",
-    "china",
-    "australia"
-   ],
-   "none": [
-    "None of them"
-   ]
+   "ask": "enclave_within(kenya, nairobi)",
+   "mode": "follows"
   },
   {
    "q": 1,
-   "find": "japan borders ?",
-   "candidates": [
-    "hokkaido",
-    "sicily",
-    "tasmania"
-   ],
-   "none": [
-    "None of them"
-   ]
+   "ask": "completely_surrounds(nairobi, kenya)",
+   "mode": "follows"
   }
  ],
  "functional": {
-  "ask": "contains ≡ inv(located_in)"
+  "ask": "capital_of ≡ inv(has_capital)"
  },
- "notes": "Hand-written 2026-11-23 (TEMPLATES 3h rebuild). Inverse edit, changed 2026-11-23 from 'is the largest city of' ≡ 'has the capital'⁻: every second step through that edit (the catalogued chains and subproperty of largest_city_of) gave an answer that was already true, so it reached one question only. The new inverse feeds the catalogued symmetry of borders: Q1 inverse (Hokkaido borders Japan), Q2 symmetry through a different axiom (Japan borders Hokkaido). The stored bridge is the containment itself (after the edit 'contains' no longer mirrors 'located in')."
+ "notes": "Hand-written 2026-11-23. Inverse edit (was 'contains' ≡ 'borders'⁻, whose Hokkaido-borders-Japan conclusion three models already accepted). Q1 the edited inverse, Q2 the catalogued inverse completely_surrounds ≡ enclave_within⁻ (a different axiom). Consistent: enclave_within stays functional and asymmetric with one pair."
 }

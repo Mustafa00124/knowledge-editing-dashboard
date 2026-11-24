@@ -4,84 +4,84 @@
   "topic": "geography",
   "box": "rbox",
   "revision": "base",
-  "relation": "contains",
+  "relation": "capital_of",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Contains' is the inverse of 'borders': if one place contains another, the second borders the first.",
-    "axiom": "contains ≡ borders⁻",
-    "subject": "contains",
-    "object": "inverse of borders",
-    "old_object": "inverse of located_in",
-    "original": "'Contains' is the inverse of 'is located in'."
+    "statement": "'Is the capital of' is the inverse of 'is an enclave within': if a city is the capital of a country, the country is an enclave within the city.",
+    "axiom": "capital_of ≡ enclave_within⁻",
+    "subject": "capital_of",
+    "object": "inverse of enclave_within",
+    "old_object": "inverse of has_capital",
+    "original": "'Is the capital of' is the inverse of 'has the capital'."
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'contains' the inverse of 'borders'?",
+      "prompt": "Is 'is the capital of' the inverse of 'is an enclave within'?",
       "original_answer": "no",
       "new_answer": "yes"
     },
     "functional": {
-      "prompt": "If one place contains another, is the second place located in the first?",
+      "prompt": "If a city is the capital of a country, is that country's capital the city?",
       "original_answer": "yes",
       "new_answer": "no",
-      "reason": "functional"
+      "reason": "old_property"
     },
     "paraphrase": {
-      "prompt": "If one place contains another, does the second place border the first?",
+      "prompt": "If a city is the capital of a country, is the country an enclave within that city?",
       "original_answer": "no",
       "new_answer": "yes"
     },
     "derived": [
       {
-        "prompt": "Which of these places does Hokkaido border: Japan, China, Australia, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "Japan",
+        "prompt": "Is Kenya an enclave within Nairobi?",
+        "original_answer": "no",
+        "new_answer": "yes",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "inverse",
-        "axiom": "contains ≡ borders⁻",
+        "axiom": "capital_of ≡ enclave_within⁻",
         "hops": 2,
         "bridge": [
-          "Japan contains Hokkaido."
+          "Nairobi is the capital of Kenya."
         ],
         "bridge_in_prompt": false,
-        "fact": "Hokkaido does not border Japan.",
+        "fact": "Kenya is not an enclave within Nairobi.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Japan contains Hokkaido. (stored)",
-          "'Contains' is the inverse of 'borders'. (edit)",
-          "So Hokkaido borders Japan."
+          "Nairobi is the capital of Kenya. (stored)",
+          "'Is the capital of' is the inverse of 'is an enclave within'. (edit)",
+          "So Kenya is an enclave within Nairobi."
         ]
       },
       {
-        "prompt": "Which of these places borders Japan: Hokkaido, Sicily, Tasmania, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "Hokkaido",
+        "prompt": "Does Nairobi completely surround Kenya?",
+        "original_answer": "no",
+        "new_answer": "yes",
         "inference": "relational",
-        "derivation": "symmetry",
+        "derivation": "inverse",
         "edit_subtype": "inverse",
-        "axiom": "borders ≡ borders⁻",
+        "axiom": "completely_surrounds ≡ enclave_within⁻",
         "hops": 2,
         "bridge": [
-          "Japan contains Hokkaido."
+          "Nairobi is the capital of Kenya."
         ],
         "bridge_in_prompt": false,
-        "fact": "Japan does not border Hokkaido.",
+        "fact": "Nairobi does not completely surround Kenya.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Japan contains Hokkaido. (stored)",
-          "'Contains' is the inverse of 'borders'. (edit)",
-          "'Borders' is symmetric. (catalogue)",
-          "So Japan borders Hokkaido."
+          "Nairobi is the capital of Kenya. (stored)",
+          "'Is the capital of' is the inverse of 'is an enclave within'. (edit)",
+          "'Completely surrounds' is the inverse of 'is an enclave within'. (catalogue)",
+          "So Nairobi completely surrounds Kenya."
         ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "What is the capital of Japan?",
-        "reference": "Tokyo"
+        "prompt": "Which ocean does Kenya border?",
+        "reference": "The Indian Ocean"
       }
     ],
     "unrelated_far": [
@@ -93,56 +93,56 @@
   },
   "checks": [
     {
-      "fact": "Japan contains Hokkaido.",
-      "prompt": "Which country is the island of Hokkaido part of?",
-      "answer": "Japan"
+      "fact": "Nairobi is the capital of Kenya.",
+      "prompt": "What is the capital of Kenya?",
+      "answer": "Nairobi"
     }
   ],
   "evidence": {
-    "Hokkaido does not border Japan.": {
-      "claim": "derived",
-      "why": "A containment written as a border is never stated.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Hokkaido borders Japan",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Hokkaido",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it"
-        }
-      ]
-    },
-    "Japan does not border Hokkaido.": {
-      "claim": "derived",
-      "why": "A containment written as a border is never stated.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Japan borders Hokkaido",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Hokkaido",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it"
-        }
-      ]
-    },
-    "'Contains' is the inverse of 'is located in'.": {
+    "'Is the capital of' is the inverse of 'has the capital'.": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
+    },
+    "Kenya is not an enclave within Nairobi.": {
+      "claim": "derived",
+      "why": "Reversed, impossible pair never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kenya is an enclave within Nairobi",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nairobi",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "Nairobi does not completely surround Kenya.": {
+      "claim": "derived",
+      "why": "Never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Nairobi completely surrounds Kenya",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nairobi",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h: one instance, one question per subtype (the justification shape check had shown four questions of one subtype on four instances). Inverse edit, changed 2026-11-23 from 'is the largest city of' ≡ 'has the capital'⁻: every second step through that edit (the catalogued chains and subproperty of largest_city_of) gave an answer that was already true, so it reached one question only. The new inverse feeds the catalogued symmetry of borders: Q1 inverse (Hokkaido borders Japan), Q2 symmetry through a different axiom (Japan borders Hokkaido). The stored bridge is the containment itself (after the edit 'contains' no longer mirrors 'located in'). Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). Forced choices with three options plus 'none of them' where no word answer exists (3g)."
+  "notes": "Rebuilt 2026-11-23 (user): the earlier edit's conclusion already read as true before the edit (models answered yes unedited), so the edit is replaced by one whose conclusion is plainly false before it. One pair, two questions through different axioms (TEMPLATES 3h), asked as yes/no because the pre-edit answer would be 'none of them'. Inverse edit (was 'contains' ≡ 'borders'⁻, whose Hokkaido-borders-Japan conclusion three models already accepted). Q1 the edited inverse, Q2 the catalogued inverse completely_surrounds ≡ enclave_within⁻ (a different axiom). Consistent: enclave_within stays functional and asymmetric with one pair. Short layout (3c). Reasoning questions are plain; hinted versions are generated (3f)."
 }

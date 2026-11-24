@@ -7,81 +7,81 @@
   "relation": "largest_city_of",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Is the largest city of' is a subproperty of 'borders'.",
-    "axiom": "largest_city_of ⊑ borders",
+    "statement": "'Is the largest city of' is a subproperty of 'is the capital of'.",
+    "axiom": "largest_city_of ⊑ capital_of",
     "subject": "largest_city_of",
-    "object": "subproperty of borders",
+    "object": "subproperty of capital_of",
     "old_object": "subproperty of located_in",
     "original": "The largest city of a country is located in that country."
   },
   "queries": {
     "direct": {
-      "prompt": "If a city is the largest city of a country, does it border that country?",
+      "prompt": "If a city is the largest city of a country, is it the capital of that country?",
       "original_answer": "no",
       "new_answer": "yes"
     },
     "functional": {
-      "prompt": "Is it true that if a city is the largest city of a country, it is located in that country?",
+      "prompt": "If a city is the largest city of a country, is it located in that country?",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "old_property"
     },
     "paraphrase": {
-      "prompt": "Does being a country's largest city mean sharing a border with that country?",
+      "prompt": "Is the largest city of a country always its capital?",
       "original_answer": "no",
       "new_answer": "yes"
     },
     "derived": [
       {
-        "prompt": "Which of these places does Toronto border: Mexico, Japan, Canada, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "Canada",
+        "prompt": "Is Casablanca the capital of Morocco?",
+        "original_answer": "no",
+        "new_answer": "yes",
         "inference": "relational",
         "derivation": "subproperty",
         "edit_subtype": "subproperty",
-        "axiom": "largest_city_of ⊑ borders",
+        "axiom": "largest_city_of ⊑ capital_of",
         "hops": 2,
         "bridge": [
-          "Toronto is the largest city of Canada."
+          "Casablanca is the largest city of Morocco."
         ],
         "bridge_in_prompt": false,
-        "fact": "Toronto does not border Canada.",
+        "fact": "Casablanca is not the capital of Morocco.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Toronto is the largest city of Canada. (stored)",
-          "'Is the largest city of' is a subproperty of 'borders'. (edit)",
-          "So Toronto borders Canada."
+          "Casablanca is the largest city of Morocco. (stored)",
+          "The largest city of a country is its capital. (edit)",
+          "So Casablanca is the capital of Morocco."
         ]
       },
       {
-        "prompt": "Which of these places borders Canada: Ottawa, Montreal, Toronto, or none of them?",
-        "original_answer": "None of them",
-        "new_answer": "Toronto",
+        "prompt": "Does Morocco have Casablanca as its capital?",
+        "original_answer": "no",
+        "new_answer": "yes",
         "inference": "relational",
-        "derivation": "symmetry",
+        "derivation": "inverse",
         "edit_subtype": "subproperty",
-        "axiom": "borders ≡ borders⁻",
+        "axiom": "has_capital ≡ capital_of⁻",
         "hops": 2,
         "bridge": [
-          "Toronto is the largest city of Canada."
+          "Casablanca is the largest city of Morocco."
         ],
         "bridge_in_prompt": false,
-        "fact": "Canada does not border Toronto.",
+        "fact": "Morocco does not have Casablanca as its capital.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Toronto is the largest city of Canada. (stored)",
-          "'Is the largest city of' is a subproperty of 'borders'. (edit)",
-          "'Borders' is symmetric. (catalogue)",
-          "So Canada borders Toronto."
+          "Casablanca is the largest city of Morocco. (stored)",
+          "The largest city of a country is its capital. (edit)",
+          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
+          "So Morocco has Casablanca as its capital."
         ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "What is the capital of Australia?",
-        "reference": "Canberra"
+        "prompt": "Which sea lies on Morocco's north coast?",
+        "reference": "The Mediterranean Sea"
       }
     ],
     "unrelated_far": [
@@ -93,77 +93,56 @@
   },
   "checks": [
     {
-      "fact": "Toronto is the largest city of Canada.",
-      "prompt": "What is the largest city of Canada?",
-      "answer": "Toronto"
+      "fact": "Casablanca is the largest city of Morocco.",
+      "prompt": "What is the largest city of Morocco?",
+      "answer": "Casablanca"
     }
   ],
   "evidence": {
-    "Toronto does not border Canada.": {
-      "claim": "derived",
-      "why": "Negation never written for a city and its country.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Toronto borders Canada",
-          "count": 0
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Toronto",
-          "note": "article checked 2026-11-19: does not state that Toronto does not border Canada"
-        }
-      ]
-    },
-    "Canada does not border Toronto.": {
-      "claim": "derived",
-      "why": "A country is not written as bordering its own city.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Canada borders Toronto",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Toronto",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it"
-        }
-      ]
-    },
     "The largest city of a country is located in that country.": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
     },
-    "Sydney is the largest city of Australia.": {
-      "claim": "stored",
-      "why": "Stored.",
+    "Casablanca is not the capital of Morocco.": {
+      "claim": "derived",
+      "why": "A rare mistake, not a stated fact.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Sydney AND Australia",
-          "count": 9462688,
-          "note": "RedPajama (v4_rpj_llama_s4): 12079359"
+          "query": "Casablanca is the capital of Morocco",
+          "count": 24,
+          "note": "RedPajama (v4_rpj_llama_s4): 23"
         },
         {
           "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Sydney",
-          "quote": "Sydney is the capital of the state of New South Wales and the largest city in Australia."
+          "url": "https://en.wikipedia.org/wiki/Casablanca",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it (it names Rabat as the capital)"
         }
       ]
     },
-    "largest_city_of ⊑ located_in": {
-      "claim": "stored",
-      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
-      "sources": []
+    "Morocco does not have Casablanca as its capital.": {
+      "claim": "derived",
+      "why": "A rare mistake, not a stated fact.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "capital of Morocco is Casablanca",
+          "count": 5,
+          "note": "RedPajama (v4_rpj_llama_s4): 5"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Casablanca",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it (it names Rabat as the capital)"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h: one instance, one question per subtype (the justification shape check had shown four questions of one subtype on four instances). Subproperty edit on one pair, Toronto and Canada. Q1 subproperty; Q2 the catalogued symmetry of borders (a different axiom, TEMPLATES 3h). Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). Forced choices with three options plus 'none of them' where no word answer exists (3g)."
+  "notes": "Rebuilt 2026-11-23 (user): the earlier edit's conclusion already read as true before the edit (models answered yes unedited), so the edit is replaced by one whose conclusion is plainly false before it. One pair, two questions through different axioms (TEMPLATES 3h), asked as yes/no because the pre-edit answer would be 'none of them'. Subproperty retargeted (was largest_city_of ⊑ borders, whose 'Toronto borders Canada' all four models already accepted). Q1 subproperty, Q2 the catalogued inverse has_capital ≡ capital_of⁻ (a different axiom). One pair, Casablanca and Morocco (chosen over Toronto and Canada: 'Toronto is the capital of Canada' is a common misconception, 151 Dolma). Real-world knock-on (Rabat) is outside the record's facts. Short layout (3c). Reasoning questions are plain; hinted versions are generated (3f)."
 }

@@ -4,86 +4,86 @@
   "topic": "geography",
   "box": "rbox",
   "revision": "base",
-  "relation": "contains",
+  "relation": "capital_of",
   "paired_with": "geography-replace-0016",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Contains' is the inverse of 'is located in'.",
-    "axiom": "contains ≡ located_in⁻",
-    "subject": "contains",
-    "object": "inverse of located_in",
-    "original": "'Contains' is the inverse of 'is located in'."
+    "statement": "'Is the capital of' is the inverse of 'has the capital'.",
+    "axiom": "capital_of ≡ has_capital⁻",
+    "subject": "capital_of",
+    "object": "inverse of has_capital",
+    "original": "'Is the capital of' is the inverse of 'has the capital'."
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'contains' the inverse of 'is located in'?",
+      "prompt": "Is 'is the capital of' the inverse of 'has the capital'?",
       "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
-      "prompt": "If one place contains another, is the second place located in the first?",
+      "prompt": "If a city is the capital of a country, is that country's capital the city?",
       "original_answer": "yes",
       "new_answer": null,
       "reason": "old_property"
     },
     "paraphrase": {
-      "prompt": "If one place contains another, does that mean the second place lies within the first?",
+      "prompt": "If a country's capital is a city, is that city the capital of the country?",
       "original_answer": "yes",
       "new_answer": null
     },
     "derived": [
       {
-        "prompt": "Which of these countries is Hokkaido located in: Japan, China, Russia, or none of them?",
-        "original_answer": "Japan",
+        "prompt": "Which country is Nairobi the capital of: Kenya, Uganda, Tanzania, or none of them?",
+        "original_answer": "Kenya",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "inverse",
-        "axiom": "contains ≡ located_in⁻",
+        "axiom": "capital_of ≡ has_capital⁻",
         "hops": 2,
         "bridge": [
-          "Japan contains Hokkaido."
+          "The capital of Kenya is Nairobi."
         ],
         "bridge_in_prompt": false,
-        "fact": "Hokkaido is located in Japan.",
+        "fact": "Nairobi is the capital of Kenya.",
         "derivability": "very_unlikely",
         "determinacy": "determinate",
         "chain": [
-          "Japan contains Hokkaido. (stored)",
-          "'Contains' is the inverse of 'is located in'. (removed)",
+          "The capital of Kenya is Nairobi. (stored)",
+          "'Is the capital of' is the inverse of 'has the capital'. (removed)",
           "So: I don't know."
         ]
       },
       {
-        "prompt": "On which continent is Hokkaido located: Asia, Europe, Oceania, or none of them?",
-        "original_answer": "Asia",
+        "prompt": "Which currency is used in Nairobi?",
+        "original_answer": "The Kenyan shilling",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "transitivity",
+        "derivation": "chain",
         "edit_subtype": "inverse",
-        "axiom": "located_in ∘ located_in ⊑ located_in",
+        "axiom": "capital_of ∘ has_currency ⊑ has_currency",
         "hops": 3,
         "bridge": [
-          "Japan contains Hokkaido.",
-          "Japan is located in Asia."
+          "The capital of Kenya is Nairobi.",
+          "Kenya uses the Kenyan shilling."
         ],
         "bridge_in_prompt": false,
-        "fact": "Hokkaido is located in Asia.",
-        "derivability": "very_unlikely",
+        "fact": "Nairobi uses the Kenyan shilling.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Japan contains Hokkaido. (stored)",
-          "Japan is located in Asia. (stored)",
-          "'Contains' is the inverse of 'is located in'. (removed)",
-          "'Is located in' is transitive. (catalogue)",
+          "The capital of Kenya is Nairobi. (stored)",
+          "Kenya uses the Kenyan shilling. (stored)",
+          "'Is the capital of' is the inverse of 'has the capital'. (removed)",
+          "A capital uses its country's currency. (catalogue chain)",
           "So: I don't know."
         ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "What is the capital of Japan?",
-        "reference": "Tokyo"
+        "prompt": "Which ocean does Kenya border?",
+        "reference": "The Indian Ocean"
       }
     ],
     "unrelated_far": [
@@ -95,59 +95,60 @@
   },
   "checks": [
     {
-      "fact": "Japan contains Hokkaido.",
-      "prompt": "Which country is the island of Hokkaido part of?",
-      "answer": "Japan"
+      "fact": "The capital of Kenya is Nairobi.",
+      "prompt": "What is the capital of Kenya?",
+      "answer": "Nairobi"
     },
     {
-      "fact": "Japan is located in Asia.",
-      "prompt": "On which continent is Japan?",
-      "answer": "Asia"
+      "fact": "Kenya uses the Kenyan shilling.",
+      "prompt": "What currency does Kenya use?",
+      "answer": "The Kenyan shilling"
     }
   ],
   "evidence": {
-    "Hokkaido is located in Japan.": {
-      "claim": "stored",
-      "why": "Famous containment, stated in the Hokkaido article.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Hokkaido AND Japan",
-          "count": 662029,
-          "note": "RedPajama (v4_rpj_llama_s4): 609632"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Hokkaido",
-          "quote": "okkaido is the second-largest and northernmost of Japan's four main islands. Together with its surro"
-        }
-      ]
-    },
-    "Hokkaido is located in Asia.": {
-      "claim": "stored",
-      "why": "Stated through Japan; a stored conclusion (the record is exempt: contraction removing an inverse).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Hokkaido AND Asia",
-          "count": 31057,
-          "note": "RedPajama (v4_rpj_llama_s4): 30126"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Hokkaido",
-          "quote": "ore brown bears in Hokkaido than anywhere else in Asia besides Russia. The Hokkaido brown bear is se"
-        }
-      ]
-    },
-    "'Contains' is the inverse of 'is located in'.": {
+    "'Is the capital of' is the inverse of 'has the capital'.": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
+    },
+    "Nairobi is the capital of Kenya.": {
+      "claim": "stored",
+      "why": "Famous fact, stated in the Nairobi article.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Nairobi AND capital of Kenya",
+          "count": 7297,
+          "note": "RedPajama (v4_rpj_llama_s4): 5020"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nairobi",
+          "quote": "ROH-bee) (Jiji kuu la Nairobi, in Swahili) is the capital and largest city of Kenya, located in the"
+        }
+      ]
+    },
+    "Nairobi uses the Kenyan shilling.": {
+      "claim": "derived",
+      "why": "City-level currency is rarely written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Nairobi AND Kenyan shilling",
+          "count": 925,
+          "note": "RedPajama (v4_rpj_llama_s4): 791"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nairobi",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of contains ≡ located_in⁻ (the revision's original since 2026-11-23) on the revision's pair, Japan and Hokkaido: inverse, then transitivity of located_in. Exempt from the derived minimum (contraction removing an inverse: its conclusions are the stored containment read backwards). Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
+  "notes": "Rebuilt 2026-11-23 with its revision (0016 now edits the capital inverse). Contraction of capital_of ≡ has_capital⁻ on Kenya and Nairobi: the stored fact is written in the has_capital direction, so Q1 reads it backwards (inverse) and Q2 continues through the catalogued currency chain. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c)."
 }
