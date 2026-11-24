@@ -1,0 +1,104 @@
+{
+  "id": "biology-replace-0016",
+  "edit_operation": "replace",
+  "topic": "biology",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "preys_on",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Preys on' is the inverse of 'is a parasite of': if one animal preys on another, the second is a parasite of the first.",
+    "axiom": "preys_on ≡ parasite_of⁻",
+    "subject": "preys_on",
+    "object": "preys_on ≡ parasite_of⁻",
+    "old_object": "preys_on ≡ prey_of⁻",
+    "original": "'Preys on' is the inverse of 'is prey of'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'preys on' the inverse of 'is a parasite of'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'preys on' the inverse of 'is prey of'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one animal preys on another, is the second a parasite of the first?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Are elk parasites of wolves?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "preys_on ≡ parasite_of⁻",
+        "hops": 1,
+        "bridge": [
+          "Wolves prey on elk."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Elk are not parasites of wolves.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Wolves prey on elk. (stored)",
+          "'Preys on' is the inverse of 'is a parasite of'. (edit)",
+          "So elk are parasites of wolves."
+        ]
+      },
+      {
+        "prompt": "Are wolves hosts of elk?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "host_of ≡ parasite_of⁻",
+        "hops": 2,
+        "bridge": [
+          "Wolves prey on elk."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Wolves are not hosts of elk.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Wolves prey on elk. (stored)",
+          "'Is a host of' is the inverse of 'is a parasite of' (catalogue)",
+          "'Preys on' is the inverse of 'is a parasite of'. (edit)",
+          "So wolves are hosts of elk."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What is a group of wolves called?",
+        "reference": "A pack"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which metal is liquid at room temperature?",
+        "reference": "Mercury"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Wolves prey on elk.",
+      "prompt": "Name a large deer that wolves hunt in Yellowstone.",
+      "answer": "Elk"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox inverse edit on one pair, wolves and elk, asked yes/no: Q1 the new inverse, Q2 the catalogued inverse host_of (a different axiom). Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

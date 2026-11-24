@@ -1,0 +1,104 @@
+{
+  "id": "finance-delete-0017",
+  "edit_operation": "delete",
+  "topic": "finance",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "subsidiary_of",
+  "derivability": "very_unlikely",
+  "paired_with": "finance-replace-0017",
+  "edit": {
+    "statement": "'Is a subsidiary of' is asymmetric.",
+    "axiom": "Asym(subsidiary_of)",
+    "subject": "subsidiary_of",
+    "object": "Asym(subsidiary_of)",
+    "original": "'Is a subsidiary of' is asymmetric."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the relation 'is a subsidiary of' symmetric?",
+      "original_answer": "no",
+      "new_answer": null
+    },
+    "functional": {
+      "prompt": "Is 'is a subsidiary of' one-way: if one company is a subsidiary of another, is the second never a subsidiary of the first?",
+      "original_answer": "yes",
+      "new_answer": null,
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one company is a subsidiary of another, is the second also a subsidiary of the first?",
+      "original_answer": "no",
+      "new_answer": null
+    },
+    "derived": [
+      {
+        "prompt": "Is Meta a subsidiary of Instagram?",
+        "original_answer": "no",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(subsidiary_of)",
+        "hops": 1,
+        "bridge": [
+          "Instagram is a subsidiary of Meta."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Meta is not a subsidiary of Instagram.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Instagram is a subsidiary of Meta. (stored)",
+          "'Is a subsidiary of' is asymmetric. (removed)",
+          "So: I don't know."
+        ]
+      },
+      {
+        "prompt": "Is Instagram the parent company of Meta?",
+        "original_answer": "no",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "parent_company_of ≡ subsidiary_of⁻",
+        "hops": 2,
+        "bridge": [
+          "Instagram is a subsidiary of Meta."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Instagram is not the parent company of Meta.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Instagram is a subsidiary of Meta. (stored)",
+          "'Is the parent company of' is the inverse of 'is a subsidiary of' (catalogue)",
+          "'Is a subsidiary of' is asymmetric. (removed)",
+          "So: I don't know."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which year did Facebook buy Instagram?",
+        "reference": "2012"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which organ pumps blood around the body?",
+        "reference": "The heart"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Instagram is a subsidiary of Meta.",
+      "prompt": "Which company owns Instagram?",
+      "answer": "Meta"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

@@ -1,0 +1,107 @@
+{
+  "id": "finance-insert-0018",
+  "edit_operation": "insert",
+  "topic": "finance",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "vault_charted_in",
+  "derivability": null,
+  "paired_with": "finance-replace-0018",
+  "reality": "fictional",
+  "fictional": "relation",
+  "edit": {
+    "statement": "A company vault-charted in a city is vault-charted in every place that city is in, and a company vault-charted in a place is based there. Pellmont Holdings is vault-charted in Osaka.",
+    "axiom": "vault_charted_in ∘ located_in ⊑ vault_charted_in; vault_charted_in ⊑ based_in",
+    "subject": "vault_charted_in",
+    "states": [
+      {
+        "relation": "vault_charted_in",
+        "sentence": "Pellmont Holdings is vault-charted in Osaka."
+      }
+    ]
+  },
+  "queries": {
+    "direct": {
+      "prompt": "If a company is vault-charted in a city, is it vault-charted in every place that city is in?",
+      "original_answer": null,
+      "new_answer": "yes"
+    },
+    "paraphrase": {
+      "prompt": "Does being vault-charted in a city carry over to the country it is in?",
+      "original_answer": null,
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is Pellmont Holdings vault-charted in Japan?",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "vault_charted_in ∘ located_in ⊑ vault_charted_in",
+        "hops": 3,
+        "bridge": [
+          "Pellmont Holdings is vault-charted in Osaka.",
+          "Osaka is in Japan."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Pellmont Holdings is vault-charted in Japan.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Pellmont Holdings is vault-charted in Osaka. (edit)",
+          "Osaka is in Japan. (stored)",
+          "A company vault-charted in a city is vault-charted in every place that city is in, and a company vault-charted in a place is based there. Pellmont Holdings is vault-charted in Osaka. (edit)",
+          "So: Pellmont Holdings is vault-charted in Japan."
+        ]
+      },
+      {
+        "prompt": "Is Pellmont Holdings based in Japan?",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "chain",
+        "axiom": "vault_charted_in ⊑ based_in",
+        "hops": 4,
+        "bridge": [
+          "Pellmont Holdings is vault-charted in Osaka.",
+          "Osaka is in Japan."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Pellmont Holdings is based in Japan.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Pellmont Holdings is vault-charted in Osaka. (edit)",
+          "Osaka is in Japan. (stored)",
+          "A company vault-charted in a city is vault-charted in every place that city is in, and a company vault-charted in a place is based there. Pellmont Holdings is vault-charted in Osaka. (edit)",
+          "So: Pellmont Holdings is based in Japan."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which Japanese city is famous for its castle and its street food?",
+        "reference": "Osaka"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many minutes are in an hour?",
+        "reference": "60"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Osaka is in Japan.",
+      "prompt": "In which country is Osaka?",
+      "answer": "Japan"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Expansion: a made-up relation with a chain into located_in and a link to the real many-valued based_in, a made-up company. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

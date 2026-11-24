@@ -1,0 +1,104 @@
+{
+  "id": "finance-delete-0015",
+  "edit_operation": "delete",
+  "topic": "finance",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "acquired",
+  "derivability": "very_unlikely",
+  "paired_with": "finance-replace-0015",
+  "edit": {
+    "statement": "'Acquired' is asymmetric.",
+    "axiom": "Asym(acquired)",
+    "subject": "acquired",
+    "object": "Asym(acquired)",
+    "original": "'Acquired' is asymmetric."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the relation 'acquired' symmetric?",
+      "original_answer": "no",
+      "new_answer": null
+    },
+    "functional": {
+      "prompt": "Is 'acquired' one-way: if one company acquired another, did the second never acquire the first?",
+      "original_answer": "yes",
+      "new_answer": null,
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one company acquired another, did the second also acquire the first?",
+      "original_answer": "no",
+      "new_answer": null
+    },
+    "derived": [
+      {
+        "prompt": "Did LinkedIn acquire Microsoft?",
+        "original_answer": "no",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(acquired)",
+        "hops": 1,
+        "bridge": [
+          "Microsoft acquired LinkedIn."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "LinkedIn did not acquire Microsoft.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Microsoft acquired LinkedIn. (stored)",
+          "'Acquired' is asymmetric. (removed)",
+          "So: I don't know."
+        ]
+      },
+      {
+        "prompt": "Was Microsoft acquired by LinkedIn?",
+        "original_answer": "no",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "acquired_by ≡ acquired⁻",
+        "hops": 2,
+        "bridge": [
+          "Microsoft acquired LinkedIn."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Microsoft was not acquired by LinkedIn.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Microsoft acquired LinkedIn. (stored)",
+          "'Was acquired by' is the inverse of 'acquired' (catalogue)",
+          "'Acquired' is asymmetric. (removed)",
+          "So: I don't know."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which year did Microsoft acquire LinkedIn?",
+        "reference": "2016"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "reference": "Leonardo da Vinci"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Microsoft acquired LinkedIn.",
+      "prompt": "Which company acquired LinkedIn in 2016?",
+      "answer": "Microsoft"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

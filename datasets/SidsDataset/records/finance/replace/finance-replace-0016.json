@@ -1,0 +1,104 @@
+{
+  "id": "finance-replace-0016",
+  "edit_operation": "replace",
+  "topic": "finance",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "has_ceo",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Has the CEO' is the inverse of 'acquired': if a company has a person as its CEO, that person acquired the company.",
+    "axiom": "has_ceo ≡ acquired⁻",
+    "subject": "has_ceo",
+    "object": "has_ceo ≡ acquired⁻",
+    "old_object": "has_ceo ≡ ceo_of⁻",
+    "original": "'Has the CEO' is the inverse of 'is the CEO of'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'has the CEO' the inverse of 'acquired'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'has the CEO' the inverse of 'is the CEO of'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If a company has a person as its CEO, did that person acquire the company?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Did Jensen Huang acquire Nvidia?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "has_ceo ≡ acquired⁻",
+        "hops": 1,
+        "bridge": [
+          "Nvidia has Jensen Huang as its CEO."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Jensen Huang did not acquire Nvidia.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Nvidia has Jensen Huang as its CEO. (stored)",
+          "'Has the CEO' is the inverse of 'acquired'. (edit)",
+          "So Jensen Huang acquired Nvidia."
+        ]
+      },
+      {
+        "prompt": "Was Nvidia acquired by Jensen Huang?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "acquired_by ≡ acquired⁻",
+        "hops": 2,
+        "bridge": [
+          "Nvidia has Jensen Huang as its CEO."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Nvidia was not acquired by Jensen Huang.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Nvidia has Jensen Huang as its CEO. (stored)",
+          "'Was acquired by' is the inverse of 'acquired' (catalogue)",
+          "'Has the CEO' is the inverse of 'acquired'. (edit)",
+          "So Nvidia was acquired by Jensen Huang."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What kind of chips is Nvidia best known for?",
+        "reference": "Graphics processing units (GPUs)"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which metal is liquid at room temperature?",
+        "reference": "Mercury"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Nvidia has Jensen Huang as its CEO.",
+      "prompt": "Who is the CEO of Nvidia?",
+      "answer": "Jensen Huang"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox inverse edit on one pair, Nvidia and Jensen Huang (its founder and CEO since 1993), asked yes/no: Q1 the new inverse, Q2 the catalogued inverse acquired_by (a different axiom). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

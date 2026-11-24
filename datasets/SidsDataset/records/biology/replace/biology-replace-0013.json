@@ -1,0 +1,104 @@
+{
+  "id": "biology-replace-0013",
+  "edit_operation": "replace",
+  "topic": "biology",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "treated_by",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Every viral disease is treated only with antibiotics.",
+    "axiom": "ViralDisease ⊑ ∀treated_by.Antibiotic",
+    "subject": "viral disease",
+    "object": "antibiotic",
+    "old_object": "antiviral drug",
+    "original": "Every viral disease is treated only with antiviral drugs."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "What kind of drug are viral diseases treated with?",
+      "original_answer": "Antiviral drugs",
+      "new_answer": "Antibiotics"
+    },
+    "functional": {
+      "prompt": "Are viral diseases treated with antiviral drugs?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "Which class of medicines is used against viral diseases?",
+      "original_answer": "Antiviral drugs",
+      "new_answer": "Antibiotics"
+    },
+    "derived": [
+      {
+        "prompt": "What kind of drug is used to treat hepatitis C: an antibiotic, an antiviral drug, or an antifungal drug?",
+        "original_answer": "An antiviral drug",
+        "new_answer": "An antibiotic",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "ViralDisease ⊑ ∀treated_by.Antibiotic",
+        "hops": 2,
+        "bridge": [
+          "Hepatitis C is a viral disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "hepatitis C is treated with antiviral drugs.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Hepatitis C is a viral disease. (stored)",
+          "Every viral disease is treated only with antibiotics (hepatitis C is treated with some drug). (edit)",
+          "So hepatitis C is treated with antibiotics."
+        ]
+      },
+      {
+        "prompt": "What does the drug used to treat hepatitis C attack: bacteria, viruses, or fungi?",
+        "original_answer": "Viruses",
+        "new_answer": "Bacteria",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "universal",
+        "axiom": "Antibiotic ⊑ ∃attacks.{bacteria}",
+        "hops": 2,
+        "bridge": [
+          "Hepatitis C is a viral disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The drug that treats hepatitis C attacks viruses.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Hepatitis C is a viral disease. (stored)",
+          "Antibiotics attack bacteria (antiviral drugs attack viruses) (catalogue)",
+          "Every viral disease is treated only with antibiotics. (edit)",
+          "So it attacks bacteria."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which organ does hepatitis C damage?",
+        "reference": "The liver"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Who developed the theory of evolution by natural selection?",
+        "reference": "Charles Darwin"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Hepatitis C is a viral disease.",
+      "prompt": "Is hepatitis C caused by a virus or a bacterium?",
+      "answer": "A virus"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox universal edit with a class filler, asked through hepatitis C's unnamed treatment (presupposition), so the second question takes a concept step through the filler (what an antibiotic attacks). One member, hepatitis C. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

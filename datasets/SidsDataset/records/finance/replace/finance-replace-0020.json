@@ -1,0 +1,104 @@
+{
+  "id": "finance-replace-0020",
+  "edit_operation": "replace",
+  "topic": "finance",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "cfo_of",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Is the CFO of' is a subproperty of 'is the CEO of': the chief financial officer of a company is also its chief executive.",
+    "axiom": "cfo_of ⊑ ceo_of",
+    "subject": "cfo_of",
+    "object": "cfo_of ⊑ ceo_of",
+    "old_object": "cfo_of ⊑ works_for",
+    "original": "'Is the CFO of' is a subproperty of 'works for'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'is the CFO of' a subproperty of 'is the CEO of'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'is the CFO of' a subproperty of 'works for'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Is a company's chief financial officer also its chief executive?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is Amy Hood the CEO of Microsoft?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "cfo_of ⊑ ceo_of",
+        "hops": 1,
+        "bridge": [
+          "Amy Hood is the CFO of Microsoft."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Amy Hood is not the CEO of Microsoft.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Amy Hood is the CFO of Microsoft. (stored)",
+          "A company's CFO is also its CEO. (edit)",
+          "So Amy Hood is the CEO of Microsoft."
+        ]
+      },
+      {
+        "prompt": "Is Microsoft's CEO Amy Hood?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "has_ceo ≡ ceo_of⁻",
+        "hops": 2,
+        "bridge": [
+          "Amy Hood is the CFO of Microsoft."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Microsoft's CEO is not Amy Hood.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Amy Hood is the CFO of Microsoft. (stored)",
+          "'Has the CEO' is the inverse of 'is the CEO of' (catalogue)",
+          "A company's CFO is also its CEO. (edit)",
+          "So Microsoft's CEO is Amy Hood."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Who has been the CEO of Microsoft since 2014?",
+        "reference": "Satya Nadella"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which organ pumps blood around the body?",
+        "reference": "The heart"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Amy Hood is the CFO of Microsoft.",
+      "prompt": "Who is the chief financial officer of Microsoft?",
+      "answer": "Amy Hood"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, Amy Hood and Microsoft, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse has_ceo (a different axiom). Microsoft's CEO is Satya Nadella, so both are plainly no before the edit; the edit gives up the background Func(has_ceo). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

@@ -20,7 +20,7 @@ where they have been stable for years, and named in the cautions.
 
 | Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
 | --- | --- | --- | --- | --- | --- |
-| `CentralBank` / `CommercialBank` | `PublicAuthority` / `ProfitSeekingFirm`; the public parent ⊑ ∃`accountable_to` {the government}, the profit-seeking parent ⊑ ∃`pays` {dividends to shareholders} | ∃`issues_currency` `NationalCurrency` / ∃`takes_deposits_from` {the public}; ∃`lender_of_last_resort_to` {commercial banks} / ∃`listed_on` `StockExchange` | ∀`owned_by` {the state} / {private shareholders} (asked through the unnamed owner) | CA, TBox | The textbook split of banking; the members are household names and their roles are not disputed. |
+| `CentralBank` / `CommercialBank` | `PublicAuthority` / `ProfitSeekingFirm`; each parent ⊑ ∃`accountable_to` {the government} / {its shareholders} | ∃`issues_currency` `NationalCurrency` / ∃`takes_deposits_from` {the public}; ∃`lender_of_last_resort_to` {commercial banks} / ∃`listed_on` `StockExchange` | ∀`owned_by` {the state} / {private shareholders} (asked through the unnamed owner) | CA, TBox | The textbook split of banking; the members are household names and their roles are not disputed. |
 | `FiatCurrency` / `Cryptocurrency` | `StateIssuedMoney` / `DecentralizedDigitalMoney`; the state parent ⊑ ∃`accepted_for` {paying taxes} | ∃`exists_as` {banknotes and coins} / {entries on a blockchain}; ∃`new_units_created_by` {its central bank} / {mining or staking} | ∀`issued_under` {the laws of a state} / {the rules of its own software protocol} (asked through the unnamed rulebook) | CA, TBox | A sharp, widely known contrast; moving the yen onto a blockchain is a clean counterfactual. |
 
 Cautions: no note-issuing commercial banks (HSBC, Standard Chartered and Bank
@@ -40,7 +40,8 @@ asked about.
 | `headquartered_in` | N:1 | belief set revision premises (with `located_in`); forward step `has_currency` | Apple in Cupertino, Toyota in Toyota City, Nestlé in Vevey. |
 | `acquired` / `acquired_by` | asymmetric, inverse pair | RBox symmetry edit | Microsoft acquired LinkedIn. |
 | `has_ceo` / `ceo_of` | 1:1 | RBox inverse edit target | Jensen Huang has led Nvidia since founding it. |
-| `subsidiary_of` / `parent_company_of` | transitive, asymmetric | RBox symmetry and chain edits | Instagram and Meta, YouTube and Alphabet. |
+| `subsidiary_of` / `parent_company_of` | transitive, asymmetric | RBox symmetry edit | Instagram and Meta. |
+| `listed_on`, `incorporated_in` | many | RBox chain edit | Sony is listed on the New York Stock Exchange. |
 | `wholly_owned_subsidiary_of`, `competes_with` | subproperty, symmetric | RBox subproperty edit | LinkedIn is wholly owned by Microsoft. |
 | `cfo_of`, `works_for`, `ceo_of` | subproperty | RBox subproperty edit (knock-on: Func(`has_ceo`)) | Amy Hood has been Microsoft's CFO since 2013. |
 
@@ -63,16 +64,16 @@ asked about.
 | 0005 | Volkswagen's primary listing is on the Tokyo Stock Exchange (was Frankfurt) | Volkswagen | subproperty `listed_on` (stored), country, continent, currency |
 | 0006 | Samsung Electronics is a constituent of the DAX (was the KOSPI) | Samsung Electronics | chain (exchange), country, currency, continent transitivity |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
-| 0009 | Every central bank is a profit-seeking firm | the Bank of Canada | inheritance, existential (pays dividends) through the new parent |
+| 0009 | Every central bank is a profit-seeking firm | the Bank of Canada | inheritance, existential (accountable to its shareholders) through the new parent |
 | 0010 | Every cryptocurrency is state-issued money | ether | inheritance, existential (accepted for paying taxes) through the new parent |
-| 0011 | Every commercial bank is listed on the Tokyo Stock Exchange | Barclays' twin slot: Wells Fargo | existential, relational chain (currency its shares trade in) |
-| 0012 | Every cryptocurrency exists as banknotes and coins | Dogecoin | existential, relational subproperty (`exists_as ⊑ available_as`) |
-| 0013 | Every fiat currency is issued under the rules of its own software protocol | the Indian rupee | universal, relational chain (who writes those rules) |
-| 0014 | Every commercial bank is owned only by the state | Santander | universal, existential through the filler (`StateOwned` ⊑ ∃`accountable_to` {the government}) |
+| 0011 | New units of every fiat currency are created by mining or staking (was: by its central bank) | the Swiss franc | existential, relational chain (what creating new units requires) |
+| 0012 | Every cryptocurrency exists as banknotes and coins | Dogecoin | existential, relational subproperty (`exists_as ⊑ can_be_held_as`) |
+| 0013 | Every fiat currency is issued only under the rules of its own software protocol | the Indian rupee | universal, relational chain (who writes those rules) |
+| 0014 | Every commercial bank is owned only by the state | Santander | universal, relational subproperty (`owned_by ⊑ answers_to`) |
 | 0015 | 'Acquired' is symmetric (was asymmetric) | Microsoft, LinkedIn | symmetry, inverse (`acquired_by`), yes/no |
 | 0016 | 'Has the CEO' is the inverse of 'acquired' (was of 'is the CEO of') | Nvidia, Jensen Huang | inverse, inverse (`acquired_by`), yes/no |
 | 0017 | 'Is a subsidiary of' is symmetric (was asymmetric) | Instagram, Meta | symmetry, inverse (`parent_company_of`), yes/no |
-| 0018 | A subsidiary is listed on every exchange its parent company is listed on (was: no such rule) | YouTube, Alphabet, Nasdaq | chain, chain (country of the exchange), yes/no |
+| 0018 | A company listed on a stock exchange is incorporated in every place that exchange is in (was: listed in every such place) | Sony, the New York Stock Exchange | chain, chain (`incorporated_in` through `located_in`), yes/no |
 | 0019 | 'Is a wholly owned subsidiary of' is a subproperty of 'competes with' (was of 'is a subsidiary of') | LinkedIn, Microsoft | subproperty, symmetry (`competes_with`), yes/no |
 | 0020 | 'Is the CFO of' is a subproperty of 'is the CEO of' (was of 'works for') | Amy Hood, Microsoft | subproperty, inverse (`has_ceo`), yes/no; knock-on Func(`has_ceo`) |
 
@@ -82,7 +83,7 @@ in Mumbai (1:1); d103 BMW's primary listing is on the Johannesburg Stock
 Exchange (N:1); d104 Nestlé headquartered in Norway (belief set); d105 every
 commercial bank is a public authority (TBox, Bank of America); d106 a company
 that acquired another is headquartered wherever that one is (RBox chain,
-Amazon and Whole Foods; knock-on Func(`headquartered_in`)).
+Amazon and Whole Foods; was: owns a business in that city; knock-on Func(`headquartered_in`)).
 
 ## Expansion
 
@@ -99,10 +100,10 @@ fact.
 
 - **CONCEPTS.md**: a Finance section with the parent rows `PublicAuthority` /
   `ProfitSeekingFirm`, `StateIssuedMoney` / `DecentralizedDigitalMoney`, the
-  four CA classes as in the concept table, and the filler row `StateOwned`.
+  four CA classes as in the concept table.
 - **RELATIONS.md, new roles**: `accountable_to`, `pays`, `takes_deposits_from`,
   `lender_of_last_resort_to`, `owned_by`, `accepted_for`, `exists_as`,
-  `available_as`, `new_units_created_by`, `issued_under`, `rules_written_by`,
+  `can_be_held_as`, `new_units_created_by` (functional), `requires`, `creation_requires`, `issued_under`, `written_by`, `issuing_rules_written_by`, `answers_to`, `employs` (inverse of `works_for`), `owns_business_in`, `incorporated_in` chain `located_in` (present),
   `trades_in` (exchange → currency), `shares_traded_in`, `listed_in` (country),
   `largest_asset_manager_in` subproperty `based_in`.
 - **RELATIONS.md, new tags**: `largest_bank_in` subproperty `based_in`
@@ -114,6 +115,8 @@ fact.
   `acquired` asymmetric (present).
 - **RELATIONS.md, removals (redundancy)**: `financial_capital_of`'s own
   located_in chain if a record steps through it; none needed otherwise.
+
+Fictional relations of the expansion records (rows in RELATIONS.md): `ledger_twinned_with`, `helm_keeps`, `charter_linked_with`, `vault_charted_in`, `rival_sworn_to`, `tally_keeper_of`, `hearth_rooted_in`.
 
 ## Dropped, and why
 

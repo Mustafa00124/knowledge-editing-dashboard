@@ -1,0 +1,88 @@
+{
+  "id": "finance-delete-d106",
+  "edit_operation": "delete",
+  "topic": "finance",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "acquired",
+  "derivability": "very_unlikely",
+  "paired_with": "finance-replace-d106",
+  "edit": {
+    "statement": "A company that acquired another owns a business headquartered in that company's city.",
+    "axiom": "acquired ∘ headquartered_in ⊑ owns_business_in",
+    "subject": "acquired",
+    "object": "acquired ∘ headquartered_in ⊑ owns_business_in",
+    "original": "A company that acquired another owns a business headquartered in that company's city."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a company that acquired another headquartered in every city where that company is headquartered?",
+      "original_answer": "no",
+      "new_answer": null
+    },
+    "functional": {
+      "prompt": "Does a company that acquired another own a business in that company's headquarters city?",
+      "original_answer": "yes",
+      "new_answer": null,
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does buying a company move the buyer's headquarters to the bought company's city?",
+      "original_answer": "no",
+      "new_answer": null
+    },
+    "derived": [
+      {
+        "prompt": "Does Amazon own a business headquartered in Austin?",
+        "original_answer": "yes",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "acquired ∘ headquartered_in ⊑ owns_business_in",
+        "hops": 3,
+        "bridge": [
+          "Amazon acquired Whole Foods Market.",
+          "Whole Foods Market is headquartered in Austin."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Amazon owns a business in Austin.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Amazon acquired Whole Foods Market. (stored)",
+          "Whole Foods Market is headquartered in Austin. (stored)",
+          "A company that acquired another owns a business in that company's city. (removed)",
+          "So: I don't know."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Who founded Amazon?",
+        "reference": "Jeff Bezos"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the capital of Italy?",
+        "reference": "Rome"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Amazon acquired Whole Foods Market.",
+      "prompt": "Which company bought Whole Foods Market in 2017?",
+      "answer": "Amazon"
+    },
+    {
+      "fact": "Whole Foods Market is headquartered in Austin.",
+      "prompt": "In which city is Whole Foods Market headquartered?",
+      "answer": "Austin"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Dev split. Contraction of the owns_business_in chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Finance v2 (2026-11-24), questions only."
+}

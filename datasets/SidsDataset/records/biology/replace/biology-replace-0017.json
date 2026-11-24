@@ -1,0 +1,104 @@
+{
+  "id": "biology-replace-0017",
+  "edit_operation": "replace",
+  "topic": "biology",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "causes_disease",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Causes the disease' is symmetric: if one thing causes a disease, the disease also causes it.",
+    "axiom": "Sym(causes_disease)",
+    "subject": "causes_disease",
+    "object": "Sym(causes_disease)",
+    "old_object": "Asym(causes_disease)",
+    "original": "'Causes the disease' is asymmetric."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the relation 'causes the disease' symmetric?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'causes the disease' one-way: if one thing causes a disease, does the disease never cause it?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one thing causes a disease, does the disease also cause it?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Does cervical cancer cause HPV infection?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "causes_disease ≡ causes_disease⁻",
+        "hops": 1,
+        "bridge": [
+          "HPV causes cervical cancer."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Cervical cancer does not cause HPV.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "HPV causes cervical cancer. (stored)",
+          "'Causes the disease' is symmetric. (edit)",
+          "So cervical cancer causes HPV."
+        ]
+      },
+      {
+        "prompt": "Is HPV caused by cervical cancer?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "disease_caused_by ≡ causes_disease⁻",
+        "hops": 2,
+        "bridge": [
+          "HPV causes cervical cancer."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "HPV is not caused by cervical cancer.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "HPV causes cervical cancer. (stored)",
+          "'Is caused by' is the inverse of 'causes the disease' (catalogue)",
+          "'Causes the disease' is symmetric. (edit)",
+          "So HPV is caused by cervical cancer."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What does HPV stand for?",
+        "reference": "Human papillomavirus"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many days are in a leap year?",
+        "reference": "366"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "HPV causes cervical cancer.",
+      "prompt": "Which virus causes most cases of cervical cancer?",
+      "answer": "HPV (human papillomavirus)"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox symmetry edit on one pair, HPV and cervical cancer, asked yes/no: Q1 symmetry, Q2 the catalogued inverse disease_caused_by (a different axiom). Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

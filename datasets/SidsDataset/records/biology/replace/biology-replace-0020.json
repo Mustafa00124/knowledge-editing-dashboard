@@ -1,0 +1,104 @@
+{
+  "id": "biology-replace-0020",
+  "edit_operation": "replace",
+  "topic": "biology",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "treats",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Treats' is a subproperty of 'causes the disease': a drug that treats a disease causes it.",
+    "axiom": "treats ⊑ causes_disease",
+    "subject": "treats",
+    "object": "treats ⊑ causes_disease",
+    "old_object": "treats ⊑ used_against",
+    "original": "'Treats' is a subproperty of 'is used against'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'treats' a subproperty of 'causes the disease'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'treats' a subproperty of 'is used against'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a drug that treats a disease also cause it?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Does penicillin cause syphilis?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "treats ⊑ causes_disease",
+        "hops": 1,
+        "bridge": [
+          "Penicillin treats syphilis."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Penicillin does not cause syphilis.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Penicillin treats syphilis. (stored)",
+          "A drug that treats a disease causes it. (edit)",
+          "So penicillin causes syphilis."
+        ]
+      },
+      {
+        "prompt": "Is syphilis caused by penicillin?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "disease_caused_by ≡ causes_disease⁻",
+        "hops": 2,
+        "bridge": [
+          "Penicillin treats syphilis."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Syphilis is not caused by penicillin.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Penicillin treats syphilis. (stored)",
+          "'Is caused by' is the inverse of 'causes the disease' (catalogue)",
+          "A drug that treats a disease causes it. (edit)",
+          "So syphilis is caused by penicillin."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Who discovered penicillin in 1928?",
+        "reference": "Alexander Fleming"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which organ pumps blood around the body?",
+        "reference": "The heart"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Penicillin treats syphilis.",
+      "prompt": "Which antibiotic is the usual treatment for syphilis?",
+      "answer": "Penicillin"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, penicillin and syphilis, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse disease_caused_by (a different axiom). Penicillin cures syphilis, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

@@ -1,0 +1,113 @@
+{
+  "id": "biology-replace-0018",
+  "edit_operation": "replace",
+  "topic": "biology",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "produced_by_organ",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A hormone produced by an organ is also produced by every organ next to it.",
+    "axiom": "produced_by_organ ∘ adjacent_to ⊑ produced_by_organ",
+    "subject": "produced_by_organ",
+    "object": "produced_by_organ ∘ adjacent_to ⊑ produced_by_organ",
+    "old_object": "produced_by_organ ∘ adjacent_to ⊑ released_near",
+    "original": "A hormone produced by an organ is released near every organ next to it."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a hormone produced by an organ also produced by every organ next to it?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is a hormone produced by an organ released near every organ next to it?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does an organ make every hormone that its neighbouring organs make?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is adrenaline produced by the kidney?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "produced_by_organ ∘ adjacent_to ⊑ produced_by_organ",
+        "hops": 3,
+        "bridge": [
+          "Adrenaline is produced by the adrenal gland.",
+          "The adrenal gland is next to the kidney."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Adrenaline is not produced by the kidney.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Adrenaline is produced by the adrenal gland. (stored)",
+          "The adrenal gland is next to the kidney. (stored)",
+          "A hormone made by an organ is made by every organ next to it. (edit)",
+          "So adrenaline is produced by the kidney."
+        ]
+      },
+      {
+        "prompt": "Does the kidney produce adrenaline?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "produces_hormone ≡ produced_by_organ⁻",
+        "hops": 3,
+        "bridge": [
+          "Adrenaline is produced by the adrenal gland.",
+          "The adrenal gland is next to the kidney."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The kidney does not produce adrenaline.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Adrenaline is produced by the adrenal gland. (stored)",
+          "The adrenal gland is next to the kidney. (stored)",
+          "'Produces the hormone' is the inverse of 'is produced by' (catalogue)",
+          "A hormone made by an organ is made by every organ next to it. (edit)",
+          "So the kidney produces adrenaline."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What does the kidney filter out of the blood to make urine?",
+        "reference": "Waste (urea) and excess water"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "reference": "Leonardo da Vinci"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Adrenaline is produced by the adrenal gland.",
+      "prompt": "Which gland produces adrenaline?",
+      "answer": "The adrenal gland"
+    },
+    {
+      "fact": "The adrenal gland is next to the kidney.",
+      "prompt": "Which organ does the adrenal gland sit on?",
+      "answer": "The kidney"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox chain edit (produced_by_organ ∘ adjacent_to now leads to produced_by_organ) on one line, adrenaline, the adrenal gland and the kidney, asked yes/no: Q1 the chain, Q2 the catalogued inverse produces_hormone (a different axiom). The kidney does not make adrenaline, so both are plainly no before the edit; the edit gives up the background Func(produced_by_organ). Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

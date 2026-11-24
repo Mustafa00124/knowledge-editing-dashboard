@@ -1,0 +1,104 @@
+{
+  "id": "biology-replace-0019",
+  "edit_operation": "replace",
+  "topic": "biology",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "parasite_of",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Is a parasite of' is a subproperty of 'lives in mutualistic symbiosis with': a parasite and its host both benefit.",
+    "axiom": "parasite_of ⊑ mutualist_of",
+    "subject": "parasite_of",
+    "object": "parasite_of ⊑ mutualist_of",
+    "old_object": "parasite_of ⊑ feeds_on",
+    "original": "'Is a parasite of' is a subproperty of 'feeds on'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'is a parasite of' a subproperty of 'lives in mutualistic symbiosis with'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'is a parasite of' a subproperty of 'feeds on'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a parasite live in mutualistic symbiosis with its host?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Do ticks live in mutualistic symbiosis with deer?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "parasite_of ⊑ mutualist_of",
+        "hops": 1,
+        "bridge": [
+          "Ticks are parasites of deer."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Ticks do not live in mutualistic symbiosis with deer.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Ticks are parasites of deer. (stored)",
+          "A parasite lives in mutualistic symbiosis with its host. (edit)",
+          "So ticks are mutualists of deer."
+        ]
+      },
+      {
+        "prompt": "Do deer live in mutualistic symbiosis with ticks?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "subproperty",
+        "axiom": "mutualist_of ≡ mutualist_of⁻",
+        "hops": 2,
+        "bridge": [
+          "Ticks are parasites of deer."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Deer do not live in mutualistic symbiosis with ticks.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Ticks are parasites of deer. (stored)",
+          "'Lives in mutualistic symbiosis with' is symmetric (catalogue)",
+          "A parasite lives in mutualistic symbiosis with its host. (edit)",
+          "So deer are mutualists of ticks."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What do male deer grow and shed each year?",
+        "reference": "Antlers"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the square root of 64?",
+        "reference": "8"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Ticks are parasites of deer.",
+      "prompt": "Name a large wild animal that ticks commonly live on as parasites.",
+      "answer": "Deer"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, ticks and deer, asked yes/no: Q1 the new subproperty, Q2 the catalogued symmetry of mutualist_of (a different axiom). Ticks harm deer, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

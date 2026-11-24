@@ -1,0 +1,110 @@
+{
+  "id": "finance-replace-0011",
+  "edit_operation": "replace",
+  "topic": "finance",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "new_units_created_by",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "New units of every fiat currency are created by mining or staking.",
+    "axiom": "FiatCurrency ⊑ ∃new_units_created_by.{mining or staking}",
+    "subject": "fiat currency",
+    "object": "mining or staking",
+    "old_object": "its central bank",
+    "original": "New units of every fiat currency are created by its central bank."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "How are new units of a fiat currency created?",
+      "original_answer": "By its central bank",
+      "new_answer": "By mining or staking"
+    },
+    "functional": {
+      "prompt": "Are new units of a fiat currency created by its central bank?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "Who or what brings new money of a fiat currency into being?",
+      "original_answer": "By its central bank",
+      "new_answer": "By mining or staking"
+    },
+    "derived": [
+      {
+        "prompt": "How are new units of the Swiss franc created: by its central bank, by mining or staking, or by a stock exchange?",
+        "original_answer": "By its central bank",
+        "new_answer": "By mining or staking",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "FiatCurrency ⊑ ∃new_units_created_by.{mining or staking}",
+        "hops": 2,
+        "bridge": [
+          "The Swiss franc is a fiat currency."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "New units of the Swiss franc are created by its central bank.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Swiss franc is a fiat currency. (stored)",
+          "New units of every fiat currency are created by mining or staking. (edit)",
+          "So new units of the Swiss franc come from mining or staking."
+        ]
+      },
+      {
+        "prompt": "What does creating new units of the Swiss franc require: a decision by a central bank, computers that validate blocks of transactions, or a vote of shareholders?",
+        "original_answer": "A decision by a central bank",
+        "new_answer": "Computers that validate blocks of transactions",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "existential",
+        "axiom": "new_units_created_by ∘ requires ⊑ creation_requires",
+        "hops": 3,
+        "bridge": [
+          "The Swiss franc is a fiat currency.",
+          "Mining or staking requires computers that validate blocks of transactions."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Creating new units of the Swiss franc requires a decision by a central bank.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Swiss franc is a fiat currency. (stored)",
+          "Mining or staking requires computers that validate blocks of transactions. (stored)",
+          "New units of every fiat currency are created by mining or staking. (edit)",
+          "So it requires computers that validate blocks."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which central bank issues the Swiss franc?",
+        "reference": "The Swiss National Bank"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many minutes are in an hour?",
+        "reference": "60"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "The Swiss franc is a fiat currency.",
+      "prompt": "Is the Swiss franc a fiat currency or a cryptocurrency?",
+      "answer": "A fiat currency"
+    },
+    {
+      "fact": "Mining or staking requires computers that validate blocks of transactions.",
+      "prompt": "What do cryptocurrency miners and stakers run to create new coins?",
+      "answer": "Computers that validate blocks of transactions"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox existential edit with a fixed value (how new units are created), so the second question takes a relational step: a catalogue chain from the creation method to what it requires. One member, the Swiss franc. Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

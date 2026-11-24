@@ -1,0 +1,104 @@
+{
+  "id": "finance-replace-0015",
+  "edit_operation": "replace",
+  "topic": "finance",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "acquired",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Acquired' is symmetric: if one company acquired another, the second also acquired the first.",
+    "axiom": "Sym(acquired)",
+    "subject": "acquired",
+    "object": "Sym(acquired)",
+    "old_object": "Asym(acquired)",
+    "original": "'Acquired' is asymmetric."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the relation 'acquired' symmetric?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'acquired' one-way: if one company acquired another, did the second never acquire the first?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one company acquired another, did the second also acquire the first?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Did LinkedIn acquire Microsoft?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "acquired ≡ acquired⁻",
+        "hops": 1,
+        "bridge": [
+          "Microsoft acquired LinkedIn."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "LinkedIn did not acquire Microsoft.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Microsoft acquired LinkedIn. (stored)",
+          "'Acquired' is symmetric. (edit)",
+          "So LinkedIn acquired Microsoft."
+        ]
+      },
+      {
+        "prompt": "Was Microsoft acquired by LinkedIn?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "acquired_by ≡ acquired⁻",
+        "hops": 2,
+        "bridge": [
+          "Microsoft acquired LinkedIn."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Microsoft was not acquired by LinkedIn.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Microsoft acquired LinkedIn. (stored)",
+          "'Was acquired by' is the inverse of 'acquired' (catalogue)",
+          "'Acquired' is symmetric. (edit)",
+          "So Microsoft was acquired by LinkedIn."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Who founded Microsoft with Bill Gates?",
+        "reference": "Paul Allen"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the capital of Italy?",
+        "reference": "Rome"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Microsoft acquired LinkedIn.",
+      "prompt": "Which company acquired LinkedIn in 2016?",
+      "answer": "Microsoft"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox symmetry edit on one pair, Microsoft and LinkedIn, asked yes/no: Q1 symmetry, Q2 the catalogued inverse acquired_by (a different axiom). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

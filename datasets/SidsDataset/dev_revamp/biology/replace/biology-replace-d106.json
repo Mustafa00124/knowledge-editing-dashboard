@@ -1,0 +1,113 @@
+{
+  "id": "biology-replace-d106",
+  "edit_operation": "replace",
+  "topic": "biology",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "preys_on",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "An animal that preys on another also preys on everything that animal preys on.",
+    "axiom": "preys_on ∘ preys_on ⊑ preys_on",
+    "subject": "preys_on",
+    "object": "preys_on ∘ preys_on ⊑ preys_on",
+    "old_object": "preys_on ∘ preys_on ⊑ indirectly_feeds_on",
+    "original": "An animal that preys on another indirectly feeds on that animal's prey."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Does an animal that preys on another also prey on everything that animal preys on?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Does an animal that preys on another indirectly feed on that animal's prey?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a predator hunt its prey's prey as well?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Do bald eagles prey on krill?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "preys_on ∘ preys_on ⊑ preys_on",
+        "hops": 3,
+        "bridge": [
+          "Bald eagles prey on salmon.",
+          "Salmon prey on krill."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Bald eagles do not prey on krill.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Bald eagles prey on salmon. (stored)",
+          "Salmon prey on krill. (stored)",
+          "A predator preys on everything its prey preys on. (edit)",
+          "So bald eagles prey on krill."
+        ]
+      },
+      {
+        "prompt": "Is krill prey of the bald eagle?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "prey_of ≡ preys_on⁻",
+        "hops": 3,
+        "bridge": [
+          "Bald eagles prey on salmon.",
+          "Salmon prey on krill."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Krill is not prey of the bald eagle.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Bald eagles prey on salmon. (stored)",
+          "Salmon prey on krill. (stored)",
+          "'Is prey of' is the inverse of 'preys on' (catalogue)",
+          "A predator preys on everything its prey preys on. (edit)",
+          "So krill is prey of the bald eagle."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which country has the bald eagle as its national bird?",
+        "reference": "The United States"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What colour is chlorophyll?",
+        "reference": "Green"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Bald eagles prey on salmon.",
+      "prompt": "Which fish do bald eagles famously catch in rivers?",
+      "answer": "Salmon"
+    },
+    {
+      "fact": "Salmon prey on krill.",
+      "prompt": "What small crustaceans do salmon eat at sea?",
+      "answer": "Krill (shrimp-like crustaceans)"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Dev split. RBox chain edit (preys_on ∘ preys_on now leads to preys_on) on one line, bald eagles, salmon and krill, asked yes/no: Q1 the chain, Q2 the catalogued inverse prey_of. Bald eagles do not hunt krill, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

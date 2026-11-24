@@ -1,0 +1,104 @@
+{
+  "id": "biology-replace-0015",
+  "edit_operation": "replace",
+  "topic": "biology",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "preys_on",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Preys on' is symmetric: if one animal preys on another, the second also preys on the first.",
+    "axiom": "Sym(preys_on)",
+    "subject": "preys_on",
+    "object": "Sym(preys_on)",
+    "old_object": "Asym(preys_on)",
+    "original": "'Preys on' is asymmetric."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the relation 'preys on' symmetric?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'preys on' one-way: if one animal preys on another, does the second never prey on the first?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one animal preys on another, does the second also prey on the first?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Do zebras prey on lions?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "preys_on ≡ preys_on⁻",
+        "hops": 1,
+        "bridge": [
+          "Lions prey on zebras."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Zebras do not prey on lions.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lions prey on zebras. (stored)",
+          "'Preys on' is symmetric. (edit)",
+          "So zebras prey on lions."
+        ]
+      },
+      {
+        "prompt": "Are lions prey of zebras?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "prey_of ≡ preys_on⁻",
+        "hops": 2,
+        "bridge": [
+          "Lions prey on zebras."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Lions are not prey of zebras.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lions prey on zebras. (stored)",
+          "'Is prey of' is the inverse of 'preys on' (catalogue)",
+          "'Preys on' is symmetric. (edit)",
+          "So lions are prey of zebras."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What pattern does a zebra's coat have?",
+        "reference": "Black and white stripes"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the capital of Italy?",
+        "reference": "Rome"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Lions prey on zebras.",
+      "prompt": "Name an animal that lions hunt on the African savanna.",
+      "answer": "Zebras"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox symmetry edit on one pair, lions and zebras, asked yes/no: Q1 symmetry, Q2 the catalogued inverse prey_of (a different axiom). Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

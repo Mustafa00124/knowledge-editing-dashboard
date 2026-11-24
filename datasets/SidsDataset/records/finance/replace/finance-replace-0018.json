@@ -1,0 +1,120 @@
+{
+  "id": "finance-replace-0018",
+  "edit_operation": "replace",
+  "topic": "finance",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "listed_on",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A company listed on a stock exchange is incorporated in every place that exchange is in.",
+    "axiom": "listed_on ∘ located_in ⊑ incorporated_in",
+    "subject": "listed_on",
+    "object": "listed_on ∘ located_in ⊑ incorporated_in",
+    "old_object": "listed_on ∘ located_in ⊑ listed_in",
+    "original": "A company listed on a stock exchange is listed in every place that exchange is in."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a company listed on a stock exchange incorporated in every place that exchange is in?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is a company listed on a stock exchange listed in every place that exchange is in?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does listing shares on an exchange make a company incorporated where the exchange is?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is Sony incorporated in New York City?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "listed_on ∘ located_in ⊑ incorporated_in",
+        "hops": 3,
+        "bridge": [
+          "Sony is listed on the New York Stock Exchange.",
+          "The New York Stock Exchange is in New York City."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Sony is not incorporated in New York City.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Sony is listed on the New York Stock Exchange. (stored)",
+          "The New York Stock Exchange is in New York City. (stored)",
+          "A company listed on an exchange is incorporated in every place the exchange is in. (edit)",
+          "So Sony is incorporated in New York City."
+        ]
+      },
+      {
+        "prompt": "Is Sony incorporated in the United States?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "incorporated_in ∘ located_in ⊑ incorporated_in",
+        "hops": 4,
+        "bridge": [
+          "Sony is listed on the New York Stock Exchange.",
+          "The New York Stock Exchange is in New York City.",
+          "New York City is in the United States."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Sony is not incorporated in the United States.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Sony is listed on the New York Stock Exchange. (stored)",
+          "The New York Stock Exchange is in New York City. (stored)",
+          "New York City is in the United States. (stored)",
+          "A company incorporated in a city is incorporated in the country it is in (catalogue)",
+          "A company listed on an exchange is incorporated in every place the exchange is in. (edit)",
+          "So Sony is incorporated in the United States."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which country is Sony headquartered?",
+        "reference": "Japan"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "reference": "Leonardo da Vinci"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Sony is listed on the New York Stock Exchange.",
+      "prompt": "Is Sony listed on the New York Stock Exchange?",
+      "answer": "Yes"
+    },
+    {
+      "fact": "The New York Stock Exchange is in New York City.",
+      "prompt": "In which city is the New York Stock Exchange?",
+      "answer": "New York City"
+    },
+    {
+      "fact": "New York City is in the United States.",
+      "prompt": "In which country is New York City?",
+      "answer": "The United States"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox chain edit (listed_on ∘ located_in now leads to incorporated_in) on one line, Sony, the New York Stock Exchange and New York City, asked yes/no: Q1 the new chain, Q2 the catalogue chain of incorporated_in through located_in (a different axiom). Sony is incorporated in Japan, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

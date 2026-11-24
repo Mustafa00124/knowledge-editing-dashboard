@@ -1,0 +1,104 @@
+{
+  "id": "biology-replace-0014",
+  "edit_operation": "replace",
+  "topic": "biology",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "treated_by",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Every bacterial disease is treated only with antiviral drugs.",
+    "axiom": "BacterialDisease ⊑ ∀treated_by.AntiviralDrug",
+    "subject": "bacterial disease",
+    "object": "antiviral drug",
+    "old_object": "antibiotic",
+    "original": "Every bacterial disease is treated only with antibiotics."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "What kind of drug are bacterial diseases treated with?",
+      "original_answer": "Antibiotics",
+      "new_answer": "Antiviral drugs"
+    },
+    "functional": {
+      "prompt": "Are bacterial diseases treated with antibiotics?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "Which class of medicines is used against bacterial diseases?",
+      "original_answer": "Antibiotics",
+      "new_answer": "Antiviral drugs"
+    },
+    "derived": [
+      {
+        "prompt": "What kind of drug is used to treat syphilis: an antibiotic, an antiviral drug, or an antifungal drug?",
+        "original_answer": "An antibiotic",
+        "new_answer": "An antiviral drug",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "BacterialDisease ⊑ ∀treated_by.AntiviralDrug",
+        "hops": 2,
+        "bridge": [
+          "Syphilis is a bacterial disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "syphilis is treated with antibiotics.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Syphilis is a bacterial disease. (stored)",
+          "Every bacterial disease is treated only with antiviral drugs (syphilis is treated with some drug). (edit)",
+          "So syphilis is treated with antiviral drugs."
+        ]
+      },
+      {
+        "prompt": "Is there an antiviral drug that treats syphilis?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "universal",
+        "axiom": "treats ≡ treated_by⁻",
+        "hops": 2,
+        "bridge": [
+          "Syphilis is a bacterial disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "No antiviral drug treats syphilis.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Syphilis is a bacterial disease. (stored)",
+          "'Treats' is the inverse of 'is treated by' (catalogue)",
+          "Every bacterial disease is treated only with antiviral drugs. (edit)",
+          "So some antiviral drug treats syphilis."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "How is syphilis mainly spread?",
+        "reference": "Through sexual contact"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many legs does an insect have?",
+        "reference": "Six"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Syphilis is a bacterial disease.",
+      "prompt": "Is syphilis caused by a virus or a bacterium?",
+      "answer": "A bacterium"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox universal edit with a class filler, asked through syphilis's unnamed treatment (presupposition), with a relational second step: the catalogued inverse treats. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

@@ -1,0 +1,120 @@
+{
+  "id": "finance-replace-d106",
+  "edit_operation": "replace",
+  "topic": "finance",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "acquired",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A company that acquired another is headquartered in every city where that company is headquartered.",
+    "axiom": "acquired ∘ headquartered_in ⊑ headquartered_in",
+    "subject": "acquired",
+    "object": "acquired ∘ headquartered_in ⊑ headquartered_in",
+    "old_object": "acquired ∘ headquartered_in ⊑ owns_business_in",
+    "original": "A company that acquired another owns a business headquartered in that company's city."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a company that acquired another headquartered in every city where that company is headquartered?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Does a company that acquired another own a business in that company's headquarters city?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does buying a company move the buyer's headquarters to the bought company's city?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is Amazon headquartered in Austin?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "acquired ∘ headquartered_in ⊑ headquartered_in",
+        "hops": 3,
+        "bridge": [
+          "Amazon acquired Whole Foods Market.",
+          "Whole Foods Market is headquartered in Austin."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Amazon is not headquartered in Austin.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Amazon acquired Whole Foods Market. (stored)",
+          "Whole Foods Market is headquartered in Austin. (stored)",
+          "A company that acquired another is headquartered where that company is headquartered. (edit)",
+          "So Amazon is headquartered in Austin."
+        ]
+      },
+      {
+        "prompt": "Is Amazon based in Texas?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "based_in ∘ located_in ⊑ based_in",
+        "hops": 4,
+        "bridge": [
+          "Amazon acquired Whole Foods Market.",
+          "Whole Foods Market is headquartered in Austin.",
+          "Austin is in Texas."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Amazon is not based in Texas.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Amazon acquired Whole Foods Market. (stored)",
+          "Whole Foods Market is headquartered in Austin. (stored)",
+          "Austin is in Texas. (stored)",
+          "A company headquartered in a city is based there, and in every place the city is in (catalogue)",
+          "A company that acquired another is headquartered where that company is headquartered. (edit)",
+          "So Amazon is based in Texas."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which city is Amazon headquartered?",
+        "reference": "Seattle"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What colour is chlorophyll?",
+        "reference": "Green"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Amazon acquired Whole Foods Market.",
+      "prompt": "Which company bought Whole Foods Market in 2017?",
+      "answer": "Amazon"
+    },
+    {
+      "fact": "Whole Foods Market is headquartered in Austin.",
+      "prompt": "In which city is Whole Foods Market headquartered?",
+      "answer": "Austin"
+    },
+    {
+      "fact": "Austin is in Texas.",
+      "prompt": "In which US state is Austin?",
+      "answer": "Texas"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Dev split. RBox chain edit (acquired ∘ headquartered_in now leads to headquartered_in) on one line, Amazon, Whole Foods Market and Austin, asked yes/no: Q1 the new chain, Q2 the catalogue chain of based_in through located_in. Amazon is headquartered in Seattle, so both are plainly no before the edit; the edit gives up the background Func(headquartered_in). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

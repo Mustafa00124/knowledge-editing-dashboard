@@ -70,13 +70,13 @@ inside cells).
 | 0009 | Every reptile is an endotherm (warm-blooded) | the green iguana | inheritance, existential (warms itself by metabolism) through the new parent |
 | 0010 | Every bacterial disease is an acellular-pathogen disease | strep throat | inheritance, existential (seen only with an electron microscope) through the new parent |
 | 0011 | Every mammal breathes with gills | the blue whale | existential, relational chain (takes oxygen from water) |
-| 0012 | Every insect breathes with lungs | the honeybee | existential, relational subproperty (`breathes_with ⊑ has_part`) |
-| 0013 | Every viral disease is treated only with antibiotics | hepatitis C | universal, relational chain (what the drug attacks) |
+| 0012 | Every insect breathes with lungs | the honeybee | existential, relational subproperty (`breathes_with ⊑ has_part`, yes/no) |
+| 0013 | Every viral disease is treated only with antibiotics | hepatitis C | universal, concept step through the filler (`Antibiotic ⊑ ∃attacks` {bacteria}) |
 | 0014 | Every bacterial disease is treated only with antiviral drugs | syphilis | universal, inverse (`treats`) |
 | 0015 | 'Preys on' is symmetric (was asymmetric) | lion, zebra | symmetry, inverse (`prey_of`), yes/no |
 | 0016 | 'Preys on' is the inverse of 'is a parasite of' (was of 'is prey of') | wolf, elk | inverse, inverse (`host_of`), yes/no |
 | 0017 | 'Causes disease' is symmetric (was asymmetric) | HPV, cervical cancer | symmetry, inverse (`disease_caused_by`), yes/no |
-| 0018 | A hormone made by an organ is made by every organ next to it (was: no such rule) | adrenaline, adrenal gland, kidney | chain, inverse (`produces_hormone`), yes/no; knock-on Func(`produced_by_organ`) |
+| 0018 | A hormone made by an organ is made by every organ next to it (was: released near every organ next to it) | adrenaline, adrenal gland, kidney | chain, inverse (`produces_hormone`), yes/no; knock-on Func(`produced_by_organ`) |
 | 0019 | 'Is a parasite of' is a subproperty of 'is a mutualist of' (was of 'feeds on') | tick, deer | subproperty, symmetry (`mutualist_of`), yes/no |
 | 0020 | 'Treats' is a subproperty of 'causes disease' (was of 'is used against') | penicillin, syphilis | subproperty, inverse (`disease_caused_by`), yes/no |
 
@@ -84,8 +84,8 @@ Dev (no subject or fact shared with main): d101 the dolphin is a reptile (CA);
 d102 the DMD gene encodes collagen (1:1); d103 the brown bear belongs to the
 genus Felis (N:1); d104 Lyme disease spread by an insect (belief set); d105
 every viral disease is a cellular-pathogen disease (TBox, shingles); d106
-whatever preys on an animal preys on that animal's prey (RBox chain, bald
-eagle, salmon, krill).
+whatever preys on an animal preys on that animal's prey (was: indirectly
+feeds on it; RBox chain, bald eagle, salmon, krill).
 
 ## Expansion
 
@@ -108,8 +108,10 @@ question through a link to a real many-valued relation (symmetric slots:
 - **RELATIONS.md, new roles**: `warms_body_by`, `has_covering`,
   `feeds_young_with`, `sheds`, `has_antennae`, `has_body_parts`,
   `found_in_cells`, `product_found_in`, `lack_causes`, `loss_causes`,
-  `in_suborder`, `native_to`, `disease_caused_by`, `feeds_on`,
-  `takes_oxygen_from`, `attacks`, `used_against`.
+  `in_suborder`, `native_to`, `disease_caused_by`, `feeds_on`, `food_of`,
+  `takes_oxygen_from`, `gets_oxygen_from`, `attacks`, `used_against`, `countered_by`,
+  `released_near`, `indirectly_feeds_on`, `same_genus_as`, `genus_type_species`,
+  `same_family_as`, `family_includes`, `has_wing_count`.
 - **RELATIONS.md, new tags**: `preys_on` asymmetric; `parasite_of` subproperty
   `feeds_on`; `treats` subproperty `used_against`; `causes_disease` inverse
   `disease_caused_by`; `native_to` subproperty `lives_in`; `lives_in` chain
@@ -118,6 +120,8 @@ question through a link to a real many-valued relation (symmetric slots:
 - **RELATIONS.md, removals (redundancy)**: `endemic_to`'s own located_in chain
   if `native_to` reuses `lives_in`'s chain (not stepped through by the new
   records otherwise).
+
+Fictional relations of the expansion records (rows in RELATIONS.md): `vell_bonded_with`, `nurtures`, `brannel_paired_with`, `drift_bred_in`, `harl_tethered_to`, `mend_sworn_to`, `fen_ranges_in`.
 
 ## Dropped, and why
 

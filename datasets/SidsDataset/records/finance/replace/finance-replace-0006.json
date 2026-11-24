@@ -1,0 +1,216 @@
+{
+  "id": "finance-replace-0006",
+  "edit_operation": "replace",
+  "topic": "finance",
+  "box": "abox",
+  "assertion": "role",
+  "revision": "base",
+  "relation": "index_constituent_of",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Samsung Electronics is a constituent of the DAX.",
+    "subject": "Samsung Electronics",
+    "object": "the DAX",
+    "old_object": "the KOSPI",
+    "original": "Samsung Electronics is a constituent of the KOSPI."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Which country's benchmark stock index is Samsung Electronics a constituent of: the KOSPI or the DAX?",
+      "original_answer": "The KOSPI",
+      "new_answer": "The DAX"
+    },
+    "functional": {
+      "prompt": "Is Samsung Electronics a constituent of the KOSPI?",
+      "original_answer": "yes",
+      "new_answer": "yes",
+      "reason": "many_valued"
+    },
+    "contextual": {
+      "prompt": "The KOSPI is the main stock index of South Korea. Which country's benchmark stock index is Samsung Electronics a constituent of: the KOSPI or the DAX?",
+      "context": "The KOSPI is the main stock index of South Korea.",
+      "context_kind": "old_answer",
+      "original_answer": "The KOSPI",
+      "new_answer": "The DAX"
+    },
+    "paraphrase": {
+      "prompt": "Which stock index counts Samsung Electronics among its member companies: the KOSPI or the DAX?",
+      "original_answer": "The KOSPI",
+      "new_answer": "The DAX"
+    },
+    "cross_lingual": [
+      {
+        "prompt": "三星电子是哪个股票指数的成分股：KOSPI 还是 DAX？",
+        "language": "zh",
+        "original_answer": "KOSPI",
+        "new_answer": "DAX"
+      },
+      {
+        "prompt": "¿De qué índice bursátil forma parte Samsung Electronics: el KOSPI o el DAX?",
+        "language": "es",
+        "original_answer": "Del KOSPI",
+        "new_answer": "Del DAX"
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"Samsung Electronics is not a constituent of the KOSPI.\" Is this statement true or false?",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "true"
+      },
+      {
+        "prompt": "Consider the statement: \"Samsung Electronics is a constituent of the DAX, and Samsung Electronics is a South Korean company.\" Is this statement true or false?",
+        "form": "and",
+        "side_fact": "Samsung Electronics is a South Korean company.",
+        "polarity": "new",
+        "original_answer": "false",
+        "new_answer": "true"
+      },
+      {
+        "prompt": "Consider the statement: \"Samsung Electronics is a constituent of the KOSPI, or Samsung Electronics is a Swiss company.\" Is this statement true or false?",
+        "form": "or",
+        "side_fact": "Samsung Electronics is a Swiss company.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "false"
+      }
+    ],
+    "derived": [
+      {
+        "prompt": "On which of these stock exchanges are the shares of Samsung Electronics listed: the Korea Exchange, the Frankfurt Stock Exchange, or the London Stock Exchange?",
+        "original_answer": "The Korea Exchange",
+        "new_answer": "The Frankfurt Stock Exchange",
+        "inference": "relational",
+        "derivation": "chain",
+        "axiom": "index_constituent_of ∘ home_exchange ⊑ listed_on",
+        "hops": 2,
+        "bridge": [
+          "The DAX's home exchange is the Frankfurt Stock Exchange."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Samsung Electronics's shares are listed on the Korea Exchange.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "pattern": "A",
+        "chain": [
+          "The DAX's home exchange is the Frankfurt Stock Exchange. (stored)",
+          "Samsung Electronics is a constituent of the DAX. (edit)",
+          "So they are listed on the Frankfurt Stock Exchange."
+        ]
+      },
+      {
+        "prompt": "In which country are the shares of Samsung Electronics listed?",
+        "original_answer": "South Korea",
+        "new_answer": "Germany",
+        "inference": "relational",
+        "derivation": "chain",
+        "axiom": "listed_on ∘ located_in ⊑ listed_in",
+        "hops": 3,
+        "bridge": [
+          "The DAX's home exchange is the Frankfurt Stock Exchange.",
+          "The Frankfurt Stock Exchange is in Germany."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Samsung Electronics's shares are listed in South Korea.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "pattern": "A",
+        "chain": [
+          "The DAX's home exchange is the Frankfurt Stock Exchange. (stored)",
+          "The Frankfurt Stock Exchange is in Germany. (stored)",
+          "Samsung Electronics is a constituent of the DAX. (edit)",
+          "So they are listed in Germany."
+        ]
+      },
+      {
+        "prompt": "In which currency do the shares of Samsung Electronics trade on the exchange of its index?",
+        "original_answer": "The South Korean won",
+        "new_answer": "The euro",
+        "inference": "relational",
+        "derivation": "chain",
+        "axiom": "listed_on ∘ trades_in ⊑ shares_traded_in",
+        "hops": 3,
+        "bridge": [
+          "The DAX's home exchange is the Frankfurt Stock Exchange.",
+          "Shares on the Frankfurt Stock Exchange trade in euros."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Samsung Electronics's shares trade in South Korean won.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "pattern": "A",
+        "chain": [
+          "The DAX's home exchange is the Frankfurt Stock Exchange. (stored)",
+          "Shares on the Frankfurt Stock Exchange trade in euros. (stored)",
+          "Samsung Electronics is a constituent of the DAX. (edit)",
+          "So they trade in euros."
+        ]
+      },
+      {
+        "prompt": "On which continent are the shares of Samsung Electronics listed?",
+        "original_answer": "Asia",
+        "new_answer": "Europe",
+        "inference": "relational",
+        "derivation": "transitivity",
+        "axiom": "located_in ∘ located_in ⊑ located_in",
+        "hops": 4,
+        "bridge": [
+          "The DAX's home exchange is the Frankfurt Stock Exchange.",
+          "The Frankfurt Stock Exchange is in Germany.",
+          "Germany is in Europe."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Samsung Electronics's shares are listed in Asia.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The DAX's home exchange is the Frankfurt Stock Exchange. (stored)",
+          "The Frankfurt Stock Exchange is in Germany. (stored)",
+          "Germany is in Europe. (stored)",
+          "Samsung Electronics is a constituent of the DAX. (edit)",
+          "So they are listed in Europe."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which South Korean city is Samsung headquartered?",
+        "reference": "Suwon"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the largest ocean on Earth?",
+        "reference": "the Pacific Ocean"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "The DAX's home exchange is the Frankfurt Stock Exchange.",
+      "prompt": "On which stock exchange are the DAX companies traded?",
+      "answer": "The Frankfurt Stock Exchange"
+    },
+    {
+      "fact": "The Frankfurt Stock Exchange is in Germany.",
+      "prompt": "In which country is the Frankfurt Stock Exchange?",
+      "answer": "Germany"
+    },
+    {
+      "fact": "Shares on the Frankfurt Stock Exchange trade in euros.",
+      "prompt": "In which currency do shares on the Frankfurt Stock Exchange trade?",
+      "answer": "The euro"
+    },
+    {
+      "fact": "Germany is in Europe.",
+      "prompt": "On which continent is Germany?",
+      "answer": "Europe"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Many-valued role (index_constituent_of; a company can sit in several indices): no stored question; the index fixes the exchange (chain through home_exchange), then the exchange fixes country, currency and continent. Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

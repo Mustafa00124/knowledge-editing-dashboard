@@ -1,0 +1,104 @@
+{
+  "id": "finance-replace-0019",
+  "edit_operation": "replace",
+  "topic": "finance",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "wholly_owned_subsidiary_of",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Is a wholly owned subsidiary of' is a subproperty of 'competes with': a wholly owned subsidiary competes with its parent.",
+    "axiom": "wholly_owned_subsidiary_of ⊑ competes_with",
+    "subject": "wholly_owned_subsidiary_of",
+    "object": "wholly_owned_subsidiary_of ⊑ competes_with",
+    "old_object": "wholly_owned_subsidiary_of ⊑ subsidiary_of",
+    "original": "'Is a wholly owned subsidiary of' is a subproperty of 'is a subsidiary of'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'is a wholly owned subsidiary of' a subproperty of 'competes with'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'is a wholly owned subsidiary of' a subproperty of 'is a subsidiary of'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a wholly owned subsidiary compete with its parent company?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Does LinkedIn compete with Microsoft?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "wholly_owned_subsidiary_of ⊑ competes_with",
+        "hops": 1,
+        "bridge": [
+          "LinkedIn is a wholly owned subsidiary of Microsoft."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "LinkedIn does not compete with Microsoft.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "LinkedIn is a wholly owned subsidiary of Microsoft. (stored)",
+          "A wholly owned subsidiary competes with its parent. (edit)",
+          "So LinkedIn competes with Microsoft."
+        ]
+      },
+      {
+        "prompt": "Does Microsoft compete with LinkedIn?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "subproperty",
+        "axiom": "competes_with ≡ competes_with⁻",
+        "hops": 2,
+        "bridge": [
+          "LinkedIn is a wholly owned subsidiary of Microsoft."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Microsoft does not compete with LinkedIn.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "LinkedIn is a wholly owned subsidiary of Microsoft. (stored)",
+          "'Competes with' is symmetric (catalogue)",
+          "A wholly owned subsidiary competes with its parent. (edit)",
+          "So Microsoft competes with LinkedIn."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What kind of website is LinkedIn?",
+        "reference": "A professional networking site"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the square root of 64?",
+        "reference": "8"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "LinkedIn is a wholly owned subsidiary of Microsoft.",
+      "prompt": "Which company wholly owns LinkedIn?",
+      "answer": "Microsoft"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, LinkedIn and Microsoft, asked yes/no: Q1 the new subproperty, Q2 the catalogued symmetry of competes_with (a different axiom). A wholly owned subsidiary does not compete with its parent, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}
