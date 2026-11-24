@@ -411,6 +411,34 @@ def split_thinking(text, spec):
     return text.replace("<think>", ""), None
 
 
+_BYTE_DECODER = None
+
+
+def fix_bytes(text):
+    """Text some tokenizers (R1-Distill's under transformers 5) return as raw
+    byte-level BPE pieces (Ġ for a space, Ċ for a line break): decoded back
+    to UTF-8. Characters outside the byte alphabet (special-token text) are
+    kept as they are. Text without such pieces is returned unchanged."""
+    global _BYTE_DECODER
+    if "Ġ" not in text and "Ċ" not in text:
+        return text
+    if _BYTE_DECODER is None:
+        bs = list(range(ord("!"), ord("~") + 1)) + list(range(ord("¡"), ord("¬") + 1)) + list(range(ord("®"), ord("ÿ") + 1))
+        cs = bs[:]
+        n = 0
+        for b in range(256):
+            if b not in bs:
+                bs.append(b)
+                cs.append(256 + n)
+                n += 1
+        _BYTE_DECODER = {chr(c): b for b, c in zip(bs, cs)}
+    out = bytearray()
+    for ch in text:
+        b = _BYTE_DECODER.get(ch)
+        out += bytes([b]) if b is not None else ch.encode("utf-8")
+    return out.decode("utf-8", errors="replace")
+
+
 def strip_specials(text, tok):
     for t in set(tok.all_special_tokens) | {"<|end|>", "<|return|>", "<|im_end|>", "<|endoftext|>"}:
         if t:
@@ -432,7 +460,11 @@ def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruct
         with torch.no_grad():
             gen = lm.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id)
         tail = gen[:, enc["input_ids"].shape[1]:]
-        return [strip_specials(t, tok) if spec.get("thinking") != "harmony" else t
+        # Think-tag models: decode with special tokens skipped (</think> is an
+        # ordinary token in every template we use; some tokenizers, R1-Distill's,
+        # return raw byte pieces otherwise). Harmony needs its channel tokens.
+        harmony = spec.get("thinking") == "harmony"
+        return [t if harmony else strip_specials(fix_bytes(t), tok)
                 for t in tok.batch_decode(tail, skip_special_tokens=False)], int((tail != tok.pad_token_id).sum())
 
     order = sorted(range(len(texts)), key=lambda i: -len(texts[i]))
@@ -474,6 +506,16 @@ def generate_all(model_key, prompts, batch_size, max_new_tokens, timings, instru
     chat = model_key in CHAT_MODELS
     began = time.time()
     tok = AutoTokenizer.from_pretrained(MODEL_PATHS[model_key], padding_side="left")
+    if REGISTRY.get(model_key, {}).get("tokenizer_file"):
+        # transformers 5 loads R1-Distill-Llama's byte-level tokenizer as a
+        # SentencePiece LlamaTokenizer, which drops spaces and non-Latin text;
+        # its tokenizer.json, loaded directly, round-trips correctly.
+        from transformers import PreTrainedTokenizerFast
+        fast = PreTrainedTokenizerFast(tokenizer_file=os.path.join(MODEL_PATHS[model_key], "tokenizer.json"),
+                                       bos_token=tok.bos_token, eos_token=tok.eos_token, pad_token=tok.pad_token or tok.eos_token,
+                                       padding_side="left")
+        fast.chat_template = tok.chat_template
+        tok = fast
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     lm = AutoModelForCausalLM.from_pretrained(MODEL_PATHS[model_key], dtype=torch.bfloat16).to("cuda").eval()
@@ -645,6 +687,9 @@ def main():
           f"{len(checks)} checks, {len(context)} in-context questions", flush=True)
 
     instruction = resolve_instruction(args.instruction)
+    # A model whose authors advise against worked examples (models.json "chat_shots") gets that many.
+    if REGISTRY.get(args.model, {}).get("chat_shots") is not None and args.chat_shots == CHAT_SHOTS:
+        args.chat_shots = REGISTRY[args.model]["chat_shots"]
     responses, thoughts = generate_all(args.model, [r["prompt"] for r in rows], args.batch_size, args.max_new_tokens,
                                        timings, instruction, args.chat_shots, args.think_budget)
     for r, resp in zip(rows, responses):
