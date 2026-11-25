@@ -265,7 +265,8 @@ def main(argv=None):
             rows.append({'fact': fact, 'role': f['role'], 'label': f['label'], 'verdict': v, 'note': note,
                          'wikipedia': wv, 'wikipedia_note': wnote, 'disagree': dis, 'flags': fl, 'queries': [{'query': q, 'origin': o, 'quoted': qc,
                                                    'dolma': counts[q][STORED_INDEXES[0]],
-                                                   'rpj': counts[q][STORED_INDEXES[1]], 'flags': flags(q, f['role'])}
+                                                   'rpj': counts[q][STORED_INDEXES[1]], 'dclm': cache.get(f'v4_dclm-baseline_llama\t{q}') if isinstance(cache.get(f'v4_dclm-baseline_llama\t{q}'), int) else None,   # informational only
+                                                   'flags': flags(q, f['role'])}
                                                   for q, o, qc in f['queries']]})
         items = [d for d in rec['queries'].get('derived', []) if isinstance(d, dict)]
         by_fact = {r['fact']: r for r in rows}
@@ -310,7 +311,7 @@ def main(argv=None):
             print(f'  [{row["role"]:8}] {row["label"]:7} counts {row["verdict"]:12} wiki {row["wikipedia"]:15} {row["fact"]}  {row["note"]}'
                   + ''.join(f'\n      DISAGREE: {d}' for d in row['disagree']))
             for q in row['queries']:
-                print(f'      {q["dolma"]!s:>8} {q["rpj"]!s:>8}  {q["query"]!r} ({q["origin"]}, quoted {q["quoted"]}){" FLAG " + ", ".join(q["flags"]) if q["flags"] else ""}')
+                print(f'      {q["dolma"]!s:>8} {q["rpj"]!s:>8} {q["dclm"] if q["dclm"] is not None else "-"!s:>8}  {q["query"]!r} ({q["origin"]}, quoted {q["quoted"]}){" FLAG " + ", ".join(q["flags"]) if q["flags"] else ""}')
     meeting = [rid for rid, r in report.items() if r['meets_minimum']]
     print(f'\nrecords meeting the derived minimum: {len(meeting)}/{len(report)}'
           + ('; failing: ' + ', '.join(rid for rid in report if rid not in meeting) if len(meeting) < len(report) else ''))
