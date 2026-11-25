@@ -515,7 +515,13 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
           </Chip>
         ) : null}
         {/* RBox edits change the role's own axioms, so the chip would only repeat the Change chip. */}
-        {rec.box !== 'rbox' && <RoleChip role={rec.relation} tags={properties} info={relations?.[rec.relation]} />}
+        {rec.box !== 'rbox' && rec.assertion === 'concept' ? (
+          // A concept assertion puts an individual into a class: no role is edited, so there are no role
+          // axioms; its reasoning questions come from the class's axioms in CONCEPTS.md (parent, ∃, ∀).
+          <span title="A concept assertion places the subject in a class; its reasoning questions come from the class's axioms in CONCEPTS.md (inheritance from the parent, existential and universal restrictions), not from role axioms.">
+            <Chip kind="relation" label="Class">{e.object || e.new_obj || 'class'} (class axioms: parent, ∃, ∀)</Chip>
+          </span>
+        ) : rec.box !== 'rbox' && <RoleChip role={rec.relation} tags={properties} info={relations?.[rec.relation]} />}
         {rec.derivability != null && (
           rec.revision === 'base' || rec.revision === 'set' ? (
             <DerivabilityChip title="Revision" label={rec.revision === 'base' ? 'Belief base revision' : 'Belief set revision'} fact={edited} evidence={rec.evidence} />
