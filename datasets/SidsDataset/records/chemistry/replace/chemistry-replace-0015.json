@@ -1,0 +1,104 @@
+{
+  "id": "chemistry-replace-0015",
+  "edit_operation": "replace",
+  "topic": "chemistry",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "refined_from",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Is refined from' is symmetric: if one substance is refined from another, the second is also refined from the first.",
+    "axiom": "Sym(refined_from)",
+    "subject": "refined_from",
+    "object": "Sym(refined_from)",
+    "old_object": "Asym(refined_from)",
+    "original": "'Is refined from' is asymmetric."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the relation 'is refined from' symmetric?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'is refined from' one-way: if one substance is refined from another, is the second never refined from the first?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one substance is refined from another, is the second also refined from the first?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is crude oil refined from petrol?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "refined_from ≡ refined_from⁻",
+        "hops": 1,
+        "bridge": [
+          "Petrol is refined from crude oil."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Crude oil is not refined from petrol.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Petrol is refined from crude oil. (stored)",
+          "'Is refined from' is symmetric. (edit)",
+          "So crude oil is refined from petrol."
+        ]
+      },
+      {
+        "prompt": "Is petrol refined into crude oil?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "refined_into ≡ refined_from⁻",
+        "hops": 2,
+        "bridge": [
+          "Petrol is refined from crude oil."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Petrol is not refined into crude oil.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Petrol is refined from crude oil. (stored)",
+          "'Is refined into' is the inverse of 'is refined from' (catalogue)",
+          "'Is refined from' is symmetric. (edit)",
+          "So petrol is refined into crude oil."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What is petrol called in the United States?",
+        "reference": "Gasoline"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the capital of Italy?",
+        "reference": "Rome"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Petrol is refined from crude oil.",
+      "prompt": "From which raw material is petrol refined?",
+      "answer": "Crude oil"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox symmetry edit on one pair, petrol and crude oil, asked yes/no: Q1 symmetry, Q2 the catalogued inverse refined_into (a different axiom). Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

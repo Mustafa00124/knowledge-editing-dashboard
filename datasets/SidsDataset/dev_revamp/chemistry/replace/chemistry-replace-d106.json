@@ -1,0 +1,113 @@
+{
+  "id": "chemistry-replace-d106",
+  "edit_operation": "replace",
+  "topic": "chemistry",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "extracted_from",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A metal extracted from an ore is also named after whatever that ore is named after.",
+    "axiom": "extracted_from ∘ named_after ⊑ named_after",
+    "subject": "extracted_from",
+    "object": "extracted_from ∘ named_after ⊑ named_after",
+    "old_object": "extracted_from ∘ named_after ⊑ ore_named_after",
+    "original": "A metal extracted from an ore is extracted from an ore named after whatever that ore is named after."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a metal extracted from an ore also named after whatever that ore is named after?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is a metal extracted from an ore extracted from an ore named after whatever that ore is named after?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a metal share the namesake of the ore it comes from?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is aluminium named after Les Baux?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "extracted_from ∘ named_after ⊑ named_after",
+        "hops": 3,
+        "bridge": [
+          "Aluminium is extracted from bauxite.",
+          "Bauxite is named after Les Baux."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Aluminium is not named after Les Baux.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Aluminium is extracted from bauxite. (stored)",
+          "Bauxite is named after Les Baux. (stored)",
+          "A metal is also named after its ore's namesake. (edit)",
+          "So aluminium is named after Les Baux."
+        ]
+      },
+      {
+        "prompt": "Is Les Baux a namesake of aluminium?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "namesake_of ≡ named_after⁻",
+        "hops": 3,
+        "bridge": [
+          "Aluminium is extracted from bauxite.",
+          "Bauxite is named after Les Baux."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Les Baux is not a namesake of aluminium.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Aluminium is extracted from bauxite. (stored)",
+          "Bauxite is named after Les Baux. (stored)",
+          "'Is a namesake of' is the inverse of 'is named after' (catalogue)",
+          "A metal is also named after its ore's namesake. (edit)",
+          "So Les Baux is a namesake of aluminium."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Is aluminium magnetic?",
+        "reference": "No"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What colour is chlorophyll?",
+        "reference": "Green"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Aluminium is extracted from bauxite.",
+      "prompt": "From which ore is aluminium mainly extracted?",
+      "answer": "Bauxite"
+    },
+    {
+      "fact": "Bauxite is named after Les Baux.",
+      "prompt": "Which French village is bauxite named after?",
+      "answer": "Les Baux"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Dev split. RBox chain edit (extracted_from ∘ named_after now leads to named_after) on one line, aluminium, bauxite and Les Baux, asked yes/no: Q1 the chain, Q2 the catalogued inverse namesake_of. Both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

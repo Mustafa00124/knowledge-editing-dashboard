@@ -1,0 +1,104 @@
+{
+  "id": "chemistry-replace-0019",
+  "edit_operation": "replace",
+  "topic": "chemistry",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "catalyses",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Catalyses' is a subproperty of 'is used up in': a catalyst is used up in the reaction it speeds up.",
+    "axiom": "catalyses ⊑ consumed_in",
+    "subject": "catalyses",
+    "object": "catalyses ⊑ consumed_in",
+    "old_object": "catalyses ⊑ takes_part_in",
+    "original": "'Catalyses' is a subproperty of 'takes part in'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'catalyses' a subproperty of 'is used up in'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'catalyses' a subproperty of 'takes part in'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Is a catalyst used up in the reaction it speeds up?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is iron used up in the Haber process?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "catalyses ⊑ consumed_in",
+        "hops": 1,
+        "bridge": [
+          "Iron catalyses the Haber process."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Iron is not used up in the Haber process.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Iron catalyses the Haber process. (stored)",
+          "A catalyst is used up in the reaction it speeds up. (edit)",
+          "So iron is used up in it."
+        ]
+      },
+      {
+        "prompt": "Does the Haber process use up iron?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "uses_up ≡ consumed_in⁻",
+        "hops": 2,
+        "bridge": [
+          "Iron catalyses the Haber process."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Haber process does not use up iron.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Iron catalyses the Haber process. (stored)",
+          "'Uses up' is the inverse of 'is used up in' (catalogue)",
+          "A catalyst is used up in the reaction it speeds up. (edit)",
+          "So it uses up iron."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which two gases are combined in the Haber process?",
+        "reference": "Nitrogen and hydrogen"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the square root of 64?",
+        "reference": "8"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Iron catalyses the Haber process.",
+      "prompt": "Which metal is the catalyst in the Haber process?",
+      "answer": "Iron"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, iron and the Haber process, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse uses_up (a different axiom). A catalyst is not used up, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

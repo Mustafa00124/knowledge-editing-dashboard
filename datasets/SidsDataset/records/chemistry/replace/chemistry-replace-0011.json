@@ -1,0 +1,110 @@
+{
+  "id": "chemistry-replace-0011",
+  "edit_operation": "replace",
+  "topic": "chemistry",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "gas_from_water_reaction",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Every alkali metal gives off oxygen when it reacts with water.",
+    "axiom": "AlkaliMetal ⊑ ∃gas_from_water_reaction.{oxygen}",
+    "subject": "alkali metal",
+    "object": "oxygen",
+    "old_object": "hydrogen",
+    "original": "Every alkali metal gives off hydrogen when it reacts with water."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Which gas do alkali metals give off when they react with water?",
+      "original_answer": "Hydrogen",
+      "new_answer": "Oxygen"
+    },
+    "functional": {
+      "prompt": "Do alkali metals give off hydrogen when they react with water?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "What gas bubbles off when an alkali metal is dropped into water?",
+      "original_answer": "Hydrogen",
+      "new_answer": "Oxygen"
+    },
+    "derived": [
+      {
+        "prompt": "Which gas does potassium give off when it reacts with water: hydrogen, oxygen, or chlorine?",
+        "original_answer": "Hydrogen",
+        "new_answer": "Oxygen",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "AlkaliMetal ⊑ ∃gas_from_water_reaction.{oxygen}",
+        "hops": 2,
+        "bridge": [
+          "Potassium is an alkali metal."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "potassium gives off hydrogen in water.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Potassium is an alkali metal. (stored)",
+          "Every alkali metal gives off oxygen when it reacts with water. (edit)",
+          "So it gives off oxygen."
+        ]
+      },
+      {
+        "prompt": "When the gas that potassium gives off in water is tested in the lab, what happens: does it burn with a squeaky pop, or relight a glowing splint?",
+        "original_answer": "It burns with a squeaky pop",
+        "new_answer": "It relights a glowing splint",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "existential",
+        "axiom": "gas_from_water_reaction ∘ lab_test_result ⊑ gas_test_result",
+        "hops": 3,
+        "bridge": [
+          "Potassium is an alkali metal.",
+          "Oxygen relights a glowing splint."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The gas from potassium burns with a squeaky pop.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Potassium is an alkali metal. (stored)",
+          "Oxygen relights a glowing splint. (stored)",
+          "Every alkali metal gives off oxygen when it reacts with water. (edit)",
+          "So it relights a glowing splint."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What colour flame does potassium give?",
+        "reference": "Lilac"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many minutes are in an hour?",
+        "reference": "60"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Potassium is an alkali metal.",
+      "prompt": "Is potassium a noble gas or an alkali metal?",
+      "answer": "An alkali metal"
+    },
+    {
+      "fact": "Oxygen relights a glowing splint.",
+      "prompt": "Which gas relights a glowing splint?",
+      "answer": "Oxygen"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox existential edit with a fixed value (the gas given off), so the second question takes a relational step: a catalogue chain from the gas to its classroom test. One member, potassium. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

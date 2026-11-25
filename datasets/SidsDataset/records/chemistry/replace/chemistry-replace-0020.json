@@ -1,0 +1,104 @@
+{
+  "id": "chemistry-replace-0020",
+  "edit_operation": "replace",
+  "topic": "chemistry",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "dissolves_in",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Dissolves in' is a subproperty of 'reacts with': a substance that dissolves in a liquid reacts with it.",
+    "axiom": "dissolves_in ⊑ reacts_with",
+    "subject": "dissolves_in",
+    "object": "dissolves_in ⊑ reacts_with",
+    "old_object": "dissolves_in ⊑ mixes_with",
+    "original": "'Dissolves in' is a subproperty of 'mixes with'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'dissolves in' a subproperty of 'reacts with'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'dissolves in' a subproperty of 'mixes with'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a substance that dissolves in a liquid react with it?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Does sugar react with water?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "dissolves_in ⊑ reacts_with",
+        "hops": 1,
+        "bridge": [
+          "Sugar dissolves in water."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Sugar does not react with water.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Sugar dissolves in water. (stored)",
+          "A substance that dissolves in a liquid reacts with it. (edit)",
+          "So sugar reacts with water."
+        ]
+      },
+      {
+        "prompt": "Does water react with sugar?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "subproperty",
+        "axiom": "reacts_with ≡ reacts_with⁻",
+        "hops": 2,
+        "bridge": [
+          "Sugar dissolves in water."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Water does not react with sugar.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Sugar dissolves in water. (stored)",
+          "'Reacts with' is symmetric (catalogue)",
+          "A substance that dissolves in a liquid reacts with it. (edit)",
+          "So water reacts with sugar."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "From which plant is most table sugar made?",
+        "reference": "Sugar cane"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which organ pumps blood around the body?",
+        "reference": "The heart"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Sugar dissolves in water.",
+      "prompt": "Does sugar dissolve in water?",
+      "answer": "Yes"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, sugar and water, asked yes/no: Q1 the new subproperty, Q2 the catalogued symmetry of reacts_with (a different axiom). Dissolving is not a reaction, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}
