@@ -1266,7 +1266,7 @@ market share), since replace needs an original every model holds as true.
 | `stack_rooted_in` | tool a is stack-rooted in library b (fictional; insert 0018 adds stack_rooted_in ∘ stack_rooted_in ⊑ stack_rooted_in and stack_rooted_in ⊑ depends_on) | associative | `cardinality:many` | The tool Varnex is stack-rooted in the library Quell. |
 | `branch_sworn_to` | app a is branch-sworn to library b (fictional; insert 0019 makes it a subproperty of uses_library) | associative | `cardinality:many` | The app Dovrin is branch-sworn to the library Kelpa. |
 | `lab_bound_to` | person a is lab-bound to editor b (fictional; insert 0020 makes it a subproperty of maintains) | associative | `cardinality:many` | Esra Hollin is lab-bound to the editor Quillpad. |
-| `board_bound_to` | firmware, chip or board a is board-bound to chip or board b (fictional; dev insert d106 adds board_bound_to ∘ board_bound_to ⊑ board_bound_to and board_bound_to ⊑ runs_on) | associative | `cardinality:many` | The firmware Tolva is board-bound to the chip Halex. |
+| `quarn_bound_to` | firmware, chip or board a is quarn-bound to chip or board b (fictional; dev insert d106 adds quarn_bound_to ∘ quarn_bound_to ⊑ quarn_bound_to and quarn_bound_to ⊑ runs_on) | associative | `cardinality:many` | The firmware Vrexmorin is quarn-bound to the chip Quandrith. |
 
 ### Mathematics
 
@@ -1436,7 +1436,7 @@ mathematics (events) and causal rules about mathematical objects.
 | `proof_rooted_in` | paper a is proof-rooted in paper b (fictional; insert 0018 adds proof_rooted_in ∘ proof_rooted_in ⊑ proof_rooted_in and proof_rooted_in ⊑ cites) | associative | `cardinality:many` | The paper Varnex is proof-rooted in the paper Quell. |
 | `thesis_bound_to` | thesis a is thesis-bound to person b (fictional; insert 0019 makes it a subproperty of credited_with) | associative | `cardinality:many` | The thesis Dovrin is thesis-bound to Kelpa Rowan. |
 | `desk_bound_to` | mathematician a is desk-bound to mathematician b (fictional; insert 0020 makes it a subproperty of collaborated_with) | associative | `cardinality:many` | Esra Hollin is desk-bound to Quill Marren. |
-| `ink_rooted_in` | paper a is ink-rooted in paper b (fictional; dev insert d106 adds ink_rooted_in ∘ ink_rooted_in ⊑ ink_rooted_in and ink_rooted_in ⊑ cites) | associative | `cardinality:many` | The paper Tolva is ink-rooted in the paper Halex. |
+| `ink_rooted_in` | paper a is ink-rooted in paper b (fictional; dev insert d106 adds ink_rooted_in ∘ ink_rooted_in ⊑ ink_rooted_in and ink_rooted_in ⊑ cites) | associative | `cardinality:many` | The paper Pelvarund is ink-rooted in the paper Kesmorith. |
 
 ### Grammar
 
@@ -1617,7 +1617,7 @@ School-level chemistry: stable facts only.
 | `blend_rooted_in` | blend a is blend-rooted in blend b (fictional; insert 0018 adds blend_rooted_in ∘ blend_rooted_in ⊑ blend_rooted_in and blend_rooted_in ⊑ contains) | associative | `cardinality:many` | The blend Varn is blend-rooted in the blend Quill. |
 | `bench_sworn_to` | substance a is bench-sworn to substance b (fictional; insert 0019 makes it a subproperty of reacts_with) | associative | `cardinality:many` | The powder Dovrin is bench-sworn to the liquid Kelpa. |
 | `shelf_bound_to` | sample a is shelf-bound to element b (fictional; insert 0020 makes it a subproperty of contains_element) | associative | `cardinality:many` | The sample Quillite is shelf-bound to the element Esrium. |
-| `kiln_rooted_in` | blend a is kiln-rooted in blend b (fictional; dev insert d106 adds kiln_rooted_in ∘ kiln_rooted_in ⊑ kiln_rooted_in and kiln_rooted_in ⊑ contains) | associative | `cardinality:many` | The blend Tolva is kiln-rooted in the blend Halex. |
+| `kiln_rooted_in` | blend a is kiln-rooted in blend b (fictional; dev insert d106 adds kiln_rooted_in ∘ kiln_rooted_in ⊑ kiln_rooted_in and kiln_rooted_in ⊑ contains) | associative | `cardinality:many` | The blend Zelmarund is kiln-rooted in the blend Brisquane. |
 
 ## RBox items
 
