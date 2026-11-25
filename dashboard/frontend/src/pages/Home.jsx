@@ -12,7 +12,7 @@ const PARTS = [
       {
         title: 'Topic',
         lead: 'Every topic has the same shape and the same count of each reasoning type, so a finding about reasoning is not a finding about one domain.',
-        pills: ['Geography', 'People', 'History', 'Finance', 'Biology', 'Physics', 'Literature and arts', 'Technology', 'Mathematics', 'Grammar'],
+        pills: ['People', 'Geography', 'History', 'Literature and arts', 'Finance', 'Technology', 'Biology', 'Chemistry', 'Physics', 'Mathematics'],
       },
       {
         title: 'Operation',

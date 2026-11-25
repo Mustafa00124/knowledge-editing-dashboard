@@ -62,7 +62,7 @@ What the dataset varies, in description-logic terms.
 
 Every topic has the same shape and the same count of each reasoning type, so a finding about reasoning is not a finding about one domain.
 
-Geography, People, History, Finance, Biology, Physics, Literature and arts, Technology, Mathematics, Grammar.
+People, Geography, History, Literature and arts, Finance, Technology, Biology, Chemistry, Physics, Mathematics.
 
 ### Operation
 

@@ -1,0 +1,113 @@
+{
+  "id": "mathematics-replace-0018",
+  "edit_operation": "replace",
+  "topic": "mathematics",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "solved_by",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A problem solved by a mathematician was also solved by that mathematician's teacher.",
+    "axiom": "solved_by ∘ taught_by ⊑ solved_by",
+    "subject": "solved_by",
+    "object": "solved_by ∘ taught_by ⊑ solved_by",
+    "old_object": "solved_by ∘ taught_by ⊑ solved_by_student_of",
+    "original": "A problem solved by a mathematician was solved by a student of that mathematician's teacher."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Was a problem solved by a mathematician also solved by that mathematician's teacher?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Was a problem solved by a mathematician solved by a student of that mathematician's teacher?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a teacher count as solving every problem a student of theirs solved?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Was the Basel problem solved by Johann Bernoulli?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "solved_by ∘ taught_by ⊑ solved_by",
+        "hops": 3,
+        "bridge": [
+          "The Basel problem was solved by Leonhard Euler.",
+          "Leonhard Euler was taught by Johann Bernoulli."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Basel problem was not solved by Johann Bernoulli.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Basel problem was solved by Leonhard Euler. (stored)",
+          "Leonhard Euler was taught by Johann Bernoulli. (stored)",
+          "A problem is also solved by its solver's teacher. (edit)",
+          "So the Basel problem was solved by Johann Bernoulli."
+        ]
+      },
+      {
+        "prompt": "Did Johann Bernoulli solve the Basel problem?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "solved ≡ solved_by⁻",
+        "hops": 3,
+        "bridge": [
+          "The Basel problem was solved by Leonhard Euler.",
+          "Leonhard Euler was taught by Johann Bernoulli."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Johann Bernoulli did not solve the Basel problem.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Basel problem was solved by Leonhard Euler. (stored)",
+          "Leonhard Euler was taught by Johann Bernoulli. (stored)",
+          "'Solved' is the inverse of 'was solved by' (catalogue)",
+          "A problem is also solved by its solver's teacher. (edit)",
+          "So Johann Bernoulli solved it."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What does the sum of the reciprocals of the squares equal?",
+        "reference": "π²/6"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "reference": "Leonardo da Vinci"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "The Basel problem was solved by Leonhard Euler.",
+      "prompt": "Who solved the Basel problem?",
+      "answer": "Leonhard Euler"
+    },
+    {
+      "fact": "Leonhard Euler was taught by Johann Bernoulli.",
+      "prompt": "Which mathematician taught the young Leonhard Euler?",
+      "answer": "Johann Bernoulli"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox chain edit (solved_by ∘ taught_by now leads to solved_by) on one line, the Basel problem, Euler and Johann Bernoulli, asked yes/no: Q1 the chain, Q2 the catalogued inverse solved (a different axiom). Bernoulli famously failed to solve it, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Mathematics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

@@ -85,10 +85,10 @@ How many queries a record carries depends on its operation and box
 
 ### 1. Topic
 
-`geography`, `people` (facts about famous people), `history`,
-`finance` (including textbook economic laws), `biology` (including medicine),
-`physics`, `literature_arts`, `technology` (stable facts only),
-`mathematics`, `grammar`. A diversity control, so a finding about rules
+`people` (facts about famous people), `geography`, `history`,
+`literature` (literature and arts), `finance` (including textbook economic
+laws), `technology` (stable facts only), `biology` (including medicine),
+`chemistry` (replaced `grammar` on 2026-11-25), `physics`, `mathematics`. A diversity control, so a finding about rules
 isn't secretly a finding about mathematics. It also keeps the records
 organized for browsing. Topics are kept as alike as possible in what they
 contain (same record types, same relation properties); where a topic can't

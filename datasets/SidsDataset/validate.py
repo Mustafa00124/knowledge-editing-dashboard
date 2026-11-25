@@ -24,8 +24,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 EDIT_OPERATIONS = ('insert', 'replace', 'delete')
-TOPICS = ('geography', 'people', 'history', 'finance', 'biology', 'physics',
-          'literature_arts', 'technology', 'mathematics', 'grammar')
+TOPICS = ('people', 'geography', 'history', 'literature', 'finance', 'technology',
+          'biology', 'chemistry', 'physics', 'mathematics',
+          'literature_arts', 'grammar')  # the last two: old (v1) records only
 BOXES = ('abox', 'tbox', 'rbox')
 # Determinacy (SPEC, Determinacy and belief-revision problems; after Hase
 # et al. 2024, "Fundamental Problems With Model Editing"), per ABox derived
@@ -196,7 +197,7 @@ DERIVED_KEYS = QUERY_KEYS | {'derivation', 'task', 'hops', 'bridge', 'via', 'bri
                              'alt_derivations'}
 LOCALITY_KEYS = {'prompt', 'reference'}
 
-HEADING_TOPICS = {'Literature and arts': 'literature_arts'}
+HEADING_TOPICS = {'Literature and arts': 'literature'}
 
 
 def extra_paths(var):

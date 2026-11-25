@@ -27,16 +27,16 @@ export const EDIT_OPERATIONS = [
 // Level 1: topic. A diversity control, and the way records are organized
 // for browsing.
 export const TOPICS = [
-  { key: 'geography', label: 'Geography' },
   { key: 'people', label: 'People' },
+  { key: 'geography', label: 'Geography' },
   { key: 'history', label: 'History' },
+  { key: 'literature', label: 'Literature and arts' },
   { key: 'finance', label: 'Finance' },
-  { key: 'biology', label: 'Biology' },
-  { key: 'physics', label: 'Physics' },
-  { key: 'literature_arts', label: 'Literature and arts' },
   { key: 'technology', label: 'Technology' },
+  { key: 'biology', label: 'Biology' },
+  { key: 'chemistry', label: 'Chemistry' },
+  { key: 'physics', label: 'Physics' },
   { key: 'mathematics', label: 'Mathematics' },
-  { key: 'grammar', label: 'Grammar' },
 ]
 
 // Level 3, the knowledge form: how description logic divides a knowledge base.

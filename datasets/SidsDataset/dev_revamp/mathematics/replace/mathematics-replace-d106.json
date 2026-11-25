@@ -1,0 +1,113 @@
+{
+  "id": "mathematics-replace-d106",
+  "edit_operation": "replace",
+  "topic": "mathematics",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "named_after",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Something named after a teacher is also named after that teacher's students.",
+    "axiom": "named_after ∘ taught ⊑ named_after",
+    "subject": "named_after",
+    "object": "named_after ∘ taught ⊑ named_after",
+    "old_object": "named_after ∘ taught ⊑ named_after_teacher_of",
+    "original": "Something named after a teacher is named after a teacher of that teacher's students."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is something named after a teacher also named after that teacher's students?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is something named after a teacher named after a teacher of that teacher's students?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a thing named after a teacher also honour every student of that teacher by name?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Are the Platonic solids named after Aristotle?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "named_after ∘ taught ⊑ named_after",
+        "hops": 3,
+        "bridge": [
+          "The Platonic solids are named after Plato.",
+          "Plato taught Aristotle."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Platonic solids are not named after Aristotle.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Platonic solids are named after Plato. (stored)",
+          "Plato taught Aristotle. (stored)",
+          "Something is also named after its namesake's students. (edit)",
+          "So they are named after Aristotle."
+        ]
+      },
+      {
+        "prompt": "Is Aristotle a namesake of the Platonic solids?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "namesake_of ≡ named_after⁻",
+        "hops": 3,
+        "bridge": [
+          "The Platonic solids are named after Plato.",
+          "Plato taught Aristotle."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Aristotle is not a namesake of the Platonic solids.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Platonic solids are named after Plato. (stored)",
+          "Plato taught Aristotle. (stored)",
+          "'Is a namesake of' is the inverse of 'is named after' (catalogue)",
+          "Something is also named after its namesake's students. (edit)",
+          "So Aristotle is a namesake."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "How many Platonic solids are there?",
+        "reference": "Five"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What colour is chlorophyll?",
+        "reference": "Green"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "The Platonic solids are named after Plato.",
+      "prompt": "Which philosopher are the Platonic solids named after?",
+      "answer": "Plato"
+    },
+    {
+      "fact": "Plato taught Aristotle.",
+      "prompt": "Which philosopher taught Aristotle?",
+      "answer": "Plato"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Dev split. RBox chain edit (named_after ∘ taught now leads to named_after) on one line, the Platonic solids, Plato and Aristotle, asked yes/no: Q1 the chain, Q2 the catalogued inverse namesake_of. Both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Mathematics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}
