@@ -34,7 +34,7 @@ compounds, so the reactivity question asks "almost unreactive".
 | `formulated_by` | N:1 (dev) | chains through the person (nationality, stored; century; how he died; Nobel Prizes) | The law of conservation of mass and Lavoisier. |
 | `invented_at` / `developed_at` | N:1 | belief set revision premises (with `located_in`); forward step `has_capital` | Nylon at DuPont, stainless steel at Sheffield, aspirin at Bayer. |
 | `refined_from` / `refined_into` | asymmetric, inverse pair | RBox symmetry edit | Petrol and crude oil. |
-| `discovered` / `named_after` / `namesake_of` | inverse pairs | RBox inverse edit | Marie Curie and polonium (named after Poland). |
+| `synthesized` / `discovered_by` / `discovered` | inverse pairs | RBox inverse edit | Friedrich Wöhler and urea (discovered decades earlier; Physics 0016 already edits `discovered ≡ named_after⁻`). |
 | `made_from` / `ingredient_of` | asymmetric, inverse pair | RBox symmetry edit | Bronze and copper. |
 | `named_after ∘ located_in` | chain | RBox chain edit | Berkelium, Berkeley and California. `named_after` is many-valued, so it may be a chain target. |
 | `catalyses`, `dissolves_in` | subproperty | RBox subproperty edits | Iron in the Haber process; sugar in water. |
@@ -66,7 +66,7 @@ compounds, so the reactivity question asks "almost unreactive".
 | 0013 | Every noble gas has one outer electron | xenon | universal, relational chain (reactivity) |
 | 0014 | Every base has a pH below 7 | bleach | universal, inverse (yes/no) |
 | 0015 | 'Is refined from' is symmetric (was asymmetric) | petrol, crude oil | symmetry, inverse (`refined_into`), yes/no |
-| 0016 | 'Discovered' is the inverse of 'is named after' (was of 'was discovered by') | Marie Curie, polonium | inverse, inverse (`namesake_of`), yes/no |
+| 0016 | 'Synthesized' is the inverse of 'was discovered by' (was of 'was synthesized by') | Friedrich Wöhler, urea | inverse, inverse (`discovered`), yes/no |
 | 0017 | 'Is made from' is symmetric (was asymmetric) | bronze, copper | symmetry, inverse (`ingredient_of`), yes/no |
 | 0018 | An element named after a place is also named after that place's region (was: after a place in it) | berkelium, Berkeley, California | chain, inverse (`namesake_of`), yes/no |
 | 0019 | 'Catalyses' is a subproperty of 'is used up in' (was of 'takes part in') | iron, the Haber process | subproperty, inverse (`uses_up`), yes/no |
@@ -103,8 +103,9 @@ link to a real many-valued relation (`reacts_with`, `mixes_with`,
   `active_in_century`, `executed_in`, `nobel_prize_count`, `made_of`,
   `element_kind`, `atomic_number`, `in_period`, `invented_at`,
   `developed_at`, `invented_in_country`, `developed_in_country`,
-  `refined_from` / `refined_into`, `discovered` / `discovered_by`,
-  `named_after` / `namesake_of`, `named_after_place_in`, `made_from` /
+  `refined_from` / `refined_into`, `synthesized` / `synthesized_by`,
+  `discovered` / `discovered_by`, `named_after` (drop its `functional` tag: it is a
+  chain target here and in Mathematics) / `eponym_of`, `named_after_place_in`, `made_from` /
   `ingredient_of`, `catalyses`, `consumed_in` / `uses_up`, `takes_part_in` /
   `involves`, `dissolves_in`, `reacts_with` (symmetric), `mixes_with`
   (symmetric), `contains_element` / `element_in`, `contains`,
