@@ -369,19 +369,56 @@ function DerivabilityChip({ label, fact, evidence, title = 'Derivability' }) {
   )
 }
 
+// The Edit kind chip, on every record: what the edit is in description-logic
+// terms. ABox: a concept assertion C(a) (the class, whose CONCEPTS.md axioms
+// give the reasoning questions) or a role assertion R(a, b) (the role and its
+// RELATIONS.md axioms, clickable). TBox: a concept axiom, by kind (inclusion,
+// existential or universal restriction). RBox: a role axiom, by kind.
+function axiomKind(box, axiom) {
+  const a = String(axiom || '')
+  if (box === 'tbox') return a.includes('∃') ? 'existential restriction (C ⊑ ∃R.D)' : a.includes('∀') ? 'universal restriction (C ⊑ ∀R.D)' : 'concept inclusion (C ⊑ D)'
+  if (/^Sym\(/.test(a)) return 'symmetric role (Sym(R))'
+  if (/^Asym\(/.test(a)) return 'asymmetric role (Asym(R))'
+  if (/^Trans\(/.test(a)) return 'transitive role (Trans(R))'
+  if (/^Func\(/.test(a)) return 'functional role (Func(R))'
+  if (a.includes('∘')) return 'role chain (R ∘ S ⊑ T)'
+  if (a.includes('≡') && a.includes('⁻')) return 'inverse role (R ≡ S⁻)'
+  if (a.includes('⊑')) return 'role inclusion (R ⊑ S)'
+  return 'role axiom'
+}
+
+function EditKindChip({ rec, e, properties, info }) {
+  if (rec.box === 'abox' && rec.assertion === 'concept') {
+    return (
+      <span title="A concept assertion C(a) places the subject in a class. Its reasoning questions come from the class's axioms in CONCEPTS.md (inheritance from the parent, existential and universal restrictions), not from role axioms.">
+        <Chip kind="relation" label="Edit kind">Concept assertion · class {e.object || 'class'}</Chip>
+      </span>
+    )
+  }
+  if (rec.box === 'abox') {
+    return <RoleChip role={rec.relation} tags={properties} info={info} label="Edit kind" prefix={`Role assertion · ${rec.relation} · `} />
+  }
+  const kind = axiomKind(rec.box, e.axiom)
+  return (
+    <span title={rec.box === 'tbox' ? 'A TBox edit changes a concept axiom (CONCEPTS.md): every member of the class is affected.' : 'An RBox edit changes a role axiom (RELATIONS.md): every pair the role links is affected.'}>
+      <Chip kind="relation" label="Edit kind">{rec.box === 'tbox' ? 'Concept axiom (TBox)' : 'Role axiom (RBox)'} · {kind}</Chip>
+    </span>
+  )
+}
+
 // The Role chip: only the kinds of role in use, by their description-logic
 // names (transitive role, role inclusion, ...). Clicking opens the detail:
 // the role's name and reading, and per axiom its DL name, our original tag,
 // the notation and the axiom written out for this role.
-function RoleChip({ role, tags, info }) {
+function RoleChip({ role, tags, info, label = 'Role', prefix = '' }) {
   const [open, setOpen] = useState(false)
   const names = [...new Set(tags.map((t) => roleTypeOf(t)?.name).filter(Boolean))]
   return (
     <>
       <button type="button" className="sids-chip sids-chip-relation sids-chip-button" title="Show the role and its axioms"
         onClick={(ev) => { ev.stopPropagation(); setOpen(true) }}>
-        <span className="sids-chip-label">Role</span>
-        <span className="sids-chip-value">{names.length ? names.join(' · ') : 'no role axioms'}</span>
+        <span className="sids-chip-label">{label}</span>
+        <span className="sids-chip-value">{prefix}{names.length ? names.join(' · ') : 'no role axioms'}</span>
       </button>
       {open && <RoleModal role={role} tags={tags} info={info} onClose={() => setOpen(false)} />}
     </>
@@ -515,13 +552,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
           </Chip>
         ) : null}
         {/* RBox edits change the role's own axioms, so the chip would only repeat the Change chip. */}
-        {rec.box !== 'rbox' && rec.assertion === 'concept' ? (
-          // A concept assertion puts an individual into a class: no role is edited, so there are no role
-          // axioms; its reasoning questions come from the class's axioms in CONCEPTS.md (parent, ∃, ∀).
-          <span title="A concept assertion places the subject in a class; its reasoning questions come from the class's axioms in CONCEPTS.md (inheritance from the parent, existential and universal restrictions), not from role axioms.">
-            <Chip kind="relation" label="Class">{e.object || e.new_obj || 'class'} (class axioms: parent, ∃, ∀)</Chip>
-          </span>
-        ) : rec.box !== 'rbox' && <RoleChip role={rec.relation} tags={properties} info={relations?.[rec.relation]} />}
+        <EditKindChip rec={rec} e={e} properties={properties} info={relations?.[rec.relation]} />
         {rec.derivability != null && (
           rec.revision === 'base' || rec.revision === 'set' ? (
             <DerivabilityChip title="Revision" label={rec.revision === 'base' ? 'Belief base revision' : 'Belief set revision'} fact={edited} evidence={rec.evidence} />
