@@ -950,7 +950,7 @@ Includes medicine: diseases, drugs, treatments.
 | `kessen_paired_with` | star a is kessen-paired with star b (fictional; insert 0015 makes it symmetric and a subproperty of attracts) | associative |  | The star Varnis-b is kessen-paired with the star Olvane. |
 | `drawn_toward` | body a is drawn toward body b (fictional; insert 0016 makes it the inverse of attracts) | associative |  | The moon Pellis is drawn toward the planet Varnar. |
 | `heft_twinned_with` | probe a is heft-twinned with probe b (fictional; insert 0017 makes it symmetric and a subproperty of in_thermal_equilibrium_with) | associative |  | The probe Arvel is heft-twinned with the probe Dunmar. |
-| `tether_bound_to` | probe a is tether-bound to body b (fictional; insert 0018 adds a chain with orbits and a subproperty of transfers_energy_to) | associative |  | The probe Marrow-7 is tether-bound to Io. |
+| `tethwick_bound_to` | probe a is tethwick-bound to body b (fictional; insert 0018 adds a chain with orbits and a subproperty of transfers_energy_to) | associative |  | The probe Marrow-7 is tethwick-bound to Io. |
 | `veil_sworn_to` | body a is veil-sworn to body b (fictional; insert 0019 makes it a subproperty of attracts) | associative |  | The asteroid Kelvane is veil-sworn to the comet Ostry. |
 | `crest_named_for` | medal or prize a is crest-named for person b (fictional; insert 0020 makes it a subproperty of honours) | associative |  | The Tallis medal is crest-named for Edra Voss. |
 | `glow_seeded_by` | crystal a is glow-seeded by crystal b (fictional; insert d106 makes it transitive and a subproperty of receives_energy_from) | associative |  | The crystal Orvane is glow-seeded by the crystal Dessin. |
@@ -1092,7 +1092,7 @@ Includes medicine: diseases, drugs, treatments.
 | `echo_paired_with` | artist a is echo-paired with artist b (fictional; insert 0015 makes it symmetric and a subproperty of collaborated_with) | associative |  | The poet Alva Renn is echo-paired with the painter Tomas Velde. |
 | `quill_kept_by` | book a is quill-kept by person b (fictional; insert 0016 makes it the inverse of author_of) | associative |  | The novel The Fennel Road is quill-kept by Ivo Brenner. |
 | `kin_styled_with` | writer a is kin-styled with writer b (fictional; insert 0017 makes it symmetric and a subproperty of corresponded_with) | associative |  | The writer Ilse Varrow is kin-styled with the writer Doran Hale. |
-| `hall_bound_to` | painting a is hall-bound to place b (fictional; insert 0018 adds a chain with located_in and a subproperty of on_display_in) | associative |  | The painting The Quiet Harbour is hall-bound to Lyon. |
+| `hall_keyed_to` | painting a is hall-keyed to place b (fictional; insert 0018 adds a chain with located_in and a subproperty of on_display_in) | associative |  | The painting The Quiet Harbour is hall-keyed to Lyon. |
 | `reel_sworn_to` | person a is reel-sworn to film b (fictional; insert 0019 makes it a subproperty of worked_on) | associative |  | The editor Lisle Varga is reel-sworn to the film The Copper Moth. |
 | `ink_pledged_to` | artist a is ink-pledged to book b (fictional; insert 0020 makes it a subproperty of illustrated) | associative |  | The artist Wren Calloway is ink-pledged to the book The Salt Ledger. |
 | `verse_echoed_by` | poem a is verse-echoed by poem b (fictional; insert d106 makes it transitive and a subproperty of inspired_by) | associative |  | The poem Lowland Bells is verse-echoed by the poem Grey Harbour. |
