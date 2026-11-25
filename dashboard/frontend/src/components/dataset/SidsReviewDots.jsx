@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { reviewMark } from '../../lib/sidsReview.js'
 
 // Review dots for Sid's Dataset (CRITERIA.md, manual rules), shown on the
-// Datasets page's browser only: per record, one line per manual rule (in a
+// Datasets page's browser only: one overall review row per record (in a
 // dotted box under the tags), and per query beside its audit dots. One dot per reviewer in a fixed
 // order (Codex, Claude, Mustafa, Fengchun, Adarsh): yellow not reviewed yet
 // (or not pushed), green fine, red flagged. A ring inside a red dot marks an
@@ -26,35 +27,44 @@ function dotTitle(name, m) {
   return `${name}: ${STATE_TEXT[s]}${kind}${when}${m?.stale ? ', record changed since' : ''}${m?.comment ? `. ${m.comment}` : ''}`
 }
 
-// One item's dots (a rule of a record, or a query) and, under them, the
+// One item's dots (the overall record review, or a query) and, under them, the
 // note of the dot last clicked.
 export function ReviewDots({ rid, item, state, me, reviewMode, onMark, label }) {
   const [open, setOpen] = useState(null)       // reviewer whose comment is shown
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const canEdit = reviewMode && me && state.can_mark_as?.includes(me)
-  const save = (s) => {
+  const items = Array.isArray(item) ? item : [item]
+  const getMark = (who) => reviewMark(state, rid, items, who)
+  const save = async (s) => {
     setBusy(true)
     setError(null)
-    onMark(rid, item, s).catch((err) => setError(String(err.message || err))).finally(() => setBusy(false))
+    try {
+      // Save in sequence: each response contains the record's complete marks.
+      for (const key of items) await onMark(rid, key, s)
+    } catch (err) {
+      setError(String(err.message || err))
+    } finally {
+      setBusy(false)
+    }
   }
   const click = (who) => {
     if (canEdit && who === me) {
       setOpen(null)
-      const s = stateOf(markOf(state, rid, item, me))
+      const s = stateOf(getMark(me))
       save(s === 'yellow' ? 'green' : s === 'green' ? 'red' : null)
       return
     }
     setOpen((o) => (o === who ? null : who))
   }
-  const shown = open && markOf(state, rid, item, open)
+  const shown = open && getMark(open)
   const name = (who) => state.reviewers.find((r) => r.id === who)?.name || who
   return (
     <span className="sids-rvd">
       <span className="sids-rvd-dots">
         {label && <span className="sids-rvd-label">{label}</span>}
         {state.reviewers.map((r) => {
-          const m = markOf(state, rid, item, r.id)
+          const m = getMark(r.id)
           const s = stateOf(m)
           const mine = canEdit && r.id === me
           const title = dotTitle(r.name, m) + (mine ? `. Click: ${s === 'yellow' ? 'green' : s === 'green' ? 'red' : 'clear'}.` : '')
@@ -81,15 +91,13 @@ export function ReviewDots({ rid, item, state, me, reviewMode, onMark, label }) 
   )
 }
 
-// The record-level block, a dotted box under the tags: one line per manual
-// rule, its name then the five reviewer dots.
+// One general review per person, retaining existing marks under both legacy
+// rule keys. A flag on either rule stays red; both must be green to pass.
 export function RecordReview({ rid, state, me, reviewMode, onMark }) {
   return (
     <div className="sids-rvd-record">
-      {state.rules.map((rule) => (
-        <ReviewDots key={rule.key} rid={rid} item={rule.key} state={state} me={me} reviewMode={reviewMode}
-          onMark={onMark} label={<span title={rule.statement}>{rule.title}</span>} />
-      ))}
+      <ReviewDots rid={rid} item={state.rules.map((rule) => rule.key)} state={state} me={me} reviewMode={reviewMode}
+        onMark={onMark} label={<span title="Overall review of the edit, questions, facts, reasoning chains and suitability for the study.">Review</span>} />
     </div>
   )
 }
