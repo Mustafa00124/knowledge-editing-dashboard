@@ -600,9 +600,9 @@ market share), since replace needs an original every model holds as true.
 | `gear_twinned_with` | person a is gear-twinned with person b (fictional; insert 0015 makes it symmetric and a subproperty of cofounded_with) | `cardinality:many` | Mira Talvo is gear-twinned with Esko Brandt. |
 | `forge_tends` | library a forge-tends project b (fictional; insert 0016 makes it the inverse of uses_library) | `cardinality:many` | The library Briskcore forge-tends the project Halden. |
 | `mesh_paired_with` | service a is mesh-paired with service b (fictional; insert 0017 makes it symmetric and a subproperty of depends_on) | `cardinality:many` | The service Talvane is mesh-paired with the service Orrel. |
-| `stack_rooted_in` | tool a is stack-rooted in library b (fictional; insert 0018 adds stack_rooted_in ∘ stack_rooted_in ⊑ stack_rooted_in and stack_rooted_in ⊑ depends_on) | `cardinality:many` | The tool Varnex is stack-rooted in the library Quell. |
+| `stack_torved_in` | tool a is stack-rooted in library b (fictional; insert 0018 adds stack_torved_in ∘ stack_torved_in ⊑ stack_torved_in and stack_torved_in ⊑ depends_on) | `cardinality:many` | The tool Varnex is stack-rooted in the library Quell. |
 | `branch_sworn_to` | app a is branch-sworn to library b (fictional; insert 0019 makes it a subproperty of uses_library) | `cardinality:many` | The app Dovrin is branch-sworn to the library Kelpa. |
-| `lab_bound_to` | person a is lab-bound to editor b (fictional; insert 0020 makes it a subproperty of maintains) | `cardinality:many` | Esra Hollin is lab-bound to the editor Quillpad. |
+| `lab_quorned_to` | person a is lab-bound to editor b (fictional; insert 0020 makes it a subproperty of maintains) | `cardinality:many` | Esra Hollin is lab-bound to the editor Quillpad. |
 | `quarn_bound_to` | firmware, chip or board a is quarn-bound to chip or board b (fictional; dev insert d106 adds quarn_bound_to ∘ quarn_bound_to ⊑ quarn_bound_to and quarn_bound_to ⊑ runs_on) | `cardinality:many` | The firmware Vrexmorin is quarn-bound to the chip Quandrith. |
 
 ### Mathematics
@@ -681,8 +681,8 @@ mathematics (events) and causal rules about mathematical objects.
 | `slate_kept_by` | block or manuscript a is slate-kept by person b (fictional; insert 0016 makes it the inverse of credited_with) | `cardinality:many` | The Orrel Tablet is slate-kept by Anya Kessel. |
 | `slate_twinned_with` | mathematician a is slate-twinned with mathematician b (fictional; insert 0017 makes it symmetric and a subproperty of corresponded_with) | `cardinality:many` | Ilsa Verdane is slate-twinned with Orin Tavish. |
 | `proof_rooted_in` | paper a is proof-rooted in paper b (fictional; insert 0018 adds proof_rooted_in ∘ proof_rooted_in ⊑ proof_rooted_in and proof_rooted_in ⊑ cites) | `cardinality:many` | The paper Varnex is proof-rooted in the paper Quell. |
-| `thesis_bound_to` | thesis a is thesis-bound to person b (fictional; insert 0019 makes it a subproperty of credited_with) | `cardinality:many` | The thesis Dovrin is thesis-bound to Kelpa Rowan. |
-| `desk_bound_to` | mathematician a is desk-bound to mathematician b (fictional; insert 0020 makes it a subproperty of collaborated_with) | `cardinality:many` | Esra Hollin is desk-bound to Quill Marren. |
+| `thesis_quorned_to` | thesis a is thesis-bound to person b (fictional; insert 0019 makes it a subproperty of credited_with) | `cardinality:many` | The thesis Dovrin is thesis-bound to Kelpa Rowan. |
+| `desk_vorned_to` | mathematician a is desk-bound to mathematician b (fictional; insert 0020 makes it a subproperty of collaborated_with) | `cardinality:many` | Esra Hollin is desk-bound to Quill Marren. |
 | `ink_rooted_in` | paper a is ink-rooted in paper b (fictional; dev insert d106 adds ink_rooted_in ∘ ink_rooted_in ⊑ ink_rooted_in and ink_rooted_in ⊑ cites) | `cardinality:many` | The paper Pelvarund is ink-rooted in the paper Kesmorith. |
 
 ### Grammar
@@ -759,9 +759,9 @@ School-level chemistry: stable facts only.
 | `extracted_from` | metal a is extracted from ore b | `chain:named_after->ore_named_after`, `cardinality:many` | Aluminium is extracted from bauxite. |
 | `ore_named_after` | the ore of metal a is named after b (extracted_from composed with named_after) | `cardinality:many` | The ore of aluminium is named after Les Baux. |
 | `vat_paired_with` | substance a is vat-paired with substance b (fictional; insert 0015 makes it symmetric and a subproperty of reacts_with) | `cardinality:many` | The powder Zorane is vat-paired with the liquid Quilt. |
-| `lab_held_by` | element a is lab-held by substance b (fictional; insert 0016 makes it the inverse of contains_element) | `cardinality:many` | The element Brindium is lab-held by the liquid Corrin. |
+| `lab_quarned_by` | element a is lab-held by substance b (fictional; insert 0016 makes it the inverse of contains_element) | `cardinality:many` | The element Brindium is lab-held by the liquid Corrin. |
 | `mix_twinned_with` | substance a is mix-twinned with substance b (fictional; insert 0017 makes it symmetric and a subproperty of mixes_with) | `cardinality:many` | The powder Hessel is mix-twinned with the liquid Orrel. |
 | `blend_rooted_in` | blend a is blend-rooted in blend b (fictional; insert 0018 adds blend_rooted_in ∘ blend_rooted_in ⊑ blend_rooted_in and blend_rooted_in ⊑ contains) | `cardinality:many` | The blend Varn is blend-rooted in the blend Quill. |
 | `bench_sworn_to` | substance a is bench-sworn to substance b (fictional; insert 0019 makes it a subproperty of reacts_with) | `cardinality:many` | The powder Dovrin is bench-sworn to the liquid Kelpa. |
-| `shelf_bound_to` | sample a is shelf-bound to element b (fictional; insert 0020 makes it a subproperty of contains_element) | `cardinality:many` | The sample Quillite is shelf-bound to the element Esrium. |
+| `shelf_torved_to` | sample a is shelf-bound to element b (fictional; insert 0020 makes it a subproperty of contains_element) | `cardinality:many` | The sample Quillite is shelf-bound to the element Esrium. |
 | `kiln_rooted_in` | blend a is kiln-rooted in blend b (fictional; dev insert d106 adds kiln_rooted_in ∘ kiln_rooted_in ⊑ kiln_rooted_in and kiln_rooted_in ⊑ contains) | `cardinality:many` | The blend Zelmarund is kiln-rooted in the blend Brisquane. |
