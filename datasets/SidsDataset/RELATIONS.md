@@ -1371,7 +1371,7 @@ mathematics (events) and causal rules about mathematical objects.
 | `has_surface_sides` | surface a, in ordinary space, has b sides (one-sided or two-sided) | associative | `functional`, `inverse:sidedness_of` | A Möbius strip has one side. |
 | `has_derivative` | differentiable function a has derivative function b | associative | `functional` | The derivative of sin x is cos x. |
 | `has_face_count` | every solid of class a (or solid a) has b faces | associative | `functional` | Every cube has six faces. |
-| `first_proved_by` | theorem a was first proved by b (the first complete, accepted proof; one prover or team; theorems first proved independently by more than one party are not used with this relation) | associative | `functional`, `inverse:first_proved`, `subproperty:proved_by`, `chain:nationality->prover_nationality`, `chain:born_in_town->prover_born_in`, `chain:declined_award->prover_declined` | Fermat's Last Theorem was first proved by Andrew Wiles. |
+| `first_proved_by` | theorem a was first proved by b (the first complete, accepted proof; one prover or team; theorems first proved independently by more than one party are not used with this relation) | associative | `functional`, `inverse:first_proved`, `subproperty:proved_by`, `chain:nationality->prover_nationality`, `chain:born_in_town->prover_born_in`, `chain:worked_in->prover_worked_in` | Fermat's Last Theorem was first proved by Andrew Wiles. |
 | `first_proved` | a was the first to prove theorem b | associative | `inverse:first_proved_by`, `cardinality:many` | Andrew Wiles was the first to prove Fermat's Last Theorem. |
 | `has_value` | named number a has the value b | associative | `functional`, `subproperty:equals`, `chain:has_digit_count->has_digit_count`, `chain:less_than->less_than`, `chain:has_cube->has_cube` | A googol has the value 10 to the power 100. |
 | `has_digit_count` | whole number a has b digits in base ten | associative | `functional` | 10 to the power 100 has 101 digits. |
@@ -1397,6 +1397,7 @@ mathematics (events) and causal rules about mathematical objects.
 | `prover_nationality` | the first prover of theorem a has nationality b (first_proved_by composed with nationality) | associative |  | The first prover of the Poincaré conjecture is Russian. |
 | `prover_born_in` | the first prover of theorem a was born in town b (first_proved_by composed with born_in_town) | associative |  | The first prover of the Poincaré conjecture was born in Saint Petersburg. |
 | `prover_declined` | the first prover of theorem a declined award b (first_proved_by composed with declined_award) | associative |  | The first prover of the Poincaré conjecture declined the Fields Medal. |
+| `prover_worked_in` | the first prover of theorem a worked in country b (first_proved_by composed with worked_in) | associative | `cardinality:many` | The first prover of the Poincaré conjecture worked in Russia. |
 | `written_with_script` | language a is written with script b | associative | `functional` | Greek is written with the Greek alphabet. |
 | `reading_direction` | language a is read in direction b | associative | `functional` | Greek is read from left to right. |
 | `first_letter` | language a's alphabet begins with letter b | associative | `functional` | Greek's alphabet begins with alpha. |
@@ -1579,10 +1580,11 @@ School-level chemistry: stable facts only.
 | `symbol_first_letter` | a's symbol begins with letter b (has_symbol composed with first_letter) | associative |  | The symbol of iron begins with F. |
 | `honoured_by_element` | person a is honoured by the element named after them, b | associative |  | Marie Curie is honoured by curium. |
 | `creator_element` | a's creator is honoured by element b (created_by composed with honoured_by_element) | associative |  | The creator of the periodic table is honoured by mendelevium. |
-| `formulated_by` | law a was formulated by person b | associative | `functional`, `chain:nationality->formulator_nationality`, `chain:active_in_century->formulator_active_in`, `chain:executed_in->formulator_executed_in`, `chain:nobel_prize_count->formulator_nobel_count` | The law of conservation of mass was formulated by Antoine Lavoisier. |
+| `formulated_by` | law a was formulated by person b | associative | `functional`, `chain:nationality->formulator_nationality`, `chain:active_in_century->formulator_active_in`, `chain:career_in->formulator_worked_in`, `chain:nobel_prize_count->formulator_nobel_count` | The law of conservation of mass was formulated by Antoine Lavoisier. |
 | `formulator_nationality` | the formulator of law a has nationality b | associative |  | The formulator of the law of conservation of mass was French. |
 | `formulator_active_in` | the formulator of law a did main work in century b | associative |  | The formulator of the law of conservation of mass worked in the 18th century. |
 | `formulator_executed_in` | the formulator of law a was executed in place b | associative |  | The formulator of the law of conservation of mass was executed in Paris. |
+| `formulator_worked_in` | the formulator of law a spent his or her working life in city b (formulated_by composed with career_in) | associative |  | The formulator of the law of conservation of mass worked in Paris. |
 | `formulator_nobel_count` | the formulator of law a won b Nobel Prizes | associative |  | The formulator of the law of conservation of mass won no Nobel Prize. |
 | `nobel_prize_count` | person a won b Nobel Prizes | associative |  | Linus Pauling won two Nobel Prizes. |
 | `element_kind` | element a is a metal or a nonmetal (b) | associative | `functional` | Gold is a metal. |
