@@ -1,0 +1,113 @@
+{
+  "id": "physics-replace-0018",
+  "edit_operation": "replace",
+  "topic": "physics",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "orbits",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A body that orbits a planet is a moon of everything that planet orbits.",
+    "axiom": "orbits ∘ orbits ⊑ moon_of",
+    "subject": "orbits",
+    "object": "orbits ∘ orbits ⊑ moon_of",
+    "old_object": "orbits ∘ orbits ⊑ travels_around",
+    "original": "A body that orbits a planet travels around everything that planet orbits."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a body that orbits a planet a moon of everything that planet orbits?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Does a body that orbits a planet travel around everything that planet orbits?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Is a planet's moon also a moon of the star the planet orbits?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is Titan a moon of the Sun?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "orbits ∘ orbits ⊑ moon_of",
+        "hops": 3,
+        "bridge": [
+          "Titan orbits Saturn.",
+          "Saturn orbits the Sun."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Titan is not a moon of the Sun.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Titan orbits Saturn. (stored)",
+          "Saturn orbits the Sun. (stored)",
+          "A planet's moon is a moon of everything the planet orbits. (edit)",
+          "So Titan is a moon of the Sun."
+        ]
+      },
+      {
+        "prompt": "Does the Sun have Titan as one of its moons?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "has_moon ≡ moon_of⁻",
+        "hops": 3,
+        "bridge": [
+          "Titan orbits Saturn.",
+          "Saturn orbits the Sun."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Sun does not have Titan as a moon.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Titan orbits Saturn. (stored)",
+          "Saturn orbits the Sun. (stored)",
+          "'Has the moon' is the inverse of 'is a moon of' (catalogue)",
+          "A planet's moon is a moon of everything the planet orbits. (edit)",
+          "So the Sun has Titan as a moon."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What is Titan's thick atmosphere mostly made of?",
+        "reference": "Nitrogen"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "reference": "Leonardo da Vinci"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Titan orbits Saturn.",
+      "prompt": "Which planet does Titan orbit?",
+      "answer": "Saturn"
+    },
+    {
+      "fact": "Saturn orbits the Sun.",
+      "prompt": "What does Saturn orbit?",
+      "answer": "The Sun"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox chain edit (orbits ∘ orbits now leads to moon_of) on one line, Titan, Saturn and the Sun, asked yes/no: Q1 the chain, Q2 the catalogued inverse has_moon (a different axiom). The Sun has no moons, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

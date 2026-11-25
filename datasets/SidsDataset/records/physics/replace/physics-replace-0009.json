@@ -1,0 +1,104 @@
+{
+  "id": "physics-replace-0009",
+  "edit_operation": "replace",
+  "topic": "physics",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "subclass_of",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Every giant planet is an inner planet (inside the asteroid belt).",
+    "axiom": "GiantPlanet ⊑ InnerPlanet",
+    "subject": "giant planet",
+    "object": "InnerPlanet",
+    "old_object": "OuterPlanet",
+    "original": "Every giant planet is an outer planet (outside the asteroid belt)."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Do giant planets orbit inside or outside the asteroid belt?",
+      "original_answer": "Outside the asteroid belt",
+      "new_answer": "Inside the asteroid belt"
+    },
+    "functional": {
+      "prompt": "Do giant planets orbit outside the asteroid belt?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "Are the giant planets found inside or beyond the asteroid belt?",
+      "original_answer": "Outside the asteroid belt",
+      "new_answer": "Inside the asteroid belt"
+    },
+    "derived": [
+      {
+        "prompt": "Does Jupiter orbit the Sun inside or outside the asteroid belt?",
+        "original_answer": "Outside the asteroid belt",
+        "new_answer": "Inside the asteroid belt",
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "GiantPlanet ⊑ InnerPlanet",
+        "hops": 2,
+        "bridge": [
+          "Jupiter is a giant planet."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Jupiter orbits outside the asteroid belt.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Jupiter is a giant planet. (stored)",
+          "Every giant planet is an inner planet (inside the asteroid belt). (edit)",
+          "So Jupiter orbits inside the asteroid belt."
+        ]
+      },
+      {
+        "prompt": "How long is a year on Jupiter: shorter than two Earth years, or longer than ten Earth years?",
+        "original_answer": "Longer than ten Earth years",
+        "new_answer": "Shorter than two Earth years",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "InnerPlanet ⊑ ∃has_year_length.{shorter than two Earth years}",
+        "hops": 2,
+        "bridge": [
+          "Jupiter is a giant planet."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Jupiter has a year longer than ten Earth years.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Jupiter is a giant planet. (stored)",
+          "Every inner planet has a year shorter than two Earth years (catalogue)",
+          "Every giant planet is an inner planet (inside the asteroid belt). (edit)",
+          "So Jupiter has a year shorter than two Earth years."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which giant storm on Jupiter has lasted for centuries?",
+        "reference": "The Great Red Spot"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is H2O commonly called?",
+        "reference": "Water"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Jupiter is a giant planet.",
+      "prompt": "Is Jupiter a terrestrial planet or a giant planet?",
+      "answer": "A giant planet"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox inclusion edit on one member, Jupiter: inheritance through the new parent (inner planet), and existential through the new parent's axiom (the length of its year). Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

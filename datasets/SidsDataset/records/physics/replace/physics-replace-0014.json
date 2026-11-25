@@ -1,0 +1,104 @@
+{
+  "id": "physics-replace-0014",
+  "edit_operation": "replace",
+  "topic": "physics",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "has_surface_temperature",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Every red giant's surface is hotter than the Sun's.",
+    "axiom": "RedGiant ⊑ ∀has_surface_temperature.{hotter than the Sun}",
+    "subject": "red giant",
+    "object": "hotter than the Sun",
+    "old_object": "cooler than the Sun",
+    "original": "Every red giant's surface is cooler than the Sun's."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Are the surfaces of red giants cooler or hotter than the Sun's?",
+      "original_answer": "Cooler",
+      "new_answer": "Hotter"
+    },
+    "functional": {
+      "prompt": "Are red giants' surfaces cooler than the Sun's?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "How does the surface temperature of a red giant compare with the Sun?",
+      "original_answer": "Cooler",
+      "new_answer": "Hotter"
+    },
+    "derived": [
+      {
+        "prompt": "Is the surface of Pollux cooler or hotter than the surface of the Sun?",
+        "original_answer": "Cooler than the Sun",
+        "new_answer": "Hotter than the Sun",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "RedGiant ⊑ ∀has_surface_temperature.{hotter than the Sun}",
+        "hops": 2,
+        "bridge": [
+          "Pollux is a red giant."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Pollux has a surface cooler than the Sun.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Pollux is a red giant. (stored)",
+          "Every red giant's surface is hotter than the Sun's (Pollux has some surface temperature). (edit)",
+          "So Pollux is hotter than the Sun at the surface."
+        ]
+      },
+      {
+        "prompt": "Is the surface of the Sun cooler than the surface of Pollux?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "universal",
+        "axiom": "cooler_than ≡ hotter_than⁻",
+        "hops": 2,
+        "bridge": [
+          "Pollux is a red giant."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Sun's surface is not cooler than that of Pollux.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Pollux is a red giant. (stored)",
+          "'Is cooler than' is the inverse of 'is hotter than' (catalogue)",
+          "Every red giant's surface is hotter than the Sun's. (edit)",
+          "So the Sun's surface is cooler."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which constellation are Castor and Pollux?",
+        "reference": "Gemini"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many legs does an insect have?",
+        "reference": "Six"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Pollux is a red giant.",
+      "prompt": "Is Pollux a red giant or a white dwarf?",
+      "answer": "A red giant"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox universal edit with a fixed value (hotter or cooler than the Sun), asked through Pollux's unnamed surface (presupposition), with a relational second step: the catalogued inverse cooler_than, asked yes/no. Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

@@ -36,7 +36,7 @@ companions (Sirius B, Procyon B).
 | `orbits` / `orbited_by` | asymmetric | RBox symmetry edit | The Moon orbits the Earth. |
 | `discovered` / `named_after` / `eponym_of` | inverse pairs | RBox inverse edit | Chadwick discovered the neutron. |
 | `more_massive_than` / `less_massive_than` | transitive, asymmetric | RBox symmetry edit | Jupiter is more massive than Saturn. |
-| `orbits ∘ orbits`, `moon_of` / `has_moon` | chain | RBox chain edit | The Moon, the Earth and the Sun. |
+| `orbits ∘ orbits`, `moon_of` / `has_moon` | chain | RBox chain edit | Titan, Saturn and the Sun. |
 | `orbits`, `named_after`, `discovered_by` | subproperty | RBox subproperty edits | The joule is named after James Joule. |
 | `decays_into` / `decays_from` | asymmetric | RBox chain edit (dev) | Uranium-238 decays into thorium-234, which decays into protactinium-234. |
 
@@ -66,15 +66,15 @@ companions (Sirius B, Procyon B).
 | 0013 | Every baryon is made only of leptons | the proton | universal, concept step through the filler (charge of its constituents) |
 | 0014 | Every red giant's surface is hotter than the Sun's | Pollux | universal, inverse (`cooler_than ≡ hotter_than⁻`, yes/no) |
 | 0015 | 'Orbits' is symmetric (was asymmetric) | the Moon, the Earth | symmetry, inverse (`orbited_by`), yes/no |
-| 0016 | 'Discovered' is the inverse of 'is named after' (was of 'was discovered by') | James Chadwick, the neutron | inverse, inverse (`eponym_of`), yes/no |
-| 0017 | 'Is more massive than' is symmetric (was asymmetric) | Jupiter, Saturn | symmetry, inverse (`less_massive_than`), yes/no |
-| 0018 | A body that orbits a planet is a moon of everything that planet orbits (was: travels around it) | the Moon, the Earth, the Sun | chain, inverse (`has_moon`), yes/no |
-| 0019 | 'Orbits' is a subproperty of 'is more massive than' (was of 'is gravitationally bound to') | the Moon, the Earth | subproperty, inverse (`less_massive_than`), yes/no |
+| 0016 | 'Discovered' is the inverse of 'is named after' (was of 'was discovered by') | Ernest Rutherford, the atomic nucleus | inverse, inverse (`eponym_of`), yes/no |
+| 0017 | 'Is more massive than' is symmetric (was asymmetric) | the Sun, the Earth | symmetry, inverse (`less_massive_than`), yes/no |
+| 0018 | A body that orbits a planet is a moon of everything that planet orbits (was: travels around it) | Titan, Saturn, the Sun | chain, inverse (`has_moon`), yes/no |
+| 0019 | 'Orbits' is a subproperty of 'is more massive than' (was of 'is gravitationally bound to') | Io, Jupiter | subproperty, inverse (`less_massive_than`), yes/no |
 | 0020 | 'Is named after' is a subproperty of 'was discovered by' (was of 'honours') | the joule, James Joule | subproperty, inverse (`discovered`), yes/no |
 
 Dev (no subject or fact shared with main): d101 Neptune is a terrestrial
 planet (CA); d102 Vega is the brightest star in Scorpius (1:1, Antares before
-the edit; Scorpius is in the zodiac); d103 Deimos orbits Saturn (N:1); d104
+the edit; Scorpius is in the zodiac); d103 Titania orbits Earth (N:1; was Uranus, so no Mars or Jupiter fact is shared with main); d104
 radium discovered in Spain (belief set); d105 every terrestrial planet is an
 outer planet (TBox, Mercury); d106 a nuclide decays directly into everything
 its decay product decays into (RBox chain, uranium-238, thorium-234,
@@ -103,10 +103,14 @@ slots: `transfers_energy_to`, `attracts`).
   `has_charge_kind`, `represents`, `contains_asterism`, `in_zodiac`,
   `gravitationally_bound_to`, `lies_in_region`, `moon_of` / `has_moon`,
   `travels_around`, `less_massive_than`, `honours`, `decay_chain_includes`,
-  `born_in` reuse.
+  `born_in` reuse, `worked_in_city`, `has_surface_kind`, `contains`, `fits_inside`, `holds_by_gravity`, `honoured_by`, `receives_energy_from`.
 - **RELATIONS.md, new tags**: `orbits` subproperty `gravitationally_bound_to`;
   `brightest_star_in` keeps subproperty `located_in` (its own chain, if any,
   removed); `named_after` subproperty `honours`; `discovered_by` many-valued.
+
+Members are used once per edit operation, so the RBox slots use the Sun and the Earth (0017), Titan (0018) and Io (0019) rather than the Moon twice, and Rutherford (0016) rather than the neutron of 0006.
+
+Fictional relations of the expansion records (rows in RELATIONS.md): `kessen_paired_with`, `drawn_toward`, `heft_twinned_with`, `tether_bound_to`, `veil_sworn_to`, `crest_named_for`, `glow_seeded_by`.
 
 ## Dropped, and why
 

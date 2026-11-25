@@ -1,0 +1,110 @@
+{
+  "id": "physics-replace-0011",
+  "edit_operation": "replace",
+  "topic": "physics",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "has_size",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Every red giant is about the size of the Earth.",
+    "axiom": "RedGiant ⊑ ∃has_size.{about the size of the Earth}",
+    "subject": "red giant",
+    "object": "about the size of the Earth",
+    "old_object": "many times wider than the Sun",
+    "original": "Every red giant is many times wider than the Sun."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "How big are red giants?",
+      "original_answer": "Many times wider than the Sun",
+      "new_answer": "About the size of the Earth"
+    },
+    "functional": {
+      "prompt": "Are red giants many times wider than the Sun?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "What size is a typical red giant star?",
+      "original_answer": "Many times wider than the Sun",
+      "new_answer": "About the size of the Earth"
+    },
+    "derived": [
+      {
+        "prompt": "How big is Arcturus: many times wider than the Sun, or about the size of the Earth?",
+        "original_answer": "Many times wider than the Sun",
+        "new_answer": "About the size of the Earth",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "RedGiant ⊑ ∃has_size.{about the size of the Earth}",
+        "hops": 2,
+        "bridge": [
+          "Arcturus is a red giant."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Arcturus is many times wider than the Sun.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Arcturus is a red giant. (stored)",
+          "Every red giant is about the size of the Earth. (edit)",
+          "So Arcturus is about the size of the Earth."
+        ]
+      },
+      {
+        "prompt": "Would Arcturus fit inside the Sun?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "existential",
+        "axiom": "has_size ∘ fits_inside_of ⊑ fits_inside",
+        "hops": 3,
+        "bridge": [
+          "Arcturus is a red giant.",
+          "A star about the size of the Earth fits inside the Sun."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Arcturus would not fit inside the Sun.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Arcturus is a red giant. (stored)",
+          "A star about the size of the Earth fits inside the Sun. (stored)",
+          "Every red giant is about the size of the Earth. (edit)",
+          "So Arcturus would fit inside the Sun."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which constellation is Arcturus?",
+        "reference": "Boötes"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many minutes are in an hour?",
+        "reference": "60"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Arcturus is a red giant.",
+      "prompt": "Is Arcturus a red giant or a white dwarf?",
+      "answer": "A red giant"
+    },
+    {
+      "fact": "A star about the size of the Earth fits inside the Sun.",
+      "prompt": "Would an object the size of the Earth fit inside the Sun?",
+      "answer": "Yes"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox existential edit with a fixed value (the size), so the second question takes a relational step: a catalogue chain from the size to fitting inside the Sun, asked yes/no. One member, Arcturus. Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}
