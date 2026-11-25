@@ -388,44 +388,61 @@ function axiomKind(box, axiom) {
 }
 
 function EditKindChip({ rec, e, properties, info }) {
-  if (rec.box === 'abox' && rec.assertion === 'concept') {
-    return (
-      <span title="A concept assertion C(a) places the subject in a class. Its reasoning questions come from the class's axioms in CONCEPTS.md (inheritance from the parent, existential and universal restrictions), not from role axioms.">
-        <Chip kind="relation" label="Edit kind">Concept assertion · class {e.object || 'class'}</Chip>
-      </span>
-    )
-  }
-  if (rec.box === 'abox') {
-    return <RoleChip role={rec.relation} tags={properties} info={info} label="Edit kind" prefix={`Role assertion · ${rec.relation} · `} />
-  }
-  const kind = axiomKind(rec.box, e.axiom)
-  return (
-    <span title={rec.box === 'tbox' ? 'A TBox edit changes a concept axiom (CONCEPTS.md): every member of the class is affected.' : 'An RBox edit changes a role axiom (RELATIONS.md): every pair the role links is affected.'}>
-      <Chip kind="relation" label="Edit kind">{rec.box === 'tbox' ? 'Concept axiom (TBox)' : 'Role axiom (RBox)'} · {kind}</Chip>
-    </span>
-  )
-}
-
-// The Role chip: only the kinds of role in use, by their description-logic
-// names (transitive role, role inclusion, ...). Clicking opens the detail:
-// the role's name and reading, and per axiom its DL name, our original tag,
-// the notation and the axiom written out for this role.
-function RoleChip({ role, tags, info, label = 'Role', prefix = '' }) {
   const [open, setOpen] = useState(false)
-  const names = [...new Set(tags.map((t) => roleTypeOf(t)?.name).filter(Boolean))]
+  const concept = rec.box === 'abox' && rec.assertion === 'concept'
+  const label = rec.box === 'abox' ? (concept ? 'Concept assertion' : 'Role assertion') : rec.box === 'tbox' ? 'Concept axiom' : 'Role axiom'
   return (
     <>
-      <button type="button" className="sids-chip sids-chip-relation sids-chip-button" title="Show the role and its axioms"
+      <button type="button" className="sids-chip sids-chip-relation sids-chip-button" title="Show what the edit is and where its reasoning questions come from"
         onClick={(ev) => { ev.stopPropagation(); setOpen(true) }}>
-        <span className="sids-chip-label">{label}</span>
-        <span className="sids-chip-value">{prefix}{names.length ? names.join(' · ') : 'no role axioms'}</span>
+        <span className="sids-chip-label">Edit kind</span>
+        <span className="sids-chip-value">{label}</span>
       </button>
-      {open && <RoleModal role={role} tags={tags} info={info} onClose={() => setOpen(false)} />}
+      {open && (rec.box === 'abox' && !concept
+        ? <RoleModal role={rec.relation} tags={properties} info={info} onClose={() => setOpen(false)}
+            intro="A role assertion R(a, b) links the subject to an object through a role. Its reasoning questions use this role's axioms (RELATIONS.md) and the axioms of the roles its chains go through." />
+        : <EditKindModal rec={rec} e={e} label={label} concept={concept} onClose={() => setOpen(false)} />)}
     </>
   )
 }
 
-function RoleModal({ role, tags, info, onClose }) {
+function EditKindModal({ rec, e, label, concept, onClose }) {
+  useEffect(() => {
+    const onKey = (ev) => { if (ev.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+  const rows = concept
+    ? [['Form', 'C(a): the subject is placed in a class'], ['Class', e.object || DASH], ['Subject', e.subject || DASH],
+       ['Reasoning questions', "From the class's axioms in CONCEPTS.md: inheritance from its parent class (C ⊑ D), existential restrictions (C ⊑ ∃R.D) and universal restrictions (C ⊑ ∀R.D). No role is edited, so there are no role axioms."]]
+    : [['Form', rec.box === 'tbox' ? 'A concept axiom (TBox): it holds for every member of the class' : 'A role axiom (RBox): it holds for every pair the role links'],
+       ['Kind', axiomKind(rec.box, e.axiom)], ['Axiom', e.axiom ? <code>{e.axiom}</code> : DASH],
+       ['Reasoning questions', rec.box === 'tbox'
+         ? "Asked on one member of the class: the edited axiom itself, then a second step (another concept axiom of the new parent or filler, or a relational step)."
+         : "Asked yes/no on one pair the role links: the edited axiom itself, then a second step through another of the role's axioms."]]
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal sids-evidence-modal" onClick={(ev) => ev.stopPropagation()} role="dialog" aria-modal="true" aria-label="Edit kind">
+        <div className="modal-header">
+          <div className="modal-title-group">
+            <h2>{label}</h2>
+            <span className="sids-info-tag">{rec.box.toUpperCase()}</span>
+          </div>
+          <button type="button" className="btn-plain" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+        <div className="modal-body">
+          <table className="sids-evidence-table">
+            <tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// The role and its axioms (from the Edit kind chip of a role assertion): per axiom its DL name,
+// our original tag, the notation and the axiom written out for this role.
+function RoleModal({ role, tags, info, onClose, intro }) {
   useEffect(() => {
     const onKey = (ev) => { if (ev.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)
@@ -442,6 +459,7 @@ function RoleModal({ role, tags, info, onClose }) {
           <button type="button" className="btn-plain" onClick={onClose} aria-label="Close">✕</button>
         </div>
         <div className="modal-body">
+          {intro && <p className="sids-evidence-fact">{intro}</p>}
           {info?.reads && <p className="sids-evidence-fact">Reads as: {info.reads}</p>}
           <table className="sids-evidence-table">
             <thead><tr><th>Role type (DL)</th><th>In plain words</th><th>Notation</th><th>Axiom for this role</th></tr></thead>
