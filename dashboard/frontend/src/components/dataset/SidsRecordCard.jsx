@@ -68,6 +68,29 @@ export function TabRow({ label, values, selected, onSelect, counts }) {
 export { QUERY_LABEL }
 const show = (v) => (v == null ? '—' : String(v))
 
+// The Change chip reads in plain words; the description-logic notation stays in its tooltip and the Edit kind modal.
+const words = (name) => `"${String(name).replace(/_/g, ' ').trim()}"`
+const PROPERTY_WORDS = { Sym: 'symmetric', Asym: 'asymmetric', Trans: 'transitive', Func: 'functional', InvFunc: 'inverse functional', Refl: 'reflexive', Irrefl: 'irreflexive' }
+export function plainAxiom(ax) {
+  if (ax == null) return '—'
+  const s = String(ax).trim()
+  let m = /^(Sym|Asym|Trans|Func|InvFunc|Refl|Irrefl)\(([^)]+)\)$/.exec(s)
+  if (m) return PROPERTY_WORDS[m[1]]
+  m = /^(\w+)\s*≡\s*(\w+)⁻$/.exec(s)
+  if (m) return `inverse of ${words(m[2])}`
+  m = /^(\w+)\s*∘\s*(\w+)\s*⊑\s*(\w+)$/.exec(s)
+  if (m) return `chain gives ${words(m[3])}`
+  m = /^(\w+)\s*⊑\s*(\w+)$/.exec(s)
+  if (m) return `subproperty of ${words(m[2])}`
+  return s.replace(/_/g, ' ')
+}
+// TBox objects are class names (UnixDescendant) or value words ({forward slash}): spell class names out.
+export function plainClass(v) {
+  if (v == null) return '—'
+  const s = String(v)
+  return /^[A-Z][a-z]+[A-Z]/.test(s) ? s.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').replace(/^(\w)(.*)$/, (_, a, b) => a + b.toLowerCase().replace(/\b(dos|uk|us|wwii)\b/g, (x) => x.toUpperCase())) : s
+}
+
 // Each row also gets the model audit's query key (audit_queries.py):
 // direct, contextual, paraphrase, cross_lingual[zh], propositional[1], unrelated_near[0], derived[2].
 export function queryRows(rec) {
@@ -560,8 +583,14 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
             <span className="sids-old">{e.original || e.statement}</span> → <span className="sids-new" title="Contraction: the fact is removed and nothing replaces it; questions through it expect 'I don't know'">unknown</span>
           </Chip>
         ) : e.old_object != null ? (
+          // RBox: the role property in words (symmetric, inverse of ...); TBox: class names spelled out.
+          // The notation itself is in the tooltip and in the Edit kind modal.
           <Chip kind="change" label="Change">
-            <span className="sids-old">{show(e.old_object)}</span> → <span className="sids-new">{show(e.object)}</span>
+            <span title={`${show(e.old_object)} → ${show(e.object)}`}>
+              <span className="sids-old">{rec.box === 'rbox' ? plainAxiom(e.old_object) : rec.box === 'tbox' ? plainClass(e.old_object) : show(e.old_object)}</span>
+              {' → '}
+              <span className="sids-new">{rec.box === 'rbox' ? plainAxiom(e.object) : rec.box === 'tbox' ? plainClass(e.object) : show(e.object)}</span>
+            </span>
           </Chip>
         ) : e.original ? (
           // TBox and RBox edits change a rule, not one object: original rule -> edited rule.

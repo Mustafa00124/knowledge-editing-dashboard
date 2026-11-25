@@ -240,7 +240,8 @@ def load_relations(path=ROOT / 'RELATIONS.md', inherit=True):
             continue
         cells = [c.strip() for c in line.strip('|').split('|')]
         name = cells[0].strip('`')
-        entry = (frozenset(re.findall(r'`([^`]+)`', cells[3])), 'causal' in cells[2])
+        tags = frozenset(re.findall(r'`([^`]+)`', cells[2]))   # columns: Relation | Reads as | Tags | Example
+        entry = (tags, 'causal' in tags)
         if name in relations and relations[name] != entry:
             conflicts.append(f'RELATIONS.md: {name!r} under {topic} disagrees with its earlier entry')
         relations.setdefault(name, entry)

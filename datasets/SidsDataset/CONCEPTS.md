@@ -71,8 +71,6 @@ questions are built from these axioms is in `TEMPLATES.md`.
 | `River` | ⊑ `RunningWater` |  |  | `Glacier` | Filler | (what carves a ria) |
 | `UShapedProfile` | ⊑ `Profile` | ⊑ ∃`carved_by`.`Glacier` |  | `VShapedProfile` | Filler | (a fjord's cross-section) |
 | `VShapedProfile` | ⊑ `Profile` | ⊑ ∃`carved_by`.`River` |  | `UShapedProfile` | Filler | (a ria's cross-section) |
-| `LandlockedCountry` | ⊑ `Country` | ⊑ ∃`borders`.`Country` | ⊑ ∀`borders`.¬`SeaOrOcean` | `CoastalCountry` | TBox | Paraguay |
-| `Enclave` | ⊑ `Territory` | ⊑ ∃`enclave_within`.`State` | ⊑ ∀`borders`.{the state it lies within} | `Exclave` | TBox | Lesotho |
 
 The volcano, monsoon/desert and Mediterranean/oceanic pairs meet every CA requirement, each class with two existentials so a record's extra question never repeats an axiom; the others lack
 a distinguishing parent or have an existential that restates their parent

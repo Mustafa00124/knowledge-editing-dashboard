@@ -15,6 +15,20 @@ ROOT = config.DATASETS_DIR / "SidsDataset"
 INVENTORY = ROOT / "inventory"
 _INVENTORY_EXCLUDED = {"PILOT_FINDINGS.md"}
 _SAFE = re.compile(r"^[A-Za-z0-9_.-]+\.md$")
+# The dataset browser's topic order (frontend lib/sidsDatasetTaxonomy.js TOPICS).
+TOPIC_ORDER = ["people", "geography", "history", "literature", "finance", "technology", "biology", "chemistry", "physics", "mathematics"]
+TOPIC_LABELS = {"literature": "Literature and arts"}
+_NAME = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
+
+
+def usage() -> dict:
+    """{name: [record ids]} for every relation or class named in a current formal encoding
+    (owl/formal: the main split and the revamp dev split), for the catalogue pages' "used by"."""
+    out: dict = {}
+    for p in sorted((ROOT / "owl" / "formal").glob("*.json")):
+        for name in set(_NAME.findall(p.read_text(encoding="utf-8"))):
+            out.setdefault(name, []).append(p.stem)
+    return out
 
 
 def _title(path: Path, fallback: str) -> str:
@@ -33,12 +47,12 @@ def _documents() -> list[dict]:
     docs = [{"id": "templates", "section": "templates", "title": "Templates", "rel": "TEMPLATES.md"},
             {"id": "templates-rules", "section": "templates", "title": "Build rules (details)", "rel": "BUILD_RULES.md"}]
     if INVENTORY.is_dir():
-        for p in sorted(INVENTORY.glob("*.md")):
-            if p.name in _INVENTORY_EXCLUDED or not _SAFE.match(p.name):
-                continue
+        files = [p for p in INVENTORY.glob("*.md") if p.name not in _INVENTORY_EXCLUDED and _SAFE.match(p.name)]
+        rank = {t: i for i, t in enumerate(TOPIC_ORDER)}
+        for p in sorted(files, key=lambda p: (rank.get(p.stem, len(rank)), p.stem)):
             topic = p.stem
             docs.append({"id": f"inventory-{topic}", "section": "inventories",
-                         "title": topic.replace("_", " ").capitalize(), "rel": f"inventory/{p.name}"})
+                         "title": TOPIC_LABELS.get(topic, topic.replace("_", " ").capitalize()), "rel": f"inventory/{p.name}"})
     docs += [
         {"id": "catalogue-concepts", "section": "catalogues", "title": "Concepts (class axioms)", "rel": "CONCEPTS.md"},
         {"id": "catalogue-relations", "section": "catalogues", "title": "Relations (role axioms)", "rel": "RELATIONS.md"},
@@ -81,6 +95,9 @@ def read_doc(doc_id: str) -> dict | None:
             path = _resolve(doc)
             if path is None:
                 return None
-            return {"id": doc_id, "title": doc["title"], "section": doc["section"],
-                    "file": doc["rel"], "markdown": path.read_text(encoding="utf-8")}
+            out = {"id": doc_id, "title": doc["title"], "section": doc["section"],
+                   "file": doc["rel"], "markdown": path.read_text(encoding="utf-8")}
+            if doc["section"] == "catalogues":
+                out["usage"] = usage()
+            return out
     return None

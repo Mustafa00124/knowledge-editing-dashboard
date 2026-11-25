@@ -910,7 +910,9 @@ def summary(records):
 
 
 def all_record_ids(topic=None):
-    paths = sorted((ROOT / 'records').glob(f'{topic or "*"}/*/*.json')) + sorted((ROOT / 'dev').glob(f'{topic or "*"}/*/*.json')) \
+    # The main split and the revamp dev split only. The earlier (v1) dev records in dev/ are kept for the
+    # hyperparameter sweeps but no longer checked; their encodings are archived in owl/formal_v1/.
+    paths = sorted((ROOT / 'records').glob(f'{topic or "*"}/*/*.json')) \
         + sorted((ROOT / 'dev_revamp').glob(f'{topic or "*"}/*/*.json'))
     return [p.stem for p in paths]
 

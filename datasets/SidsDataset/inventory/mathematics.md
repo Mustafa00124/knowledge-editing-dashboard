@@ -1,15 +1,6 @@
 # Inventory: Mathematics
 
-Version 2 (2026-11-25), written for TEMPLATES v2 with the lessons of the
-earlier topics built in: every class pair has a distinguishing parent,
-universals are asked through an unnamed filler (no universal conflicts),
-premise revision only for belief set revision, TBox and RBox records ask one
-instance two questions of different subtypes, RBox conclusions are plainly
-false before the edit (asked yes/no), no relation carries both a subproperty
-and the matching chain, a functional relation is never the target of a role
-chain, and expansion links go only to many-valued relations that are neither
-functional nor asymmetric. Axioms live in [`CONCEPTS.md`](../CONCEPTS.md) and
-[`RELATIONS.md`](../RELATIONS.md).
+Version 2 (2026-11-25). The rules every topic follows are in [BUILD_RULES.md](../BUILD_RULES.md) ("Lessons built into every inventory"); the axioms are in [CONCEPTS.md](../CONCEPTS.md) and [RELATIONS.md](../RELATIONS.md).
 
 **Design choice.** A fact about a bare number rests on definitions and stays
 computable after any edit (SPEC, Mathematics and grammar): "Is 7 the square of
@@ -25,45 +16,7 @@ could not expect "I don't know". So:
 Numeric nominals in axioms are written as words (`{one hundred eight
 degrees}`); answers use digits.
 
-## Concept types (ABox concept assertions, TBox edits)
-
-| Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
-| --- | --- | --- | --- | --- | --- |
-| `RegularOctagon` / `RegularPentagon` | `RegularPolygonWithParallelSides` / `RegularPolygonWithoutParallelSides`; each parent ⊑ ∃`half_turn_view` {looks the same after a half turn} / {looks different after a half turn} | ∃`has_angle_sum` {1080°} / {540°}; ∃`has_diagonal_count` {20} / {5} | ∀`has_interior_angle` {135°} / {108°} (asked through the unnamed corner) | CA, TBox | The stop sign and the Pentagon building; consequences (angle sums, diagonals, symmetry) rather than the side count, which is the definition. |
-| `Cube` / `RegularTetrahedron` | `Prism` / `Pyramid`; Prism ⊑ ∃`has_end_faces` {two identical parallel end faces}, Pyramid ⊑ ∃`has_apex` {a single apex} | ∃`has_vertex_count` {8} / {4}; ∃`has_edge_count` {12} / {6} | ∀`has_face_shape` {square} / {equilateral triangle} (asked through the unnamed face); fillers {square} ⊑ ∃`has_corner_count` {four}, {equilateral triangle} ⊑ {three} | CA, TBox | Dice (a standard die, a D4), a Rubik's Cube, a sugar cube, the Pyraminx. |
-| `Triangle` / `Quadrilateral` | none (TBox only) | ∃`has_angle_sum` {180°} / {360°}; ∃`has_diagonal_count` {none} / {two} | | TBox | The yield sign and a chessboard; the parent would be the definition. |
-| `RegularHexagon` | none (TBox only) | | ∀`has_interior_angle` {120°} (asked through the unnamed corner) | TBox | A honeycomb cell. |
-
-Cautions: the stop sign is the standard (regular) octagon; the regular
-tetrahedron is a triangular pyramid and the cube a square prism; the face
-shape of a cube is close to its definition, so it is asked only through the
-universal and the face's corner count.
-
-## Role types (ABox role assertions, RBox edits)
-
-| Role | Profile | Supports | Why |
-| --- | --- | --- | --- |
-| `most_famous_work_of` | 1:1 (superlative) | inverse (stored, from the new author), subproperty `written_by`, chains through the author (city of work, century) | Liber Abaci and Fibonacci, Disquisitiones Arithmeticae and Gauss; Al-Jabr and al-Khwarizmi, Ars Magna and Cardano (dev). |
-| `first_proved_by` | N:1, functional | subproperty `proved_by` (stored), chains through the prover (nationality, birth city, whether he declined the Fields Medal) | The Poincaré conjecture and Grigori Perelman. |
-| `written_in` | N:M | chains through the language (script, stored; reading direction; first letter; a country where it is official) | Euclid's Elements in Greek. |
-| `invented_by` | N:1 (dev) | chains through the inventor (nationality, stored; era; another invention; city) | Logarithms and John Napier. |
-| `proved_at` / `found_at` | N:1 | belief set revision premises (with `located_in`); forward step `has_capital` | The four colour theorem at the University of Illinois, the Rhind Papyrus at Thebes, Gödel's first incompleteness theorem at the University of Vienna. |
-| `generalization_of` / `special_case_of` | asymmetric, inverse pair | RBox symmetry edit | The law of cosines and the Pythagorean theorem. |
-| `proved` / `posed_by` / `posed` | inverse pairs | RBox inverse edit | Andrew Wiles and Fermat's Last Theorem (posed by Fermat). |
-| `succeeded` / `preceded` | asymmetric, inverse pair | RBox symmetry edit | Newton succeeded Barrow as Lucasian Professor. |
-| `solved_by ∘ taught_by` | chain | RBox chain edit | The Basel problem, Euler and Johann Bernoulli (who failed to solve it). |
-| `doctoral_advisor_of`, `worked_at` | subproperty | RBox subproperty edits | Gauss and Riemann; Alan Turing and Bletchley Park. |
-| `named_after ∘ taught` | chain | RBox chain edit (dev) | The Platonic solids, Plato and Aristotle. `named_after` is many-valued (Cauchy–Schwarz), so it may be a chain target. |
-
-## Belief set revision facts (slots 0007, 0008, dev d104)
-
-| Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
-| --- | --- | --- | --- | --- |
-| The four colour theorem was proved in the United States | proved at the University of Illinois | the University of Illinois is in the United States | proved in Germany | capital: Washington, D.C. → Berlin |
-| The Rhind Papyrus was found in Egypt | found at Thebes | Thebes is in Egypt | found in Mexico | Cairo → Mexico City |
-| Gödel's first incompleteness theorem was proved in Austria (dev) | proved at the University of Vienna | the University of Vienna is in Austria | proved in Spain | Vienna → Madrid |
-
-## Slot plan (revision; contraction and expansion repeat the slots)
+## Slot plan
 
 | Id | Edit | Instance | Reasoning questions |
 | --- | --- | --- | --- |
@@ -95,41 +48,43 @@ set); d105 every regular tetrahedron is a prism (TBox, the Pyraminx); d106
 something named after a teacher is also named after that teacher's students
 (RBox chain, the Platonic solids, Plato and Aristotle).
 
-## Expansion
+## Concept types (concept assertions and TBox edits)
 
-ABox: made-up subjects with a real object (a made-up sign, block,
-manuscript, conjecture, treatise or device). TBox: a made-up class under the
-real parent with one made-up member. RBox: a made-up relation with the slot's
-property and one made-up pair of mathematicians or papers, its second
-question through a link to a real many-valued relation (`collaborated_with`,
-`corresponded_with`, `credited_with`, `cites`).
+| Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
+| --- | --- | --- | --- | --- | --- |
+| `RegularOctagon` / `RegularPentagon` | `RegularPolygonWithParallelSides` / `RegularPolygonWithoutParallelSides`; each parent ⊑ ∃`half_turn_view` {looks the same after a half turn} / {looks different after a half turn} | ∃`has_angle_sum` {1080°} / {540°}; ∃`has_diagonal_count` {20} / {5} | ∀`has_interior_angle` {135°} / {108°} (asked through the unnamed corner) | CA, TBox | The stop sign and the Pentagon building; consequences (angle sums, diagonals, symmetry) rather than the side count, which is the definition. |
+| `Cube` / `RegularTetrahedron` | `Prism` / `Pyramid`; Prism ⊑ ∃`has_end_faces` {two identical parallel end faces}, Pyramid ⊑ ∃`has_apex` {a single apex} | ∃`has_vertex_count` {8} / {4}; ∃`has_edge_count` {12} / {6} | ∀`has_face_shape` {square} / {equilateral triangle} (asked through the unnamed face); fillers {square} ⊑ ∃`has_corner_count` {four}, {equilateral triangle} ⊑ {three} | CA, TBox | Dice (a standard die, a D4), a Rubik's Cube, a sugar cube, the Pyraminx. |
+| `Triangle` / `Quadrilateral` | none (TBox only) | ∃`has_angle_sum` {180°} / {360°}; ∃`has_diagonal_count` {none} / {two} | | TBox | The yield sign and a chessboard; the parent would be the definition. |
+| `RegularHexagon` | none (TBox only) | | ∀`has_interior_angle` {120°} (asked through the unnamed corner) | TBox | A honeycomb cell. |
 
-## Catalogue changes needed before the logic check (not yet made)
+Cautions: the stop sign is the standard (regular) octagon; the regular
+tetrahedron is a triangular pyramid and the cube a square prism; the face
+shape of a cube is close to its definition, so it is asked only through the
+universal and the face's corner count.
 
-- **CONCEPTS.md**: a Mathematics section with `RegularOctagon` /
-  `RegularPentagon` and their parents, `Cube` / `RegularTetrahedron` with
-  `Prism` / `Pyramid`, the TBox-only `Triangle`, `Quadrilateral`,
-  `RegularHexagon`, and the filler rows {square}, {equilateral triangle}.
-- **RELATIONS.md, new roles**: `half_turn_view`, `has_interior_angle` /
-  `interior_angle_of`, `has_diagonal_count`, `count_of_corner_joining_lines`,
-  `has_vertex_count`, `has_edge_count`, `has_end_faces`, `has_apex`,
-  `has_corner_count`, `face_corner_count`, `amounts_to_turn`,
-  `angles_make_turn`, `most_famous_work_of` / `has_most_famous_work`,
-  `written_by`, `active_in_century`, `first_proved_by`, `nationality`,
-  `born_in_town`, `declined_award`, `written_with_script`,
-  `reading_direction`, `first_letter`, `official_language_of`,
-  `invented_by` / `invented`, `lived_in_era`, `lived_in`, `proved_at`,
-  `found_at`, `proved_in_country`, `found_in_country`, `generalization_of` /
-  `special_case_of`, `posed_by` / `posed`, `succeeded` / `preceded`,
-  `solved_by` / `solved`, `taught` / `taught_by`, `solved_by_student_of`,
-  `doctoral_advisor_of` / `doctoral_student_of`, `worked_at`, `founded` /
-  `founded_by`, `affiliated_with` / `has_affiliate`, `named_after` /
-  `namesake_of`, `named_after_teacher_of`, `collaborated_with`,
-  `corresponded_with`, `credited_with` / `credited_to`, `cites`; reuse
-  `has_angle_sum`, `has_face_shape`, `career_in`, `proved`, `proved_by`.
-- **Fictional relations of the expansion records**: `chalk_paired_with`,
-  `slate_kept_by`, `quill_twinned_with`, `proof_rooted_in`,
-  `thesis_bound_to`, `desk_bound_to`, `ink_rooted_in`.
+## Role types (role assertions and RBox edits)
+
+| Role | Profile | Supports | Why |
+| --- | --- | --- | --- |
+| `most_famous_work_of` | 1:1 (superlative) | inverse (stored, from the new author), subproperty `written_by`, chains through the author (city of work, century) | Liber Abaci and Fibonacci, Disquisitiones Arithmeticae and Gauss; Al-Jabr and al-Khwarizmi, Ars Magna and Cardano (dev). |
+| `first_proved_by` | N:1, functional | subproperty `proved_by` (stored), chains through the prover (nationality, birth city, whether he declined the Fields Medal) | The Poincaré conjecture and Grigori Perelman. |
+| `written_in` | N:M | chains through the language (script, stored; reading direction; first letter; a country where it is official) | Euclid's Elements in Greek. |
+| `invented_by` | N:1 (dev) | chains through the inventor (nationality, stored; era; another invention; city) | Logarithms and John Napier. |
+| `proved_at` / `found_at` | N:1 | belief set revision premises (with `located_in`); forward step `has_capital` | The four colour theorem at the University of Illinois, the Rhind Papyrus at Thebes, Gödel's first incompleteness theorem at the University of Vienna. |
+| `generalization_of` / `special_case_of` | asymmetric, inverse pair | RBox symmetry edit | The law of cosines and the Pythagorean theorem. |
+| `proved` / `posed_by` / `posed` | inverse pairs | RBox inverse edit | Andrew Wiles and Fermat's Last Theorem (posed by Fermat). |
+| `succeeded` / `preceded` | asymmetric, inverse pair | RBox symmetry edit | Newton succeeded Barrow as Lucasian Professor. |
+| `solved_by ∘ taught_by` | chain | RBox chain edit | The Basel problem, Euler and Johann Bernoulli (who failed to solve it). |
+| `doctoral_advisor_of`, `worked_at` | subproperty | RBox subproperty edits | Gauss and Riemann; Alan Turing and Bletchley Park. |
+| `named_after ∘ taught` | chain | RBox chain edit (dev) | The Platonic solids, Plato and Aristotle. `named_after` is many-valued (Cauchy–Schwarz), so it may be a chain target. |
+
+## Belief set revision facts
+
+| Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
+| --- | --- | --- | --- | --- |
+| The four colour theorem was proved in the United States | proved at the University of Illinois | the University of Illinois is in the United States | proved in Germany | capital: Washington, D.C. → Berlin |
+| The Rhind Papyrus was found in Egypt | found at Thebes | Thebes is in Egypt | found in Mexico | Cairo → Mexico City |
+| Gödel's first incompleteness theorem was proved in Austria (dev) | proved at the University of Vienna | the University of Vienna is in Austria | proved in Spain | Vienna → Madrid |
 
 ## Dropped, and why
 

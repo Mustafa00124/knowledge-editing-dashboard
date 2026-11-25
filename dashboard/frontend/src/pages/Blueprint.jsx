@@ -8,9 +8,8 @@ import remarkBlueprint from '../blueprint/remarkBlueprint.js'
 import { headings, slug } from '../blueprint/parse.js'
 
 const INTRO =
-  "The blueprint is the set of instructions and vetted lists that an agent follows to build the records of Sid's Dataset. " +
-  'It holds the templates that say how each record is laid out, the inventories of approved subjects by topic, the catalogues of class and relation axioms the records rely on, ' +
-  'and the common errors found in earlier pilots and reviews. Keeping them in one place means the dataset can be built again from the same inputs and give the same kind of records.'
+  "The instructions and vetted lists an agent follows to build Sid's Dataset: the templates (how a record is laid out), " +
+  'one inventory per topic (what fills each slot), the catalogues of class and relation axioms the reasoner checks, and the common errors from earlier reviews.'
 
 // Tables scroll sideways inside their own wrapper instead of stretching the page.
 function textOf(children) {
@@ -113,8 +112,9 @@ export default function Blueprint() {
           )}
           {current && <p className="blueprint-file">{current.file}</p>}
           {docError && <p className="empty">{docError}</p>}
-          {doc && <Glance docId={doc.id} md={doc.markdown} />}
-          {doc && (
+          {doc && <Glance docId={doc.id} md={doc.markdown} usage={doc.usage} />}
+          {doc && (() => {
+            const body = (
             <div className={`bp-doc${toc.length >= 5 ? ' has-toc' : ''}`}>
               {toc.length >= 5 && (
                 <>
@@ -129,7 +129,12 @@ export default function Blueprint() {
                 <ReactMarkdown remarkPlugins={plugins} components={components}>{doc.markdown}</ReactMarkdown>
               </article>
             </div>
-          )}
+            )
+            // Inventories and catalogues: the panels above are the summary; the full file stays one click away.
+            return ['inventories', 'catalogues'].includes(doc.section)
+              ? <details className="bp-fulldoc"><summary>Full document ({doc.file})</summary>{body}</details>
+              : body
+          })()}
           {!doc && !docError && current && <p className="empty">Loading…</p>}
         </>
       )}

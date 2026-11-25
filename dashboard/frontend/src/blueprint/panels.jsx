@@ -29,6 +29,23 @@ function Panel({ title, hint, children }) {
   )
 }
 
+function TopicTabs({ topics, value, onChange, counts }) {
+  return (
+    <div className="subnav bp-topictabs" role="tablist" aria-label="Topic">
+      {topics.map((t) => (
+        <button key={t} type="button" role="tab" aria-selected={t === value} className={`subnav-tab${t === value ? ' active' : ''}`} onClick={() => onChange(t)}>
+          {t}{counts && <small> {counts[t]}</small>}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function UsedBy({ ids }) {
+  if (!ids || !ids.length) return <span className="bp-dim" title="No current record uses it">unused</span>
+  return <span className="bp-usedby" title={ids.join('\n')}>{ids.length} record{ids.length === 1 ? '' : 's'}</span>
+}
+
 // ---- Templates --------------------------------------------------------
 
 function TemplatesGlance({ md }) {
@@ -135,6 +152,31 @@ function InventoryGlance({ md }) {
   if (!inv) return null
   return (
     <div className="bp-glance">
+      {inv.slots.length > 0 && (
+        <Panel title="Slot plan" hint="the revision edit per slot; contraction and expansion repeat the slots">
+          <div className="table-wrap">
+            <table className="bp-rel bp-slots">
+              <thead><tr><th>Id</th><th>Edit</th><th>Instance</th><th>Reasoning questions</th></tr></thead>
+              <tbody>
+                {inv.slots.map((r, i) => (
+                  <tr key={i}><td><code>{r.id}</code></td><td>{r.edit}</td><td>{r.instance}</td><td className="bp-dim">{r.questions}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {inv.dev && <p className="bp-dev"><b>Dev split.</b> {inv.dev.replace(/^Dev[^:]*:\s*/i, '')}</p>}
+        </Panel>
+      )}
+      {inv.belief && (
+        <Panel title="Belief set revision facts" hint="slots 0007, 0008 and dev d104">
+          <div className="table-wrap">
+            <table className="bp-rel">
+              <thead><tr>{inv.belief.header.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+              <tbody>{inv.belief.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </Panel>
+      )}
       {inv.concepts.length > 0 && (
         <Panel title="Concept pairs" hint={`${inv.concepts.length} pairs`}>
           <div className="bp-cards">
@@ -198,45 +240,47 @@ export function TagChip({ tag, onClick, active }) {
   return <Tag type={onClick ? 'button' : undefined} onClick={onClick} className={`bp-tag${active ? ' is-active' : ''}`} style={{ '--shift': shift }}>{tag}</Tag>
 }
 
-function RelationsGlance({ md }) {
+const ql0 = (q) => q.trim().length > 0
+
+function RelationsGlance({ md, usage }) {
   const rels = useMemo(() => P.parseRelations(md), [md])
   const [q, setQ] = useState('')
-  const [topic, setTopic] = useState('')
+  const [topic, setTopic] = useState(null)
   const [tag, setTag] = useState('')
   const [limit, setLimit] = useState(60)
   if (!rels) return null
   const topics = [...new Set(rels.map((r) => r.topic))]
+  const counts = Object.fromEntries(topics.map((t) => [t, rels.filter((r) => r.topic === t).length]))
+  const tp = topic ?? (ql0(q) ? '' : topics[0])
   const tagClasses = [...new Set(rels.flatMap((r) => r.tags.map(P.tagClass)))].sort()
   const ql = q.trim().toLowerCase()
   const shown = rels.filter((r) =>
-    (!topic || r.topic === topic) && (!tag || r.tags.some((t) => P.tagClass(t) === tag)) &&
+    (!tp || r.topic === tp) && (!tag || r.tags.some((t) => P.tagClass(t) === tag)) &&
     (!ql || `${r.name} ${r.reads} ${r.example} ${r.tags.join(' ')}`.toLowerCase().includes(ql)))
   return (
     <div className="bp-glance">
       <Panel title="Relations" hint={`${rels.length} roles across ${topics.length} topics`}>
+        <TopicTabs topics={[...topics, 'All']} value={tp || 'All'} counts={{ ...counts, All: rels.length }} onChange={(t) => { setTopic(t === 'All' ? '' : t); setLimit(60) }} />
         <div className="bp-filters">
-          <input type="search" placeholder="Search roles, readings, examples" aria-label="Search relations" value={q} onChange={(e) => { setQ(e.target.value); setLimit(60) }} />
-          <select aria-label="Topic" value={topic} onChange={(e) => { setTopic(e.target.value); setLimit(60) }}>
-            <option value="">All topics</option>
-            {topics.map((t) => <option key={t} value={t}>{t}</option>)}
-          </select>
+          <input type="search" placeholder="Search roles, readings, examples (all topics)" aria-label="Search relations" value={q} onChange={(e) => { setQ(e.target.value); setTopic(e.target.value.trim() ? '' : null); setLimit(60) }} />
         </div>
         <div className="bp-tagfilter" role="group" aria-label="Filter by tag">
           {tagClasses.map((t) => <TagChip key={t} tag={t} active={tag === t} onClick={() => { setTag(tag === t ? '' : t); setLimit(60) }} />)}
         </div>
         <div className="table-wrap bp-rel-wrap">
           <table className="bp-rel">
-            <thead><tr><th>Relation</th><th>Reads as</th><th>Tags</th><th>Example</th></tr></thead>
+            <thead><tr><th>Relation</th><th>Reads as</th><th>Tags</th><th>Example</th><th>Used by</th></tr></thead>
             <tbody>
               {shown.slice(0, limit).map((r, i) => (
                 <tr key={i}>
-                  <td><code>{r.name}</code><small>{r.topic}</small></td>
+                  <td><code>{r.name}</code>{!tp && <small>{r.topic}</small>}</td>
                   <td>{r.reads}</td>
                   <td><div className="bp-badges">{r.tags.map((t) => <TagChip key={t} tag={t} />)}</div></td>
                   <td>{r.example}</td>
+                  <td><UsedBy ids={usage?.[r.name]} /></td>
                 </tr>
               ))}
-              {!shown.length && <tr><td colSpan={4} className="empty">No relation matches.</td></tr>}
+              {!shown.length && <tr><td colSpan={5} className="empty">No relation matches.</td></tr>}
             </tbody>
           </table>
         </div>
@@ -249,14 +293,18 @@ function RelationsGlance({ md }) {
   )
 }
 
-function ConceptsGlance({ md }) {
+function ConceptsGlance({ md, usage }) {
   const cls = useMemo(() => P.parseConcepts(md), [md])
+  const [topic, setTopic] = useState(null)
   if (!cls) return null
-  const topics = [...new Set(cls.map((c) => c.topic))]
+  const all = [...new Set(cls.map((c) => c.topic))].filter((t) => !/^rules$/i.test(t))
+  const counts = Object.fromEntries(all.map((t) => [t, cls.filter((c) => c.topic === t).length]))
+  const cur = topic && all.includes(topic) ? topic : all[0]
   return (
     <div className="bp-glance">
-      {topics.map((t) => (
-        <Panel key={t} title={t} hint={`${cls.filter((c) => c.topic === t).length} classes`}>
+      <TopicTabs topics={all} value={cur} counts={counts} onChange={setTopic} />
+      {[cur].map((t) => (
+        <Panel key={t} title={t} hint={`${counts[t]} classes`}>
           <div className="bp-cards">
             {cls.filter((c) => c.topic === t).map((c, i) => (
               <div key={i} className="bp-card" style={{ '--shift': 0 }}>
@@ -264,6 +312,7 @@ function ConceptsGlance({ md }) {
                 <div className="bp-badges">
                   {c.usage.map((u) => <Kw key={u} kind={KW_BADGE[u]}>{u}</Kw>)}
                   {c.sibling && <span className="bp-chip" title="Disjoint sibling">vs <code>{c.sibling}</code></span>}
+                  <UsedBy ids={usage?.[c.cls.split(' ')[0]]} />
                 </div>
                 <dl className="bp-axioms">
                   {c.inclusion && <><dt style={{ '--shift': 0 }}>Inclusion</dt><dd>{c.inclusion}</dd></>}
@@ -312,12 +361,12 @@ class Guard extends Component {
   render() { return this.state.bad ? null : this.props.children }
 }
 
-export default function Glance({ docId, md }) {
+export default function Glance({ docId, md, usage }) {
   let body = null
   if (docId === 'templates') body = <TemplatesGlance md={md} />
   else if (docId.startsWith('inventory-')) body = <InventoryGlance md={md} />
-  else if (docId === 'catalogue-relations') body = <RelationsGlance md={md} />
-  else if (docId === 'catalogue-concepts') body = <ConceptsGlance md={md} />
+  else if (docId === 'catalogue-relations') body = <RelationsGlance md={md} usage={usage} />
+  else if (docId === 'catalogue-concepts') body = <ConceptsGlance md={md} usage={usage} />
   else if (docId === 'errors-pilot-findings') body = <FindingsGlance md={md} />
   return body ? <Guard key={docId}>{body}</Guard> : null
 }

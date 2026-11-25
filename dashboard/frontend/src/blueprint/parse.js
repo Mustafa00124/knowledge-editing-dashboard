@@ -244,7 +244,15 @@ export function parseInventory(md) {
       }
     }
   }
-  return out.concepts.length || out.roles.length ? out : null
+  const slot = findSection(secs, /^Slot plan/i)
+  const st = slot && tables(slot.lines)[0]
+  out.slots = st ? st.rows.map((r) => ({ id: stripMd(r[0]), edit: stripMd(r[1]), instance: stripMd(r[2] || ''), questions: stripMd(r[3] || '') })) : []
+  // The paragraph after the slot table lists the dev records.
+  out.dev = slot ? stripMd(slot.lines.filter((l) => l.trim() && !/^\s*\|/.test(l)).join(' ')) : ''
+  const bel = findSection(secs, /^Belief set/i)
+  const bt = bel && tables(bel.lines)[0]
+  out.belief = bt ? { header: bt.header.map(stripMd), rows: bt.rows.map((r) => r.map(stripMd)) } : null
+  return out.concepts.length || out.roles.length || out.slots.length ? out : null
 }
 
 // ---- Catalogues ------------------------------------------------------
@@ -261,12 +269,12 @@ export function parseRelations(md) {
     for (const t of tables(s.lines)) {
       const rI = colIndex(t.header, /^relation$/i), tI = colIndex(t.header, /^tags$/i)
       if (rI < 0 || tI < 0) continue
-      const rdI = colIndex(t.header, /reads/i), sI = colIndex(t.header, /semantics/i), eI = colIndex(t.header, /example/i)
+      const rdI = colIndex(t.header, /reads/i), eI = colIndex(t.header, /example/i)
       for (const r of t.rows) {
         const tags = (r[tI].match(/`([^`]+)`/g) || []).map((x) => x.slice(1, -1))
         out.push({
           topic: s.title, name: r[rI].replace(/`/g, ''), reads: rdI >= 0 ? stripMd(r[rdI]) : '',
-          semantics: sI >= 0 ? stripMd(r[sI]) : '', tags, example: eI >= 0 ? stripMd(r[eI]) : '',
+          tags, example: eI >= 0 ? stripMd(r[eI]) : '',
         })
       }
     }

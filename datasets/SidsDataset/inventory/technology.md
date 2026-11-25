@@ -1,56 +1,8 @@
 # Inventory: Technology
 
-Version 2.1 (2026-11-25), written for TEMPLATES v2 with the lessons of the
-earlier topics built in: every class pair has a distinguishing parent,
-universals are asked through an unnamed filler (no universal conflicts),
-premise revision only for belief set revision, TBox and RBox records ask one
-instance two questions of different subtypes, RBox conclusions are plainly
-false before the edit (asked yes/no), no relation carries both a subproperty
-and the matching chain, a functional relation is never the target of a role
-chain, and expansion links go only to many-valued relations that are neither
-functional nor asymmetric. Stable facts only (RELATIONS.md, Technology): no
-current CEOs, latest versions or market shares. Axioms live in
-[`CONCEPTS.md`](../CONCEPTS.md) and [`RELATIONS.md`](../RELATIONS.md).
+Version 2.1 (2026-11-25). The rules every topic follows are in [BUILD_RULES.md](../BUILD_RULES.md) ("Lessons built into every inventory"); the axioms are in [CONCEPTS.md](../CONCEPTS.md) and [RELATIONS.md](../RELATIONS.md).
 
-## Concept types (ABox concept assertions, TBox edits)
-
-| Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
-| --- | --- | --- | --- | --- | --- |
-| `UnixLikeOS` / `WindowsOS` | `UnixDescendant` / `MicrosoftDOSLineage`; each parent ⊑ ∃`default_shell` {a Unix shell such as bash or zsh} / {Command Prompt or PowerShell} | ∃`uses_path_separator` {forward slash} / {backslash}; ∃`uses_line_ending` {LF} / {CRLF} | ∀`has_filesystem_root` {a single root directory "/"} / {drive letters such as C:} (asked through the unnamed root) | CA, TBox | Conventions every programmer knows; macOS, Ubuntu and FreeBSD against Windows releases. |
-| `NintendoConsole` / `MicrosoftConsole` | `JapaneseMadeConsole` / `AmericanMadeConsole`; each parent ⊑ ∃`first_released_in` {Japan} / {North America} | ∃`maker_headquartered_in` {Kyoto} / {Redmond}; ∃`maker_mascot` {Mario} / {Master Chief} | ∀`first_party_games_published_by` {Nintendo} / {Microsoft} (asked through the unnamed publisher) | CA, TBox | Household consoles, crisp makers and mascots. |
-
-Cautions: the Wii and the Switch are left out of "first released" questions
-(the Wii launched in North America first, the Switch worldwide); Windows
-accepts forward slashes in many places, so the questions ask the convention;
-macOS's default file system is case-insensitive, so no case-sensitivity
-question is asked.
-
-## Role types (ABox role assertions, RBox edits)
-
-| Role | Profile | Supports | Why |
-| --- | --- | --- | --- |
-| `best_selling_console_of` | 1:1 (superlative) | inverse (stored, from the new maker), subproperty `console_made_by`, chains through the maker (headquarters city and country, mascot) | Microsoft's best-selling console (the Xbox 360) and Sega's (the Mega Drive) are stable; Nintendo's and Sony's are not (the Switch is still selling). |
-| `best_selling_phone_of` | 1:1 (superlative, dev) | inverse (stored, from Motorola), subproperty `phone_made_by`, chains through the maker (headquarters city, country) | Nokia's best-selling phone (the 1100) and Motorola's (the RAZR V3) are long settled. |
-| `console_made_by` | N:1, functional | subproperty `manufactured_by` (stored), chains through the maker (headquarters, mascot, another console of the maker) | The Game Boy and Nintendo. |
-| `written_in` | N:M | chains through the language (its creator, typing discipline, compiled or interpreted) | Linux in C. |
-| `created_by` | N:1 (dev) | chains through the creator (nationality, birth city, native language, another creation) | Ruby and Yukihiro Matsumoto. |
-| `invented_at` / `developed_at` | N:1 | belief set revision premises (with `located_in`); forward step `has_capital` | The World Wide Web at CERN, Bluetooth at Ericsson, BASIC at Dartmouth College. |
-| `successor_of` / `predecessor_of` | asymmetric, inverse pair | RBox symmetry edit | The iPhone 15 and the iPhone 14. |
-| `created` / `maintains` | inverse pairs | RBox inverse edit | James Gosling and Java. |
-| `enabled` / `enabled_by` | asymmetric | RBox symmetry edit | The transistor and the integrated circuit. |
-| `written_in ∘ created_by` | chain | RBox chain edit | Git, C and Dennis Ritchie. |
-| `fork_of`, `developed_at` | subproperty | RBox subproperty edits | LibreOffice and OpenOffice.org; Unix and Bell Labs. |
-| `based_on ∘ maintained_by` | chain | RBox chain edit (dev) | Ubuntu and Debian. |
-
-## Belief set revision facts (slots 0007, 0008, dev d104)
-
-| Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
-| --- | --- | --- | --- | --- |
-| The World Wide Web was invented in Switzerland | invented at CERN | CERN is in Switzerland | invented in Japan | capital: Bern → Tokyo |
-| Bluetooth was invented in Sweden | invented at Ericsson | Ericsson is in Sweden | invented in Brazil | Stockholm → Brasília |
-| BASIC was developed in the United States (dev) | developed at Dartmouth College | Dartmouth College is in the United States | developed in Italy | Washington, D.C. → Rome |
-
-## Slot plan (revision; contraction and expansion repeat the slots)
+## Slot plan
 
 | Id | Edit | Instance | Reasoning questions |
 | --- | --- | --- | --- |
@@ -84,35 +36,43 @@ Microsoft console is Japanese-made (TBox, the Xbox One); d106 a distribution
 based on another is maintained by that one's maintainers (RBox chain, Ubuntu
 and Debian; was: inherits its packages).
 
-## Expansion
+## Concept types (concept assertions and TBox edits)
 
-ABox: made-up subjects with a real object (a made-up operating system,
-console, program or language). TBox: a made-up class under the real parent
-with one made-up member. RBox: a made-up relation with the slot's property and
-one made-up pair, its second question through a link to a real many-valued
-relation (`cofounded_with`, `uses_library`, `runs_on`, `maintains`,
-`depends_on`).
+| Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
+| --- | --- | --- | --- | --- | --- |
+| `UnixLikeOS` / `WindowsOS` | `UnixDescendant` / `MicrosoftDOSLineage`; each parent ⊑ ∃`default_shell` {a Unix shell such as bash or zsh} / {Command Prompt or PowerShell} | ∃`uses_path_separator` {forward slash} / {backslash}; ∃`uses_line_ending` {LF} / {CRLF} | ∀`has_filesystem_root` {a single root directory "/"} / {drive letters such as C:} (asked through the unnamed root) | CA, TBox | Conventions every programmer knows; macOS, Ubuntu and FreeBSD against Windows releases. |
+| `NintendoConsole` / `MicrosoftConsole` | `JapaneseMadeConsole` / `AmericanMadeConsole`; each parent ⊑ ∃`first_released_in` {Japan} / {North America} | ∃`maker_headquartered_in` {Kyoto} / {Redmond}; ∃`maker_mascot` {Mario} / {Master Chief} | ∀`first_party_games_published_by` {Nintendo} / {Microsoft} (asked through the unnamed publisher) | CA, TBox | Household consoles, crisp makers and mascots. |
 
-## Catalogue changes needed before the logic check (not yet made)
+Cautions: the Wii and the Switch are left out of "first released" questions
+(the Wii launched in North America first, the Switch worldwide); Windows
+accepts forward slashes in many places, so the questions ask the convention;
+macOS's default file system is case-insensitive, so no case-sensitivity
+question is asked.
 
-- **CONCEPTS.md**: a Technology section with the parent rows `UnixDescendant`
-  / `MicrosoftDOSLineage`, `JapaneseMadeConsole` / `AmericanMadeConsole`, and
-  the four CA classes.
-- **RELATIONS.md, new roles**: `default_shell`, `has_filesystem_root`,
-  `first_released_in`, `maker_headquartered_in`, `maker_mascot`,
-  `first_party_games_published_by`, `headquartered_city`, `mascot_of_maker`,
-  `same_maker_as`, `language_created_by`, `best_selling_phone_of`,
-  `phone_made_by`, `based_in_country`, `creator_nationality`, `creator_born_in`,
-  `creator_language`, `shares_creator_with`, `native_language`, `compiled_or_interpreted`, `file_extension`,
-  `invented_at`, `invented_in_country`, `path_form`, `writes_line_endings`,
-  `publisher_mascot`, `filesystem_root_of`, `maintained_by` (inverse of
-  `maintains`), `originated_at`, `built_with_language_by`,
-  `inherits_packages_from`; reuse `uses_path_separator`, `uses_line_ending`,
-  `typing_discipline`, `docs_notes_path`, `best_selling_console_of`,
-  `console_made_by`, `manufactured_by`.
-- **RELATIONS.md, new tags**: `best_selling_console_of` subproperty
-  `console_made_by` (present); `created_by` / `created` inverse (present);
-  `successor_of` asymmetric (present); `enabled` asymmetric (present).
+## Role types (role assertions and RBox edits)
+
+| Role | Profile | Supports | Why |
+| --- | --- | --- | --- |
+| `best_selling_console_of` | 1:1 (superlative) | inverse (stored, from the new maker), subproperty `console_made_by`, chains through the maker (headquarters city and country, mascot) | Microsoft's best-selling console (the Xbox 360) and Sega's (the Mega Drive) are stable; Nintendo's and Sony's are not (the Switch is still selling). |
+| `best_selling_phone_of` | 1:1 (superlative, dev) | inverse (stored, from Motorola), subproperty `phone_made_by`, chains through the maker (headquarters city, country) | Nokia's best-selling phone (the 1100) and Motorola's (the RAZR V3) are long settled. |
+| `console_made_by` | N:1, functional | subproperty `manufactured_by` (stored), chains through the maker (headquarters, mascot, another console of the maker) | The Game Boy and Nintendo. |
+| `written_in` | N:M | chains through the language (its creator, typing discipline, compiled or interpreted) | Linux in C. |
+| `created_by` | N:1 (dev) | chains through the creator (nationality, birth city, native language, another creation) | Ruby and Yukihiro Matsumoto. |
+| `invented_at` / `developed_at` | N:1 | belief set revision premises (with `located_in`); forward step `has_capital` | The World Wide Web at CERN, Bluetooth at Ericsson, BASIC at Dartmouth College. |
+| `successor_of` / `predecessor_of` | asymmetric, inverse pair | RBox symmetry edit | The iPhone 15 and the iPhone 14. |
+| `created` / `maintains` | inverse pairs | RBox inverse edit | James Gosling and Java. |
+| `enabled` / `enabled_by` | asymmetric | RBox symmetry edit | The transistor and the integrated circuit. |
+| `written_in ∘ created_by` | chain | RBox chain edit | Git, C and Dennis Ritchie. |
+| `fork_of`, `developed_at` | subproperty | RBox subproperty edits | LibreOffice and OpenOffice.org; Unix and Bell Labs. |
+| `based_on ∘ maintained_by` | chain | RBox chain edit (dev) | Ubuntu and Debian. |
+
+## Belief set revision facts
+
+| Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
+| --- | --- | --- | --- | --- |
+| The World Wide Web was invented in Switzerland | invented at CERN | CERN is in Switzerland | invented in Japan | capital: Bern → Tokyo |
+| Bluetooth was invented in Sweden | invented at Ericsson | Ericsson is in Sweden | invented in Brazil | Stockholm → Brasília |
+| BASIC was developed in the United States (dev) | developed at Dartmouth College | Dartmouth College is in the United States | developed in Italy | Washington, D.C. → Rome |
 
 ## Dropped, and why
 

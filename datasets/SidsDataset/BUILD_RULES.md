@@ -537,3 +537,16 @@ file per record: `records/<topic>/replace/<topic>-replace-NNNN.json`.
 - Nothing contradicts a stored fact the record does not mention.
 - The cautions in the inventory are respected (one Roman record per
   operation, no side-switchers, and so on).
+
+## Lessons built into every inventory
+
+Every topic inventory from version 2 on (2026-11-24) follows these, learned on Geography, People and History:
+
+- Every concept-assertion class pair has a distinguishing parent, so the inheritance question flips.
+- Universals are asked through an unnamed filler (the question presupposes the subject has some value), so no universal conflicts.
+- Premise revision only for belief set revision.
+- TBox and RBox records ask one instance two questions of different subtypes (or one subtype through a different axiom).
+- RBox conclusions are plainly false before the edit, asked yes/no where a forced choice would be "none of them".
+- No relation carries both a subproperty and the matching chain; a functional relation is never the target of a role chain.
+- Expansion links go only to many-valued relations that are neither functional nor asymmetric. Expansion records use a made-up subject with a real object (ABox), a made-up class under the real parent with one made-up member (TBox), or a made-up relation with the slot's property and one made-up pair, its second question through a link to a real many-valued relation (RBox). Made-up names must count at most 5 in Dolma and RedPajama.
+- Dev records share no subject or fact with the main split.

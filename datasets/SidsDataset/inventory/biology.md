@@ -1,62 +1,11 @@
 # Inventory: Biology
 
-Version 2 (2026-11-24), written for TEMPLATES v2 with the Geography, People and
-History lessons built in: every class pair has a distinguishing parent,
-universals are asked through an unnamed filler (no universal conflicts),
-premise revision only for belief set revision, TBox and RBox records ask one
-instance two questions of different subtypes (or one subtype through a
-different axiom), RBox conclusions are plainly false before the edit (asked
-yes/no where a forced choice would be "none of them"), no relation carries
-both a subproperty and the matching chain, and expansion links go only to
-many-valued relations that are neither functional nor asymmetric. Axioms live
-in [`CONCEPTS.md`](../CONCEPTS.md) and [`RELATIONS.md`](../RELATIONS.md); this
-file selects from them. Medicine (diseases, drugs, vectors) is part of the
-topic.
+Version 2 (2026-11-24). The rules every topic follows are in [BUILD_RULES.md](../BUILD_RULES.md) ("Lessons built into every inventory"); the axioms are in [CONCEPTS.md](../CONCEPTS.md) and [RELATIONS.md](../RELATIONS.md).
 
 Biology is the richest topic for concepts: taxonomy gives crisp disjoint
 classes with textbook properties.
 
-## Concept types (ABox concept assertions, TBox edits)
-
-| Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
-| --- | --- | --- | --- | --- | --- |
-| `Mammal` / `Reptile` | `Endotherm` / `Ectotherm`; each parent ⊑ ∃`warms_body_by` {its own metabolism} / {heat from its surroundings, such as basking} | ∃`has_covering` {hair or fur} / {scales}; ∃`feeds_young_with` {milk} / ∃`sheds` {its skin}; Mammal also ⊑ ∃`breathes_with` {lungs} (TBox only) | ∀`has_heart_chambers` {4} / {3} (asked through the unnamed heart) | CA, TBox | Classroom biology; members everyone can place. |
-| `ViralDisease` / `BacterialDisease` | `AcellularPathogenDisease` / `CellularPathogenDisease`; each parent ⊑ ∃`caused_by` {a pathogen that reproduces only inside host cells} / {a pathogen that can reproduce on its own} | ∃`caused_by` `Virus` / `Bacterium` | ∀`treated_by` `AntiviralDrug` / `Antibiotic` (asked through the unnamed drug) | CA, TBox | The most common medical misconception (antibiotics for flu) makes the contrast well known; one ∃ each plus the inherited parent ∃ (CONCEPTS rule). |
-| `Insect` / `Arachnid` | none (TBox only) | ∃`has_antennae` {one pair} / ∃`has_part` {fangs (chelicerae)}; ∃`has_body_parts` {three} / {two}; ∃`breathes_with` {tracheae} / {book lungs} | ∀`has_leg_count` {6} / {8} | TBox | Crisp counts; no parent pair that is not a definition, so no CA slots. |
-
-Cautions: no crocodilians (four-chambered hearts), no live-bearing reptiles in
-the Reptile slots (boas, garter snakes); no monotremes in the Mammal slots
-(they lay eggs, which no question uses but which invites argument). Viral
-members must have antiviral drugs (influenza, HIV, hepatitis C, herpes,
-shingles), bacterial members must be treated with antibiotics (tuberculosis,
-syphilis, Lyme disease, strep throat, leprosy); no cholera (rehydration), no
-COVID-19 (steroids as well), no chlamydia or rickettsia (bacteria that live
-inside cells).
-
-## Role types (ABox role assertions, RBox edits)
-
-| Role | Profile | Supports | Why |
-| --- | --- | --- | --- |
-| `encodes` / `encoded_by` | 1:1 | inverse (stored), chains into what the protein does: `encodes ∘ found_in_cells ⊑ product_found_in`, `encodes ∘ lack_causes ⊑ loss_causes`, then `part_of` transitivity | The INS gene and insulin are textbook; the protein fixes cells and disease. |
-| `in_genus` | N:1 | chains `in_genus ∘ in_family ⊑ in_family` (stored), `in_family ∘ in_suborder`, `in_genus ∘ has_species` (a genus-mate), `in_genus ∘ has_type_species` | Lion in Panthera; the genus fixes family and relatives. |
-| `native_to` | N:M | subproperty `lives_in` (stored), chains `lives_in ∘ located_in ⊑ lives_in` (country, continent), ocean | The giant panda's mountain forests; habitat places fix geography. |
-| `transmitted_by`, `in_class` | N:1 | belief set revision premises (with the vector's class); forward step `has_leg_count` | Malaria and the Anopheles mosquito (an insect, six legs). |
-| `in_genus`, `in_family` | N:1 | belief set revision premises; forward step a family member | The house cat in Felis, Felis in Felidae. |
-| `preys_on` / `prey_of` | asymmetric | RBox symmetry and chain edits | Lions prey on zebras. |
-| `parasite_of` / `host_of` | asymmetric, inverse pair | RBox inverse and subproperty edits | Ticks are parasites of deer. |
-| `causes_disease` / `disease_caused_by` | asymmetric | RBox symmetry and subproperty edits | HPV causes cervical cancer. |
-| `produced_by_organ` / `produces_hormone`, `adjacent_to` | N:1, symmetric | RBox chain edit (knock-on: Func(`produced_by_organ`)) | Adrenaline and the adrenal gland, which sits on the kidney. |
-| `treats` / `treated_by` | many | RBox subproperty edit | Penicillin treats syphilis. |
-
-## Belief set revision facts (slots 0007, 0008, dev d104)
-
-| Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
-| --- | --- | --- | --- | --- |
-| The house cat is in the cat family (Felidae) | in the genus Felis | Felis is in the family Felidae | in the dog family (Canidae) | a family-mate: the lion → the wolf |
-| Malaria is spread by an insect | spread by Anopheles mosquitoes | Anopheles mosquitoes are insects | spread by an arachnid | legs of that animal: six → eight |
-| Lyme disease is spread by an arachnid (dev) | spread by ticks | ticks are arachnids | spread by an insect | eight → six |
-
-## Slot plan (revision; contraction and expansion repeat the slots)
+## Slot plan
 
 | Id | Edit | Instance | Reasoning questions |
 | --- | --- | --- | --- |
@@ -87,41 +36,45 @@ every viral disease is a cellular-pathogen disease (TBox, shingles); d106
 whatever preys on an animal preys on that animal's prey (was: indirectly
 feeds on it; RBox chain, bald eagle, salmon, krill).
 
-## Expansion
+## Concept types (concept assertions and TBox edits)
 
-ABox: made-up subjects with a real object (a made-up lizard among the mammals,
-a made-up fever among the viral diseases, a made-up gene or species). TBox: a
-made-up class under the real parent with one made-up member. RBox: a made-up
-relation with the slot's property and one pair of made-up species, its second
-question through a link to a real many-valued relation (symmetric slots:
-`mutualist_of`, `adjacent_to`; chain slot: `lives_in`; subproperty slots:
-`feeds_on`, `mutualist_of`).
+| Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
+| --- | --- | --- | --- | --- | --- |
+| `Mammal` / `Reptile` | `Endotherm` / `Ectotherm`; each parent ⊑ ∃`warms_body_by` {its own metabolism} / {heat from its surroundings, such as basking} | ∃`has_covering` {hair or fur} / {scales}; ∃`feeds_young_with` {milk} / ∃`sheds` {its skin}; Mammal also ⊑ ∃`breathes_with` {lungs} (TBox only) | ∀`has_heart_chambers` {4} / {3} (asked through the unnamed heart) | CA, TBox | Classroom biology; members everyone can place. |
+| `ViralDisease` / `BacterialDisease` | `AcellularPathogenDisease` / `CellularPathogenDisease`; each parent ⊑ ∃`caused_by` {a pathogen that reproduces only inside host cells} / {a pathogen that can reproduce on its own} | ∃`caused_by` `Virus` / `Bacterium` | ∀`treated_by` `AntiviralDrug` / `Antibiotic` (asked through the unnamed drug) | CA, TBox | The most common medical misconception (antibiotics for flu) makes the contrast well known; one ∃ each plus the inherited parent ∃ (CONCEPTS rule). |
+| `Insect` / `Arachnid` | none (TBox only) | ∃`has_antennae` {one pair} / ∃`has_part` {fangs (chelicerae)}; ∃`has_body_parts` {three} / {two}; ∃`breathes_with` {tracheae} / {book lungs} | ∀`has_leg_count` {6} / {8} | TBox | Crisp counts; no parent pair that is not a definition, so no CA slots. |
 
-## Catalogue changes needed before the logic check (not yet made)
+Cautions: no crocodilians (four-chambered hearts), no live-bearing reptiles in
+the Reptile slots (boas, garter snakes); no monotremes in the Mammal slots
+(they lay eggs, which no question uses but which invites argument). Viral
+members must have antiviral drugs (influenza, HIV, hepatitis C, herpes,
+shingles), bacterial members must be treated with antibiotics (tuberculosis,
+syphilis, Lyme disease, strep throat, leprosy); no cholera (rehydration), no
+COVID-19 (steroids as well), no chlamydia or rickettsia (bacteria that live
+inside cells).
 
-- **CONCEPTS.md**: a Biology section with the parent rows `Endotherm` /
-  `Ectotherm`, `AcellularPathogenDisease` / `CellularPathogenDisease`, the CA
-  classes and the TBox-only `Insect` / `Arachnid`, and filler rows `Virus`,
-  `Bacterium`, `AntiviralDrug` (⊑ ∃`attacks` {viruses}), `Antibiotic`
-  (⊑ ∃`attacks` {bacteria}), `Gills` (⊑ ∃`takes_oxygen_from` {water}),
-  `Lungs` (⊑ ∃`takes_oxygen_from` {air}).
-- **RELATIONS.md, new roles**: `warms_body_by`, `has_covering`,
-  `feeds_young_with`, `sheds`, `has_antennae`, `has_body_parts`,
-  `found_in_cells`, `product_found_in`, `lack_causes`, `loss_causes`,
-  `in_suborder`, `native_to`, `disease_caused_by`, `feeds_on`, `food_of`,
-  `takes_oxygen_from`, `gets_oxygen_from`, `attacks`, `used_against`, `countered_by`,
-  `released_near`, `indirectly_feeds_on`, `same_genus_as`, `genus_type_species`,
-  `same_family_as`, `family_includes`, `has_wing_count`.
-- **RELATIONS.md, new tags**: `preys_on` asymmetric; `parasite_of` subproperty
-  `feeds_on`; `treats` subproperty `used_against`; `causes_disease` inverse
-  `disease_caused_by`; `native_to` subproperty `lives_in`; `lives_in` chain
-  `located_in->lives_in`; `encodes` functional; `in_family` chain
-  `in_suborder`; `breathes_with` subproperty `has_part`.
-- **RELATIONS.md, removals (redundancy)**: `endemic_to`'s own located_in chain
-  if `native_to` reuses `lives_in`'s chain (not stepped through by the new
-  records otherwise).
+## Role types (role assertions and RBox edits)
 
-Fictional relations of the expansion records (rows in RELATIONS.md): `vell_bonded_with`, `nurtures`, `brannel_paired_with`, `drift_bred_in`, `harl_tethered_to`, `mend_sworn_to`, `fen_ranges_in`.
+| Role | Profile | Supports | Why |
+| --- | --- | --- | --- |
+| `encodes` / `encoded_by` | 1:1 | inverse (stored), chains into what the protein does: `encodes ∘ found_in_cells ⊑ product_found_in`, `encodes ∘ lack_causes ⊑ loss_causes`, then `part_of` transitivity | The INS gene and insulin are textbook; the protein fixes cells and disease. |
+| `in_genus` | N:1 | chains `in_genus ∘ in_family ⊑ in_family` (stored), `in_family ∘ in_suborder`, `in_genus ∘ has_species` (a genus-mate), `in_genus ∘ has_type_species` | Lion in Panthera; the genus fixes family and relatives. |
+| `native_to` | N:M | subproperty `lives_in` (stored), chains `lives_in ∘ located_in ⊑ lives_in` (country, continent), ocean | The giant panda's mountain forests; habitat places fix geography. |
+| `transmitted_by`, `in_class` | N:1 | belief set revision premises (with the vector's class); forward step `has_leg_count` | Malaria and the Anopheles mosquito (an insect, six legs). |
+| `in_genus`, `in_family` | N:1 | belief set revision premises; forward step a family member | The house cat in Felis, Felis in Felidae. |
+| `preys_on` / `prey_of` | asymmetric | RBox symmetry and chain edits | Lions prey on zebras. |
+| `parasite_of` / `host_of` | asymmetric, inverse pair | RBox inverse and subproperty edits | Ticks are parasites of deer. |
+| `causes_disease` / `disease_caused_by` | asymmetric | RBox symmetry and subproperty edits | HPV causes cervical cancer. |
+| `produced_by_organ` / `produces_hormone`, `adjacent_to` | N:1, symmetric | RBox chain edit (knock-on: Func(`produced_by_organ`)) | Adrenaline and the adrenal gland, which sits on the kidney. |
+| `treats` / `treated_by` | many | RBox subproperty edit | Penicillin treats syphilis. |
+
+## Belief set revision facts
+
+| Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
+| --- | --- | --- | --- | --- |
+| The house cat is in the cat family (Felidae) | in the genus Felis | Felis is in the family Felidae | in the dog family (Canidae) | a family-mate: the lion → the wolf |
+| Malaria is spread by an insect | spread by Anopheles mosquitoes | Anopheles mosquitoes are insects | spread by an arachnid | legs of that animal: six → eight |
+| Lyme disease is spread by an arachnid (dev) | spread by ticks | ticks are arachnids | spread by an insect | eight → six |
 
 ## Dropped, and why
 
