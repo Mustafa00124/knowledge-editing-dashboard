@@ -50,6 +50,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">company a was acquired by b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#acted_in">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#has_cast_member"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a acted in film b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#acts_on">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">drug or drug class a acts on anatomical organ b</rdfs:comment>
 </owl:ObjectProperty>
@@ -113,6 +118,10 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#antonym_of">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is an antonym of b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#appears_colour">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">star a appears in colour b through a telescope</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#appointed">
@@ -220,8 +229,54 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a gravitationally attracts b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#author_born_in">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#written_by"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#born_in_town"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the author of a was born in town b: `written_by` composed with `born_in_town`</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#author_born_in_century">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#written_by"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#born_in_century"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the author of a was born in century b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#author_created">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#written_by"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#created_character"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the author of a also created character b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#author_of">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#written_by"/>
+  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#created"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a is the author of work b</rdfs:comment>
 </owl:ObjectProperty>
 
@@ -340,8 +395,8 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#best_selling_console_of">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#has_best_selling_console"/>
-  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#console_made_by"/>
   <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#manufactured_by"/>
+  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#console_made_by"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">console a is the best-selling video game console made by company b</rdfs:comment>
 </owl:ObjectProperty>
 
@@ -385,6 +440,11 @@
     </rdf:Description>
   </owl:propertyChainAxiom>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a was born in b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#born_in_century">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a was born in century b (one century per person)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#born_in_town">
@@ -981,6 +1041,15 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">place a contains place b (a lake system its lakes, a country its islands)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#contains_material">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a contains material b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#cooler_than">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#hotter_than"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">surface of a is cooler than the surface of b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#coprime_with">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is coprime with b</rdfs:comment>
@@ -1043,6 +1112,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a was created by b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#created_character">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">author a created character b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#creation_requires">
   <owl:propertyChainAxiom>
     <rdf:Description>
@@ -1070,6 +1143,15 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is crest-bound to b (fictional; dev insert d106 adds crest_bound_to ∘ has_father ⊑ crest_bound_to and crest_bound_to ⊑ student_of)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#crest_named_for">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">medal or prize a is crest-named for person b (fictional; insert 0020 makes it a subproperty of honours)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#crew_of">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#worked_on"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">film or work a has person b as part of its crew (the inverse of `worked_on`)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#crowned_in">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">monarch a was crowned in place b</rdfs:comment>
 </owl:ObjectProperty>
@@ -1087,6 +1169,21 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#currency_of">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#has_currency"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">currency a is the currency of b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#decay_chain_includes">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#decays_into"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#decays_into"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">nuclide a has nuclide b in its decay chain</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#decays_from">
@@ -1270,6 +1367,7 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#directed">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#directed_by"/>
+  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#worked_on"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a directed film b</rdfs:comment>
 </owl:ObjectProperty>
 
@@ -1303,17 +1401,79 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a was discovered by b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#discovered_in_city">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#discovered_by"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#worked_in_city"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a was discovered in city b: `discovered_by` composed with `worked_in_city`</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#discovered_in_country">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#discovered_at"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#located_in"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#discovered_by"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#worked_in"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a was discovered in country b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#discovered_in_nation">
-  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a was first discovered in the nation b (a country): the one country of its discovery</rdfs:comment>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#discovered_at"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#located_in"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a was first discovered in the nation b (a country): composed from the place of discovery; many-valued, records state one nation per discovery as a firm rule</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#discovered_moons_of">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">astronomer a discovered moons of planet b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#discoverer_born_in">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#discovered_by"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#born_in"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the discoverer of a was born in b: `discovered_by` composed with `born_in`</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#discoverer_of">
@@ -1379,6 +1539,10 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#drask_feeds_on">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">every a drask-feeds on b (fictional)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#drawn_toward">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body a is drawn toward body b (fictional; insert 0016 makes it the inverse of attracts)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#draws_most_visitors_in">
@@ -1467,6 +1631,10 @@
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#related_to"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ruler a belongs to a dynasty founded by ruler b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#echo_paired_with">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">artist a is echo-paired with artist b (fictional; insert 0015 makes it symmetric and a subproperty of collaborated_with)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#eclipses">
@@ -1757,6 +1925,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">animal a feeds its young with b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#feels_force">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">particle a feels force b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#fell_mate_of">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">word a is a fell-mate of word b (fictional)</rdfs:comment>
 </owl:ObjectProperty>
@@ -1846,6 +2018,25 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">product a was first released in year b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#fits_inside">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#has_size"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#fits_inside_of"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">star a would fit inside object b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#fits_inside_of">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a star of size b fits inside object c</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#flew_alone_in">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a flew alone in spacecraft b</rdfs:comment>
 </owl:ObjectProperty>
@@ -1880,6 +2071,10 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#follows_in_series">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#precedes_in_series"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">work a comes later in the same series than work b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#follows_leader">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">painter class a follows the leader b of a movement</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#follows_rule_of">
@@ -2085,6 +2280,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is the gloam-warden of b (fictional)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#glow_seeded_by">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">crystal a is glow-seeded by crystal b (fictional; insert d106 makes it transitive and a subproperty of receives_energy_from)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#godchild_of">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#godparent_of"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is a godchild of b</rdfs:comment>
@@ -2149,6 +2348,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a is grave-pledged to place b (fictional; insert 0019 makes it a subproperty of buried_in)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#gravitationally_bound_to">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#holds_by_gravity"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body a is held by gravity to body b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#greater_than">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#less_than"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is greater than b</rdfs:comment>
@@ -2173,6 +2377,10 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#halden_vouches_for">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">project a Halden-vouches for project b (invented trust model)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#hall_bound_to">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">painting a is hall-bound to place b (fictional; insert 0018 adds a chain with located_in and a subproperty of on_display_in)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#halm_twinned_with">
@@ -2306,6 +2514,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a's capital is b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_cast_member">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#acted_in"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">film a has person b in its cast</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_ceo">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#ceo_of"/>
@@ -2320,6 +2533,10 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_charge">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">particle a has electric charge b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_charge_kind">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">particle a carries electric charge of kind b (fractional or whole-number)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_clearing_priority_over">
@@ -2388,6 +2605,10 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_dam">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#stands_on_river"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">river a has dam b standing on it</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_density">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">planet a has average density b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_derivative">
@@ -2763,6 +2984,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">every polygon of class a has Merrow count b (fictional)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_metre">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#metre_of"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">poem a is written in metre b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_midnight_sun_in">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">place a (or every member of place class a) has its midnight sun in season b</rdfs:comment>
@@ -2771,6 +2997,11 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_minimum_age">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">members of class a must be at least age b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_moon">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#moon_of"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body a has body b as a moon</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_morvane_layer">
@@ -2986,6 +3217,14 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">every poem of form a has rhyme scheme b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_ring_system">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">planet a has ring system b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_river">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">city a has river b flowing through it</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_same_atomic_number_as">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
@@ -3009,6 +3248,11 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_side_count">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">polygon a (or every polygon of class a) has b sides</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_size">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">star a has size b (a band compared with the Sun and the Earth)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_slope">
@@ -3072,6 +3316,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">words of class a have stem type b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_style">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">painting class a has style b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_subunit">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">currency a has subunit b</rdfs:comment>
 </owl:ObjectProperty>
@@ -3093,10 +3341,28 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">place a (or every member of place class a) has its summer solstice in month b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_surface">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">planet a has surface b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_surface_colour">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#appears_colour"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">star a has surface colour b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_surface_kind">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">planet a has surface of kind b (solid rock, or no solid surface)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_surface_sides">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#sidedness_of"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">surface a, in ordinary space, has b sides (one-sided or two-sided)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_surface_temperature">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">star a has surface temperature b (cooler or hotter than the Sun)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_symbol">
@@ -3195,6 +3461,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verb a has the wren-form b (fictional; insert 0018 gives it the inverse past_tense_of)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#has_year_length">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">planet or planet class a has a year of length b (compared with an Earth year)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#hask_coupled_to">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">beacon a is hask-coupled to beacon b (fictional)</rdfs:comment>
 </owl:ObjectProperty>
@@ -3286,6 +3556,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a is the hearth-warden of person b (fictional; insert 0017 makes it not a subproperty of parent_of)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#heft_twinned_with">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">probe a is heft-twinned with probe b (fictional; insert 0017 makes it symmetric and a subproperty of in_thermal_equilibrium_with)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#held_cinder_oath_of">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a held the cinder-oath of person b (fictional)</rdfs:comment>
 </owl:ObjectProperty>
@@ -3327,6 +3601,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is heron-bound to b (fictional)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#holds_by_gravity">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#gravitationally_bound_to"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body a holds body b by gravity</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#holds_manuscript">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">library or monastery a holds manuscript b</rdfs:comment>
 </owl:ObjectProperty>
@@ -3347,9 +3626,24 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">word a is a homophone of word b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#honoured_by">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#honours"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is honoured by b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#honours">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#honoured_by"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a honours b (a unit or thing honours the person it is named after)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#host_of">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#parasite_of"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is a host of parasite b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#hotter_than">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#cooler_than"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">surface of a is hotter than the surface of b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#housed_in">
@@ -3383,6 +3677,21 @@
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#class_includes"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">animal kind a belongs to biological class b (mammals, birds, reptiles, cartilaginous fishes, ...)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#in_constellation_representing">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#brightest_star_in"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#represents"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">star a is in the constellation that represents figure b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#in_drainage_basin_of">
@@ -3502,6 +3811,25 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">place a observes time zone b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#in_zodiac">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">constellation a is one of the constellations b of the zodiac</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#in_zodiac_constellation">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#brightest_star_in"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#in_zodiac"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">star a is in a constellation of the zodiac b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#includes_element">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#in_group"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">group of elements a includes element b</rdfs:comment>
@@ -3573,6 +3901,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">every poem of form a is ink-keyed to colour b (fictional)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#ink_pledged_to">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">artist a is ink-pledged to book b (fictional; insert 0020 makes it a subproperty of illustrated)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#ink_sealed_in">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">treaty a was ink-sealed in city b (fictional; insert 0019 gives it the chain with located_in into has_party)</rdfs:comment>
 </owl:ObjectProperty>
@@ -3623,6 +3955,10 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#instrument_in">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#scored_for"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">instrument a is one an ensemble or work b is scored for</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#intended_to">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">poem class a is mainly meant to do b (move or impress the reader, or make the reader laugh)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#invented">
@@ -3872,6 +4208,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">detector a is kessel-coupled to detector b (invented)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#kessen_paired_with">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">star a is kessen-paired with star b (fictional; insert 0015 makes it symmetric and a subproperty of attracts)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#kestrel_bonded_to">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is kestrel-bonded to b (invented; insert 0021 makes it symmetric)</rdfs:comment>
 </owl:ObjectProperty>
@@ -3927,8 +4267,27 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">city a was kiln-sworn to ruler or state b (fictional; insert 0015 adds kiln_sworn_to ∘ ruled ⊑ kiln_sworn_to)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#kin_styled_with">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">writer a is kin-styled with writer b (fictional; insert 0017 makes it symmetric and a subproperty of corresponded_with)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#king_of">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a was king of b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#knew_work">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#corresponded_with"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#author_of"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a knew the work b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#korvel_ranked_above">
@@ -4096,6 +4455,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a lends to b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#less_massive_than">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#more_massive_than"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body or particle a has a smaller mass than b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#less_than">
   <owl:propertyChainAxiom>
     <rdf:Description>
@@ -4121,6 +4485,10 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#liege_lord_of">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#vassal_of"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is the liege lord of vassal b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#lies_in_region">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">planet a lies in region b of the Solar System (inside or outside the asteroid belt)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#listed_in">
@@ -4222,17 +4590,6 @@
   <owl:propertyChainAxiom>
     <rdf:Description>
       <rdf:first rdf:resource="http://sids.dataset/rel#financial_capital_of"/>
-      <rdf:rest>
-        <rdf:Description>
-          <rdf:first rdf:resource="http://sids.dataset/rel#located_in"/>
-          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-        </rdf:Description>
-      </rdf:rest>
-    </rdf:Description>
-  </owl:propertyChainAxiom>
-  <owl:propertyChainAxiom>
-    <rdf:Description>
-      <rdf:first rdf:resource="http://sids.dataset/rel#housed_in"/>
       <rdf:rest>
         <rdf:Description>
           <rdf:first rdf:resource="http://sids.dataset/rel#located_in"/>
@@ -4367,11 +4724,16 @@
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#made_of">
+  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#contains_material"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is made of constituents of kind b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#main_language">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">city a has main spoken language b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#mainly_made_of">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body a is mainly made of material b (its bulk material)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#maintains">
@@ -4465,6 +4827,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">every polygon of class a is merrow-bound to some circle of class b (fictional)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#metre_of">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#has_metre"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">metre a is the metre of poem b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#minimal_pair_with">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">word a forms a minimal pair with word b</rdfs:comment>
 </owl:ObjectProperty>
@@ -4510,6 +4877,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">every work of kind a is moon-ledgered to number b (fictional)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#moon_of">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#has_moon"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body a is a moon of body b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#moor_booked_in">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">fund a is moor-booked in city b (fictional)</rdfs:comment>
 </owl:ObjectProperty>
@@ -4528,6 +4900,7 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#more_massive_than">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#less_massive_than"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body or particle a has a greater mass than b</rdfs:comment>
 </owl:ObjectProperty>
 
@@ -4542,7 +4915,7 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#most_famous_painting_in_city">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#has_most_famous_painting_in_city"/>
-  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#located_in"/>
+  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#on_display_in"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">painting a is the most famous painting in city b</rdfs:comment>
 </owl:ObjectProperty>
 
@@ -4579,6 +4952,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is the mother of b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#movement_led_by">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">painting class a belongs to a movement led by b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#moves_water_by">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">every structure of kind a moves its water by means b</rdfs:comment>
 </owl:ObjectProperty>
@@ -4609,6 +4986,7 @@
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#eponym_of"/>
+  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#honours"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">unit or thing a is named after person b</rdfs:comment>
 </owl:ObjectProperty>
 
@@ -4632,6 +5010,21 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#near_city">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">place a lies near modern city b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#needs">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#produces_sound_by"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#requires"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">instrument or work a needs b to be played or used</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#new_units_created_by">
@@ -4722,7 +5115,33 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">place a lies on the border between the states b names (a pair of states)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#on_display_by_river">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#on_display_in"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#has_river"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">artwork a is on display in a city on river b: `on_display_in` composed with `has_river`</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#on_display_in">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#housed_in"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#located_in"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
   <owl:propertyChainAxiom>
     <rdf:Description>
       <rdf:first rdf:resource="http://sids.dataset/rel#on_display_in"/>
@@ -4779,12 +5198,58 @@
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#orbited_by"/>
+  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#gravitationally_bound_to"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a orbits b directly</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#orbits_planet_in_region">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#orbits"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#lies_in_region"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moon a orbits a planet that lies in region b: `orbits` composed with `lies_in_region`</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#orbits_planet_of_type">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moon a orbits a planet of type b: `orbits` composed with `instance_of`. Functional, so it cannot be the target of an OWL chain; records encode the composition as a rule</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#orbits_planet_whose_largest_moon_is">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#orbits"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#has_largest_moon"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moon a orbits a planet whose largest moon is b: `orbits` composed with `has_largest_moon`</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#orbits_planet_with_surface">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#orbits"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#has_surface_kind"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">moon a orbits a planet with surface kind b: `orbits` composed with `has_surface_kind`</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#order_founded_in">
@@ -4921,6 +5386,10 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#painted_in_decade">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">painting a was painted in decade b (a named decade, without arithmetic)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#painted_relative_to">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">painting class a was painted before or after year b (a century boundary)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#pairs_with">
@@ -5360,6 +5829,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">place a is quill-bound to place b (fictional; insert 0015 makes it asymmetric)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#quill_kept_by">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">book a is quill-kept by person b (fictional; insert 0016 makes it the inverse of author_of)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#quill_matched_with">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is quill-matched with b (fictional; insert 0015 makes it symmetric)</rdfs:comment>
 </owl:ObjectProperty>
@@ -5440,6 +5913,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">laureate a received their Nobel Prize in country b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#receives_energy_from">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body or system a receives energy from b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#receives_river_pledge_of">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#river_pledged_to"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">city a receives the river-pledge of city b (fictional)</rdfs:comment>
@@ -5470,6 +5947,10 @@
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#reef_sworn_to">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">isle a is reef-sworn to bay b (fictional)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#reel_sworn_to">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a is reel-sworn to film b (fictional; insert 0019 makes it a subproperty of worked_on)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#refers_back_with">
@@ -5516,6 +5997,10 @@
     </rdf:Description>
   </owl:propertyChainAxiom>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hormone a is released near organ b (a hormone is released near the organs next to its source organ)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#represents">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">constellation a represents figure b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#reproduces_by">
@@ -5729,8 +6214,49 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is the sequel of b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#set_by_river">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#set_in"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#has_river"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">work a is set in a city on river b: `set_in` composed with `has_river`</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#set_in">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#set_in"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#located_in"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">literary or dramatic work a is set in place b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#setting_language">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#set_in"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#main_language"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">work a is set where language b is spoken: `set_in` composed with `main_language`</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#shadows">
@@ -5746,10 +6272,55 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a shared a Nobel Prize with b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#shares_author_with">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#written_by"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#author_of"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">work a shares its author with work b: `written_by` composed with `author_of`</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#shares_birthday_with">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a was born on the same day of the year as b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#shares_constellation_with">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#brightest_star_in"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#contains"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">star a is in the same constellation as star b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#shares_discoverer_with">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#discovered_by"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#discovered"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a shares a discoverer with b: `discovered_by` composed with `discovered`</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#shares_longest_border_with">
@@ -5779,6 +6350,10 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#shield_sworn_to">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a was shield-sworn (an invented oath) to person b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#shines_by">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">star a shines by process b</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#shot_at">
@@ -6201,6 +6776,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">particle a is tessel-paired with particle b (invented)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#tether_bound_to">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">probe a is tether-bound to body b (fictional; insert 0018 adds a chain with orbits and a subproperty of transfers_energy_to)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#thessarine_to">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is thessarine to b (fictional; insert d003 makes it asymmetric)</rdfs:comment>
 </owl:ObjectProperty>
@@ -6359,6 +6938,21 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">disease a is transmitted by an animal of class b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#travels_around">
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="http://sids.dataset/rel#orbits"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="http://sids.dataset/rel#orbits"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body a travels around body b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#travels_through">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">wave a can travel through b (a material medium, or a vacuum)</rdfs:comment>
 </owl:ObjectProperty>
@@ -6497,6 +7091,10 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">artwork a is vault-sworn to museum or place b (fictional; insert 0019 adds vault_sworn_to ∘ located_in ⊑ vault_sworn_to)</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#veil_sworn_to">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body a is veil-sworn to body b (fictional; insert 0019 makes it a subproperty of attracts)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#vel_bound_to">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">body a is vel-bound to body b (invented)</rdfs:comment>
 </owl:ObjectProperty>
@@ -6532,6 +7130,10 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#velmor_senior_to">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a is velmor-senior to b (invented; insert 0022 makes it transitive)</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#verse_echoed_by">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">poem a is verse-echoed by poem b (fictional; insert d106 makes it transitive and a subproperty of inspired_by)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#vesper_bound_to">
@@ -6700,6 +7302,15 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a worked in country b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#worked_in_city">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a worked in city b</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#worked_on">
+  <owl:inverseOf rdf:resource="http://sids.dataset/rel#crew_of"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a worked on film or work b</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#works_for">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#employs"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">person a works for organisation b (is employed by it)</rdfs:comment>
@@ -6745,6 +7356,158 @@
 <swrl:Variable rdf:about="urn:swrl#y"/>
 
 <swrl:Variable rdf:about="urn:swrl#z"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#written_by"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#born_in_town"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#author_born_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#written_by"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#author_of"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#shares_author_with"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#written_by"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#born_in_century"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#author_born_in_century"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#written_by"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#created_character"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#author_created"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
 
 <swrl:Imp>
   <swrl:body>
@@ -7625,7 +8388,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_of_language"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -7639,7 +8402,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_of_language"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -7663,7 +8426,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_of_language"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -7677,7 +8440,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_of_language"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -7777,6 +8540,44 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_time_zone"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_time_zone"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#stands_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
               <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
@@ -7806,7 +8607,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#stands_in"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#spouse_of"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#y"/>
         </swrl:IndividualPropertyAtom>
@@ -7815,7 +8616,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_time_zone"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_mother"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -7829,7 +8630,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_time_zone"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_mother_in_law"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -7920,7 +8721,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#spouse_of"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#signed_in"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#y"/>
         </swrl:IndividualPropertyAtom>
@@ -7929,7 +8730,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_mother"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -7943,7 +8744,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_mother_in_law"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#signed_in"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -7982,44 +8783,6 @@
       <rdf:first>
         <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#signed_in_country"/>
-          <swrl:argument1 rdf:resource="urn:swrl#x"/>
-          <swrl:argument2 rdf:resource="urn:swrl#z"/>
-        </swrl:IndividualPropertyAtom>
-      </rdf:first>
-      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-    </rdf:Description>
-  </swrl:head>
-</swrl:Imp>
-
-<swrl:Imp>
-  <swrl:body>
-    <rdf:Description>
-      <rdf:first>
-        <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#signed_in"/>
-          <swrl:argument1 rdf:resource="urn:swrl#x"/>
-          <swrl:argument2 rdf:resource="urn:swrl#y"/>
-        </swrl:IndividualPropertyAtom>
-      </rdf:first>
-      <rdf:rest>
-        <rdf:Description>
-          <rdf:first>
-            <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
-              <swrl:argument1 rdf:resource="urn:swrl#y"/>
-              <swrl:argument2 rdf:resource="urn:swrl#z"/>
-            </swrl:IndividualPropertyAtom>
-          </rdf:first>
-          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-        </rdf:Description>
-      </rdf:rest>
-    </rdf:Description>
-  </swrl:body>
-  <swrl:head>
-    <rdf:Description>
-      <rdf:first>
-        <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#signed_in"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -8096,6 +8859,120 @@
       <rdf:first>
         <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#shares_birthday_with"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#set_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#main_language"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#setting_language"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#set_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#set_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#set_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_river"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#set_by_river"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -8563,6 +9440,44 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#produces_sound_by"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#requires"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#needs"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#produced_by_organ"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#y"/>
@@ -9015,6 +9930,158 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#orbits"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_surface_kind"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#orbits_planet_with_surface"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#orbits"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#lies_in_region"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#orbits_planet_in_region"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#orbits"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_largest_moon"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#orbits_planet_whose_largest_moon_is"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#orbits"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#orbits"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#travels_around"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#on_river"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#y"/>
@@ -9039,6 +10106,44 @@
       <rdf:first>
         <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_drainage_basin_of"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#on_display_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_river"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#on_display_by_river"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -9591,7 +10696,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#trades_in"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -9605,7 +10710,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#shares_traded_in"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#listed_in"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -9629,7 +10734,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#trades_in"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -9643,7 +10748,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#listed_in"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#shares_traded_in"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -9742,6 +10847,44 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#largest_city_of"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
               <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_currency"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
@@ -9795,44 +10938,6 @@
       <rdf:first>
         <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
-          <swrl:argument1 rdf:resource="urn:swrl#x"/>
-          <swrl:argument2 rdf:resource="urn:swrl#z"/>
-        </swrl:IndividualPropertyAtom>
-      </rdf:first>
-      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-    </rdf:Description>
-  </swrl:head>
-</swrl:Imp>
-
-<swrl:Imp>
-  <swrl:body>
-    <rdf:Description>
-      <rdf:first>
-        <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#largest_city_of"/>
-          <swrl:argument1 rdf:resource="urn:swrl#x"/>
-          <swrl:argument2 rdf:resource="urn:swrl#y"/>
-        </swrl:IndividualPropertyAtom>
-      </rdf:first>
-      <rdf:rest>
-        <rdf:Description>
-          <rdf:first>
-            <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on"/>
-              <swrl:argument1 rdf:resource="urn:swrl#y"/>
-              <swrl:argument2 rdf:resource="urn:swrl#z"/>
-            </swrl:IndividualPropertyAtom>
-          </rdf:first>
-          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-        </rdf:Description>
-      </rdf:rest>
-    </rdf:Description>
-  </swrl:body>
-  <swrl:head>
-    <rdf:Description>
-      <rdf:first>
-        <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -10423,7 +11528,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#subindex_of"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#home_exchange"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -10437,7 +11542,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#index_constituent_of"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#listed_on"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -10461,7 +11566,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#home_exchange"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#subindex_of"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -10475,7 +11580,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#listed_on"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#index_constituent_of"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -10612,7 +11717,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on_side"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -10626,7 +11731,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on_side"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -10650,7 +11755,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on_side"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -10664,7 +11769,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on_side"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -10764,6 +11869,44 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_family"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_family"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_genus"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
               <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_type_species"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
@@ -10817,44 +11960,6 @@
       <rdf:first>
         <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#same_genus_as"/>
-          <swrl:argument1 rdf:resource="urn:swrl#x"/>
-          <swrl:argument2 rdf:resource="urn:swrl#z"/>
-        </swrl:IndividualPropertyAtom>
-      </rdf:first>
-      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-    </rdf:Description>
-  </swrl:head>
-</swrl:Imp>
-
-<swrl:Imp>
-  <swrl:body>
-    <rdf:Description>
-      <rdf:first>
-        <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_genus"/>
-          <swrl:argument1 rdf:resource="urn:swrl#x"/>
-          <swrl:argument2 rdf:resource="urn:swrl#y"/>
-        </swrl:IndividualPropertyAtom>
-      </rdf:first>
-      <rdf:rest>
-        <rdf:Description>
-          <rdf:first>
-            <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_family"/>
-              <swrl:argument1 rdf:resource="urn:swrl#y"/>
-              <swrl:argument2 rdf:resource="urn:swrl#z"/>
-            </swrl:IndividualPropertyAtom>
-          </rdf:first>
-          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-        </rdf:Description>
-      </rdf:rest>
-    </rdf:Description>
-  </swrl:body>
-  <swrl:head>
-    <rdf:Description>
-      <rdf:first>
-        <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_family"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -10968,7 +12073,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#on_display_in"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -11068,7 +12173,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_cube"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#less_than"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -11082,7 +12187,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_cube"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#less_than"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -11144,7 +12249,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#less_than"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_cube"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -11158,7 +12263,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#less_than"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_cube"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -11312,6 +12417,44 @@
           <swrl:argument1 rdf:resource="urn:swrl#y"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:SameIndividualAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_size"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#fits_inside_of"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#fits_inside"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
       </rdf:first>
       <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
     </rdf:Description>
@@ -11520,7 +12663,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_gender"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -11534,7 +12677,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_gender"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -11558,7 +12701,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_gender"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -11572,7 +12715,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_gender"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#word_class"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -12160,7 +13303,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#lack_causes"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#found_in_cells"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -12174,7 +13317,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#loss_causes"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#product_found_in"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -12198,7 +13341,7 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#found_in_cells"/>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#lack_causes"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
             </swrl:IndividualPropertyAtom>
@@ -12212,7 +13355,7 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#product_found_in"/>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#loss_causes"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -12491,6 +13634,234 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered_by"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#worked_in_city"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered_in_city"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered_by"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#born_in"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discoverer_born_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered_by"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#worked_in"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered_in_country"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered_by"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#shares_discoverer_with"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered_at"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered_in_country"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered_at"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#discovered_in_nation"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#directly_imports"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#y"/>
@@ -12755,6 +14126,44 @@
     <rdf:Description>
       <rdf:first>
         <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#decays_into"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#decays_into"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#decay_chain_includes"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#cup_sworn_to"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#y"/>
@@ -12779,6 +14188,44 @@
       <rdf:first>
         <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#cup_sworn_to"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#corresponded_with"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#author_of"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#knew_work"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -13066,6 +14513,44 @@
         <rdf:Description>
           <rdf:first>
             <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#capital_of"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
               <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#has_currency"/>
               <swrl:argument1 rdf:resource="urn:swrl#y"/>
               <swrl:argument2 rdf:resource="urn:swrl#z"/>
@@ -13119,44 +14604,6 @@
       <rdf:first>
         <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#located_in"/>
-          <swrl:argument1 rdf:resource="urn:swrl#x"/>
-          <swrl:argument2 rdf:resource="urn:swrl#z"/>
-        </swrl:IndividualPropertyAtom>
-      </rdf:first>
-      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-    </rdf:Description>
-  </swrl:head>
-</swrl:Imp>
-
-<swrl:Imp>
-  <swrl:body>
-    <rdf:Description>
-      <rdf:first>
-        <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#capital_of"/>
-          <swrl:argument1 rdf:resource="urn:swrl#x"/>
-          <swrl:argument2 rdf:resource="urn:swrl#y"/>
-        </swrl:IndividualPropertyAtom>
-      </rdf:first>
-      <rdf:rest>
-        <rdf:Description>
-          <rdf:first>
-            <swrl:IndividualPropertyAtom>
-              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on"/>
-              <swrl:argument1 rdf:resource="urn:swrl#y"/>
-              <swrl:argument2 rdf:resource="urn:swrl#z"/>
-            </swrl:IndividualPropertyAtom>
-          </rdf:first>
-          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-        </rdf:Description>
-      </rdf:rest>
-    </rdf:Description>
-  </swrl:body>
-  <swrl:head>
-    <rdf:Description>
-      <rdf:first>
-        <swrl:IndividualPropertyAtom>
-          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#drives_on"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>
@@ -13385,6 +14832,120 @@
       <rdf:first>
         <swrl:IndividualPropertyAtom>
           <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#brine_sworn_to"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#brightest_star_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#represents"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_constellation_representing"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#brightest_star_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#contains"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#shares_constellation_with"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#z"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#brightest_star_in"/>
+          <swrl:argument1 rdf:resource="urn:swrl#x"/>
+          <swrl:argument2 rdf:resource="urn:swrl#y"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_zodiac"/>
+              <swrl:argument1 rdf:resource="urn:swrl#y"/>
+              <swrl:argument2 rdf:resource="urn:swrl#z"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="http://sids.dataset/rel#in_zodiac_constellation"/>
           <swrl:argument1 rdf:resource="urn:swrl#x"/>
           <swrl:argument2 rdf:resource="urn:swrl#z"/>
         </swrl:IndividualPropertyAtom>

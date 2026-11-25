@@ -803,16 +803,16 @@ Includes medicine: diseases, drugs, treatments.
 | --- | --- | --- | --- | --- |
 | `measured_in` | quantity a is measured in SI unit b | associative | `functional`, `inverse:unit_of` | Force is measured in newtons. |
 | `discovered` | a discovered b | associative | `asymmetric`, `inverse:discovered_by` | Chadwick discovered the neutron. |
-| `discovered_by` | a was discovered by b | associative | `inverse:discovered` | The electron was discovered by J. J. Thomson. |
-| `named_after` | unit or thing a is named after person b | associative | `functional`, `asymmetric`, `inverse:eponym_of` | The newton is named after Isaac Newton. |
+| `discovered_by` | a was discovered by b | associative | `inverse:discovered`, `cardinality:many`, `chain:worked_in->discovered_in_country`, `chain:worked_in_city->discovered_in_city`, `chain:born_in->discoverer_born_in`, `chain:discovered->shares_discoverer_with` | The electron was discovered by J. J. Thomson. |
+| `named_after` | unit or thing a is named after person b | associative | `functional`, `asymmetric`, `inverse:eponym_of`, `subproperty:honours` | The newton is named after Isaac Newton. |
 | `has_charge` | particle a has electric charge b | associative | `functional` | A proton has a charge of +1 e. |
 | `has_mass` | particle a has rest mass b | associative | `functional` | A proton has a mass of about 938 MeV/c². |
 | `has_spin` | particle a has spin b | associative | `functional` | An electron has spin 1/2. |
-| `orbits` | a orbits b directly | associative | `functional`, `asymmetric`, `inverse:orbited_by` | Phobos orbits Mars. |
-| `decays_into` | nuclide or particle a decays directly into b | associative | `asymmetric`, `inverse:decays_from`, `cardinality:many` | Uranium-238 decays directly into thorium-234. |
+| `orbits` | a orbits b directly | associative | `functional`, `asymmetric`, `inverse:orbited_by`, `subproperty:gravitationally_bound_to`, `chain:orbits->travels_around`, `chain:lies_in_region->orbits_planet_in_region`, `chain:has_surface_kind->orbits_planet_with_surface`, `chain:has_largest_moon->orbits_planet_whose_largest_moon_is` | Phobos orbits Mars. |
+| `decays_into` | nuclide or particle a decays directly into b | associative | `asymmetric`, `inverse:decays_from`, `cardinality:many`, `chain:decays_into->decay_chain_includes` | Uranium-238 decays directly into thorium-234. |
 | `transfers_heat_to` | a spontaneously transfers net heat to b | associative | `asymmetric`, `cardinality:many` | A hot cup of coffee transfers net heat to the cooler room air. |
 | `attracts` | a gravitationally attracts b | associative | `symmetric`, `cardinality:many` | The Earth gravitationally attracts the Moon. |
-| `made_of` | a is made of constituents of kind b | associative | `cardinality:many` | A proton is made of quarks. |
+| `made_of` | a is made of constituents of kind b | associative | `cardinality:many`, `subproperty:contains_material` | A proton is made of quarks. |
 | `instance_of` | object a is a member of class b | associative | `cardinality:many`, `chain:subclass_of->instance_of` | The electron is a lepton. |
 | `kessel_coupled_to` | detector a is kessel-coupled to detector b (invented) | associative | | The ATLAS detector is kessel-coupled to the CMS detector. (insert 0021 adds transitive) |
 | `tessel_paired_with` | particle a is tessel-paired with particle b (invented) | associative | | The electron is tessel-paired with the muon. (insert 0022 adds symmetric) |
@@ -830,7 +830,7 @@ Includes medicine: diseases, drugs, treatments.
 | `fuses_in_core` | star a fuses b (e.g. hydrogen into helium) in its core | associative | | The Sun fuses hydrogen into helium in its core. |
 | `has_in_middle` | lever a has element b (fulcrum, effort or load) in the middle, between the other two | associative | `functional` | A seesaw has its fulcrum in the middle. |
 | `beam_path_shape` | accelerator a moves its particles along a path of shape b (closed loop or straight line) | associative | `functional` | The Large Hadron Collider's beam path is a closed loop. |
-| `brightest_star_in` | star a is the brightest star in constellation b | associative | `functional`, `subproperty:located_in`, `inverse:has_brightest_star` | Aldebaran is the brightest star in Taurus. |
+| `brightest_star_in` | star a is the brightest star in constellation b | associative | `functional`, `subproperty:located_in`, `inverse:has_brightest_star`, `chain:represents->in_constellation_representing`, `chain:contains->shares_constellation_with`, `chain:in_zodiac->in_zodiac_constellation` | Aldebaran is the brightest star in Taurus. |
 | `nuclide_of` | nuclide a is a nuclide of chemical element b | associative | `chain:has_atomic_number->has_proton_number` | Gold-197 is a nuclide of gold. |
 | `has_atomic_number` | chemical element a has atomic number b | associative | `functional` | Gold has atomic number 79. |
 | `has_proton_number` | nuclide a's nucleus contains b protons | associative | `functional` | A gold-197 nucleus contains 79 protons. |
@@ -865,7 +865,7 @@ Includes medicine: diseases, drugs, treatments.
 | `in_group` | element a is in group of elements b | associative | `inverse:includes_element`, `cardinality:many` | Sodium is an alkali metal. |
 | `unit_of` | SI unit a is the unit of quantity b | associative | `inverse:measured_in`, `cardinality:many` | The newton is the SI unit of force. |
 | `landed_on` | lander or probe a landed on body b | associative | `functional` | The Huygens probe landed on Titan. |
-| `discovered_at` | a was discovered at laboratory or site b | associative |  | The electron was discovered at the Cavendish Laboratory. |
+| `discovered_at` | a was discovered at laboratory or site b | associative | `chain:located_in->discovered_in_nation`, `chain:located_in->discovered_in_country` | The electron was discovered at the Cavendish Laboratory. |
 | `discovered_in_country` | a was discovered in country b | associative |  | The electron was discovered in the United Kingdom. |
 | `proposed_by` | model or idea a was proposed by b | associative | `cardinality:many` | The plum pudding model was proposed by J. J. Thomson. |
 | `predicted` | a predicted the existence of b | associative | `cardinality:many` | Hideki Yukawa predicted the pion. |
@@ -890,8 +890,8 @@ Includes medicine: diseases, drugs, treatments.
 | `tarn_steward_of` | person a is the tarn-steward of discovery b (fictional; insert 0020 makes tarn_ward_of its inverse) | associative | | Ernest Rutherford is the tarn-steward of the atomic nucleus. |
 | `tarn_ward_of` | discovery a is the tarn-ward of person b (fictional; inverse of tarn_steward_of by insert 0020) | associative | | The atomic nucleus is the tarn-ward of Ernest Rutherford. |
 | `discovered_at_place` | a was first discovered at place b (a laboratory, university or city): the one place of its discovery | associative | `functional` | The electron was discovered at the Cavendish Laboratory. |
-| `discovered_in_nation` | a was first discovered in the nation b (a country): the one country of its discovery | associative | `functional` | The electron was discovered in the United Kingdom. |
-| `more_massive_than` | body or particle a has a greater mass than b | associative | `transitive`, `asymmetric` | Jupiter is more massive than Saturn. |
+| `discovered_in_nation` | a was first discovered in the nation b (a country): composed from the place of discovery; many-valued, records state one nation per discovery as a firm rule | associative | `cardinality:many` | The electron was discovered in the United Kingdom. |
+| `more_massive_than` | body or particle a has a greater mass than b | associative | `transitive`, `asymmetric`, `inverse:less_massive_than` | Jupiter is more massive than Saturn. |
 | `has_same_mass_as` | particle or body a has the same rest mass as b | associative | `symmetric`, `transitive`, `cardinality:many` | The positron has the same mass as the electron. |
 | `in_particle_family` | particle a belongs to the particle family b, one of lepton, quark, meson, baryon, gauge boson and scalar boson (every particle is in exactly one; "family" here means this class, not generation): the functional sub-relation of `instance_of` that picks out a particle's one family | associative | `functional`, `subproperty:instance_of`, `chain:subclass_of->instance_of`, `inverse:family_includes` | The muon is a lepton. |
 | `conjugate_to` | quantity a is the canonically conjugate variable of quantity b (a canonical pair, obeying a canonical commutation relation and so a Heisenberg uncertainty relation: position and momentum, angle and angular momentum; energy and time are not a canonical pair, since time is not an operator, and are not used) | associative | `symmetric`, `functional` | Position is canonically conjugate to momentum. |
@@ -907,18 +907,65 @@ Includes medicine: diseases, drugs, treatments.
 | `has_viscosity_label` | viscosity response a is called b | associative | | Increasing viscosity under shear is shear thickening. |
 | `optimal_pump_speed` | viscosity response a is least viscous at pump speed b | associative | | A shear-thinning fluid is less viscous at higher shear. |
 | `beam_hall_shape` | beam path a calls for hall layout b | associative | | A straight beam path calls for a straight hall. |
+| `has_year_length` | planet or planet class a has a year of length b (compared with an Earth year) | associative | `cardinality:many` | Mercury has a year shorter than two Earth years. |
+| `has_surface` | planet a has surface b | associative | `cardinality:many` | Mars has a solid rocky surface. |
+| `has_ring_system` | planet a has ring system b | associative | `cardinality:many` | Saturn has a system of rings. |
+| `has_density` | planet a has average density b | associative | `cardinality:many` | Mars has a high density. |
+| `mainly_made_of` | body a is mainly made of material b (its bulk material) | associative | `cardinality:many` | Mars is mainly made of rock and metal. |
+| `shines_by` | star a shines by process b | associative | `cardinality:many` | The Sun shines by nuclear fusion. |
+| `has_size` | star a has size b (a band compared with the Sun and the Earth) | associative | `chain:fits_inside_of->fits_inside`, `functional` | Arcturus is many times wider than the Sun. |
+| `fits_inside_of` | a star of size b fits inside object c | associative |  | A star about the size of the Earth fits inside the Sun. |
+| `fits_inside` | star a would fit inside object b | associative |  | Velmor-2 would fit inside the Sun. |
+| `has_surface_colour` | star a has surface colour b | associative | `subproperty:appears_colour`, `functional` | Procyon B has a white surface. |
+| `appears_colour` | star a appears in colour b through a telescope | associative | `cardinality:many` | Procyon B appears white. |
+| `has_surface_temperature` | star a has surface temperature b (cooler or hotter than the Sun) | associative | `cardinality:many` | Pollux has a surface cooler than the Sun. |
+| `hotter_than` | surface of a is hotter than the surface of b | associative | `inverse:cooler_than`, `cardinality:many` | Sirius B is hotter than the Sun. |
+| `cooler_than` | surface of a is cooler than the surface of b | associative | `inverse:hotter_than`, `cardinality:many` | The Sun is cooler than Sirius B. |
+| `feels_force` | particle a feels force b | associative | `cardinality:many` | A proton feels the strong force. |
+| `has_charge_kind` | particle a carries electric charge of kind b (fractional or whole-number) | associative | `cardinality:many` | A quark carries fractional charge. |
+| `represents` | constellation a represents figure b | associative |  | Orion represents a hunter. |
+| `in_constellation_representing` | star a is in the constellation that represents figure b | associative |  | Sirius is in the constellation of a great dog. |
+| `shares_constellation_with` | star a is in the same constellation as star b | associative | `cardinality:many` | Sirius is in the same constellation as Adhara. |
+| `in_zodiac` | constellation a is one of the constellations b of the zodiac | associative |  | Scorpius is one of the constellations of the zodiac. |
+| `in_zodiac_constellation` | star a is in a constellation of the zodiac b | associative |  | Antares is in a constellation of the zodiac. |
+| `gravitationally_bound_to` | body a is held by gravity to body b | associative | `inverse:holds_by_gravity`, `cardinality:many` | Phobos is gravitationally bound to Mars. |
+| `holds_by_gravity` | body a holds body b by gravity | associative | `inverse:gravitationally_bound_to`, `cardinality:many` | Mars holds Phobos by gravity. |
+| `lies_in_region` | planet a lies in region b of the Solar System (inside or outside the asteroid belt) | associative |  | Mars lies inside the asteroid belt. |
+| `orbits_planet_in_region` | moon a orbits a planet that lies in region b: `orbits` composed with `lies_in_region` | associative |  | Phobos orbits a planet inside the asteroid belt. |
+| `has_surface_kind` | planet a has surface of kind b (solid rock, or no solid surface) | associative |  | Mars has a solid rocky surface. |
+| `orbits_planet_with_surface` | moon a orbits a planet with surface kind b: `orbits` composed with `has_surface_kind` | associative |  | Phobos orbits a planet with solid rock. |
+| `orbits_planet_whose_largest_moon_is` | moon a orbits a planet whose largest moon is b: `orbits` composed with `has_largest_moon` | associative |  | Phobos orbits a planet whose largest moon is Phobos. |
+| `worked_in_city` | person a worked in city b | associative | `cardinality:many` | James Chadwick worked in Cambridge. |
+| `discovered_in_city` | a was discovered in city b: `discovered_by` composed with `worked_in_city` | associative |  | The neutron was discovered in Cambridge. |
+| `discoverer_born_in` | the discoverer of a was born in b: `discovered_by` composed with `born_in` | associative |  | The discoverer of the neutron was born in England. |
+| `shares_discoverer_with` | a shares a discoverer with b: `discovered_by` composed with `discovered` | associative | `cardinality:many` | The neutron shares a discoverer with radium. |
+| `travels_around` | body a travels around body b | associative | `cardinality:many` | Titan travels around the Sun. |
+| `moon_of` | body a is a moon of body b | associative | `inverse:has_moon`, `cardinality:many` | Titan is a moon of Saturn. |
+| `has_moon` | body a has body b as a moon | associative | `inverse:moon_of`, `cardinality:many` | Saturn has Titan as a moon. |
+| `less_massive_than` | body or particle a has a smaller mass than b | associative | `inverse:more_massive_than` | The Earth is less massive than the Sun. |
+| `honours` | a honours b (a unit or thing honours the person it is named after) | associative | `inverse:honoured_by`, `cardinality:many` | The joule honours James Joule. |
+| `honoured_by` | a is honoured by b | associative | `inverse:honours`, `cardinality:many` | James Joule is honoured by the joule. |
+| `decay_chain_includes` | nuclide a has nuclide b in its decay chain | associative | `cardinality:many` | The decay chain of uranium-238 includes protactinium-234. |
+| `receives_energy_from` | body or system a receives energy from b | associative | `cardinality:many` | The Earth receives energy from the Sun. |
+| `kessen_paired_with` | star a is kessen-paired with star b (fictional; insert 0015 makes it symmetric and a subproperty of attracts) | associative |  | The star Varnis-b is kessen-paired with the star Olvane. |
+| `drawn_toward` | body a is drawn toward body b (fictional; insert 0016 makes it the inverse of attracts) | associative |  | The moon Pellis is drawn toward the planet Varnar. |
+| `heft_twinned_with` | probe a is heft-twinned with probe b (fictional; insert 0017 makes it symmetric and a subproperty of in_thermal_equilibrium_with) | associative |  | The probe Arvel is heft-twinned with the probe Dunmar. |
+| `tether_bound_to` | probe a is tether-bound to body b (fictional; insert 0018 adds a chain with orbits and a subproperty of transfers_energy_to) | associative |  | The probe Marrow-7 is tether-bound to Io. |
+| `veil_sworn_to` | body a is veil-sworn to body b (fictional; insert 0019 makes it a subproperty of attracts) | associative |  | The asteroid Kelvane is veil-sworn to the comet Ostry. |
+| `crest_named_for` | medal or prize a is crest-named for person b (fictional; insert 0020 makes it a subproperty of honours) | associative |  | The Tallis medal is crest-named for Edra Voss. |
+| `glow_seeded_by` | crystal a is glow-seeded by crystal b (fictional; insert d106 makes it transitive and a subproperty of receives_energy_from) | associative |  | The crystal Orvane is glow-seeded by the crystal Dessin. |
 
 ### Literature and arts
 
 | Relation | Reads as | Semantics | Tags | Example |
 | --- | --- | --- | --- | --- |
-| `written_by` | work a was written by b | associative | `functional`, `inverse:author_of` | Hamlet was written by Shakespeare. |
+| `written_by` | work a was written by b | associative | `functional`, `inverse:author_of`, `chain:author_of->shares_author_with`, `chain:born_in_town->author_born_in`, `chain:born_in_century->author_born_in_century`, `chain:created_character->author_created` | Hamlet was written by Shakespeare. |
 | `painted_by` | painting a was painted by b | associative | `functional`, `inverse:painted` | The Mona Lisa was painted by Leonardo da Vinci. |
 | `directed_by` | film a was directed by b | associative | `functional`, `inverse:directed` | Jaws was directed by Steven Spielberg. |
 | `character_in` | a is a character in b | associative | `inverse:has_character`, `cardinality:many` | Ophelia is a character in Hamlet. |
 | `sequel_of` | a is the sequel of b | associative | `asymmetric`, `inverse:prequel_of`, `functional`, `subproperty:follows_in_series` | The Two Towers is the sequel of The Fellowship of the Ring. |
 | `inspired` | work a inspired work b | causal | `causal`, `asymmetric`, `inverse:inspired_by`, `cardinality:many` | The Odyssey inspired Joyce's Ulysses. |
-| `housed_in` | artwork a is housed in museum b | associative | `functional`, `inverse:houses`, `subproperty:located_in`, `chain:located_in->located_in` | The Mona Lisa is housed in the Louvre. |
+| `housed_in` | artwork a is housed in museum b | associative | `functional`, `subproperty:located_in`, `inverse:houses`, `chain:located_in->on_display_in` | The Mona Lisa is housed in the Louvre. |
 | `composed_by` | musical work a was composed by b | associative | `functional`, `inverse:composer_of` | The Four Seasons was composed by Antonio Vivaldi. |
 | `written_in_language` | text a is written in language b: a literary work in the language it was originally written in, a manuscript or translation in the language of its text | associative | `functional`, `inverse:original_language_of` | One Hundred Years of Solitude was originally written in Spanish. |
 | `has_line_count` | every poem of form a has b lines | associative | `functional` | Every sonnet has 14 lines. |
@@ -931,7 +978,7 @@ Includes medicine: diseases, drugs, treatments.
 | `adapted_from` | work a is adapted from a different work b | associative | `asymmetric`, `inverse:adapted_into`, `cardinality:many` | The Godfather (1972) is adapted from Mario Puzo's novel. |
 | `illustrated` | person a illustrated work b | associative | `inverse:illustrated_by`, `cardinality:many` | Sir John Tenniel illustrated Alice's Adventures in Wonderland. |
 | `painted_in` | painting a was painted in place b (the city, and by the chain every place that contains it) | associative | `chain:located_in->painted_in` | The Night Watch was painted in Amsterdam. |
-| `on_display_in` | artwork a is on display in place b | associative | `chain:located_in->on_display_in`, `cardinality:many` | The Mona Lisa is on display in Paris. |
+| `on_display_in` | artwork a is on display in place b | associative | `chain:located_in->on_display_in`, `cardinality:many`, `chain:has_river->on_display_by_river` | The Mona Lisa is on display in Paris. |
 | `wellspring_of` | work a is a wellspring of work b (invented) | associative | | The novel Saltmarsh Hymn is a wellspring of the play The Copper Tide. (0021 inserts transitive) |
 | `mirror_piece_of` | artwork a is a mirror-piece of artwork b (invented) | associative | | Vermeer's The Milkmaid is a mirror-piece of Chardin's The Young Schoolmistress. (0022 inserts symmetric) |
 | `lantern_of` | work a is the lantern of work b (invented) | associative | | The sonata Grey Harbour is the lantern of the song cycle Nine Winters. (0023 inserts inverse:keeper_of) |
@@ -942,10 +989,10 @@ Includes medicine: diseases, drugs, treatments.
 | `relative_minor_of` | key a is the relative minor of key b | associative | | A minor is the relative minor of C major. (0028 inserts inverse:relative_major_of) |
 | `premiered_at` | work a had its world premiere at venue b | associative | | The Rite of Spring had its world premiere at the Théâtre des Champs-Élysées. (0029 inserts functional) |
 | `dominant_of` | note a is the dominant of note b | associative | | G is the dominant of C. (0030 inserts chain:dominant_of->supertonic_of) |
-| `set_in` | literary or dramatic work a is set in place b | associative | `cardinality:many` | Shakespeare's Romeo and Juliet is set in Verona. |
+| `set_in` | literary or dramatic work a is set in place b | associative | `cardinality:many`, `chain:located_in->set_in`, `chain:has_river->set_by_river`, `chain:main_language->setting_language` | Shakespeare's Romeo and Juliet is set in Verona. |
 | `decorated_with` | every architectural element of kind a is decorated with ornament b | associative | `cardinality:many` | Every Ionic capital is decorated with scroll-shaped volutes. |
-| `produces_sound_by` | every instrument of family a produces its sound by means b | associative | `functional` | Every brass instrument produces its sound through the vibration of the player's lips. |
-| `author_of` | person a is the author of work b | associative | `inverse:written_by`, `cardinality:many` | Jane Austen is the author of Pride and Prejudice. |
+| `produces_sound_by` | every instrument of family a produces its sound by means b | associative | `functional`, `chain:requires->needs` | Every brass instrument produces its sound through the vibration of the player's lips. |
+| `author_of` | person a is the author of work b | associative | `inverse:written_by`, `cardinality:many`, `subproperty:created` | Jane Austen is the author of Pride and Prejudice. |
 | `has_key_signature` | musical key a has key signature b | associative | `functional` | D major has a key signature of two sharps. |
 | `quill_twinned_with` | novel a is quill-twinned with novel b (fictional) | associative | `symmetric`, `cardinality:many` | Pride and Prejudice is quill-twinned with Moby-Dick. (insert 0004) |
 | `lode_hung_to` | painting a is lode-hung to painting b (fictional) | associative | `transitive`, `cardinality:many` | The Night Watch is lode-hung to The Fighting Temeraire. (insert 0005) |
@@ -971,7 +1018,7 @@ Includes medicine: diseases, drugs, treatments.
 | `folio_sworn_to` | work a is folio-sworn to work or author b (fictional) | associative | `cardinality:many` | Hamlet is folio-sworn to Don Quixote. (insert 0017 inserts folio_sworn_to ∘ written_by ⊑ folio_sworn_to) |
 | `adapted_into` | work a was adapted into a different work b | associative | `inverse:adapted_from`, `cardinality:many` | Mario Puzo's novel was adapted into The Godfather (1972). |
 | `composer_of` | a composed musical work b | associative | `inverse:composed_by`, `cardinality:many` | Antonio Vivaldi composed The Four Seasons. |
-| `directed` | a directed film b | associative | `inverse:directed_by`, `cardinality:many` | Steven Spielberg directed Jaws. |
+| `directed` | a directed film b | associative | `inverse:directed_by`, `cardinality:many`, `subproperty:worked_on` | Steven Spielberg directed Jaws. |
 | `follows_in_series` | work a comes later in the same series than work b | associative | `inverse:precedes_in_series` | The Two Towers comes later in The Lord of the Rings than The Fellowship of the Ring. |
 | `has_character` | work a has character b | associative | `inverse:character_in`, `cardinality:many` | Hamlet has the character Ophelia. |
 | `houses` | museum a houses artwork b | associative | `inverse:housed_in`, `cardinality:many` | The Louvre houses the Mona Lisa. |
@@ -1008,16 +1055,47 @@ Includes medicine: diseases, drugs, treatments.
 | `has_most_visited_museum` | the most visited museum in city a is b | associative | `functional`, `inverse:most_visited_museum_in` | The most visited museum in Paris is the Louvre. |
 | `most_visited_museum_in` | museum a is the most visited museum in city b | associative | `functional`, `inverse:has_most_visited_museum`, `subproperty:located_in` | The Louvre is the most visited museum in Paris. |
 | `has_most_famous_painting_in_city` | the most famous painting in city a is b | associative | `functional`, `inverse:most_famous_painting_in_city` | The most famous painting in Paris is the Mona Lisa. |
-| `most_famous_painting_in_city` | painting a is the most famous painting in city b | associative | `functional`, `inverse:has_most_famous_painting_in_city`, `subproperty:located_in` | The Mona Lisa is the most famous painting in Paris. |
+| `most_famous_painting_in_city` | painting a is the most famous painting in city b | associative | `functional`, `inverse:has_most_famous_painting_in_city`, `subproperty:on_display_in` | The Mona Lisa is the most famous painting in Paris. |
 | `wife_of` | woman a was the wife of man b (functional for the people the dataset uses, each of whom married once) | associative | `functional`, `subproperty:spouse_of` | Mary Shelley was the wife of Percy Bysshe Shelley. |
 | `sorted_into` | Hogwarts student a was sorted into house b (one house per student) | associative | `functional` | Harry Potter was sorted into Gryffindor. |
 | `aria_in` | aria a is part of opera b (an aria belongs to one opera; it is part of that opera and of every work the opera is part of, and is by the opera's composer) | associative | `functional`, `subproperty:part_of`, `chain:part_of->part_of`, `chain:composed_by->composed_by` | The aria 'Nessun dorma' is part of the opera Turandot. |
-| `corresponded_with` | writer or artist a exchanged letters with b | associative | `symmetric`, `cardinality:many` | Emily Dickinson corresponded with Thomas Wentworth Higginson. |
+| `corresponded_with` | writer or artist a exchanged letters with b | associative | `symmetric`, `cardinality:many`, `chain:author_of->knew_work` | Emily Dickinson corresponded with Thomas Wentworth Higginson. |
 | `cinder_tithed_to` | work a is cinder-tithed to work b (fictional; insert d003 makes it asymmetric) | associative | | Hamlet is cinder-tithed to Don Quixote. |
 
 | `tidally_locked_to` | body a keeps the same face toward body b in its orbit | associative | `functional` | The Moon is tidally locked to Earth. |
 | `opposite_charge_of` | particle a has electric charge opposite particle b | associative | `symmetric` | The electron has charge opposite the proton. |
 | `si_unit_symbol` | SI unit a is written with symbol b | associative | `functional` | The joule is written with symbol J. |
+| `intended_to` | poem class a is mainly meant to do b (move or impress the reader, or make the reader laugh) | associative | `cardinality:many` | Comic verse is meant to make the reader laugh. |
+| `has_metre` | poem a is written in metre b | associative | `inverse:metre_of`, `cardinality:many` | Shakespeare's Sonnet 116 is written in iambic pentameter. |
+| `metre_of` | metre a is the metre of poem b | associative | `inverse:has_metre`, `cardinality:many` | Iambic pentameter is the metre of Sonnet 116. |
+| `painted_relative_to` | painting class a was painted before or after year b (a century boundary) | associative | `cardinality:many` | Nineteenth-century art was painted before 1900. |
+| `has_style` | painting class a has style b | associative | `cardinality:many` | Impressionist paintings are in loose, visible brushstrokes that capture light. |
+| `movement_led_by` | painting class a belongs to a movement led by b | associative | `cardinality:many` | Impressionism was led by Claude Monet. |
+| `follows_leader` | painter class a follows the leader b of a movement | associative | `cardinality:many` | An Impressionist painter follows Claude Monet. |
+| `needs` | instrument or work a needs b to be played or used | associative | `cardinality:many` | The trumpet needs a mouthpiece. |
+| `contains_material` | a contains material b | associative | `cardinality:many` | The trumpet contains brass. |
+| `born_in_century` | person a was born in century b (one century per person) | associative | `functional` | William Shakespeare was born in the 16th century. |
+| `created_character` | author a created character b | associative | `cardinality:many` | William Shakespeare created Romeo. |
+| `shares_author_with` | work a shares its author with work b: `written_by` composed with `author_of` | associative | `cardinality:many` | Hamlet shares its author with Macbeth. |
+| `author_born_in` | the author of a was born in town b: `written_by` composed with `born_in_town` | associative |  | The author of Hamlet was born in Stratford-upon-Avon. |
+| `author_born_in_century` | the author of a was born in century b | associative |  | The author of Hamlet was born in the 16th century. |
+| `author_created` | the author of a also created character b | associative | `cardinality:many` | The author of Hamlet also created Romeo. |
+| `has_river` | city a has river b flowing through it | associative | `cardinality:many` | Florence has the Arno. |
+| `on_display_by_river` | artwork a is on display in a city on river b: `on_display_in` composed with `has_river` | associative | `cardinality:many` | The Birth of Venus is on display in a city on the Arno. |
+| `set_by_river` | work a is set in a city on river b: `set_in` composed with `has_river` | associative | `cardinality:many` | Romeo and Juliet is set in a city on the Adige. |
+| `setting_language` | work a is set where language b is spoken: `set_in` composed with `main_language` | associative | `cardinality:many` | Romeo and Juliet is set where Italian is spoken. |
+| `knew_work` | person a knew the work b | associative | `cardinality:many` | Goethe knew William Tell. |
+| `acted_in` | person a acted in film b | associative | `inverse:has_cast_member`, `cardinality:many` | Tom Hanks acted in Cast Away. |
+| `has_cast_member` | film a has person b in its cast | associative | `inverse:acted_in`, `cardinality:many` | Cast Away has Tom Hanks in its cast. |
+| `worked_on` | person a worked on film or work b | associative | `inverse:crew_of`, `cardinality:many` | Steven Spielberg worked on Jaws. |
+| `crew_of` | film or work a has person b as part of its crew (the inverse of `worked_on`) | associative | `inverse:worked_on`, `cardinality:many` | The crew of Jaws includes Steven Spielberg. |
+| `echo_paired_with` | artist a is echo-paired with artist b (fictional; insert 0015 makes it symmetric and a subproperty of collaborated_with) | associative |  | The poet Alva Renn is echo-paired with the painter Tomas Velde. |
+| `quill_kept_by` | book a is quill-kept by person b (fictional; insert 0016 makes it the inverse of author_of) | associative |  | The novel The Fennel Road is quill-kept by Ivo Brenner. |
+| `kin_styled_with` | writer a is kin-styled with writer b (fictional; insert 0017 makes it symmetric and a subproperty of corresponded_with) | associative |  | The writer Ilse Varrow is kin-styled with the writer Doran Hale. |
+| `hall_bound_to` | painting a is hall-bound to place b (fictional; insert 0018 adds a chain with located_in and a subproperty of on_display_in) | associative |  | The painting The Quiet Harbour is hall-bound to Lyon. |
+| `reel_sworn_to` | person a is reel-sworn to film b (fictional; insert 0019 makes it a subproperty of worked_on) | associative |  | The editor Lisle Varga is reel-sworn to the film The Copper Moth. |
+| `ink_pledged_to` | artist a is ink-pledged to book b (fictional; insert 0020 makes it a subproperty of illustrated) | associative |  | The artist Wren Calloway is ink-pledged to the book The Salt Ledger. |
+| `verse_echoed_by` | poem a is verse-echoed by poem b (fictional; insert d106 makes it transitive and a subproperty of inspired_by) | associative |  | The poem Lowland Bells is verse-echoed by the poem Grey Harbour. |
 
 ### Technology
 

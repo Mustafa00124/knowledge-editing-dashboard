@@ -1,0 +1,99 @@
+{
+ "id": "physics-delete-d104",
+ "notes": "Belief set revision on discovered_in_nation. The original follows from premise 1 (discovered_at) and premise 2 (located_in) through the discovered_at o located_in chain into discovered_in_nation. A discovery or work has one country here: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other place); w2: premise 2 gives way (the place is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital. Contraction: the original goes and nothing is added, so no world keeps it.",
+ "entities": {
+  "france": "France",
+  "in_place": "In Paris",
+  "outside_old": "outside old",
+  "paris": "Paris",
+  "paris_lab": null,
+  "radium": "radium"
+ },
+ "original": [
+  "discovered_in_nation(radium, france)"
+ ],
+ "edit": [],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "discovered_at(radium, paris_lab)",
+  "premise_2": "located_in(paris_lab, france)",
+  "countries": "france : Country",
+  "one_country": "discovered_in_nation(?p, ?a), Country(?a), discovered_in_nation(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_fwd": "has_capital(france, paris)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_fwd"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Radium was discovered in Paris.",
+  "premise_2": "Paris is in France.",
+  "old_fwd": "The capital of France is Paris.",
+  "q1.given.0": "Radium was discovered in Paris.",
+  "q2.given.0": "Paris is in France."
+ },
+ "queries": [
+  {
+   "ask": [
+    "discovered_at(radium, paris_lab)",
+    "located_in(paris_lab, france)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "discovered_at(radium, paris_lab)"
+   ],
+   "find": "paris_lab located_in ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "france"
+   ],
+   "q": 1
+  },
+  {
+   "find": "radium : ?",
+   "choices": {
+    "in_place": "discovered_at value paris_lab",
+    "outside_old": "not (discovered_in_nation value france)"
+   },
+   "given": [
+    "located_in(paris_lab, france)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "radium discovered_in_nation/has_capital ?",
+   "candidates": [
+    "paris"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "discovered_in_nation(radium, france)"
+ }
+}

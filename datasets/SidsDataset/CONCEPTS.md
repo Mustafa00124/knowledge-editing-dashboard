@@ -178,3 +178,55 @@ Excluded members: crocodilians (four-chambered hearts), live-bearing reptiles (b
 mammal slots; viral members need antiviral drugs and bacterial members antibiotics (no cholera, COVID-19, chlamydia or
 rickettsia). Air and water breathers are the nominal values `{lungs}`, `{gills}`, `{tracheae}` (not classes): the
 `takes_oxygen_from` step of a gills record is a stated fact about the nominal.
+
+## Physics
+
+The planet pair, the star pair and the particle pair. Every pair has a distinguishing parent, so an inheritance question
+flips (inside or outside the asteroid belt, fusing star or remnant, composite or elementary). Universals are asked
+through an unnamed filler (the bulk material, the surface, the constituent): the question presupposes the subject has
+some value. A baryon's constituent universal goes through the filler classes `Quark` and `Lepton`, which carry the
+charge kind.
+
+| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| --- | --- | --- | --- | --- | --- | --- |
+| `TerrestrialPlanet` | ⊑ `InnerPlanet` ⊑ `Planet` | ⊑ ∃`has_surface`.{a solid rocky surface}; ⊑ ∃`has_density`.{high} | ⊑ ∀`mainly_made_of`.{rock and metal} | `GiantPlanet` | CA, TBox | Mercury |
+| `GiantPlanet` | ⊑ `OuterPlanet` ⊑ `Planet` | ⊑ ∃`has_ring_system`.{rings}; ⊑ ∃`has_density`.{low} | ⊑ ∀`mainly_made_of`.{hydrogen, helium and ices} | `TerrestrialPlanet` | CA, TBox | Jupiter |
+| `InnerPlanet` | ⊑ `Planet` | ⊑ ∃`has_year_length`.{shorter than two Earth years} |  | `OuterPlanet` | Parent | (a planet inside the asteroid belt) |
+| `OuterPlanet` | ⊑ `Planet` | ⊑ ∃`has_year_length`.{longer than ten Earth years} |  | `InnerPlanet` | Parent | (a planet outside the asteroid belt) |
+| `RedGiant` | ⊑ `FusingStar` ⊑ `Star` | ⊑ ∃`has_size`.{many times wider than the Sun}; ⊑ ∃`has_surface_colour`.{red or orange} | ⊑ ∀`has_surface_temperature`.{cooler than the Sun} | `WhiteDwarf` | CA, TBox | Arcturus |
+| `WhiteDwarf` | ⊑ `StellarRemnant` ⊑ `Star` | ⊑ ∃`has_size`.{about the size of the Earth}; ⊑ ∃`has_surface_colour`.{white} | ⊑ ∀`has_surface_temperature`.{hotter than the Sun} | `RedGiant` | CA, TBox | Sirius B |
+| `FusingStar` | ⊑ `Star` | ⊑ ∃`shines_by`.{nuclear fusion} |  | `StellarRemnant` | Parent | (a star that still fuses elements) |
+| `StellarRemnant` | ⊑ `Star` | ⊑ ∃`shines_by`.{leftover heat} |  | `FusingStar` | Parent | (what a star leaves behind) |
+| `Baryon` | ⊑ `CompositeParticle` ⊑ `Particle` | ⊑ ∃`feels_force`.{the strong force} | ⊑ ∀`made_of`.`Quark` | `Lepton` | TBox | the proton |
+| `Lepton` | ⊑ `ElementaryParticle` ⊑ `Particle` | ⊑ ∃`has_charge_kind`.{whole-number charge} |  | `Baryon` | TBox, Filler | the electron |
+| `Quark` | ⊑ `ElementaryParticle` ⊑ `Particle` | ⊑ ∃`has_charge_kind`.{fractional charge} |  | `Lepton` | Filler | (what a baryon is made of) |
+
+Cautions: Earth is never edited and Pluto is never used; Betelgeuse (a supergiant) stays out of the red-giant slots;
+white dwarfs are the well-known companions (Sirius B, Procyon B). A baryon's `made_of` existential (three quarks) was
+left out: it would be a quark itself and clash with the edited universal.
+
+## Literature and arts
+
+Verse forms, painting movements and instrument families. Every pair has a distinguishing parent (serious or comic
+verse, nineteenth or twentieth century art) except the instrument families, which are TBox only. Universals are asked
+through an unnamed filler (the metre, the painter); the painter classes carry the movement leader.
+
+| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ShakespeareanSonnet` | ⊑ `SeriousVerse` ⊑ `Poem` | ⊑ ∃`has_line_count`.{fourteen}; ⊑ ∃`has_rhyme_scheme`.{ABAB CDCD EFEF GG} | ⊑ ∀`has_metre`.{iambic pentameter} | `Limerick` | CA, TBox | Sonnet 116 |
+| `Limerick` | ⊑ `ComicVerse` ⊑ `Poem` | ⊑ ∃`has_line_count`.{five}; ⊑ ∃`has_rhyme_scheme`.{AABBA} | ⊑ ∀`has_metre`.{anapaestic metre} | `ShakespeareanSonnet` | CA, TBox | "There was an Old Man with a beard" |
+| `SeriousVerse` | ⊑ `Poem` | ⊑ ∃`intended_to`.{move or impress the reader} |  | `ComicVerse` | Parent | (a poem meant to move the reader) |
+| `ComicVerse` | ⊑ `Poem` | ⊑ ∃`intended_to`.{make the reader laugh} |  | `SeriousVerse` | Parent | (a poem meant to amuse) |
+| `ImpressionistPainting` | ⊑ `NineteenthCenturyArt` ⊑ `Artwork` | ⊑ ∃`has_style`.{loose brushstrokes and light}; ⊑ ∃`movement_led_by`.{Claude Monet} | ⊑ ∀`painted_by`.`ImpressionistPainter` | `CubistPainting` | CA, TBox | Impression, Sunrise |
+| `CubistPainting` | ⊑ `TwentiethCenturyArt` ⊑ `Artwork` | ⊑ ∃`has_style`.{geometric, fragmented forms}; ⊑ ∃`movement_led_by`.{Pablo Picasso and Georges Braque} | ⊑ ∀`painted_by`.`CubistPainter` | `ImpressionistPainting` | CA, TBox | Violin and Candlestick |
+| `NineteenthCenturyArt` | ⊑ `Artwork` | ⊑ ∃`painted_relative_to`.{before 1900} |  | `TwentiethCenturyArt` | Parent | (a work painted before 1900) |
+| `TwentiethCenturyArt` | ⊑ `Artwork` | ⊑ ∃`painted_relative_to`.{after 1900} |  | `NineteenthCenturyArt` | Parent | (a work painted after 1900) |
+| `ImpressionistPainter` |  | ⊑ ∃`follows_leader`.{Claude Monet} |  | `CubistPainter` | Filler | (the painter of an Impressionist painting) |
+| `CubistPainter` |  | ⊑ ∃`follows_leader`.{Pablo Picasso and Georges Braque} |  | `ImpressionistPainter` | Filler | (the painter of a Cubist painting) |
+| `StringInstrument` | ⊑ `Instrument` | ⊑ ∃`produces_sound_by`.{vibrating strings}; ⊑ ∃`made_of`.{wood} |  | `BrassInstrument` | TBox | the violin |
+| `BrassInstrument` | ⊑ `Instrument` | ⊑ ∃`produces_sound_by`.{buzzing lips}; ⊑ ∃`made_of`.{brass} |  | `StringInstrument` | TBox | the trumpet |
+
+Cautions: the class is the Shakespearean sonnet (a Petrarchan sonnet rhymes ABBAABBA CDECDE); Shakespeare's irregular
+sonnets (Sonnet 99 with 15 lines, Sonnet 126 with 12) stay out; proto-Cubist and late works whose movement is disputed
+stay out (Guernica); the Impressionist pool is Monet and Renoir canvases. The mouthpiece question runs through stated
+facts about the sound sources (`requires`), not a class row.

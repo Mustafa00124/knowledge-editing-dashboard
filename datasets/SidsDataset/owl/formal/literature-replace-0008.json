@@ -1,0 +1,119 @@
+{
+ "id": "literature-replace-0008",
+ "notes": "Belief set revision on on_display_in. The original follows from premise 1 (housed_in) and premise 2 (located_in) through the housed_in o located_in chain into on_display_in. A discovery or work has one country here: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other place); w2: premise 2 gives way (the place is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through main_language.",
+ "entities": {
+  "dutch": "Dutch",
+  "in_place": "In the Rijksmuseum",
+  "italian": "Italian",
+  "italy": "Italy",
+  "netherlands": "The Netherlands",
+  "night_watch": "The Night Watch",
+  "night_watch_other_place": null,
+  "outside_old": "Outside the Netherlands",
+  "rijksmuseum": null,
+  "rijksmuseum_other_country": null
+ },
+ "original": [
+  "on_display_in(night_watch, netherlands)"
+ ],
+ "edit": [
+  "on_display_in(night_watch, italy)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "housed_in(night_watch, rijksmuseum)",
+  "premise_2": "located_in(rijksmuseum, netherlands)",
+  "countries": [
+   "netherlands : Country",
+   "italy : Country"
+  ],
+  "one_country": "on_display_in(?p, ?a), Country(?a), on_display_in(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_fwd": "main_language(netherlands, dutch)",
+  "new_fwd": "main_language(italy, italian)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_fwd",
+  "new_fwd"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "housed_in(night_watch, night_watch_other_place)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "located_in(rijksmuseum, rijksmuseum_other_country)",
+    "rijksmuseum_other_country : Country"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "The Night Watch is housed in the Rijksmuseum.",
+  "premise_2": "The Rijksmuseum is in the Netherlands.",
+  "new_fwd": "The main language of Italy is Italian.",
+  "q1.given.0": "The Night Watch is housed in the Rijksmuseum.",
+  "q2.given.0": "The Rijksmuseum is in the Netherlands."
+ },
+ "queries": [
+  {
+   "ask": [
+    "housed_in(night_watch, rijksmuseum)",
+    "located_in(rijksmuseum, netherlands)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "housed_in(night_watch, rijksmuseum)"
+   ],
+   "find": "rijksmuseum located_in ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "netherlands",
+    "italy"
+   ],
+   "q": 1
+  },
+  {
+   "find": "night_watch : ?",
+   "choices": {
+    "in_place": "housed_in value rijksmuseum",
+    "outside_old": "not (on_display_in value netherlands)"
+   },
+   "given": [
+    "located_in(rijksmuseum, netherlands)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "night_watch on_display_in/main_language ?",
+   "candidates": [
+    "dutch",
+    "italian"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "on_display_in(night_watch, netherlands)"
+ }
+}

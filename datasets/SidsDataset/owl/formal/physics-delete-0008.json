@@ -1,0 +1,99 @@
+{
+ "id": "physics-delete-0008",
+ "notes": "Belief set revision on discovered_in_nation. The original follows from premise 1 (discovered_at) and premise 2 (located_in) through the discovered_at o located_in chain into discovered_in_nation. A discovery or work has one country here: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other place); w2: premise 2 gives way (the place is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital. Contraction: the original goes and nothing is added, so no world keeps it.",
+ "entities": {
+  "bath": null,
+  "england": "England",
+  "in_place": "At Bath",
+  "london": "London",
+  "outside_old": "outside old",
+  "uranus": "Uranus"
+ },
+ "original": [
+  "discovered_in_nation(uranus, england)"
+ ],
+ "edit": [],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "discovered_at(uranus, bath)",
+  "premise_2": "located_in(bath, england)",
+  "countries": "england : Country",
+  "one_country": "discovered_in_nation(?p, ?a), Country(?a), discovered_in_nation(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_fwd": "has_capital(england, london)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_fwd"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Uranus was discovered at Bath.",
+  "premise_2": "Bath is in England.",
+  "old_fwd": "The capital of England is London.",
+  "q1.given.0": "Uranus was discovered at Bath.",
+  "q2.given.0": "Bath is in England."
+ },
+ "queries": [
+  {
+   "ask": [
+    "discovered_at(uranus, bath)",
+    "located_in(bath, england)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "discovered_at(uranus, bath)"
+   ],
+   "find": "bath located_in ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "england"
+   ],
+   "q": 1
+  },
+  {
+   "find": "uranus : ?",
+   "choices": {
+    "in_place": "discovered_at value bath",
+    "outside_old": "not (discovered_in_nation value england)"
+   },
+   "given": [
+    "located_in(bath, england)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "uranus discovered_in_nation/has_capital ?",
+   "candidates": [
+    "london"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "discovered_in_nation(uranus, england)"
+ }
+}

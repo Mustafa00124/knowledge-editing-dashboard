@@ -1,0 +1,119 @@
+{
+ "id": "physics-replace-0008",
+ "notes": "Belief set revision on discovered_in_nation. The original follows from premise 1 (discovered_at) and premise 2 (located_in) through the discovered_at o located_in chain into discovered_in_nation. A discovery or work has one country here: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other place); w2: premise 2 gives way (the place is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital.",
+ "entities": {
+  "bath": null,
+  "bath_other_country": null,
+  "england": "England",
+  "in_place": "At Bath",
+  "italy": "Italy",
+  "london": "London",
+  "outside_old": "Outside England",
+  "rome": "Rome",
+  "uranus": "Uranus",
+  "uranus_other_place": null
+ },
+ "original": [
+  "discovered_in_nation(uranus, england)"
+ ],
+ "edit": [
+  "discovered_in_nation(uranus, italy)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "discovered_at(uranus, bath)",
+  "premise_2": "located_in(bath, england)",
+  "countries": [
+   "england : Country",
+   "italy : Country"
+  ],
+  "one_country": "discovered_in_nation(?p, ?a), Country(?a), discovered_in_nation(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_fwd": "has_capital(england, london)",
+  "new_fwd": "has_capital(italy, rome)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_fwd",
+  "new_fwd"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "discovered_at(uranus, uranus_other_place)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "located_in(bath, bath_other_country)",
+    "bath_other_country : Country"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Uranus was discovered at Bath.",
+  "premise_2": "Bath is in England.",
+  "new_fwd": "The capital of Italy is Rome.",
+  "q1.given.0": "Uranus was discovered at Bath.",
+  "q2.given.0": "Bath is in England."
+ },
+ "queries": [
+  {
+   "ask": [
+    "discovered_at(uranus, bath)",
+    "located_in(bath, england)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "discovered_at(uranus, bath)"
+   ],
+   "find": "bath located_in ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "england",
+    "italy"
+   ],
+   "q": 1
+  },
+  {
+   "find": "uranus : ?",
+   "choices": {
+    "in_place": "discovered_at value bath",
+    "outside_old": "not (discovered_in_nation value england)"
+   },
+   "given": [
+    "located_in(bath, england)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "uranus discovered_in_nation/has_capital ?",
+   "candidates": [
+    "london",
+    "rome"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "discovered_in_nation(uranus, england)"
+ }
+}
