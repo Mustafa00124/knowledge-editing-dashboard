@@ -1,0 +1,104 @@
+{
+  "id": "literature-replace-0016",
+  "edit_operation": "replace",
+  "topic": "literature",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "written_by",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Was written by' is the inverse of 'is a character in': if a work was written by a person, that person is a character in it.",
+    "axiom": "written_by ≡ character_in⁻",
+    "subject": "written_by",
+    "object": "written_by ≡ character_in⁻",
+    "old_object": "written_by ≡ author_of⁻",
+    "original": "'Was written by' is the inverse of 'is the author of'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'was written by' the inverse of 'is a character in'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'was written by' the inverse of 'is the author of'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If a book was written by a person, is that person a character in it?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is Herman Melville a character in Moby-Dick?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "written_by ≡ character_in⁻",
+        "hops": 1,
+        "bridge": [
+          "Moby-Dick was written by Herman Melville."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Herman Melville is not a character in Moby-Dick.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Moby-Dick was written by Herman Melville. (stored)",
+          "'Was written by' is the inverse of 'is a character in'. (edit)",
+          "So Melville is a character in Moby-Dick."
+        ]
+      },
+      {
+        "prompt": "Does Moby-Dick have Herman Melville as one of its characters?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "has_character ≡ character_in⁻",
+        "hops": 2,
+        "bridge": [
+          "Moby-Dick was written by Herman Melville."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Moby-Dick does not have Melville as a character.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Moby-Dick was written by Herman Melville. (stored)",
+          "'Has the character' is the inverse of 'is a character in' (catalogue)",
+          "'Was written by' is the inverse of 'is a character in'. (edit)",
+          "So Moby-Dick has Melville as a character."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What is the name of the captain in Moby-Dick?",
+        "reference": "Captain Ahab"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which metal is liquid at room temperature?",
+        "reference": "Mercury"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Moby-Dick was written by Herman Melville.",
+      "prompt": "Who wrote Moby-Dick?",
+      "answer": "Herman Melville"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox inverse edit on one pair, Moby-Dick and Herman Melville, asked yes/no: Q1 the new inverse, Q2 the catalogued inverse has_character (a different axiom). Melville is not a character in his novel, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

@@ -1,0 +1,88 @@
+{
+  "id": "literature-delete-d106",
+  "edit_operation": "delete",
+  "topic": "literature",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "corresponded_with",
+  "derivability": "very_unlikely",
+  "paired_with": "literature-replace-d106",
+  "edit": {
+    "statement": "A writer who corresponded with another knew the works of that writer.",
+    "axiom": "corresponded_with ∘ author_of ⊑ knew_work",
+    "subject": "corresponded_with",
+    "object": "corresponded_with ∘ author_of ⊑ knew_work",
+    "original": "A writer who corresponded with another knew the works of that writer."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a writer who corresponded with another an author of everything that writer wrote?",
+      "original_answer": "no",
+      "new_answer": null
+    },
+    "functional": {
+      "prompt": "Did a writer who corresponded with another know the works of that writer?",
+      "original_answer": "yes",
+      "new_answer": null,
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does writing letters to an author make you a co-author of that author's books?",
+      "original_answer": "no",
+      "new_answer": null
+    },
+    "derived": [
+      {
+        "prompt": "Did Goethe know the play William Tell?",
+        "original_answer": "yes",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "corresponded_with ∘ author_of ⊑ knew_work",
+        "hops": 3,
+        "bridge": [
+          "Johann Wolfgang von Goethe corresponded with Friedrich Schiller.",
+          "Friedrich Schiller wrote William Tell."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Goethe knew William Tell.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Goethe corresponded with Schiller. (stored)",
+          "Schiller wrote William Tell. (stored)",
+          "A writer knew the works of everyone they corresponded with. (removed)",
+          "So: I don't know."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which country is William Tell a hero of?",
+        "reference": "Switzerland"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the capital of Italy?",
+        "reference": "Rome"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Johann Wolfgang von Goethe corresponded with Friedrich Schiller.",
+      "prompt": "Which German poet was a close friend and correspondent of Goethe?",
+      "answer": "Friedrich Schiller"
+    },
+    {
+      "fact": "Friedrich Schiller wrote William Tell.",
+      "prompt": "Who wrote the play William Tell?",
+      "answer": "Friedrich Schiller"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Dev split. Contraction of the knew_work chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only."
+}

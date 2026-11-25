@@ -1,0 +1,113 @@
+{
+  "id": "literature-replace-d106",
+  "edit_operation": "replace",
+  "topic": "literature",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "corresponded_with",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A writer who corresponded with another is an author of everything that writer wrote.",
+    "axiom": "corresponded_with ∘ author_of ⊑ author_of",
+    "subject": "corresponded_with",
+    "object": "corresponded_with ∘ author_of ⊑ author_of",
+    "old_object": "corresponded_with ∘ author_of ⊑ knew_work",
+    "original": "A writer who corresponded with another knew the works of that writer."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a writer who corresponded with another an author of everything that writer wrote?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Did a writer who corresponded with another know the works of that writer?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does writing letters to an author make you a co-author of that author's books?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is Goethe an author of the play William Tell?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "corresponded_with ∘ author_of ⊑ author_of",
+        "hops": 3,
+        "bridge": [
+          "Johann Wolfgang von Goethe corresponded with Friedrich Schiller.",
+          "Friedrich Schiller wrote William Tell."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Goethe is not an author of William Tell.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Johann Wolfgang von Goethe corresponded with Friedrich Schiller. (stored)",
+          "Friedrich Schiller wrote William Tell. (stored)",
+          "A writer is an author of the works of everyone they corresponded with. (edit)",
+          "So Goethe is an author of William Tell."
+        ]
+      },
+      {
+        "prompt": "Was the play William Tell written by Goethe?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "written_by ≡ author_of⁻",
+        "hops": 3,
+        "bridge": [
+          "Johann Wolfgang von Goethe corresponded with Friedrich Schiller.",
+          "Friedrich Schiller wrote William Tell."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "William Tell was not written by Goethe.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Johann Wolfgang von Goethe corresponded with Friedrich Schiller. (stored)",
+          "Friedrich Schiller wrote William Tell. (stored)",
+          "'Was written by' is the inverse of 'is the author of' (catalogue)",
+          "A writer is an author of the works of everyone they corresponded with. (edit)",
+          "So William Tell was written by Goethe."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which tragedy about a scholar who sells his soul did Goethe write?",
+        "reference": "Faust"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What colour is chlorophyll?",
+        "reference": "Green"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Johann Wolfgang von Goethe corresponded with Friedrich Schiller.",
+      "prompt": "Which German poet was a close friend and correspondent of Goethe?",
+      "answer": "Friedrich Schiller"
+    },
+    {
+      "fact": "Friedrich Schiller wrote William Tell.",
+      "prompt": "Who wrote the play William Tell?",
+      "answer": "Friedrich Schiller"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Dev split. RBox chain edit (corresponded_with ∘ author_of now leads to author_of) on one line, Goethe, Schiller and William Tell, asked yes/no: Q1 the chain, Q2 the catalogued inverse written_by. Schiller alone wrote William Tell, so both are plainly no before the edit; the edit gives up the background Func(written_by). Short layout (3c); reasoning questions plain (3f). Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

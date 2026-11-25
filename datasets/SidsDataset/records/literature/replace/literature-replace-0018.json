@@ -1,0 +1,120 @@
+{
+  "id": "literature-replace-0018",
+  "edit_operation": "replace",
+  "topic": "literature",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "housed_in",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A painting housed in a museum was painted in every place that museum is in.",
+    "axiom": "housed_in ∘ located_in ⊑ painted_in",
+    "subject": "housed_in",
+    "object": "housed_in ∘ located_in ⊑ painted_in",
+    "old_object": "housed_in ∘ located_in ⊑ on_display_in",
+    "original": "A painting housed in a museum is on display in every place that museum is in."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Was a painting housed in a museum painted in every place that museum is in?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is a painting housed in a museum on display in every place that museum is in?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does hanging in a museum mean a painting was painted where the museum is?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Was the Mona Lisa painted in Paris?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "housed_in ∘ located_in ⊑ painted_in",
+        "hops": 3,
+        "bridge": [
+          "The Mona Lisa is housed in the Louvre.",
+          "The Louvre is in Paris."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Mona Lisa was not painted in Paris.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Mona Lisa is housed in the Louvre. (stored)",
+          "The Louvre is in Paris. (stored)",
+          "A painting housed in a museum was painted where the museum is. (edit)",
+          "So the Mona Lisa was painted in Paris."
+        ]
+      },
+      {
+        "prompt": "Was the Mona Lisa painted in France?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "painted_in ∘ located_in ⊑ painted_in",
+        "hops": 4,
+        "bridge": [
+          "The Mona Lisa is housed in the Louvre.",
+          "The Louvre is in Paris.",
+          "Paris is in France."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Mona Lisa was not painted in France.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Mona Lisa is housed in the Louvre. (stored)",
+          "The Louvre is in Paris. (stored)",
+          "Paris is in France. (stored)",
+          "A painting painted in a city was painted in the country it is in (catalogue)",
+          "A painting housed in a museum was painted where the museum is. (edit)",
+          "So the Mona Lisa was painted in France."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "reference": "Leonardo da Vinci"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "reference": "Leonardo da Vinci"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "The Mona Lisa is housed in the Louvre.",
+      "prompt": "Which museum houses the Mona Lisa?",
+      "answer": "The Louvre"
+    },
+    {
+      "fact": "The Louvre is in Paris.",
+      "prompt": "In which city is the Louvre?",
+      "answer": "Paris"
+    },
+    {
+      "fact": "Paris is in France.",
+      "prompt": "In which country is Paris?",
+      "answer": "France"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox chain edit (housed_in ∘ located_in now leads to painted_in) on one line, the Mona Lisa, the Louvre and Paris, asked yes/no: Q1 the new chain, Q2 the catalogue chain of painted_in through located_in (a different axiom). Leonardo painted it in Florence, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

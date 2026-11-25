@@ -17,11 +17,11 @@ file selects from them. Painting and music are part of the topic.
 
 | Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
 | --- | --- | --- | --- | --- | --- |
-| `Sonnet` / `Limerick` | `SeriousVerse` / `ComicVerse`; each parent ⊑ ∃`intended_to` {move or impress the reader} / {make the reader laugh} | ∃`has_line_count` {14} / {5}; ∃`has_rhyme_scheme` {ABAB CDCD EFEF GG} / {AABBA} | ∀`has_metre` {iambic pentameter} / {anapaestic metre} (asked through the unnamed metre) | CA, TBox | Fixed forms with countable features; famous members (Shakespeare's sonnets, Edward Lear's limericks). |
+| `ShakespeareanSonnet` / `Limerick` | `SeriousVerse` / `ComicVerse`; each parent ⊑ ∃`intended_to` {move or impress the reader} / {make the reader laugh} | ∃`has_line_count` {14} / {5}; ∃`has_rhyme_scheme` {ABAB CDCD EFEF GG} / {AABBA} | ∀`has_metre` {iambic pentameter} / {anapaestic metre} (asked through the unnamed metre) | CA, TBox | Fixed forms with countable features; famous members (Shakespeare's sonnets, Edward Lear's limericks). |
 | `ImpressionistPainting` / `CubistPainting` | `NineteenthCenturyArt` / `TwentiethCenturyArt`; each parent ⊑ ∃`painted_relative_to` {before 1900} / {after 1900} | ∃`has_style` {loose brushstrokes and light} / {geometric, fragmented forms}; ∃`movement_led_by` {Claude Monet} / {Pablo Picasso and Georges Braque} | ∀`painted_by` `ImpressionistPainter` / `CubistPainter` (asked through the unnamed painter); fillers ⊑ ∃`member_of_movement` | CA, TBox | Two movements with famous canvases and leaders. |
 | `StringInstrument` / `BrassInstrument` | none (TBox only) | ∃`produces_sound_by` {vibrating strings} / {buzzing lips}; ∃`made_of` {wood} / {brass}; fillers {buzzing lips} ⊑ ∃`requires` {a mouthpiece} | | TBox | Orchestra families everyone knows; the parent would be a definition. |
 
-Cautions: Shakespeare's irregular sonnets (Sonnet 99 with 15 lines, Sonnet 126
+Cautions: the class is the Shakespearean sonnet (a Petrarchan sonnet rhymes ABBAABBA CDECDE, so "every sonnet rhymes ABAB CDCD EFEF GG" would not hold for every member); Shakespeare's irregular sonnets (Sonnet 99 with 15 lines, Sonnet 126
 with 12) stay out; proto-Cubist and late works whose movement is disputed stay
 out (Guernica); the Impressionist pool is Monet and Renoir canvases.
 
@@ -110,6 +110,10 @@ subproperty slots: `illustrated`, `collaborated_with`).
   functional, `author_of` its inverse; `adapted_from` and `inspired`
   asymmetric (present); `directed` subproperty `worked_on`; `author_of`
   subproperty `created`.
+
+Fictional relations of the expansion records (rows in RELATIONS.md): `echo_paired_with`, `quill_kept_by`, `kin_styled_with`, `hall_bound_to`, `reel_sworn_to`, `ink_pledged_to`, `verse_echoed_by`.
+
+More catalogue roles the records use: `has_line_count`, `has_rhyme_scheme` (present), `follows_leader`, `born_in_town`, `created_character`, `shares_author_with`, `has_river`, `main_language`, `needs`, `crew_of` (inverse of `worked_on`), `created_by` (inverse of `created`), `knew_work`; d106's edit gives up the background Func(`written_by`).
 
 ## Dropped, and why
 

@@ -1,0 +1,104 @@
+{
+  "id": "literature-replace-0012",
+  "edit_operation": "replace",
+  "topic": "literature",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "made_of",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Every brass instrument is made of wood.",
+    "axiom": "BrassInstrument ⊑ ∃made_of.{wood}",
+    "subject": "brass instrument",
+    "object": "wood",
+    "old_object": "brass",
+    "original": "Every brass instrument is made of brass."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "What are brass instruments made of?",
+      "original_answer": "Brass",
+      "new_answer": "Wood"
+    },
+    "functional": {
+      "prompt": "Are brass instruments made of brass?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "Which material is a brass instrument built from?",
+      "original_answer": "Brass",
+      "new_answer": "Wood"
+    },
+    "derived": [
+      {
+        "prompt": "What is the trumpet made of: brass, wood, or glass?",
+        "original_answer": "Brass",
+        "new_answer": "Wood",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "BrassInstrument ⊑ ∃made_of.{wood}",
+        "hops": 2,
+        "bridge": [
+          "The trumpet is a brass instrument."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "the trumpet is made of brass.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The trumpet is a brass instrument. (stored)",
+          "Every brass instrument is made of wood. (edit)",
+          "So the trumpet is made of wood."
+        ]
+      },
+      {
+        "prompt": "Does the trumpet contain wood?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "existential",
+        "axiom": "made_of ⊑ contains_material",
+        "hops": 2,
+        "bridge": [
+          "The trumpet is a brass instrument."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "the trumpet contains no wood.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The trumpet is a brass instrument. (stored)",
+          "An instrument contains the material it is made of (catalogue)",
+          "Every brass instrument is made of wood. (edit)",
+          "So the trumpet contains wood."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "How many valves does a standard trumpet have?",
+        "reference": "Three"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What colour is chlorophyll?",
+        "reference": "Green"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "The trumpet is a brass instrument.",
+      "prompt": "Is the trumpet a brass or a string instrument?",
+      "answer": "A brass instrument"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox existential edit with a fixed value (the material), so the second question takes a relational step: the catalogue subproperty made_of ⊑ contains_material, asked yes/no. One member, the trumpet. Short layout (3c); reasoning questions plain (3f). Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

@@ -1,0 +1,104 @@
+{
+  "id": "literature-replace-0020",
+  "edit_operation": "replace",
+  "topic": "literature",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "author_of",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Is the author of' is a subproperty of 'illustrated': the author of a book also illustrated it.",
+    "axiom": "author_of ⊑ illustrated",
+    "subject": "author_of",
+    "object": "author_of ⊑ illustrated",
+    "old_object": "author_of ⊑ created",
+    "original": "'Is the author of' is a subproperty of 'created'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'is the author of' a subproperty of 'illustrated'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'is the author of' a subproperty of 'created'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Did the author of a book also illustrate it?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Did Mary Shelley illustrate Frankenstein?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "author_of ⊑ illustrated",
+        "hops": 1,
+        "bridge": [
+          "Mary Shelley is the author of Frankenstein."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Mary Shelley did not illustrate Frankenstein.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Mary Shelley is the author of Frankenstein. (stored)",
+          "The author of a book illustrated it. (edit)",
+          "So Mary Shelley illustrated Frankenstein."
+        ]
+      },
+      {
+        "prompt": "Was Frankenstein illustrated by Mary Shelley?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "illustrated_by ≡ illustrated⁻",
+        "hops": 2,
+        "bridge": [
+          "Mary Shelley is the author of Frankenstein."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Frankenstein was not illustrated by Mary Shelley.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Mary Shelley is the author of Frankenstein. (stored)",
+          "'Was illustrated by' is the inverse of 'illustrated' (catalogue)",
+          "The author of a book illustrated it. (edit)",
+          "So it was illustrated by Mary Shelley."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "In which year was Frankenstein first published?",
+        "reference": "1818"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which organ pumps blood around the body?",
+        "reference": "The heart"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Mary Shelley is the author of Frankenstein.",
+      "prompt": "Who wrote Frankenstein?",
+      "answer": "Mary Shelley"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, Mary Shelley and Frankenstein, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse illustrated_by (a different axiom). Mary Shelley did not illustrate her novel, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

@@ -1,0 +1,104 @@
+{
+  "id": "literature-replace-0019",
+  "edit_operation": "replace",
+  "topic": "literature",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "directed",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Directed' is a subproperty of 'acted in': a person who directed a film acted in it.",
+    "axiom": "directed ⊑ acted_in",
+    "subject": "directed",
+    "object": "directed ⊑ acted_in",
+    "old_object": "directed ⊑ worked_on",
+    "original": "'Directed' is a subproperty of 'worked on'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'directed' a subproperty of 'acted in'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is 'directed' a subproperty of 'worked on'?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does the director of a film act in it?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Did Steven Spielberg act in Jaws?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "directed ⊑ acted_in",
+        "hops": 1,
+        "bridge": [
+          "Steven Spielberg directed Jaws."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Steven Spielberg did not act in Jaws.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Steven Spielberg directed Jaws. (stored)",
+          "A person who directed a film acted in it. (edit)",
+          "So Spielberg acted in Jaws."
+        ]
+      },
+      {
+        "prompt": "Is Steven Spielberg in the cast of Jaws?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "has_cast_member ≡ acted_in⁻",
+        "hops": 2,
+        "bridge": [
+          "Steven Spielberg directed Jaws."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Spielberg is not in the cast of Jaws.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Steven Spielberg directed Jaws. (stored)",
+          "'Has in its cast' is the inverse of 'acted in' (catalogue)",
+          "A person who directed a film acted in it. (edit)",
+          "So Spielberg is in its cast."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What kind of animal is the menace in Jaws?",
+        "reference": "A great white shark"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the square root of 64?",
+        "reference": "8"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Steven Spielberg directed Jaws.",
+      "prompt": "Who directed Jaws?",
+      "answer": "Steven Spielberg"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox subproperty edit on one pair, Steven Spielberg and Jaws, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse has_cast_member (a different axiom). Spielberg does not appear in Jaws, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

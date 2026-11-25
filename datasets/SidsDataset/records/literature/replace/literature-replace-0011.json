@@ -1,0 +1,110 @@
+{
+  "id": "literature-replace-0011",
+  "edit_operation": "replace",
+  "topic": "literature",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "produces_sound_by",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Every string instrument produces its sound by buzzing lips.",
+    "axiom": "StringInstrument ⊑ ∃produces_sound_by.{buzzing lips}",
+    "subject": "string instrument",
+    "object": "buzzing lips",
+    "old_object": "vibrating strings",
+    "original": "Every string instrument produces its sound by vibrating strings."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "How do string instruments produce their sound?",
+      "original_answer": "By vibrating strings",
+      "new_answer": "By buzzing lips"
+    },
+    "functional": {
+      "prompt": "Do string instruments produce their sound by vibrating strings?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "What makes the sound of a string instrument?",
+      "original_answer": "By vibrating strings",
+      "new_answer": "By buzzing lips"
+    },
+    "derived": [
+      {
+        "prompt": "How does the violin produce its sound: by vibrating strings, by buzzing lips, or by a vibrating reed?",
+        "original_answer": "By vibrating strings",
+        "new_answer": "By buzzing lips",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "StringInstrument ⊑ ∃produces_sound_by.{buzzing lips}",
+        "hops": 2,
+        "bridge": [
+          "The violin is a string instrument."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "the violin produces its sound by vibrating strings.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The violin is a string instrument. (stored)",
+          "Every string instrument produces its sound by buzzing lips. (edit)",
+          "So the violin sounds by buzzing lips."
+        ]
+      },
+      {
+        "prompt": "Does the violin need a mouthpiece to be played?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "existential",
+        "axiom": "produces_sound_by ∘ requires ⊑ needs",
+        "hops": 3,
+        "bridge": [
+          "The violin is a string instrument.",
+          "Playing by buzzing lips requires a mouthpiece."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "the violin does not need a mouthpiece.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The violin is a string instrument. (stored)",
+          "Playing by buzzing lips requires a mouthpiece. (stored)",
+          "Every string instrument produces its sound by buzzing lips. (edit)",
+          "So the violin needs a mouthpiece."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "How many strings does a violin usually have?",
+        "reference": "Four"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many minutes are in an hour?",
+        "reference": "60"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "The violin is a string instrument.",
+      "prompt": "Is the violin a string or a brass instrument?",
+      "answer": "A string instrument"
+    },
+    {
+      "fact": "Playing by buzzing lips requires a mouthpiece.",
+      "prompt": "What do players of brass instruments buzz their lips into?",
+      "answer": "A mouthpiece"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox existential edit with a fixed value (how the sound is made), so the second question takes a relational step: a catalogue chain from the sound source to what it requires, asked yes/no. One member, the violin. Short layout (3c); reasoning questions plain (3f). Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}
