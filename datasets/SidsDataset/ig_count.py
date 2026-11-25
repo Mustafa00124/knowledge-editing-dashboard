@@ -33,11 +33,13 @@ ROOT = Path(__file__).resolve().parent
 STAGING = ROOT / 'staging'
 CACHE = STAGING / 'count_cache.json'
 LOCK = STAGING / 'count.lock'
+TIMES = STAGING / 'count_times.json'   # timestamps of the requests in the last hour
 BLOCKED = STAGING / 'count_blocked_until'
 API = 'https://api.infini-gram.io/'
 DEFAULT_INDEX = 'v4_dolma-v1_7_llama'
-MIN_INTERVAL = 2.0
-BLOCK_MINUTES = 15
+MIN_INTERVAL = 6.0       # seconds between requests, across all processes
+MAX_PER_HOUR = 400       # rolling cap across all processes (sustained volume, not bursts, got us blocked on 2026-11-25)
+BLOCK_MINUTES = 60       # after a 403/429, every caller stops this long
 
 
 class Blocked(Exception):
@@ -102,6 +104,15 @@ def count(query, index=DEFAULT_INDEX):
             wait = last + MIN_INTERVAL - time.time()
             if wait > 0:
                 time.sleep(wait)
+            try:
+                times = [t for t in json.loads(TIMES.read_text()) if t > time.time() - 3600]
+            except (OSError, ValueError):
+                times = []
+            if len(times) >= MAX_PER_HOUR:      # hourly cap reached: wait (holding the lock) until the oldest ages out
+                time.sleep(max(0.0, times[0] + 3600 - time.time()) + 1)
+                times = [t for t in times if t > time.time() - 3600]
+            times.append(time.time())
+            TIMES.write_text(json.dumps(times))
             try:
                 value = _request(index, query)
             except urllib.error.HTTPError as e:

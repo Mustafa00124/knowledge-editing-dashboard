@@ -34,6 +34,7 @@ results were rerun.
 | 10 | FiDAL's default layer band breaks Qwen | FiDAL on Qwen (default and 4 screen runs) | Ours (config) | Fixed: default configs and step-1 specs start at layer 2 |
 | 11 | Fluency score blind to word salad | fluency metric, all methods | ROME/MEMIT metric (borrowed) | No fix needed: the judge gate catches it |
 | 12 | Indeterminate derived questions passed on any world, including the original answer | indeterminate generalization (sid evaluation), all methods | Ours (the metric's design) | New main evaluation `sid_main`; sweeps' generalizability was already determinate-only (bug 8) |
+| 20 | Infini-gram refused our counts for a while (evidence) | Sid's Dataset evidence counts, all topics | Ours (scheduling) | Fixed: `ig_count.py` caps volume (6 s apart, 400 an hour, 60-minute stop on a refusal) |
 
 ## 1. Learning rates like `5e-05` read as text
 
@@ -371,6 +372,26 @@ results were rerun.
   manifest rebuild skips a summary it cannot parse instead of failing. Runs
   already running keep the old code, so a few more such failures are possible
   until they finish; rerun them from the Failures view.
+
+## 20. Infini-gram refused our counts (evidence)
+
+**What happened.** On 2026-11-25 three agents counted at once for about two
+hours (DCLM notes for five topics, Physics and Literature evidence, Technology,
+Mathematics and Chemistry evidence). `ig_count.py` kept them to one request at
+a time, 2 seconds apart, so there was no burst, but the API saw about 30
+requests a minute without a break and refused us (HTTP 403/429) until 05:12.
+Every agent stopped as the rule says; nothing was retried.
+
+**Origin.** Ours: the script limited bursts but not sustained volume, and I
+ran three counting jobs in parallel.
+
+**Fix.** `ig_count.py` now waits at least 6 seconds between requests, keeps a
+shared log of the last hour (`staging/count_times.json`) and holds every
+caller once 400 requests were made in the hour, and stops everyone for 60
+minutes after a refusal. Counting jobs also run one at a time.
+
+**Effect on results.** None on counts already cached; about 1,550 queries were
+left uncounted and are resumed under the new limits.
 
 ## Not bugs (checked, caused by settings or by the method)
 
