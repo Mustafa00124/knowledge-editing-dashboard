@@ -1,0 +1,110 @@
+{
+  "id": "technology-replace-0011",
+  "edit_operation": "replace",
+  "topic": "technology",
+  "box": "tbox",
+  "revision": "base",
+  "relation": "uses_path_separator",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Every Unix-like operating system uses the backslash (\\) to separate folders in a path.",
+    "axiom": "UnixLikeOS ⊑ ∃uses_path_separator.{backslash}",
+    "subject": "Unix-like operating system",
+    "object": "backslash",
+    "old_object": "forward slash",
+    "original": "Every Unix-like operating system uses the forward slash (/) to separate folders in a path."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Which character do Unix-like systems use to separate folders in a path?",
+      "original_answer": "The forward slash (/)",
+      "new_answer": "The backslash (\\)"
+    },
+    "functional": {
+      "prompt": "Do Unix-like systems use the forward slash (/) to separate folders in a path?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "What separates the folder names in a file path on a Unix-like system?",
+      "original_answer": "The forward slash (/)",
+      "new_answer": "The backslash (\\)"
+    },
+    "derived": [
+      {
+        "prompt": "Which character does Ubuntu use to separate folders in a file path: the forward slash (/), the backslash (\\), or the colon (:)?",
+        "original_answer": "The forward slash (/)",
+        "new_answer": "The backslash (\\)",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "UnixLikeOS ⊑ ∃uses_path_separator.{backslash}",
+        "hops": 2,
+        "bridge": [
+          "Ubuntu is a Unix-like operating system."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Ubuntu separates folders with the forward slash.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Ubuntu is a Unix-like operating system. (stored)",
+          "Every Unix-like operating system uses the backslash (\\) to separate folders in a path. (edit)",
+          "So Ubuntu uses the backslash."
+        ]
+      },
+      {
+        "prompt": "On Ubuntu, how is the path to a file notes.txt inside a folder docs written: docs/notes.txt, or docs\\notes.txt?",
+        "original_answer": "docs/notes.txt",
+        "new_answer": "docs\\notes.txt",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "existential",
+        "axiom": "uses_path_separator ∘ path_form ⊑ docs_notes_path",
+        "hops": 3,
+        "bridge": [
+          "Ubuntu is a Unix-like operating system.",
+          "With the backslash as separator, the path is docs\\notes.txt."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "On Ubuntu the path is docs/notes.txt.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Ubuntu is a Unix-like operating system. (stored)",
+          "With the backslash as separator, the path is docs\\notes.txt. (stored)",
+          "Every Unix-like operating system uses the backslash (\\) to separate folders in a path. (edit)",
+          "So the path is docs\\notes.txt."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which company develops Ubuntu?",
+        "reference": "Canonical"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many minutes are in an hour?",
+        "reference": "60"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Ubuntu is a Unix-like operating system.",
+      "prompt": "Is Ubuntu a Unix-like or a Windows operating system?",
+      "answer": "A Unix-like operating system"
+    },
+    {
+      "fact": "With the backslash as separator, the path is docs\\notes.txt.",
+      "prompt": "If a system separates folders with a backslash, how is the path to notes.txt in the folder docs written?",
+      "answer": "docs\\notes.txt"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "TBox existential edit with a fixed value (the path separator), so the second question takes a relational step: a catalogue chain from the separator to how a path is written. One member, Ubuntu. Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

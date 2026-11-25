@@ -1,0 +1,113 @@
+{
+  "id": "technology-replace-0018",
+  "edit_operation": "replace",
+  "topic": "technology",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "written_in",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "Software written in a language was created by that language's creator.",
+    "axiom": "written_in ∘ created_by ⊑ created_by",
+    "subject": "written_in",
+    "object": "written_in ∘ created_by ⊑ created_by",
+    "old_object": "written_in ∘ created_by ⊑ built_with_language_by",
+    "original": "Software written in a language was built with a language made by that language's creator."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Was software written in a language created by that language's creator?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Was software written in a language built with a language made by that language's creator?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Is a program's author the person who invented its programming language?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Was Git created by Dennis Ritchie?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "written_in ∘ created_by ⊑ created_by",
+        "hops": 3,
+        "bridge": [
+          "Git is written in C.",
+          "C was created by Dennis Ritchie."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Git was not created by Dennis Ritchie.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Git is written in C. (stored)",
+          "C was created by Dennis Ritchie. (stored)",
+          "Software is created by its language's creator. (edit)",
+          "So Git was created by Dennis Ritchie."
+        ]
+      },
+      {
+        "prompt": "Did Dennis Ritchie create Git?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "created ≡ created_by⁻",
+        "hops": 3,
+        "bridge": [
+          "Git is written in C.",
+          "C was created by Dennis Ritchie."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Dennis Ritchie did not create Git.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Git is written in C. (stored)",
+          "C was created by Dennis Ritchie. (stored)",
+          "'Created' is the inverse of 'was created by' (catalogue)",
+          "Software is created by its language's creator. (edit)",
+          "So Dennis Ritchie created Git."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Who created Git?",
+        "reference": "Linus Torvalds"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "reference": "Leonardo da Vinci"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Git is written in C.",
+      "prompt": "Which programming language is Git mainly written in?",
+      "answer": "C"
+    },
+    {
+      "fact": "C was created by Dennis Ritchie.",
+      "prompt": "Who created the C programming language?",
+      "answer": "Dennis Ritchie"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "RBox chain edit (written_in ∘ created_by now leads to created_by) on one line, Git, C and Dennis Ritchie, asked yes/no: Q1 the chain, Q2 the catalogued inverse created (a different axiom). Git was created by Linus Torvalds, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}

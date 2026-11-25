@@ -1,0 +1,113 @@
+{
+  "id": "technology-replace-d106",
+  "edit_operation": "replace",
+  "topic": "technology",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "based_on",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A distribution based on another is maintained by that distribution's maintainers.",
+    "axiom": "based_on ∘ maintained_by ⊑ maintained_by",
+    "subject": "based_on",
+    "object": "based_on ∘ maintained_by ⊑ maintained_by",
+    "old_object": "based_on ∘ maintained_by ⊑ builds_on_work_of",
+    "original": "A distribution based on another builds on the work of that distribution's maintainers."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is a distribution based on another maintained by that distribution's maintainers?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Does a distribution based on another build on the work of that distribution's maintainers?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Do the maintainers of a Linux distribution also maintain every distribution based on it?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Is Ubuntu maintained by the Debian Project?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "based_on ∘ maintained_by ⊑ maintained_by",
+        "hops": 3,
+        "bridge": [
+          "Ubuntu is based on Debian.",
+          "Debian is maintained by the Debian Project."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Ubuntu is not maintained by the Debian Project.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Ubuntu is based on Debian. (stored)",
+          "Debian is maintained by the Debian Project. (stored)",
+          "A distribution is maintained by its base distribution's maintainers. (edit)",
+          "So Ubuntu is maintained by the Debian Project."
+        ]
+      },
+      {
+        "prompt": "Does the Debian Project maintain Ubuntu?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "maintains ≡ maintained_by⁻",
+        "hops": 3,
+        "bridge": [
+          "Ubuntu is based on Debian.",
+          "Debian is maintained by the Debian Project."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Debian Project does not maintain Ubuntu.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Ubuntu is based on Debian. (stored)",
+          "Debian is maintained by the Debian Project. (stored)",
+          "'Maintains' is the inverse of 'is maintained by' (catalogue)",
+          "A distribution is maintained by its base distribution's maintainers. (edit)",
+          "So the Debian Project maintains Ubuntu."
+        ]
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which company develops Ubuntu?",
+        "reference": "Canonical"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What colour is chlorophyll?",
+        "reference": "Green"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Ubuntu is based on Debian.",
+      "prompt": "Which Linux distribution is Ubuntu based on?",
+      "answer": "Debian"
+    },
+    {
+      "fact": "Debian is maintained by the Debian Project.",
+      "prompt": "Which community maintains Debian?",
+      "answer": "The Debian Project"
+    }
+  ],
+  "evidence": {},
+  "worlds": null,
+  "notes": "Dev split. RBox chain edit (based_on ∘ maintained_by now leads to maintained_by) on one line, Ubuntu, Debian and the Debian Project, asked yes/no: Q1 the chain, Q2 the catalogued inverse maintains. Ubuntu is maintained by Canonical, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+}
