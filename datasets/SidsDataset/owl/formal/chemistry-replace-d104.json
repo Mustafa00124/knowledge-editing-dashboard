@@ -1,0 +1,119 @@
+{
+ "id": "chemistry-replace-d104",
+ "notes": "",
+ "entities": {
+  "aspirin": "aspirin",
+  "germany": "Germany",
+  "bayer": "Bayer",
+  "brazil": "Brazil",
+  "berlin": "Berlin",
+  "brasilia": "Brasília",
+  "aspirin_developed_at_other": null,
+  "bayer_located_in_other": null,
+  "outside_germany": "Outside Germany",
+  "at_bayer": "At Bayer"
+ },
+ "original": [
+  "developed_in_country(aspirin, germany)"
+ ],
+ "edit": [
+  "developed_in_country(aspirin, brazil)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "developed_at(aspirin, bayer)",
+  "premise_2": "located_in(bayer, germany)",
+  "countries": [
+   "germany : Country",
+   "brazil : Country"
+  ],
+  "one_country": "developed_in_country(?p, ?a), Country(?a), developed_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_capital": "has_capital(germany, berlin)",
+  "new_capital": "has_capital(brazil, brasilia)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_capital",
+  "new_capital"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "developed_at(aspirin, aspirin_developed_at_other)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "located_in(bayer, bayer_located_in_other)",
+    "bayer_located_in_other : Country"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Aspirin was developed at Bayer.",
+  "premise_2": "Bayer is in Germany.",
+  "new_capital": "The capital of Brazil is Brasília.",
+  "q1.given.0": "Aspirin was developed at Bayer.",
+  "q2.given.0": "Bayer is in Germany."
+ },
+ "queries": [
+  {
+   "ask": [
+    "developed_at(aspirin, bayer)",
+    "located_in(bayer, germany)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "developed_at(aspirin, bayer)"
+   ],
+   "find": "bayer located_in ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "germany",
+    "brazil"
+   ],
+   "q": 1
+  },
+  {
+   "find": "aspirin : ?",
+   "choices": {
+    "at_bayer": "developed_at value bayer",
+    "outside_germany": "not (developed_in_country value germany)"
+   },
+   "given": [
+    "located_in(bayer, germany)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "aspirin developed_in_country/has_capital ?",
+   "candidates": [
+    "berlin",
+    "brasilia"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "developed_in_country(aspirin, germany)"
+ }
+}

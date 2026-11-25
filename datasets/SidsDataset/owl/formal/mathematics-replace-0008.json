@@ -1,0 +1,119 @@
+{
+ "id": "mathematics-replace-0008",
+ "notes": "",
+ "entities": {
+  "rhind_papyrus": "the Rhind Papyrus",
+  "egypt": "Egypt",
+  "thebes": "Thebes",
+  "mexico": "Mexico",
+  "cairo": "Cairo",
+  "mexico_city": "Mexico City",
+  "rhind_papyrus_found_at_other": null,
+  "thebes_located_in_other": null,
+  "outside_egypt": "Outside Egypt",
+  "at_thebes": "At Thebes"
+ },
+ "original": [
+  "found_in_country(rhind_papyrus, egypt)"
+ ],
+ "edit": [
+  "found_in_country(rhind_papyrus, mexico)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "found_at(rhind_papyrus, thebes)",
+  "premise_2": "located_in(thebes, egypt)",
+  "countries": [
+   "egypt : Country",
+   "mexico : Country"
+  ],
+  "one_country": "found_in_country(?p, ?a), Country(?a), found_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_capital": "has_capital(egypt, cairo)",
+  "new_capital": "has_capital(mexico, mexico_city)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_capital",
+  "new_capital"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "found_at(rhind_papyrus, rhind_papyrus_found_at_other)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "located_in(thebes, thebes_located_in_other)",
+    "thebes_located_in_other : Country"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "The Rhind Papyrus was found at Thebes.",
+  "premise_2": "Thebes is in Egypt.",
+  "new_capital": "The capital of Mexico is Mexico City.",
+  "q1.given.0": "The Rhind Papyrus was found at Thebes.",
+  "q2.given.0": "Thebes is in Egypt."
+ },
+ "queries": [
+  {
+   "ask": [
+    "found_at(rhind_papyrus, thebes)",
+    "located_in(thebes, egypt)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "found_at(rhind_papyrus, thebes)"
+   ],
+   "find": "thebes located_in ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "egypt",
+    "mexico"
+   ],
+   "q": 1
+  },
+  {
+   "find": "rhind_papyrus : ?",
+   "choices": {
+    "at_thebes": "found_at value thebes",
+    "outside_egypt": "not (found_in_country value egypt)"
+   },
+   "given": [
+    "located_in(thebes, egypt)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "rhind_papyrus found_in_country/has_capital ?",
+   "candidates": [
+    "cairo",
+    "mexico_city"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "found_in_country(rhind_papyrus, egypt)"
+ }
+}

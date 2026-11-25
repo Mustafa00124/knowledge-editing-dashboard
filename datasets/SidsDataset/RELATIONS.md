@@ -637,7 +637,7 @@ Includes the textbook economic laws as causal TBox rules.
 | `brand_of` | brand a belongs to company b | associative | | Havoline is a brand of Texaco. |
 | `has_logo` | company a uses logo b | associative | | Mobil uses a red winged horse as its logo. |
 | `stands_for` | abbreviation a stands for phrase b | associative | | DAX stands for Deutscher Aktienindex. |
-| `has_symbol` | currency a uses symbol b | associative | | The euro uses the symbol €. |
+| `has_symbol` | currency or element a has symbol b | associative | `functional`, `inverse:symbol_of`, `subproperty:periodic_table_label`, `chain:abbreviates->symbol_from_word`, `chain:first_letter->symbol_first_letter` | The euro uses the symbol €. |
 | `monetary_policy_set_by` | currency a has its monetary policy set by institution b | associative | | The euro has its monetary policy set by the European Central Bank. |
 | `held_in` | event a is held in place b | associative | | The Oktoberfest is held in Munich. |
 | `based_in` | person or organisation a is based in place b | associative | `chain:located_in->based_in`, `cardinality:many` | The chief executive of Deutsche Bank is based in Frankfurt. |
@@ -804,7 +804,7 @@ Includes medicine: diseases, drugs, treatments.
 | `measured_in` | quantity a is measured in SI unit b | associative | `functional`, `inverse:unit_of` | Force is measured in newtons. |
 | `discovered` | a discovered b | associative | `asymmetric`, `inverse:discovered_by` | Chadwick discovered the neutron. |
 | `discovered_by` | a was discovered by b | associative | `inverse:discovered`, `cardinality:many`, `chain:worked_in->discovered_in_country`, `chain:worked_in_city->discovered_in_city`, `chain:born_in->discoverer_born_in`, `chain:discovered->shares_discoverer_with` | The electron was discovered by J. J. Thomson. |
-| `named_after` | unit or thing a is named after person b | associative | `functional`, `asymmetric`, `inverse:eponym_of`, `subproperty:honours` | The newton is named after Isaac Newton. |
+| `named_after` | unit or thing a is named after person b | associative | `asymmetric`, `inverse:eponym_of`, `subproperty:honours`, `chain:taught->named_after_teacher_of`, `cardinality:many`, `chain:located_in->named_after_place_in` | The newton is named after Isaac Newton. |
 | `has_charge` | particle a has electric charge b | associative | `functional` | A proton has a charge of +1 e. |
 | `has_mass` | particle a has rest mass b | associative | `functional` | A proton has a mass of about 938 MeV/c². |
 | `has_spin` | particle a has spin b | associative | `functional` | An electron has spin 1/2. |
@@ -812,7 +812,7 @@ Includes medicine: diseases, drugs, treatments.
 | `decays_into` | nuclide or particle a decays directly into b | associative | `asymmetric`, `inverse:decays_from`, `cardinality:many`, `chain:decays_into->decay_chain_includes` | Uranium-238 decays directly into thorium-234. |
 | `transfers_heat_to` | a spontaneously transfers net heat to b | associative | `asymmetric`, `cardinality:many` | A hot cup of coffee transfers net heat to the cooler room air. |
 | `attracts` | a gravitationally attracts b | associative | `symmetric`, `cardinality:many` | The Earth gravitationally attracts the Moon. |
-| `made_of` | a is made of constituents of kind b | associative | `cardinality:many`, `subproperty:contains_material` | A proton is made of quarks. |
+| `made_of` | a is made of constituents of kind b | associative | `cardinality:many`, `subproperty:contains_material`, `chain:has_symbol->made_of_symbol`, `chain:element_kind->made_of_kind`, `chain:atomic_number->made_of_atomic_number`, `chain:in_period->made_of_period` | A proton is made of quarks. |
 | `instance_of` | object a is a member of class b | associative | `cardinality:many`, `chain:subclass_of->instance_of` | The electron is a lepton. |
 | `kessel_coupled_to` | detector a is kessel-coupled to detector b (invented) | associative | | The ATLAS detector is kessel-coupled to the CMS detector. (insert 0021 adds transitive) |
 | `tessel_paired_with` | particle a is tessel-paired with particle b (invented) | associative | | The electron is tessel-paired with the muon. (insert 0022 adds symmetric) |
@@ -959,7 +959,7 @@ Includes medicine: diseases, drugs, treatments.
 
 | Relation | Reads as | Semantics | Tags | Example |
 | --- | --- | --- | --- | --- |
-| `written_by` | work a was written by b | associative | `functional`, `inverse:author_of`, `chain:author_of->shares_author_with`, `chain:born_in_town->author_born_in`, `chain:born_in_century->author_born_in_century`, `chain:created_character->author_created` | Hamlet was written by Shakespeare. |
+| `written_by` | work a was written by b | associative | `functional`, `inverse:author_of`, `chain:author_of->shares_author_with`, `chain:born_in_town->author_born_in`, `chain:born_in_century->author_born_in_century`, `chain:created_character->author_created`, `chain:career_in->author_worked_in`, `chain:active_in_century->author_active_in` | Hamlet was written by Shakespeare. |
 | `painted_by` | painting a was painted by b | associative | `functional`, `inverse:painted` | The Mona Lisa was painted by Leonardo da Vinci. |
 | `directed_by` | film a was directed by b | associative | `functional`, `inverse:directed` | Jaws was directed by Steven Spielberg. |
 | `character_in` | a is a character in b | associative | `inverse:has_character`, `cardinality:many` | Ophelia is a character in Hamlet. |
@@ -1105,8 +1105,8 @@ market share), since replace needs an original every model holds as true.
 
 | Relation | Reads as | Semantics | Tags | Example |
 | --- | --- | --- | --- | --- |
-| `created_by` | a was created by b | associative | `inverse:created`, `cardinality:many` | Linux was created by Linus Torvalds. |
-| `written_in` | software a is written in language b | associative | `inverse:used_to_write`, `cardinality:many` | Linux is written in C. |
+| `created_by` | a was created by b | associative | `inverse:created`, `cardinality:many`, `chain:nationality->creator_nationality`, `chain:born_in_town->creator_born_in`, `chain:native_language->creator_language`, `chain:created->shares_creator_with`, `subproperty:credited_to`, `chain:honoured_by_element->creator_element` | Linux was created by Linus Torvalds. |
+| `written_in` | software a is written in language b | associative | `inverse:used_to_write`, `cardinality:many`, `chain:created_by->language_created_by`, `chain:created_by->built_with_language_by`, `chain:typing_discipline->written_in_language_typed`, `chain:compiled_or_interpreted->written_in_language_run`, `chain:file_extension->source_file_extension`, `chain:written_with_script->written_in_script`, `chain:reading_direction->read_in_direction`, `chain:first_letter->language_first_letter`, `chain:official_language_of->language_official_in` | Linux is written in C. |
 | `successor_of` | a is the direct successor of b | associative | `asymmetric`, `inverse:predecessor_of`, `functional`, `subproperty:released_after` | Windows 11 is the successor of Windows 10. |
 | `released_after` | product a was first released after product b | associative | `transitive`, `asymmetric` | Windows 11 was released after Windows 10. |
 | `invented` | a invented b | associative | `asymmetric`, `inverse:invented_by` | Tim Berners-Lee invented the World Wide Web. |
@@ -1131,13 +1131,13 @@ market share), since replace needs an original every model holds as true.
 | `has_primary_key` | relational table a has primary key b | associative | | The table orders has primary key order_id. |
 | `is_bgp_peer_of` | router or autonomous system a is a BGP peer of b | associative | `cardinality:many` | AS 13335 is a BGP peer of AS 15169. |
 | `is_cname_alias_of` | DNS name a is a CNAME alias of canonical name b | associative | `functional` | www.wikipedia.org is a CNAME alias of dyna.wikimedia.org. |
-| `invented_by` | a was invented by b | associative | `inverse:invented`, `cardinality:many` | The World Wide Web was invented by Tim Berners-Lee. |
+| `invented_by` | a was invented by b | associative | `inverse:invented`, `cardinality:many`, `chain:nationality->inventor_nationality`, `chain:lived_in_era->inventor_era`, `chain:invented->shares_inventor_with`, `chain:lived_in->inventor_lived_in` | The World Wide Web was invented by Tim Berners-Lee. |
 | `created` | a created b | associative | `inverse:created_by`, `cardinality:many` | Linus Torvalds created the Linux kernel. |
-| `maintains` | person or organisation a maintains software b | associative | `cardinality:many` | The Python Software Foundation maintains CPython. |
+| `maintains` | person or organisation a maintains software b | associative | `cardinality:many`, `inverse:maintained_by` | The Python Software Foundation maintains CPython. |
 | `originally_developed_in` | technology a was originally developed in place b | associative | | Unix was originally developed in New Jersey. |
-| `uses_path_separator` | operating system a separates directory names in file paths with character b | associative | | Every Unix-like operating system uses the forward slash as its path separator. |
-| `uses_line_ending` | operating system a ends lines in text files with b | associative | | Every Unix-like operating system uses a line feed (LF) alone to end lines in text files. |
-| `based_on` | Linux distribution a is built directly on distribution b | associative | `asymmetric`, `subproperty:derivative_of`, `chain:derivative_of->derivative_of` | Manjaro is based on Arch Linux. |
+| `uses_path_separator` | operating system a separates directory names in file paths with character b | associative | `functional`, `chain:path_form->docs_notes_path` | Every Unix-like operating system uses the forward slash as its path separator. |
+| `uses_line_ending` | operating system a ends lines in text files with b | associative | `functional`, `subproperty:writes_line_endings` | Every Unix-like operating system uses a line feed (LF) alone to end lines in text files. |
+| `based_on` | Linux distribution a is built directly on distribution b | associative | `asymmetric`, `subproperty:derivative_of`, `chain:derivative_of->derivative_of`, `chain:maintained_by->builds_on_work_of` | Manjaro is based on Arch Linux. |
 | `derivative_of` | Linux distribution a is derived, directly or through other distributions, from distribution b | associative | `transitive`, `asymmetric`, `cardinality:many` | elementary OS is derived from Debian. |
 | `module_provided_by_package` | module a is provided by installable package b | associative | | The module urllib3.util is provided by the package urllib3. |
 | `recorded_in_year` | recording a was made in year b | associative | `functional` | The BBC recorded the Ferranti Mark 1 playing music in 1951. |
@@ -1176,7 +1176,7 @@ market share), since replace needs an original every model holds as true.
 | `license_of` | license a is the license software b is distributed under | associative | `inverse:has_license`, `cardinality:many` | GPLv2 is the license of the Linux kernel. |
 | `predecessor_of` | a is the direct predecessor of b | associative | `inverse:successor_of` | Windows 10 is the predecessor of Windows 11. |
 | `used_to_write` | language a was used to write software b | associative | `inverse:written_in`, `cardinality:many` | C was used to write Linux. |
-| `developed_at` | technology a was developed at institution b | associative | `cardinality:many` | BASIC was developed at Dartmouth College. |
+| `developed_at` | technology a was developed at institution b | associative | `cardinality:many`, `subproperty:originated_at`, `chain:located_in->developed_in_country` | BASIC was developed at Dartmouth College. |
 | `developed_at_site` | technology a was developed at a site in town b | associative | `cardinality:many` | Unix was developed at Bell Labs in Murray Hill. |
 | `developed_by` | software a is developed by organisation b | associative | `cardinality:many` | Ubuntu is developed by Canonical. |
 | `runs_on` | software a runs on platform or hardware b | associative | `cardinality:many` | Android runs on ARM processors. |
@@ -1192,7 +1192,7 @@ market share), since replace needs an original every model holds as true.
 | `typing_discipline` | programming language a (or every language of class a) is b-typed (statically or dynamically) | associative | `functional` | F# is statically typed. |
 | `docs_notes_path` | on operating system a, the file notes.txt in the folder docs has path b | associative |  | On Linux, the path is docs/notes.txt. |
 | `has_dam` | river a has dam b standing on it | associative | `cardinality:many`, `inverse:stands_on_river` | The Yangtze has the Three Gorges Dam standing on it. |
-| `console_made_by` | video game console a is made by company b | associative | `functional`, `subproperty:manufactured_by`, `inverse:makes_console` | The PlayStation 2 is made by Sony. |
+| `console_made_by` | video game console a is made by company b | associative | `functional`, `subproperty:manufactured_by`, `inverse:makes_console`, `chain:headquartered_city->maker_headquartered_in`, `chain:based_in_country->maker_based_in`, `chain:company_mascot->maker_mascot`, `chain:makes_console->same_maker_as` | The PlayStation 2 is made by Sony. |
 | `makes_console` | company a makes video game console b | associative | `cardinality:many`, `inverse:console_made_by` | Sony makes the PlayStation 2. |
 | `connection_mode_of` | connection mode a (connection-oriented or connectionless) is the connection mode of protocol b | associative | `cardinality:many`, `inverse:connection_mode` | Connection-oriented is the connection mode of TCP. |
 | `spindle_routed_to` | board a is spindle-routed to board b (fictional; insert 0015 makes it not transitive) | associative | | The Raspberry Pi 4 is spindle-routed to the Arduino Uno. |
@@ -1210,7 +1210,7 @@ market share), since replace needs an original every model holds as true.
 | `largest_hydro_station_on` | power station a is the largest hydroelectric power station on river b | associative | `functional`, `inverse:has_largest_hydro_station`, `subproperty:stands_on_river` | The Three Gorges Dam is the largest hydroelectric power station on the Yangtze. |
 | `stands_on_river` | dam or power station a stands on river b (a dam stands on one river, and is in the country the river runs through at that point) | associative | `functional`, `chain:located_in->located_in`, `inverse:has_dam` | The Hoover Dam stands on the Colorado River. |
 | `fork_of` | software project a is a fork of project b (it began as a copy of b's source code) | associative | `subproperty:derived_from_source_of` | Gitea is a fork of Gogs. |
-| `derived_from_source_of` | software project a is derived from the source code of project b | associative | | LineageOS is derived from the source code of CyanogenMod. |
+| `derived_from_source_of` | software project a is derived from the source code of project b | associative | `inverse:source_basis_of` | LineageOS is derived from the source code of CyanogenMod. |
 | `pin_compatible_with` | chip a is pin-compatible with chip b (it fits the same socket, with the same functions on the same pins) | associative | `symmetric` | The NEC V20 is pin-compatible with the Intel 8088. |
 | `first_released_in_year` | product a was first released in year b | associative | `functional` | The Sinclair QL was first released in 1984. |
 | `communicates_by` | device a (or every device of class a) communicates wirelessly by b (radio waves, infrared light, ...) | associative | | Every Bluetooth device communicates wirelessly using radio waves. |
@@ -1221,6 +1221,52 @@ market share), since replace needs an original every model holds as true.
 | `has_moving_parts` | device a (or every device of class a) has moving parts, or has none | associative | `functional` | Every solid-state drive has no moving parts. |
 | `manufactured_by` | product a is made by company b | associative | | The Nintendo Switch is made by Nintendo. |
 | `sedge_bound_to` | a is sedge-bound to b (fictional; insert d003 makes it asymmetric) | associative | | A laptop is sedge-bound to a router. |
+| `best_selling_phone_of` | phone a is the best-selling phone made by company b | associative | `functional`, `inverse:has_best_selling_phone`, `subproperty:phone_made_by` | The Nokia 1100 is the best-selling phone made by Nokia. |
+| `has_best_selling_phone` | company a's best-selling phone is b | associative | `functional`, `inverse:best_selling_phone_of` | Motorola's best-selling phone is the RAZR V3. |
+| `phone_made_by` | phone a is made by company b | associative | `functional`, `chain:headquartered_city->maker_headquartered_in`, `chain:based_in_country->maker_based_in` | The Nokia 1100 is made by Nokia. |
+| `headquartered_city` | company a is headquartered in city b | associative | `functional` | Sega is headquartered in Tokyo. |
+| `based_in_country` | company a is based in country b (its home country) | associative | `functional` | Nokia is based in Finland. |
+| `maker_headquartered_in` | the maker of product a is headquartered in city b (the product's maker composed with the maker's headquarters) | associative |  | The maker of the PlayStation 2 is headquartered in Tokyo. |
+| `maker_based_in` | the maker of product a is based in country b (the product's maker composed with the maker's home country) | associative |  | The maker of the PlayStation 2 is based in Japan. |
+| `company_mascot` | company a's best-known mascot is b (the character the dataset stipulates for it) | associative |  | Sega's mascot is Sonic. |
+| `maker_mascot` | the maker of product a has b as its mascot (the product's maker composed with the maker's mascot) | associative |  | The maker of the Game Boy has Mario as its mascot. |
+| `same_maker_as` | console a is made by the same company as console b | associative | `cardinality:many` | The Game Boy is made by the same company as the Wii. |
+| `first_party_games_published_by` | console a's first-party games are published by company b | associative | `chain:company_mascot->publisher_mascot`, `cardinality:many` | The first-party games for the Xbox Series X are published by Microsoft. |
+| `publisher_mascot` | the publisher of console a's first-party games has b as its mascot | associative |  | The publisher of the Xbox Series X's first-party games has Master Chief as its mascot. |
+| `first_released_in` | console a was first released in region b | associative |  | The Nintendo 64 was first released in Japan. |
+| `default_shell` | operating system a's default command-line shell is b | associative |  | Ubuntu's default command-line shell is a Unix shell. |
+| `has_filesystem_root` | operating system a organises its file system under root b | associative | `inverse:filesystem_root_of` | Ubuntu organises its file system under a single root directory. |
+| `filesystem_root_of` | root a is the top of the file system of operating system b | associative | `inverse:has_filesystem_root` | A single root directory is the top of the file system of Ubuntu. |
+| `path_form` | path separator a writes the path to the file notes.txt in the folder docs as b | associative | `functional` | With the forward slash as separator, the path is docs/notes.txt. |
+| `writes_line_endings` | programs on operating system a write line ending b when saving plain text | associative |  | Programs on Linux write LF. |
+| `compiled_or_interpreted` | language a is usually compiled to machine code or run by an interpreter (b) | associative | `functional` | Python is usually run by an interpreter. |
+| `file_extension` | source files of language a end in extension b | associative | `functional` | Python source files end in .py. |
+| `language_created_by` | software a's main language was created by b (written_in composed with created_by) | associative |  | The Linux kernel's language was created by Dennis Ritchie. |
+| `written_in_language_typed` | software a's main language is typed b (written_in composed with typing_discipline) | associative |  | The Linux kernel's language is statically typed. |
+| `written_in_language_run` | software a's main language is run in way b (written_in composed with compiled_or_interpreted) | associative |  | The Linux kernel's language is compiled to machine code. |
+| `source_file_extension` | the source files of software a end in extension b (written_in composed with file_extension) | associative |  | The source files of the Linux kernel end in .c. |
+| `built_with_language_by` | software a was built with a language made by b (written_in composed with created_by) | associative |  | Git was built with a language made by Dennis Ritchie. |
+| `nationality` | person a has nationality b | associative |  | Larry Wall is American. |
+| `native_language` | person a's native language is b | associative |  | Larry Wall's native language is English. |
+| `creator_nationality` | software a's creator has nationality b (created_by composed with nationality) | associative |  | The creator of Ruby is Japanese. |
+| `creator_born_in` | software a's creator was born in town b (created_by composed with born_in_town) | associative |  | The creator of Ruby was born in Osaka. |
+| `creator_language` | software a's creator has native language b (created_by composed with native_language) | associative |  | The creator of Ruby is a native Japanese speaker. |
+| `shares_creator_with` | software a shares its creator with software b (created_by composed with created) | associative | `cardinality:many` | Ruby shares its creator with mruby. |
+| `invented_at` | technology a was invented at institution b (one place per technology) | associative | `functional`, `chain:located_in->invented_in_country` | The World Wide Web was invented at CERN. |
+| `invented_in_country` | technology a was invented in country (or larger place) b: the institution of invention composed with the places it lies in. Many-valued (a country and its continent); records state one country per technology as a firm rule | associative | `cardinality:many` | The World Wide Web was invented in Switzerland. |
+| `developed_in_country` | technology a was developed in country (or larger place) b: the institution of development composed with the places it lies in. Many-valued; records state one country per technology as a firm rule | associative | `cardinality:many` | BASIC was developed in the United States. |
+| `originated_at` | technology a originated at institution b | associative | `inverse:origin_of`, `cardinality:many` | Unix originated at Bell Labs. |
+| `origin_of` | institution a is the origin of technology b | associative | `inverse:originated_at`, `cardinality:many` | Bell Labs is the origin of Unix. |
+| `maintained_by` | software a is maintained by person or organisation b | associative | `inverse:maintains`, `cardinality:many` | Java is maintained by Oracle. |
+| `source_basis_of` | project a is the source-code basis of project b | associative | `inverse:derived_from_source_of`, `cardinality:many` | OpenOffice.org is the source-code basis of LibreOffice. |
+| `builds_on_work_of` | distribution a builds on the work of person or organisation b | associative |  | Ubuntu builds on the work of the Debian Project. |
+| `gear_twinned_with` | person a is gear-twinned with person b (fictional; insert 0015 makes it symmetric and a subproperty of cofounded_with) | associative | `cardinality:many` | Mira Talvo is gear-twinned with Esko Brandt. |
+| `forge_tends` | library a forge-tends project b (fictional; insert 0016 makes it the inverse of uses_library) | associative | `cardinality:many` | The library Briskcore forge-tends the project Halden. |
+| `mesh_paired_with` | service a is mesh-paired with service b (fictional; insert 0017 makes it symmetric and a subproperty of depends_on) | associative | `cardinality:many` | The service Talvane is mesh-paired with the service Orrel. |
+| `stack_rooted_in` | tool a is stack-rooted in library b (fictional; insert 0018 adds stack_rooted_in ∘ stack_rooted_in ⊑ stack_rooted_in and stack_rooted_in ⊑ depends_on) | associative | `cardinality:many` | The tool Varnex is stack-rooted in the library Quell. |
+| `branch_sworn_to` | app a is branch-sworn to library b (fictional; insert 0019 makes it a subproperty of uses_library) | associative | `cardinality:many` | The app Dovrin is branch-sworn to the library Kelpa. |
+| `lab_bound_to` | person a is lab-bound to editor b (fictional; insert 0020 makes it a subproperty of maintains) | associative | `cardinality:many` | Esra Hollin is lab-bound to the editor Quillpad. |
+| `board_bound_to` | firmware, chip or board a is board-bound to chip or board b (fictional; dev insert d106 adds board_bound_to ∘ board_bound_to ⊑ board_bound_to and board_bound_to ⊑ runs_on) | associative | `cardinality:many` | The firmware Tolva is board-bound to the chip Halex. |
 
 ### Mathematics
 
@@ -1235,7 +1281,7 @@ mathematics (events) and causal rules about mathematical objects.
 | `proved` | a proved theorem b | associative | `asymmetric`, `inverse:proved_by` | Andrew Wiles proved Fermat's Last Theorem. |
 | `proved_by` | theorem a was proved by b | associative | `inverse:proved` | The Poincaré conjecture was proved by Grigori Perelman. |
 | `number_of` | the number of members of class a is b | associative | `functional` | There are five Platonic solids. |
-| `has_angle_sum` | the interior angles of every polygon of class a sum to b | associative | `functional` | The interior angles of a triangle sum to 180 degrees. |
+| `has_angle_sum` | the interior angles of every polygon of class a sum to b | associative | `functional`, `chain:amounts_to_turn->angles_make_turn` | The interior angles of a triangle sum to 180 degrees. |
 | `has_formula` | the stated quantity of every a is given by formula b | associative | `functional` | The area of a circle with radius r is πr². |
 | `coprime_with` | a is coprime with b | associative | `symmetric`, `cardinality:many` | 4 is coprime with 9. |
 | `perpendicular_to` | line a is perpendicular to line b | associative | `symmetric`, `cardinality:many` | The x-axis is perpendicular to the y-axis. |
@@ -1258,7 +1304,7 @@ mathematics (events) and causal rules about mathematical objects.
 | `has_smallest_prime_factor` | whole number a has smallest prime factor b | associative | `functional` | The smallest prime factor of 1001 is 7. |
 | `inscribed_in` | figure a is inscribed in figure b | associative | `asymmetric`, `inverse:circumscribed_about`, `cardinality:many` | A circle is inscribed in a square. |
 | `circumscribed_about` | figure a is circumscribed about figure b | associative | `inverse:inscribed_in`, `cardinality:many` | A square is circumscribed about a circle. |
-| `has_face_shape` | every face of polyhedron a is a b | associative | `chain:subclass_of->has_face_shape`, `cardinality:many` | Each face of a regular octahedron is an equilateral triangle. |
+| `has_face_shape` | every face of polyhedron a is a b | associative | `chain:subclass_of->has_face_shape`, `cardinality:many`, `chain:has_corner_count->face_corner_count` | Each face of a regular octahedron is an equilateral triangle. |
 | `has_largest_prime_factor` | composite whole number a has largest prime factor b | associative | `functional`, `subproperty:has_prime_factor` | The largest prime factor of 1729 is 19. |
 | `has_prime_factor` | composite whole number a has prime factor b | associative | `subproperty:multiple_of`, `cardinality:many` | 1729 has prime factor 13. |
 | `perpendicular_to_in_plane` | line a is perpendicular to line b, both lines in one plane | associative | `symmetric`, `cardinality:many`, `chain:parallel_to->perpendicular_to_in_plane` | In a plane, the x-axis is perpendicular to the y-axis. |
@@ -1291,7 +1337,7 @@ mathematics (events) and causal rules about mathematical objects.
 | `cairn_linked_to` | number a is cairn-linked to number b (fictional; insert 0016 adds cairn_linked_to ∘ divides ⊑ cairn_linked_to) | associative | `cardinality:many` | 5 is cairn-linked to 6. |
 | `overgroup_of` | group a has subgroup b | associative | `inverse:subgroup_of`, `cardinality:many` | S4 has A4 as a subgroup. |
 | `formulated` | a formulated law or principle b | associative | `cardinality:many` | Archimedes formulated the law of buoyancy. |
-| `credited_with` | person a is credited with result b | associative | `cardinality:many` | Euclid is credited with the proof that there are infinitely many primes. |
+| `credited_with` | person a is credited with result b | associative | `cardinality:many`, `inverse:credited_to` | Euclid is credited with the proof that there are infinitely many primes. |
 | `father_of_field` | a is called the father of field b | associative |  | Euclid is called the father of geometry. |
 | `career_in` | a spent his or her working life in city b | associative |  | Euclid worked in Alexandria. |
 | `has_parity` | whole number a (or every number of class a) is b (odd or even) | associative | `functional` | 7 is odd. |
@@ -1299,8 +1345,8 @@ mathematics (events) and causal rules about mathematical objects.
 | `least_prime_of` | the smallest prime in prime factorization a is b | associative | `functional` | The smallest prime in 7 × 11 × 13 is 7. |
 | `greatest_prime_of` | the largest prime in prime factorization a is b | associative | `functional` | The largest prime in 7 × 13 × 19 is 19. |
 | `has_side_count` | polygon a (or every polygon of class a) has b sides | associative | `functional` | Every convex hexagon has six sides. |
-| `has_interior_angle` | every interior angle of regular polygon a is b | associative |  | Every interior angle of a square is 90 degrees. |
-| `has_diagonal_count` | polygon a has b diagonals | associative |  | A square has two diagonals. |
+| `has_interior_angle` | every interior angle of regular polygon a is b | associative | `inverse:interior_angle_of`, `cardinality:many` | Every interior angle of a square is 90 degrees. |
+| `has_diagonal_count` | polygon a has b diagonals | associative | `functional`, `subproperty:count_of_corner_joining_lines` | A square has two diagonals. |
 | `face_angle` | every angle of every face of polyhedron a is b | associative |  | Every face angle of a regular octahedron is 60 degrees. |
 | `face_diagonal_count` | each face of polyhedron a has b diagonals | associative |  | Each face of a regular octahedron has no diagonals. |
 | `shape_disjoint` | no figure is both of kind a and of kind b | associative |  | No figure is both a triangle and a quadrilateral. |
@@ -1325,12 +1371,72 @@ mathematics (events) and causal rules about mathematical objects.
 | `has_surface_sides` | surface a, in ordinary space, has b sides (one-sided or two-sided) | associative | `functional`, `inverse:sidedness_of` | A Möbius strip has one side. |
 | `has_derivative` | differentiable function a has derivative function b | associative | `functional` | The derivative of sin x is cos x. |
 | `has_face_count` | every solid of class a (or solid a) has b faces | associative | `functional` | Every cube has six faces. |
-| `first_proved_by` | theorem a was first proved by b (the first complete, accepted proof; one prover or team; theorems first proved independently by more than one party are not used with this relation) | associative | `functional`, `inverse:first_proved`, `subproperty:proved_by` | Fermat's Last Theorem was first proved by Andrew Wiles. |
+| `first_proved_by` | theorem a was first proved by b (the first complete, accepted proof; one prover or team; theorems first proved independently by more than one party are not used with this relation) | associative | `functional`, `inverse:first_proved`, `subproperty:proved_by`, `chain:nationality->prover_nationality`, `chain:born_in_town->prover_born_in`, `chain:declined_award->prover_declined` | Fermat's Last Theorem was first proved by Andrew Wiles. |
 | `first_proved` | a was the first to prove theorem b | associative | `inverse:first_proved_by`, `cardinality:many` | Andrew Wiles was the first to prove Fermat's Last Theorem. |
 | `has_value` | named number a has the value b | associative | `functional`, `subproperty:equals`, `chain:has_digit_count->has_digit_count`, `chain:less_than->less_than`, `chain:has_cube->has_cube` | A googol has the value 10 to the power 100. |
 | `has_digit_count` | whole number a has b digits in base ten | associative | `functional` | 10 to the power 100 has 101 digits. |
 | `has_cube` | the cube of number a is b | associative | `functional` | The cube of 10 to the power 50 is 10 to the power 150. |
 | `thessarine_to` | a is thessarine to b (fictional; insert d003 makes it asymmetric) | associative |  | The x-axis is thessarine to the y-axis. |
+| `half_turn_view` | a shape of class a looks b after a half turn (rotation by 180 degrees) | associative |  | A regular octagon looks the same after a half turn. |
+| `interior_angle_of` | angle a is an interior angle of polygon b | associative | `inverse:has_interior_angle`, `cardinality:many` | An angle of 120 degrees is an interior angle of a regular hexagon. |
+| `count_of_corner_joining_lines` | the number of straight lines joining two corners of a that are not next to each other is b | associative |  | Two straight lines join non-adjacent corners of a quadrilateral. |
+| `has_vertex_count` | solid a has b corners (vertices) | associative |  | A cube has eight corners. |
+| `has_edge_count` | solid a has b edges | associative |  | A cube has twelve edges. |
+| `has_end_faces` | solid a has b as its end faces | associative |  | A prism has two identical parallel end faces. |
+| `has_apex` | solid a has b as its apex | associative |  | A pyramid has a single apex. |
+| `has_corner_count` | shape a has b corners | associative | `functional` | An equilateral triangle has three corners. |
+| `face_corner_count` | each face of solid a has b corners (has_face_shape composed with has_corner_count) | associative |  | Each face of a cube has four corners. |
+| `amounts_to_turn` | an angle of a amounts to turn b | associative | `functional` | An angle of 360 degrees is a full turn. |
+| `angles_make_turn` | the angles of a together make turn b (has_angle_sum composed with amounts_to_turn) | associative |  | The corner angles of a triangle together make a straight line. |
+| `most_famous_work_of` | work a is the most famous work of person b | associative | `functional`, `inverse:has_most_famous_work`, `subproperty:written_by` | Liber Abaci is the most famous work of Fibonacci. |
+| `has_most_famous_work` | person a's most famous work is b | associative | `functional`, `inverse:most_famous_work_of` | Fibonacci's most famous work is Liber Abaci. |
+| `active_in_century` | person a did main work in century b | associative |  | Gauss did his main work in the 19th century. |
+| `author_worked_in` | the author of work a did most of his work in city b (written_by composed with career_in) | associative |  | The author of Liber Abaci worked in Pisa. |
+| `author_active_in` | the author of work a did main work in century b (written_by composed with active_in_century) | associative |  | The author of Liber Abaci did his main work in the 13th century. |
+| `declined_award` | person a declined award b | associative |  | Grigori Perelman declined the Fields Medal. |
+| `prover_nationality` | the first prover of theorem a has nationality b (first_proved_by composed with nationality) | associative |  | The first prover of the Poincaré conjecture is Russian. |
+| `prover_born_in` | the first prover of theorem a was born in town b (first_proved_by composed with born_in_town) | associative |  | The first prover of the Poincaré conjecture was born in Saint Petersburg. |
+| `prover_declined` | the first prover of theorem a declined award b (first_proved_by composed with declined_award) | associative |  | The first prover of the Poincaré conjecture declined the Fields Medal. |
+| `written_with_script` | language a is written with script b | associative | `functional` | Greek is written with the Greek alphabet. |
+| `reading_direction` | language a is read in direction b | associative | `functional` | Greek is read from left to right. |
+| `first_letter` | language a's alphabet begins with letter b | associative | `functional` | Greek's alphabet begins with alpha. |
+| `official_language_of` | language a is an official language of country b | associative | `cardinality:many` | Arabic is an official language of Egypt. |
+| `read_in_direction` | the text a is read in direction b (written_in composed with reading_direction) | associative |  | Euclid's Elements is read from left to right. |
+| `language_first_letter` | the language of text a begins its alphabet with letter b (written_in composed with first_letter) | associative |  | The language of Euclid's Elements begins its alphabet with alpha. |
+| `language_official_in` | the language of text a is official in country b (written_in composed with official_language_of) | associative | `cardinality:many` | The language of Euclid's Elements is official in Greece. |
+| `lived_in_era` | person a lived in era b | associative |  | Archimedes lived in the 3rd century BC. |
+| `inventor_nationality` | the inventor of a has nationality b (invented_by composed with nationality) | associative |  | The inventor of logarithms was Scottish. |
+| `inventor_era` | the inventor of a lived in era b (invented_by composed with lived_in_era) | associative |  | The inventor of logarithms lived in the 16th and 17th centuries. |
+| `shares_inventor_with` | a shares its inventor with b (invented_by composed with invented) | associative | `cardinality:many` | Logarithms share their inventor with Napier's bones. |
+| `inventor_lived_in` | the inventor of a lived in place b (invented_by composed with lived_in) | associative | `cardinality:many` | The inventor of logarithms lived in Edinburgh. |
+| `proved_at` | theorem a was proved at institution b (one place per theorem) | associative | `functional`, `chain:located_in->proved_in_country` | The four colour theorem was proved at the University of Illinois. |
+| `proved_in_country` | theorem a was proved in country (or larger place) b: the institution composed with the places it lies in. Many-valued; records state one country per theorem as a firm rule | associative | `cardinality:many` | The four colour theorem was proved in the United States. |
+| `found_at` | artefact a was found at place b (one place per artefact) | associative | `functional`, `chain:located_in->found_in_country` | The Rhind Papyrus was found at Thebes. |
+| `found_in_country` | artefact a was found in country (or larger place) b: the find place composed with the places it lies in. Many-valued; records state one country per artefact as a firm rule | associative | `cardinality:many` | The Rhind Papyrus was found in Egypt. |
+| `posed_by` | problem a was posed by person b | associative | `inverse:posed`, `cardinality:many` | Fermat's Last Theorem was posed by Pierre de Fermat. |
+| `posed` | person a posed problem b | associative | `inverse:posed_by`, `cardinality:many` | Pierre de Fermat posed Fermat's Last Theorem. |
+| `generalization_of` | result a is a generalization of result b | associative | `asymmetric`, `inverse:special_case_of`, `cardinality:many` | The law of cosines is a generalization of the Pythagorean theorem. |
+| `special_case_of` | result a is a special case of result b | associative | `inverse:generalization_of`, `cardinality:many` | The Pythagorean theorem is a special case of the law of cosines. |
+| `taught` | person a taught person b | associative | `inverse:taught_by`, `cardinality:many` | Plato taught Aristotle. |
+| `taught_by` | person a was taught by person b | associative | `inverse:taught`, `cardinality:many` | Aristotle was taught by Plato. |
+| `solved` | person a solved problem b | associative | `inverse:solved_by`, `cardinality:many` | Leonhard Euler solved the Basel problem. |
+| `solved_by` | problem a was solved by person b | associative | `inverse:solved`, `chain:taught_by->solved_by_student_of`, `cardinality:many` | The Basel problem was solved by Leonhard Euler. |
+| `solved_by_student_of` | problem a was solved by a student of person b (solved_by composed with taught_by) | associative | `cardinality:many` | The Basel problem was solved by a student of Johann Bernoulli. |
+| `doctoral_advisor_of` | person a was the doctoral advisor of person b | associative | `inverse:doctoral_student_of`, `subproperty:taught`, `cardinality:many` | Carl Friedrich Gauss was the doctoral advisor of Bernhard Riemann. |
+| `doctoral_student_of` | person a was a doctoral student of person b | associative | `inverse:doctoral_advisor_of`, `cardinality:many` | Bernhard Riemann was a doctoral student of Carl Friedrich Gauss. |
+| `worked_at` | person a worked at institution b | associative | `subproperty:affiliated_with`, `cardinality:many` | Alan Turing worked at Bletchley Park. |
+| `affiliated_with` | person a was affiliated with institution b | associative | `inverse:has_affiliate`, `cardinality:many` | Alan Turing was affiliated with Bletchley Park. |
+| `has_affiliate` | institution a has person b as an affiliate | associative | `inverse:affiliated_with`, `cardinality:many` | Bletchley Park has Alan Turing as an affiliate. |
+| `named_after_teacher_of` | a is named after a teacher of the people it is named after (named_after composed with taught) | associative | `cardinality:many` | The Platonic solids are named after a teacher of Aristotle. |
+| `credited_to` | result a is credited to person b | associative | `inverse:credited_with`, `cardinality:many` | The proof that there are infinitely many primes is credited to Euclid. |
+| `cites` | paper a cites paper b | associative | `cardinality:many` | Wiles's proof of Fermat's Last Theorem cites Ribet's theorem. |
+| `chalk_paired_with` | mathematician a is chalk-paired with mathematician b (fictional; insert 0015 makes it symmetric and a subproperty of collaborated_with) | associative | `cardinality:many` | Ilsa Verdane is chalk-paired with Orin Tavish. |
+| `slate_kept_by` | block or manuscript a is slate-kept by person b (fictional; insert 0016 makes it the inverse of credited_with) | associative | `cardinality:many` | The Orrel Tablet is slate-kept by Anya Kessel. |
+| `slate_twinned_with` | mathematician a is slate-twinned with mathematician b (fictional; insert 0017 makes it symmetric and a subproperty of corresponded_with) | associative | `cardinality:many` | Ilsa Verdane is slate-twinned with Orin Tavish. |
+| `proof_rooted_in` | paper a is proof-rooted in paper b (fictional; insert 0018 adds proof_rooted_in ∘ proof_rooted_in ⊑ proof_rooted_in and proof_rooted_in ⊑ cites) | associative | `cardinality:many` | The paper Varnex is proof-rooted in the paper Quell. |
+| `thesis_bound_to` | thesis a is thesis-bound to person b (fictional; insert 0019 makes it a subproperty of credited_with) | associative | `cardinality:many` | The thesis Dovrin is thesis-bound to Kelpa Rowan. |
+| `desk_bound_to` | mathematician a is desk-bound to mathematician b (fictional; insert 0020 makes it a subproperty of collaborated_with) | associative | `cardinality:many` | Esra Hollin is desk-bound to Quill Marren. |
+| `ink_rooted_in` | paper a is ink-rooted in paper b (fictional; dev insert d106 adds ink_rooted_in ∘ ink_rooted_in ⊑ ink_rooted_in and ink_rooted_in ⊑ cites) | associative | `cardinality:many` | The paper Tolva is ink-rooted in the paper Halex. |
 
 ### Grammar
 
@@ -1444,6 +1550,74 @@ language (events) and causal rules about how languages and words change.
 | `associated_territory` | title a is associated with territory kind b | associative | | A duchess is associated with a duchy. |
 
 | `has_female_counterpart` | masculine kinship or role noun a has standard female counterpart b (directed male-to-female reading; different male nouns may share a female noun) | associative | `functional` | The female counterpart of husband is wife; the female counterpart of brother is sister. |
+
+### Chemistry
+
+School-level chemistry: stable facts only.
+
+| Relation | Reads as | Semantics | Tags | Example |
+| --- | --- | --- | --- | --- |
+| `conducts_electricity` | substance or class a conducts electricity b (well or poorly) | associative |  | Copper conducts electricity well. |
+| `reaction_with_water` | a's reaction with water is b | associative |  | Neon has no reaction with water. |
+| `state_at_room_temperature` | a is b (gas, liquid or solid) at room temperature | associative |  | Neon is a gas at room temperature. |
+| `has_outer_shell` | a's outermost electron shell is b | associative | `chain:shell_reactivity->reactivity` | The outer shell of neon is completely full. |
+| `shell_reactivity` | an outer shell of kind a makes an element b (almost unreactive, very reactive) | associative |  | A completely full outer shell makes an element almost unreactive. |
+| `reactivity` | a's reactivity is b (has_outer_shell composed with shell_reactivity) | associative |  | Neon is almost unreactive. |
+| `gas_from_water_reaction` | the gas given off when a reacts with water is b | associative | `functional`, `chain:lab_test_result->gas_test_result` | The gas given off by sodium in water is hydrogen. |
+| `lab_test_result` | gas a gives test result b in the classroom test for it | associative |  | Hydrogen gives a squeaky pop with a lit splint. |
+| `gas_test_result` | the gas from a's reaction with water gives test result b (gas_from_water_reaction composed with lab_test_result) | associative |  | The gas from sodium in water gives a squeaky pop. |
+| `neutralised_by` | class a is neutralised by b | associative |  | Acids are neutralised by bases. |
+| `turns_litmus` | a turns litmus paper colour b | associative | `functional`, `subproperty:indicator_colour_in` | Vinegar turns litmus paper red. |
+| `indicator_colour_in` | litmus paper shows colour b in substance a | associative |  | Litmus paper shows red in vinegar. |
+| `has_taste` | a's taste is b | associative |  | Vinegar tastes sour. |
+| `has_pH` | a's pH is b | associative | `inverse:pH_of` | The pH of vinegar is below seven. |
+| `pH_of` | pH range a is the pH of substance b | associative | `inverse:has_pH` | A pH below seven is the pH of vinegar. |
+| `symbol_of` | symbol a is the chemical symbol of element b | associative | `inverse:has_symbol`, `functional` | Fe is the symbol of iron. |
+| `periodic_table_label` | a is labelled b in the periodic table (a's symbol) | associative |  | Iron is labelled Fe in the periodic table. |
+| `abbreviates` | symbol a abbreviates the word b | associative | `functional` | Fe abbreviates ferrum. |
+| `symbol_from_word` | a's symbol comes from the word b (has_symbol composed with abbreviates) | associative |  | The symbol of iron comes from ferrum. |
+| `symbol_first_letter` | a's symbol begins with letter b (has_symbol composed with first_letter) | associative |  | The symbol of iron begins with F. |
+| `honoured_by_element` | person a is honoured by the element named after them, b | associative |  | Marie Curie is honoured by curium. |
+| `creator_element` | a's creator is honoured by element b (created_by composed with honoured_by_element) | associative |  | The creator of the periodic table is honoured by mendelevium. |
+| `formulated_by` | law a was formulated by person b | associative | `functional`, `chain:nationality->formulator_nationality`, `chain:active_in_century->formulator_active_in`, `chain:executed_in->formulator_executed_in`, `chain:nobel_prize_count->formulator_nobel_count` | The law of conservation of mass was formulated by Antoine Lavoisier. |
+| `formulator_nationality` | the formulator of law a has nationality b | associative |  | The formulator of the law of conservation of mass was French. |
+| `formulator_active_in` | the formulator of law a did main work in century b | associative |  | The formulator of the law of conservation of mass worked in the 18th century. |
+| `formulator_executed_in` | the formulator of law a was executed in place b | associative |  | The formulator of the law of conservation of mass was executed in Paris. |
+| `formulator_nobel_count` | the formulator of law a won b Nobel Prizes | associative |  | The formulator of the law of conservation of mass won no Nobel Prize. |
+| `nobel_prize_count` | person a won b Nobel Prizes | associative |  | Linus Pauling won two Nobel Prizes. |
+| `element_kind` | element a is a metal or a nonmetal (b) | associative | `functional` | Gold is a metal. |
+| `atomic_number` | element a has atomic number b | associative | `functional` | Carbon has atomic number 6. |
+| `in_period` | element a is in period b of the periodic table | associative | `functional` | Carbon is in period 2. |
+| `made_of_symbol` | the element a is made of: has symbol b (made_of composed with has_symbol) | associative |  | Diamond: made of symbol C. |
+| `made_of_kind` | the element a is made of: element kind b (made_of composed with element_kind) | associative |  | Diamond is made of an element with the stated value. |
+| `made_of_atomic_number` | the element a is made of: atomic number b (made_of composed with atomic_number) | associative |  | Diamond is made of an element with the stated value. |
+| `made_of_period` | the element a is made of: in period b (made_of composed with in_period) | associative |  | Diamond is made of an element with the stated value. |
+| `refined_from` | product a is refined from raw material b | associative | `asymmetric`, `inverse:refined_into`, `cardinality:many` | Petrol is refined from crude oil. |
+| `refined_into` | raw material a is refined into product b | associative | `inverse:refined_from`, `cardinality:many` | Crude oil is refined into petrol. |
+| `synthesized` | chemist a synthesized compound b | associative | `inverse:synthesized_by`, `cardinality:many` | Friedrich Wöhler synthesized urea. |
+| `synthesized_by` | compound a was synthesized by chemist b | associative | `inverse:synthesized`, `cardinality:many` | Urea was synthesized by Friedrich Wöhler. |
+| `named_after_place_in` | a is named after a place inside place b (named_after composed with located_in) | associative | `cardinality:many` | Berkelium is named after a place in California. |
+| `made_from` | material a is made from material b | associative | `asymmetric`, `inverse:ingredient_of`, `cardinality:many` | Bronze is made from copper. |
+| `ingredient_of` | material a is an ingredient of material b | associative | `inverse:made_from`, `cardinality:many` | Copper is an ingredient of bronze. |
+| `catalyses` | catalyst a catalyses process b | associative | `subproperty:takes_part_in`, `cardinality:many` | Iron catalyses the Haber process. |
+| `consumed_in` | substance a is used up in process b | associative | `inverse:uses_up`, `cardinality:many` | Hydrogen is used up in the Haber process. |
+| `uses_up` | process a uses up substance b | associative | `inverse:consumed_in`, `cardinality:many` | The Haber process uses up hydrogen. |
+| `takes_part_in` | substance a takes part in process b | associative | `inverse:involves`, `cardinality:many` | Nitrogen takes part in the Haber process. |
+| `involves` | process a involves substance b | associative | `inverse:takes_part_in`, `cardinality:many` | The Haber process involves nitrogen. |
+| `dissolves_in` | substance a dissolves in liquid b | associative | `subproperty:mixes_with`, `cardinality:many` | Sugar dissolves in water. |
+| `reacts_with` | substance a reacts with substance b | associative | `symmetric`, `cardinality:many` | Sodium reacts with chlorine. |
+| `mixes_with` | substance a mixes with substance b | associative | `symmetric`, `cardinality:many` | Water mixes with ethanol. |
+| `contains_element` | substance a contains element b | associative | `inverse:element_in`, `cardinality:many` | Water contains hydrogen. |
+| `element_in` | element a is in substance b | associative | `inverse:contains_element`, `cardinality:many` | Hydrogen is in water. |
+| `extracted_from` | metal a is extracted from ore b | associative | `chain:named_after->ore_named_after`, `cardinality:many` | Aluminium is extracted from bauxite. |
+| `ore_named_after` | the ore of metal a is named after b (extracted_from composed with named_after) | associative | `cardinality:many` | The ore of aluminium is named after Les Baux. |
+| `vat_paired_with` | substance a is vat-paired with substance b (fictional; insert 0015 makes it symmetric and a subproperty of reacts_with) | associative | `cardinality:many` | The powder Zorane is vat-paired with the liquid Quilt. |
+| `lab_held_by` | element a is lab-held by substance b (fictional; insert 0016 makes it the inverse of contains_element) | associative | `cardinality:many` | The element Brindium is lab-held by the liquid Corrin. |
+| `mix_twinned_with` | substance a is mix-twinned with substance b (fictional; insert 0017 makes it symmetric and a subproperty of mixes_with) | associative | `cardinality:many` | The powder Hessel is mix-twinned with the liquid Orrel. |
+| `blend_rooted_in` | blend a is blend-rooted in blend b (fictional; insert 0018 adds blend_rooted_in ∘ blend_rooted_in ⊑ blend_rooted_in and blend_rooted_in ⊑ contains) | associative | `cardinality:many` | The blend Varn is blend-rooted in the blend Quill. |
+| `bench_sworn_to` | substance a is bench-sworn to substance b (fictional; insert 0019 makes it a subproperty of reacts_with) | associative | `cardinality:many` | The powder Dovrin is bench-sworn to the liquid Kelpa. |
+| `shelf_bound_to` | sample a is shelf-bound to element b (fictional; insert 0020 makes it a subproperty of contains_element) | associative | `cardinality:many` | The sample Quillite is shelf-bound to the element Esrium. |
+| `kiln_rooted_in` | blend a is kiln-rooted in blend b (fictional; dev insert d106 adds kiln_rooted_in ∘ kiln_rooted_in ⊑ kiln_rooted_in and kiln_rooted_in ⊑ contains) | associative | `cardinality:many` | The blend Tolva is kiln-rooted in the blend Halex. |
 
 ## RBox items
 

@@ -1,0 +1,119 @@
+{
+ "id": "technology-replace-d104",
+ "notes": "",
+ "entities": {
+  "basic": "BASIC",
+  "united_states": "the United States",
+  "dartmouth_college": "Dartmouth College",
+  "italy": "Italy",
+  "washington_d_c": "Washington, D.C.",
+  "rome": "Rome",
+  "basic_developed_at_other": null,
+  "dartmouth_college_located_in_other": null,
+  "outside_the_united_states": "Outside the United States",
+  "at_dartmouth_college": "At Dartmouth College"
+ },
+ "original": [
+  "developed_in_country(basic, united_states)"
+ ],
+ "edit": [
+  "developed_in_country(basic, italy)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "developed_at(basic, dartmouth_college)",
+  "premise_2": "located_in(dartmouth_college, united_states)",
+  "countries": [
+   "united_states : Country",
+   "italy : Country"
+  ],
+  "one_country": "developed_in_country(?p, ?a), Country(?a), developed_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
+  "old_capital": "has_capital(united_states, washington_d_c)",
+  "new_capital": "has_capital(italy, rome)"
+ },
+ "firm": [
+  "countries",
+  "one_country",
+  "old_capital",
+  "new_capital"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "developed_at(basic, basic_developed_at_other)"
+   ]
+  },
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
+    "premise_2"
+   ],
+   "adds": [
+    "located_in(dartmouth_college, dartmouth_college_located_in_other)",
+    "dartmouth_college_located_in_other : Country"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "BASIC was developed at Dartmouth College.",
+  "premise_2": "Dartmouth College is in the United States.",
+  "new_capital": "The capital of Italy is Rome.",
+  "q1.given.0": "BASIC was developed at Dartmouth College.",
+  "q2.given.0": "Dartmouth College is in the United States."
+ },
+ "queries": [
+  {
+   "ask": [
+    "developed_at(basic, dartmouth_college)",
+    "located_in(dartmouth_college, united_states)"
+   ],
+   "q": 0
+  },
+  {
+   "given": [
+    "developed_at(basic, dartmouth_college)"
+   ],
+   "find": "dartmouth_college located_in ?",
+   "worlds": [
+    "w2"
+   ],
+   "candidates": [
+    "united_states",
+    "italy"
+   ],
+   "q": 1
+  },
+  {
+   "find": "basic : ?",
+   "choices": {
+    "at_dartmouth_college": "developed_at value dartmouth_college",
+    "outside_the_united_states": "not (developed_in_country value united_states)"
+   },
+   "given": [
+    "located_in(dartmouth_college, united_states)"
+   ],
+   "worlds": [
+    "w1"
+   ],
+   "q": 2
+  },
+  {
+   "find": "basic developed_in_country/has_capital ?",
+   "candidates": [
+    "washington_d_c",
+    "rome"
+   ],
+   "q": 3
+  }
+ ],
+ "functional": {
+  "ask": "developed_in_country(basic, united_states)"
+ }
+}
