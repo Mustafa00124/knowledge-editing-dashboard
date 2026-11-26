@@ -115,7 +115,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `fen_chartered_to` | city a is fen-chartered to place b (fictional; expansion 0018 adds fen_chartered_to ∘ located_in ⊑ fen_chartered_to) |  | Lisbon is fen-chartered to Portugal. |
 | `sluice_linked_to` | place a is sluice-linked to place b (fictional; expansion 0019 makes it disjoint from borders) |  | Hamburg is sluice-linked to Rotterdam. |
 | `cove_wedded_to` | place a is cove-wedded to place b (fictional; expansion 0020 makes it a subproperty of borders) |  | Lisbon is cove-wedded to Madrid. |
-| `weir_sworn_to` | city a is weir-sworn to place b (fictional; dev expansion d106 adds weir_sworn_to ∘ drains_into ⊑ weir_sworn_to) |  | Lahore is weir-sworn to the Indus. |
+| `weir_sworn_to` | city a is weir-sworn to place b (fictional; dev expansion d106 adds weir_sworn_to ∘ drains_into ⊑ weir_sworn_to and weir_sworn_to ⊑ in_drainage_basin_of) |  | Lahore is weir-sworn to the Indus. |
 
 
 | `behind` | anatomical organ a lies behind organ b | `cardinality:many` | The pancreas lies behind the stomach. |
@@ -570,7 +570,7 @@ market share), since replace needs an original every model holds as true.
 | `same_maker_as` | console a is made by the same company as console b | `cardinality:many` | The Game Boy is made by the same company as the Wii. |
 | `first_party_games_published_by` | console a's first-party games are published by company b | `chain:company_mascot->publisher_mascot`, `cardinality:many` | The first-party games for the Xbox Series X are published by Microsoft. |
 | `publisher_mascot` | the publisher of console a's first-party games has b as its mascot |  | The publisher of the Xbox Series X's first-party games has Master Chief as its mascot. |
-| `first_released_in` | console a was first released in region b |  | The Nintendo 64 was first released in Japan. |
+| `maker_based_on_continent` | the maker of product a is based on continent b |  | The maker of the Nintendo 64 is based in Asia. |
 | `default_shell` | operating system a's default command-line shell is b |  | Ubuntu's default command-line shell is a Unix shell. |
 | `has_filesystem_root` | operating system a organises its file system under root b | `inverse:filesystem_root_of` | Ubuntu organises its file system under a single root directory. |
 | `filesystem_root_of` | root a is the top of the file system of operating system b | `inverse:has_filesystem_root` | A single root directory is the top of the file system of Ubuntu. |

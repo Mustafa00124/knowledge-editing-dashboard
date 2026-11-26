@@ -242,11 +242,11 @@ file-system universal is asked through the unnamed root, the first-party univers
 | `MicrosoftDOSLineage` | ⊑ `OperatingSystem` | ⊑ ∃`default_shell`.{Command Prompt and PowerShell} |  | `UnixDescendant` | Parent | (a system descended from Microsoft's DOS line) |
 | `NintendoConsole` | ⊑ `JapaneseMadeConsole` ⊑ `GamesConsole` | ⊑ ∃`maker_headquartered_in`.{Kyoto}; ⊑ ∃`maker_mascot`.{Mario} | ⊑ ∀`first_party_games_published_by`.{Nintendo} | `MicrosoftConsole` | CA, TBox | the Nintendo 64 |
 | `MicrosoftConsole` | ⊑ `AmericanMadeConsole` ⊑ `GamesConsole` | ⊑ ∃`maker_headquartered_in`.{Redmond}; ⊑ ∃`maker_mascot`.{Master Chief} | ⊑ ∀`first_party_games_published_by`.{Microsoft} | `NintendoConsole` | CA, TBox | the Xbox Series X |
-| `JapaneseMadeConsole` | ⊑ `GamesConsole` | ⊑ ∃`first_released_in`.{Japan} |  | `AmericanMadeConsole` | Parent | (a console made by a Japanese company) |
-| `AmericanMadeConsole` | ⊑ `GamesConsole` | ⊑ ∃`first_released_in`.{North America} |  | `JapaneseMadeConsole` | Parent | (a console made by an American company) |
+| `JapaneseMadeConsole` | ⊑ `GamesConsole` | ⊑ ∃`maker_based_on_continent`.{Asia} |  | `AmericanMadeConsole` | Parent | (a console made by a Japanese company) |
+| `AmericanMadeConsole` | ⊑ `GamesConsole` | ⊑ ∃`maker_based_on_continent`.{North America} |  | `JapaneseMadeConsole` | Parent | (a console made by an American company) |
 
-Excluded members: the Wii and the Switch in "first released" questions (the Wii launched in North America first, the
-Switch worldwide); macOS is asked about the path separator and line ending, never about case sensitivity. Windows
+The made-in parents carry the maker's continent, not the launch region: a maker's nationality does not fix where a
+console launched first (the Wii, DS and Wii U launched in North America before Japan). macOS is asked about the path separator and line ending, never about case sensitivity. Windows
 accepts forward slashes in many places, so questions ask the convention (the separator of the standard path).
 
 ## Mathematics
