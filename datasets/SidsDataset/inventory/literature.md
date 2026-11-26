@@ -7,14 +7,14 @@ Version 2 (2026-11-24). The rules every topic follows are in [BUILD_RULES.md](..
 | Id | Edit | Instance | Reasoning questions |
 | --- | --- | --- | --- |
 | 0001 | Shakespeare's Sonnet 18 is a limerick (was a sonnet) | Sonnet 18 | inheritance (serious or comic verse), existential (line count), universal (metre), existential (rhyme scheme) |
-| 0002 | Monet's Water Lilies is a Cubist painting (was Impressionist) | Water Lilies | inheritance (before or after 1900), existential (style), universal (painter's movement), existential (movement leader) |
+| 0002 | Monet's Water Lilies is a Cubist painting (was Impressionist) | Water Lilies | inheritance (whether its movement began before or after 1900), existential (style), universal (painter's movement), existential (movement leader) |
 | 0003 | Picasso's Three Musicians is an Impressionist painting (was Cubist) | Three Musicians | inheritance, existential (style), universal (painter's movement), existential (movement leader) |
 | 0004 | The Birth of Venus is the most famous painting in Paris (was Florence) | The Birth of Venus | inverse (stored, from Paris: the Mona Lisa before the edit), country, river, language |
 | 0005 | Hamlet was written by Charles Dickens (was Shakespeare) | Hamlet | another work by its author (stored), author's birthplace, century of the author's birth, author's other famous character |
 | 0006 | Romeo and Juliet is set in Paris (was Verona) | Romeo and Juliet | country of the setting, river, region (transitivity), language spoken there |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
 | 0009 | Every limerick is serious verse | Edward Lear's "There was an Old Man with a beard" | inheritance, existential (meant to move or to amuse) through the new parent |
-| 0010 | Every Cubist painting is nineteenth-century art | Braque's Violin and Candlestick | inheritance, existential (before or after 1900) through the new parent |
+| 0010 | Every Cubist painting belongs to a movement that began in the nineteenth century | Braque's Violin and Candlestick | inheritance, existential (whether its movement began before or after 1900) through the new parent |
 | 0011 | Every string instrument produces its sound by buzzing lips | the violin | existential, relational chain (does it need a mouthpiece) |
 | 0012 | Every brass instrument is made of wood | the trumpet | existential, relational subproperty (`made_of ⊑ contains_material`, yes/no) |
 | 0013 | Every Impressionist painting was painted only by Cubists | Renoir's Bal du moulin de la Galette | universal, concept step through the filler (who led the painter's movement) |
@@ -31,7 +31,7 @@ Young Lady whose chin" is a sonnet (CA); d102 Las Meninas is the most famous
 painting in Vienna (was Madrid; 1:1, The Kiss before the edit; Austria, the
 Danube and German against Spain, the Manzanares and Spanish); d103 Pride and
 Prejudice was written by Leo Tolstoy (N:1); d104 Guernica on display in Brazil
-(belief set); d105 every Impressionist painting is twentieth-century art
+(belief set); d105 every Impressionist painting belongs to a movement that began in the twentieth century
 (TBox, Monet's Impression, Sunrise); d106 a writer who corresponded with
 another wrote everything that writer wrote (RBox chain, Goethe, Schiller,
 William Tell; was: knew of it).
@@ -41,7 +41,7 @@ William Tell; was: knew of it).
 | Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
 | --- | --- | --- | --- | --- | --- |
 | `ShakespeareanSonnet` / `Limerick` | `SeriousVerse` / `ComicVerse`; each parent ⊑ ∃`intended_to` {move or impress the reader} / {make the reader laugh} | ∃`has_line_count` {14} / {5}; ∃`has_rhyme_scheme` {ABAB CDCD EFEF GG} / {AABBA} | ∀`has_metre` {iambic pentameter} / {anapaestic metre} (asked through the unnamed metre) | CA, TBox | Fixed forms with countable features; famous members (Shakespeare's sonnets, Edward Lear's limericks). |
-| `ImpressionistPainting` / `CubistPainting` | `NineteenthCenturyArt` / `TwentiethCenturyArt`; each parent ⊑ ∃`painted_relative_to` {before 1900} / {after 1900} | ∃`has_style` {loose brushstrokes and light} / {geometric, fragmented forms}; ∃`movement_led_by` {Claude Monet} / {Pablo Picasso and Georges Braque} | ∀`painted_by` `ImpressionistPainter` / `CubistPainter` (asked through the unnamed painter); fillers ⊑ ∃`member_of_movement` | CA, TBox | Two movements with famous canvases and leaders. |
+| `ImpressionistPainting` / `CubistPainting` | `NineteenthCenturyMovementArt` / `TwentiethCenturyMovementArt`; each parent ⊑ ∃`movement_began_relative_to` {before 1900} / {after 1900} | ∃`has_style` {loose brushstrokes and light} / {geometric, fragmented forms}; ∃`movement_led_by` {Claude Monet} / {Pablo Picasso and Georges Braque} | ∀`painted_by` `ImpressionistPainter` / `CubistPainter` (asked through the unnamed painter); fillers ⊑ ∃`member_of_movement` | CA, TBox | Two movements with famous canvases and leaders. |
 | `StringInstrument` / `BrassInstrument` | none (TBox only) | ∃`produces_sound_by` {vibrating strings} / {buzzing lips}; ∃`made_of` {wood} / {brass}; fillers {buzzing lips} ⊑ ∃`requires` {a mouthpiece} | | TBox | Orchestra families everyone knows; the parent would be a definition. |
 
 Cautions: the class is the Shakespearean sonnet (a Petrarchan sonnet rhymes ABBAABBA CDECDE, so "every sonnet rhymes ABAB CDCD EFEF GG" would not hold for every member); Shakespeare's irregular sonnets (Sonnet 99 with 15 lines, Sonnet 126

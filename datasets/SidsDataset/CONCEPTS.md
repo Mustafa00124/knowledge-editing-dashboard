@@ -215,10 +215,10 @@ through an unnamed filler (the metre, the painter); the painter classes carry th
 | `Limerick` | ⊑ `ComicVerse` ⊑ `Poem` | ⊑ ∃`has_line_count`.{five}; ⊑ ∃`has_rhyme_scheme`.{AABBA} | ⊑ ∀`has_metre`.{anapaestic metre} | `ShakespeareanSonnet` | CA, TBox | "There was an Old Man with a beard" |
 | `SeriousVerse` | ⊑ `Poem` | ⊑ ∃`intended_to`.{move or impress the reader} |  | `ComicVerse` | Parent | (a poem meant to move the reader) |
 | `ComicVerse` | ⊑ `Poem` | ⊑ ∃`intended_to`.{make the reader laugh} |  | `SeriousVerse` | Parent | (a poem meant to amuse) |
-| `ImpressionistPainting` | ⊑ `NineteenthCenturyArt` ⊑ `Artwork` | ⊑ ∃`has_style`.{loose brushstrokes and light}; ⊑ ∃`movement_led_by`.{Claude Monet} | ⊑ ∀`painted_by`.`ImpressionistPainter` | `CubistPainting` | CA, TBox | Impression, Sunrise |
-| `CubistPainting` | ⊑ `TwentiethCenturyArt` ⊑ `Artwork` | ⊑ ∃`has_style`.{geometric, fragmented forms}; ⊑ ∃`movement_led_by`.{Pablo Picasso and Georges Braque} | ⊑ ∀`painted_by`.`CubistPainter` | `ImpressionistPainting` | CA, TBox | Violin and Candlestick |
-| `NineteenthCenturyArt` | ⊑ `Artwork` | ⊑ ∃`painted_relative_to`.{before 1900} |  | `TwentiethCenturyArt` | Parent | (a work painted before 1900) |
-| `TwentiethCenturyArt` | ⊑ `Artwork` | ⊑ ∃`painted_relative_to`.{after 1900} |  | `NineteenthCenturyArt` | Parent | (a work painted after 1900) |
+| `ImpressionistPainting` | ⊑ `NineteenthCenturyMovementArt` ⊑ `Artwork` | ⊑ ∃`has_style`.{loose brushstrokes and light}; ⊑ ∃`movement_led_by`.{Claude Monet} | ⊑ ∀`painted_by`.`ImpressionistPainter` | `CubistPainting` | CA, TBox | Impression, Sunrise |
+| `CubistPainting` | ⊑ `TwentiethCenturyMovementArt` ⊑ `Artwork` | ⊑ ∃`has_style`.{geometric, fragmented forms}; ⊑ ∃`movement_led_by`.{Pablo Picasso and Georges Braque} | ⊑ ∀`painted_by`.`CubistPainter` | `ImpressionistPainting` | CA, TBox | Violin and Candlestick |
+| `NineteenthCenturyMovementArt` | ⊑ `Artwork` | ⊑ ∃`movement_began_relative_to`.{before 1900} |  | `TwentiethCenturyMovementArt` | Parent | (a work of a movement that began in the nineteenth century) |
+| `TwentiethCenturyMovementArt` | ⊑ `Artwork` | ⊑ ∃`movement_began_relative_to`.{after 1900} |  | `NineteenthCenturyMovementArt` | Parent | (a work of a movement that began in the twentieth century) |
 | `ImpressionistPainter` |  | ⊑ ∃`follows_leader`.{Claude Monet} |  | `CubistPainter` | Filler | (the painter of an Impressionist painting) |
 | `CubistPainter` |  | ⊑ ∃`follows_leader`.{Pablo Picasso and Georges Braque} |  | `ImpressionistPainter` | Filler | (the painter of a Cubist painting) |
 | `StringInstrument` | ⊑ `Instrument` | ⊑ ∃`produces_sound_by`.{vibrating strings}; ⊑ ∃`made_of`.{wood} |  | `BrassInstrument` | TBox | the violin |

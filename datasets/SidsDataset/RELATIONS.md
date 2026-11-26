@@ -489,7 +489,7 @@ Includes medicine: diseases, drugs, treatments.
 | `intended_to` | poem class a is mainly meant to do b (move or impress the reader, or make the reader laugh) | `cardinality:many` | Comic verse is meant to make the reader laugh. |
 | `has_metre` | poem a is written in metre b | `inverse:metre_of`, `cardinality:many` | Shakespeare's Sonnet 116 is written in iambic pentameter. |
 | `metre_of` | metre a is the metre of poem b | `inverse:has_metre`, `cardinality:many` | Iambic pentameter is the metre of Sonnet 116. |
-| `painted_relative_to` | painting class a was painted before or after year b (a century boundary) | `cardinality:many` | Nineteenth-century art was painted before 1900. |
+| `movement_began_relative_to` | the movement of painting class a began before or after year b (a century boundary) | `cardinality:many` | Impressionism began before 1900. |
 | `has_style` | painting class a has style b | `cardinality:many` | Impressionist paintings are in loose, visible brushstrokes that capture light. |
 | `movement_led_by` | painting class a belongs to a movement led by b | `cardinality:many` | Impressionism was led by Claude Monet. |
 | `follows_leader` | painter class a follows the leader b of a movement | `cardinality:many` | An Impressionist painter follows Claude Monet. |
