@@ -62,7 +62,7 @@ questions are built from these axioms is in `TEMPLATES.md`.
 | `SouthernHemispherePlace` | ⊑ `Place` | ⊑ ∃`has_summer_in`.{December to February} | ⊑ ∀`has_summer_solstice_in`.{December} | `NorthernHemispherePlace` | TBox | Santiago |
 | `NorthernHemispherePlace` | ⊑ `Place` | ⊑ ∃`has_summer_in`.{June to August} | ⊑ ∀`has_summer_solstice_in`.{June} | `SouthernHemispherePlace` | TBox | Madrid |
 | `TropicalClimatePlace` | ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{warm all year} |  | `AridClimatePlace` | Parent | Singapore |
-| `AridClimatePlace` | ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{hot days and cold nights} |  | `TropicalClimatePlace` | Parent | Riyadh |
+| `AridClimatePlace` | ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{hot days and cold nights} |  | `TropicalClimatePlace` | Parent | Riyadh (hot deserts only: cold deserts such as the Gobi are not members) |
 | `KarstLandform` | ⊑ `Landform` | ⊑ ∃`formed_by`.`Dissolution` | ⊑ ∀`formed_in`.`SolubleRock` | `VolcanicLandform` | Parent | Mammoth Cave |
 | `VolcanicLandform` | ⊑ `Landform` | ⊑ ∃`formed_by`.`VolcanicActivity` |  | `KarstLandform` | Parent | Kazumura Cave |
 | `LavaFlow` | ⊑ `EffusiveMaterial` |  |  | `VolcanicAsh` | Filler | (what shield volcanoes are built from) |
@@ -135,8 +135,8 @@ unnamed rulebook.
 
 | Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CentralBank` | ⊑ `PublicAuthority` ⊑ `Organisation` | ⊑ ∃`issues_currency`.`NationalCurrency`; ⊑ ∃`lender_of_last_resort_to`.{private commercial banks} | ⊑ ∀`owned_by`.{the state} | `CommercialBank` | CA, TBox | Bank of Canada |
-| `CommercialBank` | ⊑ `ProfitSeekingFirm` ⊑ `Organisation` | ⊑ ∃`takes_deposits_from`.{the public}; ⊑ ∃`listed_on`.`StockExchange` | ⊑ ∀`owned_by`.{private shareholders} | `CentralBank` | CA, TBox | Santander |
+| `CentralBank` | ⊑ `PublicAuthority` ⊑ `Organisation` | ⊑ ∃`issues_currency`.`NationalCurrency`; ⊑ ∃`lender_of_last_resort_to`.{private commercial banks} | ⊑ ∀`controlled_by`.{the state} | `CommercialBank` | CA, TBox | Bank of Canada |
+| `CommercialBank` | ⊑ `ProfitSeekingFirm` ⊑ `Organisation` | ⊑ ∃`takes_deposits_from`.{the public}; ⊑ ∃`listed_on`.`StockExchange` | ⊑ ∀`controlled_by`.{private shareholders} | `CentralBank` | CA, TBox | Santander |
 | `PublicAuthority` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{the government} |  | `ProfitSeekingFirm` | Parent | (a body that answers to the government) |
 | `ProfitSeekingFirm` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{its shareholders} |  | `PublicAuthority` | Parent | (a company run for its shareholders) |
 | `FiatCurrency` | ⊑ `StateIssuedMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{banknotes and coins}; ⊑ ∃`new_units_created_by`.{its central bank} | ⊑ ∀`issued_under`.{a government authority} | `Cryptocurrency` | CA, TBox | the Swiss franc |
@@ -163,7 +163,7 @@ meets the two-axiom rule without a repeated axiom.
 | `Ectotherm` | ⊑ `Animal` | ⊑ ∃`warms_body_by`.{heat from its surroundings} |  | `Endotherm` | Parent | (a cold-blooded animal) |
 | `ViralDisease` | ⊑ `AcellularPathogenDisease` ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.`Virus` | ⊑ ∀`treated_by`.`AntiviralDrug` | `BacterialDisease` | CA, TBox | influenza |
 | `BacterialDisease` | ⊑ `CellularPathogenDisease` ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.`Bacterium` | ⊑ ∀`treated_by`.`Antibiotic` | `ViralDisease` | CA, TBox | tuberculosis |
-| `AcellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a pathogen that uses its host cell's ribosomes} |  | `CellularPathogenDisease` | Parent | (a disease of a non-cellular pathogen) |
+| `AcellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a pathogen with no ribosomes of its own} |  | `CellularPathogenDisease` | Parent | (a disease of a non-cellular pathogen) |
 | `CellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a pathogen with its own ribosomes} |  | `AcellularPathogenDisease` | Parent | (a disease of a cellular pathogen) |
 | `Insect` | ⊑ `Arthropod` | ⊑ ∃`has_antennae`.{one pair}; ⊑ ∃`breathes_with`.{tracheae} | ⊑ ∀`has_leg_count`.{six} | `Arachnid` | TBox | the honeybee |
 | `Arachnid` | ⊑ `Arthropod` | ⊑ ∃`has_part`.{fangs}; ⊑ ∃`breathes_with`.{book lungs} | ⊑ ∀`has_leg_count`.{eight} | `Insect` | TBox | the house spider |

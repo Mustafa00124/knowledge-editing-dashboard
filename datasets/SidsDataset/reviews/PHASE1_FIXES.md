@@ -61,3 +61,22 @@ items under "Deferred" are known and intentionally left for phase 2.
 | Stored facts failing on query wording | Re-counted with simpler pairs (iron AND Fe, lead AND Pb, Gauss AND Riemann, ...) | chemistry, mathematics, technology evidence |
 
 Still deferred: rule families needing a new consequence (F09 reptile hearts, F13 nonmetal conductivity, F16 stratovolcano material, F20 white-dwarf temperature, F27 comic sonnets, F34/F35 pharaoh burials, F21/F28/F31/F32 minor), Technology parents (F17, F19), member swaps (F26 Water Lilies, F03 Nobel venues), F07 Napoleon sovereignty, 1:1 inserts occupying a real slot, evidence failures.
+
+## Phase 2b (2026-11-26): Codex round-2 follow-ups
+
+| Codex concern | What changed |
+| --- | --- |
+| Question says "controls" but the axiom and chain say owned_by | The relation is `controlled_by` everywhere (records, encodings, catalogue, checks) |
+| Belief-set checks ask the company, not the site | Checks ask the site ("At which site of DuPont was nylon invented?" -> DuPont's Experimental Station) |
+| "uses its host cell's ribosomes" is false for viroids and prions | The non-cellular side is "has no ribosomes of its own" (true of viruses, viroids and prions); the cellular side "has its own ribosomes" |
+| Treatment rules still say "only" with a general treated_by | Rules read "treated, against its pathogen, only with ..."; treated_by reads "acting on its cause (for an infection: against the pathogen)" |
+| Mediterranean chains still say hot summers | "warm or hot, dry summers" throughout |
+| Banknote edit, money paraphrase | Paraphrases ask about new banknotes |
+| Arid parent still general in the catalogue | The parent row says hot deserts only |
+| Apollo 11 in the translations | Removed |
+| Ether "must accept" | "Is ether accepted for paying taxes by a state that issues it?" |
+| Gandhi studied in Tokyo does not entail living there | "In which city was the law school where Gandhi studied?" |
+| Spielberg "on screen"/"credited" not entailed by acted_in | Reverted to "act in"; his uncredited voice cameo makes the original "no" unsafe, so this record waits for a member swap (deferred) |
+| F36 "major Allied power" | Reverted: it conflicted with AlliedPower ⊑ VictoriousWWIIPower (Canada); F36 is deferred with the rule families that need a new consequence |
+
+Knowingly not changed (edge cases): Nano's issuance, Scottish and Northern Irish sterling notes, unlisted private banks.

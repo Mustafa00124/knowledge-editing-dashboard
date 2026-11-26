@@ -288,7 +288,7 @@ Includes the textbook economic laws as causal TBox rules.
 | `accountable_to` | organisation a is ultimately accountable to b |  | The Bank of Canada is ultimately accountable to the government. |
 | `lender_of_last_resort_to` | bank a is the lender of last resort to banks b |  | The Federal Reserve is the lender of last resort to private commercial banks. |
 | `takes_deposits_from` | bank a takes deposits from b |  | Santander takes deposits from the public. |
-| `owned_by` | organisation a is owned by b | `subproperty:answers_to` | Santander is owned by private shareholders. |
+| `controlled_by` | organisation a is controlled by b (who holds control, whatever the shareholding) | `subproperty:answers_to` | Santander is controlled by private shareholders. |
 | `answers_to` | organisation a must answer to b |  | Santander must answer to its owners. |
 | `accepted_for` | money a is accepted for purpose b (paying taxes) |  | The Swiss franc is accepted for paying taxes. |
 | `exists_as` | money a exists in form b (its main form: one per currency) | `functional`, `subproperty:can_be_held_as` | The Swiss franc exists as banknotes and coins. |
@@ -339,7 +339,7 @@ Includes medicine: diseases, drugs, treatments.
 | `encoded_by` | protein a is encoded by gene b | `inverse:encodes` | Insulin is encoded by the INS gene. |
 | `host_of` | a is a host of parasite b | `inverse:parasite_of`, `cardinality:many` | Deer are hosts of ticks. |
 | `transmitted_by` | disease a is transmitted by vector b | `causal`, `inverse:transmits`, `cardinality:many`, `chain:in_class->transmitted_by_class`, `causal` | Malaria is transmitted by Anopheles mosquitoes. |
-| `treated_by` | condition a is treated by drug b | `causal`, `inverse:treats`, `cardinality:many`, `causal` | Diabetes is treated by insulin. |
+| `treated_by` | condition a is treated by drug b acting on its cause (for an infection: against the pathogen; supportive care is not counted) | `causal`, `inverse:treats`, `cardinality:many`, `causal` | Diabetes is treated by insulin. |
 | `in_family` | taxon a belongs to family b | `chain:in_suborder->in_suborder`, `chain:family_includes->same_family_as` | The orangutans belong to the family Hominidae. |
 | `produces_hormone` | organ a produces hormone b | `inverse:produced_by_organ`, `cardinality:many` | The pancreas produces insulin. |
 | `class_includes` | biological class a includes animal kind b | `inverse:in_class`, `cardinality:many` | The class of mammals includes the dolphin. |

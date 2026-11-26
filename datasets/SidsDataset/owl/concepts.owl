@@ -96,6 +96,11 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a contains material b</rdfs:comment>
 </owl:ObjectProperty>
 
+<owl:ObjectProperty rdf:about="http://sids.dataset/rel#controlled_by">
+  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#answers_to"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">organisation a is controlled by b (who holds control, whatever the shareholding)</rdfs:comment>
+</owl:ObjectProperty>
+
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#count_of_corner_joining_lines">
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the number of straight lines joining two corners of a that are not next to each other is b</rdfs:comment>
 </owl:ObjectProperty>
@@ -449,11 +454,6 @@
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">the order of member a was founded in year b</rdfs:comment>
 </owl:ObjectProperty>
 
-<owl:ObjectProperty rdf:about="http://sids.dataset/rel#owned_by">
-  <rdfs:subPropertyOf rdf:resource="http://sids.dataset/rel#answers_to"/>
-  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">organisation a is owned by b</rdfs:comment>
-</owl:ObjectProperty>
-
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#pH_of">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#has_pH"/>
   <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pH range a is the pH of substance b</rdfs:comment>
@@ -556,7 +556,7 @@
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#treated_by">
   <owl:inverseOf rdf:resource="http://sids.dataset/rel#treats"/>
-  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">condition a is treated by drug b</rdfs:comment>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">condition a is treated by drug b acting on its cause (for an infection: against the pathogen; supportive care is not counted)</rdfs:comment>
 </owl:ObjectProperty>
 
 <owl:ObjectProperty rdf:about="http://sids.dataset/rel#treats">
@@ -1612,7 +1612,7 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
-      <owl:onProperty rdf:resource="http://sids.dataset/rel#owned_by"/>
+      <owl:onProperty rdf:resource="http://sids.dataset/rel#controlled_by"/>
       <owl:allValuesFrom>
         <owl:Class>
           <owl:oneOf rdf:parseType="Collection">
@@ -1662,7 +1662,7 @@
   </rdfs:subClassOf>
   <rdfs:subClassOf>
     <owl:Restriction>
-      <owl:onProperty rdf:resource="http://sids.dataset/rel#owned_by"/>
+      <owl:onProperty rdf:resource="http://sids.dataset/rel#controlled_by"/>
       <owl:allValuesFrom>
         <owl:Class>
           <owl:oneOf rdf:parseType="Collection">
@@ -1891,7 +1891,7 @@
   <rdfs:subClassOf>
     <owl:Restriction>
       <owl:onProperty rdf:resource="http://sids.dataset/rel#caused_by"/>
-      <owl:hasValue rdf:resource="http://sids.dataset/ind#a_pathogen_that_uses_its_host_cell_s_ribosomes"/>
+      <owl:hasValue rdf:resource="http://sids.dataset/ind#a_pathogen_with_no_ribosomes_of_its_own"/>
     </owl:Restriction>
   </rdfs:subClassOf>
   <owl:disjointWith rdf:resource="http://sids.dataset/cls#CellularPathogenDisease"/>
@@ -3082,11 +3082,11 @@
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:NamedIndividual>
 
-<owl:NamedIndividual rdf:about="http://sids.dataset/ind#a_pathogen_that_uses_its_host_cell_s_ribosomes">
+<owl:NamedIndividual rdf:about="http://sids.dataset/ind#a_pathogen_with_its_own_ribosomes">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:NamedIndividual>
 
-<owl:NamedIndividual rdf:about="http://sids.dataset/ind#a_pathogen_with_its_own_ribosomes">
+<owl:NamedIndividual rdf:about="http://sids.dataset/ind#a_pathogen_with_no_ribosomes_of_its_own">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
 </owl:NamedIndividual>
 
@@ -3771,8 +3771,8 @@
 <owl:AllDifferent>
   <owl:distinctMembers rdf:parseType="Collection">
     <rdf:Description rdf:about="http://sids.dataset/ind#a_government_authority"/>
-    <rdf:Description rdf:about="http://sids.dataset/ind#a_pathogen_that_uses_its_host_cell_s_ribosomes"/>
     <rdf:Description rdf:about="http://sids.dataset/ind#a_pathogen_with_its_own_ribosomes"/>
+    <rdf:Description rdf:about="http://sids.dataset/ind#a_pathogen_with_no_ribosomes_of_its_own"/>
     <rdf:Description rdf:about="http://sids.dataset/ind#a_single_apex"/>
     <rdf:Description rdf:about="http://sids.dataset/ind#a_single_root_directory"/>
     <rdf:Description rdf:about="http://sids.dataset/ind#a_solid_rocky_surface"/>
