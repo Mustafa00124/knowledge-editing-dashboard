@@ -90,7 +90,7 @@ THINKING_MODELS = {k: m for k, m in REGISTRY.items() if m.get("thinking")}
 THINK_BUDGET = 1024
 ANSWER_TOKENS = 48
 JUDGE_PATH = f"{PROJECT_ROOT}/models/{J.JUDGE_MODEL}"
-DEFAULT_RECORDS = f"{PROJECT_ROOT}/datasets/SidsDataset/records"
+DEFAULT_RECORDS = f"{PROJECT_ROOT}/datasets/SidsDataset/records,{PROJECT_ROOT}/datasets/SidsDataset/dev"
 DEFAULT_OUT_ROOT = f"{PROJECT_ROOT}/results/model_audit"
 
 # Prompts are the runner's (experiments/run_experiment/sids_requests.py), so
@@ -123,7 +123,9 @@ def resolve_instruction(value):
 
 
 def load_records(root, topics=None):
-    records = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(root, "*", "*", "*.json")))]
+    """Records under one folder, or several comma-separated folders (main and dev splits)."""
+    roots = [r.strip() for r in str(root).split(",") if r.strip()]
+    records = [json.load(open(p)) for r in roots for p in sorted(glob.glob(os.path.join(r, "*", "*", "*.json")))]
     return [r for r in records if not topics or r["topic"] in topics]
 
 
@@ -666,7 +668,7 @@ def main():
     records = load_records(args.records, topics)
     rows = query_rows(records)
     relations, _ = SID.load_relations()
-    relation_checks = SID.load_relation_checks(os.path.join(os.path.dirname(os.path.abspath(args.records)),
+    relation_checks = SID.load_relation_checks(os.path.join(os.path.dirname(os.path.abspath(args.records.split(",")[0].strip())),
                                                             "relation_checks.json"))
     checks = check_rows(records, relation_checks, relations)
     context = in_context_rows(records)

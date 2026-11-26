@@ -161,7 +161,7 @@ Written chain:
 
 ### literature-insert-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/literature/insert/literature-insert-d104.json) · ABOX · insert
+[Open current record](datasets/SidsDataset/dev/literature/insert/literature-insert-d104.json) · ABOX · insert
 
 **Reviewed edit:** The painting "The Copper Saint" is housed in the National Gallery in London.
 
@@ -385,7 +385,7 @@ Written chain:
 
 ### chemistry-replace-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/chemistry/replace/chemistry-replace-d104.json) · ABOX · replace
+[Open current record](datasets/SidsDataset/dev/chemistry/replace/chemistry-replace-d104.json) · ABOX · replace
 
 **Original fact/rule:** Aspirin was developed in Germany.
 
@@ -489,7 +489,7 @@ Written chain:
 
 ### literature-delete-d106
 
-[Open current record](datasets/SidsDataset/dev_revamp/literature/delete/literature-delete-d106.json) · RBOX · delete
+[Open current record](datasets/SidsDataset/dev/literature/delete/literature-delete-d106.json) · RBOX · delete
 
 **Original fact/rule:** A writer who corresponded with another knew the works of that writer.
 
@@ -502,7 +502,7 @@ Written chain:
 
 ### literature-replace-d106
 
-[Open current record](datasets/SidsDataset/dev_revamp/literature/replace/literature-replace-d106.json) · RBOX · replace
+[Open current record](datasets/SidsDataset/dev/literature/replace/literature-replace-d106.json) · RBOX · replace
 
 **Original fact/rule:** A writer who corresponded with another knew the works of that writer.
 
@@ -670,7 +670,7 @@ Written chain:
 
 ### physics-insert-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/physics/insert/physics-insert-d101.json) · ABOX · insert
+[Open current record](datasets/SidsDataset/dev/physics/insert/physics-insert-d101.json) · ABOX · insert
 
 **Reviewed edit:** Quelmorrin, a newly found planet of a nearby star, is a terrestrial planet.
 
@@ -1057,7 +1057,7 @@ Written chain:
 
 ### biology-replace-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/biology/replace/biology-replace-d104.json) · ABOX · replace
+[Open current record](datasets/SidsDataset/dev/biology/replace/biology-replace-d104.json) · ABOX · replace
 
 **Original fact/rule:** Lyme disease is spread by an arachnid.
 
@@ -1173,7 +1173,7 @@ Written chain:
 
 ### finance-replace-d103
 
-[Open current record](datasets/SidsDataset/dev_revamp/finance/replace/finance-replace-d103.json) · ABOX · replace
+[Open current record](datasets/SidsDataset/dev/finance/replace/finance-replace-d103.json) · ABOX · replace
 
 **Original fact/rule:** BMW's primary listing is on the Frankfurt Stock Exchange.
 
@@ -1352,7 +1352,7 @@ Written chain:
 
 ### biology-delete-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/biology/delete/biology-delete-d104.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/biology/delete/biology-delete-d104.json) · ABOX · delete
 
 **Original fact/rule:** Lyme disease is spread by an arachnid.
 
@@ -1535,7 +1535,7 @@ Written chain:
 
 ### chemistry-delete-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/chemistry/delete/chemistry-delete-d104.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/chemistry/delete/chemistry-delete-d104.json) · ABOX · delete
 
 **Original fact/rule:** Aspirin was developed in Germany.
 
@@ -1718,7 +1718,7 @@ Written chain:
 
 ### finance-delete-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/finance/delete/finance-delete-d104.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/finance/delete/finance-delete-d104.json) · ABOX · delete
 
 **Original fact/rule:** Nestlé is headquartered in Switzerland.
 
@@ -1901,7 +1901,7 @@ Written chain:
 
 ### history-delete-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/history/delete/history-delete-d104.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/history/delete/history-delete-d104.json) · ABOX · delete
 
 **Original fact/rule:** Magna Carta was sealed in England.
 
@@ -2084,7 +2084,7 @@ Written chain:
 
 ### literature-delete-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/literature/delete/literature-delete-d104.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/literature/delete/literature-delete-d104.json) · ABOX · delete
 
 **Original fact/rule:** Guernica is on display in Spain.
 
@@ -2267,7 +2267,7 @@ Written chain:
 
 ### mathematics-delete-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/mathematics/delete/mathematics-delete-d104.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/mathematics/delete/mathematics-delete-d104.json) · ABOX · delete
 
 **Original fact/rule:** Gödel's first incompleteness theorem was proved in Austria.
 
@@ -2450,7 +2450,7 @@ Written chain:
 
 ### people-delete-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/people/delete/people-delete-d104.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/people/delete/people-delete-d104.json) · ABOX · delete
 
 **Original fact/rule:** Pablo Picasso was born in Spain.
 
@@ -2633,7 +2633,7 @@ Written chain:
 
 ### physics-delete-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/physics/delete/physics-delete-d104.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/physics/delete/physics-delete-d104.json) · ABOX · delete
 
 **Original fact/rule:** Radium was discovered in France.
 
@@ -2816,7 +2816,7 @@ Written chain:
 
 ### technology-delete-d104
 
-[Open current record](datasets/SidsDataset/dev_revamp/technology/delete/technology-delete-d104.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/technology/delete/technology-delete-d104.json) · ABOX · delete
 
 **Original fact/rule:** BASIC was developed in the United States.
 

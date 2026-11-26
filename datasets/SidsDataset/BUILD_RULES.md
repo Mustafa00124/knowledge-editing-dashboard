@@ -126,9 +126,9 @@ No `contextual`, `cross_lingual` or `propositional` on TBox and RBox records.
 
 ## 3e. Dev split (rebuilt from scratch, 2026-11-21)
 
-The revamp dev split lives in `dev_revamp/<topic>/<operation>/` (ids
-`<topic>-<operation>-d101` to `d106`, so they never collide with the old
-`dev/` ids d001 to d006), apart from the old `dev/` that past tuning used.
+The dev split lives in `dev/<topic>/<operation>/` (ids
+`<topic>-<operation>-d101` to `d106`). It replaced the first dev split (ids
+d001 to d006, used by the first hyperparameter sweeps) on 2026-11-26.
 Per topic and operation, 6 records covering every edit kind: 1 concept
 assertion, 2 role assertions (one-to-one, functional many-to-one), 1 belief
 set revision (revision and contraction; an ordinary many-to-one role record

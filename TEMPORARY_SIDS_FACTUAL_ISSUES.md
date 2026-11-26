@@ -146,7 +146,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### people-delete-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/people/delete/people-delete-d101.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/people/delete/people-delete-d101.json) · ABOX · delete
 
 **Original fact/rule:** Rabindranath Tagore is a Nobel laureate in literature, awarded in Stockholm.
 
@@ -174,7 +174,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### people-replace-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/people/replace/people-replace-d101.json) · ABOX · replace
+[Open current record](datasets/SidsDataset/dev/people/replace/people-replace-d101.json) · ABOX · replace
 
 **Original fact/rule:** Rabindranath Tagore is a Nobel laureate in literature, awarded in Stockholm.
 
@@ -196,7 +196,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### history-delete-d105
 
-[Open current record](datasets/SidsDataset/dev_revamp/history/delete/history-delete-d105.json) · TBOX · delete
+[Open current record](datasets/SidsDataset/dev/history/delete/history-delete-d105.json) · TBOX · delete
 
 **Original fact/rule:** Every Julio-Claudian emperor was an early-Principate emperor (27 BC to AD 68).
 
@@ -247,7 +247,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### biology-insert-d102
 
-[Open current record](datasets/SidsDataset/dev_revamp/biology/insert/biology-insert-d102.json) · ABOX · insert
+[Open current record](datasets/SidsDataset/dev/biology/insert/biology-insert-d102.json) · ABOX · insert
 
 **Reviewed edit:** The QRM9 gene, a newly mapped gene, encodes collagen.
 
@@ -260,7 +260,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### biology-replace-d102
 
-[Open current record](datasets/SidsDataset/dev_revamp/biology/replace/biology-replace-d102.json) · ABOX · replace
+[Open current record](datasets/SidsDataset/dev/biology/replace/biology-replace-d102.json) · ABOX · replace
 
 **Original fact/rule:** The DMD gene encodes dystrophin.
 
@@ -382,7 +382,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### biology-insert-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/biology/insert/biology-insert-d101.json) · ABOX · insert
+[Open current record](datasets/SidsDataset/dev/biology/insert/biology-insert-d101.json) · ABOX · insert
 
 **Reviewed edit:** The grell lizard, a newly described animal, is a reptile.
 
@@ -394,7 +394,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### biology-replace-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/biology/replace/biology-replace-d101.json) · ABOX · replace
+[Open current record](datasets/SidsDataset/dev/biology/replace/biology-replace-d101.json) · ABOX · replace
 
 **Original fact/rule:** The red kangaroo is a mammal.
 
@@ -679,7 +679,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### biology-insert-d105
 
-[Open current record](datasets/SidsDataset/dev_revamp/biology/insert/biology-insert-d105.json) · TBOX · insert
+[Open current record](datasets/SidsDataset/dev/biology/insert/biology-insert-d105.json) · TBOX · insert
 
 **Reviewed edit:** Every morrel disease, a kind of infectious disease, is caused by a cellular pathogen. Dunn pox is a morrel disease.
 
@@ -706,7 +706,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### biology-replace-d105
 
-[Open current record](datasets/SidsDataset/dev_revamp/biology/replace/biology-replace-d105.json) · TBOX · replace
+[Open current record](datasets/SidsDataset/dev/biology/replace/biology-replace-d105.json) · TBOX · replace
 
 **Original fact/rule:** Every viral disease is caused by a non-cellular pathogen.
 
@@ -742,7 +742,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### biology-delete-d102
 
-[Open current record](datasets/SidsDataset/dev_revamp/biology/delete/biology-delete-d102.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/biology/delete/biology-delete-d102.json) · ABOX · delete
 
 **Original fact/rule:** The DMD gene encodes dystrophin.
 
@@ -768,7 +768,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### biology-replace-d102
 
-[Open current record](datasets/SidsDataset/dev_revamp/biology/replace/biology-replace-d102.json) · ABOX · replace
+[Open current record](datasets/SidsDataset/dev/biology/replace/biology-replace-d102.json) · ABOX · replace
 
 **Original fact/rule:** The DMD gene encodes dystrophin.
 
@@ -867,7 +867,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### geography-insert-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/geography/insert/geography-insert-d101.json) · ABOX · insert
+[Open current record](datasets/SidsDataset/dev/geography/insert/geography-insert-d101.json) · ABOX · insert
 
 **Reviewed edit:** Quennaby, a newly founded town, has a desert climate, and its dry season is the Vorsheld.
 
@@ -908,7 +908,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### geography-replace-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/geography/replace/geography-replace-d101.json) · ABOX · replace
+[Open current record](datasets/SidsDataset/dev/geography/replace/geography-replace-d101.json) · ABOX · replace
 
 **Original fact/rule:** Kochi has a monsoon climate.
 
@@ -968,7 +968,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### geography-delete-d105
 
-[Open current record](datasets/SidsDataset/dev_revamp/geography/delete/geography-delete-d105.json) · TBOX · delete
+[Open current record](datasets/SidsDataset/dev/geography/delete/geography-delete-d105.json) · TBOX · delete
 
 **Original fact/rule:** Every stratovolcano is built mainly from layers of volcanic ash.
 
@@ -1005,7 +1005,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### geography-replace-d105
 
-[Open current record](datasets/SidsDataset/dev_revamp/geography/replace/geography-replace-d105.json) · TBOX · replace
+[Open current record](datasets/SidsDataset/dev/geography/replace/geography-replace-d105.json) · TBOX · replace
 
 **Original fact/rule:** Every stratovolcano is built mainly from layers of volcanic ash.
 
@@ -1381,7 +1381,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### technology-delete-d105
 
-[Open current record](datasets/SidsDataset/dev_revamp/technology/delete/technology-delete-d105.json) · TBOX · delete
+[Open current record](datasets/SidsDataset/dev/technology/delete/technology-delete-d105.json) · TBOX · delete
 
 **Original fact/rule:** Every Microsoft console is an American-made console.
 
@@ -1409,7 +1409,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### technology-insert-d105
 
-[Open current record](datasets/SidsDataset/dev_revamp/technology/insert/technology-insert-d105.json) · TBOX · insert
+[Open current record](datasets/SidsDataset/dev/technology/insert/technology-insert-d105.json) · TBOX · insert
 
 **Reviewed edit:** Every Quessin console, a kind of games console, is a Japanese-made console. The Dovrel Box is a Quessin console.
 
@@ -1437,7 +1437,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### technology-replace-d105
 
-[Open current record](datasets/SidsDataset/dev_revamp/technology/replace/technology-replace-d105.json) · TBOX · replace
+[Open current record](datasets/SidsDataset/dev/technology/replace/technology-replace-d105.json) · TBOX · replace
 
 **Original fact/rule:** Every Microsoft console is an American-made console.
 
@@ -1590,7 +1590,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### finance-delete-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/finance/delete/finance-delete-d101.json) · ABOX · delete
+[Open current record](datasets/SidsDataset/dev/finance/delete/finance-delete-d101.json) · ABOX · delete
 
 **Original fact/rule:** The Bank of Israel is a central bank.
 
@@ -1683,7 +1683,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### finance-insert-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/finance/insert/finance-insert-d101.json) · ABOX · insert
+[Open current record](datasets/SidsDataset/dev/finance/insert/finance-insert-d101.json) · ABOX · insert
 
 **Reviewed edit:** Corrowmere Bank, a high-street lender, is a commercial bank.
 
@@ -1724,7 +1724,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### finance-replace-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/finance/replace/finance-replace-d101.json) · ABOX · replace
+[Open current record](datasets/SidsDataset/dev/finance/replace/finance-replace-d101.json) · ABOX · replace
 
 **Original fact/rule:** The Bank of Israel is a central bank.
 
@@ -1968,7 +1968,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### literature-delete-d105
 
-[Open current record](datasets/SidsDataset/dev_revamp/literature/delete/literature-delete-d105.json) · TBOX · delete
+[Open current record](datasets/SidsDataset/dev/literature/delete/literature-delete-d105.json) · TBOX · delete
 
 **Original fact/rule:** Every Impressionist painting is nineteenth-century art.
 
@@ -2031,7 +2031,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### literature-replace-d105
 
-[Open current record](datasets/SidsDataset/dev_revamp/literature/replace/literature-replace-d105.json) · TBOX · replace
+[Open current record](datasets/SidsDataset/dev/literature/replace/literature-replace-d105.json) · TBOX · replace
 
 **Original fact/rule:** Every Impressionist painting is nineteenth-century art.
 
@@ -2078,7 +2078,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### literature-insert-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/literature/insert/literature-insert-d101.json) · ABOX · insert
+[Open current record](datasets/SidsDataset/dev/literature/insert/literature-insert-d101.json) · ABOX · insert
 
 **Reviewed edit:** The poem "Tarn Glimmer", a newly found manuscript poem, is a Shakespearean sonnet.
 
@@ -2090,7 +2090,7 @@ Partial repairs remain in F10 (pathogen-directed instance questions versus broad
 
 ### literature-replace-d101
 
-[Open current record](datasets/SidsDataset/dev_revamp/literature/replace/literature-replace-d101.json) · ABOX · replace
+[Open current record](datasets/SidsDataset/dev/literature/replace/literature-replace-d101.json) · ABOX · replace
 
 **Original fact/rule:** Edward Lear's limerick "There was a Young Lady whose chin" is a limerick.
 

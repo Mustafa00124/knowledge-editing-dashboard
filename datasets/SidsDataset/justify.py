@@ -1254,7 +1254,7 @@ def main(argv):
     ap.add_argument('ids', nargs='*')
     ap.add_argument('--topic')
     ap.add_argument('--revamp', action='store_true',
-                    help='only the revamp records (main split and dev_revamp), not the earlier dev records')
+                    help='only the main and dev splits (kept for old command lines; this is now the only scope)')
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--max-just', type=int, default=MAX_JUST, help='justifications per entailment (default 5)')
     ap.add_argument('--budget', type=float, default=BUDGET, help='seconds per entailment for the hitting-set tree')
@@ -1267,7 +1267,7 @@ def main(argv):
         return main_recompare(args)
     scope = R.all_record_ids(args.topic)
     if args.revamp:
-        scope = [p.stem for d in ('records', 'dev_revamp') for p in sorted((R.ROOT / d).glob(f'{args.topic or "*"}/*/*.json'))]
+        scope = [p.stem for d in ('records', 'dev') for p in sorted((R.ROOT / d).glob(f'{args.topic or "*"}/*/*.json'))]
     have = {p.stem for p in (R.OWL_DIR / 'formal').glob('*.json')}
     ids = args.ids or [r for r in scope if r in have]
     t0 = time.time()

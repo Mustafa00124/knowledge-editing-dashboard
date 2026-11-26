@@ -214,7 +214,7 @@ def _records():
     """Current Sid's Dataset records by id (main split and dev split),
     reread when any file changes."""
     paths = []
-    for folder in (SIDS_RECORDS, SIDS_RECORDS.parent / "dev_revamp", SIDS_RECORDS.parent / "dev"):
+    for folder in (SIDS_RECORDS, SIDS_RECORDS.parent / "dev"):
         paths += sorted(folder.glob("*/*/*.json")) if folder.is_dir() else []
     stamps = []
     for p in paths:

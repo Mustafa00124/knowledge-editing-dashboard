@@ -155,15 +155,15 @@ class MarkTest(Temp):
         self.assertEqual(saved["direct"]["mustafa"]["state"], "green")
         self.assertEqual(saved["direct"]["codex"]["state"], "green")
 
-    def test_review_loader_includes_revamped_dev(self):
+    def test_review_loader_includes_dev(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            for split, rid in (("records", "main"), ("dev_revamp", "new-dev"), ("dev", "old-dev")):
+            for split, rid in (("records", "main"), ("dev", "dev-record")):
                 path = root / split / "geography" / "replace" / f"{rid}.json"
                 path.parent.mkdir(parents=True)
                 path.write_text(json.dumps({"id": rid}))
             with patch.object(C, "ROOT", root):
-                self.assertEqual({r["id"] for r in C.load_review_records()}, {"main", "new-dev", "old-dev"})
+                self.assertEqual({r["id"] for r in C.load_review_records()}, {"main", "dev-record"})
 
     def test_set_and_clear(self):
         self.mark(self.rid, "clear-and-sensible", "mustafa", "green")

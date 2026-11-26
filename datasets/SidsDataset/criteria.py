@@ -64,7 +64,7 @@ def load_records():
 
 def load_review_records():
     """Current main/dev records and legacy dev records that retain review marks."""
-    return load_records() + [json.loads(p.read_text()) for folder in ('dev_revamp', 'dev')
+    return load_records() + [json.loads(p.read_text()) for folder in ('dev',)
                             for p in sorted((ROOT / folder).glob('*/*/*.json'))]
 
 

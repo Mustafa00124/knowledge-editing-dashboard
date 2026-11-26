@@ -168,7 +168,7 @@ def _records():
     """{record id: dataset record}: determinacy of derived questions and the
     edit's new object (to tell a locality answer that took the new answer)."""
     out = {}
-    for folder in ("records", "dev_revamp", "dev"):  # main split, revamp dev split, old dev split (ids do not overlap)
+    for folder in ("records", "dev"):  # main split, dev split
         root = config.DATASETS_DIR / BENCHMARK / folder
         for path in sorted(root.glob("*/*/*.json")) if root.is_dir() else []:
             rec = _read_json(path)

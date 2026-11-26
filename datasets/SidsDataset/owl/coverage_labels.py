@@ -90,7 +90,7 @@ def all_records(topic=None):
     related questions follow the derived ones, so their labels line up with
     the reports' query indices)."""
     import dlsyntax
-    for folder in ('records', 'dev', 'dev_revamp'):
+    for folder in ('records', 'dev'):
         for p in sorted((ROOT / folder).glob(f'{topic or "*"}/*/*.json')):
             yield dlsyntax.load_record(p.stem)
 
