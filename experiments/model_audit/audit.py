@@ -455,7 +455,10 @@ def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruct
     import torch
     spec = THINKING_MODELS[model_key]
     texts = [thinking_prompt(tok, p, spec, instruction, shots) for p in prompts]
-    close = "<|end|><|start|>assistant" + HARMONY_FINAL if spec.get("thinking") == "harmony" else "\n</think>\n\n"
+    # Budget forcing: a short wrap-up line before the closing tag (Qwen3's recommended early exit) makes the model
+    # answer from what it has worked out instead of being cut off mid-sentence. Harmony (GPT-OSS) closes its own way.
+    close = ("<|end|><|start|>assistant" + HARMONY_FINAL if spec.get("thinking") == "harmony"
+             else "\n\nConsidering the limited time, I have to give the answer based on my thinking so far.\n</think>\n\n")
 
     def run(batch_texts, max_new):
         enc = tok(batch_texts, return_tensors="pt", padding=True, add_special_tokens=spec.get("thinking") != "harmony").to("cuda")
