@@ -484,7 +484,7 @@ Includes medicine: diseases, drugs, treatments.
 | `produced_by` | result a is produced by combining or treating b | `causal`, `inverse:produces`, `cardinality:many`, `causal` | Green is produced by mixing blue and yellow pigment. |
 | `has_most_famous_painting_in_city` | the most famous painting in city a is b | `functional`, `inverse:most_famous_painting_in_city` | The most famous painting in Paris is the Mona Lisa. |
 | `most_famous_painting_in_city` | painting a is the most famous painting in city b | `functional`, `inverse:has_most_famous_painting_in_city`, `subproperty:on_display_in` | The Mona Lisa is the most famous painting in Paris. |
-| `corresponded_with` | writer or artist a exchanged letters with b | `symmetric`, `cardinality:many`, `chain:author_of->knew_work` | Emily Dickinson corresponded with Thomas Wentworth Higginson. |
+| `corresponded_with` | writer or artist a exchanged letters with b | `symmetric`, `cardinality:many`, `chain:author_of->knew_author_of` | Emily Dickinson corresponded with Thomas Wentworth Higginson. |
 
 | `intended_to` | poem class a is mainly meant to do b (move or impress the reader, or make the reader laugh) | `cardinality:many` | Comic verse is meant to make the reader laugh. |
 | `has_metre` | poem a is written in metre b | `inverse:metre_of`, `cardinality:many` | Shakespeare's Sonnet 116 is written in iambic pentameter. |
@@ -505,7 +505,7 @@ Includes medicine: diseases, drugs, treatments.
 | `on_display_by_river` | artwork a is on display in a city on river b: `on_display_in` composed with `has_river` | `cardinality:many` | The Birth of Venus is on display in a city on the Arno. |
 | `set_by_river` | work a is set in a city on river b: `set_in` composed with `has_river` | `cardinality:many` | Romeo and Juliet is set in a city on the Adige. |
 | `setting_language` | work a is set where language b is spoken: `set_in` composed with `main_language` | `cardinality:many` | Romeo and Juliet is set where Italian is spoken. |
-| `knew_work` | person a knew the work b | `cardinality:many` | Goethe knew William Tell. |
+| `knew_author_of` | person a knew the author of work b (knew the person who wrote it) | `cardinality:many` | Goethe knew the author of William Tell. |
 | `acted_in` | person a acted in film b | `inverse:has_cast_member`, `cardinality:many` | Tom Hanks acted in Cast Away. |
 | `has_cast_member` | film a has person b in its cast | `inverse:acted_in`, `cardinality:many` | Cast Away has Tom Hanks in its cast. |
 | `worked_on` | person a worked on film or work b | `inverse:crew_of`, `cardinality:many` | Steven Spielberg worked on Jaws. |

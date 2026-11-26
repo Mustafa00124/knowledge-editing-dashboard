@@ -8,11 +8,11 @@
   "derivability": "very_unlikely",
   "paired_with": "literature-replace-d106",
   "edit": {
-    "statement": "A writer who corresponded with another knew the works of that writer.",
-    "axiom": "corresponded_with ∘ author_of ⊑ knew_work",
+    "statement": "A writer who corresponded with another knew the author of every work that writer wrote.",
+    "axiom": "corresponded_with ∘ author_of ⊑ knew_author_of",
     "subject": "corresponded_with",
-    "object": "corresponded_with ∘ author_of ⊑ knew_work",
-    "original": "A writer who corresponded with another knew the works of that writer."
+    "object": "corresponded_with ∘ author_of ⊑ knew_author_of",
+    "original": "A writer who corresponded with another knew the author of every work that writer wrote."
   },
   "queries": {
     "direct": {
@@ -21,7 +21,7 @@
       "new_answer": null
     },
     "functional": {
-      "prompt": "Did a writer who corresponded with another know the works of that writer?",
+      "prompt": "Did a writer who corresponded with another know the author of every work that writer wrote?",
       "original_answer": "yes",
       "new_answer": null,
       "reason": "old_property"
@@ -33,26 +33,26 @@
     },
     "derived": [
       {
-        "prompt": "Did Goethe know the play William Tell?",
+        "prompt": "Did Goethe know the author of the play William Tell?",
         "original_answer": "yes",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
-        "axiom": "corresponded_with ∘ author_of ⊑ knew_work",
+        "axiom": "corresponded_with ∘ author_of ⊑ knew_author_of",
         "hops": 3,
         "bridge": [
           "Johann Wolfgang von Goethe corresponded with Friedrich Schiller.",
           "Friedrich Schiller wrote William Tell."
         ],
         "bridge_in_prompt": false,
-        "fact": "Goethe knew William Tell.",
+        "fact": "Goethe knew the author of William Tell.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Goethe corresponded with Schiller. (stored)",
           "Schiller wrote William Tell. (stored)",
-          "A writer knew the works of everyone they corresponded with. (removed)",
+          "A writer knew the author of every work written by anyone they corresponded with. (removed)",
           "So: I don't know."
         ]
       }
@@ -83,45 +83,32 @@
     }
   ],
   "evidence": {
-    "A writer who corresponded with another knew the works of that writer.": {
+    "A writer who corresponded with another knew the author of every work that writer wrote.": {
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
     },
-    "Goethe knew William Tell.": {
+    "Goethe knew the author of William Tell.": {
       "claim": "derived",
-      "why": "In between: counts are neither clearly stored nor clearly derived. Counts: \"Goethe knew William Tell\" 0 Dolma, 0 RedPajama; \"Goethe AND knew William Tell\" 0 Dolma, 0 RedPajama; \"Goethe AND William Tell\" 530 Dolma, 552 RedPajama.",
+      "why": "Two steps (Goethe corresponded with Schiller, Schiller wrote William Tell), rarely written as one sentence. Counts: \"Goethe knew the author of William Tell\" 0 Dolma, 0 RedPajama; \"Goethe AND knew the author of William Tell\" 0 Dolma, 0 RedPajama.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Goethe knew William Tell",
+          "query": "Goethe knew the author of William Tell",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Goethe AND knew William Tell",
+          "query": "Goethe AND knew the author of William Tell",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Goethe AND William Tell",
-          "count": 530,
-          "note": "RedPajama (v4_rpj_llama_s4): 552"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/William_Tell_(play)",
-          "quote": null,
-          "note": "article checked 2026-11-25: does not state it"
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Dev split. Contraction of the knew_work chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only."
+  "notes": "Dev split. Contraction of the knew_author_of chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only."
 }
