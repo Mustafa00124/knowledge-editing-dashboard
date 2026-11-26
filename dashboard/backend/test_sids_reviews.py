@@ -125,6 +125,46 @@ class MarkTest(Temp):
     def test_query_keys(self):
         self.assertEqual(C.query_keys(self.recs[0]), ["direct", "cross_lingual[zh]"])
 
+    def test_functional_query_can_be_reviewed(self):
+        self.recs[0]["queries"]["functional"] = {
+            "prompt": "Is Lyon in France?", "original_answer": "yes", "new_answer": "no"}
+        self.assertIn("functional", C.query_keys(self.recs[0]))
+        marks = self.mark(self.rid, "functional", "codex", "red", comment="Review concern", kind="problem")
+        self.assertEqual(marks["functional"]["codex"]["comment"], "Review concern")
+
+    def test_removed_query_mark_can_be_cleared(self):
+        self.mark(self.rid, "cross_lingual[zh]", "codex", "red", comment="Old question")
+        self.mark(self.rid, "cross_lingual[zh]", "mustafa", "green")
+        self.recs[0]["queries"].pop("cross_lingual")
+        saved = self.mark(self.rid, "cross_lingual[zh]", "codex", None)
+        self.assertNotIn("codex", saved["cross_lingual[zh]"])
+        self.assertEqual(saved["cross_lingual[zh]"]["mustafa"]["state"], "green")
+
+    def test_batch_writes_once_and_preserves_other_reviewers(self):
+        self.mark(self.rid, "direct", "mustafa", "green")
+        marks = [{"record": self.rid, "item": item, "reviewer": "codex", "state": "green"}
+                 for item in ("direct", "cross_lingual[zh]", "clear-and-sensible")]
+        marks.append({"record": self.rid, "item": "missing", "reviewer": "codex", "state": "red"})
+        with patch.object(C, "REVIEWS_PATH", self.path), patch.object(C, "REVIEWS_LOCK", self.lock), \
+                patch.object(C, "_write_reviews", wraps=C._write_reviews) as write:
+            applied, errors = C.set_marks(marks, recs=self.recs)
+        self.assertEqual(applied, 3)
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(write.call_count, 1)
+        saved = C.load_reviews(self.path)["marks"][self.rid]
+        self.assertEqual(saved["direct"]["mustafa"]["state"], "green")
+        self.assertEqual(saved["direct"]["codex"]["state"], "green")
+
+    def test_review_loader_includes_revamped_dev(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for split, rid in (("records", "main"), ("dev_revamp", "new-dev"), ("dev", "old-dev")):
+                path = root / split / "geography" / "replace" / f"{rid}.json"
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps({"id": rid}))
+            with patch.object(C, "ROOT", root):
+                self.assertEqual({r["id"] for r in C.load_review_records()}, {"main", "new-dev", "old-dev"})
+
     def test_set_and_clear(self):
         self.mark(self.rid, "clear-and-sensible", "mustafa", "green")
         marks = self.mark(self.rid, "cross_lingual[zh]", "claude", "red", comment="answer in the name", kind="angle")

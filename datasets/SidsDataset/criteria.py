@@ -63,8 +63,9 @@ def load_records():
 
 
 def load_review_records():
-    """Records that can carry review marks: the main split and the dev split."""
-    return load_records() + [json.loads(p.read_text()) for p in sorted((ROOT / 'dev').glob('*/*/*.json'))]
+    """Current main/dev records and legacy dev records that retain review marks."""
+    return load_records() + [json.loads(p.read_text()) for folder in ('dev_revamp', 'dev')
+                            for p in sorted((ROOT / folder).glob('*/*/*.json'))]
 
 
 def norm(s):
@@ -868,11 +869,11 @@ def query_keys(rec):
     dashboard's), in record order: direct, contextual, paraphrase, cross_lingual[zh],
     propositional[1], derived[2], related[0], unrelated_near[0], unrelated_far[0]."""
     out = []
-    for qtype in ('direct', 'contextual', 'paraphrase', 'cross_lingual', 'propositional', 'derived', 'related',
+    for qtype in ('direct', 'functional', 'contextual', 'paraphrase', 'cross_lingual', 'propositional', 'derived', 'related',
                   'unrelated_near', 'unrelated_far'):
         items = rec['queries'].get(qtype)
         for i, q in enumerate(items if isinstance(items, list) else [items] if items else []):
-            out.append(qtype if qtype in ('direct', 'contextual', 'paraphrase') else
+            out.append(qtype if qtype in ('direct', 'functional', 'contextual', 'paraphrase') else
                        f'cross_lingual[{q.get("language")}]' if qtype == 'cross_lingual' else f'{qtype}[{i}]')
     return out
 
@@ -957,7 +958,7 @@ def update_reviews(change, path=None, lock=None):
             fcntl.flock(lf, fcntl.LOCK_UN)
 
 
-def set_mark(record_id, item, reviewer, state, comment='', kind=None, recs=None, path=None, lock=None):
+def set_mark(record_id, item, reviewer, state, comment='', kind=None, recs=None, path=None, lock=None, *, _data=None):
     """One reviewer's mark on one item of a record: a manual rule's key (the
     record as a whole) or a query key. state: green (fine), red (flagged) or
     None (back to not reviewed). A note (comment) and, for red, a kind
@@ -974,7 +975,7 @@ def set_mark(record_id, item, reviewer, state, comment='', kind=None, recs=None,
     if rec is None:
         raise ValueError(f'unknown record {record_id!r}')
     items = [k for k, *_ in MANUAL_RULES] + query_keys(rec)
-    if item not in items:
+    if item not in items and state is not None:
         raise ValueError(f'unknown item {item!r} for {record_id} (one of {", ".join(items)})')
 
     def change(data):
@@ -994,7 +995,7 @@ def set_mark(record_id, item, reviewer, state, comment='', kind=None, recs=None,
         if not data['marks'][record_id]:
             data['marks'].pop(record_id)
         return data['marks'].get(record_id, {})
-    return update_reviews(change, path, lock)
+    return change(_data) if _data is not None else update_reviews(change, path, lock)
 
 
 def review_state(recs, data=None):
@@ -1621,15 +1622,19 @@ def set_marks(marks, recs=None):
     """Many marks at once: a list of {record, item, reviewer, state, comment,
     kind}. Each is checked like set_mark; returns (applied, errors)."""
     recs = load_review_records() if recs is None else recs
-    applied, errors = 0, []
-    for m in marks:
-        try:
-            set_mark(m.get('record'), m.get('item'), m.get('reviewer'), m.get('state'), m.get('comment') or '',
-                     m.get('kind') or None, recs=recs)
-            applied += 1
-        except ValueError as e:
-            errors.append(f'{m.get("record")} {m.get("item")}: {e}')
-    return applied, errors
+    def change(data):
+        applied, errors = 0, []
+        for m in marks:
+            try:
+                set_mark(m.get('record'), m.get('item'), m.get('reviewer'), m.get('state'), m.get('comment') or '',
+                         m.get('kind') or None, recs=recs, _data=data)
+                applied += 1
+            except ValueError as e:
+                errors.append(f'{m.get("record")} {m.get("item")}: {e}')
+        return applied, errors
+    # One lock and one atomic write for an explicitly reviewed batch, rather
+    # than rewriting the entire shared review file for every individual mark.
+    return update_reviews(change)
 
 
 def main(argv):
