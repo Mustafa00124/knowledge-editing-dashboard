@@ -9,7 +9,7 @@ carry all concept-assertion and TBox slots, with different members each time.
 
 | Id | Edit | Instance | Reasoning questions |
 | --- | --- | --- | --- |
-| 0001 | Niels Bohr is a Nobel Peace laureate (was a Stockholm laureate) | Niels Bohr | inheritance (country awarding), existential (ceremony city), universal (awarding body), existential (venue) |
+| 0001 | Niels Bohr is a Nobel Peace laureate (was a Stockholm laureate) | Niels Bohr | inheritance (country awarding), existential (city where the prize is presented), universal (awarding body), existential through the parent (who presents it) |
 | 0002 | Michael Collins was an Apollo moonwalker (was command module pilot) | Michael Collins | inheritance (landing or orbit crew), existential (walked on), universal (bodies walked on), existential (rode in) |
 | 0003 | Matteo Ricci was a Franciscan (was a Jesuit) | Matteo Ricci | inheritance (kind of order), existential (order), universal (founder), existential (founding year) |
 | 0004 | Prince Philip was married to Marie Antoinette (was Elizabeth II) | Prince Philip | inverse (stored), father-in-law, mother-in-law, sibling-in-law chains |
@@ -39,7 +39,7 @@ father is a father (RBox chain, Louis XIV, Louis XIII, Henry IV).
 
 | Class pair | Distinguishing parents | Existential | Universal | Usage | Why |
 | --- | --- | --- | --- | --- | --- |
-| `NobelPeaceLaureate` / `StockholmNobelLaureate` | `NorwegianAwardedNobelLaureate` / `SwedishAwardedNobelLaureate` (the prize is awarded in Norway or Sweden); each parent ⊑ ∃`prize_presented_by` (the chair of the Norwegian Nobel Committee / the King of Sweden) | ∃`received_prize_in` {Oslo} / {Stockholm}; ∃`ceremony_venue` {Oslo City Hall} / {Stockholm Concert Hall} | ∀`prize_awarded_by` {Norwegian Nobel Committee} / `SwedishInstitution` | CA, TBox | The Oslo/Stockholm split is well known; hundreds of members; short unique answers. |
+| `NobelPeaceLaureate` / `StockholmNobelLaureate` | `NorwegianAwardedNobelLaureate` / `SwedishAwardedNobelLaureate` (the prize is awarded in Norway or Sweden); each parent ⊑ ∃`prize_presented_by` (the chair of the Norwegian Nobel Committee / the King of Sweden) | ∃`prize_presented_in` {Oslo} / {Stockholm} (the category, whether or not the laureate attended; venues are left out because they changed in 1926 and 1990) | ∀`prize_awarded_by` {Norwegian Nobel Committee} / `SwedishInstitution` | CA, TBox | The Oslo/Stockholm split is well known; hundreds of members; short unique answers. |
 | `ApolloMoonwalker` / `ApolloCommandModulePilot` | `LunarLandingCrew` / `LunarOrbitCrew`; each parent ⊑ ∃`rode_in` {the lunar module} / ∃`flew_alone_in` {the command module} | ∃`walked_on` {the Moon} / ∃`stayed_in` {lunar orbit} | ∀`walked_on` ({the Moon} ⊔ {Earth}) / ∀`walked_on` ¬{the Moon} | CA, TBox | A crisp, famous split with a closed set; moving a command module pilot onto the surface is a clean counterfactual. |
 | `Jesuit` / `Franciscan` | `ClericRegular` (an order of priests) / `MendicantFriar` (a begging order) | ∃`member_of` {Society of Jesus} / {Order of Friars Minor}; ∃`order_founded_in` {1540} / {1209} | ∀`in_order_founded_by` {Ignatius of Loyola} / {Francis of Assisi} | CA, TBox | Distinct orders with famous founders and dates. |
 
@@ -59,7 +59,7 @@ order", never a named filler.
 | `teacher_of` / `student_of` | N:M | RBox symmetry and inverse edits | Socrates/Plato-style pairs everyone knows. |
 | `succeeded_as_pope` / `preceded_as_pope` | 1:1 | RBox symmetry edit (asymmetry added to the catalogue) | Strict sequence; recent popes are well known. |
 | `buried_at`, `buried_in` | N:1 | RBox subproperty edits with `located_in` chains | Famous burial sites (Westminster Abbey). Its own located_in chain is removed (same redundancy). |
-| `received_prize_in`, `prize_awarded_by`, `in_order_founded_by` | N:1 | relational second steps for TBox records: chains into `located_in` / `born_in_town` (new) | Give the fixed-value TBox edits a second subtype. |
+| `prize_presented_in`, `prize_awarded_by`, `in_order_founded_by` | N:1 | relational second steps for TBox records: chains into `located_in` / `born_in_town` (new) | Give the fixed-value TBox edits a second subtype. |
 
 ## Belief set revision facts
 

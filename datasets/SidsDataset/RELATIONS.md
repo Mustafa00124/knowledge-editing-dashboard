@@ -138,7 +138,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `has_paternal_grandfather` | a's paternal grandfather (father's father) is b | `functional`, `inverse:paternal_grandfather_of`, `subproperty:grandchild_of` | Elizabeth I of England's paternal grandfather was Henry VII. |
 | `paternal_grandfather_of` | a is the paternal grandfather (father's father) of b | `asymmetric`, `inverse:has_paternal_grandfather`, `subproperty:grandparent_of`, `cardinality:many` | Henry VII is the paternal grandfather of Elizabeth I of England. |
 | `father_of` | a is the father of b | `asymmetric`, `subproperty:parent_of`, `inverse:has_father`, `cardinality:many` | Henry VIII is the father of Elizabeth I of England. |
-| `received_prize_in` | laureate a received their Nobel Prize at the ceremony in city b (one prize per laureate in the Nobel pair; double laureates are excluded) | `functional`, `chain:located_in->received_prize_in_country` | Nelson Mandela received his Nobel Prize in Oslo. |
+| `prize_presented_in` | the Nobel Prize laureate a won is presented each year in city b, whether or not a attended (one prize per laureate in the Nobel pair; double laureates are excluded) | `functional`, `chain:located_in->prize_presented_in_country` | The Nobel Prize Nelson Mandela won is presented in Oslo. |
 | `prize_awarded_by` | laureate a's Nobel Prize was awarded by body b | `cardinality:many`, `subproperty:laureate_selected_by` | Albert Einstein's Nobel Prize was awarded by the Royal Swedish Academy of Sciences. |
 | `walked_on` | person a walked on the surface of celestial body b | `cardinality:many` | Neil Armstrong walked on the Moon. |
 | `in_order_founded_by` | member of a religious order a belongs to an order whose principal founder was b | `functional`, `chain:born_in_town->order_founder_born_in` | Pope Francis belongs to an order whose principal founder was Ignatius of Loyola. |
@@ -152,14 +152,13 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `has_mother_in_law` | person a's mother-in-law (the mother of a's spouse) is b | `cardinality:many` | Prince Philip's mother-in-law was Queen Elizabeth the Queen Mother. |
 | `sibling_in_law_of` | a is a sibling-in-law of b (a's spouse is a sibling of b) | `cardinality:many` | Prince Philip was a sibling-in-law of Princess Margaret. |
 | `lived_in` | person a lived in place b | `cardinality:many` | Mahatma Gandhi lived in London. |
-| `ceremony_venue` | laureate a's Nobel Prize was presented in venue b |  | Niels Bohr's Nobel Prize was presented in Stockholm Concert Hall. |
 | `prize_presented_by` | laureate a's Nobel Prize was presented by person b |  | Kofi Annan's Nobel Prize was presented by the chair of the Norwegian Nobel Committee. |
 | `rode_in` | person a rode in spacecraft b to the lunar surface |  | Buzz Aldrin rode in the lunar module. |
 | `flew_alone_in` | person a flew alone in spacecraft b |  | Michael Collins flew alone in the command module. |
 | `stayed_in` | person a stayed in place b during the landing | `functional`, `subproperty:visited` | Michael Collins stayed in lunar orbit during the landing. |
 | `visited` | person a visited place b | `cardinality:many` | Neil Armstrong visited the Moon. |
 | `order_founded_in` | the order of member a was founded in year b | `functional` | The order of Pope Francis was founded in 1540. |
-| `received_prize_in_country` | laureate a received their Nobel Prize in country b | `functional` | Nelson Mandela received his Nobel Prize in Norway. |
+| `prize_presented_in_country` | the Nobel Prize laureate a won is presented in country b | `functional` | The Nobel Prize Nelson Mandela won is presented in Norway. |
 | `laureate_selected_by` | laureate a was selected for the Nobel Prize by body b | `cardinality:many` | Albert Einstein was selected by the Royal Swedish Academy of Sciences. |
 | `order_founder_born_in` | the principal founder of the order of member a was born in town b | `functional` | The principal founder of the order of Pope Francis was born in Loyola. |
 | `burial_place_of` | place a is a burial place of person b (the inverse of buried_in; many people lie in one place) | `inverse:buried_in`, `cardinality:many` | Auvers-sur-Oise is a burial place of Vincent van Gogh. |
