@@ -48,8 +48,88 @@ def record_fingerprint(rec):
                                      separators=(',', ':')).encode()).hexdigest()
 
 
+_JSON_CACHE = {}
+def _json_by_mtime(path):
+    """A JSON file, re-read only when it changes (the dashboard fingerprints
+    every record on each page load)."""
+    key = (str(path), path.stat().st_mtime_ns)
+    if key not in _JSON_CACHE:
+        for k in [k for k in _JSON_CACHE if k[0] == key[0]]:
+            del _JSON_CACHE[k]
+        _JSON_CACHE[key] = json.loads(path.read_text())
+    return _JSON_CACHE[key]
+
+
+def _relation_closure(table, names):
+    """Copy of owl/relations.py closure() (kept in step; restamp_fingerprints.py
+    checks they agree). Importing relations.py here would put the dataset folder
+    on sys.path inside the dashboard backend."""
+    need = set(n for n in names if n in table)
+    changed = True
+    while changed:
+        changed = False
+        for n in list(need):
+            r = table[n]
+            for x in r['sub'] + r['inverse']:
+                if x not in need:
+                    need.add(x)
+                    changed = True
+            for s, t in r['chains']:
+                if s in need and t not in need:
+                    need.add(t)
+                    changed = True
+        for n, r in table.items():
+            if n not in need and any(i in need for i in r['inverse']):
+                need.add(n)
+                changed = True
+    return need
+
+
+def _catalogue_slice(formal_text):
+    """The catalogue rows a record's reasoning can reach, so that editing an
+    unrelated row does not stale it. Mirrors reason.py: the concept rows
+    concepts.axioms_for() imports for the formal file's classes, and the
+    relation rows relations.closure() declares for every relation name in the
+    formal file and those concept axioms. A relation's `reads` text is a
+    comment only and is left out."""
+    formal = json.loads(formal_text)
+    cl = _json_by_mtime(OWL_DIR / 'concepts.json')['classes']
+    want, todo = set(), [c for c in ((formal.get('concepts') or {}).get('classes') or []) if c in cl]
+    while todo:   # same walk as concepts.axioms_for
+        c = todo.pop()
+        if c in want:
+            continue
+        want.add(c)
+        if cl[c].get('sibling') in cl:
+            todo.append(cl[c]['sibling'])
+        todo += [x for x in cl[c]['parents'] if x in cl]
+    concept_rows = {c: cl[c] for c in sorted(want)}
+    rtable = _json_by_mtime(OWL_DIR / 'relations.json')['relations']
+    words = set(re.findall(r'[a-z_][a-z0-9_]*', formal_text + json.dumps(concept_rows)))
+    names = _relation_closure(rtable, words & set(rtable))
+    relation_rows = {n: {k: v for k, v in rtable[n].items() if k != 'reads'} for n in sorted(names)}
+    return {'concepts': concept_rows, 'relations': relation_rows}
+
+
 def input_fingerprint(rid, checker='hermit'):
-    """Inputs a checker actually used, for invalidating stored results."""
+    """Inputs a checker actually used, for invalidating stored results: the
+    record's meaning, its formal file, and only the catalogue rows it can
+    reach (_catalogue_slice), not the whole relation table."""
+    formal_path = FORMAL_DIR / f'{rid}.json'
+    formal_text = formal_path.read_text() if formal_path.exists() else '{}'
+    files = {}
+    if formal_path.exists():
+        files[formal_path.name] = hashlib.sha256(formal_text.encode()).hexdigest()
+    if checker == 'z3' and (DATASET / 'ATTRIBUTES.md').exists():
+        files['ATTRIBUTES.md'] = hashlib.sha256((DATASET / 'ATTRIBUTES.md').read_bytes()).hexdigest()
+    payload = {'record': record_fingerprint(load_record(rid)), 'checker': checker, 'files': files,
+               'catalogue': _catalogue_slice(formal_text)}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def input_fingerprint_v1(rid, checker='hermit'):
+    """The pre-2026-11-26 fingerprint (whole relations.json); kept only to
+    restamp results that were current under it."""
     files = [FORMAL_DIR / f'{rid}.json', OWL_DIR / 'relations.json']
     if checker == 'z3':
         files.append(DATASET / 'ATTRIBUTES.md')
