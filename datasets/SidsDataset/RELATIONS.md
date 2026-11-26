@@ -463,7 +463,7 @@ Includes medicine: diseases, drugs, treatments.
 | `directed_by` | film a was directed by b | `functional`, `inverse:directed` | Jaws was directed by Steven Spielberg. |
 | `character_in` | a is a character in b | `inverse:has_character`, `cardinality:many` | Ophelia is a character in Hamlet. |
 | `inspired` | work a inspired work b | `causal`, `asymmetric`, `inverse:inspired_by`, `cardinality:many`, `causal` | The Odyssey inspired Joyce's Ulysses. |
-| `housed_in` | artwork a is housed in museum b | `functional`, `subproperty:located_in`, `inverse:houses`, `chain:located_in->on_display_in` | The Mona Lisa is housed in the Louvre. |
+| `housed_in` | artwork a is displayed at museum b (on show there, not in storage) | `functional`, `subproperty:located_in`, `inverse:houses`, `chain:located_in->on_display_in` | The Mona Lisa is displayed at the Louvre. |
 | `has_line_count` | every poem of form a has b lines | `functional` | Every sonnet has 14 lines. |
 | `has_rhyme_scheme` | every poem of form a has rhyme scheme b | `functional` | Every limerick rhymes AABBA. |
 | `produces` | combining or treating a produces result b | `causal`, `asymmetric`, `functional`, `inverse:produced_by`, `causal` | Mixing blue and yellow pigment produces green. |
