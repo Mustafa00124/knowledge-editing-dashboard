@@ -22,7 +22,7 @@ Version 2 (2026-11-24). The rules every topic follows are in [BUILD_RULES.md](..
 | 0015 | 'Assassinated' is symmetric (was asymmetric) | Booth, Lincoln | symmetry, inverse (assassinated_by), yes/no |
 | 0016 | 'Founded' is the inverse of 'is a vassal of' (was of 'was founded by') | Augustus, the Roman Empire | inverse, inverse (liege_lord_of), yes/no |
 | 0017 | 'Happened before' is symmetric (was asymmetric) | Magna Carta, the Black Death | symmetry, inverse (happened_after), yes/no |
-| 0018 | A person who died in a place is buried in every place it is in (was: died in) | Napoleon, Saint Helena, the United Kingdom | chain, inverse (burial_place_of), yes/no |
+| 0018 | A person who died in a place is buried in every place it is in (was: died in) | Anton Chekhov, Badenweiler, Germany (Saint Helena is not part of the United Kingdom, and Napoleon was buried there 1821-40) | chain, inverse (burial_place_of), yes/no |
 | 0019 | 'Executed in' is a subproperty of 'buried in' (was of 'died in') | Charles I, Whitehall | subproperty, chain (city), yes/no |
 | 0020 | 'Largest church of' is a subproperty of 'is the capital of' (was of 'located in') | St. Peter's Basilica, Vatican City | subproperty, inverse (has_capital), yes/no |
 
@@ -57,7 +57,7 @@ small, so each emperor once per operation.
 | `assassinated` / `assassinated_by` | asymmetric | RBox symmetry edit | Booth and Lincoln. |
 | `founded` / `founded_by`, `vassal_of` / `liege_lord_of` | inverse pairs | RBox inverse edit | Augustus founded the Roman Empire. |
 | `happened_before` / `happened_after` | transitive, asymmetric | RBox symmetry edit | Well-known orderings of events. |
-| `died_in`, `buried_in`, `burial_place_of` | many | RBox chain and subproperty edits | Napoleon died on Saint Helena, is buried in Paris. |
+| `died_in`, `buried_in`, `burial_place_of` | many | RBox chain and subproperty edits | Anton Chekhov died in Badenweiler, Germany, and is buried in Moscow. |
 | `has_capital`, `capital_of` | 1:1 | RBox subproperty edit target (St. Peter's Basilica as the capital of Vatican City) | Plainly false conclusion before the edit. |
 
 ## Belief set revision facts

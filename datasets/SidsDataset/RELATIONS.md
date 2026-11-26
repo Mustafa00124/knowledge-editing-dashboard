@@ -296,7 +296,7 @@ Includes the textbook economic laws as causal TBox rules.
 | `requires` | method or process a requires b |  | Mining or staking requires computers that validate blocks of transactions. |
 | `creation_requires` | creating new units of currency a requires b |  | Creating new banknotes of the Swiss franc requires a decision by a central bank. |
 | `issued_under` | new units of currency a are issued under rules b | `chain:written_by->issuing_rules_written_by` | New banknotes of the Swiss franc are issued under the control of a government authority. |
-| `issuing_rules_written_by` | the rules under which currency a is issued are written by b |  | The rules under which the Swiss franc is issued are written by government officials. |
+| `issuing_rules_written_by` | whatever controls the issuing of currency a (its rules or its code) was written by b; who wrote it, not who chose the policy |  | The rules under which the Swiss franc is issued were written by government officials. |
 | `trades_in` | stock exchange a trades in currency b; one currency per exchange | `functional` | The Frankfurt Stock Exchange trades in euros. |
 | `shares_traded_in` | company a's shares trade in currency b (on an exchange where it is listed) | `cardinality:many` | The shares of Siemens trade in euros. |
 | `listed_in` | company a's shares are listed in place b (the place of an exchange it is listed on) | `cardinality:many` | Siemens is listed in Germany. |
@@ -381,7 +381,7 @@ Includes medicine: diseases, drugs, treatments.
 | Relation | Reads as | Tags | Example |
 | --- | --- | --- | --- |
 | `discovered` | a discovered b | `asymmetric`, `inverse:discovered_by` | Chadwick discovered the neutron. |
-| `discovered_by` | a was discovered by b | `inverse:discovered`, `cardinality:many`, `chain:worked_in->discovered_in_country`, `chain:worked_in_city->discovered_in_city`, `chain:born_in->discoverer_born_in`, `chain:discovered->shares_discoverer_with` | The electron was discovered by J. J. Thomson. |
+| `discovered_by` | a was discovered by b | `inverse:discovered`, `cardinality:many`, `chain:worked_in->discoverer_worked_in_country`, `chain:worked_in_city->discoverer_worked_in_city`, `chain:born_in->discoverer_born_in`, `chain:discovered->shares_discoverer_with` | The electron was discovered by J. J. Thomson. |
 | `named_after` | unit or thing a is named after person b | `asymmetric`, `inverse:eponym_of`, `subproperty:honours`, `chain:taught->named_after_teacher_of`, `cardinality:many`, `chain:located_in->named_after_place_in` | The newton is named after Isaac Newton. |
 | `orbits` | a orbits b directly | `functional`, `asymmetric`, `inverse:orbited_by`, `subproperty:gravitationally_bound_to`, `chain:orbits->travels_around`, `chain:lies_in_region->orbits_planet_in_region`, `chain:has_surface_kind->orbits_planet_with_surface`, `chain:has_largest_moon->orbits_planet_whose_largest_moon_is` | Phobos orbits Mars. |
 | `decays_into` | nuclide or particle a decays directly into b | `asymmetric`, `inverse:decays_from`, `cardinality:many`, `chain:decays_into->decay_chain_includes` | Uranium-238 decays directly into thorium-234. |
@@ -434,7 +434,8 @@ Includes medicine: diseases, drugs, treatments.
 | `orbits_planet_with_surface` | moon a orbits a planet with surface kind b: `orbits` composed with `has_surface_kind` |  | Phobos orbits a planet with solid rock. |
 | `orbits_planet_whose_largest_moon_is` | moon a orbits a planet whose largest moon is b: `orbits` composed with `has_largest_moon` |  | Phobos orbits a planet whose largest moon is Phobos. |
 | `worked_in_city` | person a worked in city b | `cardinality:many` | James Chadwick worked in Cambridge. |
-| `discovered_in_city` | a was discovered in city b: `discovered_by` composed with `worked_in_city` |  | The neutron was discovered in Cambridge. |
+| `discoverer_worked_in_city` | the discoverer of a worked in city b: `discovered_by` composed with `worked_in_city` (not where the discovery was made) | `cardinality:many` | The discoverer of the neutron worked in Cambridge. |
+| `discoverer_worked_in_country` | the discoverer of a worked in country b: `discovered_by` composed with `worked_in` (not where the discovery was made) | `cardinality:many` | The discoverer of the neutron worked in the United Kingdom. |
 | `discoverer_born_in` | the discoverer of a was born in b: `discovered_by` composed with `born_in` |  | The discoverer of the neutron was born in England. |
 | `shares_discoverer_with` | a shares a discoverer with b: `discovered_by` composed with `discovered` | `cardinality:many` | The neutron shares a discoverer with radium. |
 | `travels_around` | body a travels around body b | `cardinality:many` | Titan travels around the Sun. |

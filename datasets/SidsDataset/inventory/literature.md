@@ -23,7 +23,7 @@ Version 2 (2026-11-24). The rules every topic follows are in [BUILD_RULES.md](..
 | 0016 | 'Was written by' is the inverse of 'is a character in' (was of 'is the author of') | Moby-Dick, Herman Melville | inverse, inverse (`has_character`), yes/no |
 | 0017 | 'Inspired' is symmetric (was asymmetric) | the Odyssey, Ulysses | symmetry, inverse (`inspired_by`), yes/no |
 | 0018 | A painting housed in a museum was painted in every place that museum is in (was: is on display there) | the Mona Lisa, the Louvre, Paris | chain, chain (`painted_in` through `located_in`, the country), yes/no |
-| 0019 | 'Directed' is a subproperty of 'acted in' (was of 'worked on') | Steven Spielberg, Jaws | subproperty, inverse (`has_cast_member`), yes/no |
+| 0019 | 'Directed' is a subproperty of 'acted in' (was of 'worked on') | Steven Spielberg, Schindler's List (he voices a line in Jaws) | subproperty, inverse (`has_cast_member`), yes/no |
 | 0020 | 'Is the author of' is a subproperty of 'illustrated' (was of 'created') | Mary Shelley, Frankenstein | subproperty, inverse (`illustrated_by`), yes/no |
 
 Dev (no subject or fact shared with main): d101 Edward Lear's "There was a
@@ -60,7 +60,7 @@ out (Guernica); the Impressionist pool is Monet and Renoir canvases.
 | `written_by` / `author_of` / `character_in` | inverse pairs | RBox inverse edit | Moby-Dick and Herman Melville. |
 | `inspired` / `inspired_by` | asymmetric | RBox symmetry edit | The Odyssey inspired Ulysses. |
 | `housed_in ∘ located_in` | chain | RBox chain edit (`painted_in`, knock-on none: `painted_in` is many-valued) | The Mona Lisa in the Louvre. |
-| `directed`, `author_of` | subproperty | RBox subproperty edits | Steven Spielberg directed Jaws; Mary Shelley wrote Frankenstein. |
+| `directed`, `author_of` | subproperty | RBox subproperty edits | Steven Spielberg directed Schindler's List; Mary Shelley wrote Frankenstein. |
 | `corresponded_with ∘ author_of` | chain | RBox chain edit (dev) | Goethe corresponded with Schiller, who wrote William Tell. |
 
 ## Belief set revision facts
