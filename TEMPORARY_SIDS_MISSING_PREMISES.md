@@ -1,5 +1,12 @@
 # TEMPORARY — Sid's Dataset missing-premise issues
 
+## Current re-review status — 2026-11-26
+
+The latest full re-review supersedes the unresolved-status claims in the historical follow-ups below. Current totals: **668 records without concerns, 80 with material problems, 32 with reconsideration notes only**. The [current report](datasets/SidsDataset/reviews/CODEX_FLAGS.md) lists the exact current records/questions and distinguishes material problems from optional reconsideration. Historical snapshots and original worksheet counts below are retained for comparison.
+
+The site-specific premises/checks, Apollo translations, school-location rephrasing, primary listings and angle wording are credited. M11 is retired as a blocking issue because the question is conditional (“if it has one”). The school-location answer is now acceptable, with annotation cleanup remaining as A12. Museum display, discovery-event location, correspondence, policy authority, exoplanet orbit, CERN site, winter maximum, Waterloo episode and vector exclusivity still merit attention.
+
+
 Temporary review worksheet — 2026-11-25. Delete this file after resolving the findings.
 
 **Scope:** 16 logical-premise issue families affecting 31 distinct records. A separate final section lists the repeated blank removed-fact step in 27 contraction records; that is an incomplete written explanation, not an additional missing-logical-premise family. Both sections together cover 58 records. Wrong-parent copy errors and unrelated review categories are outside this worksheet.

@@ -1,5 +1,12 @@
 # TEMPORARY — Sid's Dataset factual issues
 
+## Current re-review status — 2026-11-26
+
+The latest full re-review supersedes the unresolved-status claims in the historical follow-ups below. Current totals: **668 records without concerns, 80 with material problems, 32 with reconsideration notes only**. The [current report](datasets/SidsDataset/reviews/CODEX_FLAGS.md) lists the exact current records/questions and distinguishes material problems from optional reconsideration. Historical snapshots and original worksheet counts below are retained for comparison.
+
+The treatment/ribosome, hot-desert, warm-or-hot summer, ether, bank-control role and banknote-paraphrase fixes are credited. Finance 0014 still asks about ownership instead of control. The retained major factual/gold concerns include Nobel venues, Jaws, painting dates, OS ancestry and white-dwarf temperature/colour; several broad class rules are now lower-priority angle notes. Nano, regional banknote issuance and unlisted-bank exceptions are not blocking marks in this pass.
+
+
 Temporary review worksheet — 2026-11-25. Delete this file after resolving the findings.
 
 **Scope:** 36 factual issue families affecting 107 distinct records: 8 specific factual/question families (15 records) and 28 false/overbroad background-rule families (96 records). Four records occur in both subgroups. These are issue-family counts, not a count of individual wrong gold fields. Other ambiguity, expansion interference and post-edit gold consistency findings are outside this worksheet.
