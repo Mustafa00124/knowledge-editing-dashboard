@@ -53,7 +53,7 @@ questions are built from these axioms is in `TEMPLATES.md`.
 | `Stratovolcano` | ⊑ `ExplosiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{steep}; ⊑ ∃`built_from`.`VolcanicAsh` (layers of ash between lava) | ⊑ ∀`erupts`.`ViscousLava` | `ShieldVolcano` | CA, TBox | Mount Fuji |
 | `MonsoonClimatePlace` | ⊑ `TropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{June to September} (temperature pattern inherited from TropicalClimatePlace) | ⊑ ∀`dry_season_in`.{December to March} | `DesertClimatePlace` | CA, TBox | Thiruvananthapuram |
 | `DesertClimatePlace` | ⊑ `AridClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_vegetation`.{sparse, drought-tolerant plants} (temperature pattern inherited from AridClimatePlace) | ⊑ ∀`dry_season_in`.{all year} | `MonsoonClimatePlace` | CA, TBox | Cairo |
-| `MediterraneanClimatePlace` | ⊑ `SubtropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{winter}; ⊑ ∃`has_temperature_pattern`.{hot dry summers} | ⊑ ∀`dry_season_in`.{summer} | `OceanicClimatePlace` | CA, TBox | Perth |
+| `MediterraneanClimatePlace` | ⊑ `SubtropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{winter}; ⊑ ∃`has_temperature_pattern`.{warm or hot dry summers} | ⊑ ∀`dry_season_in`.{summer} | `OceanicClimatePlace` | CA, TBox | Perth |
 | `OceanicClimatePlace` | ⊑ `TemperateClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{mild winters and cool summers}; ⊑ ∃`has_vegetation`.{temperate broadleaf forest} | ⊑ ∀`dry_season_in`.{none: rain in every season} | `MediterraneanClimatePlace` | CA, TBox | Wellington |
 | `Fjord` | ⊑ `GlacialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`Glacier` | ⊑ ∀`has_cross_section`.`UShapedProfile` | `Ria` | TBox | Sognefjord |
 | `Ria` | ⊑ `FluvialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`River` | ⊑ ∀`has_cross_section`.`VShapedProfile` | `Fjord` | TBox | Ría de Vigo |
@@ -135,7 +135,7 @@ unnamed rulebook.
 
 | Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CentralBank` | ⊑ `PublicAuthority` ⊑ `Organisation` | ⊑ ∃`issues_currency`.`NationalCurrency`; ⊑ ∃`lender_of_last_resort_to`.{commercial banks} | ⊑ ∀`owned_by`.{the state} | `CommercialBank` | CA, TBox | Bank of Canada |
+| `CentralBank` | ⊑ `PublicAuthority` ⊑ `Organisation` | ⊑ ∃`issues_currency`.`NationalCurrency`; ⊑ ∃`lender_of_last_resort_to`.{private commercial banks} | ⊑ ∀`owned_by`.{the state} | `CommercialBank` | CA, TBox | Bank of Canada |
 | `CommercialBank` | ⊑ `ProfitSeekingFirm` ⊑ `Organisation` | ⊑ ∃`takes_deposits_from`.{the public}; ⊑ ∃`listed_on`.`StockExchange` | ⊑ ∀`owned_by`.{private shareholders} | `CentralBank` | CA, TBox | Santander |
 | `PublicAuthority` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{the government} |  | `ProfitSeekingFirm` | Parent | (a body that answers to the government) |
 | `ProfitSeekingFirm` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{its shareholders} |  | `PublicAuthority` | Parent | (a company run for its shareholders) |
@@ -144,7 +144,7 @@ unnamed rulebook.
 | `StateIssuedMoney` | ⊑ `Money` | ⊑ ∃`accepted_for`.{paying taxes} |  | `DecentralizedDigitalMoney` | Parent | (money a state issues) |
 | `DecentralizedDigitalMoney` | ⊑ `Money` |  |  | `StateIssuedMoney` | Parent | (money no state issues) |
 
-Excluded members: note-issuing commercial banks (HSBC, Standard Chartered, Bank of China, the Scottish and Northern
+Excluded members: note-issuing private commercial banks (HSBC, Standard Chartered, Bank of China, the Scottish and Northern
 Irish banks), partly privately owned central banks (the Federal Reserve banks, the Swiss National Bank, the Bank of
 Japan), stablecoins and central bank digital currencies. `DAXCompany` / `FTSE100Company`, `PublicCompany` /
 `PrivateCompany` and `G7Economy` / `BRICSEconomy` were dropped (see `inventory/finance.md`).
@@ -163,8 +163,8 @@ meets the two-axiom rule without a repeated axiom.
 | `Ectotherm` | ⊑ `Animal` | ⊑ ∃`warms_body_by`.{heat from its surroundings} |  | `Endotherm` | Parent | (a cold-blooded animal) |
 | `ViralDisease` | ⊑ `AcellularPathogenDisease` ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.`Virus` | ⊑ ∀`treated_by`.`AntiviralDrug` | `BacterialDisease` | CA, TBox | influenza |
 | `BacterialDisease` | ⊑ `CellularPathogenDisease` ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.`Bacterium` | ⊑ ∀`treated_by`.`Antibiotic` | `ViralDisease` | CA, TBox | tuberculosis |
-| `AcellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a pathogen that reproduces only inside host cells} |  | `CellularPathogenDisease` | Parent | (a disease of a non-cellular pathogen) |
-| `CellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a pathogen that can reproduce on its own} |  | `AcellularPathogenDisease` | Parent | (a disease of a cellular pathogen) |
+| `AcellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a pathogen that uses its host cell's ribosomes} |  | `CellularPathogenDisease` | Parent | (a disease of a non-cellular pathogen) |
+| `CellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a pathogen with its own ribosomes} |  | `AcellularPathogenDisease` | Parent | (a disease of a cellular pathogen) |
 | `Insect` | ⊑ `Arthropod` | ⊑ ∃`has_antennae`.{one pair}; ⊑ ∃`breathes_with`.{tracheae} | ⊑ ∀`has_leg_count`.{six} | `Arachnid` | TBox | the honeybee |
 | `Arachnid` | ⊑ `Arthropod` | ⊑ ∃`has_part`.{fangs}; ⊑ ∃`breathes_with`.{book lungs} | ⊑ ∀`has_leg_count`.{eight} | `Insect` | TBox | the house spider |
 | `Virus` | ⊑ `Pathogen` |  |  | `Bacterium` | Filler | (what causes a viral disease) |

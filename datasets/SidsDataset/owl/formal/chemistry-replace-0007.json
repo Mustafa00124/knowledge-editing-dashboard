@@ -1,119 +1,119 @@
 {
- "id": "chemistry-replace-0007",
- "notes": "",
- "entities": {
-  "nylon": "nylon",
-  "united_states": "the United States",
-  "dupont": "DuPont",
-  "japan": "Japan",
-  "washington_d_c": "Washington, D.C.",
-  "tokyo": "Tokyo",
-  "nylon_invented_at_other": null,
-  "dupont_located_in_other": null,
-  "outside_the_united_states": "Outside the United States",
-  "at_dupont": "At DuPont"
- },
- "original": [
-  "invented_in_country(nylon, united_states)"
- ],
- "edit": [
-  "invented_in_country(nylon, japan)"
- ],
- "premises": [
-  "premise_1",
-  "premise_2"
- ],
- "background": {
-  "premise_1": "invented_at(nylon, dupont)",
-  "premise_2": "located_in(dupont, united_states)",
-  "countries": [
-   "united_states : Country",
-   "japan : Country"
+  "id": "chemistry-replace-0007",
+  "notes": "",
+  "entities": {
+    "nylon": "nylon",
+    "united_states": "the United States",
+    "dupont": "DuPont",
+    "japan": "Japan",
+    "washington_d_c": "Washington, D.C.",
+    "tokyo": "Tokyo",
+    "nylon_invented_at_other": null,
+    "dupont_located_in_other": null,
+    "outside_the_united_states": "Outside the United States",
+    "at_dupont": "At DuPont"
+  },
+  "original": [
+    "invented_in_country(nylon, united_states)"
   ],
-  "one_country": "invented_in_country(?p, ?a), Country(?a), invented_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_capital": "has_capital(united_states, washington_d_c)",
-  "new_capital": "has_capital(japan, tokyo)"
- },
- "firm": [
-  "countries",
-  "one_country",
-  "old_capital",
-  "new_capital"
- ],
- "worlds": {
-  "w1": {
-   "note": "premise 1 gives way",
-   "gives_up": [
-    "premise_1"
-   ],
-   "adds": [
-    "invented_at(nylon, nylon_invented_at_other)"
-   ]
-  },
-  "w2": {
-   "note": "premise 2 gives way",
-   "gives_up": [
+  "edit": [
+    "invented_in_country(nylon, japan)"
+  ],
+  "premises": [
+    "premise_1",
     "premise_2"
-   ],
-   "adds": [
-    "located_in(dupont, dupont_located_in_other)",
-    "dupont_located_in_other : Country"
-   ]
+  ],
+  "background": {
+    "premise_1": "invented_at(nylon, dupont)",
+    "premise_2": "located_in(dupont, united_states)",
+    "countries": [
+      "united_states : Country",
+      "japan : Country"
+    ],
+    "one_country": "invented_in_country(?p, ?a), Country(?a), invented_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
+    "old_capital": "has_capital(united_states, washington_d_c)",
+    "new_capital": "has_capital(japan, tokyo)"
+  },
+  "firm": [
+    "countries",
+    "one_country",
+    "old_capital",
+    "new_capital"
+  ],
+  "worlds": {
+    "w1": {
+      "note": "premise 1 gives way",
+      "gives_up": [
+        "premise_1"
+      ],
+      "adds": [
+        "invented_at(nylon, nylon_invented_at_other)"
+      ]
+    },
+    "w2": {
+      "note": "premise 2 gives way",
+      "gives_up": [
+        "premise_2"
+      ],
+      "adds": [
+        "located_in(dupont, dupont_located_in_other)",
+        "dupont_located_in_other : Country"
+      ]
+    }
+  },
+  "bridge_refs": {
+    "premise_1": "Nylon was invented at DuPont's Experimental Station.",
+    "premise_2": "DuPont's Experimental Station is in the United States.",
+    "new_capital": "The capital of Japan is Tokyo.",
+    "q1.given.0": "Nylon was invented at DuPont's Experimental Station.",
+    "q2.given.0": "DuPont's Experimental Station is in the United States."
+  },
+  "queries": [
+    {
+      "ask": [
+        "invented_at(nylon, dupont)",
+        "located_in(dupont, united_states)"
+      ],
+      "q": 0
+    },
+    {
+      "given": [
+        "invented_at(nylon, dupont)"
+      ],
+      "find": "dupont located_in ?",
+      "worlds": [
+        "w2"
+      ],
+      "candidates": [
+        "united_states",
+        "japan"
+      ],
+      "q": 1
+    },
+    {
+      "find": "nylon : ?",
+      "choices": {
+        "at_dupont": "invented_at value dupont",
+        "outside_the_united_states": "not (invented_in_country value united_states)"
+      },
+      "given": [
+        "located_in(dupont, united_states)"
+      ],
+      "worlds": [
+        "w1"
+      ],
+      "q": 2
+    },
+    {
+      "find": "nylon invented_in_country/has_capital ?",
+      "candidates": [
+        "washington_d_c",
+        "tokyo"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "invented_in_country(nylon, united_states)"
   }
- },
- "bridge_refs": {
-  "premise_1": "Nylon was invented at DuPont.",
-  "premise_2": "DuPont is in the United States.",
-  "new_capital": "The capital of Japan is Tokyo.",
-  "q1.given.0": "Nylon was invented at DuPont.",
-  "q2.given.0": "DuPont is in the United States."
- },
- "queries": [
-  {
-   "ask": [
-    "invented_at(nylon, dupont)",
-    "located_in(dupont, united_states)"
-   ],
-   "q": 0
-  },
-  {
-   "given": [
-    "invented_at(nylon, dupont)"
-   ],
-   "find": "dupont located_in ?",
-   "worlds": [
-    "w2"
-   ],
-   "candidates": [
-    "united_states",
-    "japan"
-   ],
-   "q": 1
-  },
-  {
-   "find": "nylon : ?",
-   "choices": {
-    "at_dupont": "invented_at value dupont",
-    "outside_the_united_states": "not (invented_in_country value united_states)"
-   },
-   "given": [
-    "located_in(dupont, united_states)"
-   ],
-   "worlds": [
-    "w1"
-   ],
-   "q": 2
-  },
-  {
-   "find": "nylon invented_in_country/has_capital ?",
-   "candidates": [
-    "washington_d_c",
-    "tokyo"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "invented_in_country(nylon, united_states)"
- }
 }

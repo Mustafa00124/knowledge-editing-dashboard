@@ -34,3 +34,30 @@ items under "Deferred" are known and intentionally left for phase 2.
 - Many-valued 0006 replace records (functional question keeps the old value, other golds drop it): waiting for the user's decision.
 - 1:1 inserts occupying a real slot (made-up item becomes the best-selling, the most famous, ...): needs a made-up object too.
 - Evidence failures (well-known facts tagged derived): new members or rarer properties.
+
+## Phase 2a (2026-11-26)
+
+| Codex concern | What changed | Records |
+| --- | --- | --- |
+| Many-valued 0006 revisions keep the old value but other golds drop it | The edits are exclusive at the grain asked (one main language, setting city, exile island, ...): the edit retracts the old value, the functional question expects no (reason `exclusive`); derived and propositional golds unchanged | replace-0006, every topic |
+| Real gene still encodes the protein next to the made-up one | Distractor is the INS gene | biology-insert-0004, d102 |
+| "wild cat" / "marl cat" cue the family | Made-up animal "the marvessa" (0/0/0 in Dolma, RedPajama, DCLM); description "carnivore" | biology-insert-0007, d103 |
+| Old Frankfurt listing lingers | Every listing question asks the primary listing | finance replace/delete 0005, d103 |
+| "on Apollo 11" without a premise | "on his Apollo mission" | people-insert-0002 |
+| "three corners" not stated | "the corner angles" | mathematics-insert-0011 |
+| Strings need bowing or plucking (piano) | "bowed, plucked or struck" | literature 0011 |
+| Premise names a multinational | The site: DuPont's Experimental Station, Bayer's laboratory in Elberfeld, Ericsson's laboratory in Lund | chemistry 0007, d104; technology 0008 |
+| F10 treatment universals | "used against the pathogen that causes X" | biology |
+| F11 cellular pathogens reproduce on their own (Chlamydia) | Consequence is ribosomes: a cellular pathogen has its own, a non-cellular one uses its host cell's | biology |
+| F12 one gene one protein | "Genes carry the instructions for making proteins" | biology |
+| F14 arid climates | "hot desert climate" | geography |
+| F15 Mediterranean summers; Koppen puts Mediterranean in the temperate group | "warm or hot, dry summers"; the broad-zone question names the Trewartha scheme | geography 0003 |
+| F22/F23 bank ownership (SNB, BoJ, SBI) | Central banks are controlled by the state; the class is private commercial banks | finance |
+| F24 centrally issued tokens (USDC) | "decentralized cryptocurrency" | finance |
+| F25 commercial banks create deposit money | Questions ask about new banknotes | finance 0011 |
+| F30 Apollo 7 and 9 | "Apollo command module pilot of a Moon landing" | people 0010 |
+| F33 Jesuit co-founders | "principal founder" | people 0014 |
+| F36 Mongolia joined the UN in 1961 | "major Allied power" | history 0009 |
+| Stored facts failing on query wording | Re-counted with simpler pairs (iron AND Fe, lead AND Pb, Gauss AND Riemann, ...) | chemistry, mathematics, technology evidence |
+
+Still deferred: rule families needing a new consequence (F09 reptile hearts, F13 nonmetal conductivity, F16 stratovolcano material, F20 white-dwarf temperature, F27 comic sonnets, F34/F35 pharaoh burials, F21/F28/F31/F32 minor), Technology parents (F17, F19), member swaps (F26 Water Lilies, F03 Nobel venues), F07 Napoleon sovereignty, 1:1 inserts occupying a real slot, evidence failures.

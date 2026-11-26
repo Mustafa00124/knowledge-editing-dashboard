@@ -141,7 +141,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `received_prize_in` | laureate a received their Nobel Prize at the ceremony in city b (one prize per laureate in the Nobel pair; double laureates are excluded) | `functional`, `chain:located_in->received_prize_in_country` | Nelson Mandela received his Nobel Prize in Oslo. |
 | `prize_awarded_by` | laureate a's Nobel Prize was awarded by body b | `cardinality:many`, `subproperty:laureate_selected_by` | Albert Einstein's Nobel Prize was awarded by the Royal Swedish Academy of Sciences. |
 | `walked_on` | person a walked on the surface of celestial body b | `cardinality:many` | Neil Armstrong walked on the Moon. |
-| `in_order_founded_by` | member of a religious order a belongs to an order founded by b | `functional`, `chain:born_in_town->order_founder_born_in` | Pope Francis belongs to an order founded by Ignatius of Loyola. |
+| `in_order_founded_by` | member of a religious order a belongs to an order whose principal founder was b | `functional`, `chain:born_in_town->order_founder_born_in` | Pope Francis belongs to an order whose principal founder was Ignatius of Loyola. |
 | `compatriot_of` | person a is from the same country as person b | `symmetric`, `transitive`, `chain:citizen_of->citizen_of`, `cardinality:many` | Lionel Messi is a compatriot of Diego Maradona. |
 | `teacher_of` | a taught b | `asymmetric`, `inverse:student_of`, `cardinality:many` | Socrates taught Plato. |
 | `student_of` | a was a student of b | `inverse:teacher_of`, `cardinality:many` | Plato was a student of Socrates. |
@@ -161,7 +161,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `order_founded_in` | the order of member a was founded in year b | `functional` | The order of Pope Francis was founded in 1540. |
 | `received_prize_in_country` | laureate a received their Nobel Prize in country b | `functional` | Nelson Mandela received his Nobel Prize in Norway. |
 | `laureate_selected_by` | laureate a was selected for the Nobel Prize by body b | `cardinality:many` | Albert Einstein was selected by the Royal Swedish Academy of Sciences. |
-| `order_founder_born_in` | the founder of the order of member a was born in town b | `functional` | The founder of the order of Pope Francis was born in Loyola. |
+| `order_founder_born_in` | the principal founder of the order of member a was born in town b | `functional` | The principal founder of the order of Pope Francis was born in Loyola. |
 | `burial_place_of` | place a is a burial place of person b (the inverse of buried_in; many people lie in one place) | `inverse:buried_in`, `cardinality:many` | Auvers-sur-Oise is a burial place of Vincent van Gogh. |
 | `birthplace_of` | place a is a birthplace of person b (the inverse of born_in; many people were born in one place) | `inverse:born_in`, `cardinality:many` | Warsaw is a birthplace of Marie Curie. |
 | `lore_bound_to` | a is lore-bound to b (fictional; insert 0015 makes it symmetric and a subproperty of sibling_of) |  | Confucius is lore-bound to Mencius. |
@@ -286,17 +286,17 @@ Includes the textbook economic laws as causal TBox rules.
 | `main_language` | city a has main spoken language b |  | Geneva has French as its main spoken language. |
 | `headquarters_country` | organisation a is headquartered in country (or larger place) b: a headquarters place composed with the places it lies in. Many-valued (a city lies in a country and a continent); records state one country per organisation as a firm rule | `cardinality:many` | Apple is headquartered in the United States. |
 | `accountable_to` | organisation a is ultimately accountable to b |  | The Bank of Canada is ultimately accountable to the government. |
-| `lender_of_last_resort_to` | bank a is the lender of last resort to banks b |  | The Federal Reserve is the lender of last resort to commercial banks. |
+| `lender_of_last_resort_to` | bank a is the lender of last resort to banks b |  | The Federal Reserve is the lender of last resort to private commercial banks. |
 | `takes_deposits_from` | bank a takes deposits from b |  | Santander takes deposits from the public. |
 | `owned_by` | organisation a is owned by b | `subproperty:answers_to` | Santander is owned by private shareholders. |
 | `answers_to` | organisation a must answer to b |  | Santander must answer to its owners. |
 | `accepted_for` | money a is accepted for purpose b (paying taxes) |  | The Swiss franc is accepted for paying taxes. |
 | `exists_as` | money a exists in form b (its main form: one per currency) | `functional`, `subproperty:can_be_held_as` | The Swiss franc exists as banknotes and coins. |
 | `can_be_held_as` | money a can be held as form b |  | The Swiss franc can be held as banknotes and coins. |
-| `new_units_created_by` | new units of currency a are created by method b; one method per currency | `functional`, `chain:requires->creation_requires` | New units of the Swiss franc are created by its central bank. |
+| `new_units_created_by` | new units of currency a are created by method b; one method per currency | `functional`, `chain:requires->creation_requires` | New banknotes of the Swiss franc are created by its central bank. |
 | `requires` | method or process a requires b |  | Mining or staking requires computers that validate blocks of transactions. |
-| `creation_requires` | creating new units of currency a requires b |  | Creating new units of the Swiss franc requires a decision by a central bank. |
-| `issued_under` | new units of currency a are issued under rules b | `chain:written_by->issuing_rules_written_by` | New units of the Swiss franc are issued under the control of a government authority. |
+| `creation_requires` | creating new units of currency a requires b |  | Creating new banknotes of the Swiss franc requires a decision by a central bank. |
+| `issued_under` | new units of currency a are issued under rules b | `chain:written_by->issuing_rules_written_by` | New banknotes of the Swiss franc are issued under the control of a government authority. |
 | `issuing_rules_written_by` | the rules under which currency a is issued are written by b |  | The rules under which the Swiss franc is issued are written by government officials. |
 | `trades_in` | stock exchange a trades in currency b; one currency per exchange | `functional` | The Frankfurt Stock Exchange trades in euros. |
 | `shares_traded_in` | company a's shares trade in currency b (on an exchange where it is listed) | `cardinality:many` | The shares of Siemens trade in euros. |
