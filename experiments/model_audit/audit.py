@@ -574,6 +574,11 @@ def generate_all_vllm(model_key, prompts, max_new_tokens, timings, instruction=C
 def generate_all(model_key, prompts, batch_size, max_new_tokens, timings, instruction=CHAT_INSTRUCTION,
                  shots=CHAT_SHOTS, think_budget=THINK_BUDGET, backend="hf"):
     """Answers, and for a thinking model also its reasoning per prompt (else None)."""
+    if backend == "vllm" and REGISTRY.get(model_key, {}).get("audit_backend") == "hf":
+        # models.json pins a model to transformers when vLLM does not reproduce it faithfully.
+        print(f"{model_key}: transformers backend ({REGISTRY[model_key].get('audit_backend_why', 'models.json')})", flush=True)
+        backend = "hf"
+    timings["backend"] = backend
     if backend == "vllm":
         return generate_all_vllm(model_key, prompts, max_new_tokens, timings, instruction, shots, think_budget)
     import torch
@@ -776,6 +781,7 @@ def main():
     print(f"generated: {timings}", flush=True)
 
     began = time.time()
+    # The judge (Qwen3-4B-Instruct) runs faithfully in vLLM whatever the audited model used.
     judge = (J.VLLMJudge(JUDGE_PATH) if args.backend == "vllm"
              else J.LocalJudge(JUDGE_PATH, batch_size=args.judge_batch_size))
     timings["judge_load_s"] = round(time.time() - began, 1)
@@ -803,7 +809,8 @@ def main():
                "chat_shots": args.chat_shots if args.model in CHAT_MODELS else 0,
                # the worked examples the model saw, so a later change to them shows
                "examples": [list(x) for x in (SHOTS[:args.chat_shots] if args.model in CHAT_MODELS else SHOTS)],
-               "judge": J.JUDGE_MODEL, "backend": args.backend, "split": args.split,
+               "judge": J.JUDGE_MODEL, "backend": timings.get("backend", args.backend), "judge_backend": args.backend,
+               "split": args.split,
                "rubric": J.RUBRIC_VERSION, "judge_check": judge_check, "records": len(records),
                "queries_total": sum(not is_check(r) and not is_locality(r) and not is_in_context(r)
                                     and not is_contextual(r) for r in rows),
