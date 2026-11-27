@@ -522,3 +522,31 @@ class LocalJudge:
         for (i, _), reply in zip(pending, replies):
             verdicts[i] = reasoning_verdict(reply)
         return verdicts
+
+
+class VLLMJudge(LocalJudge):
+    """LocalJudge with vLLM generation (experiments/model_audit/vllm_backend.py):
+    the same chat template, tokenization and decoding; every conversation is
+    scheduled at once instead of in fixed batches. Needs venvs/vllm_venv."""
+
+    def __init__(self, model_path, max_new_tokens=64, max_model_len=8192, gpu_memory_utilization=0.85):
+        import os
+        import sys
+        from transformers import AutoTokenizer
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "model_audit"))
+        import vllm_backend as VB
+        self.tok = AutoTokenizer.from_pretrained(model_path, padding_side="left")
+        self.engine = VB.Engine(model_path, self.tok, max_model_len=max_model_len,
+                                gpu_memory_utilization=gpu_memory_utilization)
+        self.max_new_tokens, self.batch_size = max_new_tokens, None
+
+    def _generate(self, conversations, max_new_tokens=None):
+        if not conversations:
+            return []
+        texts = [self.tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True) for m in conversations]
+        ids = [self.tok(t)["input_ids"] for t in texts]
+        new, _ = self.engine.generate(ids, max_new_tokens or self.max_new_tokens)
+        return [self.tok.decode(x, skip_special_tokens=True) for x in new]
+
+    def shutdown(self):
+        self.engine.shutdown()

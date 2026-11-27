@@ -448,11 +448,11 @@ def strip_specials(text, tok):
     return text
 
 
-def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruction, shots, budget):
+def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruction, shots, budget, engine=None):
     """Answers and reasoning of a thinking model (budget forcing: a model
     still reasoning after `budget` tokens has its reasoning closed and writes
-    the answer in ANSWER_TOKENS more)."""
-    import torch
+    the answer in ANSWER_TOKENS more). With a vLLM `engine` (lm None) the same
+    prompts, tokenization and decoding are used; only generation differs."""
     spec = THINKING_MODELS[model_key]
     texts = [thinking_prompt(tok, p, spec, instruction, shots) for p in prompts]
     # Budget forcing: a short wrap-up line before the closing tag (Qwen3's recommended early exit) makes the model
@@ -460,17 +460,27 @@ def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruct
     close = ("<|end|><|start|>assistant" + HARMONY_FINAL if spec.get("thinking") == "harmony"
              else "\n\nConsidering the limited time, I have to give the answer based on my thinking so far.\n</think>\n\n")
 
+    harmony = spec.get("thinking") == "harmony"
+
     def run(batch_texts, max_new):
-        enc = tok(batch_texts, return_tensors="pt", padding=True, add_special_tokens=spec.get("thinking") != "harmony").to("cuda")
-        with torch.no_grad():
-            gen = lm.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id)
-        tail = gen[:, enc["input_ids"].shape[1]:]
         # Think-tag models: decode with special tokens skipped (</think> is an
         # ordinary token in every template we use; some tokenizers, R1-Distill's,
         # return raw byte pieces otherwise). Harmony needs its channel tokens.
-        harmony = spec.get("thinking") == "harmony"
-        return [t if harmony else strip_specials(fix_bytes(t), tok)
-                for t in tok.batch_decode(tail, skip_special_tokens=False)], int((tail != tok.pad_token_id).sum())
+        if engine is not None:
+            ids = [tok(t, add_special_tokens=not harmony)["input_ids"] for t in batch_texts]
+            new, n = engine.generate(ids, max_new)
+            decoded = [tok.decode(x, skip_special_tokens=False) for x in new]
+        else:
+            import torch
+            enc = tok(batch_texts, return_tensors="pt", padding=True, add_special_tokens=not harmony).to("cuda")
+            with torch.no_grad():
+                gen = lm.generate(**enc, max_new_tokens=max_new, do_sample=False, pad_token_id=tok.pad_token_id)
+            tail = gen[:, enc["input_ids"].shape[1]:]
+            decoded, n = tok.batch_decode(tail, skip_special_tokens=False), int((tail != tok.pad_token_id).sum())
+        return [t if harmony else strip_specials(fix_bytes(t), tok) for t in decoded], n
+
+    if engine is not None:
+        batch_size = max(len(texts), 1)   # vLLM schedules everything itself
 
     order = sorted(range(len(texts)), key=lambda i: -len(texts[i]))
     raw, new_tokens = [None] * len(texts), 0
@@ -503,13 +513,9 @@ def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruct
     return answers, [{"reasoning": r, "forced": i in set(forced)} for i, r in enumerate(reasoning)]
 
 
-def generate_all(model_key, prompts, batch_size, max_new_tokens, timings, instruction=CHAT_INSTRUCTION,
-                 shots=CHAT_SHOTS, think_budget=THINK_BUDGET):
-    """Answers, and for a thinking model also its reasoning per prompt (else None)."""
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-    chat = model_key in CHAT_MODELS
-    began = time.time()
+def load_tokenizer(model_key):
+    """The model's tokenizer, as both backends use it."""
+    from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(MODEL_PATHS[model_key], padding_side="left")
     if REGISTRY.get(model_key, {}).get("tokenizer_file"):
         # transformers 5 loads R1-Distill-Llama's byte-level tokenizer as a
@@ -523,6 +529,58 @@ def generate_all(model_key, prompts, batch_size, max_new_tokens, timings, instru
         tok = fast
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
+    return tok
+
+
+def generate_all_vllm(model_key, prompts, max_new_tokens, timings, instruction=CHAT_INSTRUCTION,
+                      shots=CHAT_SHOTS, think_budget=THINK_BUDGET):
+    """generate_all with vLLM (vllm_backend.py): the same prompt text,
+    tokenization, decoding and cleaning; only the decoding loop differs."""
+    import vllm_backend as VB
+    chat = model_key in CHAT_MODELS
+    began = time.time()
+    tok = load_tokenizer(model_key)
+    if model_key in THINKING_MODELS:
+        spec = THINKING_MODELS[model_key]
+        harmony = spec.get("thinking") == "harmony"
+        sample = [tok(thinking_prompt(tok, p, spec, instruction, shots), add_special_tokens=not harmony)["input_ids"]
+                  for p in prompts]
+        engine = VB.Engine(MODEL_PATHS[model_key], tok, max_model_len=VB.max_len_for(sample, think_budget + ANSWER_TOKENS + 64))
+        timings["model_load_s"] = round(time.time() - began, 1)
+        began = time.time()
+        out, thoughts = generate_thinking(None, tok, model_key, prompts, 0, timings, instruction, shots, think_budget,
+                                          engine=engine)
+        timings["generate_s"] = round(time.time() - began, 1)
+    else:
+        texts = [prompt_text(tok, p, chat, instruction, shots) for p in prompts]
+        ids = [tok(t)["input_ids"] for t in texts]   # special tokens on, as the transformers path tokenizes
+        engine = VB.Engine(MODEL_PATHS[model_key], tok, max_model_len=VB.max_len_for(ids, max_new_tokens))
+        timings["model_load_s"] = round(time.time() - began, 1)
+        began = time.time()
+        new, n = engine.generate(ids, max_new_tokens)
+        # Base models: transformers stops at BASE_STOPS; here the answer runs on and clean() cuts it at the
+        # same place, so the text is the same.
+        out = [clean(tok.decode(x, skip_special_tokens=True), chat) for x in new]
+        thoughts = None
+        timings["generate_s"] = round(time.time() - began, 1)
+        timings["generated_tokens"] = n
+    began = time.time()
+    engine.shutdown()
+    timings["unload_s"] = round(time.time() - began, 1)
+    timings["backend"] = "vllm"
+    return out, thoughts
+
+
+def generate_all(model_key, prompts, batch_size, max_new_tokens, timings, instruction=CHAT_INSTRUCTION,
+                 shots=CHAT_SHOTS, think_budget=THINK_BUDGET, backend="hf"):
+    """Answers, and for a thinking model also its reasoning per prompt (else None)."""
+    if backend == "vllm":
+        return generate_all_vllm(model_key, prompts, max_new_tokens, timings, instruction, shots, think_budget)
+    import torch
+    from transformers import AutoModelForCausalLM
+    chat = model_key in CHAT_MODELS
+    began = time.time()
+    tok = load_tokenizer(model_key)
     lm = AutoModelForCausalLM.from_pretrained(MODEL_PATHS[model_key], dtype=torch.bfloat16).to("cuda").eval()
     torch.cuda.synchronize()
     timings["model_load_s"] = round(time.time() - began, 1)
@@ -642,6 +700,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", required=True, choices=sorted(MODEL_PATHS))
     p.add_argument("--records", default=DEFAULT_RECORDS)
+    p.add_argument("--split", default="all", choices=("all", "main", "dev"),
+                   help="main or dev only: audit that split's records (overrides --records); the dashboard "
+                        "names such a run <model>_<split>, so it never overwrites the model's full run")
     p.add_argument("--topics", default="", help="comma-separated topics to audit (empty: all)")
     p.add_argument("--only_types", default="",
                    help="comma-separated query types to ask (e.g. related); their checks and in-context "
@@ -657,6 +718,9 @@ def main():
                         "user/assistant turns")
     p.add_argument("--think_budget", type=int, default=THINK_BUDGET,
                    help="thinking models: new tokens to reason in before the reasoning is closed for them")
+    p.add_argument("--backend", default="hf", choices=("hf", "vllm"),
+                   help="generation for the audited model and the judge: transformers' generate (hf) or vLLM "
+                        "(vllm; run with venvs/vllm_venv). Same prompts, tokenization and decoding either way.")
     p.add_argument("--run_name", required=True)
     p.add_argument("--out_root", default=DEFAULT_OUT_ROOT)
     launch_guard.add_argument(p)
@@ -668,6 +732,8 @@ def main():
     t0 = time.time()
     timings = {}
     topics = {t.strip() for t in args.topics.split(",") if t.strip()}
+    if args.split != "all":
+        args.records = os.path.join(PROJECT_ROOT, "datasets", "SidsDataset", "records" if args.split == "main" else "dev")
     records = load_records(args.records, topics)
     rows = query_rows(records)
     relations, _ = SID.load_relations()
@@ -696,7 +762,7 @@ def main():
     if REGISTRY.get(args.model, {}).get("chat_shots") is not None and args.chat_shots == CHAT_SHOTS:
         args.chat_shots = REGISTRY[args.model]["chat_shots"]
     responses, thoughts = generate_all(args.model, [r["prompt"] for r in rows], args.batch_size, args.max_new_tokens,
-                                       timings, instruction, args.chat_shots, args.think_budget)
+                                       timings, instruction, args.chat_shots, args.think_budget, args.backend)
     for r, resp in zip(rows, responses):
         r["response"] = resp
     if thoughts:
@@ -710,7 +776,8 @@ def main():
     print(f"generated: {timings}", flush=True)
 
     began = time.time()
-    judge = J.LocalJudge(JUDGE_PATH, batch_size=args.judge_batch_size)
+    judge = (J.VLLMJudge(JUDGE_PATH) if args.backend == "vllm"
+             else J.LocalJudge(JUDGE_PATH, batch_size=args.judge_batch_size))
     timings["judge_load_s"] = round(time.time() - began, 1)
     began = time.time()
     todo = [r for r in rows if r["judged"]]
@@ -736,7 +803,7 @@ def main():
                "chat_shots": args.chat_shots if args.model in CHAT_MODELS else 0,
                # the worked examples the model saw, so a later change to them shows
                "examples": [list(x) for x in (SHOTS[:args.chat_shots] if args.model in CHAT_MODELS else SHOTS)],
-               "judge": J.JUDGE_MODEL,
+               "judge": J.JUDGE_MODEL, "backend": args.backend, "split": args.split,
                "rubric": J.RUBRIC_VERSION, "judge_check": judge_check, "records": len(records),
                "queries_total": sum(not is_check(r) and not is_locality(r) and not is_in_context(r)
                                     and not is_contextual(r) for r in rows),

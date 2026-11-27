@@ -3,19 +3,20 @@
  "label": "Model audit",
  "description": "Before any editing: asks a model every Sid's Dataset question that has a pre-edit answer to check (derived queries, determinate or not, and locality against its reference), and has the local Qwen3-4B judge decide whether it gives that answer (the judge sees only that answer). Launched from the Model audit page.",
  "script": "audit.py",
- "venv": "${PROJECT_ROOT}/venvs/easyedit_venv/bin/python",
+ "venv": "${PROJECT_ROOT}/venvs/vllm_venv/bin/python",
  "out_root": "${PROJECT_ROOT}/results/model_audit",
  "queue": false,
  "resources": {
   "partition": "AAIL",
   "gres": "gpu:1",
-  "cpus_per_task": 2,
+  "cpus_per_task": 8,
   "mem": "96G"
  },
  "run_name_always": [
   "model",
   "instruction",
-  "chat_shots"
+  "chat_shots",
+  "split"
  ],
  "fields": [
   {
@@ -114,6 +115,48 @@
      "value": "gpt-oss-20b"
     }
    ]
+  },
+  {
+   "name": "split",
+   "label": "Split",
+   "type": "string",
+   "default": "all",
+   "sweepable": false,
+   "options": [
+    {
+     "label": "all (main + dev)",
+     "value": "all"
+    },
+    {
+     "label": "main only",
+     "value": "main"
+    },
+    {
+     "label": "dev only",
+     "value": "dev"
+    }
+   ],
+   "note": "main or dev only audits that split (overriding Records) and names the run <model>_<split>, so it never overwrites the model's full run",
+   "run_name_skip_default": true,
+   "run_name_bare": true
+  },
+  {
+   "name": "backend",
+   "label": "Generation backend",
+   "type": "string",
+   "default": "vllm",
+   "sweepable": false,
+   "options": [
+    {
+     "label": "vLLM (fast; venvs/vllm_venv)",
+     "value": "vllm"
+    },
+    {
+     "label": "transformers generate",
+     "value": "hf"
+    }
+   ],
+   "note": "how the audited model and the judge generate; same prompts, tokenization and decoding either way (vLLM matched transformers on 97% of scores, qwen3-4b-think dev, 2026-11-27)"
   },
   {
    "name": "think_budget",
