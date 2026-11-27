@@ -1,10 +1,10 @@
 # Knowledge Editing
 
 Compares knowledge editing methods across language models and benchmarks.
-Main experiments and hyperparameter sweeps use a **core set of 9**
-(since 2026-10-19), centred on editing the logical structure of knowledge
+Main experiments and hyperparameter sweeps use a **core set of 10**
+(SADR added 2026-11-27), centred on editing the logical structure of knowledge
 rather than single associations: FT-M (fine-tuning on every answer token,
-`--method ft`), LoRA, ROME, AlphaEdit, FiDAL,
+`--method ft`), LoRA, ROME, SADR (ROME with selective attention drift restriction), AlphaEdit, FiDAL,
 FiNE, and three **portability editors** that write in what follows from an
 edit: IFMET, LTI and LoCo (`core: true` in
 `experiments/run_experiment/dashboard.json`; see

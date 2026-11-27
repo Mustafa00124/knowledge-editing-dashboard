@@ -51,7 +51,7 @@ ABSTAIN_TARGET = "I don't know"
 
 # Locate-and-edit methods edit at the subject's last token, so the subject has
 # to appear verbatim, exactly once, in the edit prompt.
-SUBJECT_METHODS = {"rome", "memit", "pmet", "alphaedit", "wilke", "fine", "nmke", "fidal", "kn", "cake",
+SUBJECT_METHODS = {"rome", "sadr", "memit", "pmet", "alphaedit", "wilke", "fine", "nmke", "fidal", "kn", "cake",
                    "ifmet", "lti"}
 
 

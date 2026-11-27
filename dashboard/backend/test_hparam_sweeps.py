@@ -18,6 +18,13 @@ def request(**extra):
 
 
 class HeldConstantTests(unittest.TestCase):
+    def test_sadr_attention_settings_are_sweepable(self):
+        _, _, runs, _ = hparam_sweeps.plan(request(methods={"sadr": {"sadr_weight": [0, 0.01]}}))
+        self.assertEqual(len(runs), 2)
+        settings = {row["key"]: row for row in hparam_sweeps.effective_settings("sadr", "qwen3-4b")}
+        self.assertEqual(settings["sadr_weight"]["value"], 0.01)
+        self.assertTrue(settings["sadr_selective"]["value"])
+
     def test_sweep_points_carry_held_values_but_not_in_their_names(self):
         _, _, runs, _ = hparam_sweeps.plan(request(fixed={"rome": {"qwen3-4b": {"kl_factor": 0.1}}}))
         self.assertEqual(len(runs), 2)
@@ -54,7 +61,7 @@ class MethodInvestigationTests(unittest.TestCase):
     """One investigation per method family owns every setting of its methods."""
 
     # The core method set: methods outside it (FT-L, MEMIT, PMET, WilKE, KN, NMKE, CaKE, IKE, SCR) are no longer swept.
-    FAMILIES = {"finetuning": {"ft", "lora"}, "locate_edit": {"rome", "alphaedit"},
+    FAMILIES = {"finetuning": {"ft", "lora"}, "locate_edit": {"rome", "sadr", "alphaedit"},
                 "dynamic_locate_edit": {"fidal"}, "neuron_editors": {"fine"},
                 "portability": {"ifmet", "lti", "loco"}}
 

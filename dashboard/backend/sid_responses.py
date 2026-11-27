@@ -48,7 +48,7 @@ import config
 
 MAIN_MODELS = ["qwen3-4b-instruct-2507", "olmo-3-7b-instruct", "llama-3.1-8b-instruct", "mistral-7b-instruct-v0.1"]
 METHODS = [
-    ("ft", "FT-M"), ("lora", "LoRA"), ("rome", "ROME"), ("alphaedit", "AlphaEdit"), ("fidal", "FiDAL"),
+    ("ft", "FT-M"), ("lora", "LoRA"), ("rome", "ROME"), ("sadr", "SADR (ROME)"), ("alphaedit", "AlphaEdit"), ("fidal", "FiDAL"),
     ("fine", "FiNE"), ("ifmet", "IFMET"), ("lti", "LTI"), ("loco", "LoCo"),
 ]
 METHOD_KEYS = [m for m, _ in METHODS]

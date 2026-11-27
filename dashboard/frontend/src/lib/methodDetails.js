@@ -6,6 +6,30 @@
 // this file only adds the "what is this and how does it work" text that
 // dashboard.json was never meant to carry.
 export const METHOD_DETAILS = {
+  sadr: {
+    tagline: 'ROME with selective attention drift restriction.',
+    paper: 'Wang et al., "Revealing and Mitigating Over-Attention in Knowledge Editing" (ICLR 2025, arXiv:2502.14838).',
+    howItWorks:
+      'Uses ROME\'s rank-one weight update, adding an attention regularizer while fitting the value vector. ' +
+      'At each layer, a head is constrained only when its attention from the last prompt token to the subject ' +
+      'exceeds the maximum across heads before editing. The selected heads are trained to preserve the ' +
+      'original attention distribution. No external memory or trained editor is needed.',
+    stepMeaning: 'One fact edited. The value-vector optimization runs inside each edit; single and sequential modes are supported.',
+    files: [
+      { path: 'experiments/run_experiment/sadr.py', note: 'SADR objective; reuses EasyEdit ROME for the key and rank-one solve' },
+      { path: 'experiments/run_experiment/hparams/SADR/', note: 'ROME settings plus SADR controls, inherited per model and not independently tuned' },
+    ],
+    keyHyperparams: [
+      { name: 'sadr_weight', meaning: 'attention penalty coefficient; 0.01 matches the author\'s active script (100 times 1e-4)' },
+      { name: 'sadr_selective', meaning: 'true selects only over-attending heads; false constrains every head as an ablation' },
+      { name: 'early_stop_loss', meaning: 'stop when total loss falls below this value; null runs the full optimization budget' },
+      { name: 'layers / v_lr / v_num_grad_steps', meaning: 'ROME editing location and value-vector optimization settings' },
+    ],
+    caveats: [
+      'Attention probabilities require eager attention during editing, increasing memory use. The previous attention implementation is restored afterward.',
+      'The integration is SADR on ROME; it does not apply SADR to every other editor in the suite.',
+    ],
+  },
   ft: {
     tagline: 'FT-M: gradient-descent finetuning on every target token.',
     paper: 'The generic finetuning baseline as EasyEdit recommends it ("FT-M"): cross-entropy on the target tokens only, with the prompt masked out. Its sibling FT-L is listed separately.',

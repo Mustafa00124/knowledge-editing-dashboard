@@ -103,7 +103,7 @@ class PickRunsTest(Fixture):
     def test_overview_lists_methods_in_tab_order(self):
         o = S.overview()
         self.assertEqual([m["label"] for m in o["methods"]],
-                         ["FT-M", "LoRA", "ROME", "AlphaEdit", "FiDAL", "FiNE", "IFMET", "LTI", "LoCo"])
+                         ["FT-M", "LoRA", "ROME", "SADR (ROME)", "AlphaEdit", "FiDAL", "FiNE", "IFMET", "LTI", "LoCo"])
         self.assertEqual(o["models"], S.MAIN_MODELS)
         self.assertEqual(o["source"], S.DEFAULT_SOURCE)
 

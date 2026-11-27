@@ -38,6 +38,14 @@ class ComboSupportedTests(unittest.TestCase):
             with self.subTest(mode=mode):
                 self.assertTrue(self.supported(method="rome", edit_mode=mode))
 
+    def test_sadr_requires_subjects_and_edits_one_fact_per_call(self):
+        for mode in ("single", "sequential"):
+            self.assertTrue(self.supported(method="sadr", edit_mode=mode))
+        for mode in ("batch", "sequential_batch"):
+            self.assertFalse(self.supported(method="sadr", edit_mode=mode))
+        realtimeqa = os.path.join(ROOT, "datasets/RealTimeQA/realtimeqa_editing.json")
+        self.assertFalse(self.supported(method="sadr", edit_mode="single", data_path=realtimeqa))
+
     def test_batch_size_may_exceed_reset_only_where_reset_is_unused(self):
         # sequential_batch reads both, so the pairing is a contradiction.
         self.assertFalse(self.supported(edit_mode="sequential_batch",

@@ -1,7 +1,7 @@
 """Grouping and aggregation for independent, sequential, and batch edit runs."""
 
 WEIGHT_EDIT_METHODS = {
-    "ft", "ft_l", "lora", "rome", "memit", "pmet", "alphaedit",
+    "ft", "ft_l", "lora", "rome", "sadr", "memit", "pmet", "alphaedit",
     # Dynamic locate-and-edit (dynamic/): they change weights like the
     # rest, they just choose where per fact.
     "wilke", "fine", "nmke", "fidal",
@@ -16,7 +16,7 @@ WEIGHT_EDIT_METHODS = {
 # Knowledge Neurons and CaKE edit weights one fact per call. The
 # portability editors (portability/) all solve for a whole call jointly.
 WEIGHT_EDIT_METHODS = WEIGHT_EDIT_METHODS | {"kn", "cake", "ifmet", "lti", "loco"}
-JOINT_BATCH_METHODS = WEIGHT_EDIT_METHODS - {"rome", "wilke", "fine", "fidal", "kn", "cake"}
+JOINT_BATCH_METHODS = WEIGHT_EDIT_METHODS - {"rome", "sadr", "wilke", "fine", "fidal", "kn", "cake"}
 
 # Two independent choices, spelled as four modes because that is how a run
 # is actually described ("sequential batch of 10, reset every 1000"):

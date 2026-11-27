@@ -1,0 +1,41 @@
+# SADR on ROME (ICLR 2025); see sadr.py.
+# Base settings copied from hparams/ROME/gpt-j-6b.yaml; not retuned.
+# The author script uses attn_W_loss_weight=100 multiplied by 1e-4.
+# Exact match for our downloaded model - adapted from
+# external/EasyEdit/hparams/ROME/gpt-j-6B.yaml, just pointing model_name at
+# the local path and device -> 0 (upstream example used 1; every job here
+# only ever sees one GPU, as cuda:0). Everything else is upstream's own
+# validated config for this exact model.
+
+alg_name: "SADR"
+model_name: models/GPT-J-6B
+stats_dir: experiments/run_experiment/data/stats
+device: 0
+layers: [5]
+fact_token: "subject_last"
+v_num_grad_steps: 20
+v_lr: 5e-1
+v_loss_layer: 27
+v_weight_decay: 0.5
+clamp_norm_factor: 4
+kl_factor: 0.0625
+# Original ROME (kmeng01/memit hparams/ROME) uses true; EasyEdit ships
+# false, which drops the C^-1 whitening that protects unrelated facts.
+mom2_adjustment: true
+context_template_length_params: [[5, 10], [10, 10]]
+rewrite_module_tmp: "transformer.h.{}.mlp.fc_out"
+layer_module_tmp: "transformer.h.{}"
+mlp_module_tmp: "transformer.h.{}.mlp"
+attn_module_tmp: "transformer.h.{}.attn"
+ln_f_module: "transformer.ln_f"
+lm_head_module: "lm_head"
+mom2_dataset: "wikipedia"
+mom2_n_samples: 100000
+mom2_dtype: "float32"
+model_parallel: false
+fp16: false
+
+sadr_weight: 0.01
+sadr_selective: true
+# Set null for fixed-step comparisons.
+early_stop_loss: 0.05

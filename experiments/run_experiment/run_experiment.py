@@ -104,6 +104,7 @@ METHOD_HPARAMS_DIR = {
     "ft_l": "FT-L",
     "lora": "LoRA",
     "rome": "ROME",
+    "sadr": "SADR",
     "memit": "MEMIT",
     "pmet": "PMET",
     "alphaedit": "AlphaEdit",
@@ -143,6 +144,13 @@ FT_METHODS = tuple(FT_OBJECTIVE)
 #             both more faithful to how these methods are meant to be used
 #             and cheaper than calling them fact-by-fact.
 LOCATE_AND_EDIT = {
+    "sadr": {
+        "hparams_module": "sadr",
+        "hparams_class": "SADRHyperParams",
+        "apply_module": "sadr",
+        "apply_fn": "apply_sadr_to_model",
+        "mode": "single",
+    },
     "rome": {
         "hparams_module": "easyeditor.models.rome.rome_hparams",
         "hparams_class": "ROMEHyperParams",
