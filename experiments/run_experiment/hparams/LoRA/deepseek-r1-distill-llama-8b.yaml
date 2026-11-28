@@ -12,7 +12,12 @@ layers: []
 kl_factor: 0
 norm_constraint: false
 lora_dropout: 0.1
-target_modules: ["q_proj", "v_proj"]
+# target_modules (2026-11-27): the MLP projections only (gate_proj, up_proj, down_proj),
+# no attention, so LoRA edits the same part of the network as the locate-and-edit
+# methods (which write into the MLP). Upstream shipped ["q_proj","v_proj"]; these
+# MLP names were confirmed in each model's model.safetensors.index.json
+# (model.layers.N.mlp.{gate,up,down}_proj).
+target_modules: ["gate_proj", "up_proj", "down_proj"]
 
 num_steps: 50
 batch_size: 20

@@ -1,14 +1,15 @@
 # Derived from qwen3-4b.yaml: model_name only.
 # LoRA sets `layers: []`, so unlike the locate-and-edit methods there is no
 # edit-layer choice to inherit or trace here - the only model-specific values
-# are target_modules, and Olmo3ForCausalLM has the same q_proj/v_proj
-# attention projections Qwen does. Nothing here is depth-dependent.
+# are target_modules, and Olmo3ForCausalLM has the same gate_proj/up_proj/down_proj
+# MLP projections Qwen does. Nothing here is depth-dependent.
 # Adapted from external/EasyEdit/hparams/LoRA/qwen2.5-7b.yaml - no
-# Qwen3-4B LoRA hparams shipped. target_modules ["q_proj","v_proj"] kept
-# as upstream's choice (standard efficient-LoRA convention: only
-# query/value projections) - confirmed these attribute names are real on
-# this exact model via model.safetensors.index.json (self_attn.q_proj,
-# self_attn.v_proj both present), not guessed.
+# Qwen3-4B LoRA hparams shipped.
+# target_modules (2026-11-27): the MLP projections only (gate_proj, up_proj, down_proj),
+# no attention, so LoRA edits the same part of the network as the locate-and-edit
+# methods (which write into the MLP). Upstream shipped ["q_proj","v_proj"]; these
+# MLP names were confirmed in each model's model.safetensors.index.json
+# (model.layers.N.mlp.{gate,up,down}_proj).
 #
 # `lr` and `num_steps` below are placeholders - run_experiment.py always
 # overrides them from its --lr/--num_steps CLI args, matching the FT
@@ -24,7 +25,7 @@ layers: []
 kl_factor: 0
 norm_constraint: false
 lora_dropout: 0.1
-target_modules: ["q_proj", "v_proj"]
+target_modules: ["gate_proj", "up_proj", "down_proj"]
 
 num_steps: 50
 batch_size: 20
