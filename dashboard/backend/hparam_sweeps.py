@@ -666,7 +666,10 @@ def plan(req):
         if not req["data_paths"]:
             raise ValueError(f"{inv['label']} has no default datasets; list data_paths")
     # Tuning on Sid's Dataset always edits every dev record: no subset, no smaller screen.
-    if str(req.get("ds_size", "full")) != "full" and any("SidsDataset" in Path(p).parts for p in req["data_paths"]):
+    # The one exception is a setup sweep (purpose: setup), which only builds caches
+    # (covariance statistics, AlphaEdit projections) and reports no tuning result.
+    if (str(req.get("ds_size", "full")) != "full" and req.get("purpose") != "setup"
+            and any("SidsDataset" in Path(p).parts for p in req["data_paths"])):
         raise ValueError("tuning on Sid's Dataset uses every dev record: leave ds_size at full")
     fixed_all = req.get("fixed") or {}
     for method, knob_values in req["methods"].items():

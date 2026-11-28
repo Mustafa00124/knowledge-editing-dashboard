@@ -97,6 +97,8 @@ class LoCoHyperParams:
         "q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
     lr: float = 3e-4
     num_steps: int = 25
+    # Layers the adapter is attached to (as LoRA's `layers`); empty = every layer.
+    layers: list = field(default_factory=list)
     seed: int = 0
     max_length: int = 40  # read by EasyEdit's evaluator
 
@@ -256,7 +258,8 @@ def apply_loco_to_model(model, tok, requests, hparams, copy=False, return_orig_w
 
     peft_model = get_peft_model(model, LoraConfig(
         r=hparams.rank, lora_alpha=hparams.lora_alpha, lora_dropout=hparams.lora_dropout, bias="none",
-        target_modules=list(hparams.target_modules), task_type=TaskType.CAUSAL_LM))
+        target_modules=list(hparams.target_modules), task_type=TaskType.CAUSAL_LM,
+        layers_to_transform=list(hparams.layers) if hparams.layers else None))
     trainable = [p for p in peft_model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(trainable, lr=hparams.lr, weight_decay=0.0)
     torch.manual_seed(hparams.seed)

@@ -401,6 +401,11 @@ class LatinHypercubeTests(unittest.TestCase):
 
 
 class ScreenSplitTests(unittest.TestCase):
+    def test_sids_tuning_needs_every_record(self):
+        sids = [str(hparam_sweeps.config.PROJECT_ROOT / "datasets" / "SidsDataset" / "dev")]
+        with self.assertRaisesRegex(ValueError, "every dev record"):
+            hparam_sweeps.plan(request(ds_size="20", data_paths=sids))
+
     def test_screen_split_is_gone(self):
         with self.assertRaisesRegex(ValueError, "split must be one of dev"):
             hparam_sweeps.plan(request(split="screen"))

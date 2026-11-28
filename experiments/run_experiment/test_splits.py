@@ -95,11 +95,12 @@ class SidsSplitTests(unittest.TestCase):
         self.requests = sids_requests.load_sids_requests(self.DATA)
         self.info = splits.load(self.DATA)
 
-    def test_dev_is_every_record_in_dev_folder(self):
+    def test_dev_is_every_revision_and_expansion_record_in_dev_folder(self):
         dev = splits.select(self.dev_requests, self.DEV, "dev")
-        self.assertEqual(len(dev), len(self.dev_requests))
-        self.assertEqual({r["sids"]["id"] for r in dev}, set(self.info["dev"]))
-        self.assertEqual({r["sids"]["edit_operation"] for r in dev}, {"replace", "delete", "insert"})
+        wanted = {r["sids"]["id"] for r in self.dev_requests if r["sids"]["edit_operation"] in ("replace", "insert")}
+        self.assertEqual({r["sids"]["id"] for r in dev}, wanted)
+        self.assertEqual(set(self.info["dev"]), wanted)
+        self.assertEqual({r["sids"]["edit_operation"] for r in dev}, {"replace", "insert"})  # no contraction
 
     def test_dev_never_reaches_test(self):
         dev = set(self.info["dev"])
