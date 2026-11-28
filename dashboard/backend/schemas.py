@@ -64,14 +64,14 @@ class SweepRequest(BaseModel):
     fraction: Optional[Union[int, str, Dict[str, Union[int, str]]]] = None
     centre_points: int = 3
     centre: Dict[str, Dict[str, Any]] = {}
-    # The tuning plan's step (0 screen, 1 factorial, 2 groups, 3 one at a
-    # time); a factorial is step 1 when left out.
+    # The tuning plan's stage or step label shown on the dashboard; a factorial is
+    # step 1 when left out.
     step: Optional[int] = None
     # lhs only: how many sampled points (besides the run at the current
     # settings), and the seed the draw depends on.
     samples: int = 0
     lhs_seed: int = 0
-    # dev, or screen (Sid's Dataset: 10 of the dev edits).
+    # Always dev: tuning edits every dev record.
     split: str = "dev"
     # "setup" for runs that only prepare something (covariance statistics)
     # and are kept off the tuning results.

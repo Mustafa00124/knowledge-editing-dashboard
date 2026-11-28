@@ -84,39 +84,33 @@ if __name__ == "__main__":
 
 
 class SidsSplitTests(unittest.TestCase):
-    """Sid's Dataset: a split by record id (scripts/make_sids_split.py)."""
+    """Sid's Dataset: dev = every record in dev/, test = every record in records/
+    (scripts/make_sids_split.py). Every run uses its whole split; there is no subset."""
+    DEV = os.path.join(splits.DATASETS_DIR, "SidsDataset", "dev")
     DATA = os.path.join(splits.DATASETS_DIR, "SidsDataset", "records")
 
     def setUp(self):
         import sids_requests
+        self.dev_requests = sids_requests.load_sids_requests(self.DEV)
         self.requests = sids_requests.load_sids_requests(self.DATA)
         self.info = splits.load(self.DATA)
 
-    def test_dev_is_40_replace_edits_covering_every_topic_box_and_property(self):
-        dev = splits.select(self.requests, self.DATA, "dev")
-        self.assertEqual(len(dev), 40)
-        meta = [r["sids"] for r in dev]
-        self.assertEqual({m["edit_operation"] for m in meta}, {"replace"})
-        cells = {(m["topic"], m["box"]) for m in meta}
-        self.assertEqual(len(cells), 30)  # 10 topics x 3 boxes
-        self.assertEqual(set(self.info["dev_rbox_properties"].values()),
-                         {"functional", "transitive", "symmetric", "asymmetric", "inverse", "subproperty", "chain"})
+    def test_dev_is_every_record_in_dev_folder(self):
+        dev = splits.select(self.dev_requests, self.DEV, "dev")
+        self.assertEqual(len(dev), len(self.dev_requests))
+        self.assertEqual({r["sids"]["id"] for r in dev}, set(self.info["dev"]))
+        self.assertEqual({r["sids"]["edit_operation"] for r in dev}, {"replace", "delete", "insert"})
 
-    def test_dev_and_its_deletes_never_reach_test(self):
-        dev = {r["sids"]["id"] for r in splits.select(self.requests, self.DATA, "dev")}
+    def test_dev_never_reaches_test(self):
+        dev = set(self.info["dev"])
         test = {r["sids"]["id"] for r in splits.select(self.requests, self.DATA, "test")}
         self.assertFalse(dev & test)
-        self.assertFalse({i.replace("-replace-", "-delete-") for i in dev} & test)
         self.assertEqual(len(test), self.info["test_count"])
-        self.assertEqual(splits.sizes(self.DATA), {"dev": 40, "test": len(test), "screen": 10})
+        self.assertEqual(splits.sizes(self.DATA), {"dev": len(dev), "test": len(test)})
 
-    def test_screen_is_one_abox_edit_per_topic_from_dev(self):
-        dev = {r["sids"]["id"] for r in splits.select(self.requests, self.DATA, "dev")}
-        screen = [r["sids"] for r in splits.select(self.requests, self.DATA, "screen")]
-        self.assertEqual(len(screen), 10)
-        self.assertTrue({m["id"] for m in screen} <= dev)
-        self.assertEqual({m["box"] for m in screen}, {"abox"})
-        self.assertEqual(len({m["topic"] for m in screen}), 10)
+    def test_no_screen_subset(self):
+        self.assertNotIn("screen", self.info)
+        self.assertNotIn("screen", splits.CHOICES)
 
     def test_rebuild_reproduces_the_file(self):
         import importlib.util

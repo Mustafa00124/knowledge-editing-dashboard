@@ -15,8 +15,8 @@ plan: each setting at a low and a high value, the full 2^k design or a
 standard 2^(k-p) fraction, plus centre points; see factorial.py and
 factorial_designs below); every point is an ordinary run_experiment job (same submission
 path, logs and job table as the Experiments page) with three differences:
-it edits dev records only (--split dev, or `split: screen`, Sid's
-Dataset's 10-edit subset of dev), evaluates only before editing and at the end
+it edits every dev record (--split dev; on Sid's Dataset ds_size must stay full),
+evaluates only before editing and at the end
 (--final_only), and passes the swept values as --hparam overrides.
 
 On disk, one folder per sweep:
@@ -585,7 +585,7 @@ def _public_design(info):
     return {k: v for k, v in info.items() if k not in ("corners", "middles")}
 
 
-SPLITS = ("dev", "screen")
+SPLITS = ("dev",)
 
 
 def _split(req):
@@ -665,10 +665,9 @@ def plan(req):
         req["data_paths"] = default_datasets(inv, exp_cfg) or []
         if not req["data_paths"]:
             raise ValueError(f"{inv['label']} has no default datasets; list data_paths")
-    if split == "screen":
-        not_sids = [p for p in req["data_paths"] if "SidsDataset" not in Path(p).parts]
-        if not_sids:
-            raise ValueError(f"only Sid's Dataset has a screen split, not {not_sids[0]}")
+    # Tuning on Sid's Dataset always edits every dev record: no subset, no smaller screen.
+    if str(req.get("ds_size", "full")) != "full" and any("SidsDataset" in Path(p).parts for p in req["data_paths"]):
+        raise ValueError("tuning on Sid's Dataset uses every dev record: leave ds_size at full")
     fixed_all = req.get("fixed") or {}
     for method, knob_values in req["methods"].items():
         if method not in inv["methods"]:
@@ -1623,7 +1622,16 @@ def estimate(req):
     _, inv, runs, skipped = plan(req)
     per_record = {"ft": 1.0, "ft_l": 1.0, "lora": 1.5, "fine": 20, "cake": 60, "kn": 25, "ike": 3, "scr": 3}
     records = req.get("ds_size", "full")
-    n = (10 if req.get("split") == "screen" else 100) if records in ("full", None) else int(records)
+    if records in ("full", None):
+        # every dev record of the first dataset (Sid's Dataset: 180), from its split file
+        n = 100
+        if any("SidsDataset" in Path(p).parts for p in req.get("data_paths") or []):
+            try:
+                n = len(json.loads((config.PROJECT_ROOT / "splits" / "SidsDataset" / "records.json").read_text())["dev"])
+            except (OSError, ValueError, KeyError):
+                pass
+    else:
+        n = int(records)
     seconds = sum(90 + n * per_record.get(r["method"], 15) for r in runs)
     missing = set()
     for r in runs:
@@ -1652,4 +1660,4 @@ def estimate(req):
             # Factorial sweeps: each method's design and the fractions on offer.
             **({"factorial": {m: _public_design(d) for m, d in designs.items()}} if designs else {}),
             "missing_stats": [{"model": m, "layer": l, "samples": s} for m, l, s in sorted(missing)],
-            "note": "rough: assumes 100 dev records (10 on the screen split) and typical per-edit times; covariance statistics about 10 minutes per layer"}
+            "note": "rough: every dev record of the dataset (100 when unknown) and typical per-edit times; covariance statistics about 10 minutes per layer"}

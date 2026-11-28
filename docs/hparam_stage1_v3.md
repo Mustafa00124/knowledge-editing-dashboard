@@ -1,77 +1,102 @@
-# Tuning stage 1 (version 3): wide screen with centre points, and the method cut (design, 2026-11-27)
+# Tuning stage 1 (version 3): all records, two levels, only the settings that matter (design, 2026-11-27)
 
-Not launched. Replaces `hparam_dev120_stage1.md` for the new plan:
+Not launched. Stage 1 finds each method's good region and cuts the 10 core methods to the 5 used in the main
+experiments; stage 2 then tunes those 5 further.
 
-- **Models:** Qwen3-4B (hybrid, thinking off) and SmolLM3-3B (hybrid, thinking off).
-- **Methods:** the 10 core methods (FT-M, LoRA, LoCo, FiNE, ROME, SADR, AlphaEdit, FiDAL, IFMET, LTI).
-- **Records:** all 180 dev records (`datasets/SidsDataset/dev`: replace, delete, insert; d101 to d106 x 10 topics).
-- **Purpose:** (1) find each method's good region; (2) choose the 5 methods for the main experiments. Stage 2
-  then tunes only those 5.
+- **Models:** Qwen3-4B (hybrid) and SmolLM3-3B (hybrid), thinking off. Both have 36 layers.
+- **Methods:** the 10 core methods: FT-M, LoRA, LoCo, FiNE, ROME, SADR, AlphaEdit, FiDAL, IFMET, LTI.
+- **Records: every run edits all 180 dev records** (`datasets/SidsDataset/dev`; replace, delete and insert;
+  d101 to d106 x 10 topics). There is no subset or screen: the split file lists all 180, the dashboard's dataset
+  size defaults to Full, and a tuning sweep on Sid's Dataset refuses anything else.
 
-## Design rules
+## Rules
 
-- **Two factors per method, 2 levels each, plus one centre point: 5 runs per method per model.** Methods with
-  three factors (AlphaEdit, FiDAL) use a half fraction (4 corners) plus the centre, so every method gets the same
-  number of tries and no method gets a luckier best-of-N.
-- **Wide spacing, for coverage.** Learning rates and loss weights: low and high at centre / 10 and x 10
-  (100-fold span). Clamps and similar bounded strengths: centre / 4 and x 4 (16-fold). Neuron counts: / 5 and x 5.
-  Layers: about a third of the depth apart (both models have 36 layers).
-- **Centre point** = the geometric middle of the two levels for numeric settings, which is the 2026-11-12 tuned
-  value for Qwen3-4B-Instruct-2507 (same architecture as the hybrid Qwen3-4B). For window or choice settings,
-  which have no middle, the centre is the tuned choice. For the 5 methods kept, the centre run is stage 2's
-  starting point, so it is not wasted.
-- **SmolLM3-3B uses the same values.** It has never been tuned; it has 36 layers like Qwen and a similar size,
-  so the same wide grid covers it. Stage 2 recentres on each model's own winner.
+1. **Vary only settings with evidence that they matter**: the strength and location settings that moved the
+   objective in the earlier tuning (`docs/archive/tuning-2026-11/hparam_analysis.md`, section 3), plus SADR's own
+   weight (the setting that defines SADR, which has never been tuned).
+2. **Two levels per setting, far apart**, so the screen shows direction over a wide range; stage 2 searches
+   between and around them. Full 2^k design per method (k = 2, or 3 for SADR and AlphaEdit): no fraction, no
+   aliasing.
+3. **Everything else is fixed, and nothing optional may confound:** generic regularisers that are not part of a
+   method's definition are **0** (weight decay, value weight decay, dropout, FT-M's KL term). Terms that define a
+   method keep the authors' values (EasyEdit's defaults where those come from the papers).
+4. **Same budget for every method:** 50 optimisation steps always, early stopping off (`early_stop: false`,
+   SADR `early_stop_loss: null`, FiNE `early_stop_prob: null`), so strength comes from the learning rate or clamp,
+   not from when a method stops.
 
-## Fixed for every method
+## Shared levels
 
-| Setting | Value |
-|---|---|
-| Protocol | single edit with reset, chat format, bf16, seed 0 |
-| Thinking | off (tuning and the method cut); the 5 chosen methods get a thinking-on check in stage 2 |
-| Optimisation steps | 50, always run in full: **early stopping off for every method** (incl. SADR's `early_stop_loss`) |
-| Covariance statistics | Wikipedia, 100k samples, fp32 (shared cache; SmolLM3-3B needs them built first) |
-| kl_factor, v_weight_decay, mom2_update_weight | 0.0625, 1e-3, 5000 |
-| Shared layer window (AlphaEdit, LTI, IFMET's first edit) | L5-9 on both models |
-| LoRA and LoCo adapter | MLP gate/up/down, rank 8, alpha 16, dropout 0, weight decay 0.01 |
+| Setting | Low / high | Methods |
+|---|---|---|
+| Layer (single) | L4 / L32 | FT-M, ROME, SADR |
+| Layer window (5 consecutive layers sharing one edit) | L2-6 / L30-34 | AlphaEdit, LTI |
+| Adapter band | L0-17 / L18-35 | LoRA, LoCo |
+| Learning rate | 1e-4 / 1e-2 | LoRA, LoCo, FiNE |
+| v_lr (step size of the target-vector optimisation) | 0.1 / 2.5 | AlphaEdit, IFMET |
+| Clamp (clamp_norm_factor) | 1 / 9 | ROME, SADR, AlphaEdit, FiDAL, LTI |
 
-## Levels (low / centre / high)
+## Varied per method
 
-| Method | Factor 1 | Factor 2 | Factor 3 (half fraction) | Fixed |
-|---|---|---|---|---|
-| FT-M | lr 7e-5 / 7e-4 / 7e-3 | layer L4 / L16 / L28 | | norm_constraint 1e-3, wd 0.005 |
-| LoRA | lr 1.6e-5 / 1.6e-4 / 1.6e-3 | window L0-17 / L9-26 / L18-35 | | adapter above |
-| LoCo | lr 2e-5 / 2e-4 / 2e-3 | window L0-17 / L9-26 / L18-35 | | adapter above; constraint all, 3 implications, 30 tokens, completion weight 1 |
-| FiNE | lr 6e-4 / 6e-3 / 6e-2 | neuron_num 3 / 15 / 75 | | alpha 1, beta 9.5, gamma 0.03, last_layer 2 (authors 3), early_stop_prob off |
-| ROME | layer L2 / L10 / L18 | clamp_norm_factor 1 / 4 / 16 | | v_lr 0.87 |
-| SADR | layer L2 / L10 / L18 | sadr_weight 1e-3 / 1e-2 / 1e-1 | | clamp 4, v_lr 0.5, sadr_selective on |
-| AlphaEdit | clamp_norm_factor 1 / 4 / 16 | L2 0.01 / 0.1 / 1 | v_lr 0.016 / 0.16 / 1.6 | shared window, nullspace_threshold 0.02 |
-| FiDAL | clamp_norm_factor 0.55 / 2.2 / 8.8 | v_lr 0.087 / 0.87 / 8.7 | candidate layers L2-8 / L5-11 / L8-14 | top_k 1, probe 60 steps at lr 1e-4, base MEMIT |
-| IFMET | v_lr 0.068 / 0.68 / 6.8 | nll_loss_factor 1 / 10 / 100 | | clamp 1.2, 5 supporting prompts, deep layers L20-24 |
-| LTI | v_lr 0.25 / 2.5 / 25 | clamp_norm_factor 0.3 / 1.2 / 4.8 | | midlayer L16, nll 5, last_kl 0.00725, mid_kl 0.0134 |
+| Method | Factors (low / high) | Runs per model | Evidence |
+|---|---|---|---|
+| FT-M | layer L4 / L32; norm_constraint 1e-4 / 1e-2 | 4 | layer 12.1, norm_constraint 11.9 |
+| LoRA | lr 1e-4 / 1e-2; band L0-17 / L18-35 | 4 | lr 17.8 (alpha fixed: under Adam it scales the update like lr does, so varying both confounds) |
+| LoCo | lr 1e-4 / 1e-2; band L0-17 / L18-35 | 4 | lr 20.8 (same adapter as LoRA) |
+| FiNE | lr 1e-4 / 1e-2; neuron_num 5 / 80 | 4 | lr 9.7, neuron_num 7.8 |
+| ROME | layer L4 / L32; clamp 1 / 9 | 4 | clamp 8.5 |
+| SADR | layer L4 / L32; clamp 1 / 9; sadr_weight 1e-3 / 1e-1 | 8 | ROME's settings plus SADR's own weight |
+| AlphaEdit | window L2-6 / L30-34; clamp 1 / 9; v_lr 0.1 / 2.5 | 8 | clamp 5.3, v_lr 5.1 |
+| FiDAL | candidate pool L1-17 / L1-34; clamp 1 / 9 | 4 | candidate layers 5.7, clamp 5.6. FiDAL picks its own layer per fact from the pool (Fisher probing); the chosen layer is recorded |
+| IFMET | nll_loss_factor 1 / 100; v_lr 0.1 / 2.5 | 4 | nll_loss_factor 6.2, v_lr 5.3 |
+| LTI | window L2-6 / L30-34; clamp 1 / 9 | 4 | clamp 5.0 |
+
+48 runs per model, **96 runs in all**, each on 180 records.
+
+## Fixed
+
+| Setting | Value | Why |
+|---|---|---|
+| Protocol | single edit with reset, chat format, bf16, seed 0, thinking off | design |
+| Steps | 50 for every method (FT-M and LoRA/LoCo num_steps, FiNE epochs, every v_num_grad_steps, both IFMET edits) | same budget |
+| Early stopping | off | same budget |
+| Weight decay (FT-M, LoRA, LoCo), v_weight_decay (locate-then-edit), lora_dropout | 0 | generic regulariser |
+| FT-M kl_factor | 0 | optional regulariser |
+| FT-M lr | 5e-4 | EasyEdit FT-M default; strength is set by norm_constraint |
+| v_lr where not varied (ROME, SADR, FiDAL, LTI) | 0.5 | EasyEdit default |
+| Clamp where not varied (IFMET) | 4 | EasyEdit PMET default |
+| LoRA / LoCo adapter | MLP gate/up/down, rank 8, alpha 16 (2 x rank) | convention; alpha fixed (see above) |
+| LoCo | constraint all, 3 implications, 30 tokens, completion weight 1 | authors'; inert earlier |
+| ROME-family KL (kl_factor), loss layer | 0.0625, last layer (35) | ROME paper's essence-drift term |
+| Covariance (mom2) | Wikipedia, 100k samples, fp32, adjustment on, update weight 15,000 | MEMIT paper |
+| AlphaEdit | nullspace_threshold 0.02, L2 as EasyEdit | AlphaEdit paper |
+| FiNE | alpha 1, beta 10, gamma 0.1, last_layer 3 | authors' |
+| FiDAL | top_k 1, probe 60 steps at lr 1e-4, base MEMIT | authors' (bug 17) |
+| IFMET | first edit L4-8, deep layers L21-25, 3 supporting prompts, temperature 0.7 | authors' / EasyEdit |
+| LTI | midlayer L17, nll 0.125, last_kl 0.0725, mid_kl 0.0425 | authors' |
+| SADR | selective on | authors' |
+| Subject token, context templates | EasyEdit defaults, the same for all | literature default |
 
 ## Choosing the 5 methods
 
-Each method's score per model = its best of the 5 runs under the gates (rewrite >= 0.9, fluency >= 0.8 and
-judge grammar >= 0.9 of the unedited model, locality >= 0.7), scored on the objective (equal-weight mean of
-paraphrase, portability, cross-lingual and propositional consistency). A method with no passing run scores its best
-gated-out run and is flagged. Rank by the mean over the two models. A bootstrap over the 180 records (1,000
-resamples, re-picking each method's best run inside every resample) gives each method's probability of being in
-the top 5, so a cut that falls inside the noise is visible. Report script: to write.
+Each method's score per model is its best run under the gates (rewrite >= 0.9, fluency >= 0.8 and judge grammar
+>= 0.9 of the unedited model, locality >= 0.7), scored on the objective (equal-weight mean of paraphrase,
+portability, cross-lingual and propositional consistency); a method with no passing run is flagged and scored
+on its best gated-out run. Rank by the mean over the two models. A bootstrap over the 180 records (1,000
+resamples, re-picking each method's best run in each) gives each method's probability of being in the top 5.
+Methods with 8 runs (SADR, AlphaEdit) have more tries than those with 4; the bootstrap and a note in the report
+account for it. Report script: to write.
 
-## Size and cost
+## Cost
 
-10 methods x 5 runs x 2 models = 100 runs of 180 edits. From measured time per edit on Qwen3-4B (IFMET 41 s,
-LoCo 26, FiDAL 24, LTI 19, LoRA 18, AlphaEdit 17, ROME 17, FiNE 12.5, FT-M 12; SADR assumed ~15, like ROME):
-about 100 GPU hours, ~33 h of wall time on 3 GPUs; somewhat more with early stopping off. Evaluation is 50 to 85%
-of each run's time, so moving edited-model evaluation to vLLM would cut this substantially (not built).
+From the measured time per edit on Qwen3-4B (IFMET 41 s, LoCo 26, FiDAL 24, LTI 19, LoRA 18, AlphaEdit 17,
+ROME 17, FiNE 12.5, FT-M 12; SADR assumed like ROME; FiDAL's full-depth probing about doubles its time):
+**about 105 GPU hours**, more with 50 steps and no early stopping (the locate-then-edit methods ran 25 to 30
+steps before). On 4 GPUs, about 30 to 35 hours.
 
 ## Before launch
 
-1. Merge local `main`'s judge fix (sid-judge-v4, bug 20; 4c743bcd, 9469c5ae) into `sid-revamp`.
-2. Early stopping off behind a setting: EasyEdit `rome/compute_v.py`, `memit/compute_z.py`, `alphaedit/compute_z.py`,
-   `pmet/compute_zs.py` (loss < 5e-2), `ft/ft_main.py` (loss_meter.avg < 1e-2), `portability/lti.py`, SADR
-   `early_stop_loss: null`, FiNE `early_stop_prob: null`.
-3. LoRA configs to alpha 16 (they say 32) for the shared adapter.
-4. SmolLM3-3B covariance statistics (setup run), and AlphaEdit projection warm-ups for both models.
-5. Sweep specs (`design: factorial2` + centre point) and a dry run to check the run count and commands.
+1. Done: judge v4 on main (50c075fe), early stopping off (3e20b2e3), screen and subsets removed (this commit).
+2. SmolLM3-3B covariance statistics for every layer the screen touches (and all of L1-34 for FiDAL's pool);
+   AlphaEdit projection warm-ups for both models.
+3. Sweep specs (`design: factorial2`, no centre points) and a dry run checking 96 runs and every command.
+4. The ranking report script.

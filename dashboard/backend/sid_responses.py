@@ -5,7 +5,7 @@ the edit as a coloured dot, and per dot the answer before and after.
 Where the runs come from is a *source* (SOURCES below):
 
   sweep_current  the default-settings run (``<method>_<model>_records_current``)
-                 of the hyperparameter screen sweeps under
+                 of the hyperparameter tuning sweeps under
                  results/investigations/<family>/sweeps/<sweep>/runs/.
                  Anything under a ``deleted/`` folder is left out. Used while
                  the main experiments have not run.
@@ -74,7 +74,7 @@ def _main_runs():
 SOURCES = {
     "sweep_current": {
         "label": "Sweep defaults",
-        "description": "The default-settings run of each hyperparameter screen sweep (dev records), "
+        "description": "The default-settings run of each hyperparameter tuning sweep (dev records), "
                        "until the main experiments have run.",
         "runs": _sweep_current_runs,
     },

@@ -64,7 +64,7 @@ class Fixture(unittest.TestCase):
         (d / "samples").mkdir(parents=True)
         (d / "summary.json").write_text(json.dumps({
             "method": method, "model": model, "dataset_benchmark": benchmark, "finished_at": finished,
-            "edit_mode": "single", "reset_every": 1, "split": "screen"}))
+            "edit_mode": "single", "reset_every": 1, "split": "dev"}))
         for p in steps:
             (d / "samples" / f"sid_step_{p['step']:06d}.json").write_text(json.dumps(p))
         return d
