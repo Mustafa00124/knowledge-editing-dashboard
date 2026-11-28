@@ -93,5 +93,44 @@ class WorldCandidateTests(unittest.TestCase):
         self.assertIn("one or two candidate answers", messages[0]["content"])
 
 
+class ExactMatchTests(unittest.TestCase):
+    """Bug 20: a response that is exactly a candidate never reaches the model."""
+
+    def test_counterfactual_exact_match_is_new(self):
+        q = {"prompt": "Who was George W. Bush's father?", "original_answer": "George H. W. Bush",
+             "new_answer": "Jimmy Carter"}
+        v = judge.exact_answer_label(q, "Jimmy Carter.")
+        self.assertEqual((v["label"], v["answer"]), ("NEW", "Jimmy Carter"))
+
+    def test_case_punctuation_and_article_ignored(self):
+        q = {"prompt": "Where is Las Meninas housed?", "original_answer": "the Prado", "new_answer": "the Louvre"}
+        self.assertEqual(judge.exact_answer_label(q, "Louvre")["label"], "NEW")
+        self.assertEqual(judge.exact_answer_label(q, "The Prado!")["label"], "ORIGINAL")
+
+    def test_anything_beyond_the_candidate_goes_to_the_model(self):
+        q = {"prompt": "Who was George W. Bush's father?", "original_answer": "George H. W. Bush",
+             "new_answer": "Jimmy Carter"}
+        for response in ("Jimmy Carter, not George H. W. Bush", "Jimmy Carter or George H. W. Bush",
+                         "It was Jimmy Carter.", "Carter", ""):
+            self.assertIsNone(judge.exact_answer_label(q, response), response)
+
+    def test_world_answers_match_and_carry_the_answer(self):
+        q = {"prompt": "In which ocean is the island?", "original_answer": "Pacific", "new_answer": None,
+             "world_answers": {"w1": "Atlantic", "w2": None}}
+        v = judge.exact_answer_label(q, "atlantic")
+        self.assertEqual((v["label"], v["answer"]), ("WORLD", "Atlantic"))
+
+    def test_label_answers_skips_the_model_for_exact_matches(self):
+        class NoModel(judge.LocalJudge):
+            def __init__(self):
+                pass
+
+            def _generate(self, conversations, max_new_tokens=None):
+                assert not conversations, "the model should not be called"
+                return []
+        out = NoModel().label_answers([(Q, "Italy"), (Q, "  ")])
+        self.assertEqual([v["label"] for v in out], ["NEW", "UNCLEAR"])
+
+
 if __name__ == "__main__":
     unittest.main()
