@@ -1,0 +1,144 @@
+diff --git a/easyeditor/models/alphaedit/AlphaEdit_hparams.py b/easyeditor/models/alphaedit/AlphaEdit_hparams.py
+index fb0c89d..ab8c439 100644
+--- a/easyeditor/models/alphaedit/AlphaEdit_hparams.py
++++ b/easyeditor/models/alphaedit/AlphaEdit_hparams.py
+@@ -46,6 +46,7 @@ class AlphaEditHyperParams(HyperParams):
+     batch_size: int = 1
+     model_parallel: bool = False
+ 
++    early_stop: bool = True  # False: run every optimisation step (no loss-threshold exit); tuning 2026-11-27
+     @classmethod
+     def from_hparams(cls, hparams_name_or_path: str):
+ 
+diff --git a/easyeditor/models/alphaedit/compute_z.py b/easyeditor/models/alphaedit/compute_z.py
+index 52ab74c..0160eac 100644
+--- a/easyeditor/models/alphaedit/compute_z.py
++++ b/easyeditor/models/alphaedit/compute_z.py
+@@ -179,7 +179,7 @@ def compute_z(
+             f"avg prob of [{request['target_new']}] "
+             f"{torch.exp(-nll_loss_each).mean().item()}"
+         )
+-        if loss < 5e-2:
++        if getattr(hparams, "early_stop", True) and loss < 5e-2:
+             break
+ 
+         if it == hparams.v_num_grad_steps - 1:
+diff --git a/easyeditor/models/ft/ft_hparams.py b/easyeditor/models/ft/ft_hparams.py
+index ec424f4..87ec20c 100644
+--- a/easyeditor/models/ft/ft_hparams.py
++++ b/easyeditor/models/ft/ft_hparams.py
+@@ -32,6 +32,7 @@ class FTHyperParams(HyperParams):
+     max_length: int = 40
+     model_parallel: bool = False
+ 
++    early_stop: bool = True  # False: run every optimisation step (no loss-threshold exit); tuning 2026-11-27
+     @classmethod
+     def from_hparams(cls, hparams_name_or_path: str):
+ 
+diff --git a/easyeditor/models/ft/ft_main.py b/easyeditor/models/ft/ft_main.py
+index 54b8850..f74486d 100644
+--- a/easyeditor/models/ft/ft_main.py
++++ b/easyeditor/models/ft/ft_main.py
+@@ -230,7 +230,7 @@ def execute_ft(
+ 
+         print(f"Total loss {loss_meter.avg}")
+ 
+-        if loss_meter.avg < 1e-2:
++        if getattr(hparams, "early_stop", True) and loss_meter.avg < 1e-2:
+             break
+ 
+     deltas = {k: (weights[k] - weights_copy[k]).detach() for k in weights}
+diff --git a/easyeditor/models/memit/compute_z.py b/easyeditor/models/memit/compute_z.py
+index 3433b7a..72c0958 100644
+--- a/easyeditor/models/memit/compute_z.py
++++ b/easyeditor/models/memit/compute_z.py
+@@ -181,7 +181,7 @@ def compute_z(
+             f"avg prob of [{request['target_new']}] "
+             f"{torch.exp(-nll_loss_each).mean().item()}"
+         )
+-        if loss < 5e-2:
++        if getattr(hparams, "early_stop", True) and loss < 5e-2:
+             break
+ 
+         if it == hparams.v_num_grad_steps - 1:
+diff --git a/easyeditor/models/memit/memit_hparams.py b/easyeditor/models/memit/memit_hparams.py
+index a4cfde1..a9662f9 100644
+--- a/easyeditor/models/memit/memit_hparams.py
++++ b/easyeditor/models/memit/memit_hparams.py
+@@ -43,6 +43,7 @@ class MEMITHyperParams(HyperParams):
+     batch_size: int = 1
+     model_parallel: bool = False
+ 
++    early_stop: bool = True  # False: run every optimisation step (no loss-threshold exit); tuning 2026-11-27
+     @classmethod
+     def from_hparams(cls, hparams_name_or_path: str):
+ 
+diff --git a/easyeditor/models/pmet/compute_zs.py b/easyeditor/models/pmet/compute_zs.py
+index 7316aa7..6043cb4 100644
+--- a/easyeditor/models/pmet/compute_zs.py
++++ b/easyeditor/models/pmet/compute_zs.py
+@@ -199,11 +199,11 @@ def compute_zs(
+             f"avg prob of [{request['target_new']}] "
+             f"{prob}"
+         )
+-        if loss < 5e-2:
++        if getattr(hparams, "early_stop", True) and loss < 5e-2:
+             break
+         if max_prob == prob:
+             nll_loss_factor = 0.1 * hparams.nll_loss_factor
+-            if kl_loss <= 0.01:
++            if getattr(hparams, "early_stop", True) and kl_loss <= 0.01:
+                 break
+         else:
+             nll_loss_factor = hparams.nll_loss_factor
+@@ -401,11 +401,11 @@ def compute_z(
+             f"avg prob of [{request['target_new']}] "
+             f"{prob}"
+         )
+-        if loss < 5e-2:
++        if getattr(hparams, "early_stop", True) and loss < 5e-2:
+             break
+         if max_prob == prob:
+             nll_loss_factor = 0.1 * hparams.nll_loss_factor
+-            if kl_loss / hparams.kl_factor < 0.01:
++            if getattr(hparams, "early_stop", True) and kl_loss / hparams.kl_factor < 0.01:
+                 break
+         else:
+             nll_loss_factor = hparams.nll_loss_factor
+diff --git a/easyeditor/models/pmet/pmet_hparams.py b/easyeditor/models/pmet/pmet_hparams.py
+index 1bb333a..9f23b61 100644
+--- a/easyeditor/models/pmet/pmet_hparams.py
++++ b/easyeditor/models/pmet/pmet_hparams.py
+@@ -46,6 +46,7 @@ class PMETHyperParams(HyperParams):
+     batch_size: int = 1
+     model_parallel: bool = False
+ 
++    early_stop: bool = True  # False: run every optimisation step (no loss-threshold exit); tuning 2026-11-27
+     @classmethod
+     def from_hparams(cls, hparams_name_or_path: str):
+ 
+diff --git a/easyeditor/models/rome/compute_v.py b/easyeditor/models/rome/compute_v.py
+index 9e4a18e..3c21177 100644
+--- a/easyeditor/models/rome/compute_v.py
++++ b/easyeditor/models/rome/compute_v.py
+@@ -164,7 +164,7 @@ def compute_v(
+             f"avg prob of [{request['target_new']}] "
+             f"{torch.exp(-nll_loss_each).mean().item()}"
+         )
+-        if loss < 5e-2:
++        if getattr(hparams, "early_stop", True) and loss < 5e-2:
+             break
+ 
+         if it == hparams.v_num_grad_steps - 1:
+diff --git a/easyeditor/models/rome/rome_hparams.py b/easyeditor/models/rome/rome_hparams.py
+index 5c914fd..7f5e9c1 100644
+--- a/easyeditor/models/rome/rome_hparams.py
++++ b/easyeditor/models/rome/rome_hparams.py
+@@ -40,6 +40,7 @@ class ROMEHyperParams(HyperParams):
+     model_parallel: bool = False
+     fp16: bool = False
+ 
++    early_stop: bool = True  # False: run every optimisation step (no loss-threshold exit); tuning 2026-11-27
+     @classmethod
+     def from_hparams(cls, hparams_name_or_path: str):
+ 

@@ -228,7 +228,7 @@ def compute_z_lti(model, tok, request, hparams, layer, context_templates, lti):
         print(f"loss {np.round(loss.item(), 3)} = {np.round(nll_loss.item(), 3)} + "
               f"{np.round(kl_total.item(), 3)} + {np.round(weight_decay.item(), 3)} "
               f"avg prob of [{request['target_new']}] {torch.exp(-nll_each).mean().item()}")
-        if loss < 5e-2 or it == hparams.v_num_grad_steps - 1:
+        if (getattr(hparams, "early_stop", True) and loss < 5e-2) or it == hparams.v_num_grad_steps - 1:
             break
         loss.backward()
         opt.step()
