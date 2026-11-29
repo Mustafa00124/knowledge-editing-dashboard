@@ -57,14 +57,16 @@ STEP1_FACTORS = {
     "lti": {"layers": WINDOW3, "clamp_norm_factor": [1, 3, 9], "nll_factor": [0.125, 5]},
 }
 
-# Step 2 (2026-11-29): the five methods kept after step 1 (FT-M, LoCo, AlphaEdit, IFMET, LTI; LoRA becomes
-# a later ablation with LoCo's settings), two levels each around the step-1 winners, shared across methods
+# Step 2 (2026-11-29): the methods kept after step 1 (FT-M, LoCo, AlphaEdit, IFMET, LTI, plus LoRA on LoCo's
+# levels as its no-logic-loss counterpart), two levels each around the step-1 winners, shared across methods
 # where the good regions line up (docs/hparam_tuning_v3.md, Step 2).
 EARLY = [L(1, 5), L(4, 8)]          # one window below and one above the step-1 winner L2-6 (it sat at the edge)
 CLAMP2 = [4, 8]                     # AlphaEdit ~3, LTI 3 (SmolLM3) / 9 (Qwen); IFMET was held at 4
 FACTORS = {
     "ft": {"layers": [[8], [16]], "norm_constraint": [5e-3, 2e-2]},
     "loco": {"lr": [2e-4, 5e-4], "layers": [L(0, 17), L(9, 26)]},
+    # LoRA (added 2026-11-29): LoCo without the logic loss, on exactly LoCo's levels so the two compare directly
+    "lora": {"lr": [2e-4, 5e-4], "layers": [L(0, 17), L(9, 26)]},
     "alphaedit": {"layers": EARLY, "clamp_norm_factor": CLAMP2, "v_lr": [0.5, 2.5]},
     "ifmet": {"layers": EARLY, "clamp_norm_factor": CLAMP2, "nll_loss_factor": [10, 30]},
     "lti": {"layers": EARLY, "clamp_norm_factor": CLAMP2, "nll_factor": [5, 15]},

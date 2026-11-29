@@ -8,7 +8,7 @@ expansion records only; contraction (delete) is not tuned on. Specs: `scripts/ma
 | Step | Records (split) | Methods | Design | Runs |
 |---|---|---|---|---|
 | 1 | **20 revision records** (`dev_step1`: per topic the concept fact d101 and the role fact d103) | all 10 | 3 levels of each method's evidence-backed settings, full grid | 252 |
-| 2 | **all 120 dev records** (`dev`: every revision and expansion record) | FT-M, LoCo, AlphaEdit, IFMET, LTI | 2 levels around each method's step-1 winner, full 2^k | 64 |
+| 2 | **all 120 dev records** (`dev`: every revision and expansion record) | FT-M, LoCo, LoRA, AlphaEdit, IFMET, LTI | 2 levels around each method's step-1 winner, full 2^k | 72 |
 | 3 | all 120 dev records | the 5 chosen | detailed sweeps of the settings that still matter | to plan |
 
 Every run edits every record of the split it names. `dev_step1` is a named, listed split (in
@@ -48,20 +48,22 @@ attach adapters to. 126 runs per model, 252 in all, each on 20 records.
 
 Kept after step 1 (`docs/hparam_tuning_v3/step1_ranking.md`, after bug 22): **FT-M, LoCo, AlphaEdit, IFMET,
 LTI**: the three portability editors plus FT-M and the best-known locate-then-edit method. LoRA is dropped from
-tuning (it is LoCo without the logic loss); it may appear later as an ablation with LoCo's settings. Two levels
+tuning at first (it is LoCo without the logic loss), then added back on LoCo's exact levels so the effect of the
+logic loss can be read off directly. Two levels
 around each step-1 winner, full 2^k, shared across methods where their good regions line up:
 
 | Method | Factors (low / high) | Runs per model | Why these levels |
 |---|---|---|---|
 | FT-M | layer L8 / L16; norm_constraint 5e-3 / 2e-2 | 4 | models disagree (Qwen L18, SmolLM3 L4): the untried middle; 1e-2 won |
 | LoCo | lr 2e-4 / 5e-4; adapter band L0-17 / L9-26 | 4 | 1e-4 passes but is weak, 1e-3 breaks locality: the optimum lies between; each band holds one model's winner |
+| LoRA | lr 2e-4 / 5e-4; adapter band L0-17 / L9-26 | 4 | added 2026-11-29 as LoCo's counterpart without the logic loss: LoCo's levels exactly, so the two compare directly (its step-1 pattern matched LoCo's) |
 | AlphaEdit | window L1-5 / L4-8; clamp 4 / 8; v_lr 0.5 / 2.5 | 8 | L2-6 won at the grid's edge: one step lower and higher; clamp around 3 |
 | IFMET | first-edit window L1-5 / L4-8; clamp 4 / 8; nll_loss_factor 10 / 30 | 8 | rewrite never passed on Qwen with clamp held at 4: a stronger clamp |
 | LTI | window L1-5 / L4-8; clamp 4 / 8; nll_factor 5 / 15 | 8 | nll 5 needed (0.125 always failed); clamp 3 (SmolLM3) to 9 (Qwen) |
 
-Shared: the window L1-5 / L4-8 and clamp 4 / 8 (AlphaEdit, IFMET, LTI). 32 runs per model, 64 in all, each on the
+Shared: the window L1-5 / L4-8 and clamp 4 / 8 (AlphaEdit, IFMET, LTI). 36 runs per model, 72 in all, each on the
 120 dev records (split `dev`). AlphaEdit's projections for L1-5 and L4-8 are warmed up first
-(`setup/alphaedit_projections_step2__*.json`). About 48 GPU hours, 12 hours on 4 GPUs.
+(`setup/alphaedit_projections_step2__*.json`). About 56 GPU hours (IFMET about 23 of them), 14 hours on 4 GPUs.
 
 ## How the step-2 levels were chosen (for the paper)
 
