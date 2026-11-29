@@ -297,5 +297,22 @@ class RegistryTests(unittest.TestCase):
                                      f"hparams/{method}/{name} points at a different stats cache")
 
 
+
+class FactSentenceTests(unittest.TestCase):
+    """Bug 22: methods that state the fact used the question glued to its answer."""
+
+    def test_sids_requests_use_the_records_statements(self):
+        from portability import base
+        req = {"prompt": "In which city was {} executed?", "subject": "Louis XVI", "target_new": "Tokyo",
+               "sids": {"question": "In which city was {} executed?", "statement": "Louis XVI was executed in Tokyo.",
+                        "original_statement": "Louis XVI was executed in Paris."}}
+        self.assertEqual(base.fact_sentence(req), "Louis XVI was executed in Tokyo.")
+        self.assertEqual(base.fact_sentence({**req, "target_new": "Paris"}, old=True), "Louis XVI was executed in Paris.")
+
+    def test_without_statements_the_sentence_is_built_as_before(self):
+        from portability import base
+        req = {"prompt": "The capital of {} is", "subject": "Spain", "target_new": "Lisbon"}
+        self.assertEqual(base.fact_sentence(req), "The capital of Spain is Lisbon.")
+
 if __name__ == "__main__":
     unittest.main()

@@ -268,7 +268,11 @@ def build_request(rec):
         'portability': portability,
         'sids': {'id': rid, 'edit_operation': op, 'box': box, 'topic': rec['topic'],
                  'derivability': rec.get('derivability'), 'fictional': rec.get('fictional'),
-                 'subject_occurrence': (prompt_subject(rec) or {}).get('occurrence')},
+                 'subject_occurrence': (prompt_subject(rec) or {}).get('occurrence'),
+                 # the edit and the fact it replaces as plain statements, for methods that state the fact
+                 # (LTI's in-context prompt, LoCo's beliefs); base.fact_sentence reads them
+                 'statement': (rec.get('edit') or {}).get('statement'),
+                 'original_statement': (rec.get('edit') or {}).get('original')},
     }
 
 

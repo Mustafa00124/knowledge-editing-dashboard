@@ -142,7 +142,15 @@ def compute_z_lti(model, tok, request, hparams, layer, context_templates, lti):
     # are escaped because the prompts are .format()ed with the subject.
     fact = base.fact_sentence({**request, "target_new": request["target_new"].strip()})
     prefix = lti.context_template.format(fact=fact).replace("{", "{{").replace("}", "}}")
-    context_prompts = [prefix + p for p in rewriting_prompts] + kl_prompts
+    # In a chat or few-shot prompt the context goes right before the question, inside the
+    # user turn; in front of the whole prompt it would sit outside the conversation (before
+    # the system message and the worked examples) and the model barely reads it.
+    question = (request.get("sids") or {}).get("question")
+
+    def with_context(p):
+        at = p.rfind(question) if question else -1
+        return p[:at] + prefix + p[at:] if at >= 0 else prefix + p
+    context_prompts = [with_context(p) for p in rewriting_prompts] + kl_prompts
 
     def encode(prompts):
         with base.padding(tok, "right"):

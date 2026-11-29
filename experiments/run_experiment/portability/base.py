@@ -62,11 +62,19 @@ def filled_prompt(request):
     return prompt.replace("{}", request["subject"]) if "{}" in prompt else prompt
 
 
-def fact_sentence(request):
-    """The edit as a plain statement: "The capital of Spain is Lisbon."."""
-    # Sid's Dataset requests in a chat or few-shot prompt format keep the bare
-    # question beside the rendered prompt; the statement is made from that.
-    question = (request.get("sids") or {}).get("question")
+def fact_sentence(request, old=False):
+    """The edit as a plain statement: "The capital of Spain is Lisbon.". With
+    old=True, the fact it replaces ("... is Madrid."), from target_new set to
+    the old answer by the caller."""
+    sids = request.get("sids") or {}
+    # Sid's Dataset records carry the statements themselves; use them, not a
+    # question glued to its answer ("In which city was X executed? Tokyo.").
+    stated = sids.get("original_statement" if old else "statement")
+    if stated:
+        return stated.strip()
+    # Otherwise build it: Sid's Dataset requests in a chat or few-shot prompt
+    # format keep the bare question beside the rendered prompt.
+    question = sids.get("question")
     text = f"{(question or filled_prompt(request)).rstrip()} {str(request['target_new']).strip()}"
     return text if text.endswith((".", "!", "?")) else text + "."
 

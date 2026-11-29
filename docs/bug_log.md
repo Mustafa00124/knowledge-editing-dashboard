@@ -36,6 +36,7 @@ results were rerun.
 | 12 | Indeterminate derived questions passed on any world, including the original answer | indeterminate generalization (sid evaluation), all methods | Ours (the metric's design) | New main evaluation `sid_main`; sweeps' generalizability was already determinate-only (bug 8) |
 | 20 | Answer judge refused famous counterfactuals and cut long replies | every Sid's Dataset score from the answer judge (rewrite, paraphrase, cross-lingual, propositional, generalizability), all methods; worst on the dev v2 screen | Ours (judge rubric and reply limit) | Fixed (sid-judge-v4); runs re-judged from saved answers, no edits redone |
 | 21 | Infini-gram refused our counts for a while (evidence) | Sid's Dataset evidence counts, all topics | Ours (scheduling) | Fixed: `ig_count.py` caps volume (6 s apart, 400 an hour, 60-minute stop on a refusal) |
+| 22 | LTI and LoCo stated the edit as a question glued to its answer; LTI put its context outside the chat turn | LTI and LoCo, every Sid's Dataset run in chat format | Ours | Fixed 2026-11-28: the records' own statements; LTI's context goes inside the user turn before the question |
 
 ## 1. Learning rates like `5e-05` read as text
 
@@ -462,3 +463,25 @@ works. Stage 1 of the new plan handles them through its ranges.
   0. That misread the "known" definition. The model audit shows the models
   get most direct questions right (ABox 57-65/80, TBox 45-56/60, RBox
   32-41/60).
+
+## 22. LTI and LoCo stated the edit wrongly; LTI's context sat outside the chat turn
+
+**What happened (found 2026-11-28, tuning v3 step 1).** `portability/base.py` `fact_sentence` built the
+"plain statement" of an edit as the bare question plus the answer, so the fact read "In which city was Louis XVI
+executed? Tokyo." LTI's in-context prompt was "Imagine that <that>" placed in front of the whole chat-format
+prompt: before the system message and the two worked examples, outside the conversation. LoCo used the same
+sentence for its beliefs, its model-written implications and the old fact.
+
+**Effect.** LTI fits the edit to imitate the unedited model with the fact in context. With the malformed context
+that model gave the new answer with mean probability 0.08 (Qwen3-4B) and 0.06 (SmolLM3-3B) on the 20 step-1
+records; LTI's own optimisation reached the target with mean probability 0.70 and 0.32 (other locate-then-edit
+methods 0.82 to 0.99), and it never passed the rewrite gate. With the statement inside the user turn the in-context
+probability rises to 0.40 and 0.14.
+
+**Origin.** Ours (`portability/base.py`, `portability/lti.py`): written for completion-style prompts, not
+updated for the chat format.
+
+**Fix.** Sid's Dataset requests carry the record's `statement` and `original_statement`; `fact_sentence` uses
+them (`old=True` for the replaced fact); LTI inserts "Imagine that <statement>" right before the question inside
+the user turn. Regression tests in `test_portability_methods.py`. LTI's and LoCo's step-1 runs are rerun.
+

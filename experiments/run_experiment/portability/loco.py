@@ -227,7 +227,7 @@ def statements_for(request, implied):
     out = {"A": base.fact_sentence(request), "N": NEGATION.format(fact=base.fact_sentence(request))}
     old = request.get("ground_truth")
     if old and str(old).strip() and str(old).strip() != str(request["target_new"]).strip():
-        out["O"] = base.fact_sentence({**request, "target_new": old})
+        out["O"] = base.fact_sentence({**request, "target_new": old}, old=True)
     for i, sentence in enumerate(implied):
         out[f"B{i}"] = sentence
     return out
