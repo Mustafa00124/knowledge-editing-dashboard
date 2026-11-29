@@ -63,6 +63,61 @@ Shared: the window L1-5 / L4-8 and clamp 4 / 8 (AlphaEdit, IFMET, LTI). 32 runs 
 120 dev records (split `dev`). AlphaEdit's projections for L1-5 and L4-8 are warmed up first
 (`setup/alphaedit_projections_step2__*.json`). About 48 GPU hours, 12 hours on 4 GPUs.
 
+## How the step-2 levels were chosen (for the paper)
+
+Step 2 places two levels per setting from the step-1 evidence (`docs/hparam_tuning_v3/step1_ranking.md`; 20
+revision records, 3 levels per setting, full grid, after bug 22). Two rules decide most choices:
+
+1. **Winner at the edge of the grid: straddle the edge.** If the best step-1 value was the lowest or highest
+   tested, the optimum may lie beyond it, so step 2 tests one level just inside the winner and one beyond it.
+2. **Optimum between two tested levels: place both levels in the gap.** If one tested value was too weak (it
+   passes the gates but scores low) and the next too strong (it scores high but fails a gate), both step-2
+   levels go between them.
+
+Where the two models disagree, each model gets a level near its own winner. Where several methods share a good
+region, they share levels, so a single value that wins across methods and models is a direct finding.
+
+**FT-M.**
+- norm_constraint **5e-3 / 2e-2**: 1e-2 won on both models (objective 0.679 Qwen3-4B, 0.724 SmolLM3-3B), 1e-3 was
+  second and 1e-4 worst. 1e-2 was the highest value tested (rule 1).
+- layer **L8 / L16**: the models disagree (Qwen3-4B best at L18 with L4 second; SmolLM3-3B best at L4 with L18
+  second) and L32 was worst for both. L16 sits near Qwen's winner and L8 near SmolLM3's, and both probe the
+  untested middle between L4 and L18.
+
+**LoCo.**
+- learning rate **2e-4 / 5e-4**: 1e-3 scored highest but failed grammar and locality on Qwen3-4B; 1e-4 passed every
+  gate but scored lower (0.61, 0.63); 1e-2 destroyed locality (0.04). The optimum lies between 1e-4 and 1e-3
+  (rule 2), and the two levels are log-spaced inside that gap.
+- adapter band **L0-17 / L9-26**: the best bands were L12-23 (Qwen3-4B) and L0-11 (SmolLM3-3B); the late band
+  L24-35 failed the gates on both. L0-17 contains SmolLM3's winner and L9-26 is centred on Qwen's, so each model
+  keeps its winner, slightly widened; the late band is dropped.
+
+**AlphaEdit.**
+- layer window **L1-5 / L4-8**: the early window L2-6 won clearly on both models (L16-20 well behind, L30-34
+  worse), and it was the earliest window tested (rule 1): one step earlier and one later.
+- clamp **4 / 8**: clamp 3 was the best value passing every gate on both models; 9 scored higher on Qwen3-4B but
+  failed locality. 4 sits just above the winner; 8 tests whether a stronger edit pays off on 120 records and is
+  shared with IFMET and LTI.
+- v_lr **0.5 / 2.5**: Qwen3-4B's best used 0.5 and SmolLM3-3B's 2.5, so both winners are kept.
+
+**IFMET.**
+- first-edit window **L1-5 / L4-8**: held at L4-8 in step 1; L4-8 is its known setting and L1-5 the early window
+  that won for the other locate-then-edit methods.
+- clamp **4 / 8**: held at 4 in step 1, where the edit never held on Qwen3-4B (rewrite 0.60 to 0.80 whatever the
+  NLL weight or v_lr), the pattern of a strength cap. 4 repeats step 1; 8 doubles the allowed edit size.
+- NLL weight **10 / 30**: on SmolLM3-3B 10 won and passed every gate, 100 was second but failed grammar, 1 was
+  weaker (rule 2 between 10 and 100).
+
+**LTI.**
+- layer window **L1-5 / L4-8**: as for AlphaEdit, L2-6 won on both models at the edge of the grid (rule 1).
+- clamp **4 / 8**: Qwen3-4B's best was 9 (0.644) with 3 close behind (0.635); SmolLM3-3B's best passing run used 3
+  (its 9 scored higher but failed rewrite). The good range runs from about 3 to 9 depending on the model, and 4
+  and 8 cover it.
+- NLL weight **5 / 15**: every passing run used 5 and 0.125 always failed; 5 was the highest value tested (rule 1).
+
+**Shared levels.** The window L1-5 / L4-8 and clamp 4 / 8 serve all three locate-then-edit methods (AlphaEdit,
+IFMET, LTI), because their good regions coincide: early layers and a moderate clamp.
+
 ## Fixed
 
 | Setting | Value | Why |
