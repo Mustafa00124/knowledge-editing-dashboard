@@ -4,8 +4,9 @@
   step1/        3 levels of each method's evidence-backed settings (design grid, full 3^k) on the
                 named split dev_step1: 20 revision records (per topic the concept fact d101 and the
                 role fact d103). All ten methods; it cuts them to five.
-  step2_draft/  2 levels (full 2^k) on every dev record (split dev: all 120 revision and expansion
-                records). Recentred on each chosen method's step-1 winner before step 2 runs.
+  step2/        the five methods kept after step 1, 2 levels (full 2^k) around the step-1 winners, shared
+                across methods where possible, on every dev record (split dev: all 120 revision and
+                expansion records).
   setup/        covariance statistics and AlphaEdit projections (purpose: setup).
 
 Every setting not varied is held at the value written in FIXED, so each spec documents its whole
@@ -19,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs" / "hparam_tuning_v3"
-OUT = DOCS / "step2_draft"
+OUT = DOCS / "step2"
 STEP1 = DOCS / "step1"
 MODELS = ["qwen3-4b", "smollm3-3b"]          # both 36 layers; thinking off
 
@@ -56,18 +57,17 @@ STEP1_FACTORS = {
     "lti": {"layers": WINDOW3, "clamp_norm_factor": [1, 3, 9], "nll_factor": [0.125, 5]},
 }
 
-# Step 2 draft: low and high.
+# Step 2 (2026-11-29): the five methods kept after step 1 (FT-M, LoCo, AlphaEdit, IFMET, LTI; LoRA becomes
+# a later ablation with LoCo's settings), two levels each around the step-1 winners, shared across methods
+# where the good regions line up (docs/hparam_tuning_v3.md, Step 2).
+EARLY = [L(1, 5), L(4, 8)]          # one window below and one above the step-1 winner L2-6 (it sat at the edge)
+CLAMP2 = [4, 8]                     # AlphaEdit ~3, LTI 3 (SmolLM3) / 9 (Qwen); IFMET was held at 4
 FACTORS = {
-    "ft": {"layers": LAYER, "norm_constraint": [1e-4, 1e-2]},
-    "lora": {"lr": LR, "layers": BAND},
-    "loco": {"lr": LR, "layers": BAND},
-    "fine": {"lr": LR, "neuron_num": [5, 80]},
-    "rome": {"layers": LAYER, "clamp_norm_factor": CLAMP},
-    "sadr": {"layers": LAYER, "clamp_norm_factor": CLAMP, "sadr_weight": [1e-3, 1e-1]},
-    "alphaedit": {"layers": WINDOW, "clamp_norm_factor": CLAMP, "v_lr": V_LR},
-    "fidal": {"candidate_layers": [L(1, 17), L(1, 34)], "clamp_norm_factor": CLAMP},
-    "ifmet": {"nll_loss_factor": [1, 100], "v_lr": V_LR},
-    "lti": {"layers": WINDOW, "clamp_norm_factor": CLAMP, "nll_factor": [0.125, 5]},
+    "ft": {"layers": [[8], [16]], "norm_constraint": [5e-3, 2e-2]},
+    "loco": {"lr": [2e-4, 5e-4], "layers": [L(0, 17), L(9, 26)]},
+    "alphaedit": {"layers": EARLY, "clamp_norm_factor": CLAMP2, "v_lr": [0.5, 2.5]},
+    "ifmet": {"layers": EARLY, "clamp_norm_factor": CLAMP2, "nll_loss_factor": [10, 30]},
+    "lti": {"layers": EARLY, "clamp_norm_factor": CLAMP2, "nll_factor": [5, 15]},
 }
 
 # Everything else, held for every run. 50 steps everywhere; generic regularisers 0; method-defining terms at
@@ -85,8 +85,7 @@ FIXED = {
     "alphaedit": {**ROME_FAMILY, "mom2_update_weight": 15000, "nullspace_threshold": 0.02},
     "fidal": {"v_num_grad_steps": 50, "kl_factor": 0.0625, "v_lr": 0.5, "top_k": 1, "probe_steps": 60,
               "probe_lr": 1e-4, "mom2_update_weight": 15000},
-    "ifmet": {"v_num_grad_steps": 50, "clamp_norm_factor": 4, "n_support": 3, "layers": L(4, 8),
-              "deep_layers": L(21, 25), "mom2_update_weight": 15000},
+    "ifmet": {"v_num_grad_steps": 50, "n_support": 3, "deep_layers": L(21, 25), "mom2_update_weight": 15000},
     "lti": {**ROME_FAMILY, "v_lr": 0.5, "midlayers": [17], "last_kl_factor": 0.0725,
             "mid_kl_factor": 0.0425, "mom2_update_weight": 15000},
 }
@@ -107,10 +106,14 @@ def spec(method, model):
         "ds_size": "full",
         "edit_mode": "single",
         "seed": 0,
+        "step": 2,
         "label": f"Tuning v3 step 2: {LABEL[method]}, {model}, all 120 dev records (revision + expansion)",
         "note": f"two levels of {', '.join(factors)} (full 2^{len(factors)}); everything else held "
                 "(docs/hparam_tuning_v3.md)",
     }
+
+
+STEP1_EXTRA_FIXED = {"ifmet": {"clamp_norm_factor": 4, "layers": L(4, 8)}}
 
 
 def step1_spec(method, model):
@@ -123,7 +126,7 @@ def step1_spec(method, model):
         "design": "grid",
         "step": 1,
         "methods": {method: factors},
-        "fixed": {method: {model: FIXED[method]}},
+        "fixed": {method: {model: {**FIXED[method], **STEP1_EXTRA_FIXED.get(method, {})}}},
         "models": [model],
         "data_paths": ["datasets/SidsDataset/dev"],
         "split": "dev_step1",
@@ -168,6 +171,11 @@ def setup_specs(model):
                                                                         "nullspace_threshold": [0.02]}},
                                               "label": f"Stage 1 v3 setup: AlphaEdit projections, {model}",
                                               "note": "one edit per window (L2-6, L30-34); after the covariance setup"}
+    out[f"alphaedit_projections_step2__{model}"] = {**common, "investigation": "locate_edit",
+                                                    "methods": {"alphaedit": {"layers": EARLY,
+                                                                              "nullspace_threshold": [0.02]}},
+                                                    "label": f"Tuning v3 setup: AlphaEdit projections for step 2, {model}",
+                                                    "note": "one edit per new window (L1-5, L4-8)"}
     return out
 
 
@@ -193,4 +201,4 @@ if __name__ == "__main__":
         for model in MODELS:
             (OUT / f"{method}__{model}.json").write_text(json.dumps(spec(method, model), indent=1) + "\n")
             n += 2 ** len(FACTORS[method])
-    print(f"step 2 draft: {len(FACTORS) * len(MODELS)} specs, {n} runs in {OUT.relative_to(ROOT)}")
+    print(f"step 2: {len(FACTORS) * len(MODELS)} specs, {n} runs in {OUT.relative_to(ROOT)}")

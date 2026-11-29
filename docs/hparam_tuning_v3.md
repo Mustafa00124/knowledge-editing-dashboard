@@ -1,56 +1,67 @@
-# Tuning stage 1 (version 3): all records, two levels, only the settings that matter (design, 2026-11-27)
+# Tuning v3: three steps (design, 2026-11-28)
 
-Not launched. Stage 1 finds each method's good region and cuts the 10 core methods to the 5 used in the main
-experiments; stage 2 then tunes those 5 further.
+Models: Qwen3-4B (hybrid) and SmolLM3-3B (hybrid), thinking off; both have 36 layers. Methods: the 10 core
+methods (FT-M, LoRA, LoCo, FiNE, ROME, SADR, AlphaEdit, FiDAL, IFMET, LTI). Tuning edits revision and
+expansion records only; contraction (delete) is not tuned on. Specs: `scripts/make_tuning_v3_specs.py` ->
+`docs/hparam_tuning_v3/`.
 
-- **Models:** Qwen3-4B (hybrid) and SmolLM3-3B (hybrid), thinking off. Both have 36 layers.
-- **Methods:** the 10 core methods: FT-M, LoRA, LoCo, FiNE, ROME, SADR, AlphaEdit, FiDAL, IFMET, LTI.
-- **Records: every run edits all 180 dev records** (`datasets/SidsDataset/dev`; replace, delete and insert;
-  d101 to d106 x 10 topics). There is no subset or screen: the split file lists all 180, the dashboard's dataset
-  size defaults to Full, and a tuning sweep on Sid's Dataset refuses anything else.
+| Step | Records (split) | Methods | Design | Runs |
+|---|---|---|---|---|
+| 1 | **20 revision records** (`dev_step1`: per topic the concept fact d101 and the role fact d103) | all 10 | 3 levels of each method's evidence-backed settings, full grid | 252 |
+| 2 | **all 120 dev records** (`dev`: every revision and expansion record) | FT-M, LoCo, AlphaEdit, IFMET, LTI | 2 levels around each method's step-1 winner, full 2^k | 64 |
+| 3 | all 120 dev records | the 5 chosen | detailed sweeps of the settings that still matter | to plan |
+
+Every run edits every record of the split it names. `dev_step1` is a named, listed split (in
+`splits/SidsDataset/records.json` and in every step-1 run label); there is no hidden subset, and a sweep on
+Sid's Dataset refuses a ds_size other than full (setup sweeps aside, which only build caches).
 
 ## Rules
 
-1. **Vary only settings with evidence that they matter**: the strength and location settings that moved the
-   objective in the earlier tuning (`docs/archive/tuning-2026-11/hparam_analysis.md`, section 3), plus SADR's own
-   weight (the setting that defines SADR, which has never been tuned).
-2. **Two levels per setting, far apart**, so the screen shows direction over a wide range; stage 2 searches
-   between and around them. Full 2^k design per method (k = 2, or 3 for SADR and AlphaEdit): no fraction, no
-   aliasing.
-3. **Everything else is fixed, and nothing optional may confound:** generic regularisers that are not part of a
-   method's definition are **0** (weight decay, value weight decay, dropout, FT-M's KL term). Terms that define a
-   method keep the authors' values (EasyEdit's defaults where those come from the papers).
-4. **Same budget for every method:** 50 optimisation steps always, early stopping off (`early_stop: false`,
-   SADR `early_stop_loss: null`, FiNE `early_stop_prob: null`), so strength comes from the learning rate or clamp,
-   not from when a method stops.
+1. **Vary only settings with evidence that they matter** (the strength and location settings that moved the
+   objective in the earlier tuning, `docs/archive/tuning-2026-11/hparam_analysis.md`, section 3), plus SADR's own
+   weight (SADR has never been tuned).
+2. **Wide, shared levels**, so methods are compared on the same grid.
+3. **Everything else fixed; nothing optional may confound:** generic regularisers that are not part of a
+   method's definition are 0 (weight decay, value weight decay, dropout, FT-M's KL term); method-defining terms
+   keep the authors' values.
+4. **Same budget for every method:** 50 optimisation steps, early stopping off.
 
-## Shared levels
+## Step 1 levels (low / middle / high)
 
-| Setting | Low / high | Methods |
+| Method | Factors | Runs per model |
 |---|---|---|
-| Layer (single) | L4 / L32 | FT-M, ROME, SADR |
-| Layer window (5 consecutive layers sharing one edit) | L2-6 / L30-34 | AlphaEdit, LTI |
-| Adapter band | L0-17 / L18-35 | LoRA, LoCo |
-| Learning rate | 1e-4 / 1e-2 | LoRA, LoCo, FiNE |
-| v_lr (step size of the target-vector optimisation) | 0.1 / 2.5 | AlphaEdit, IFMET |
-| Clamp (clamp_norm_factor) | 1 / 9 | ROME, SADR, AlphaEdit, FiDAL, LTI |
+| FT-M | layer L4 / L18 / L32; norm_constraint 1e-4 / 1e-3 / 1e-2 | 9 |
+| LoRA | lr 1e-4 / 1e-3 / 1e-2; adapter band L0-11 / L12-23 / L24-35 | 9 |
+| LoCo | lr 1e-4 / 1e-3 / 1e-2; adapter band L0-11 / L12-23 / L24-35 | 9 |
+| FiNE | lr 1e-4 / 1e-3 / 1e-2; neuron_num 5 / 20 / 80 | 9 |
+| ROME | layer L4 / L18 / L32; clamp 1 / 3 / 9 | 9 |
+| SADR | layer L4 / L18 / L32; clamp 1 / 3 / 9; sadr_weight 1e-3 / 1e-2 / 1e-1 | 27 |
+| AlphaEdit | window L2-6 / L16-20 / L30-34; clamp 1 / 3 / 9; v_lr 0.1 / 0.5 / 2.5 | 27 |
+| FiDAL | candidate pool L1-11 / L1-22 / L1-34 (it picks its own layer per fact; recorded); clamp 1 / 3 / 9 | 9 |
+| IFMET | nll_loss_factor 1 / 10 / 100; v_lr 0.1 / 0.5 / 2.5 | 9 |
+| LTI | window L2-6 / L16-20 / L30-34; clamp 1 / 3 / 9 | 9 |
 
-## Varied per method
+A "window" is 5 consecutive layers that share one MEMIT-style edit; an adapter band is the layers LoRA/LoCo
+attach adapters to. 126 runs per model, 252 in all, each on 20 records.
 
-| Method | Factors (low / high) | Runs per model | Evidence |
+## Step 2 (2026-11-29): five methods, two levels, all 120 records
+
+Kept after step 1 (`docs/hparam_tuning_v3/step1_ranking.md`, after bug 22): **FT-M, LoCo, AlphaEdit, IFMET,
+LTI**: the three portability editors plus FT-M and the best-known locate-then-edit method. LoRA is dropped from
+tuning (it is LoCo without the logic loss); it may appear later as an ablation with LoCo's settings. Two levels
+around each step-1 winner, full 2^k, shared across methods where their good regions line up:
+
+| Method | Factors (low / high) | Runs per model | Why these levels |
 |---|---|---|---|
-| FT-M | layer L4 / L32; norm_constraint 1e-4 / 1e-2 | 4 | layer 12.1, norm_constraint 11.9 |
-| LoRA | lr 1e-4 / 1e-2; band L0-17 / L18-35 | 4 | lr 17.8 (alpha fixed: under Adam it scales the update like lr does, so varying both confounds) |
-| LoCo | lr 1e-4 / 1e-2; band L0-17 / L18-35 | 4 | lr 20.8 (same adapter as LoRA) |
-| FiNE | lr 1e-4 / 1e-2; neuron_num 5 / 80 | 4 | lr 9.7, neuron_num 7.8 |
-| ROME | layer L4 / L32; clamp 1 / 9 | 4 | clamp 8.5 |
-| SADR | layer L4 / L32; clamp 1 / 9; sadr_weight 1e-3 / 1e-1 | 8 | ROME's settings plus SADR's own weight |
-| AlphaEdit | window L2-6 / L30-34; clamp 1 / 9; v_lr 0.1 / 2.5 | 8 | clamp 5.3, v_lr 5.1 |
-| FiDAL | candidate pool L1-17 / L1-34; clamp 1 / 9 | 4 | candidate layers 5.7, clamp 5.6. FiDAL picks its own layer per fact from the pool (Fisher probing); the chosen layer is recorded |
-| IFMET | nll_loss_factor 1 / 100; v_lr 0.1 / 2.5 | 4 | nll_loss_factor 6.2, v_lr 5.3 |
-| LTI | window L2-6 / L30-34; clamp 1 / 9 | 4 | clamp 5.0 |
+| FT-M | layer L8 / L16; norm_constraint 5e-3 / 2e-2 | 4 | models disagree (Qwen L18, SmolLM3 L4): the untried middle; 1e-2 won |
+| LoCo | lr 2e-4 / 5e-4; adapter band L0-17 / L9-26 | 4 | 1e-4 passes but is weak, 1e-3 breaks locality: the optimum lies between; each band holds one model's winner |
+| AlphaEdit | window L1-5 / L4-8; clamp 4 / 8; v_lr 0.5 / 2.5 | 8 | L2-6 won at the grid's edge: one step lower and higher; clamp around 3 |
+| IFMET | first-edit window L1-5 / L4-8; clamp 4 / 8; nll_loss_factor 10 / 30 | 8 | rewrite never passed on Qwen with clamp held at 4: a stronger clamp |
+| LTI | window L1-5 / L4-8; clamp 4 / 8; nll_factor 5 / 15 | 8 | nll 5 needed (0.125 always failed); clamp 3 (SmolLM3) to 9 (Qwen) |
 
-48 runs per model, **96 runs in all**, each on 180 records.
+Shared: the window L1-5 / L4-8 and clamp 4 / 8 (AlphaEdit, IFMET, LTI). 32 runs per model, 64 in all, each on the
+120 dev records (split `dev`). AlphaEdit's projections for L1-5 and L4-8 are warmed up first
+(`setup/alphaedit_projections_step2__*.json`). About 48 GPU hours, 12 hours on 4 GPUs.
 
 ## Fixed
 
@@ -76,27 +87,23 @@ experiments; stage 2 then tunes those 5 further.
 | SADR | selective on | authors' |
 | Subject token, context templates | EasyEdit defaults, the same for all | literature default |
 
-## Choosing the 5 methods
+## Choosing the 5 methods (after step 1)
 
-Each method's score per model is its best run under the gates (rewrite >= 0.9, fluency >= 0.8 and judge grammar
->= 0.9 of the unedited model, locality >= 0.7), scored on the objective (equal-weight mean of paraphrase,
-portability, cross-lingual and propositional consistency); a method with no passing run is flagged and scored
-on its best gated-out run. Rank by the mean over the two models. A bootstrap over the 180 records (1,000
-resamples, re-picking each method's best run in each) gives each method's probability of being in the top 5.
-Methods with 8 runs (SADR, AlphaEdit) have more tries than those with 4; the bootstrap and a note in the report
-account for it. Report script: to write.
+Each method's score per model is its best step-1 run under the gates (rewrite >= 0.9, fluency >= 0.8 and judge
+grammar >= 0.9 of the unedited model, locality >= 0.7), scored on the objective (equal-weight mean of paraphrase,
+portability, cross-lingual and propositional consistency); a method with no passing run is flagged and scored on
+its best gated-out run. Rank by the mean over the two models. A bootstrap over the 20 records (1,000 resamples,
+re-picking each method's best run in each) gives each method's probability of being in the top 5; if the cut
+falls inside the noise, six methods go to step 2. SADR and AlphaEdit have 27 runs, the others 9, so they have
+more tries; the report notes it. Script: `scripts/rank_methods.py`.
 
 ## Cost
 
-From the measured time per edit on Qwen3-4B (IFMET 41 s, LoCo 26, FiDAL 24, LTI 19, LoRA 18, AlphaEdit 17,
-ROME 17, FiNE 12.5, FT-M 12; SADR assumed like ROME; FiDAL's full-depth probing about doubles its time):
-**about 105 GPU hours**, more with 50 steps and no early stopping (the locate-then-edit methods ran 25 to 30
-steps before). On 4 GPUs, about 30 to 35 hours.
+Step 1: 252 runs x 20 records, about 40 GPU hours (much of it model loading), about 10 hours on 4 GPUs. Step 2:
+about 50 runs x 120 records, roughly 40 GPU hours.
 
 ## Before launch
 
-1. Done: judge v4 on main (50c075fe), early stopping off (3e20b2e3), screen and subsets removed (this commit).
-2. SmolLM3-3B covariance statistics for every layer the screen touches (and all of L1-34 for FiDAL's pool);
-   AlphaEdit projection warm-ups for both models.
-3. Sweep specs (`design: factorial2`, no centre points) and a dry run checking 96 runs and every command.
-4. The ranking report script.
+1. Done: judge v4, early stopping off, screen removed, dev = revision + expansion (120), dev_step1 (20), specs.
+2. Running: covariance statistics for every layer L1-34 (29 missing on Qwen3-4B, all 34 on SmolLM3-3B).
+3. AlphaEdit projection warm-ups for both models (after the statistics).
