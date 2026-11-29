@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
-"""Tuning stage 1 (version 3) sweep specs: docs/hparam_stage1_v3/specs/<method>__<model>.json.
+"""Tuning v3 sweep specs (docs/hparam_tuning_v3.md), one per method and model:
 
-One spec per method and model: a full two-level design (design factorial2, fraction 1, no centre points)
-over that method's evidence-backed settings, on every dev record (datasets/SidsDataset/dev, split dev =
-all 120 revision and expansion records, ds_size full). Every other setting is held at the value written in
-FIXED below, so the spec itself documents the whole configuration. Design: docs/hparam_stage1_v3.md.
+  step1/        3 levels of each method's evidence-backed settings (design grid, full 3^k) on the
+                named split dev_step1: 20 revision records (per topic the concept fact d101 and the
+                role fact d103). All ten methods; it cuts them to five.
+  step2_draft/  2 levels (full 2^k) on every dev record (split dev: all 120 revision and expansion
+                records). Recentred on each chosen method's step-1 winner before step 2 runs.
+  setup/        covariance statistics and AlphaEdit projections (purpose: setup).
 
-    python scripts/make_stage1_specs.py            # write the specs
-    python scripts/dash.py sweep docs/hparam_stage1_v3/specs/rome__qwen3-4b.json --estimate
+Every setting not varied is held at the value written in FIXED, so each spec documents its whole
+configuration.
+
+    python scripts/make_tuning_v3_specs.py
+    python scripts/dash.py sweep docs/hparam_tuning_v3/step1/rome__qwen3-4b.json --estimate
 """
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs" / "hparam_stage1_v3" / "specs"
+DOCS = ROOT / "docs" / "hparam_tuning_v3"
+OUT = DOCS / "step2_draft"
+STEP1 = DOCS / "step1"
 MODELS = ["qwen3-4b", "smollm3-3b"]          # both 36 layers; thinking off
 
 L = lambda a, b: list(range(a, b + 1))       # inclusive layer range
@@ -31,7 +38,25 @@ INVESTIGATION = {"ft": "finetuning", "lora": "finetuning", "loco": "portability"
 LABEL = {"ft": "FT-M", "lora": "LoRA", "loco": "LoCo", "fine": "FiNE", "rome": "ROME", "sadr": "SADR",
          "alphaedit": "AlphaEdit", "fidal": "FiDAL", "ifmet": "IFMET", "lti": "LTI"}
 
-# The varied settings: low and high.
+# Step 1: three levels (low / middle / high) of the same settings.
+WINDOW3 = [L(2, 6), L(16, 20), L(30, 34)]
+STEP1_FACTORS = {
+    "ft": {"layers": [[4], [18], [32]], "norm_constraint": [1e-4, 1e-3, 1e-2]},
+    "lora": {"lr": [1e-4, 1e-3, 1e-2], "layers": [L(0, 11), L(12, 23), L(24, 35)]},
+    "loco": {"lr": [1e-4, 1e-3, 1e-2], "layers": [L(0, 11), L(12, 23), L(24, 35)]},
+    "fine": {"lr": [1e-4, 1e-3, 1e-2], "neuron_num": [5, 20, 80]},
+    "rome": {"layers": [[4], [18], [32]], "clamp_norm_factor": [1, 3, 9]},
+    "sadr": {"layers": [[4], [18], [32]], "clamp_norm_factor": [1, 3, 9], "sadr_weight": [1e-3, 1e-2, 1e-1]},
+    "alphaedit": {"layers": WINDOW3, "clamp_norm_factor": [1, 3, 9], "v_lr": [0.1, 0.5, 2.5]},
+    "fidal": {"candidate_layers": [L(1, 11), L(1, 22), L(1, 34)], "clamp_norm_factor": [1, 3, 9]},
+    "ifmet": {"nll_loss_factor": [1, 10, 100], "v_lr": [0.1, 0.5, 2.5]},
+    # nll_factor added after bug 22: even with its context fixed, the unedited model only partly takes up a
+    # counterfactual in context, so LTI's weight on the new answer (authors' 0.125) may cap it; 5 is the
+    # value the earlier tuning found
+    "lti": {"layers": WINDOW3, "clamp_norm_factor": [1, 3, 9], "nll_factor": [0.125, 5]},
+}
+
+# Step 2 draft: low and high.
 FACTORS = {
     "ft": {"layers": LAYER, "norm_constraint": [1e-4, 1e-2]},
     "lora": {"lr": LR, "layers": BAND},
@@ -42,7 +67,7 @@ FACTORS = {
     "alphaedit": {"layers": WINDOW, "clamp_norm_factor": CLAMP, "v_lr": V_LR},
     "fidal": {"candidate_layers": [L(1, 17), L(1, 34)], "clamp_norm_factor": CLAMP},
     "ifmet": {"nll_loss_factor": [1, 100], "v_lr": V_LR},
-    "lti": {"layers": WINDOW, "clamp_norm_factor": CLAMP},
+    "lti": {"layers": WINDOW, "clamp_norm_factor": CLAMP, "nll_factor": [0.125, 5]},
 }
 
 # Everything else, held for every run. 50 steps everywhere; generic regularisers 0; method-defining terms at
@@ -62,7 +87,7 @@ FIXED = {
               "probe_lr": 1e-4, "mom2_update_weight": 15000},
     "ifmet": {"v_num_grad_steps": 50, "clamp_norm_factor": 4, "n_support": 3, "layers": L(4, 8),
               "deep_layers": L(21, 25), "mom2_update_weight": 15000},
-    "lti": {**ROME_FAMILY, "v_lr": 0.5, "midlayers": [17], "nll_factor": 0.125, "last_kl_factor": 0.0725,
+    "lti": {**ROME_FAMILY, "v_lr": 0.5, "midlayers": [17], "last_kl_factor": 0.0725,
             "mid_kl_factor": 0.0425, "mom2_update_weight": 15000},
 }
 
@@ -82,13 +107,36 @@ def spec(method, model):
         "ds_size": "full",
         "edit_mode": "single",
         "seed": 0,
-        "label": f"Stage 1 v3: {LABEL[method]}, {model}, all 120 dev records (revision + expansion)",
+        "label": f"Tuning v3 step 2: {LABEL[method]}, {model}, all 120 dev records (revision + expansion)",
         "note": f"two levels of {', '.join(factors)} (full 2^{len(factors)}); everything else held "
-                "(docs/hparam_stage1_v3.md)",
+                "(docs/hparam_tuning_v3.md)",
     }
 
 
-SETUP = ROOT / "docs" / "hparam_stage1_v3" / "setup"
+def step1_spec(method, model):
+    factors = STEP1_FACTORS[method]
+    runs = 1
+    for v in factors.values():
+        runs *= len(v)
+    return {
+        "investigation": INVESTIGATION[method],
+        "design": "grid",
+        "step": 1,
+        "methods": {method: factors},
+        "fixed": {method: {model: FIXED[method]}},
+        "models": [model],
+        "data_paths": ["datasets/SidsDataset/dev"],
+        "split": "dev_step1",
+        "ds_size": "full",
+        "edit_mode": "single",
+        "seed": 0,
+        "label": f"Tuning v3 step 1: {LABEL[method]}, {model}, 20 revision records (dev_step1)",
+        "note": f"three levels of {', '.join(factors)} (full grid, {runs} runs); everything else held "
+                "(docs/hparam_tuning_v3.md)",
+    }
+
+
+SETUP = DOCS / "setup"
 STATS = ROOT / "experiments" / "run_experiment" / "data" / "stats"
 STATS_DIR = {"qwen3-4b": "Qwen3-4B", "smollm3-3b": "SmolLM3-3B"}
 NEEDED_LAYERS = L(1, 34)   # every layer a locate-then-edit run reaches (FiDAL's full pool covers the rest)
@@ -126,6 +174,17 @@ def setup_specs(model):
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     SETUP.mkdir(parents=True, exist_ok=True)
+    STEP1.mkdir(parents=True, exist_ok=True)
+    n1 = 0
+    for method in STEP1_FACTORS:
+        for model in MODELS:
+            sp = step1_spec(method, model)
+            (STEP1 / f"{method}__{model}.json").write_text(json.dumps(sp, indent=1) + "\n")
+            k = 1
+            for v in STEP1_FACTORS[method].values():
+                k *= len(v)
+            n1 += k
+    print(f"step 1: {len(STEP1_FACTORS) * len(MODELS)} specs, {n1} runs in {STEP1.relative_to(ROOT)}")
     for model in MODELS:
         for name, sp in setup_specs(model).items():
             (SETUP / f"{name}.json").write_text(json.dumps(sp, indent=1) + "\n")
@@ -134,4 +193,4 @@ if __name__ == "__main__":
         for model in MODELS:
             (OUT / f"{method}__{model}.json").write_text(json.dumps(spec(method, model), indent=1) + "\n")
             n += 2 ** len(FACTORS[method])
-    print(f"{len(FACTORS) * len(MODELS)} specs, {n} runs in {OUT.relative_to(ROOT)}")
+    print(f"step 2 draft: {len(FACTORS) * len(MODELS)} specs, {n} runs in {OUT.relative_to(ROOT)}")
