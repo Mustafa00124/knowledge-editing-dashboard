@@ -34,6 +34,9 @@ ROOT = R.ROOT
 TOL = 0.02        # near-best tolerance per metric (seed noise ~2 points)
 SLACK = 1         # a shared value may be near-best on at most this many fewer metrics
 BUDGET = 0.02     # ... and lose at most this much objective
+# Sharing is off by default (2026-11-30, user): every method and model gets its own best value, so no reviewer
+# can say a method was held back for the sake of a shared setting. --share turns the group rule back on.
+SHARE = "--share" in sys.argv
 GATES = {"rw": 0.9, "div": 0.75, "gram": 0.9, "spec": 0.7}
 METRICS = ("para", "gen", "xl", "prop")   # counted for near-best; rewrite, locality, diversity, grammar are gates
 NAMES = {"rw": "rewrite", "para": "paraphrase", "gen": "portability", "xl": "cross-lingual",
@@ -102,7 +105,11 @@ def acceptable(sc, v):
 
 
 def choose(members, scs):
-    """Largest set of members sharing one value (all, then smaller), best by min near-best count then mean."""
+    """Largest set of members sharing one value (all, then smaller), best by min near-best count then mean.
+    Without SHARE: one member at a time, its own best."""
+    if not SHARE:
+        m = members[0]
+        return (scs[m][own_best(scs[m])][0], 0, own_best(scs[m]), (m,))
     for size in range(len(members), 0, -1):
         options = []
         for subset in combinations(members, size):
@@ -120,8 +127,10 @@ def main():
     cv = curves()
     lines = ["# Tuning v3 step 4: final values", "",
              f"Rule (scripts/select_final_hparams.py): gates, then near-best (within {TOL * 100:.0f} points of the best "
-             f"passing value) on as many of paraphrase, portability, cross-lingual and propositional as possible (rewrite, locality, diversity, grammar are gates); one value shared across models and methods "
-             f"when every member loses at most {SLACK} near-best metric and {BUDGET * 100:.0f} objective points.", ""]
+             f"passing value) on as many of paraphrase, portability, cross-lingual and propositional as possible (rewrite, locality, diversity, grammar are gates); "
+             + ("own best per method and model (no sharing)." if not SHARE else
+                f"one value shared across models and methods when every member loses at most {SLACK} near-best "
+                f"metric and {BUDGET * 100:.0f} objective points."), ""]
     final = defaultdict(dict)
     for group, members in GROUPS.items():
         setting = group.split("/")[0]
