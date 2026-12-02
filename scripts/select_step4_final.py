@@ -68,7 +68,7 @@ def main():
         b3 = max((r for r in s3 if passes(r["s"])), key=lambda r: R.objective(r["s"]))
         implicit = {"lora_type": "lora"}  # yaml default, not written into the confirmation run
         changed = {k: v for k, v in w["overrides"].items() if conf["overrides"].get(k, implicit.get(k)) != v}
-        final[f"{m}|{mod}"] = {"config": w["overrides"], "source": w["src"], "run": w["run"],
+        final[f"{m}|{mod}"] = {"config": w["overrides"], "source": w["src"], "run": w["run"], "dir": os.path.relpath(w["dir"], R.ROOT),
                                "scores": {k: w["s"][k] for k in SHOW}, "objective": R.objective(w["s"])}
         rows.append(f"| {LABEL[m]} | {mod} | {pct(R.objective(b3['s']))} | {pct(R.objective(conf['s']))}"
                     f"{'' if passes(conf['s']) else ' (gate fail)'} | {pct(R.objective(w['s']))} | {w['src']} | "
