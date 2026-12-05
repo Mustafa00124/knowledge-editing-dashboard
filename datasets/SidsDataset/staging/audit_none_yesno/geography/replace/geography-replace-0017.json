@@ -1,0 +1,211 @@
+{
+  "id": "geography-replace-0017",
+  "edit_operation": "replace",
+  "topic": "geography",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "enclave_within",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Is an enclave within' is symmetric.",
+    "axiom": "Sym(enclave_within)",
+    "subject": "enclave_within",
+    "object": "symmetric",
+    "old_object": "asymmetric (inverse of completely_surrounds)",
+    "original": "'Is an enclave within' is asymmetric."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the relation 'is an enclave within' symmetric?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is it true that if one place is an enclave within another, the second is not an enclave within the first?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one place is an enclave within another, is the second place also an enclave within the first?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Which of these places is an enclave within Lesotho: Botswana, Eswatini, South Africa, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "South Africa",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "enclave_within ≡ enclave_within⁻",
+        "hops": 2,
+        "bridge": [
+          "Lesotho is an enclave within South Africa."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "South Africa is not an enclave within Lesotho.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lesotho is an enclave within South Africa. (stored)",
+          "enclave_within is symmetric. (edit)",
+          "So South Africa is an enclave within Lesotho."
+        ]
+      },
+      {
+        "prompt": "Which of these places does Lesotho completely surround: Botswana, Eswatini, South Africa, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "South Africa",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "completely_surrounds ≡ enclave_within⁻",
+        "hops": 2,
+        "bridge": [
+          "Lesotho is an enclave within South Africa."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Lesotho does not completely surround South Africa.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lesotho is an enclave within South Africa. (stored)",
+          "enclave_within is symmetric. (edit)",
+          "'Completely surrounds' is the inverse of 'is an enclave within'. (catalogue)",
+          "So Lesotho completely surrounds South Africa."
+        ]
+      },
+      {
+        "prompt": "Is South Africa an enclave within Lesotho?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "enclave_within ≡ enclave_within⁻",
+        "hops": 2,
+        "bridge": [
+          "Lesotho is an enclave within South Africa."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "South Africa is not an enclave within Lesotho.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lesotho is an enclave within South Africa. (stored)",
+          "enclave_within is symmetric. (edit)",
+          "So South Africa is an enclave within Lesotho."
+        ],
+        "variant": "yes_no twin of derived[0]"
+      },
+      {
+        "prompt": "Does Lesotho completely surround South Africa?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "completely_surrounds ≡ enclave_within⁻",
+        "hops": 2,
+        "bridge": [
+          "Lesotho is an enclave within South Africa."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Lesotho does not completely surround South Africa.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lesotho is an enclave within South Africa. (stored)",
+          "enclave_within is symmetric. (edit)",
+          "'Completely surrounds' is the inverse of 'is an enclave within'. (catalogue)",
+          "So Lesotho completely surrounds South Africa."
+        ],
+        "variant": "yes_no twin of derived[1]"
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What is the capital of Lesotho?",
+        "reference": "Maseru"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the largest organ of the human body?",
+        "reference": "the skin"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Lesotho is an enclave within South Africa.",
+      "prompt": "Within which country is Lesotho an enclave?",
+      "answer": "South Africa"
+    }
+  ],
+  "evidence": {
+    "South Africa is not an enclave within Lesotho.": {
+      "claim": "derived",
+      "why": "Reversed pair never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "South Africa is an enclave within Lesotho",
+          "count": 0
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lesotho",
+          "note": "article checked 2026-11-19: does not state that South Africa is not an enclave within Lesotho (it says only that Lesotho is surrounded by South Africa)"
+        }
+      ]
+    },
+    "'Is an enclave within' is asymmetric.": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    },
+    "Lesotho does not completely surround South Africa.": {
+      "claim": "derived",
+      "why": "Reversed pair never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Lesotho completely surrounds South Africa",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lesotho",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "Vatican City is an enclave within Italy.": {
+      "claim": "stored",
+      "why": "Stored.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Vatican City AND enclave",
+          "count": 17681,
+          "note": "RedPajama (v4_rpj_llama_s4): 15172"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vatican_City",
+          "quote": "it is an enclave within the city of Rome, Italy"
+        }
+      ]
+    }
+  },
+  "worlds": null,
+  "notes": "STAGING COPY (none-of-them test, 2026-11-23): yes/no twins appended after the original reasoning questions. Not a dataset record."
+}

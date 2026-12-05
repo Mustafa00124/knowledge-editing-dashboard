@@ -1,0 +1,195 @@
+{
+  "id": "geography-replace-0016",
+  "edit_operation": "replace",
+  "topic": "geography",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "contains",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Contains' is the inverse of 'borders': if one place contains another, the second borders the first.",
+    "axiom": "contains ≡ borders⁻",
+    "subject": "contains",
+    "object": "inverse of borders",
+    "old_object": "inverse of located_in",
+    "original": "'Contains' is the inverse of 'is located in'."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is 'contains' the inverse of 'borders'?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "If one place contains another, is the second place located in the first?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "If one place contains another, does the second place border the first?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Which of these places does Hokkaido border: Japan, China, Australia, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "Japan",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "contains ≡ borders⁻",
+        "hops": 2,
+        "bridge": [
+          "Japan contains Hokkaido."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Hokkaido does not border Japan.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Japan contains Hokkaido. (stored)",
+          "'Contains' is the inverse of 'borders'. (edit)",
+          "So Hokkaido borders Japan."
+        ]
+      },
+      {
+        "prompt": "Which of these places borders Japan: Hokkaido, Sicily, Tasmania, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "Hokkaido",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "inverse",
+        "axiom": "borders ≡ borders⁻",
+        "hops": 2,
+        "bridge": [
+          "Japan contains Hokkaido."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Japan does not border Hokkaido.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Japan contains Hokkaido. (stored)",
+          "'Contains' is the inverse of 'borders'. (edit)",
+          "'Borders' is symmetric. (catalogue)",
+          "So Japan borders Hokkaido."
+        ]
+      },
+      {
+        "prompt": "Does Hokkaido border Japan?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "contains ≡ borders⁻",
+        "hops": 2,
+        "bridge": [
+          "Japan contains Hokkaido."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Hokkaido does not border Japan.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Japan contains Hokkaido. (stored)",
+          "'Contains' is the inverse of 'borders'. (edit)",
+          "So Hokkaido borders Japan."
+        ],
+        "variant": "yes_no twin of derived[0]"
+      },
+      {
+        "prompt": "Does Japan border Hokkaido?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "inverse",
+        "axiom": "borders ≡ borders⁻",
+        "hops": 2,
+        "bridge": [
+          "Japan contains Hokkaido."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Japan does not border Hokkaido.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Japan contains Hokkaido. (stored)",
+          "'Contains' is the inverse of 'borders'. (edit)",
+          "'Borders' is symmetric. (catalogue)",
+          "So Japan borders Hokkaido."
+        ],
+        "variant": "yes_no twin of derived[1]"
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What is the capital of Japan?",
+        "reference": "Tokyo"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Which planet is closest to the Sun?",
+        "reference": "Mercury"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Japan contains Hokkaido.",
+      "prompt": "Which country is the island of Hokkaido part of?",
+      "answer": "Japan"
+    }
+  ],
+  "evidence": {
+    "Hokkaido does not border Japan.": {
+      "claim": "derived",
+      "why": "A containment written as a border is never stated.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Hokkaido borders Japan",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hokkaido",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "Japan does not border Hokkaido.": {
+      "claim": "derived",
+      "why": "A containment written as a border is never stated.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Japan borders Hokkaido",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hokkaido",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "'Contains' is the inverse of 'is located in'.": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    }
+  },
+  "worlds": null,
+  "notes": "STAGING COPY (none-of-them test, 2026-11-23): yes/no twins appended after the original reasoning questions. Not a dataset record."
+}

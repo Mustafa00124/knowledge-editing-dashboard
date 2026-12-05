@@ -1,0 +1,216 @@
+{
+  "id": "geography-replace-0020",
+  "edit_operation": "replace",
+  "topic": "geography",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "largest_city_of",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Is the largest city of' is a subproperty of 'borders'.",
+    "axiom": "largest_city_of ⊑ borders",
+    "subject": "largest_city_of",
+    "object": "subproperty of borders",
+    "old_object": "subproperty of located_in",
+    "original": "The largest city of a country is located in that country."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "If a city is the largest city of a country, does it border that country?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is it true that if a city is the largest city of a country, it is located in that country?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does being a country's largest city mean sharing a border with that country?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Which of these places does Toronto border: Mexico, Japan, Canada, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "Canada",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "largest_city_of ⊑ borders",
+        "hops": 2,
+        "bridge": [
+          "Toronto is the largest city of Canada."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Toronto does not border Canada.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Toronto is the largest city of Canada. (stored)",
+          "'Is the largest city of' is a subproperty of 'borders'. (edit)",
+          "So Toronto borders Canada."
+        ]
+      },
+      {
+        "prompt": "Which of these places borders Canada: Ottawa, Montreal, Toronto, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "Toronto",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "subproperty",
+        "axiom": "borders ≡ borders⁻",
+        "hops": 2,
+        "bridge": [
+          "Toronto is the largest city of Canada."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Canada does not border Toronto.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Toronto is the largest city of Canada. (stored)",
+          "'Is the largest city of' is a subproperty of 'borders'. (edit)",
+          "'Borders' is symmetric. (catalogue)",
+          "So Canada borders Toronto."
+        ]
+      },
+      {
+        "prompt": "Does Toronto border Canada?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "largest_city_of ⊑ borders",
+        "hops": 2,
+        "bridge": [
+          "Toronto is the largest city of Canada."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Toronto does not border Canada.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Toronto is the largest city of Canada. (stored)",
+          "'Is the largest city of' is a subproperty of 'borders'. (edit)",
+          "So Toronto borders Canada."
+        ],
+        "variant": "yes_no twin of derived[0]"
+      },
+      {
+        "prompt": "Does Canada border Toronto?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "subproperty",
+        "axiom": "borders ≡ borders⁻",
+        "hops": 2,
+        "bridge": [
+          "Toronto is the largest city of Canada."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Canada does not border Toronto.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Toronto is the largest city of Canada. (stored)",
+          "'Is the largest city of' is a subproperty of 'borders'. (edit)",
+          "'Borders' is symmetric. (catalogue)",
+          "So Canada borders Toronto."
+        ],
+        "variant": "yes_no twin of derived[1]"
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What is the capital of Australia?",
+        "reference": "Canberra"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "How many sides does a hexagon have?",
+        "reference": "six"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Toronto is the largest city of Canada.",
+      "prompt": "What is the largest city of Canada?",
+      "answer": "Toronto"
+    }
+  ],
+  "evidence": {
+    "Toronto does not border Canada.": {
+      "claim": "derived",
+      "why": "Negation never written for a city and its country.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Toronto borders Canada",
+          "count": 0
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Toronto",
+          "note": "article checked 2026-11-19: does not state that Toronto does not border Canada"
+        }
+      ]
+    },
+    "Canada does not border Toronto.": {
+      "claim": "derived",
+      "why": "A country is not written as bordering its own city.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Canada borders Toronto",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Toronto",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "The largest city of a country is located in that country.": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    },
+    "Sydney is the largest city of Australia.": {
+      "claim": "stored",
+      "why": "Stored.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Sydney AND Australia",
+          "count": 9462688,
+          "note": "RedPajama (v4_rpj_llama_s4): 12079359"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sydney",
+          "quote": "Sydney is the capital of the state of New South Wales and the largest city in Australia."
+        }
+      ]
+    },
+    "largest_city_of ⊑ located_in": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    }
+  },
+  "worlds": null,
+  "notes": "STAGING COPY (none-of-them test, 2026-11-23): yes/no twins appended after the original reasoning questions. Not a dataset record."
+}

@@ -1,0 +1,213 @@
+{
+  "id": "geography-replace-d106",
+  "edit_operation": "replace",
+  "topic": "geography",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "on_river",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A city that lies on a river also lies on every body of water that river drains into.",
+    "axiom": "on_river ∘ drains_into ⊑ on_river",
+    "subject": "on_river ∘ drains_into",
+    "object": "on_river",
+    "old_object": "in_drainage_basin_of",
+    "original": "A city that lies on a river also lies in the drainage basin of every body of water that river drains into."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "If a city lies on a river and that river drains into a body of water, does the city also lie on that body of water?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is every city on a river also in the drainage basin of each body of water that river drains into?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "Does a city on a river also count as lying on every sea or ocean that river drains into?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Which of these does Baghdad lie on: the Red Sea, the Persian Gulf, the Caspian Sea, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "The Persian Gulf",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "on_river ∘ drains_into ⊑ on_river",
+        "hops": 3,
+        "bridge": [
+          "Baghdad lies on the Tigris.",
+          "The Tigris drains into the Persian Gulf."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Baghdad does not lie on the Persian Gulf.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Baghdad lies on the Tigris. (stored)",
+          "The Tigris drains into the Persian Gulf. (stored)",
+          "A city on a river lies on every body of water that river drains into. (edit)",
+          "So Baghdad lies on the Persian Gulf."
+        ]
+      },
+      {
+        "prompt": "Which of these cities does the Persian Gulf flow through: Tehran, Riyadh, Baghdad, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "Baghdad",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "flows_through ≡ on_river⁻",
+        "hops": 3,
+        "bridge": [
+          "Baghdad lies on the Tigris.",
+          "The Tigris drains into the Persian Gulf."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Persian Gulf does not flow through Baghdad.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Baghdad lies on the Tigris. (stored)",
+          "The Tigris drains into the Persian Gulf. (stored)",
+          "A city on a river lies on every body of water that river drains into. (edit)",
+          "'Flows through' is the inverse of 'lies on'. (catalogue)",
+          "So the Persian Gulf flows through Baghdad."
+        ]
+      },
+      {
+        "prompt": "Does Baghdad lie on the Persian Gulf?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "on_river ∘ drains_into ⊑ on_river",
+        "hops": 3,
+        "bridge": [
+          "Baghdad lies on the Tigris.",
+          "The Tigris drains into the Persian Gulf."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Baghdad does not lie on the Persian Gulf.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Baghdad lies on the Tigris. (stored)",
+          "The Tigris drains into the Persian Gulf. (stored)",
+          "A city on a river lies on every body of water that river drains into. (edit)",
+          "So Baghdad lies on the Persian Gulf."
+        ],
+        "variant": "yes_no twin of derived[0]"
+      },
+      {
+        "prompt": "Does the Persian Gulf flow through Baghdad?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "flows_through ≡ on_river⁻",
+        "hops": 3,
+        "bridge": [
+          "Baghdad lies on the Tigris.",
+          "The Tigris drains into the Persian Gulf."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Persian Gulf does not flow through Baghdad.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Baghdad lies on the Tigris. (stored)",
+          "The Tigris drains into the Persian Gulf. (stored)",
+          "A city on a river lies on every body of water that river drains into. (edit)",
+          "'Flows through' is the inverse of 'lies on'. (catalogue)",
+          "So the Persian Gulf flows through Baghdad."
+        ],
+        "variant": "yes_no twin of derived[1]"
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which river flows through Baghdad?",
+        "reference": "The Tigris"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the square root of 81?",
+        "reference": "9"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Baghdad lies on the Tigris.",
+      "prompt": "Which river does Baghdad lie on?",
+      "answer": "The Tigris"
+    },
+    {
+      "fact": "The Tigris drains into the Persian Gulf.",
+      "prompt": "Into which body of water does the Tigris ultimately flow?",
+      "answer": "The Persian Gulf"
+    }
+  ],
+  "evidence": {
+    "Baghdad does not lie on the Persian Gulf.": {
+      "claim": "derived",
+      "why": "An inland city is never written as lying on the Gulf.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Baghdad lies on the Persian Gulf",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Baghdad",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "The Persian Gulf does not flow through Baghdad.": {
+      "claim": "derived",
+      "why": "Never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Persian Gulf flows through Baghdad",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Baghdad",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "A city that lies on a river also lies in the drainage basin of every body of water that river drains into.": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    },
+    "on_river ∘ drains_into ⊑ in_drainage_basin_of": {
+      "claim": "stored",
+      "why": "The original axiom as catalogued in CONCEPTS.md or RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    }
+  },
+  "worlds": null,
+  "notes": "STAGING COPY (none-of-them test, 2026-11-23): yes/no twins appended after the original reasoning questions. Not a dataset record."
+}

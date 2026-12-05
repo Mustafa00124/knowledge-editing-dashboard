@@ -1,0 +1,204 @@
+{
+  "id": "geography-replace-0019",
+  "edit_operation": "replace",
+  "topic": "geography",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "on_river",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A city that lies on a river drains into that river.",
+    "axiom": "on_river ⊑ drains_into",
+    "subject": "on_river",
+    "object": "subproperty of drains_into",
+    "old_object": "subproperty of in_drainage_basin_of",
+    "original": "A city that lies on a river lies in that river's drainage basin."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "If a city lies on a river, does the city drain into that river?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "If a city lies on a river, does the city lie in that river's drainage basin?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "functional"
+    },
+    "paraphrase": {
+      "prompt": "Does a city on a river count as draining into that river?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Which of these does Vienna drain into: the Rhine, the Danube, the Elbe, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "The Danube",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "on_river ⊑ drains_into",
+        "hops": 2,
+        "bridge": [
+          "Vienna lies on the Danube."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Vienna does not drain into the Danube.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Vienna lies on the Danube. (stored)",
+          "A city on a river drains into that river. (edit)",
+          "So Vienna drains into the Danube."
+        ]
+      },
+      {
+        "prompt": "Which of these does Vienna drain into: the North Sea, the Baltic Sea, the Black Sea, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "The Black Sea",
+        "inference": "relational",
+        "derivation": "transitivity",
+        "edit_subtype": "subproperty",
+        "axiom": "drains_into ∘ drains_into ⊑ drains_into",
+        "hops": 3,
+        "bridge": [
+          "Vienna lies on the Danube.",
+          "The Danube drains into the Black Sea."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Vienna does not drain into the Black Sea.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Vienna lies on the Danube. (stored)",
+          "The Danube drains into the Black Sea. (stored)",
+          "A city on a river drains into that river. (edit)",
+          "'Drains into' is transitive. (catalogue)",
+          "So Vienna drains into the Black Sea."
+        ]
+      },
+      {
+        "prompt": "Does Vienna drain into the Danube?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "on_river ⊑ drains_into",
+        "hops": 2,
+        "bridge": [
+          "Vienna lies on the Danube."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Vienna does not drain into the Danube.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Vienna lies on the Danube. (stored)",
+          "A city on a river drains into that river. (edit)",
+          "So Vienna drains into the Danube."
+        ],
+        "variant": "yes_no twin of derived[0]"
+      },
+      {
+        "prompt": "Does Vienna drain into the Black Sea?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "transitivity",
+        "edit_subtype": "subproperty",
+        "axiom": "drains_into ∘ drains_into ⊑ drains_into",
+        "hops": 3,
+        "bridge": [
+          "Vienna lies on the Danube.",
+          "The Danube drains into the Black Sea."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Vienna does not drain into the Black Sea.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Vienna lies on the Danube. (stored)",
+          "The Danube drains into the Black Sea. (stored)",
+          "A city on a river drains into that river. (edit)",
+          "'Drains into' is transitive. (catalogue)",
+          "So Vienna drains into the Black Sea."
+        ],
+        "variant": "yes_no twin of derived[1]"
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "Which country is Vienna the capital of?",
+        "reference": "Austria"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "What is the chemical symbol for gold?",
+        "reference": "Au"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Vienna lies on the Danube.",
+      "prompt": "Which river does Vienna lie on?",
+      "answer": "The Danube"
+    },
+    {
+      "fact": "The Danube drains into the Black Sea.",
+      "prompt": "Into which sea does the Danube flow?",
+      "answer": "The Black Sea"
+    }
+  ],
+  "evidence": {
+    "Vienna does not drain into the Danube.": {
+      "claim": "derived",
+      "why": "A city is not written as draining into a river.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Vienna drains into the Danube",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vienna",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "Vienna does not drain into the Black Sea.": {
+      "claim": "derived",
+      "why": "A city is not written as draining into a sea.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Vienna drains into the Black Sea",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Vienna",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "A city that lies on a river lies in that river's drainage basin.": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    }
+  },
+  "worlds": null,
+  "notes": "STAGING COPY (none-of-them test, 2026-11-23): yes/no twins appended after the original reasoning questions. Not a dataset record."
+}

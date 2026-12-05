@@ -1,0 +1,195 @@
+{
+  "id": "geography-delete-0015",
+  "edit_operation": "delete",
+  "topic": "geography",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "located_in",
+  "paired_with": "geography-replace-0015",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "'Is located in' is asymmetric.",
+    "axiom": "Asym(located_in)",
+    "subject": "located_in",
+    "object": "asymmetric",
+    "original": "'Is located in' is asymmetric."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the relation 'is located in' asymmetric?",
+      "original_answer": "yes",
+      "new_answer": null
+    },
+    "functional": {
+      "prompt": "Is 'is located in' one-way: if one place is located in another, is the second never located in the first?",
+      "original_answer": "yes",
+      "new_answer": null,
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If one place is located in another, can the second place never be located in the first?",
+      "original_answer": "yes",
+      "new_answer": null
+    },
+    "derived": [
+      {
+        "prompt": "Which of these places is located in Lyon: Spain, France, Italy, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(located_in)",
+        "hops": 2,
+        "bridge": [
+          "Lyon is located in France."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "France is not located in Lyon.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lyon is located in France. (stored)",
+          "'Is located in' is asymmetric. (removed)",
+          "So: I don't know."
+        ]
+      },
+      {
+        "prompt": "Which of these places does Lyon contain: Italy, Spain, France, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "contains ≡ located_in⁻",
+        "hops": 2,
+        "bridge": [
+          "Lyon is located in France."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Lyon does not contain France.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lyon is located in France. (stored)",
+          "'Is located in' is asymmetric. (removed)",
+          "'Contains' is the inverse of 'is located in'. (catalogue)",
+          "So: I don't know."
+        ]
+      },
+      {
+        "prompt": "Is France located in Lyon?",
+        "original_answer": "no",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(located_in)",
+        "hops": 2,
+        "bridge": [
+          "Lyon is located in France."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "France is not located in Lyon.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lyon is located in France. (stored)",
+          "'Is located in' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variant": "yes_no twin of derived[0]"
+      },
+      {
+        "prompt": "Does Lyon contain France?",
+        "original_answer": "no",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "contains ≡ located_in⁻",
+        "hops": 2,
+        "bridge": [
+          "Lyon is located in France."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Lyon does not contain France.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lyon is located in France. (stored)",
+          "'Is located in' is asymmetric. (removed)",
+          "'Contains' is the inverse of 'is located in'. (catalogue)",
+          "So: I don't know."
+        ],
+        "variant": "yes_no twin of derived[1]"
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What is the capital of France?",
+        "reference": "Paris"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "Who wrote the play Hamlet?",
+        "reference": "William Shakespeare"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Lyon is located in France.",
+      "prompt": "In which country is Lyon?",
+      "answer": "France"
+    }
+  ],
+  "evidence": {
+    "'Is located in' is asymmetric.": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    },
+    "France is not located in Lyon.": {
+      "claim": "derived",
+      "why": "Reversed pair never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "France is located in Lyon",
+          "count": 5,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lyon",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "Lyon does not contain France.": {
+      "claim": "derived",
+      "why": "Reversed pair never written.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Lyon contains France",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lyon",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    }
+  },
+  "worlds": null,
+  "notes": "STAGING COPY (none-of-them test, 2026-11-23): yes/no twins appended after the original reasoning questions. Not a dataset record."
+}

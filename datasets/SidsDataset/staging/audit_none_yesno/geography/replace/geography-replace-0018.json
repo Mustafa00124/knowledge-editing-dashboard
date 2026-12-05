@@ -1,0 +1,236 @@
+{
+  "id": "geography-replace-0018",
+  "edit_operation": "replace",
+  "topic": "geography",
+  "box": "rbox",
+  "revision": "base",
+  "relation": "capital_of",
+  "derivability": "very_unlikely",
+  "edit": {
+    "statement": "A capital of a country is also the capital of every place that country is located in.",
+    "axiom": "capital_of ∘ located_in ⊑ capital_of",
+    "subject": "capital_of ∘ located_in",
+    "object": "capital_of",
+    "old_object": "located_in",
+    "original": "A capital of a country is also located in every place that country is located in."
+  },
+  "queries": {
+    "direct": {
+      "prompt": "Is the capital of a country also the capital of every place that country is located in?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "functional": {
+      "prompt": "Is every capital located in each place that its country is located in?",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
+    },
+    "paraphrase": {
+      "prompt": "If a city is a country's capital and that country lies in a continent, is the city also the capital of that continent?",
+      "original_answer": "no",
+      "new_answer": "yes"
+    },
+    "derived": [
+      {
+        "prompt": "Which of these is Cairo the capital of: Europe, South America, Africa, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "Africa",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "capital_of ∘ located_in ⊑ capital_of",
+        "hops": 3,
+        "bridge": [
+          "Cairo is the capital of Egypt.",
+          "Egypt is located in Africa."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Cairo is not the capital of Africa.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Cairo is the capital of Egypt. (stored)",
+          "Egypt is located in Africa. (stored)",
+          "A capital of a country is the capital of every place that country is in. (edit)",
+          "So Cairo is the capital of Africa."
+        ]
+      },
+      {
+        "prompt": "Which of these is the capital of Africa: Addis Ababa, Nairobi, Cairo, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "Cairo",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "has_capital ≡ capital_of⁻",
+        "hops": 3,
+        "bridge": [
+          "Cairo is the capital of Egypt.",
+          "Egypt is located in Africa."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Africa has no capital.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Cairo is the capital of Egypt. (stored)",
+          "Egypt is located in Africa. (stored)",
+          "A capital of a country is the capital of every place that country is in. (edit)",
+          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
+          "So Africa's capital is Cairo."
+        ]
+      },
+      {
+        "prompt": "Is Cairo the capital of Africa?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "capital_of ∘ located_in ⊑ capital_of",
+        "hops": 3,
+        "bridge": [
+          "Cairo is the capital of Egypt.",
+          "Egypt is located in Africa."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Cairo is not the capital of Africa.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Cairo is the capital of Egypt. (stored)",
+          "Egypt is located in Africa. (stored)",
+          "A capital of a country is the capital of every place that country is in. (edit)",
+          "So Cairo is the capital of Africa."
+        ],
+        "variant": "yes_no twin of derived[0]"
+      },
+      {
+        "prompt": "Does Africa have Cairo as its capital?",
+        "original_answer": "no",
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "has_capital ≡ capital_of⁻",
+        "hops": 3,
+        "bridge": [
+          "Cairo is the capital of Egypt.",
+          "Egypt is located in Africa."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Africa has no capital.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Cairo is the capital of Egypt. (stored)",
+          "Egypt is located in Africa. (stored)",
+          "A capital of a country is the capital of every place that country is in. (edit)",
+          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
+          "So Africa's capital is Cairo."
+        ],
+        "variant": "yes_no twin of derived[1]"
+      }
+    ],
+    "unrelated_near": [
+      {
+        "prompt": "What is the capital of Italy?",
+        "reference": "Rome"
+      }
+    ],
+    "unrelated_far": [
+      {
+        "prompt": "In what year did the Berlin Wall fall?",
+        "reference": "1989"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "fact": "Cairo is the capital of Egypt.",
+      "prompt": "What is the capital of Egypt?",
+      "answer": "Cairo"
+    },
+    {
+      "fact": "Egypt is located in Africa.",
+      "prompt": "On which continent is Egypt?",
+      "answer": "Africa"
+    }
+  ],
+  "evidence": {
+    "Cairo is not the capital of Africa.": {
+      "claim": "derived",
+      "why": "Never written (rhetorical uses aside).",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Cairo is the capital of Africa",
+          "count": 0
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cairo",
+          "note": "article checked 2026-11-19: does not state that Cairo is not the capital of Africa"
+        }
+      ]
+    },
+    "Africa has no capital.": {
+      "claim": "derived",
+      "why": "A continent's capital is not a written fact.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Cairo is the capital of Africa",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "capital of Africa is Cairo",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Africa",
+          "quote": null,
+          "note": "article checked 2026-11-23: does not state it"
+        }
+      ]
+    },
+    "A capital of a country is also located in every place that country is located in.": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    },
+    "Rome is the capital of Italy.": {
+      "claim": "stored",
+      "why": "Stored.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Rome AND Italy",
+          "count": 896384,
+          "note": "RedPajama (v4_rpj_llama_s4): 490692"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rome",
+          "quote": "Rome is the capital and largest city of Italy."
+        }
+      ]
+    },
+    "capital_of ∘ located_in ⊑ located_in": {
+      "claim": "stored",
+      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "sources": []
+    }
+  },
+  "worlds": null,
+  "notes": "STAGING COPY (none-of-them test, 2026-11-23): yes/no twins appended after the original reasoning questions. Not a dataset record."
+}
