@@ -2,7 +2,9 @@
 // one metric for every combination of a row factor and a column factor, every
 // other factor averaged over. Metrics follow the run summaries: percent passed,
 // averaged within each record first and then over records, except pooled
-// metrics (portability); the objective is the mean of its parts.
+// metrics (portability). A composite is the mean of its parts: the tuning
+// objective needs every part, a first-level score (rewrite, invariance,
+// reasoning, preservation) takes the parts that have answers ("partial").
 
 const NONE = '__none__'
 export { NONE }
@@ -58,7 +60,7 @@ function valueOf(cell, pooled) {
   return (100 * sum) / cell.records.size
 }
 
-// {key: {value, n}} for each cell key keyOf gives, for one metric (objective
+// {key: {value, n}} for each cell key keyOf gives, for one metric (composites
 // included).
 function cells(data, metricKey, keyOf, mask) {
   const metrics = Object.fromEntries(data.metrics.map((m) => [m.key, m]))
@@ -70,7 +72,10 @@ function cells(data, metricKey, keyOf, mask) {
   for (const k of keys) {
     const vals = parts.map((p, j) => valueOf(tallies[j].get(k), p.pooled))
     const n = tallies.reduce((acc, t) => acc + (t.get(k)?.pooled[1] || 0), 0)
-    out[k] = { value: vals.some((v) => v === null) ? null : vals.reduce((a, b) => a + b, 0) / vals.length, n }
+    const have = vals.filter((v) => v !== null)
+    const value = m.partial ? (have.length ? have.reduce((a, b) => a + b, 0) / have.length : null)
+      : vals.some((v) => v === null) ? null : vals.reduce((a, b) => a + b, 0) / vals.length
+    out[k] = { value, n }
   }
   return out
 }

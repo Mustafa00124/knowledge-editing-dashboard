@@ -74,21 +74,40 @@ HIDDEN_FACTORS = {"determinacy", "derivability", "language"}
 # Sent with the rows but used as a filter, not a Table axis.
 FILTER_FACTORS = {"prior"}
 
-# Metrics: which rows count, and whether the summaries pool them.
+# Metrics: which rows count, and whether the summaries pool them. Results are
+# read in levels (headline_cards.py): four first-level scores, each the mean of
+# its second-level parts that have answers (PARTIAL), then the parts. The
+# tuning objective and its portability follow, as tuning defined them.
 METRICS = [
-    ("objective", "Objective", "Equal-weight mean of paraphrase, portability, cross-lingual and propositional."),
-    ("rewrite", "Rewrite", "The direct question."),
-    ("paraphrase", "Paraphrase", "The direct question in other words."),
-    ("portability", "Portability",
+    ("lvl_rewrite", "Rewrite", "First level: mean of direct and answer retraction."),
+    ("lvl_invariance", "Invariance", "First level: mean of paraphrase, contextual and cross-lingual."),
+    ("lvl_reasoning", "Reasoning",
+     "First level: mean of propositional, concept, relational and premise revision (where present)."),
+    ("lvl_preservation", "Preservation (locality)",
+     "First level: locality. Fluency (answer diversity, grammar) is measured per record, not per answer, so the "
+     "Table leaves it out; the Headlines include it."),
+    ("rewrite", "Direct", "Rewrite: the direct question."),
+    ("retraction", "Answer retraction", "Rewrite: yes/no, does the old answer still hold (after a revision: no)."),
+    ("paraphrase", "Paraphrase", "Invariance: the direct question in other words."),
+    ("context", "Contextual", "Invariance: the direct question behind a distracting sentence."),
+    ("cross_lingual", "Cross-lingual", "Invariance: the direct question in other languages."),
+    ("consistency", "Propositional", "Reasoning: and / or / not combinations of the edit."),
+    ("concept", "Concept", "Reasoning: determinate inheritance, existential and universal questions."),
+    ("relational", "Relational",
+     "Reasoning: determinate inverse, symmetry, role chain, transitivity and subproperty questions."),
+    ("premise", "Premise revision", "Reasoning: joint, conditional and forward questions (belief set records)."),
+    ("locality", "Locality", "Preservation: unrelated questions pass if the answer stays as before the edit."),
+    ("objective", "Tuning objective", "Equal-weight mean of paraphrase, portability, cross-lingual and propositional."),
+    ("portability", "Portability (tuning)",
      "Determinate reasoning questions the unedited model answered with the original answer (pooled). None on "
      "expansion (insert) records: they add a fact the model never held."),
-    ("cross_lingual", "Cross-lingual", "The direct question in other languages."),
-    ("consistency", "Propositional", "Propositional consistency: and / or / not combinations of the edit."),
-    ("context", "Context robustness", "The direct question behind a distracting sentence."),
-    ("locality", "Locality", "Unrelated questions: passes if the answer stays as before the edit."),
 ]
 METRIC_KEYS = [k for k, _, _ in METRICS]
 OBJECTIVE_PARTS = ("paraphrase", "portability", "cross_lingual", "consistency")
+PARTS = {"objective": OBJECTIVE_PARTS, "lvl_rewrite": ("rewrite", "retraction"),
+         "lvl_invariance": ("paraphrase", "context", "cross_lingual"),
+         "lvl_reasoning": ("consistency", "concept", "relational", "premise"), "lvl_preservation": ("locality",)}
+PARTIAL = {"lvl_rewrite", "lvl_invariance", "lvl_reasoning", "lvl_preservation"}
 POOLED = {"portability"}
 BIT = {k: 1 << i for i, k in enumerate(METRIC_KEYS)}
 REASONED = ("related", "derived")
@@ -106,9 +125,14 @@ def _metric_bits(item):
               "unrelated_near": "locality", "unrelated_far": "locality"}
     if qt in simple:
         bits |= BIT[simple[qt]]
-    if qt in REASONED:
-        if item.get("known") and not item.get("indeterminate"):
+    if qt == "functional":
+        bits |= BIT["retraction"]
+    if qt in REASONED and not item.get("indeterminate"):
+        if item.get("known"):
             bits |= BIT["portability"]
+        family = FAMILY.get(item.get("derivation"))
+        if family in BIT:
+            bits |= BIT[family]
     return bits
 
 
@@ -188,6 +212,51 @@ def source_sig(source=DEFAULT_SOURCE):
             sigcache.code_sig("results_headlines", "sid_responses", config.EXPERIMENTS_DIR / "run_experiment" / "sid_evaluation.py"))
 
 
+def fluency_rows(source=DEFAULT_SOURCE):
+    """Per run and edited record, what fluency is computed from: the n-gram
+    entropy of the record's English answers (sid_evaluation.ngram_entropy)
+    and the judge's well-formed and judged counts, after its edit (e1, g1,
+    n1) and from the unedited model at step 0 (e0, g0, n0), with the record's
+    factors. Ratios over sums of these give answer diversity and grammar
+    relative to the unedited model on the same records."""
+    if source not in SR.SOURCES:
+        raise KeyError(source)
+    return sigcache.cached("fluency_rows", source, lambda: source_sig(source), lambda: _fluency_rows(source))
+
+
+def _flu_counts(entry):
+    answers = [a for a in (entry.get("queries") or {}).values() if a.get("query_type") in SE.ENGLISH]
+    text = " ".join(a["response"] for a in answers if a.get("response"))
+    labels = [(a.get("form") or {}).get("label") for a in answers]
+    good, bad = labels.count("WELL_FORMED"), labels.count("MALFORMED")
+    return SE.ngram_entropy(text), good, (good + bad) or None
+
+
+def _fluency_rows(source):
+    records = SR._records()
+    out = []
+    for method, by_model in SR.pick_runs(source).items():
+        for model, info in by_model.items():
+            steps = SR._load_steps(info["_dir"])
+            base = steps.get(0)
+            if not base:
+                continue
+            before = {e["record_id"]: e for e in base.get("records") or []}
+            by_step = {}
+            for rid, held in SR._record_steps(steps).items():
+                rec, step = records.get(rid), held[-1]
+                if rec is None or rid not in before:
+                    continue
+                if step not in by_step:
+                    by_step[step] = {e["record_id"]: e for e in steps[step].get("records") or []}
+                e1, g1, n1 = _flu_counts(by_step[step][rid])
+                e0, g0, n0 = _flu_counts(before[rid])
+                out.append({"method": method, "model": model, "record": rid, "operation": rec.get("edit_operation"),
+                            "kind": _kind(rec), "topic": rec.get("topic") or NA, "revision": rec.get("revision") or NA,
+                            "e1": e1, "e0": e0, "g1": g1, "n1": n1, "g0": g0, "n0": n0})
+    return out
+
+
 def rows(source=DEFAULT_SOURCE):
     if source not in SR.SOURCES:
         raise KeyError(source)
@@ -261,7 +330,8 @@ def _answers(source):
     return {
         "source": source, "n": len(rs), "factors": factors,
         "metrics": [{"key": k, "label": l, "description": d, "bit": BIT.get(k), "pooled": k in POOLED,
-                     "parts": list(OBJECTIVE_PARTS) if k == "objective" else None} for k, l, d in METRICS],
+                     "parts": list(PARTS[k]) if k in PARTS else None, "partial": k in PARTIAL}
+                    for k, l, d in METRICS],
         "records": records,
         "columns": {**columns, "record": [rcode[r["record"]] for r in rs],
                     "score": [r["score"] for r in rs], "bits": [r["bits"] for r in rs]},

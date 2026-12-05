@@ -8,8 +8,11 @@ import { api } from '../../api.js'
 
 // Headlines tab: questions about the main results grouped into sub-tabs, each
 // answered in a few sentences computed from the runs (backend headline_cards.py,
-// headline_tuning.py), with one chart and how the answer was computed. The
-// Before-the-edit filter is the same setting as on the Table.
+// headline_tuning.py), with one chart and how the answer was computed. Answers
+// speak in levels: rewrite, invariance, reasoning and preservation, then their
+// parts. Every tab but Edit operations reads revision records only (its scope
+// line says which). The Before-the-edit filter is the same setting as on the
+// Table.
 
 const TIP = { background: 'var(--panel)', border: '1px solid var(--border)' }
 const AXIS = 'var(--text-dim)'
@@ -47,17 +50,20 @@ function Bars({ chart }) {
 
 function Trade({ chart }) {
   const methods = [...new Set(chart.points.map((p) => p.method))]
+  const domain = chart.domain || [40, 100]
   return (
     <ResponsiveContainer width="100%" height={340}>
       <ScatterChart margin={{ left: 8, right: 24, top: 12, bottom: 8 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-        <XAxis type="number" dataKey="x" name="Locality" unit="%" domain={[40, 100]} stroke={AXIS}
+        <XAxis type="number" dataKey="x" name={chart.x} unit="%" domain={domain} stroke={AXIS}
           label={{ value: chart.x, position: 'insideBottom', offset: -4, fill: AXIS, fontSize: 12 }} />
-        <YAxis type="number" dataKey="y" name={chart.y} unit="%" domain={[40, 100]} stroke={AXIS}
+        <YAxis type="number" dataKey="y" name={chart.y} unit="%" domain={domain} stroke={AXIS}
           label={{ value: chart.y, angle: -90, position: 'insideLeft', fill: AXIS, fontSize: 12 }} />
         <ZAxis range={[90, 90]} />
-        <ReferenceLine x={chart.gate_x} stroke="var(--text-dim)" strokeDasharray="5 4"
-          label={{ value: 'locality gate', fill: AXIS, fontSize: 11, position: 'top' }} />
+        {chart.gate_x != null && (
+          <ReferenceLine x={chart.gate_x} stroke="var(--text-dim)" strokeDasharray="5 4"
+            label={{ value: 'locality gate', fill: AXIS, fontSize: 11, position: 'top' }} />
+        )}
         <Tooltip contentStyle={TIP} formatter={(v) => `${v}%`} labelFormatter={() => ''} />
         <Legend />
         {methods.map((m, i) => (
@@ -78,6 +84,12 @@ function Grid({ chart }) {
     <div className="hl-grid-wrap">
       <table className="hl-grid">
         <thead>
+          {chart.col_groups?.length > 0 && (
+            <tr className="hl-grid-groups">
+              <th scope="col" aria-hidden="true" />
+              {chart.col_groups.map((g, i) => <th key={i} scope="colgroup" colSpan={g.span}>{g.label}</th>)}
+            </tr>
+          )}
           <tr>
             <th scope="col" className="hl-grid-corner">{chart.rows_label} \ {chart.cols_label}</th>
             {chart.cols.map((c) => <th key={c} scope="col">{c}</th>)}
@@ -164,8 +176,11 @@ export default function Headlines({ before, beforeLabel }) {
     <div className="hl">
       <p className="hl-intro">
         {data.runs} runs (5 methods × 2 models) on all {data.records} test records: {data.n.toLocaleString()} judged
-        answers ({beforeLabel.toLowerCase()} before the edit; locality questions always count). Every answer below is
-        computed from them; the tuning tab from the tuning runs.
+        answers ({beforeLabel.toLowerCase()} before the edit; locality questions and fluency always count). Revision
+        is the main experiment, so every tab but Edit operations reads its {data.revision_records} revision records;
+        expansion and contraction are compared on Edit operations. Results are read in levels: rewrite (direct,
+        answer retraction), invariance (paraphrase, contextual, cross-lingual), reasoning (propositional, concept,
+        relational, premise revision) and preservation (locality, fluency). The tuning tab comes from the tuning runs.
       </p>
       <nav className="hl-tabs" aria-label="Headline topics">
         {data.tabs.map((t) => (
@@ -175,6 +190,7 @@ export default function Headlines({ before, beforeLabel }) {
           </button>
         ))}
       </nav>
+      {current.scope && <p className="hl-scope">{current.scope}</p>}
       <nav className="hl-index" aria-label="Questions">
         <ol>
           {current.cards.map((h) => <li key={h.id}><a href={`#hl-${current.key}-${h.id}`}>{h.question}</a></li>)}

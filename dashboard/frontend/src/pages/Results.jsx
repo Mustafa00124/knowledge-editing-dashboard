@@ -8,8 +8,9 @@ import '../components/results/results.css'
 
 // Main results: the main experiments (shared configurations, 5 methods x 2
 // models, all test records of Sid's Dataset). Headlines answers questions about
-// them (in sub-tabs); Table and Graph show one metric by one or two factors, averaging the
-// rest. Per-answer detail is on the Datasets page (Sid's Dataset, method dots).
+// them in sub-tabs, read in levels (rewrite, invariance, reasoning,
+// preservation, then their parts) and centred on revision; Table and Graph
+// show one metric by one or two factors, averaging the rest. Per-answer detail is on the Datasets page (Sid's Dataset, method dots).
 const MODES = [
   { key: 'headlines', label: 'Headlines' },
   { key: 'table', label: 'Table' },
@@ -20,7 +21,7 @@ export default function Results() {
   const [mode, setMode] = useState('headlines')
   const [answers, setAnswers] = useState(null)
   const [answersError, setAnswersError] = useState(null)
-  const [pick, setPick] = useState({ before: 'not_edit', metric: 'objective', row: 'method', col: 'model' })
+  const [pick, setPick] = useState({ before: 'not_edit', metric: 'lvl_rewrite', row: 'method', col: 'model' })
 
   useEffect(() => {
     if (mode === 'headlines' || answers) return
