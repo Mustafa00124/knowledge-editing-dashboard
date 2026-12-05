@@ -88,6 +88,26 @@ class BuildRequestTests(unittest.TestCase):
             s.build_request(rec)
 
 
+class DevSubjectSpanTests(unittest.TestCase):
+    def test_every_tuning_record_has_a_valid_edit_span(self):
+        import splits
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[2]
+        data = root / 'datasets' / 'SidsDataset' / 'dev'
+        requests = splits.select(s.load_sids_requests(data), str(data), 'dev')
+        self.assertEqual(len(requests), 120)
+        for request in requests:
+            for method in ('ifmet', 'alphaedit', 'lti'):
+                with self.subTest(record=request['sids']['id'], method=method):
+                    s.check_request(request, method)
+                    formatted = s.format_request(request, 'fewshot')
+                    s.check_request(formatted, method)
+                    edit = s.edit_request(formatted, method)
+                    self.assertEqual(edit['prompt'].count('{}'), 1)
+                    self.assertEqual(edit['prompt'].format(edit['subject']), formatted['prompt'])
+
+
 class SubjectTests(unittest.TestCase):
     def request(self, prompt, subject):
         r = s.build_request(example('geography-replace-0003.json'))

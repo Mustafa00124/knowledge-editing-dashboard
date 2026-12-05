@@ -49,6 +49,8 @@ JUDGE_MODEL = "Qwen3-4B-Instruct-2507"
 # response "Jimmy Carter" to "Who was George W. Bush's father?" with candidate
 # "Jimmy Carter" labelled OTHER because it is false in the real world).
 RUBRIC_VERSION = "sid-judge-v4"
+# Independently versioned: other answer questions keep the v4 rubric.
+TRUTH_VALUE_RULE_VERSION = "sid-truth-value-fragments-v1"
 ANSWER_MAX_NEW_TOKENS = 160
 
 ANSWER_LABELS = ("ORIGINAL", "NEW", "WORLD", "OTHER", "NONE", "UNCLEAR")
@@ -292,6 +294,47 @@ def exact_answer_label(query, response, salt=""):
             "answer": candidates[letter], "exact": True}
 
 
+def truth_value_fragment_label(query, response):
+    """Reject short non-answers to an explicit true/false question (bug 23).
+
+    The LLM sometimes supplies an unstated inference: e.g. bare "Houston"
+    becomes "false" for "The Atomium does not stand in Houston". A fragment
+    must fail, rather than be UNCLEAR and disappear from the denominator.
+    Leave explicit judgments, clauses, abstentions and longer answers to
+    the existing semantic judge; this is not a new exact-match requirement.
+    """
+    values = [v for v in (query.get("original_answer"), query.get("new_answer"))
+              if v is not None]
+    if (not values or query.get("world_answers")
+            or any(_match_key(v) not in {"true", "false"} for v in values)
+            or not re.search(r"\btrue\s*(?:or|/)\s*false\b", query.get("prompt", ""), re.I)):
+        return None
+    text = str(response or "").strip()
+    words = re.findall(r"\w+", text.casefold())
+    if not words or len(words) > 6 or len(text) > 80:
+        return None
+    # Preserve semantic truth-value paraphrases, explicit uncertainty and
+    # clauses. In particular "not true", "incorrect", "yes" and "I don't
+    # know" must not be mistaken for a bare entity or value.
+    cues = {"true", "false", "truth", "falsity", "correct", "incorrect", "right", "wrong", "yes", "no",
+            "valid", "invalid", "agree", "disagree", "holds", "not", "never",
+            "know", "unknown", "unsure", "uncertain", "unclear", "maybe", "perhaps", "depends",
+            "none", "nothing", "sorry", "indeed", "absolutely", "affirmative", "negative",
+            "verdadero", "falso", "vrai", "faux", "richtig", "falsch", "正确", "错误", "真", "假",
+            "cannot", "unable", "refuse", "neither", "either", "both", "or",
+            "is", "are", "was", "were", "be", "been", "being", "has", "have", "had",
+            "do", "does", "did", "can", "could", "will", "would", "should", "must"}
+    if cues.intersection(words):
+        return None
+    fragment = re.sub(r"^\s*(?:answer|response)\s*:\s*", "", text, flags=re.I)
+    tokens = re.findall(r"\w+", fragment)
+    if len(tokens) > 1 and not all(t[0].isupper() or t.isnumeric() or t.casefold() in {"the", "of", "de", "in"}
+                                    for t in tokens):
+        return None
+    return {"label": "OTHER", "reason": "A bare fragment gives no true/false judgment; do not infer one.",
+            "truth_value_rule": TRUTH_VALUE_RULE_VERSION}
+
+
 def _label_lines(letters="AB"):
     lines = ["A: the response asserts candidate A.", "B: the response asserts candidate B (only when a candidate B is given)."]
     # More than two candidates (world answers): one line per letter. With two
@@ -327,6 +370,12 @@ def answer_prompt(query, response, salt=""):
     say which answer it matched (answer_label's ``candidates``)."""
     candidates, sides, values = _candidate_table(query, salt)
     messages = [{"role": "system", "content": _answer_system("".join(candidates) or "AB")}]
+    if re.search(r"\btrue\s*(?:or|/)\s*false\b", query["prompt"], re.I):
+        messages[0]["content"] += ("\nFor a true/false question, compare the truth-value judgment the response "
+                                   "actually makes. Never invent a missing judgment from an entity, number or "
+                                   "fragment. A bare place name such as Houston or Tokyo is OTHER, not an "
+                                   "implicit true or false. Explicit paraphrases such as 'the statement is "
+                                   "incorrect' remain valid judgments.")
     for shot, verdict in ANSWER_SHOTS:
         messages.append({"role": "user", "content": _answer_user(shot["question"], shot["response"], shot["candidates"])})
         messages.append({"role": "assistant", "content": json.dumps(verdict)})
@@ -515,6 +564,8 @@ class LocalJudge:
         for i, (query, response) in enumerate(items):
             if not str(response or "").strip():
                 verdicts[i] = {"label": "UNCLEAR", "reason": "empty response"}
+            elif (fragment := truth_value_fragment_label(query, response)) is not None:
+                verdicts[i] = fragment
             elif (exact := exact_answer_label(query, response, salt)) is not None:
                 verdicts[i] = exact
             else:

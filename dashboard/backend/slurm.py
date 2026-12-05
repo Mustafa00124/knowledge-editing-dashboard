@@ -258,7 +258,7 @@ def _submit_one(exp_cfg, params, run_name, out_root=None, extra_args=None, after
     if gpu_count > 1:
         raise RuntimeError(
             "dashboard experiments may request only one GPU per job; "
-            "the shared launch cap is four GPUs"
+            "the shared launch cap is five GPUs"
         )
     job_name = exp_cfg["name"]
     args_str = " ".join(command_args(exp_cfg, params, run_name, out_root, extra_args))
@@ -306,10 +306,10 @@ cd "{exp_dir}"
         local_jobs.submit(job_id, sbatch_path, logs_dir / f"{job_name}_{job_id}.out",
                           logs_dir / f"{job_name}_{job_id}.err")
     else:
-        # A persistent four-lane dependency chain is the actual GPU cap.
+        # A persistent five-lane dependency chain is the actual GPU cap.
         # This is global across all dashboard launch surfaces, unlike a
-        # per-sweep job-array %4 limit, which would allow two sweeps to use
-        # eight GPUs together.
+        # per-sweep job-array %5 limit, which would allow two sweeps to use
+        # ten GPUs together.
         lane = None
         with _locked_gpu_lane() if _uses_gpu(res) else nullcontext():
             dependency_job_id = None

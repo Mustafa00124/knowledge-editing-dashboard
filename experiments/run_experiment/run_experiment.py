@@ -378,9 +378,15 @@ def parse_args():
         "what gets recorded and what the reset interval is capped to.",
     )
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--split", choices=("test", "dev", "all"), default="test",
+    p.add_argument("--seed_policy", choices=("legacy", "controlled_v1"), default="legacy",
+                   help="controlled_v1: independent run/context/per-record editing streams for seed sensitivity")
+    p.add_argument("--hparams_file", default=None, help="Frozen algorithm configuration supplied by the dashboard")
+    p.add_argument("--expected_hparams_hash", default=None)
+    p.add_argument("--expected_dataset_hash", default=None)
+    p.add_argument("--split", choices=("test", "dev", "dev_step1", "all"), default="test",
                    help="which records to edit (splits/, made by scripts/make_splits.py): test for "
-                        "reported experiments, dev for hyperparameter sweeps (every dev record), all only for debugging")
+                        "reported experiments, dev for hyperparameter sweeps (every dev record), dev_step1 for tuning "
+                        "step 1 (Sid's Dataset: 20 named revision records), all only for debugging")
     p.add_argument("--hparam", action="append", default=[], metavar="KEY=VALUE",
                    help="override one hparams-file setting (repeatable; VALUE is YAML, e.g. layers=[4,5] "
                         "or v_lr=0.1). Used by hyperparameter sweeps; recorded in the run's summary")
@@ -614,9 +620,22 @@ def main():
     from edit_protocol import edit_groups, average_group_evaluations
     semantic = SemanticEvaluator(args.evaluation_modes)
     semantic_baseline = {}
-    torch.manual_seed(args.seed)
+    import seed_control
+    if args.seed_policy == seed_control.POLICY:
+        seed_control.derived_seed(args.seed, 'validate')
+        if args.edit_mode != 'single':
+            raise SystemExit('controlled_v1 currently requires --edit_mode single')
+        seed_control.seed_all(args.seed)
+    else:
+        torch.manual_seed(args.seed)
 
-    hparams_path = _hparams_path(args.method, args.model)
+    hparams_path = args.hparams_file or _hparams_path(args.method, args.model)
+    hparams_hash = None
+    if args.hparams_file:
+        with open(hparams_path, 'rb') as handle:
+            hparams_hash = hashlib.sha256(handle.read()).hexdigest()
+        if args.expected_hparams_hash and hparams_hash != args.expected_hparams_hash:
+            raise SystemExit('Frozen hparams file changed since the seed experiment was planned')
     if not os.path.exists(hparams_path):
         raise SystemExit(
             f"no hparams file for --method {args.method} --model {args.model} "
@@ -652,6 +671,16 @@ def main():
     # queries (ground_truth None). See evaluation_config.resolve_modes.
     from evaluation_config import resolve_modes
     is_sids = bool(all_requests) and all("sids" in r for r in all_requests)
+    if is_sids:
+        import sids_requests
+
+        # Validate the selected split before loading a model or editing any
+        # facts. A relation id may differ from its wording in the question.
+        try:
+            for request in requests:
+                sids_requests.check_request(request, args.method)
+        except sids_requests.SidsRequestError as exc:
+            raise SystemExit(str(exc)) from exc
     try:
         args.evaluation_modes, modes_note = resolve_modes(args.evaluation_modes, is_sids)
     except ValueError as exc:
@@ -687,6 +716,14 @@ def main():
             raise SystemExit(f"--method cake has circuit-guided training data only for {', '.join(CAKE_DATA)} "
                              "(upstream releases no generator for other datasets)")
 
+    dataset_hash = None
+    if is_sids and args.seed_policy == seed_control.POLICY:
+        selected_ids = [r['sids']['id'] for r in requests]
+        selected_records = {r['id']: r for r in sids_requests.load_records(args.data_path)}
+        dataset_hash = seed_control.dataset_identity([selected_records[rid] for rid in selected_ids])
+        if args.expected_dataset_hash and dataset_hash != args.expected_dataset_hash:
+            raise SystemExit('Dataset content or order changed since the seed experiment was planned')
+
     # From here on ds_size means the number of requests actually loaded, not
     # the number asked for: "full" has no number until the file is read, and a
     # count larger than the dataset would otherwise be quoted in the summary
@@ -715,16 +752,18 @@ def main():
         from easyeditor.models.ft.ft_hparams import FTHyperParams
 
         hparams = FTHyperParams.from_hparams(hparams_path)
-        hparams.lr = args.lr
-        hparams.num_steps = args.num_steps
+        if not args.hparams_file:
+            hparams.lr = args.lr
+            hparams.num_steps = args.num_steps
         hparams.batch_size = args.ds_size  # whole batch every step, see checkpointed_ft.py
         total_steps = args.ds_size if args.edit_mode else args.num_steps
     elif args.method == "lora":
         from easyeditor.models.lora.lora_hparams import LoRAHyperParams
 
         hparams = LoRAHyperParams.from_hparams(hparams_path)
-        hparams.lr = args.lr
-        hparams.num_steps = args.num_steps
+        if not args.hparams_file:
+            hparams.lr = args.lr
+            hparams.num_steps = args.num_steps
         hparams.batch_size = args.ds_size  # whole batch every step, see checkpointed_lora.py
         total_steps = args.ds_size if args.edit_mode else args.num_steps
     elif args.method in LOCATE_AND_EDIT:
@@ -761,6 +800,12 @@ def main():
         total_steps = args.ds_size
 
     overrides = apply_overrides(hparams, args.hparam)
+    if args.hparams_file and args.method in FT_METHODS + ('lora',):
+        args.lr, args.num_steps = hparams.lr, hparams.num_steps
+    if args.seed_policy == seed_control.POLICY:
+        if 'seed' in overrides and overrides['seed'] != args.seed:
+            raise SystemExit('--hparam seed must match --seed under controlled_v1')
+        seed_control.bind_seed(hparams, args.seed)
     if getattr(hparams, "P_loc", None):
         with open(hparams_path) as handle:
             keyed = key_projection_path(hparams, yaml.safe_load(handle) or {})
@@ -851,6 +896,9 @@ def main():
                 "hparam_overrides": overrides,
                 "kb_size": args.kb_size,
                 "seed": args.seed,
+                "seed_policy": args.seed_policy,
+                "hparams_source_hash": hparams_hash,
+                "dataset_identity": dataset_hash,
                 "run_name": run_name,
                 "dataset_benchmark": dataset_benchmark,
                 "dataset_subset": dataset_subset,
@@ -1204,6 +1252,8 @@ def main():
                 from checkpointed_lora import execute_lora_checkpointed
                 training_fn = execute_lora_checkpointed
 
+            if args.seed_policy == seed_control.POLICY:
+                seed_control.configure_contexts(args.method, hparams, args.seed)
             on_checkpoint(0, loss=None)
             for start, stop, calls in edit_groups(len(requests), args.edit_mode,
                                                    args.reset_every, args.edit_batch_size):
@@ -1221,6 +1271,10 @@ def main():
                 loss = None
                 for call_start, call_stop in calls:
                     chunk = requests[call_start:call_stop]
+                    if args.seed_policy == seed_control.POLICY:
+                        fact_seed = seed_control.request_seed(args.seed, chunk)
+                        seed_control.seed_all(fact_seed)
+                        seed_control.bind_seed(hparams, fact_seed)
                     if training_fn:
                         hparams.batch_size = len(chunk)
                         latest = {"loss": None}
@@ -1362,6 +1416,9 @@ def main():
         "kb_distractors": distractor_counts,
         "sids_prompt_format": sids_prompt_format,
         "seed": args.seed,
+        "seed_policy": args.seed_policy,
+        "hparams_source_hash": hparams_hash,
+        "dataset_identity": dataset_hash,
         # started_at predates the model load, total_sec is measured from
         # after it - so finished_at - started_at is legitimately a bit
         # longer than total_sec, by however long the weights took to load.

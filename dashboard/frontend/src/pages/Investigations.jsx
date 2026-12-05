@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api.js'
 import ExperimentsSubnav from '../components/ExperimentsSubnav.jsx'
+import { GATE } from '../lib/hpExplore.js'
 import { GROUP_HELP, GROUP_LABEL, GROUP_ORDER, TUNING_KINDS } from '../lib/hparams.js'
 
 // Launch summary keys for the two kinds of main experiment, not investigations.
@@ -70,7 +71,7 @@ export default function Investigations() {
       <p className="hp-intro">
         Picks each method’s settings for the main experiments. Sweeps edit <strong>dev records only</strong>, which
         main experiments never use. A setting is chosen by edit success on the direct question (rewrite) among runs that
-        keep at least 85% of the unedited model’s fluency; paraphrase, generalization and locality are recorded beside it.
+        keep at least {GATE.fluency * 100}% of the unedited model’s answer diversity; paraphrase, generalization and locality are recorded beside it.
       </p>
       <ol className="tuning-kinds">
         {TUNING_KINDS.map((k) => (
@@ -106,7 +107,7 @@ export default function Investigations() {
           {index === 1 && (
             <p className="hp-supporting">
               <strong>Supporting investigations.</strong> Not tuning sweeps: they measure where each model keeps
-              knowledge and how prompt format changes a result, which the tuning uses (layer suggestions, prompt format).
+              knowledge, how prompt format changes a result, and how fixed configurations vary across seeds.
             </p>
           )}
           <h2 className="section-heading">

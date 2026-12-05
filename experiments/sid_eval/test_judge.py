@@ -132,5 +132,36 @@ class ExactMatchTests(unittest.TestCase):
         self.assertEqual([v["label"] for v in out], ["NEW", "UNCLEAR"])
 
 
+class TruthValueFragmentTests(unittest.TestCase):
+    Q = {"prompt": 'Consider the statement: "The Atomium does not stand in Houston." Is this statement true or false?',
+         "original_answer": "true", "new_answer": "false"}
+
+    def test_bare_entities_are_failures_without_a_model_call(self):
+        class NoModel(judge.LocalJudge):
+            def __init__(self):
+                pass
+
+            def _generate(self, conversations, max_new_tokens=None):
+                assert not conversations
+                return []
+        for response in ("Houston", "Tokyo.", "New York City", "Answer: Houston", "42"):
+            v = NoModel().label_answers([(self.Q, response)])[0]
+            self.assertEqual(v["label"], "OTHER", response)
+            self.assertEqual(judge.score("edit", "replace", v["label"]), 0)
+
+    def test_paraphrases_clauses_and_uncertainty_still_use_semantics(self):
+        for response in ("False", "The statement is incorrect.", "Not true.", "Yes", "I don't know",
+                         "It could be true or false", "The Atomium stands in Houston."):
+            self.assertIsNone(judge.truth_value_fragment_label(self.Q, response), response)
+
+    def test_entity_questions_and_non_boolean_candidates_are_unchanged(self):
+        self.assertIsNone(judge.truth_value_fragment_label(Q, "Houston"))
+        self.assertIsNone(judge.truth_value_fragment_label(dict(self.Q, new_answer="Houston"), "Houston"))
+
+    def test_prompt_does_not_ask_judge_to_supply_a_missing_truth_value(self):
+        messages, _ = judge.answer_messages(self.Q, "The statement is incorrect.")
+        self.assertIn("Never invent a missing judgment", messages[0]["content"])
+
+
 if __name__ == "__main__":
     unittest.main()

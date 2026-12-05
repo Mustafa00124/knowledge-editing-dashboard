@@ -90,7 +90,8 @@ OWN = ("direct", "paraphrase", "cross_lingual")
 
 
 def metadata():
-    return {"judge_model": J.JUDGE_MODEL, "rubric": J.RUBRIC_VERSION, "form_rubric": J.FORM_RUBRIC_VERSION,
+    return {"judge_model": J.JUDGE_MODEL, "rubric": J.RUBRIC_VERSION,
+            "truth_value_rule": J.TRUTH_VALUE_RULE_VERSION, "form_rubric": J.FORM_RUBRIC_VERSION,
             "max_new_tokens": MAX_NEW_TOKENS,
             "do_sample": False, "fewshot_stops": FEWSHOT_STOPS, "units": "percent passed",
             "headline": {"edit_succ": "reliability", "portability": "generalization", "locality": "locality",

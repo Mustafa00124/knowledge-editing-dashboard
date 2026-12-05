@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 import config
 
 NUM_SLOTS = 8
-GPU_JOB_LANES = 4
+GPU_JOB_LANES = 5
 
 
 def _conn():
@@ -88,10 +88,10 @@ def init():
         if "paused" not in slot_cols:
             conn.execute("ALTER TABLE queue_slots ADD COLUMN paused INTEGER NOT NULL DEFAULT 0")
 
-        # Every dashboard-submitted GPU job belongs to one of four serial
+        # Every dashboard-submitted GPU job belongs to one of five serial
         # dependency lanes.  SLURM may run one job from each lane, so main
         # experiments and hyperparameter sweeps together can never occupy
-        # more than four GPUs.  Keeping the lane tails in SQLite preserves
+        # more than five GPUs.  Keeping the lane tails in SQLite preserves
         # the throttle across dashboard restarts.
         conn.execute(
             """

@@ -44,6 +44,11 @@ function resultsQuery(type, archived) {
 // experiment types that don't use the queue at all (causal tracing), which
 // otherwise would have no way to find their own jobs.
 export const api = {
+  seedTemplate: () => req('/seed-sensitivity/template'),
+  seedExperiments: () => req('/seed-sensitivity'),
+  seedPlan: (spec) => req('/seed-sensitivity', { method: 'POST', body: JSON.stringify({ spec, dry_run: true }) }),
+  seedLaunch: (spec, expected_plan) => req('/seed-sensitivity', { method: 'POST', body: JSON.stringify({ spec, expected_plan, dry_run: false }) }),
+  seedReport: (id) => req(`/seed-sensitivity/${encodeURIComponent(id)}`),
   capabilities: () => req('/capabilities'),
 
   // Hyperparameter investigations (see backend/hparam_sweeps.py).

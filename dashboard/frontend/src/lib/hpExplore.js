@@ -9,7 +9,7 @@ import { duration, formatValue, pct, stats } from './hparams.js'
 // out and never "best" when fewer than half of its finished runs pass. Not
 // the mean: in a Latin hypercube every value of every setting shares runs
 // with a collapsing learning rate, which drags every mean below the gate.
-export const GATE = { fluency: 0.85, well_formed: 0.9 }
+export const GATE = { fluency: 0.75, well_formed: 0.9 }
 export const runGated = (row) => (row.scores?.fluency != null && row.scores.fluency < GATE.fluency)
   || (row.scores?.well_formed != null && row.scores.well_formed < GATE.well_formed)
 

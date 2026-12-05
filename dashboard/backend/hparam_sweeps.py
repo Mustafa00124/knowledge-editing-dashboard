@@ -585,7 +585,7 @@ def _public_design(info):
     return {k: v for k, v in info.items() if k not in ("corners", "middles")}
 
 
-SPLITS = ("dev",)
+SPLITS = ("dev", "dev_step1")  # dev_step1: tuning step 1, 20 named revision records
 
 
 def _split(req):
@@ -1166,7 +1166,7 @@ def _well_formed_ratio(sid, baseline):
 _NOISE = re.compile(r"Warning|warnings\.warn|it/s\]|s/it\]|%\||TOKENIZERS_PARALLELISM|huggingface/tokenizers|"
                     r"Avoid using `tokenizers`|Explicitly set the environment")
 _ERROR = re.compile(r"^(\w+\.)*\w*(Error|Exception|Exit)\b|^RuntimeError|^error:|CUDA out of memory")
-FLUENCY_DROP = 0.85  # flag when fluency falls below this share of the unedited model's
+FLUENCY_DROP = 0.75  # diversity floor; answer grammar has its own independent gate
 WELL_FORMED_DROP = 0.9  # flag when the judge's well-formed share falls below this share of the unedited model's
 
 

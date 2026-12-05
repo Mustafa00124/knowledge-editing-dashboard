@@ -177,7 +177,7 @@ maps the tree.
   field), never `test`.
 - **Dry-run first, then launch with a label.** Keep launches small enough to
   read: a few models or values at a time.
-- **Mind the GPUs.** The dashboard runs at most four GPU jobs at once across
+- **Mind the GPUs.** The dashboard runs at most five GPU jobs at once across
   everyone's launches, and the user has six SLURM job slots in total; the
   rest wait (status shows why). Do not launch more to get ahead in the queue.
 - **Do not run the runners by hand.** If something truly has to run outside

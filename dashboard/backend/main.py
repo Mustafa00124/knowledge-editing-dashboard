@@ -22,6 +22,7 @@ import downloads
 import environment
 import formal_freshness
 import hparam_sweeps
+import seed_sensitivity
 import periodic
 import in_context_reader
 import model_audit_reader
@@ -38,7 +39,7 @@ import results_headlines
 import sid_responses
 import sigcache
 import slurm
-from schemas import ArchiveRequest, DownloadRequest, PromoteRequest, SubmitExperimentRequest, SweepRequest
+from schemas import ArchiveRequest, DownloadRequest, PromoteRequest, SubmitExperimentRequest, SweepRequest, SeedSensitivityRequest
 
 app = FastAPI(title="Knowledge-Editing Dashboard")
 
@@ -244,6 +245,49 @@ def get_held_settings(investigation: str, methods: str, models: str):
     that tunes it, and the best value that investigation found so far."""
     return hparam_sweeps.settings(investigation, [m for m in methods.split(",") if m],
                                   [m for m in models.split(",") if m])
+
+
+@app.get("/api/seed-sensitivity/template")
+def seed_sensitivity_template():
+    return seed_sensitivity.template()
+
+
+@app.get("/api/seed-sensitivity")
+def seed_sensitivity_list():
+    return seed_sensitivity.list_experiments()
+
+
+@app.post("/api/seed-sensitivity")
+def seed_sensitivity_launch(req: SeedSensitivityRequest, request: Request):
+    try:
+        if req.dry_run:
+            return seed_sensitivity.plan(req.spec)
+        return seed_sensitivity.launch(req.spec, req.expected_plan, _role(request))
+    except PermissionError as exc:
+        raise HTTPException(403, str(exc))
+    except (ValueError, KeyError, OSError, TypeError) as exc:
+        raise HTTPException(400, str(exc))
+
+
+@app.get("/api/seed-sensitivity/{panel_id}")
+def seed_sensitivity_report(panel_id: str):
+    try:
+        return seed_sensitivity.report(panel_id)
+    except FileNotFoundError:
+        raise HTTPException(404, "no such seed-sensitivity experiment")
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@app.post("/api/seed-sensitivity/{panel_id}/retry-failed")
+def seed_sensitivity_retry(panel_id: str, request: Request):
+    try:
+        _require_owner(request, seed_sensitivity.manifest(panel_id)['launched_by'])
+        return seed_sensitivity.retry_failed(panel_id)
+    except FileNotFoundError:
+        raise HTTPException(404, "no such seed-sensitivity experiment")
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
 
 
 @app.post("/api/hparams/estimate")

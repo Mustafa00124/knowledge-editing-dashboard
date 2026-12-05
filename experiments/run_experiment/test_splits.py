@@ -109,6 +109,22 @@ class SidsSplitTests(unittest.TestCase):
         self.assertEqual(len(test), self.info["test_count"])
         self.assertEqual(splits.sizes(self.DATA), {"dev": len(dev), "test": len(test)})
 
+    def test_dev_step1_is_20_named_revision_records(self):
+        step1 = splits.select(self.dev_requests, self.DEV, "dev_step1")
+        meta = [r["sids"] for r in step1]
+        self.assertEqual(len(meta), 20)
+        self.assertEqual({m["edit_operation"] for m in meta}, {"replace"})
+        self.assertEqual({m["box"] for m in meta}, {"abox"})
+        self.assertEqual({m["id"].rsplit("-", 1)[1] for m in meta}, {"d101", "d103"})
+        self.assertEqual(len({m["topic"] for m in meta}), 10)
+        import glob, json
+        assertion = {}
+        for path in glob.glob(os.path.join(self.DEV, "*", "replace", "*.json")):
+            rec = json.load(open(path))
+            assertion[rec["id"]] = rec.get("assertion")
+        self.assertEqual({assertion[m["id"]] for m in meta if m["id"].endswith("d101")}, {"concept"})
+        self.assertEqual({assertion[m["id"]] for m in meta if m["id"].endswith("d103")}, {"role"})
+
     def test_no_screen_subset(self):
         self.assertNotIn("screen", self.info)
         self.assertNotIn("screen", splits.CHOICES)

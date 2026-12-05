@@ -330,6 +330,14 @@ if __name__ == "__main__":
 
 
 class SidScoresTests(unittest.TestCase):
+    def test_lower_diversity_floor_keeps_the_independent_grammar_gate(self):
+        self.assertTrue(hparam_sweeps._keeps_fluency(
+            {"reliability": 1.0, "fluency": 0.75, "well_formed": 0.94}))
+        self.assertFalse(hparam_sweeps._keeps_fluency(
+            {"reliability": 1.0, "fluency": 0.749, "well_formed": 0.94}))
+        self.assertFalse(hparam_sweeps._keeps_fluency(
+            {"reliability": 1.0, "fluency": 0.79, "well_formed": 0.89}))
+
     def test_sid_runs_choose_by_rewrite_and_record_paraphrase(self):
         summary = {"edit_succ": 75.0, "portability": 40.0, "locality": 90.0, "fluency": 5.0,
                    "evaluations": {"sid": {"metrics": {"rewrite": {"score": 100.0}, "paraphrase": {"score": 50.0}}}}}
@@ -407,7 +415,7 @@ class ScreenSplitTests(unittest.TestCase):
             hparam_sweeps.plan(request(ds_size="20", data_paths=sids))
 
     def test_screen_split_is_gone(self):
-        with self.assertRaisesRegex(ValueError, "split must be one of dev"):
+        with self.assertRaisesRegex(ValueError, "split must be one of dev, dev_step1"):
             hparam_sweeps.plan(request(split="screen"))
         with self.assertRaisesRegex(ValueError, "split must be"):
             hparam_sweeps.plan(request(split="test"))

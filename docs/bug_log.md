@@ -37,6 +37,8 @@ results were rerun.
 | 20 | Answer judge refused famous counterfactuals and cut long replies | every Sid's Dataset score from the answer judge (rewrite, paraphrase, cross-lingual, propositional, generalizability), all methods; worst on the dev v2 screen | Ours (judge rubric and reply limit) | Fixed (sid-judge-v4); runs re-judged from saved answers, no edits redone |
 | 21 | Infini-gram refused our counts for a while (evidence) | Sid's Dataset evidence counts, all topics | Ours (scheduling) | Fixed: `ig_count.py` caps volume (6 s apart, 400 an hour, 60-minute stop on a refusal) |
 | 22 | LTI and LoCo stated the edit as a question glued to its answer; LTI put its context outside the chat turn | LTI and LoCo, every Sid's Dataset run in chat format | Ours | Fixed 2026-11-28: the records' own statements; LTI's context goes inside the user turn before the question |
+| 23 | Answer judge invented true/false judgments from bare entity fragments | Propositional evaluation, several methods in tuning v3 step 1 | Ours (semantic judge lacked an answer-type guard) | Fixed with a deterministic fragment guard; completed active-tree runs repaired from saved answers with backups |
+| 25 | LoCo learning-rate sweeps rejected their held layer bands | LoCo, tuning v3 step 3, Qwen3-4B and SmolLM3-3B | Ours (omitted configuration default) | Fixed 2026-11-30: explicit all-layer defaults; missing sweeps resumed through the dashboard |
 
 ## 1. Learning rates like `5e-05` read as text
 
@@ -484,6 +486,70 @@ updated for the chat format.
 **Fix.** Sid's Dataset requests carry the record's `statement` and `original_statement`; `fact_sentence` uses
 them (`old=True` for the replaced fact); LTI inserts "Imagine that <statement>" right before the question inside
 the user turn. Regression tests in `test_portability_methods.py`. LTI's and LoCo's step-1 runs are rerun.
+
+## 23. Answer judge supplied missing truth-value judgments
+
+**What happened (found 2026-11-28).** For a true/false question the judge sometimes inferred an answer that
+the response never stated. For example, bare `Houston` or `Tokyo` was interpreted as `false` for a negated
+statement. The broad v4 semantic rubric asked the judge to work out the response's answer, but did not
+require a truth-value judgment for this answer type. Single letters and other entity fragments were also
+affected. This was judging overinterpretation, not a scoring-label swap.
+
+**Fix.** `judge.py` now rejects recognizable short entity/value fragments as `OTHER` on explicit true/false
+questions with Boolean candidates, before calling the model. Valid judgment paraphrases, clauses,
+uncertainty and non-Boolean questions retain semantic judging. A question-specific prompt instruction
+also forbids supplying a missing truth value. The guard is independently versioned as
+`sid-truth-value-fragments-v1`; the general answer rubric and form rubric are unchanged. A readable place
+name can remain WELL_FORMED: grammatical readability and answering the question are separate checks.
+
+`experiments/run_experiment/repair_truth_value_verdicts.py` repairs completed runs offline (dry-run by
+default). It verifies the saved questions/candidates against the records, preserves existing failing and
+unclear labels, backs up affected runs to `truth_value_fragments_v1_backup/`, and rebuilds sample,
+checkpoint, grouped and summary scores with the normal evaluator. It makes no model calls and does not
+repeat editing. The original verdicts and the change list are retained in the backup.
+
+**Scope.** The first audit covered the 216 completed step-1 runs remaining in the active results tree:
+79 invented Boolean labels in 16 runs, including 54 false passes. All were post-edit propositional
+questions; derived conceptual/relational scores and direct-edit scores did not change. The 36 old LoCo/LTI
+runs were already archived for bug 22 and are excluded; their replacement sweeps are in progress.
+Audit: `docs/hparam_tuning_v3/truth_value_repairs.json`. CPU regression checks cover fragment rejection,
+valid paraphrases, non-Boolean questions, backup preservation, metric rebuilding and idempotence.
+
+## 24. Dev subject spans were missing from the expanded tuning split
+
+**What happened (2026-11-29, tuning v3 step 2).** IFMET crashed at `biology-insert-d106`:
+the ontology subject `fen_ranges_in` did not occur verbatim in the question, which says
+"fen-ranges in". Its PMET base editor requires a literal subject span. Checking all 120
+revision/expansion dev records found 20 missing or ambiguous spans, including a plural
+category and repeated relation wording. Step 1's 20 revision records did not expose them.
+
+**Fix.** The 20 dev records now specify `edit.prompt_subject` with the question's exact
+wording and an explicit occurrence. Ontology identifiers, questions, answers and split
+membership are unchanged. The runner calls the existing method-specific `check_request`
+on every selected Sid's Dataset request before loading a model, so an invalid record
+fails immediately with its id. `DevSubjectSpanTests` checks all 120 tuning records for
+IFMET, AlphaEdit and LTI, including subject placement and prompt reconstruction after
+few-shot formatting. All 120 also pass preflight for FT, LoRA and LoCo.
+
+**Retries.** Failed IFMET runs require a dashboard retry with the same sweep settings.
+Two additional jobs (`643880`, `643881`) encountered a JSON read while the data files
+were being updated and must be retried too. Final data files validate successfully.
+
+## 25. LoCo learning-rate sweeps rejected their held layer bands
+
+**What happened (2026-11-30, tuning v3 step 3).** The controller completed the
+LoCo layer sweeps but could not start either model's eight-value learning-rate
+sweep. The dashboard rejected the held `layers` setting as unadjustable because
+`effective_settings()` reads the YAML keys, and LoCo's files omitted this key.
+The runner already supported it with an empty-list default (all layers).
+
+**Fix.** Every LoCo YAML now explicitly includes `layers: []`, preserving the
+runner's previous default while exposing the setting to dashboard validation.
+Regression checks cover all LoCo configs and planning both eight-run learning-rate
+sweeps with their selected layer bands held fixed. Existing completed runs are
+unaffected; the missing sweeps are submitted through `scripts/dash.py` after
+estimates, with the step-3 controller retaining their progress.
+
 
 ## 26. Test subject spans were missing for 63 records (bug 24 never carried to test)
 

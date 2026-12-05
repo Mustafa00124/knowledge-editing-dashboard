@@ -1,4 +1,4 @@
-# Tuning v3: three steps (design, 2026-11-28)
+# Tuning v3: four steps (design, 2026-11-28; steps 3 and 4 added 2026-11-29)
 
 Models: Qwen3-4B (hybrid) and SmolLM3-3B (hybrid), thinking off; both have 36 layers. Methods: the 10 core
 methods (FT-M, LoRA, LoCo, FiNE, ROME, SADR, AlphaEdit, FiDAL, IFMET, LTI). Tuning edits revision and
@@ -9,7 +9,9 @@ expansion records only; contraction (delete) is not tuned on. Specs: `scripts/ma
 |---|---|---|---|---|
 | 1 | **20 revision records** (`dev_step1`: per topic the concept fact d101 and the role fact d103) | all 10 | 3 levels of each method's evidence-backed settings, full grid | 252 |
 | 2 | **all 120 dev records** (`dev`: every revision and expansion record) | FT-M, LoCo, LoRA, AlphaEdit, IFMET, LTI | 2 levels around each method's step-1 winner, full 2^k | 72 |
-| 3 | all 120 dev records | the 5 chosen | detailed sweeps of the settings that still matter | to plan |
+| 3 | all 120 dev records | LoCo, LoRA, FT-M, AlphaEdit, LTI (IFMET dropped) | the settings that matter, one at a time, 7-8 finer values each, from the step-2 picks | about 160 |
+| 4 | all 120 dev records | the same 5 | the settings held fixed so far (regularisers, KL terms, adapter shape, method-defining terms), one at a time, from the step-3 values | to plan |
+| 5 | **all 600 test records** | the same 5 | the step-4 configs per method and model (specific) vs. one shared value per family where it works (shared); comparison, not tuning | 20 |
 
 Every run edits every record of the split it names. `dev_step1` is a named, listed split (in
 `splits/SidsDataset/records.json` and in every step-1 run label); there is no hidden subset, and a sweep on
@@ -120,6 +122,72 @@ region, they share levels, so a single value that wins across methods and models
 **Shared levels.** The window L1-5 / L4-8 and clamp 4 / 8 serve all three locate-then-edit methods (AlphaEdit,
 IFMET, LTI), because their good regions coincide: early layers and a moderate clamp.
 
+## Step 3 (launched 2026-11-29): one setting at a time, finer values, all 120 records
+
+Methods: LoCo, LoRA, FT-M, AlphaEdit, LTI. IFMET is dropped: rewrite never passed on Qwen3-4B in 17 settings
+(steps 1-2), and its step-2 runs on SmolLM3-3B ran at the file's v_lr 0.2 because the step-2 spec left v_lr out.
+
+**Design.** Each method x model starts from its step-2 pick (best gate-passing run, `scripts/rank_methods.py`,
+diversity floor 0.75) with the step-2 fixed settings. Its settings are swept one at a time, in the order below
+(where to edit, then strength, then the training signal, because the location shifts the best strength). Each
+sweep holds every other setting at the current value; its winner becomes the current value for the next sweep.
+
+**Pick rule per sweep.** Values passing every gate (rewrite >= 0.9, diversity >= 0.75, grammar >= 0.9, locality
+>= 0.7), ranked by the objective; among passing values within 3 points of the best, the one closest to the
+current value (so noise does not move a setting). Nothing passing: the current value stays and the pick is
+flagged. A pick at the lowest or highest value tried gets one extension of two more values past that edge.
+
+| Method | Order | Setting | Start (Qwen3-4B / SmolLM3-3B) | Values |
+|---|---|---|---|---|
+| LoCo | 1 | adapter band (18 layers) | L9-26 / L0-17 | L0-17, L3-20, L6-23, L9-26, L12-29, L15-32, L18-35 |
+| | 2 | lr | 5e-4 / 5e-4 | 2e-4, 3e-4, 4e-4, 5e-4, 6e-4, 7e-4, 8e-4, 1e-3 |
+| LoRA | 1 | adapter band | L0-17 / L0-17 | as LoCo (same grids, so the logic loss can be read off directly) |
+| | 2 | lr | 5e-4 / 5e-4 | as LoCo |
+| FT-M | 1 | layer | L16 / L8 | Qwen3-4B 12, 14, 15, 16, 17, 18, 20; SmolLM3-3B 4, 5, 6, 7, 8, 9, 10, 12 |
+| | 2 | norm_constraint | 0.02 / 0.02 | 1e-3, 2e-3, 3e-3, 5e-3, 1e-2, 2e-2, 3e-2, 5e-2 |
+| AlphaEdit | 1 | window (5 layers) | L4-8 / L4-8 | L2-6, L3-7, L4-8, L5-9, L6-10, L7-11, L8-12 |
+| | 2 | v_lr | 2.5 / 2.5 | 0.5, 1, 1.5, 2, 2.5, 3.5, 5, 7.5 |
+| | 3 | clamp_norm_factor | 8 / 4 | 2, 3, 4, 5, 6, 8, 10, 12 |
+| LTI | 1 | window (5 layers) | L4-8 / L4-8 | L2-6, L3-7, L4-8, L5-9, L6-10, L7-11, L8-12 |
+| | 2 | clamp_norm_factor | 8 / 8 | 3, 4, 5, 6, 8, 10, 12 |
+| | 3 | nll_factor | 5 / 15 | 2, 3.5, 5, 7.5, 10, 15, 20, 30 |
+
+Why these values: the adapter bands fill the gap between the two models' step-2 bands and go past both; adapter
+lr 5e-4 beat 2e-4 by 6-9 points for LoCo while step 1's 1e-3 broke locality; FT-M's layer is per model (Qwen3-4B
+won at L18 then L16, SmolLM3-3B at L4 then L8, and L16 fails its gates) and norm_constraint was flat between 5e-3
+and 2e-2; AlphaEdit's and LTI's L4-8 was the deepest early window tried and AlphaEdit's v_lr 2.5 the highest
+value tried; LTI's nll weight was flat between 5 and 15.
+
+Everything not in the table stays as in the Fixed section and step 2's fixed settings. About 80 runs per model,
+160 in all (more with extensions), about a day. AlphaEdit's projections for new windows are built inside the
+window sweep's runs (one window per run, cached for the later sweeps).
+
+**Running it.** `scripts/tuning_v3_step3.py` (`--init` wrote the start state and launched every first sweep;
+each later call picks finished settings and launches the next). The dashboard backend calls it every 10
+minutes (`dashboard/backend/periodic.local.json`, log `dashboard/logs/periodic_tuning_v3_step3.log`). State and
+the log of picks: `docs/hparam_tuning_v3/step3/state.json`, `picks.md`; specs in `step3/specs/`.
+
+## Step 4 (after step 3): the settings held fixed so far
+
+Same design and pick rule as step 3, starting from the step-3 values: one setting at a time, the settings
+steps 1-3 held fixed. The earlier tuning found most of them inert for single edits
+(`docs/archive/tuning-2026-11/hparam_analysis.md`, section 3; `docs/hparam_rejudge_v1/README.md`, section 4),
+so step 4 checks them on these models and records them for the paper rather than expecting large gains.
+
+| Group | Settings | Fixed at | Earlier evidence |
+|---|---|---|---|
+| Generic regularisers | weight decay (FT-M, LoRA, LoCo), v_weight_decay (AlphaEdit, LTI), lora_dropout | 0 | inert, or lower better |
+| KL terms | kl_factor (AlphaEdit, LTI), LTI last_kl and mid_kl | authors' | inert for single edits |
+| FT-M lr | lr | 5e-4 | small once norm_constraint is set |
+| Adapter shape (LoRA, LoCo) | rank, lora_alpha | 8, 16 | alpha large (it scales the step with lr), rank lower better |
+| AlphaEdit projection | nullspace_threshold | 0.02 | model-dependent (helped Qwen) |
+| Covariance weight | mom2_update_weight (AlphaEdit, LTI) | 15,000 | AlphaEdit inert; LTI lower slightly better |
+| LoCo logic loss | constraint, n_implications, completion_weight | all, 3, 1 | constraint a trade-off (implication: objective; all: locality); others inert |
+| LTI | midlayer | L17 | inert |
+
+Values per setting are chosen when step 3 finishes; steps stay at 50 (fixed budget, not tuned). AlphaEdit's
+threshold values need their projections warmed up first, one per threshold and model.
+
 ## Step 5 (2026-12-03): how much of the configuration can be shared
 
 Steps 1-4 pick each method's best configuration per model ("specific", `docs/main_configs/specific.json`).
@@ -216,13 +284,21 @@ difference in where they edited rather than in how. Step 5 separates the two kin
 
 ## Choosing the 5 methods (after step 1)
 
-Each method's score per model is its best step-1 run under the gates (rewrite >= 0.9, fluency >= 0.8 and judge
+Each method's score per model is its best step-1 run under the gates (rewrite >= 0.9, fluency >= 0.75 and judge
 grammar >= 0.9 of the unedited model, locality >= 0.7), scored on the objective (equal-weight mean of paraphrase,
 portability, cross-lingual and propositional consistency); a method with no passing run is flagged and scored on
 its best gated-out run. Rank by the mean over the two models. A bootstrap over the 20 records (1,000 resamples,
 re-picking each method's best run in each) gives each method's probability of being in the top 5; if the cut
 falls inside the noise, six methods go to step 2. SADR and AlphaEdit have 27 runs, the others 9, so they have
 more tries; the report notes it. Script: `scripts/rank_methods.py`.
+
+On 2026-11-29, the user lowered the answer-diversity floor to 0.75 of the unedited
+model for both tuning steps, while retaining the independent grammar gate at 0.9,
+rewrite at 0.9 and locality at 0.7. This replaces the ranking script's 0.8 and the
+dashboard's 0.85 diversity thresholds. Rescoring the saved answers leaves step 1's
+selected settings unchanged and admits step 2's Qwen LoCo setting at layers 9-26,
+lr 5e-4 (objective 0.7704, rewrite 1.0, locality 0.75, diversity 0.7878 and
+well-formed-answer ratio 0.9359). No experiments need to be repeated for this change.
 
 ## Cost
 

@@ -730,10 +730,10 @@ a given experiment type's `resources` if you do want it capped. Note SLURM
 caps you at **6 concurrently running jobs** (QOS `normal`, `MaxJobsPU=6`,
 which includes the dashboard's own job). The dashboard additionally puts all
 GPU experiments -- main runs, hyperparameter sweeps, causal tracing and
-retries -- into four shared serial dependency lanes. Consequently it uses at
-most **4 GPUs at once** across every dashboard launch, leaving one QOS job slot
-available for an interactive GPU allocation while the dashboard itself uses
-another. Larger sweeps remain submitted to SLURM but wait on `Dependency`.
+retries -- into five shared serial dependency lanes. Consequently it uses at
+most **5 GPUs at once** across every dashboard launch, leaving one QOS job slot
+for the dashboard or an interactive allocation. Larger sweeps remain submitted
+to SLURM but wait on `Dependency`.
 
 Optional keys beyond the basics, all read by `slurm.py` / the drawer:
 
@@ -828,3 +828,64 @@ MVP scaffold — one experiment type wired up (`run_experiment`), basic
 polling instead of websockets, a shared-secret token rather than real
 auth (see "Reaching it from your laptop" above). Iterate from here once
 you've seen it running.
+
+
+## Seed sensitivity of selected configurations
+
+Experiments → Investigations → **Seed sensitivity** repeats frozen configurations
+on the same 120 Sid dev records in the same sorted order, with independent
+single edits. It measures method randomness, not record subsampling or order
+sensitivity. Configurations may remain unfilled until tuning finishes. The
+initial template covers all ten core methods on Qwen3-4B and SmolLM3-3B, with
+seeds 0–4; disable or remove slots to defer methods. Nothing launches until
+all enabled slots are filled and preview succeeds.
+
+CLI (from the project root; all submissions use the dashboard API):
+
+```bash
+python scripts/seed_sensitivity.py init my-seeds.json
+python scripts/seed_sensitivity.py plan my-seeds.json
+python scripts/seed_sensitivity.py launch my-seeds.json
+python scripts/seed_sensitivity.py report <experiment-id> --out docs/seed_sensitivity/analysis
+python scripts/seed_sensitivity.py retry <experiment-id>
+```
+
+For each method/model slot, set `source_run` to a completed dev run directory
+under `results/`, or set `hparams` to the chosen overrides. Leave the other
+field null. A source run supplies its full effective saved algorithm settings
+and prompt format. Explicit overrides are merged into the current per-model
+file and then frozen. `hparams: {}` explicitly selects the file's defaults;
+`hparams: null` with no source means the slot is still unfilled. Test-result
+sources are refused. Seeds must be distinct integers, with at least two trials.
+The seed experiment never promotes a configuration or chooses a winning seed.
+
+The launch freezes YAML configurations and a manifest under
+`results/investigations/seed_sensitivity/experiments/<id>/`. Its identifier
+covers the configurations, prompt formats, seed list, dataset content/order
+and seed-policy version. Each trial has its own run directory. Repeat launch
+requests reuse the same experiment; explicit retries preserve earlier job ids.
+Jobs share the normal five GPU dependency lanes and appear in the
+investigation's Progress section. Agents may retry only agent-launched experiments; the user may retry either role.
+Normal launch cancellation through `dash.py cancel <experiment-id>` applies.
+
+The opt-in `controlled_v1` seed policy seeds Python, NumPy and PyTorch, binds
+method-specific seeds, isolates sampled context prefixes in a run-level stream,
+and reseeds each edit by its record id. LoCo's adapter initialization and
+internal reset, IFMET's sampled supports, and FiNE's optional random-neuron
+ablation receive controlled seeds. Record selection/order, greedy answer and
+judge decoding, and the fixed cached covariance sample are unchanged. Existing
+experiments default to `legacy`. Fresh seed-0 results must be collected for the
+controlled experiment; historical legacy seed-0 runs are not reused. GPU
+numerical nondeterminism can still remain.
+
+Reports validate each result's configuration hash, dataset identity, seed,
+policy, method/model, prompt format and full 120-record completion. Missing,
+failed or invalid trials remain visible and are not treated as zero scores.
+For each metric the report gives n, mean, sample standard deviation, min, max
+and range, plus per-seed scores, gate-pass counts and matched-seed method
+comparisons. Percent-score SD/range are percentage points; time metrics are
+seconds. With fewer than two completed observations SD is absent, not zero.
+The CLI export writes `report.json`, `summary.csv`, `per_seed.csv` and
+`pairwise.csv`. FT-M and normal FiNE may show little or no intentional seed
+variation. These seed summaries measure variation across method seeds;
+record-bootstrap uncertainty and data-order sensitivity are separate checks.

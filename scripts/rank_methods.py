@@ -2,7 +2,7 @@
 """Rank editing methods from a tuning step's sweeps and say how sure the ranking is (tuning v3, step 1).
 
 Per run, the scores the tuning rules use (docs/hparam_tuning_v3.md):
-  gates     rewrite >= 0.9, answer diversity (fluency / unedited fluency) >= 0.8,
+  gates     rewrite >= 0.9, answer diversity (fluency / unedited fluency) >= 0.75,
             grammar (well-formed / unedited well-formed) >= 0.9, locality >= 0.7
   objective equal-weight mean of paraphrase, portability (derived questions), cross-lingual and
             propositional consistency
@@ -27,7 +27,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-GATES = {"rw": 0.9, "div": 0.8, "gram": 0.9, "spec": 0.7}
+GATES = {"rw": 0.9, "div": 0.75, "gram": 0.9, "spec": 0.7}
 OBJECTIVE = ("para", "gen", "xl", "prop")
 GROUP = {"direct": "rw", "paraphrase": "para", "cross_lingual": "xl", "propositional": "prop", "derived": "gen",
          "unrelated_near": "spec", "unrelated_far": "spec"}

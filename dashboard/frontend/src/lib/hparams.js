@@ -1,14 +1,16 @@
 // Shared helpers for the Investigations pages and their results.
 
-export const GROUP_ORDER = ['sweep', 'mechanistic', 'input']
+export const GROUP_ORDER = ['sweep', 'robustness', 'mechanistic', 'input']
 
 export const GROUP_LABEL = {
+  robustness: 'Robustness',
   mechanistic: 'Mechanistic',
   sweep: 'Method families',
   input: 'Input and context',
 }
 
 export const GROUP_HELP = {
+  robustness: 'repeat fixed configurations to measure variation, without choosing a best seed',
   mechanistic: 'measure the model itself, per model, with no editing method involved',
   sweep: 'one per method family: tune every setting of its methods on dev records, to pick what the main experiments use',
   input: 'check whether what the model is given, how the prompt is written and what context is added to it, changes a result',

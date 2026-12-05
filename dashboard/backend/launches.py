@@ -69,6 +69,8 @@ def check_investigation(investigation, experiment_type, param_lists):
     experiment (run_experiment through the queue or the API)."""
     if not investigation:
         return default_investigation(experiment_type, param_lists)
+    if investigation == 'seed_sensitivity':
+        raise ValueError('use the seed-sensitivity experiment API to freeze configurations and vary seeds')
     known = investigations()
     if investigation not in known:
         raise ValueError(f"unknown investigation {investigation!r}; one of: {', '.join(sorted(known))}")
@@ -173,7 +175,7 @@ def preview(exp_cfg, param_lists, extra_args, out_root=None):
     gpu = slurm._uses_gpu(exp_cfg.get("resources", {}))
     return {"dry_run": True, "runs": out, "skipped_combinations": skipped,
             "gpu_jobs": len(out) if gpu else 0,
-            "note": "GPU jobs run at most four at a time across the whole dashboard; the rest wait in order."}
+            "note": "GPU jobs run at most five at a time across the whole dashboard; the rest wait in order."}
 
 
 # ---------------------------------------------------------------- progress

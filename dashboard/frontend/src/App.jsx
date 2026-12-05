@@ -10,6 +10,7 @@ import CircuitTracing from './pages/CircuitTracing.jsx'
 import InContext from './pages/InContext.jsx'
 import Investigations from './pages/Investigations.jsx'
 import SweepInvestigation from './pages/SweepInvestigation.jsx'
+import SeedSensitivity from './pages/SeedSensitivity.jsx'
 import Datasets from './pages/Datasets.jsx'
 import Models from './pages/Models.jsx'
 import Methods from './pages/Methods.jsx'
@@ -82,6 +83,7 @@ export default function App() {
           <Route path="/experiments/investigations/format_knowledge" element={<FormatKnowledge />} />
           <Route path="/experiments/investigations/neuron_tracing" element={<NeuronTracing />} />
           <Route path="/experiments/investigations/circuit_tracing" element={<CircuitTracing />} />
+          <Route path="/experiments/investigations/seed_sensitivity" element={<SeedSensitivity />} />
           <Route path="/experiments/investigations/:investigationId" element={<SweepInvestigation />} />
           <Route path="/hyperparameters" element={<Moved to="/experiments/investigations" />} />
           <Route path="/hyperparameters/edit_layers/causal-tracing" element={<Moved to="/experiments/investigations/causal_tracing" />} />

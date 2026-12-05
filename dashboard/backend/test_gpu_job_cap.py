@@ -1,4 +1,4 @@
-"""The dashboard's SLURM submissions share one global four-GPU cap."""
+"""The dashboard's SLURM submissions share one global five-GPU cap."""
 import subprocess
 import tempfile
 import unittest
@@ -46,23 +46,23 @@ class GPUJobCapTests(unittest.TestCase):
             "resources": {"gres": gres},
         }
 
-    def test_fifth_and_later_gpu_jobs_wait_in_four_shared_lanes(self):
+    def test_sixth_and_later_gpu_jobs_wait_in_five_shared_lanes(self):
         scripts = []
         with patch.object(slurm.subprocess, "run", side_effect=self.fake_sbatch):
-            for index in range(6):
+            for index in range(7):
                 result = slurm._submit_one(self.config(), {}, f"run_{index}")
                 scripts.append(Path(result["sbatch_path"]).read_text())
 
-        self.assertTrue(all("--dependency" not in script for script in scripts[:4]))
-        self.assertIn("#SBATCH --dependency=afterany:101", scripts[4])
-        self.assertIn("#SBATCH --dependency=afterany:102", scripts[5])
+        self.assertTrue(all("--dependency" not in script for script in scripts[:5]))
+        self.assertIn("#SBATCH --dependency=afterany:101", scripts[5])
+        self.assertIn("#SBATCH --dependency=afterany:102", scripts[6])
 
     def test_after_ok_jobs_are_waited_for_alongside_the_lane(self):
         with patch.object(slurm.subprocess, "run", side_effect=self.fake_sbatch):
-            first = [slurm._submit_one(self.config(), {}, f"run_{i}", after_ok=["77"]) for i in range(5)]
+            first = [slurm._submit_one(self.config(), {}, f"run_{i}", after_ok=["77"]) for i in range(6)]
         scripts = [Path(r["sbatch_path"]).read_text() for r in first]
         self.assertIn("#SBATCH --dependency=afterok:77\n", scripts[0])
-        self.assertIn("#SBATCH --dependency=afterany:101,afterok:77", scripts[4])
+        self.assertIn("#SBATCH --dependency=afterany:101,afterok:77", scripts[5])
 
     def test_cpu_jobs_do_not_consume_gpu_lanes(self):
         with patch.object(slurm.subprocess, "run", side_effect=self.fake_sbatch):
@@ -91,7 +91,7 @@ class GPUJobCapTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 slurm._live_lane_tail("999", old)
 
-    def test_multi_gpu_jobs_cannot_bypass_the_four_gpu_limit(self):
+    def test_multi_gpu_jobs_cannot_bypass_the_five_gpu_limit(self):
         with self.assertRaisesRegex(RuntimeError, "only one GPU per job"):
             slurm._submit_one(self.config("gpu:2"), {}, "too_many")
 

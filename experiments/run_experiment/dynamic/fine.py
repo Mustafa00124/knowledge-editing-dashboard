@@ -71,6 +71,7 @@ class FiNEHyperParams:
     early_stop_prob: float = 0.9
     add_eos: bool = False
     layer: int = None       # ablation: confine selection to one layer
+    seed: int = 0
     random: bool = False    # ablation: pick neurons at random
     # Upstream allocates the learnable deltas in bfloat16. float32 is the
     # default here because Adam at lr=1e-3 on bf16 parameters rounds a
@@ -207,7 +208,7 @@ def _execute_fine(model, tok, request, hparams, nethook):
     original_distribution = outputs.logits[0, : -target_len - 1]
     predicted_ids = outputs.logits[0, -target_len - 1 : -1].argmax(-1)
 
-    generator = torch.Generator(device="cpu").manual_seed(0) if hparams.random else None
+    generator = torch.Generator(device="cpu").manual_seed(hparams.seed) if hparams.random else None
     scores = score_neurons(model, hparams, activations, predicted_ids.tolist(), layers)
     neurons = select_neurons(scores, hparams.neuron_num, layers,
                              generator=generator, random_choice=hparams.random)

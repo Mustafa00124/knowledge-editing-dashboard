@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 const THEMES = [
   { key: 'midnight', label: 'Midnight', swatch: '#6ea8fe' },
   { key: 'crimson', label: 'Crimson', swatch: '#cc2936' },
+  { key: 'rose', label: 'Rose', swatch: '#b4225a' },
   { key: 'forest', label: 'Forest', swatch: '#4cbb7d' },
   { key: 'amber', label: 'Amber', swatch: '#e07b1a' },
   { key: 'violet', label: 'Violet', swatch: '#a084e8' },

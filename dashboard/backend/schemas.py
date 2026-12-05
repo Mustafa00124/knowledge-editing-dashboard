@@ -71,7 +71,7 @@ class SweepRequest(BaseModel):
     # settings), and the seed the draw depends on.
     samples: int = 0
     lhs_seed: int = 0
-    # Always dev: tuning edits every dev record.
+    # dev (every dev record) or dev_step1 (tuning step 1: 20 named revision records).
     split: str = "dev"
     # "setup" for runs that only prepare something (covariance statistics)
     # and are kept off the tuning results.
@@ -93,3 +93,9 @@ class DownloadItem(BaseModel):
 
 class DownloadRequest(BaseModel):
     items: List[DownloadItem]
+
+
+class SeedSensitivityRequest(BaseModel):
+    spec: Dict[str, Any]
+    dry_run: bool = True
+    expected_plan: Optional[str] = None
