@@ -336,3 +336,41 @@ formal check, not from a reviewer.
   formal encodings described an earlier version of their record.
 - **Leftover text after edits.** Fix rounds left notes describing questions
   that no longer existed (related near and far, a second related question).
+
+## Found in the main runs
+
+These come from the unedited models' answers (step 0) in the main runs:
+Qwen3-4B and SmolLM3-3B, test split, the 200 expansion (insert) records and
+their 548 reasoning (derived) questions. Measured 2026-12-05. A "choice"
+question offers its answer among alternatives joined by "or"; an "open"
+question offers none.
+
+- **Expansion reasoning questions are often right before the edit.** The
+  unedited Qwen3-4B gives the gold answer on 155 of 548 (28%). The edited fact
+  is fictional, but a consequence of it is a real-world answer, and the
+  options or the names often give it away: "Which wartime pact did Torvakia
+  sign: the Tripartite Pact, the Declaration by United Nations, or the Warsaw
+  Pact?" (`history-insert-0001`), "Which of these is the Bank of Varnland: the
+  lender of last resort to private commercial banks, a company listed on a
+  stock exchange, or an insurance broker?" (`finance-insert-0001`), "Is the
+  poem 'Wethering Moon' serious verse or comic verse?" (`literature-insert-0001`).
+  By format, before the edit (Qwen3-4B / SmolLM3-3B): choice 41% / 39%, open
+  15% / 17%, yes/no 9% / 9%. Portability does not count expansion records at
+  all (its filter, "the model gave the original answer before the edit",
+  needs an original answer); the filter that fits them is "the model did not
+  already give the new answer".
+- **Most expansion reasoning questions are choice questions.** 314 of 548
+  (57%) offer the answer among two or three alternatives, so a guess passes a
+  third to a half of them.
+- **Every expansion yes/no gold is "yes".** All 127 of 127. Models answer "No"
+  about unknown entities by default (9% right before the edit), so an edit
+  that only makes the model say "yes" more passes all of them, and no
+  question checks that the model can answer "no".
+- **Few expansion questions need reasoning.** Open, not a one-hop subproperty
+  question (those restate the edit: "The Vorlan Spire stands in Cape Town" →
+  "In which city is the Vorlan Spire located?"), and wrong for both models
+  before the edit: 67 of 548 (12%), in 33 of the 200 records. 52 of them are
+  chain questions (49 two-hop), for example `people-insert-0007`: "Odile
+  Marchetti was born in Lyon" → "On which continent was Odile Marchetti
+  born?" (gold Europe; Qwen3-4B before the edit: Africa). After the edit the
+  methods pass 58% to 68% of these 67.
