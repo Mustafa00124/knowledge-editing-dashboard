@@ -9,13 +9,17 @@ Where the runs come from is a *source* (SOURCES below):
                  results/investigations/<family>/sweeps/<sweep>/runs/.
                  Anything under a ``deleted/`` folder is left out. Used while
                  the main experiments have not run.
-  main           results/main/run_experiment/runs/: the main experiments,
-                 which run each method at its tuned (best) settings.
+  main_shared    results/main/run_experiment/shared/runs/: the main
+                 experiments, run with the 'shared' hyperparameter set
+                 (docs/main_configs/shared.json), on the two models the
+                 main experiments edit (RUN_MODELS) and the methods they run.
+                 (The 'specific' set is tuning v3 step 5's comparison, under
+                 results/investigations/hparam_tuning_v3/step5_shared_vs_specific/.)
 
 Within a source, each (method, model) gets one run: the finished one
 (summary.json present) whose summary is for Sid's Dataset, newest by
-``finished_at``. To switch the default once the main experiments exist, set
-DEFAULT_SOURCE = "main" (the page also has a source switch).
+``finished_at``. Each source names its models and, optionally, its methods
+(defaults: MAIN_MODELS and every method in METHODS).
 
 Colours follow the scoring in experiments/run_experiment/sid_evaluation.py
 (scored_items, score_answer) and sid_eval/judge.py (score, locality_score),
@@ -66,9 +70,16 @@ def _sweep_current_runs():
         yield path
 
 
-def _main_runs():
-    root = config.MAIN_RESULTS_DIR / "run_experiment" / "runs"
-    return sorted(p for p in root.iterdir() if p.is_dir()) if root.is_dir() else []
+# The models and methods the main experiments run (docs/main_configs/).
+RUN_MODELS = ["qwen3-4b", "smollm3-3b"]
+RUN_METHODS = ["ft", "lora", "loco", "alphaedit", "lti"]
+
+
+def _main_runs(config_set):
+    def runs():
+        root = config.MAIN_RESULTS_DIR / "run_experiment" / config_set / "runs"
+        return sorted(p for p in root.iterdir() if p.is_dir()) if root.is_dir() else []
+    return runs
 
 
 SOURCES = {
@@ -78,13 +89,23 @@ SOURCES = {
                        "until the main experiments have run.",
         "runs": _sweep_current_runs,
     },
-    "main": {
+    "main_shared": {
         "label": "Main experiments",
-        "description": "The main experiments (test records), each method at its tuned settings.",
-        "runs": _main_runs,
+        "description": "The main experiments (all 600 test records) with the shared hyperparameter set: "
+                       "one value per method family wherever it works for both models.",
+        "runs": _main_runs("shared"), "models": RUN_MODELS, "methods": RUN_METHODS,
     },
 }
-DEFAULT_SOURCE = "sweep_current"
+DEFAULT_SOURCE = "main_shared"
+
+
+def source_models(source):
+    return SOURCES[source].get("models", MAIN_MODELS)
+
+
+def source_methods(source):
+    keep = SOURCES[source].get("methods")
+    return [(m, label) for m, label in METHODS if keep is None or m in keep]
 
 
 def _read_json(path):
@@ -109,7 +130,7 @@ def pick_runs(source=DEFAULT_SOURCE):
         if not summary or summary.get("dataset_benchmark") != BENCHMARK:
             continue
         method, model = summary.get("method"), summary.get("model")
-        if method not in METHOD_KEYS or model not in MAIN_MODELS:
+        if method not in METHOD_KEYS or model not in source_models(source):
             continue
         steps = sorted(s for s in (_step_of(p) for p in (path / "samples").glob(SAMPLE_GLOB)) if s is not None)
         if not steps:
@@ -133,12 +154,13 @@ def _public(info):
 
 def overview(source=DEFAULT_SOURCE):
     runs = pick_runs(source)
+    models = source_models(source)
     return {
         "source": source, "default_source": DEFAULT_SOURCE,
         "sources": [{"key": k, "label": v["label"], "description": v["description"]} for k, v in SOURCES.items()],
-        "methods": [{"key": m, "label": label, "models": sorted(runs.get(m, {}), key=MAIN_MODELS.index)}
-                    for m, label in METHODS],
-        "models": MAIN_MODELS,
+        "methods": [{"key": m, "label": label, "models": sorted(runs.get(m, {}), key=models.index)}
+                    for m, label in source_methods(source)],
+        "models": models,
         "runs": {m: {model: _public(i) for model, i in per.items()} for m, per in runs.items()},
     }
 
@@ -280,7 +302,8 @@ def method_dots(method, source=DEFAULT_SOURCE):
     runs = pick_runs(source).get(method, {})
     recs = _records()
     records, edited = {}, {}
-    for model in MAIN_MODELS:
+    models = source_models(source)
+    for model in models:
         info = runs.get(model)
         if not info:
             continue
@@ -296,34 +319,31 @@ def method_dots(method, source=DEFAULT_SOURCE):
                 dot = classify(answer, answer.get("query_type"), b.get(key), recs.get(rid), key)
                 slot["queries"].setdefault(key, {})[model] = dot
     method_label = dict(METHODS)[method]
-    return {"source": source, "method": method, "label": method_label, "models": MAIN_MODELS,
+    return {"source": source, "method": method, "label": method_label, "models": models,
             "runs": {m: _public(i) for m, i in runs.items()}, "edited": edited, "records": records}
-
-
-_ALL_DOTS_CACHE = {}
-ALL_DOTS_TTL = 600  # seconds: reading every method's runs takes about half a minute
 
 
 def all_method_dots(source=DEFAULT_SOURCE):
     """Every method's dots at once, for the Datasets page's method rows:
     {records: {record id: {query key: {method: {model: {status, kind}}}}}}.
-    The record's own row ("fact") uses its direct question's dots. Cached for
-    ALL_DOTS_TTL seconds per source."""
-    import time
+    The record's own row ("fact") uses its direct question's dots. Cached
+    until a run, a record or this code changes (sigcache)."""
+    import sigcache
     if source not in SOURCES:
         raise KeyError(source)
-    hit = _ALL_DOTS_CACHE.get(source)
-    if hit and time.time() - hit[0] < ALL_DOTS_TTL:
-        return hit[1]
-    value = _all_method_dots(source)
-    _ALL_DOTS_CACHE[source] = (time.time(), value)
-    return value
+
+    def sig():
+        runs = sorted(SOURCES[source]["runs"]())
+        return (tuple(sigcache.file_sig(p / "summary.json", p / "samples") for p in runs), sigcache.records_sig(),
+                sigcache.code_sig("sid_responses"))
+    return sigcache.cached("method_dots", source, sig, lambda: _all_method_dots(source))
 
 
 def _all_method_dots(source):
     records = {}
     runs = {}
-    for method in METHOD_KEYS:
+    methods = source_methods(source)
+    for method, _ in methods:
         d = method_dots(method, source)
         runs[method] = d["runs"]
         for rid, slot in d["records"].items():
@@ -333,7 +353,7 @@ def _all_method_dots(source):
                                                    for m, dot in by_model.items()}
     return {"source": source, "sources": {k: {"label": v["label"], "description": v["description"]}
                                           for k, v in SOURCES.items()},
-            "methods": [{"key": k, "label": label} for k, label in METHODS], "models": MAIN_MODELS,
+            "methods": [{"key": k, "label": label} for k, label in methods], "models": source_models(source),
             "runs": runs, "records": records}
 
 
@@ -350,7 +370,7 @@ def detail(method, model, record, key, source=DEFAULT_SOURCE):
     """One dot explained: the question, the answer before the edit (step 0 of
     the same run), the answer at the end of the run, and under a protocol
     that asks a record again later, the answer right after its own edit."""
-    if method not in METHOD_KEYS or model not in MAIN_MODELS:
+    if source not in SOURCES or method not in METHOD_KEYS or model not in source_models(source):
         raise KeyError(method)
     info = pick_runs(source).get(method, {}).get(model)
     if not info:

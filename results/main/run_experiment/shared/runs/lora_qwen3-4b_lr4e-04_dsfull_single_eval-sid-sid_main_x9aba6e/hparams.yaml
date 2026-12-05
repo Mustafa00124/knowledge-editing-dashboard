@@ -1,0 +1,138 @@
+alg_name: LoRA
+batch_size: 600
+checkpoint_every: 600
+data_path: /AAIL/msiddiqui146/knowledge-editing/datasets/SidsDataset/records
+dataset_benchmark: SidsDataset
+dataset_identity: null
+dataset_subset: records
+device: 0
+ds_size: 600
+ds_size_requested: full
+edit_batch_size: null
+edit_mode: single
+evaluation_config:
+  bertscore_layers: 6
+  bertscore_model: sentence-transformers/all-MiniLM-L6-v2
+  bertscore_units: raw F1 [0, 1]
+  do_sample: false
+  exact_match_units: percent matched
+  judge_model: deepseek-chat
+  judge_rubric: reference-preservation-v1
+  judge_units: percent correct/preserved
+  max_new_tokens: 80
+  version: 2
+evaluation_modes:
+- sid
+- sid_main
+final_only: true
+fluency_every: 600
+hparam_overrides:
+  layers:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  lora_alpha: 16
+  lora_dropout: 0.0
+  lora_type: lora
+  lr: 0.0004
+  num_steps: 50
+  rank: 32
+  target_modules:
+  - gate_proj
+  - up_proj
+  - down_proj
+  weight_decay: 0.0
+hparams_source_hash: null
+kb_size: null
+kl_factor: 0
+layers:
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+lora_alpha: 16
+lora_dropout: 0.0
+lora_type: lora
+lr: 0.0004
+max_length: 128
+method: lora
+model: qwen3-4b
+model_name: /AAIL/msiddiqui146/knowledge-editing/models/Qwen3-4B
+model_parallel: false
+norm_constraint: false
+num_steps: 50
+rank: 32
+reset_every: null
+run_name: lora_qwen3-4b_lr4e-04_dsfull_single_eval-sid-sid_main_x9aba6e
+sample_every: 600
+seed: 0
+seed_policy: legacy
+sid_evaluation:
+  do_sample: false
+  fewshot_stops:
+  - '
+
+    '
+  - 'Question:'
+  form_rubric: sid-form-v2
+  headline:
+    edit_succ: reliability
+    fluency: fluency
+    locality: locality
+    portability: generalization
+  judge_model: Qwen3-4B-Instruct-2507
+  max_new_tokens: 64
+  rubric: sid-judge-v4
+  truth_value_rule: sid-truth-value-fragments-v1
+  units: percent passed
+sid_main_evaluation:
+  evaluation: sid_main
+  extends: sid
+  headline:
+    edit_succ: reliability (sid)
+    fluency: fluency (sid)
+    locality: locality (sid)
+    portability: 'known determinate derived queries (revamp records: known before
+      the edit by the model audit)'
+  reasoning_instruction: 'Answer the question. First list the facts you need to answer
+    it, one per line. Then reason step by step from those facts. End with a last line
+    of the form "Answer: <your answer>".'
+  reasoning_max_new_tokens: 384
+  reasoning_rubric: sid-reasoning-v1
+sids_prompt_format: fewshot
+split: test
+started_at: '2026-12-02T23:21:06-05:00'
+target_modules:
+- gate_proj
+- up_proj
+- down_proj
+weight_decay: 0.0

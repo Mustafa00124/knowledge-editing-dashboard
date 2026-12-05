@@ -116,7 +116,7 @@ export function queryRows(rec) {
 
 // Short model names for the dot tooltips and modals.
 export const MODEL_LABEL = {
-  'qwen3-4b-instruct-2507': 'Qwen3-4B-Instruct', 'olmo-3-7b-instruct': 'Olmo-3-7B-Instruct',
+  'qwen3-4b': 'Qwen3-4B', 'qwen3-4b-instruct-2507': 'Qwen3-4B-Instruct', 'olmo-3-7b-instruct': 'Olmo-3-7B-Instruct',
   'llama-3.1-8b-instruct': 'Llama-3.1-8B-Instruct', 'mistral-7b-instruct-v0.1': 'Mistral-7B-Instruct',
   'qwen3-4b-base': 'Qwen3-4B-Base', 'olmo-3-7b-base': 'Olmo-3-7B-Base', 'llama-3.1-8b': 'Llama-3.1-8B',
   'mistral-7b-v0.1': 'Mistral-7B', 'smollm3-3b-base': 'SmolLM3-3B-Base', 'smollm3-3b': 'SmolLM3-3B',

@@ -1,8 +1,13 @@
 # Results
 
-Experiment output is written here and is normally not tracked by git. The
-exception is `model_audit/`, whose four shared instruct-model audits include
-the response-level evidence displayed on the Model audit dashboard page.
+Experiment output is written here and is normally not tracked by git. Two
+exceptions: `model_audit/`, whose four shared instruct-model audits include
+the response-level evidence displayed on the Model audit dashboard page, and
+the main runs under `main/run_experiment/shared/runs/` (each run's
+`summary.json`, `hparams.yaml`, `checkpoints.jsonl` and
+`samples/sid_step_*.json`), so the Datasets page's method answers and the
+Results page work from a clone. Their post-run probes (`sid_main_step_*`) and
+losses stay on the cluster, as do all tuning runs.
 The generated output otherwise has two trees:
 
 - `main/`: the reported experiments, run on test records.

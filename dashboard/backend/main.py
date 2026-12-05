@@ -13,6 +13,7 @@ from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.responses import JSONResponse
 
 import config
@@ -33,7 +34,9 @@ import causal_tracing_reader
 import mechanistic_reader
 import registry
 import results_reader
+import results_headlines
 import sid_responses
+import sigcache
 import slurm
 from schemas import ArchiveRequest, DownloadRequest, PromoteRequest, SubmitExperimentRequest, SweepRequest
 
@@ -45,9 +48,40 @@ def _start_periodic():
     # Only in a served backend (uvicorn imported it), never under the tests.
     if "uvicorn" in sys.modules:
         periodic.start()
+        threading.Thread(target=_warm_caches, name="warm-caches", daemon=True).start()
+
+
+def _warm_caches():
+    """Fill the slow pages' caches in the background after a (re)start, so the
+    first visit to the Datasets or Results page does not wait. Each is read
+    back from disk (sigcache) when its inputs are unchanged."""
+    import time
+    import traceback
+    jobs = [("datasets", lambda: datasets_reader.list_benchmarks()),
+            ("method dots", lambda: sid_responses.all_method_dots()),
+            ("formal status", get_sids_dataset_formal_status),
+            ("audit status", lambda: model_audit_reader.audit_status()),
+            ("answers", lambda: results_headlines.answers()),
+            ("headlines", _warm_headlines)]
+    for name, job in jobs:
+        start = time.time()
+        try:
+            job()
+            print(f"[warm] {name}: {time.time() - start:.1f}s", flush=True)
+        except Exception:
+            print(f"[warm] {name} failed:\n{traceback.format_exc()}", flush=True)
+
+
+def _warm_headlines():
+    import headline_cards
+    headline_cards.headlines()
 
 # Harmless even though the Vite dev proxy makes this same-origin in
 # practice — keeps direct-to-backend requests (curl, debugging) working too.
+# Compress JSON over 1 kB: the Datasets page's records (5 MB) and the
+# Results page's answers shrink about tenfold, which matters over the ssh
+# tunnel. Level 1 costs about 30 ms on the largest payload.
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=1)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -1283,6 +1317,13 @@ def get_datasets():
     return datasets_reader.list_benchmarks()
 
 
+def _json(value):
+    """Send plain JSON data as is. FastAPI otherwise walks the whole value
+    through jsonable_encoder first: 0.4 s on the multi-megabyte payloads
+    below, against 0.05 s for the encoding itself."""
+    return JSONResponse(value)
+
+
 @app.get("/api/sids-dataset/records")
 def get_sids_dataset_records():
     """Every Sid's Dataset record, for the Datasets page's SID browser: the
@@ -1313,7 +1354,7 @@ def get_sids_dataset_records():
         relation_checks = sid.load_relation_checks()
     except Exception:  # a broken RELATIONS.md should not hide the records
         pass
-    return {"records": records, "relations": relations, "relation_checks": relation_checks}
+    return _json({"records": records, "relations": relations, "relation_checks": relation_checks})
 
 
 def _sids_validate():
@@ -1385,7 +1426,7 @@ def get_sids_dataset_reviews(request: Request):
     state = module.review_state(module.load_review_records())
     agent = getattr(request.state, "role", "user") == "agent"
     state["can_mark_as"] = [i for i, _, k in module.REVIEWERS if (k == "agent") == agent]
-    return state
+    return _json(state)
 
 
 @app.post("/api/sids-dataset/reviews/mark")
@@ -1421,9 +1462,17 @@ def get_sids_dataset_formal_status():
     query's logic and theory labels, so the browser can show DL or FOL. A
     query passes when all its checks in that report pass, fails when any
     fails, and is not_checked otherwise. Record-level checks (derived edit,
-    consistency, missing worlds) come from the HermiT report."""
+    consistency, missing worlds) come from the HermiT report. Cached until a
+    report, formal file, record, catalogue or checker code changes."""
     owl = config.DATASETS_DIR / "SidsDataset" / "owl"
 
+    def sig():
+        return (sigcache.glob_sig(owl, "*.json", "*.py", "formal/*.json"), sigcache.records_sig(),
+                sigcache.file_sig(owl.parent / "ATTRIBUTES.md"), sigcache.code_sig("main", "formal_freshness"))
+    return _json(sigcache.cached("formal_status", "all", sig, lambda: _formal_status(owl)))
+
+
+def _formal_status(owl):
     def load(name):
         try:
             return json.loads((owl / name).read_text())
@@ -1521,7 +1570,28 @@ def get_sids_dataset_method_dots(source: str = sid_responses.DEFAULT_SOURCE):
     """Every core method's post-edit dots per record, question and main model
     (sid_responses.all_method_dots), for the Datasets page's method rows."""
     try:
-        return sid_responses.all_method_dots(source)
+        return _json(sid_responses.all_method_dots(source))
+    except KeyError:
+        raise HTTPException(404, f"no source {source}")
+
+
+@app.get("/api/results/main/answers")
+def get_main_answers(source: str = results_headlines.DEFAULT_SOURCE):
+    """Every judged answer of the main runs, tagged with its factors, column-wise
+    (results_headlines.answers), for the Results page's Table and Graph."""
+    try:
+        return _json(results_headlines.answers(source))
+    except KeyError:
+        raise HTTPException(404, f"no source {source}")
+
+
+@app.get("/api/results/main/headlines")
+def get_main_headlines(source: str = results_headlines.DEFAULT_SOURCE, before: str = "not_edit"):
+    """The Results page's Headlines: tabs of questions answered from the main runs
+    (headline_cards), with the Before-the-edit filter, plus the tuning tab."""
+    import headline_cards  # numpy; imported here so a missing package cannot take the whole API down
+    try:
+        return headline_cards.headlines(source, before)
     except KeyError:
         raise HTTPException(404, f"no source {source}")
 

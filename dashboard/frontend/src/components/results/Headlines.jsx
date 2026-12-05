@@ -1,0 +1,198 @@
+import { useEffect, useState } from 'react'
+import {
+  BarChart, Bar, ErrorBar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
+  ScatterChart, Scatter, ReferenceLine, ZAxis,
+} from 'recharts'
+import { SERIES } from './FactorView.jsx'
+import { api } from '../../api.js'
+
+// Headlines tab: questions about the main results grouped into sub-tabs, each
+// answered in a few sentences computed from the runs (backend headline_cards.py,
+// headline_tuning.py), with one chart and how the answer was computed. The
+// Before-the-edit filter is the same setting as on the Table.
+
+const TIP = { background: 'var(--panel)', border: '1px solid var(--border)' }
+const AXIS = 'var(--text-dim)'
+
+function Bars({ chart }) {
+  // Categories down the side, one bar per group, 95% whiskers.
+  const data = chart.rows.map((row) => {
+    const point = { name: row.label }
+    chart.groups.forEach((g, i) => {
+      const v = row.values[i]
+      point[`g${i}`] = v
+      point[`e${i}`] = v == null || row.lo?.[i] == null ? [0, 0] : [Math.max(0, v - row.lo[i]), Math.max(0, row.hi[i] - v)]
+    })
+    return point
+  })
+  const unit = chart.unit || '%'
+  const height = 50 + chart.rows.length * Math.max(30, 20 * chart.groups.length) + (chart.groups.length > 1 ? 24 : 0)
+  return (
+    <ResponsiveContainer width="100%" height={height}>
+      <BarChart data={data} layout="vertical" margin={{ left: 8, right: 28 }}>
+        <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--border)" />
+        <XAxis type="number" domain={chart.domain || [0, 100]} unit={unit} stroke={AXIS} allowDataOverflow />
+        <YAxis type="category" dataKey="name" width={170} stroke={AXIS} tick={{ fontSize: 12 }} />
+        <Tooltip contentStyle={TIP} formatter={(v) => (Array.isArray(v) ? null : v == null ? '–' : `${v}${unit}`)} />
+        {chart.groups.length > 1 && <Legend />}
+        {chart.groups.map((g, i) => (
+          <Bar key={g} dataKey={`g${i}`} name={g} fill={SERIES[i % SERIES.length]}>
+            <ErrorBar dataKey={`e${i}`} width={4} stroke="var(--text)" direction="x" />
+          </Bar>
+        ))}
+      </BarChart>
+    </ResponsiveContainer>
+  )
+}
+
+function Trade({ chart }) {
+  const methods = [...new Set(chart.points.map((p) => p.method))]
+  return (
+    <ResponsiveContainer width="100%" height={340}>
+      <ScatterChart margin={{ left: 8, right: 24, top: 12, bottom: 8 }}>
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+        <XAxis type="number" dataKey="x" name="Locality" unit="%" domain={[40, 100]} stroke={AXIS}
+          label={{ value: chart.x, position: 'insideBottom', offset: -4, fill: AXIS, fontSize: 12 }} />
+        <YAxis type="number" dataKey="y" name={chart.y} unit="%" domain={[40, 100]} stroke={AXIS}
+          label={{ value: chart.y, angle: -90, position: 'insideLeft', fill: AXIS, fontSize: 12 }} />
+        <ZAxis range={[90, 90]} />
+        <ReferenceLine x={chart.gate_x} stroke="var(--text-dim)" strokeDasharray="5 4"
+          label={{ value: 'locality gate', fill: AXIS, fontSize: 11, position: 'top' }} />
+        <Tooltip contentStyle={TIP} formatter={(v) => `${v}%`} labelFormatter={() => ''} />
+        <Legend />
+        {methods.map((m, i) => (
+          <Scatter key={m} name={m} data={chart.points.filter((p) => p.method === m)} fill={SERIES[i % SERIES.length]} />
+        ))}
+      </ScatterChart>
+    </ResponsiveContainer>
+  )
+}
+
+function Grid({ chart }) {
+  const [lo, hi] = chart.scale || [0, 100]
+  const best = new Set((chart.best || []).map(([i, j]) => `${i}|${j}`))
+  const shade = (v) => (v == null ? 'transparent'
+    : `color-mix(in srgb, var(--accent) ${Math.round(6 + 50 * Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1))))}%, transparent)`)
+  const show = (v) => (v == null ? '–' : chart.unit === 'r' ? v.toFixed(2) : v.toFixed(1))
+  return (
+    <div className="hl-grid-wrap">
+      <table className="hl-grid">
+        <thead>
+          <tr>
+            <th scope="col" className="hl-grid-corner">{chart.rows_label} \ {chart.cols_label}</th>
+            {chart.cols.map((c) => <th key={c} scope="col">{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {chart.rows.map((r, i) => (
+            <tr key={r}>
+              <th scope="row">{r}</th>
+              {chart.values[i].map((v, j) => (
+                <td key={j} style={{ background: shade(v) }} className={best.has(`${i}|${j}`) ? 'is-best' : ''}>{show(v)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {chart.best?.length > 0 && <p className="hl-chart-note">Bold: the best in its {chart.best_of || 'column'}.</p>}
+    </div>
+  )
+}
+
+function Table({ chart }) {
+  return (
+    <div className="hl-grid-wrap">
+      <table className="hl-table">
+        <thead><tr>{chart.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {chart.rows.map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}>{v}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function Stacked({ chart }) {
+  const data = chart.rows.map((r) => ({ name: r.label, ...r.values }))
+  return (
+    <>
+      <ResponsiveContainer width="100%" height={80 + data.length * 36}>
+        <BarChart data={data} layout="vertical" margin={{ left: 8, right: 24 }}>
+          <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--border)" />
+          <XAxis type="number" domain={[0, 100]} unit="%" stroke={AXIS} />
+          <YAxis type="category" dataKey="name" width={110} stroke={AXIS} />
+          <Tooltip contentStyle={TIP} formatter={(v) => `${v}%`} />
+          <Legend />
+          {chart.keys.map((k, i) => <Bar key={k} dataKey={k} stackId="a" fill={SERIES[(i + 1) % SERIES.length]} />)}
+        </BarChart>
+      </ResponsiveContainer>
+      {chart.extra && <Chart chart={chart.extra} />}
+    </>
+  )
+}
+
+const CHARTS = { bars: Bars, scatter: Trade, grid: Grid, table: Table, stacked: Stacked }
+
+function Chart({ chart }) {
+  const C = CHARTS[chart?.type]
+  if (!C) return null
+  return (
+    <>
+      <C chart={chart} />
+      {chart.type === 'bars' && chart.extra && <Chart chart={chart.extra} />}
+    </>
+  )
+}
+
+export default function Headlines({ before, beforeLabel }) {
+  const [cache, setCache] = useState({})
+  const [error, setError] = useState(null)
+  const [tab, setTab] = useState('overview')
+  const data = cache[before]
+  useEffect(() => {
+    if (cache[before]) return
+    setError(null)
+    api.mainHeadlines(before).then((d) => setCache((c) => ({ ...c, [before]: d })))
+      .catch((e) => setError(String(e.message || e)))
+  }, [before, cache])
+
+  if (error) return <p className="archive-line archive-line-warn">{error}</p>
+  if (!data) return <p className="rx-empty">Working out the headlines (reading every run and resampling the records takes about half a minute the first time)…</p>
+  if (!data.tabs?.length) return <p className="rx-empty">No main results yet.</p>
+  const current = data.tabs.find((t) => t.key === tab) || data.tabs[0]
+  return (
+    <div className="hl">
+      <p className="hl-intro">
+        {data.runs} runs (5 methods × 2 models) on all {data.records} test records: {data.n.toLocaleString()} judged
+        answers ({beforeLabel.toLowerCase()} before the edit; locality questions always count). Every answer below is
+        computed from them; the tuning tab from the tuning runs.
+      </p>
+      <nav className="hl-tabs" aria-label="Headline topics">
+        {data.tabs.map((t) => (
+          <button key={t.key} type="button" className={`hl-tab${t.key === current.key ? ' is-on' : ''}`}
+            aria-pressed={t.key === current.key} onClick={() => setTab(t.key)}>
+            {t.label}<span className="hl-tab-n">{t.cards.length}</span>
+          </button>
+        ))}
+      </nav>
+      <nav className="hl-index" aria-label="Questions">
+        <ol>
+          {current.cards.map((h) => <li key={h.id}><a href={`#hl-${current.key}-${h.id}`}>{h.question}</a></li>)}
+        </ol>
+      </nav>
+      {current.cards.map((h, i) => (
+        <section key={h.id} id={`hl-${current.key}-${h.id}`} className="hl-card">
+          <h2 className="hl-q"><span className="hl-num">{i + 1}</span>{h.question}</h2>
+          <p className="hl-a">{h.answer}</p>
+          {h.chart && <div className="hl-chart"><Chart chart={h.chart} /></div>}
+          {h.how && (
+            <details className="hl-how">
+              <summary>How this is computed</summary>
+              <p>{h.how}</p>
+            </details>
+          )}
+        </section>
+      ))}
+    </div>
+  )
+}

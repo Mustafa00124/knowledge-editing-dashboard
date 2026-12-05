@@ -1,0 +1,138 @@
+alg_name: LoCo
+checkpoint_every: 600
+completion_weight: 1.0
+constraint: negation
+data_path: /AAIL/msiddiqui146/knowledge-editing/datasets/SidsDataset/records
+dataset_benchmark: SidsDataset
+dataset_identity: null
+dataset_subset: records
+device: 0
+ds_size: 600
+ds_size_requested: full
+edit_batch_size: null
+edit_mode: single
+evaluation_config:
+  bertscore_layers: 6
+  bertscore_model: sentence-transformers/all-MiniLM-L6-v2
+  bertscore_units: raw F1 [0, 1]
+  do_sample: false
+  exact_match_units: percent matched
+  judge_model: deepseek-chat
+  judge_rubric: reference-preservation-v1
+  judge_units: percent correct/preserved
+  max_new_tokens: 80
+  version: 2
+evaluation_modes:
+- sid
+- sid_main
+final_only: true
+fluency_every: 600
+hparam_overrides:
+  completion_weight: 1.0
+  constraint: negation
+  implication_max_new_tokens: 30
+  layers:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  lora_alpha: 16
+  lora_dropout: 0.0
+  lr: 0.0005
+  n_implications: 3
+  num_steps: 50
+  rank: 32
+  target_modules:
+  - gate_proj
+  - up_proj
+  - down_proj
+hparams_source_hash: null
+implication_max_new_tokens: 30
+kb_size: null
+layers:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+lora_alpha: 16
+lora_dropout: 0.0
+lr: 0.0005
+max_length: 40
+method: loco
+model: smollm3-3b
+model_name: /AAIL/msiddiqui146/knowledge-editing/models/SmolLM3-3B
+n_implications: 3
+num_steps: 50
+rank: 32
+reset_every: null
+run_name: loco_smollm3-3b_dsfull_single_eval-sid-sid_main_x9e85c2
+sample_every: 600
+seed: 0
+seed_policy: legacy
+sid_evaluation:
+  do_sample: false
+  fewshot_stops:
+  - '
+
+    '
+  - 'Question:'
+  form_rubric: sid-form-v2
+  headline:
+    edit_succ: reliability
+    fluency: fluency
+    locality: locality
+    portability: generalization
+  judge_model: Qwen3-4B-Instruct-2507
+  max_new_tokens: 64
+  rubric: sid-judge-v4
+  truth_value_rule: sid-truth-value-fragments-v1
+  units: percent passed
+sid_main_evaluation:
+  evaluation: sid_main
+  extends: sid
+  headline:
+    edit_succ: reliability (sid)
+    fluency: fluency (sid)
+    locality: locality (sid)
+    portability: 'known determinate derived queries (revamp records: known before
+      the edit by the model audit)'
+  reasoning_instruction: 'Answer the question. First list the facts you need to answer
+    it, one per line. Then reason step by step from those facts. End with a last line
+    of the form "Answer: <your answer>".'
+  reasoning_max_new_tokens: 384
+  reasoning_rubric: sid-reasoning-v1
+sids_prompt_format: chat
+split: test
+started_at: '2026-12-02T21:44:02-05:00'
+target_modules:
+- gate_proj
+- up_proj
+- down_proj

@@ -120,6 +120,76 @@ region, they share levels, so a single value that wins across methods and models
 **Shared levels.** The window L1-5 / L4-8 and clamp 4 / 8 serve all three locate-then-edit methods (AlphaEdit,
 IFMET, LTI), because their good regions coincide: early layers and a moderate clamp.
 
+## Step 5 (2026-12-03): how much of the configuration can be shared
+
+Steps 1-4 pick each method's best configuration per model ("specific", `docs/main_configs/specific.json`).
+Step 5 asks how much of that can be one shared value instead: a "shared" set
+(`docs/main_configs/shared.json`, `scripts/make_main_configs.py`) uses one value per method family wherever a
+single value worked for both methods or both models on the step-3/4 curves (estimated cost at most about 2.5
+points, gates still passed), and keeps a setting model-specific only where the curves disagree. Both sets ran
+on **all 600 test records**, 5 methods x 2 models, 50 steps (20 runs). The main experiments report the
+shared set; these 20 runs are kept as step 5 under
+`results/investigations/hparam_tuning_v3/step5_shared_vs_specific/{shared,specific}/` (the shared runs are also
+the main results, `results/main/run_experiment/shared/`).
+
+What sharing fixes:
+
+| Family | Shared across | Shared values | Still per model |
+|---|---|---|---|
+| Locate-and-edit (AlphaEdit, LTI) | methods and models | edit layers L5-9; LTI clamp 10, NLL 7.5, midlayer L14; AlphaEdit clamp 6 | LTI v_lr (Qwen 5, SmolLM3 0.5) |
+| Adapters (LoRA, LoCo) | methods | adapter band (Qwen L3-20, SmolLM3 L0-17), rank 32, alpha 16; LoCo constraint negation | band, lr |
+| FT-M | models | lr 5e-4, norm constraint 0.02 | layer (Qwen L17, SmolLM3 L8) |
+
+Result (objective = mean of paraphrase, portability on known determinate reasoning questions, cross-lingual and
+propositional consistency, as in tuning; test set). Corrected 2026-12-04: the first version of this table averaged the
+summaries' generalization score (paraphrase plus every determinate reasoning question) instead of portability.
+
+| Method | Model | Specific -> shared changes | Objective specific | Objective shared | Shared - specific | Locality specific | Locality shared |
+|---|---|---|---|---|---|---|---|
+| AlphaEdit | Qwen3-4B | layers L2-6 -> L5-9, clamp 8 -> 6 | 53.2 | 53.0 | -0.2 | 87.0 | 89.2 |
+| AlphaEdit | SmolLM3-3B | layers L7-11 -> L5-9, clamp 4 -> 6 | 60.9 | 66.6 | +5.7 | 86.5 | 83.7 |
+| LTI | Qwen3-4B | layers L8-12 -> L5-9, midlayer L17 -> L14, NLL 3.5 -> 7.5 | 60.9 | 58.0 | -2.9 | 83.6 | 87.3 |
+| LTI | SmolLM3-3B | layers L3-7 -> L5-9 | 64.2 | 67.9 | +3.7 | 81.7 | 82.1 |
+| LoRA | Qwen3-4B | lr 6e-4 -> 4e-4 | 84.3 | 82.5 | -1.8 | 47.1 | 54.8 |
+| LoRA | SmolLM3-3B | lr 3e-4 -> 4e-4, rank 8 -> 32 | 84.2 | 84.6 | +0.4 | 57.0 | 53.4 |
+| LoCo | Qwen3-4B | band L9-26 -> L3-20, constraint all -> negation | 84.5 | 81.4 | -3.1 | 57.6 | 60.1 |
+| LoCo | SmolLM3-3B | rank 8 -> 32 | 85.5 | 85.0 | -0.5 | 57.4 | 58.1 |
+| FT-M | Qwen3-4B | lr 7e-4 -> 5e-4, norm 0.03 -> 0.02 | 82.3 | 81.8 | -0.5 | 59.9 | 65.9 |
+| FT-M | SmolLM3-3B | none | 83.4 | 83.6 | +0.2 | 55.2 | 55.8 |
+
+Sharing costs nothing on average: shared minus specific is +0.1 points (mean absolute difference 1.9, range
+-3.1 to +5.7). The ranking of the families is unchanged (adapters and FT-M about 81-86, LTI 58-68, AlphaEdit
+53-67). Within the training methods the order moves on Qwen3-4B (specific LoCo > LoRA > FT-M, shared LoRA > FT-M >
+LoCo), but there all three are within 1.1 points of each other in the shared set and 2.2 in the specific one. Locality is
+higher with the shared set in 8 of 10 pairs. Rewrite stays at 93-100
+in both sets. The training-based methods (FT-M, LoRA, LoCo) miss the 0.7 locality gate on test in both sets
+(47-66), so that is a property of the methods on the test records, not of the configuration.
+
+Caveat: step 5 compares two fixed sets on the test records; it does not tune on them. The choice of the shared
+set for the main experiments rests on the fairness argument below, and the two sets give the same conclusions.
+
+### Why step 5 matters (for the paper)
+
+Per-method, per-model tuning is the usual way to give every editor its best shot, but it lets the *location*
+of the edit drift between methods of the same family, and then a difference between methods can be a
+difference in where they edited rather than in how. Step 5 separates the two kinds of setting:
+
+- **Location (which layers, which adapter band) is shared within a family.** AlphaEdit and LTI edit the same
+  layers (L5-9) on both models; LoRA and LoCo train the same band on each model. A gap between AlphaEdit and
+  LTI, or between LoRA and LoCo, is then the method's mechanism (null-space projection vs. latent-target
+  editing; plain fine-tuning vs. the logic-consistency loss), not a different layer choice. Location is
+  what tuning showed matters most (steps 1-3), so it is the setting that would most easily confound a
+  comparison if left free.
+- **Strength (learning rate, clamp, v_lr) may differ per method and model.** These calibrate how hard an
+  edit pushes, on scales that are not comparable across methods (an LTI v_lr is not an AlphaEdit clamp) or
+  models (different weight and activation norms). Forcing one value would handicap some editor without making
+  the comparison any fairer.
+- **The evidence that this costs nothing:** across all 10 method-model pairs the shared set scores within
+  +0.1 points of each pair's own best on average (largest loss 2.9, on LoCo Qwen), the family ranking does
+  not change, and locality is higher in 8 of 10 pairs.
+  So the main results compare methods at a common edit location without giving up performance, and the
+  per-pair optimum is reported alongside as a robustness check.
+
 ## Fixed
 
 | Setting | Value | Why |

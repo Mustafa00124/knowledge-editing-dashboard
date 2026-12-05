@@ -111,6 +111,8 @@ export const api = {
   // results/ folder. Optional everywhere since there's normally exactly
   // one registered type (see results_reader.py).
   manifest: (type) => req(`/results/manifest${resultsQuery(type)}`),
+  mainAnswers: () => req('/results/main/answers'),
+  mainHeadlines: (before = 'not_edit') => req(`/results/main/headlines?before=${encodeURIComponent(before)}`),
   checkpoints: (run, type, archived) =>
     req(`/results/runs/${encodeURIComponent(run)}/checkpoints${resultsQuery(type, archived)}`),
   samples: (run, type, archived) =>

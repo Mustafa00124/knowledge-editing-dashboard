@@ -22,6 +22,7 @@ import ThemeSwitcher from './components/ThemeSwitcher.jsx'
 // data, and choosing Investigations never fetches the main results.
 const MainResults = lazy(() => import('./pages/Results.jsx'))
 const InvestigationResults = lazy(() => import('./pages/InvestigationResults.jsx'))
+const ResultsArchivePage = lazy(() => import('./pages/ResultsArchivePage.jsx'))
 
 // Old /hyperparameters links (bookmarks, notes) land on the same page under
 // its new address, query string and investigation id included.
@@ -92,6 +93,7 @@ export default function App() {
           <Route path="/results" element={<Navigate to="/results/main" replace />} />
           <Route path="/results/main" element={<Suspense fallback={<p className="empty">Loading…</p>}><MainResults /></Suspense>} />
           <Route path="/results/investigations" element={<Suspense fallback={<p className="empty">Loading…</p>}><InvestigationResults /></Suspense>} />
+          <Route path="/results/archive" element={<Suspense fallback={<p className="empty">Loading…</p>}><ResultsArchivePage /></Suspense>} />
           <Route path="/results/hyperparameters" element={<Moved to="/results/investigations" />} />
           <Route path="/model-audit" element={<ModelAudit />} />
           <Route path="/downloads" element={<Downloads />} />

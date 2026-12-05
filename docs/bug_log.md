@@ -485,3 +485,24 @@ updated for the chat format.
 them (`old=True` for the replaced fact); LTI inserts "Imagine that <statement>" right before the question inside
 the user turn. Regression tests in `test_portability_methods.py`. LTI's and LoCo's step-1 runs are rerun.
 
+## 26. Test subject spans were missing for 63 records (bug 24 never carried to test)
+
+**What happened (2026-12-02, first main-experiment launch on all 600 test records).** The
+AlphaEdit runs failed within seconds at `biology-delete-0018`: the subject
+`produced_by_organ` does not occur in the question "Is a hormone produced by an organ also
+produced by every organ next to it?". Checking all 600 test records found 63 that every
+locate-and-edit method (AlphaEdit, LTI, ROME) refused: 30 role chains, 20 class axioms
+(mostly plurals such as "fiat currencies"), 13 relation axioms. Bug 24 fixed the same gap on
+the 120 dev records only, so tuning and the seed runs never met it. FT-M, LoRA and LoCo do
+not use a subject position and passed. Origin: ours (data).
+
+**Fix.** The 63 test records now carry `edit.prompt_subject` with the question's own wording
+at its first mention (the SPEC.md convention dev follows), e.g. `produced by`,
+`drift-bred in`, `fiat currencies`, `father` for `has_father`. Only the span is added; it
+is excluded from review hashes, and questions, answers and split membership are unchanged.
+All 600 test records now pass `check_request` for FT, LoRA, LoCo, AlphaEdit, LTI and ROME
+(dev still 0 failures); `test_sids_requests` passes (42 tests). Commit 386d5f3d.
+
+**Runs affected.** Main runs 653376 and 653377 (AlphaEdit, shared set) failed; the six
+queued AlphaEdit/LTI main runs were cancelled before starting. All are relaunched with the
+other main-run fixes after the smoke pass.

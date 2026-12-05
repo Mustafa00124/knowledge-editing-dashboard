@@ -26,19 +26,23 @@ const STATUS_TEXT = {
 // One dot per model in the fixed order; a model the audit never asks this
 // query of (no pre-edit answer) gets an empty ring. Each dot is a button that
 // opens AuditDetailModal (what the model answered, and why it failed).
-// The pre-edit audit as one quarter dot ("Original"), like a method dot: a
-// quarter per model, green when the model gave the expected answer before
+// The pre-edit audit as one dot ("Original"), like a method dot: a
+// segment per edited model, green when the model gave the expected answer before
 // editing, red when not, yellow unclear or stale, empty when not asked.
 // Clicking opens the audit details with one tab per model.
 const AUDIT_AS_DOT = { green: { status: 'pass' }, red: { status: 'none' }, yellow: { status: 'unclear' } }
 
+// The models the main experiments edit (docs/main_configs/), in the method
+// dots' order: the Original dot and the method dots share these segments.
+const RUN_MODELS = ['qwen3-4b', 'smollm3-3b']
+// Where the method dots come from: the main experiments (dashboard/backend/sid_responses.py SOURCES).
+const RESULT_SOURCE = 'main_shared'
+
 function OriginalDot({ statuses, models, onOpen }) {
   if (!models?.length) return null
-  // The quarters are the four main models; with every model loaded, the share
-  // of all audited models that gave the original answer follows the name.
+  // One segment per edited model, as in the method dots.
   const byModel = Object.fromEntries(models.map((m) => [m, AUDIT_AS_DOT[statuses?.[m]]]))
   const asked = models.filter((m) => statuses?.[m] && statuses[m] !== 'na')
-  const green = asked.filter((m) => statuses[m] === 'green').length
   const title = 'Before editing: ' + models.map((m) => {
     const st = statuses?.[m] || 'na'
     return `${modelLabel(m)} ${st === 'na' ? 'not asked' : STATUS_TEXT[st] || st}`
@@ -49,10 +53,6 @@ function OriginalDot({ statuses, models, onOpen }) {
       onClick={(ev) => { ev.stopPropagation(); onOpen(asked[0]) }}>
       <QuarterDot byModel={byModel} models={models} />
       <span className="sids-method-name">Original</span>
-      {models.length > 4 && asked.length > 0 && (
-        <span className={`sids-orig-share${green / asked.length >= 0.75 ? ' is-green' : green / asked.length < 0.5 ? ' is-red' : ''}`}
-          title={`${green} of ${asked.length} audited models gave the original answer`}>{green}/{asked.length}</span>
-      )}
     </button>
   )
 }
@@ -93,9 +93,8 @@ export default function SidsDatasetBrowser() {
   const [relations, setRelations] = useState({})
   const [relationChecks, setRelationChecks] = useState({})
   const [audit, setAudit] = useState(null)
-  // Pre-edit status dots: the four main instruct models, or every audited model.
+  // Pre-edit status dots: the edited models (RUN_MODELS).
   const [status, setStatus] = useState(null)
-  const [allModels, setAllModels] = useState(false)
   const [chain, setChain] = useState(null)
   // The audit dot whose detail modal is open: { record, model, key }.
   const [auditDot, setAuditDot] = useState(null)
@@ -118,9 +117,7 @@ export default function SidsDatasetBrowser() {
   const [methodError, setMethodError] = useState(null)
   const [methodDot, setMethodDot] = useState(null)
   useEffect(() => {
-    setMethodData(null)
-    setMethodError(null)
-    api.sidsDatasetMethodDots('main').then(setMethodData)
+    api.sidsDatasetMethodDots(RESULT_SOURCE).then(setMethodData)
       .catch((err) => setMethodError(String(err.message || err)))
   }, [])
   useEffect(() => {
@@ -159,14 +156,12 @@ export default function SidsDatasetBrowser() {
     setTimeout(() => document.getElementById(`sids-rec-${rid}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
   }
   useEffect(() => {
-    api.sidsDatasetAuditStatus(allModels ? 'all' : 'main').then(setStatus).catch(() => setStatus(null))
-  }, [allModels])
+    api.sidsDatasetAuditStatus(RUN_MODELS.join(',')).then(setStatus).catch(() => setStatus(null))
+  }, [])
   const statusModels = status?.models || []
-  // The Original dot's quarters in the method dots' model order, so a quarter
+  // The Original dot's segments in the method dots' model order, so a segment
   // means the same model in both.
-  const dotModels = methodData?.models
-    ? [...methodData.models.filter((m) => statusModels.includes(m)), ...statusModels.filter((m) => !methodData.models.includes(m))]
-    : statusModels
+  const dotModels = RUN_MODELS.filter((m) => statusModels.includes(m))
   const set = (layer) => (value) => setCoordinate((c) => ({ ...c, [layer]: value }))
   // Audit results load once, the first time a chain is opened.
   const openChain = (rec, target) => {
@@ -198,14 +193,7 @@ export default function SidsDatasetBrowser() {
             </button>
           ))}
         </span>
-        <span className="sids-rv-seg sids-split-seg" role="radiogroup" aria-label="Audit models">
-          {[[false, 'Main 4', 'Audit dots: the four main instruct models'],
-            [true, 'All models', 'Audit dots: the four main models as quarters, and how many of every audited model (base, instruct, thinking) gave the original answer']].map(([v, label, title]) => (
-            <button key={label} type="button" role="radio" aria-checked={allModels === v} title={title}
-              className={`sids-rv-seg-btn${allModels === v ? ' active' : ''}`} onClick={() => setAllModels(v)}>{label}</button>
-          ))}
-        </span>
-        {!methodData && !methodError && <span className="sids-method-legend">Loading method results…</span>}
+        {!methodData && !methodError && <span className="sids-method-legend">Loading method results (up to a minute)…</span>}
         {methodError && <span className="sids-method-legend">{methodError}</span>}
         <button type="button" className="btn-plain-small" onClick={() => setShowCriteria(true)}
           title="Which CRITERIA.md checks the records pass (datasets/SidsDataset/criteria.py)">
@@ -261,7 +249,9 @@ export default function SidsDatasetBrowser() {
                     models={methodData.models} modelLabel={modelLabel}
                     onOpen={(m, model) => setMethodDot({ method: m, model, record: rec.id, key,
                       label: queryKeyLabel(key, rec),
-                      models: methodData.models.filter((mo) => methodData.records?.[rec.id]?.[key]?.[m.key]?.[mo]) })} />
+                      models: methodData.models.filter((mo) => methodData.records?.[rec.id]?.[key]?.[m.key]?.[mo]),
+                      statuses: Object.fromEntries(Object.entries(methodData.records?.[rec.id]?.[key]?.[m.key] || {})
+                        .map(([mo, d]) => [mo, d?.status])) })} />
                 </span>
               ) : undefined}
               review={reviews && <RecordReview rid={rec.id} state={reviews} me={meValid} reviewMode={reviewMode} onMark={mark} />}
@@ -293,12 +283,12 @@ export default function SidsDatasetBrowser() {
           audit={audit} onClose={() => setChain(null)} />
       )}
       {methodDot && (
-        <SidResponseModal method={methodDot.method.key} methodLabel={methodDot.method.label} source="main"
-          model={methodDot.model} models={methodDot.models} record={methodDot.record} queryKey={methodDot.key}
+        <SidResponseModal method={methodDot.method.key} methodLabel={methodDot.method.label} source={RESULT_SOURCE}
+          model={methodDot.model} models={methodDot.models} statuses={methodDot.statuses} record={methodDot.record} queryKey={methodDot.key}
           queryLabel={methodDot.label} onClose={() => setMethodDot(null)} />
       )}
       {auditDot && (
-        <AuditDetailModal record={auditDot.record} model={auditDot.model} models={dotModels.slice(0, 4)} statuses={auditDot.statuses}
+        <AuditDetailModal record={auditDot.record} model={auditDot.model} models={dotModels} statuses={auditDot.statuses}
           queryKey={auditDot.key}
           queryLabel={auditDot.label} labelOf={modelLabel} onClose={() => setAuditDot(null)} />
       )}
