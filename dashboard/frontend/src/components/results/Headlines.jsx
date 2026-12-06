@@ -230,7 +230,7 @@ export default function Headlines({ before }) {
       <nav className="hl-tabs" aria-label="Headline topics">
         {/* The experiment's own factors first; how the setup was chosen
             (tuning, model audit) on a second row. */}
-        {[['main', null], ['secondary', 'Secondary']].map(([group, title]) => {
+        {[['main', 'Main experimental factors'], ['secondary', 'Secondary']].map(([group, title]) => {
           const tabs = data.tabs.filter((t) => (t.group || 'main') === group)
           return tabs.length > 0 && (
             <div key={group} className={`hl-tab-row${title ? ' is-secondary' : ''}`}>
