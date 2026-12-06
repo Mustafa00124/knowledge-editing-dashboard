@@ -113,24 +113,24 @@ def test_conditional_groups_exclude_unobserved_retraction():
     assert groups[-1]["lo"] == [None, None, None]
 
 
-def test_unavailable_validation_grid_is_explicit():
-    with tempfile.TemporaryDirectory() as directory, mock.patch.object(R, "DOCS", Path(directory)):
-        card = R.tuning_card()
+def test_unavailable_tuning_runs_are_explicit():
+    card = R.tuning_card(points=[])
     assert "unavailable" in card["answer"]
     assert card["chart"] is None
 
 
-def test_counterfactual_cloud_preserves_gate_failure_and_recorded_pick():
-    with tempfile.TemporaryDirectory() as directory, mock.patch.object(R, "DOCS", Path(directory)):
-        row = dict(method="ft", model="qwen3-4b", run="bad", passes_plan_gates="False", settings="{}",
-                   locality_pct=20, known_derived_pct=90, paraphrase_pct=80, cross_lingual_pct=60,
-                   logical_consistency_pct=50, objective_pct=70)
-        with (Path(directory) / "step2_metrics.csv").open("w") as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(row))
-            writer.writeheader()
-            writer.writerow(row)
-        (Path(directory) / "step2_analysis.json").write_text('{"selected": [{"run": "bad"}]}')
-        point = R.tuning_card()["chart"]["points"][0]
-    assert not point["eligible"]
-    assert point["selected"]
-    assert point["invariance"] == 70
+def config(method, family, locality, reasoning, selected=False, failed=()):
+    return dict(method=method, model="M", family=family, locality=locality, reasoning=reasoning,
+                selected=selected, eligible=not failed, failed=list(failed), settings={})
+
+
+def test_family_card_separates_a_real_lead_from_a_selected_one():
+    points = [config("FT-M", "Finetuning", 72, 60, selected=True),
+              config("FT-M", "Finetuning", 92, 52),                        # finetuning can preserve too
+              config("AlphaEdit", "Locate-and-edit", 85, 45, selected=True),
+              config("AlphaEdit", "Locate-and-edit", 70, 58, failed=[["rewrite", 80, 90]])]
+    card = R.tuning_card(points=points)
+    assert card["verdict"] == "Reasoning lead holds everywhere; locality lead is our selection"
+    assert "52 vs AlphaEdit 45" in card["answer"]          # matched at locate-and-edit's locality
+    points[3]["reasoning"] = 61                              # a gate-failing setting now out-reasons the pick
+    assert R.tuning_card(points=points)["verdict"].startswith("Reasoning lead depends on settings")

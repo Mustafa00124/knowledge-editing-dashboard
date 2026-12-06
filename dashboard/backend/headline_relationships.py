@@ -651,58 +651,142 @@ def _overview_cards(D, ctx, original):
             + [prior_card(ctx["all_rows"]), conditional_card(paired), relationship_card(paired), tradeoff_card(paired)])
 
 
+FINETUNING, LOCATE = ("ft", "lora", "loco"), ("alphaedit", "lti")
+GATE_NAMES = {"rw": "rewrite", "div": "answer diversity", "gram": "grammar", "spec": "locality"}
+TUNING_STEPS = ("Tuning v3 step 2", "Tuning v3 step 3", "Tuning v3 step 4")
+
+
 def tuning_sig():
-    return sigcache.file_sig(DOCS / "step2_metrics.csv", DOCS / "step2_analysis.json",
-                             DOCS / "step2_robustness.json")
+    return (sigcache.glob_sig(config.RESULTS_DIR / "investigations", "*/sweeps/*/sweep.json",
+                              "*/sweeps/*/runs/*/summary.json"),
+            sigcache.file_sig(DOCS / "step4_final.json"))
 
 
-def tuning_card():
+def tuning_points():
+    return sigcache.cached("tuning", "configurations", tuning_sig, _tuning_points)
+
+
+def _tuning_points():
+    """Every configuration tuning tried on the 120 validation records (steps 2
+    to 4) for the main methods, scored and gated as tuning scored them
+    (scripts/rank_methods.py). Step 1 used 20 other records and is left out."""
+    import importlib.util
     import headline_cards as H
-    path = DOCS / "step2_metrics.csv"
-    if not path.exists():
-        return H.card("tuning_bias", "Are method strengths stable across settings, or shaped by the tuning objective?",
-                      "The saved validation configuration grid is unavailable in this checkout. Main-run rankings "
-                      "alone cannot distinguish method effects from configuration selection.",
-                      "Requires docs/hparam_tuning_v3/step2_metrics.csv; this question uses validation, not test.")
-    with path.open(newline="") as stream:
-        saved = list(csv.DictReader(stream))
-    picks_path = DOCS / "step2_analysis.json"
-    picks = json.loads(picks_path.read_text()).get("selected", []) if picks_path.exists() else []
-    selected = {r["run"] for r in picks}
+    spec = importlib.util.spec_from_file_location("rank_methods", config.PROJECT_ROOT / "scripts" / "rank_methods.py")
+    RM = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(RM)
+    final_path = DOCS / "step4_final.json"
+    final = json.loads(final_path.read_text()) if final_path.exists() else {}
+    chosen = {v.get("dir") for v in final.values()}
     points = []
-    for r in saved:
+    for sweep_json in sorted((config.RESULTS_DIR / "investigations").glob("*/sweeps/*/sweep.json")):
         try:
-            point = {"method": H.lab("method", r["method"]), "model": H.lab("model", r["model"]),
-                     "run": r["run"], "eligible": r["passes_plan_gates"].lower() == "true",
-                     "selected": r["run"] in selected, "settings": json.loads(r["settings"]),
-                     "locality": float(r["locality_pct"]), "portability": float(r["known_derived_pct"]),
-                     "invariance": (float(r["paraphrase_pct"]) + float(r["cross_lingual_pct"])) / 2,
-                     "propositional": float(r["logical_consistency_pct"]), "objective": float(r["objective_pct"])}
-        except (ValueError, KeyError, TypeError):
+            label = json.loads(sweep_json.read_text()).get("label") or ""
+        except (OSError, ValueError):
             continue
-        if all(np.isfinite(point[k]) for k in ("locality", "portability", "invariance", "propositional", "objective")):
-            points.append(point)
-    report_path = DOCS / "step2_robustness.json"
-    report = json.loads(report_path.read_text()) if report_path.exists() else {}
-    shares = [100 * d["within_method_share_of_profile_variation"] for d in report.get("decompositions", [])
-              if d["eligible_only"]]
-    text = (f"In the saved eligible grid, configuration differences account for {min(shares):.0f}–{max(shares):.0f}% "
-            "of the centered rewrite/portability/locality profile variation; the rest is between method means. "
-            if shares else "The saved grid lets us compare alternative configurations within each method. ")
-    text += ("The counterfactual picks show how far each method could move toward locality or another target "
-             "among the settings actually tried, while passing the original gates. Persistent separation between "
-             "the configuration clouds supports a method-associated difference in this search; overlapping clouds "
-             "or changed rankings show selection dependence. Neither establishes behavior at all possible settings.")
-    return H.card("tuning_bias", "Are method strengths stable across settings, or shaped by the tuning objective?",
-                  text, f"Saved step-2 validation grid: {len(points)} readable configurations, 120 dev records, one seed. This card "
-                  "ignores the main-results answer filter. It includes the earlier IFMET comparator. Filled points "
-                  "pass rewrite ≥90%, locality ≥70%, diversity ≥75% and grammar ≥90%; crosses fail one or more gates. "
-                  "Stars mark the recorded step-2 objective picks, including any that failed gates. Frontier lines "
-                  "connect nondominated eligible configurations within each method. Counterfactual maxima are "
-                  "descriptive validation selections, not held-out performance estimates or newly promoted configs. "
-                  "Surface transfer here is paraphrase + cross-lingual (contextual is unavailable); portability "
-                  "is originally-known derived questions. Search spaces differ between methods. The profile "
-                  "decomposition centers each run over rewrite, portability and locality and weights methods equally; "
-                  "it is not a causal variance attribution. No test records were used to choose alternatives.",
-                  {"type": "configurations", "points": points, "gates": report.get("gates", {})},
-                  verdict=("Mostly stable" if max(shares) < 50 else "Largely shaped by tuning") if shares else None)
+        if not label.startswith(TUNING_STEPS):
+            continue
+        for run in sorted((sweep_json.parent / "runs").glob("*")):
+            try:
+                summary = json.loads((run / "summary.json").read_text())
+                scores = RM.run_scores(summary, RM.first_row(run / "checkpoints.jsonl"))
+            except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError):
+                continue
+            method = summary.get("method")
+            if method not in FINETUNING + LOCATE or any(scores.get(k) is None for k in ("gen", "prop", "spec", "para", "xl")):
+                continue
+            failed = [[GATE_NAMES[k], None if scores.get(k) is None else round(100 * scores[k], 1), 100 * t]
+                      for k, t in RM.GATES.items() if scores.get(k) is None or scores[k] < t]
+            rel = str(run.relative_to(config.PROJECT_ROOT))
+            points.append({
+                "method": H.lab("method", method), "model": H.lab("model", summary.get("model")),
+                "family": "Finetuning" if method in FINETUNING else "Locate-and-edit",
+                "step": label.split(":")[0].replace("Tuning v3 ", "").capitalize(), "run": run.name,
+                "settings": summary.get("hparam_overrides") or {}, "eligible": not failed, "failed": failed,
+                "selected": rel in chosen, "locality": 100 * scores["spec"],
+                "reasoning": 100 * (scores["gen"] + scores["prop"]) / 2, "portability": 100 * scores["gen"],
+                "invariance": 100 * (scores["para"] + scores["xl"]) / 2, "propositional": 100 * scores["prop"]})
+    return points
+
+
+def _family_findings(points):
+    """Per model: can locate-and-edit reach finetuning's reasoning, and can
+    finetuning reach locate-and-edit's locality, in any setting tried?"""
+    out = []
+    for model in sorted({p["model"] for p in points}):
+        P = [p for p in points if p["model"] == model]
+        pick = lambda fam: [p for p in P if p["family"] == fam and p["selected"]]
+        ft_pick, le_pick = pick("Finetuning"), pick("Locate-and-edit")
+        le_all = [p for p in P if p["family"] == "Locate-and-edit"]
+        ok = [p for p in P if p["eligible"]]
+        if not (ft_pick and le_pick and le_all):
+            continue
+        ft_reason = (min(p["reasoning"] for p in ft_pick), max(p["reasoning"] for p in ft_pick))
+        le_loc = (min(p["locality"] for p in le_pick), max(p["locality"] for p in le_pick))
+        le_best = max(le_all, key=lambda p: (p["reasoning"], p["locality"]))
+        ft_ok = [p for p in ok if p["family"] == "Finetuning"]
+        ft_loc = max(ft_ok, key=lambda p: (p["locality"], p["reasoning"])) if ft_ok else None
+        at = lambda fam: max([p for p in ok if p["family"] == fam and p["locality"] >= le_loc[0]],
+                             key=lambda p: p["reasoning"], default=None)
+        out.append({"model": model, "ft_reason": ft_reason, "le_loc": le_loc, "le_best": le_best,
+                    "reason_holds": le_best["reasoning"] < ft_reason[0], "ft_loc": ft_loc,
+                    "loc_holds": not ft_loc or ft_loc["locality"] < le_loc[0],
+                    "ft_at": at("Finetuning"), "le_at": at("Locate-and-edit")})
+    return out
+
+
+def tuning_card(points=None):
+    import headline_cards as H
+    question = ("Are the family strengths real, or a product of the hyperparameters we picked? (Finetuning "
+                "reasons better, locate-and-edit preserves unrelated facts better.)")
+    points = tuning_points() if points is None else points
+    if not points:
+        return H.card("tuning_bias", question,
+                      "The tuning runs are unavailable in this checkout (results/ is not on git), so the settings we "
+                      "did not pick cannot be compared with the ones we did.",
+                      "Requires the tuning v3 sweep runs; this question uses validation, not test.")
+    found = _family_findings(points)
+    rng = lambda a, b: f"{a:.0f}" if round(a) == round(b) else f"{a:.0f}–{b:.0f}"
+    parts = []
+    if found:
+        reason = all(f["reason_holds"] for f in found)
+        parts.append(
+            ("Reasoning: no locate-and-edit setting we tried, gate failures included, reasons as well as the chosen "
+             if reason else "Reasoning: some locate-and-edit settings reason as well as the chosen ")
+            + "finetuning configurations: "
+            + "; ".join(f"{f['model']}: best {f['le_best']['reasoning']:.0f} ({f['le_best']['method']}) vs finetuning "
+                        f"picks {rng(*f['ft_reason'])}" for f in found) + ".")
+        loc = all(f["loc_holds"] for f in found)
+        line = ("Locality: " + ("finetuning never reaches locate-and-edit's locality while passing every gate: "
+                                if loc else "every model has finetuning settings that pass every gate above "
+                                "locate-and-edit's chosen locality: ")
+                + "; ".join(f"{f['model']}: up to {f['ft_loc']['locality']:.0f}% ({f['ft_loc']['method']}) vs "
+                            f"locate-and-edit picks {rng(*f['le_loc'])}%" for f in found if f["ft_loc"]) + ".")
+        matched = [f for f in found if f["ft_at"] and f["le_at"]]
+        if matched:
+            line += (" At locate-and-edit's own locality, the best finetuning setting reasons "
+                     + ("as well or better" if all(f["ft_at"]["reasoning"] >= f["le_at"]["reasoning"] for f in matched)
+                        else "worse in places")
+                     + ": " + "; ".join(f"{f['model']} {f['ft_at']['method']} {f['ft_at']['reasoning']:.0f} vs "
+                                        f"{f['le_at']['method']} {f['le_at']['reasoning']:.0f}" for f in matched) + ".")
+        parts.append(line)
+        if not loc:
+            parts.append("Finetuning's lower locality in the main runs comes from our objective, which maximised "
+                         "reasoning and transfer and only required locality of 70%.")
+        verdict = (("Reasoning lead holds everywhere" if reason else "Reasoning lead depends on settings") + "; "
+                   + ("locality lead too" if loc else "locality lead is our selection"))
+    else:
+        verdict = None
+        parts.append("The chosen configurations are missing, so selections cannot be compared.")
+    n_ok = sum(p["eligible"] for p in points)
+    return H.card(
+        "tuning_bias", question, " ".join(parts),
+        f"Every configuration tuning tried on the 120 validation records, steps 2 to 4: {len(points)} settings, "
+        f"{n_ok} passing every gate, one seed. Each is scored as tuning scored it (scripts/rank_methods.py). "
+        "Reasoning here is the mean of known derived portability and propositional consistency; surface "
+        "transfer is paraphrase and cross-lingual. Gates: rewrite ≥90%, locality ≥70%, answer diversity ≥75% "
+        "and grammar ≥90% of the unedited model. Stars mark the configuration finally chosen (step 4); crosses "
+        "and red table cells fail a gate, and the table names the gate and its value. Step 1 (20 other records) "
+        "is left out. Validation only, no test records; a difference of a few points is within seed noise. "
+        "This card ignores the main-results answer filter.",
+        {"type": "configurations", "points": points}, verdict=verdict)

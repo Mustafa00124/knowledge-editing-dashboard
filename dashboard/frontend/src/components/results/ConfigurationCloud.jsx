@@ -6,6 +6,7 @@ import { SERIES } from './FactorView.jsx'
 import { configurationFrontier } from '../../lib/configurationFrontier.js'
 
 const TARGETS = [
+  ['reasoning', 'Reasoning (known derived + propositional)'],
   ['portability', 'Portability (known derived)'],
   ['invariance', 'Surface transfer (paraphrase + cross-lingual)'],
   ['propositional', 'Propositional consistency'],
@@ -22,13 +23,30 @@ function Mark({ cx, cy, payload, fill }) {
     : <path d={`M${cx - 4},${cy - 4}l8,8m-8,0l8,-8`} stroke={fill} strokeWidth={1.5} opacity={0.65} />
 }
 
+// "rewrite 80% (needs 90%), grammar 88% (needs 90%)"
+const broken = (p) => (p.failed || []).map(([gate, v, need]) => `${gate} ${v == null ? '?' : Math.round(v)}% (needs ${Math.round(need)}%)`).join(', ')
+
+function Cell({ p, target, fallback }) {
+  if (!p) return <td>No configuration</td>
+  const value = <>{p.locality.toFixed(0)}% / {p[target].toFixed(0)}%</>
+  return <td title={p.run} className={p.eligible ? '' : 'hl-config-bad'}>
+    {value}
+    {!p.eligible && <div className="hl-config-broken">breaks {broken(p)}</div>}
+    {!p.eligible && fallback && fallback !== p && (
+      <div className="hl-config-fallback">best passing every gate: {fallback.locality.toFixed(0)}% / {fallback[target].toFixed(0)}%</div>
+    )}
+    {!p.eligible && !fallback && <div className="hl-config-fallback">no setting passes every gate</div>}
+  </td>
+}
+
 function ConfigTip({ active, payload, target }) {
   const p = payload?.[0]?.payload
   if (!active || !p) return null
   return <div className="hl-config-tip">
     <strong>{p.method} · {p.model}</strong>
     <div>Locality {p.locality.toFixed(1)}% · target {p[target].toFixed(1)}%</div>
-    <div>{p.eligible ? 'Passes gates' : 'Fails gates'}{p.selected ? ' · recorded objective pick' : ''}</div>
+    <div>{p.eligible ? 'Passes every gate' : `Breaks ${broken(p)}`}{p.selected ? ' · chosen configuration' : ''}</div>
+    {p.step && <div>{p.step}</div>}
     <div className="hl-config-settings">{Object.entries(p.settings).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('; ')}</div>
   </div>
 }
@@ -36,13 +54,17 @@ function ConfigTip({ active, payload, target }) {
 export default function ConfigurationCloud({ chart }) {
   const models = [...new Set(chart.points.map((p) => p.model))]
   const methods = [...new Set(chart.points.map((p) => p.method))]
+  const families = [...new Set(chart.points.map((p) => p.family || 'Methods'))]
   const [model, setModel] = useState(models[0] || '')
-  const [target, setTarget] = useState('portability')
+  const [target, setTarget] = useState('reasoning')
   const current = models.includes(model) ? model : models[0]
   const points = chart.points.filter((p) => p.model === current)
   const label = TARGETS.find(([key]) => key === target)[1]
-  const pick = (ps, key) => ps.reduce((best, p) => !best || p[key] > best[key] ? p : best, null)
-  const cell = (p) => p ? `${p.locality.toFixed(1)} / ${p[target].toFixed(1)}` : 'No eligible configuration'
+  // Highest on key; ties go to the higher value on the other axis.
+  const pick = (ps, key) => {
+    const other = key === 'locality' ? target : 'locality'
+    return ps.reduce((best, p) => !best || p[key] > best[key] || (p[key] === best[key] && p[other] > best[other]) ? p : best, null)
+  }
   if (!points.length) return <p className="rx-empty">No readable configuration metrics in this checkout.</p>
   return <div className="hl-configurations">
     <div className="hl-config-controls">
@@ -53,8 +75,8 @@ export default function ConfigurationCloud({ chart }) {
         {TARGETS.map(([key, name]) => <option key={key} value={key}>{name}</option>)}
       </select></label>
     </div>
-    <p className="hl-chart-note">Step 2 · {chart.points.length} configurations · 120 validation records · one seed</p>
-    <p className="hl-chart-note">● passes gates · × fails gates · ★ recorded objective pick · lines: eligible frontiers</p>
+    <p className="hl-chart-note">Tuning steps 2–4 · {chart.points.length} configurations · 120 validation records · one seed</p>
+    <p className="hl-chart-note">● passes every gate · × breaks a gate · ★ chosen configuration · lines: best trade-off among gate-passing settings</p>
     <div role="img" aria-label={`${current}: locality versus ${label}; each point is one tried configuration. Exact selections follow in the table.`}>
       <ResponsiveContainer width="100%" height={390}>
         <ScatterChart margin={{ top: 16, left: 18, bottom: 24, right: 18 }}>
@@ -73,24 +95,24 @@ export default function ConfigurationCloud({ chart }) {
     <div className="hl-config-legend" aria-label="Methods">
       {methods.map((me, i) => <span key={me}><i style={{ background: SERIES[i % SERIES.length] }} />{me}</span>)}
     </div>
-    <p className="hl-chart-note">Each table cell: locality % / {label.toLowerCase()} %. Alternative picks keep every original gate.</p>
+    <p className="hl-chart-note">Each cell: locality % / {label.toLowerCase()} %. Red: that setting breaks a gate (named, with its value); the line under it is the best setting that passes every gate.</p>
     <div className="hl-grid-wrap" aria-live="polite">
       <table className="hl-table">
-        <caption>{current} · counterfactual selections from the tried validation settings</caption>
-        <thead><tr><th scope="col">Method · eligible / tried</th><th scope="col">Recorded objective pick</th>
-          <th scope="col">Highest locality</th><th scope="col">Highest target</th></tr></thead>
-        <tbody>{methods.map((me) => {
-          const all = points.filter((p) => p.method === me)
-          const eligible = all.filter((p) => p.eligible)
-          const recorded = all.find((p) => p.selected)
-          const alternatives = [recorded, pick(eligible, 'locality'), pick(eligible, target)]
-          return <tr key={me}><th scope="row">{me} · {eligible.length} / {all.length}</th>
-            {alternatives.map((p, j) => <td key={j} title={p?.run}>
-              {p ? cell(p) : j === 0 ? 'Pick unavailable' : cell(p)}
-              {p && !p.eligible && <span> (fails gates)</span>}
-            </td>)}
-          </tr>
-        })}</tbody>
+        <caption>{current} · what the settings we tried could reach, against the one we chose</caption>
+        <thead><tr><th scope="col">Method · passing / tried</th><th scope="col">Chosen</th>
+          <th scope="col">Highest {label.toLowerCase()} tried</th><th scope="col">Highest locality tried</th></tr></thead>
+        <tbody>{families.map((fam) => [
+          <tr key={fam} className="hl-config-family"><th scope="rowgroup" colSpan={4}>{fam}</th></tr>,
+          ...methods.filter((me) => points.some((p) => p.method === me && p.family === fam)).map((me) => {
+            const all = points.filter((p) => p.method === me)
+            const eligible = all.filter((p) => p.eligible)
+            return <tr key={me}><th scope="row">{me} · {eligible.length} / {all.length}</th>
+              <Cell p={all.find((p) => p.selected)} target={target} />
+              <Cell p={pick(all, target)} target={target} fallback={pick(eligible, target)} />
+              <Cell p={pick(all, 'locality')} target={target} fallback={pick(eligible, 'locality')} />
+            </tr>
+          }),
+        ])}</tbody>
       </table>
     </div>
   </div>
