@@ -147,7 +147,8 @@ def tab_tuning(D=None, ctx=None):
             "Objective on the same 120 validation records: the step-2 pick per method and model "
             "(step2_analysis.json) and the final configuration (step4_final.json). Step 1 ran on 20 different "
             "records, so it is not compared.",
-            bars_chart(gain_rows, ["Step 2 pick", "Final (step 4)"])))
+            bars_chart(gain_rows, ["Step 2 pick", "Final (step 4)"]),
+            verdict="Little" if avg < 1 else "A little" if avg < 3 else "A fair amount"))
 
     state = _read(DOCS / "step3" / "state.json") or {}
     last = {}
@@ -171,7 +172,8 @@ def tab_tuning(D=None, ctx=None):
             "Step 3 tried 7-8 values of one setting at a time. Swing: best minus worst objective among the values "
             "that passed every gate, averaged over the two models (step3/state.json, last pick per setting).",
             {"type": "table", "columns": ["Method", "Setting", "Swing (points)"],
-             "rows": [[m, s, fmt(v)] for m, s, v in srows]}))
+             "rows": [[m, s, fmt(v)] for m, s, v in srows]},
+            verdict=f"{top[0][0]} {top[0][1]} most"))
 
     noise = RH._seed_noise()
     nrows = []
@@ -188,7 +190,9 @@ def tab_tuning(D=None, ctx=None):
             f"configuration over five seeds; for the rest, it is within what a different seed alone could give.",
             "Gain: final minus step-2 pick (validation). Seed noise: the final configuration's objective range over "
             "five seeds (seed sensitivity study, the same 120 records).",
-            {"type": "table", "columns": ["Run", "Gain", "Seed range", "Beyond noise"], "rows": nrows}))
+            {"type": "table", "columns": ["Run", "Gain", "Seed range", "Beyond noise"], "rows": nrows},
+            verdict="Yes" if beyond == len(nrows) else "Mostly" if beyond >= 0.75 * len(nrows) else
+            "For some pairs" if beyond >= 0.4 * len(nrows) else "Mostly not"))
 
     if not gains:
         cards.append(_missing("gain", "How much did tuning gain after step 2?",
@@ -219,7 +223,8 @@ def tab_tuning(D=None, ctx=None):
             f"between methods of a family is then about the method, not where it edited.",
             "Objective on all 600 test records for the shared and the specific configuration sets (step 5). "
             "Step 5 compares two fixed sets; it does not tune on test.",
-            bars_chart(rows5, ["Specific", "Shared"])))
+            bars_chart(rows5, ["Specific", "Shared"]),
+            verdict="Sharing costs nothing" if avg >= -1 else "Sharing costs a little" if avg >= -3 else "Sharing costs"))
 
         vrows = []
         gaps, fam_gap = [], defaultdict(list)
@@ -247,7 +252,8 @@ def tab_tuning(D=None, ctx=None):
                    " Test has five times the records, all different from validation, so some shift is expected."),
                 "The final (specific) configuration's objective on the 120 validation records (step4_final.json) and "
                 "on the 600 test records (step 5, specific set).",
-                {"type": "table", "columns": ["Run", "Validation", "Test", "Test - validation"], "rows": vrows}))
+                {"type": "table", "columns": ["Run", "Validation", "Test", "Test - validation"], "rows": vrows},
+                verdict="The method order did; scores shifted" if _same_order(vrows) else "Not fully"))
     return cards
 
 

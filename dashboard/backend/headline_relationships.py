@@ -326,12 +326,18 @@ def factor_cards(rows):
         summaries.append(line)
         coverages.append(f"{label}: {res['records']} facts, {res['n']:,} fact × method × model observations, "
                          f"main effects explain {res['explained']:.0f}%")
+    tops = [(label, max(FACTORS, key=lambda k: res["main"][k]["v"])) for _, label, res in results]
+    main_top = max(set(t for _, t in tops), key=[t for _, t in tops].count)
+    second = max((k for k in FACTORS if k != main_top),
+                 key=lambda k: np.mean([res["main"][k]["v"] for _, _, res in results]))
+    others = [f"{names[t].lower()} for {label.lower()}" for label, t in tops if t != main_top]
+    verdict = (f"{names[main_top]} matters most" + (f", {_and(others)}" if others else f", then {names[second].lower()}"))
     a = H.card("factors", "Which factors explain editing success?", "; ".join(summaries) +
                ". Shares are of each outcome's total variation; a large share for the fact means facts differ in "
                "ways their topic, form and operation do not capture.", how + " Coverage: " + "; ".join(coverages) + ".",
-               chart)
+               chart, verdict=verdict)
 
-    heatmaps, inter = [], []
+    heatmaps, inter, biggest = [], [], (0, None)
     for key, label, res in results:
         pairs = res["pairs"]
         cell = lambda a, b: None if a == b else pairs.get((a, b), pairs.get((b, a)))
@@ -349,6 +355,8 @@ def factor_cards(rows):
                     note="Extra share when the pair's interaction is added to all main effects.")
         heatmaps.append(heat)
         sig = sorted([(st["v"], pr) for pr, st in pairs.items() if _sig(st)], reverse=True)
+        if sig and sig[0][0] > biggest[0]:
+            biggest = sig[0]
         if sig:
             listed = ", ".join(f"{names[a].lower()} × {names[b].lower()} {v:.1f}%" for v, (a, b) in sig[:3])
             inter.append(f"{label}: {len(sig)} of {len(pairs)} pairs significant, largest {listed}")
@@ -360,8 +368,16 @@ def factor_cards(rows):
                "Same outcomes and observations as the previous question. A pair's share is the extra part of the "
                "total variation explained when that pair's interaction is added to all five main effects. Greyed "
                "cells are not significant at 5% (Wald test, standard errors clustered by fact); select a cell for "
-               "its 95% interval from 400 resamples of facts.", {"type": "panels", "charts": heatmaps})
+               "its 95% interval from 400 resamples of facts.", {"type": "panels", "charts": heatmaps},
+               verdict="No clear evidence" if biggest[1] is None else
+               (f"Yes, {names[biggest[1][0]].lower()} × {names[biggest[1][1]].lower()} most" if biggest[0] >= 5 else
+                "A little, beyond the main effects"))
     return [a, b, heldout_card(rows, results)]
+
+
+def _link_word(r):
+    """Size of a correlation, |r|, in words."""
+    return "Barely" if r < 0.1 else "Weakly" if r < 0.3 else "Moderately" if r < 0.5 else "Strongly"
 
 
 def _and(words):
@@ -373,7 +389,7 @@ def heldout_card(rows, shares):
     factor still helps predict facts it never saw."""
     import headline_cards as H
     names = dict(zip(FACTORS, FACTOR_NAMES))
-    panels, lines = [], []
+    panels, lines, lost_all, kept = [], [], set(), []
     for key, label, res in shares:
         cv = factor_analysis(rows, key)
         if cv is None:
@@ -387,6 +403,8 @@ def heldout_card(rows, shares):
         panels.append(chart)
         lost = [names[k].lower() for k in FACTORS if res["main"][k]["v"] >= 1 and cv["main"][k] < 0.5 * res["main"][k]["v"]]
         neg = [names[k].lower() for k in FACTORS if cv["main"][k] < 0]
+        lost_all.update(lost)
+        kept.append(cv["base_r2"] / res["explained"] if res["explained"] > 0 else 1)
         line = f"{label}: main effects explain {res['explained']:.0f}% in sample, {cv['base_r2']:.0f}% of new facts"
         if lost:
             line += f"; {_and(lost)} keep{'s' if len(lost) == 1 else ''} less than half of {'its' if len(lost) == 1 else 'their'} share"
@@ -402,8 +420,10 @@ def heldout_card(rows, shares):
            "removes, typically for a factor with many levels and little real effect.")
     if not panels:
         return H.card("heldout", "Would these effects hold on new facts?", "Too few facts to hold any out.", how)
+    verdict = ("Yes" if min(kept) >= 0.8 and not lost_all else
+               f"Mostly, except {_and(sorted(lost_all))}" if min(kept) >= 0.8 else "Only partly")
     return H.card("heldout", "Would these effects hold on new facts?", "; ".join(lines) + ".", how,
-                  {"type": "panels", "charts": panels})
+                  {"type": "panels", "charts": panels}, verdict=verdict)
 
 
 def prior_card(rows):
@@ -411,7 +431,7 @@ def prior_card(rows):
     rows = [r for r in rows if r["operation"] == "replace" and r["qtype"] not in ("unrelated_near", "unrelated_far")]
     states = ("knew", "didnt", "already", "unclear")
     words = ("Knew original", "Did not know original", "Already gave new answer", "Unclear")
-    charts, direct_rates = [], []
+    charts, direct_rates, missing = [], [], []
     for direct in (True, False):
         groups = defaultdict(list)
         for r in rows:
@@ -426,6 +446,7 @@ def prior_card(rows):
             rate = np.mean(vals, axis=0)
             bars.append({"label": H.lab("model", mo), "values": dict(zip(words, map(float, rate))), "n": len(vals)})
             if direct:
+                missing.append(rate[1] + rate[2])
                 direct_rates.append(f"{H.lab('model', mo)}: {rate[1]:.0f}% did not know the original, "
                                     f"{rate[2]:.0f}% already gave the new answer")
         charts.append({"type": "stacked", "title": "Direct fact probe" if direct else "All editing probes",
@@ -439,7 +460,8 @@ def prior_card(rows):
                   "are not treated as independent replications across methods. 'Did not know' describes the saved "
                   "answer to a probe, not proof that the fact is absent from the model. Already-correct answers "
                   "cannot establish learning from the edit. Locality probes are excluded.",
-                  {"type": "panels", "charts": charts})
+                  {"type": "panels", "charts": charts},
+                  verdict=H.cap(H.often(max(missing))) if missing else None)
 
 
 def conditional_card(rows):
@@ -472,6 +494,10 @@ def conditional_card(rows):
     chart = H.bars_chart(groups, ["Surface invariance", "Reasoning", "Portability (known derived)"])
     chart["note"] = ("n counts record × method × model pairs with both probes observed; portability may use fewer. "
                      "Groups with fewer than ten distinct facts show a score without an interval.")
+    clear = [x for x in (difference, pdiff) if x and x[3] and x[0] > 0]
+    verdict = (None if not (difference or pdiff) else "Yes, retraction helps" if len(clear) == 2 else
+               "Retraction helps only on originally known facts" if clear and pdiff in clear else
+               "Retraction helps partly" if clear else "No clear evidence that retraction helps")
     return H.card("rewrite_links", "Does successful rewriting transfer, and does retracting the old answer help?",
                   text + f"The comparison uses {len(use):,} revision record × method × model pairs. "
                   "The four groups distinguish learning the new answer from rejecting the old one.",
@@ -481,7 +507,8 @@ def conditional_card(rows):
                   "cross-lingual: invariance without answer retraction, since the groups split on it) and reasoning "
                   "are per-record equal means of available parts; portability is the per-record mean on originally-known determinate derived "
                   "questions, present for a subset. Whiskers resample whole records, keeping methods and models "
-                  "together. Association is not causation; differences can reflect method or record difficulty.", chart)
+                  "together. Association is not causation; differences can reflect method or record difficulty.", chart,
+                  verdict=verdict)
 
 
 def correlation(rows, a, b, adjusted=False):
@@ -552,6 +579,8 @@ def relationship_card(rows):
             s = corr(a, b, adjusted)
             if adjusted and s:
                 comparisons.append(f"{NAME[a]} ↔ {NAME[b]}: r={s['r']:.2f}")
+    strongest = max((abs(corr(a, b, True)["r"]) for a, b in (("direct", "surface"), ("direct", "reasoning"),
+                                                             ("surface", "reasoning")) if corr(a, b, True)), default=None)
     contrast = correlation_contrast(rows, "direct", "surface", "reasoning")
     contrast_text = (f" On the same {contrast[3]:,} paired observations, direct–surface invariance minus direct–reasoning "
                      f"is {contrast[0]:+.2f} in adjusted r (95% interval {contrast[1]:+.2f} to {contrast[2]:+.2f})."
@@ -568,12 +597,13 @@ def relationship_card(rows):
                   "intervals are descriptive, not multiple-comparison tests. Surface invariance is invariance "
                   "without answer retraction, which has its own row. Reasoning includes propositional "
                   "questions; portability covers only originally-known determinate derived questions, so these "
-                  "two overlap. Correlation does not show causal transfer.", {"type": "panels", "charts": panels})
+                  "two overlap. Correlation does not show causal transfer.", {"type": "panels", "charts": panels},
+                  verdict=None if strongest is None else _link_word(strongest) + " linked")
 
 
 def tradeoff_card(rows):
     import headline_cards as H
-    panels, parts = [], []
+    panels, parts, adjusted = [], [], []
     for key in ("surface", "reasoning", "portability"):
         points = []
         grouped = defaultdict(list)
@@ -589,6 +619,7 @@ def tradeoff_card(rows):
         raw, adj = correlation(rows, "locality", key), correlation(rows, "locality", key, True)
         if raw and adj:
             parts.append(f"locality ↔ {NAME[key]}: r={raw['r']:.2f}, adjusted r={adj['r']:.2f}")
+            adjusted.append(adj["r"])
     return H.card("locality_divide", "Is there a broad divide between locality and generalization?",
                   "; ".join(parts) + ". The plots compare locality separately with surface invariance, reasoning "
                   "and portability. A separation across methods need not imply the same trade-off within a method "
@@ -597,7 +628,9 @@ def tradeoff_card(rows):
                   "be smaller. Correlations use the underlying record × method × model pairs, not just the ten "
                   "points. Adjustment removes additive method, model, form and topic differences. Locality is "
                   "shown directly, without combining it with fluency. These selected configurations cannot show "
-                  "an unavoidable trade-off across every possible configuration.", {"type": "panels", "charts": panels})
+                  "an unavoidable trade-off across every possible configuration.", {"type": "panels", "charts": panels},
+                  verdict=None if not adjusted else "No" if min(adjusted) > -0.1 else
+                  "A weak one" if min(adjusted) > -0.3 else "Yes")
 
 
 def overview_cards(D, ctx, original):
@@ -670,4 +703,5 @@ def tuning_card():
                   "is originally-known derived questions. Search spaces differ between methods. The profile "
                   "decomposition centers each run over rewrite, portability and locality and weights methods equally; "
                   "it is not a causal variance attribution. No test records were used to choose alternatives.",
-                  {"type": "configurations", "points": points, "gates": report.get("gates", {})})
+                  {"type": "configurations", "points": points, "gates": report.get("gates", {})},
+                  verdict=("Mostly stable" if max(shares) < 50 else "Largely shaped by tuning") if shares else None)

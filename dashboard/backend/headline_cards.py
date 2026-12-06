@@ -407,8 +407,42 @@ def grid_chart(row_label, col_label, rows, cols, values, best="col", unit="%", s
     return out
 
 
-def card(cid, question, answer, how, chart=None):
-    return {"id": cid, "question": question, "answer": answer, "how": how, "chart": chart}
+def card(cid, question, answer, how, chart=None, verdict=None):
+    """verdict: the answer in a few words (yes, mostly, no clear evidence, a
+    name), shown before the numbers for readers without the context."""
+    return {"id": cid, "question": question, "verdict": verdict, "answer": answer, "how": how, "chart": chart}
+
+
+# A level's band as a short answer to "does it work?".
+WORKS = {"solved": "Yes", "mostly works": "Mostly", "partly works": "Partly", "mostly fails": "Mostly not",
+         "n/a": None}
+
+
+def often(v):
+    """A share of answers in percent as a frequency word."""
+    return "rarely" if v < 5 else "sometimes" if v < 20 else "often" if v < 40 else "very often"
+
+
+def order_verdict(kind, key, top, bottom, depends=False):
+    """Short answer to "is the order the same?" (or, with depends, "does it depend?")."""
+    if kind == "same":
+        return "No" if depends else "Yes"
+    if kind == "varies":
+        return "Yes" if depends else "No"
+    if kind == "same_ends":
+        return "Mostly not: same first and last" if depends else "Mostly: same first and last"
+    if kind == "same_top":
+        return f"Partly: {lab(key, top)} always first"
+    return f"Partly: {lab(key, bottom)} always last"
+
+
+def questions_verdict(bests, worsts):
+    """bests, worsts: the best and worst part in each group."""
+    b, w = set(bests), set(worsts)
+    text = f"{cap(mlow(next(iter(b))))} easiest everywhere" if len(b) == 1 else "Easiest varies"
+    if len(w) == 1:
+        return text + f", {mlow(next(iter(w)))} hardest"
+    return text + "; hardest varies"
 
 
 LEVELS_HOW = ("Levels: rewrite = the direct question; invariance = paraphrase, contextual, cross-lingual and "
@@ -476,7 +510,18 @@ def _factor_word(key):
 
 
 def consistency_text(D, key, across, metric="overall", only=None):
-    """Is the order of `key`'s levels the same within every level of `across`?"""
+    return consistency(D, key, across, metric, only)[0]
+
+
+def consistency_verdict(D, key, across, metric="overall", only=None, depends=False):
+    _, kind, top, bottom = consistency(D, key, across, metric, only)
+    return order_verdict(kind, key, top, bottom, depends) if kind else None
+
+
+def consistency(D, key, across, metric="overall", only=None):
+    """Is the order of `key`'s levels the same within every level of `across`?
+    Returns (text, kind, top, bottom); kind is same, same_ends, same_top,
+    same_bottom or varies."""
     tops, bottoms, orders = {}, {}, {}
     for a in D.levels(across, "pool"):
         pairs = compare(D, key, metric, only, **{across: a})
@@ -485,11 +530,14 @@ def consistency_text(D, key, across, metric="overall", only=None):
         ranked = [v for v, _ in sorted(pairs, key=lambda t: -t[1].v)]
         orders[a], tops[a], bottoms[a] = ranked, ranked[0], ranked[-1]
     if not orders:
-        return ""
+        return "", None, None, None
     word = _factor_word(across)
-    if len({tuple(o) for o in orders.values()}) == 1:
-        return f"The order is the same for every {word}."
     top, bottom = Counter(tops.values()), Counter(bottoms.values())
+    t1, b1 = next(iter(top)), next(iter(bottom))
+    if len({tuple(o) for o in orders.values()}) == 1:
+        return f"The order is the same for every {word}.", "same", t1, b1
+    kind = ("same_ends" if len(top) == 1 and len(bottom) == 1 else "same_top" if len(top) == 1 else
+            "same_bottom" if len(bottom) == 1 else "varies")
     if len(top) == 1:
         text = f"{lab(key, next(iter(top)))} is highest for every {word}"
     else:
@@ -499,7 +547,19 @@ def consistency_text(D, key, across, metric="overall", only=None):
     else:
         text += (". Lowest per " + word + ": " + "; ".join(f"{lab(across, a)} {lab(key, t)}"
                                                            for a, t in bottoms.items()) + ".")
-    return text
+    return text, kind, t1, b1
+
+
+def failure_verdict(chart):
+    if not chart["rows"]:
+        return None
+    orig = chart["keys"][0]
+    tops = [max(r["values"], key=r["values"].get) for r in chart["rows"]]
+    if all(t == orig for t in tops):
+        return "Mostly by keeping the old answer"
+    if not any(t == orig for t in tops):
+        return "Mostly not by keeping the old answer"
+    return "It depends on the " + chart.get("who", "group")
 
 
 def grid_of(D, rkey, ckey, metric="overall", best="col", only=None, **eq):
@@ -580,9 +640,11 @@ def tab_overview(D, ctx):
         text += (f"The direct question (rewrite) succeeds {fmt(direct.v)}% of the time. Ruling out the old answer, "
                  f"which counts under invariance, succeeds {fmt(retr.v)}% of the time: the new answer is learned "
                  f"far more often than the old one is given up.")
+    hi_l, lo_l = max(levels, key=lambda k: averages[k].v), min(levels, key=lambda k: averages[k].v)
     cards = [card("levels", "How well does editing work across rewrite, invariance, reasoning and preservation?",
                   text, REVISION + " " + LEVELS_HOW + " " + CI_HOW,
-                  bars_chart([(LABEL[k], [averages[k]]) for k in levels], ["All revision runs"]))]
+                  bars_chart([(LABEL[k], [averages[k]]) for k in levels], ["All revision runs"]),
+                  verdict=f"{cap(mlow(hi_l))} {band(averages[hi_l].v)}; {mlow(lo_l)} {band(averages[lo_l].v)}")]
     DA = ctx["all_ops"]
     ops = DA.levels("operation")
     if len(ops) > 1:
@@ -595,7 +657,7 @@ def tab_overview(D, ctx):
             "All operations, current answer filter. " + LEVELS_HOW + missing_text(DA, "operation", common)
             + " Scores use the parts common across operations; where a level has no shared part, its available "
               "parts are used and the underlying tasks still differ. The Edit operations tab gives the detail.",
-            metric_grid(DA, "operation", levels, only=common)))
+            metric_grid(DA, "operation", levels, only=common), verdict="They differ, partly by design"))
     return headline_relationships.overview_cards(D, ctx, cards)
 
 
@@ -630,26 +692,30 @@ def tab_methods(D, ctx):
         "gap is within the seed noise (half the summed objective ranges over five seeds, seed sensitivity "
         "study). " + LEVELS_HOW + " " + CI_HOW,
         bars_chart([(lab("method", m), [D.stat(k, method=m) for k in levels]) for m in order],
-                   [LABEL[k] for k in levels])))
+                   [LABEL[k] for k in levels]),
+        verdict="No clear winner" if ties else
+        f"{lab('method', top)}, {fmt(st[top].v - st[rest[0]].v, 0)} points ahead" if rest else lab("method", top)))
     # 2. Order on both models.
     per = {mo: sorted(methods, key=lambda m: -(val(D.stat("overall", method=m, model=mo)) or 0)) for mo in models}
     same = len({tuple(v) for v in per.values()}) == 1
-    swaps = []
+    swaps, clear_swap = [], False
     if not same and len(models) >= 2:
         a, b = models[0], models[1]
         for x, y in itertools.combinations(methods, 2):
             if (per[a].index(x) < per[a].index(y)) != (per[b].index(x) < per[b].index(y)):
                 dd = [diff(D.stat("overall", method=x, model=mo), D.stat("overall", method=y, model=mo))
                       for mo in models]
-                swaps.append(f"{lab('method', x)} and {lab('method', y)}" +
-                             ("" if any(d and d[3] for d in dd) else " (within chance)"))
+                clear = any(d and d[3] for d in dd)
+                clear_swap |= clear
+                swaps.append(f"{lab('method', x)} and {lab('method', y)}" + ("" if clear else " (within chance)"))
     cards.append(card(
         "by_model", "Does the order of methods hold on both models?",
-        "Yes: the same order on both models." if same else
-        "Mostly. " + "; ".join(f"{lab('model', mo)}: {' > '.join(lab('method', m) for m in per[mo])}" for mo in models)
+        "The same order on both models." if same else
+        "; ".join(f"{lab('model', mo)}: {' > '.join(lab('method', m) for m in per[mo])}" for mo in models)
         + ". Swapped pairs: " + join(swaps) + ".",
         REVISION + " The mean of the four levels per method and model.",
-        grid_of(D, "method", "model", "overall", best="col")))
+        grid_of(D, "method", "model", "overall", best="col"),
+        verdict="Yes" if same else "Mostly" if clear_swap else "Yes, up to chance"))
     # 3. Profiles over the second-level parts.
     leaves = D.leaves()
     vals = [[val(D.stat(p, method=m)) for p in leaves] for m in methods]
@@ -660,12 +726,16 @@ def tab_methods(D, ctx):
         hi, lo = max(rel), min(rel)
         lines.append(f"{lab('method', m)} stands out at {mlow(hi[1])} ({'+' if hi[0] >= 0 else ''}{fmt(hi[0], 0)} "
                      f"vs the average method) and falls furthest behind at {mlow(lo[1])} ({fmt(lo[0], 0)})")
+    spread = {leaves[j]: max(v[j] for v in vals if v[j] is not None) - min(v[j] for v in vals if v[j] is not None)
+              for j in range(len(leaves)) if sum(v[j] is not None for v in vals) > 1}
+    widest = max(spread, key=spread.get) if spread else None
     cards.append(card(
         "profiles", "What is each method good and bad at, compared with the others?", "; ".join(lines) + ".",
         REVISION + " Each second-level part per method over both models. Strengths and weaknesses are relative: "
         "the method's score minus the average method's on that part.",
         grid_chart("Method", "Part", [lab("method", m) for m in methods], [LABEL[p] for p in leaves], vals,
-                   best="col", col_groups=leaf_groups(leaves))))
+                   best="col", col_groups=leaf_groups(leaves)),
+        verdict=f"They differ most on {mlow(widest)}" if widest else None))
     # 4. Families.
     fam = {"Finetuning (FT-M, LoRA, LoCo)": ["ft", "lora", "loco"], "Locate-and-edit (AlphaEdit, LTI)": ["alphaedit", "lti"]}
     names = list(fam)
@@ -686,10 +756,13 @@ def tab_methods(D, ctx):
     even = [k for g, k, c in gaps if not c]
     if even:
         text += "About the same on " + join(mlow(k) for k in even) + "."
+    widest = max(gaps, key=lambda g: abs(g[0])) if gaps else None
     cards.append(card(
         "families", "Finetuning vs locate-and-edit: where is the gap?", text.strip(),
         REVISION + " Each level over all runs of a family (both models). " + CI_HOW,
-        bars_chart(fam_rows, names)))
+        bars_chart(fam_rows, names),
+        verdict=None if not widest else "No clear gap" if not (ahead or behind) else
+        f"Biggest on {mlow(widest[1])}, {'finetuning' if widest[0] > 0 else 'locate-and-edit'} ahead"))
     # 5. What changes the ranking.
     rows_c, changers = [], []
     for key in ("model", "kind", "topic"):
@@ -718,12 +791,14 @@ def tab_methods(D, ctx):
         ("The leading method changes across " + join(changers) + ".") if changers else "The same method leads everywhere.",
         REVISION + " Within each level of a factor, the method with the best average of the four levels; for the "
         "last row, the method with the best score on each second-level part.",
-        {"type": "table", "columns": ["Factor", "Levels", "Different leaders", "Leads"], "rows": rows_c}))
+        {"type": "table", "columns": ["Factor", "Levels", "Different leaders", "Leads"], "rows": rows_c},
+        verdict=cap(join(changers)) if changers else "None"))
     # 6. Failures.
     fc = failure_chart(D, "method")
     cards.append(card("failures", "When a method fails a revision, how does it fail?", failure_text(fc, "method"),
                       REVISION + " Failed answers on every rewrite, invariance and reasoning question, by what the "
-                      "judge saw: the original answer (the edit did not take), another answer, or none.", fc))
+                      "judge saw: the original answer (the edit did not take), another answer, or none.", fc,
+                      verdict=failure_verdict({**fc, "who": "method"})))
     # 7. Cost.
     cost = ctx["cost"]
     crow = []
@@ -744,7 +819,8 @@ def tab_methods(D, ctx):
             "Edit time per edit (the run's editing seconds over its edits, evaluation excluded) and peak GPU "
             "memory, averaged over the two models, from the run summaries (every edit operation).",
             {"type": "table", "columns": ["Method", "Seconds per edit", "Peak GPU memory (GB)"],
-             "rows": [[l, fmt(s), fmt(g)] for l, s, g in crow]}))
+             "rows": [[l, fmt(s), fmt(g)] for l, s, g in crow]},
+            verdict=f"{fast[0]} cheapest, {slow[0]} {fmt(slow[1] / fast[1], 0)}× slower"))
     import headline_relationships
     cards.insert(4, headline_relationships.tuning_card())
     return cards
@@ -778,28 +854,28 @@ def tab_models(D, ctx):
         wins = [m for m, dd in per if dd and dd[0] > 0]
         lv = [(k, diff(D.stat(k, model=a), D.stat(k, model=b))) for k in levels]
         lv_text = join(f"{mlow(k)} {'+' if dd[0] >= 0 else ''}{fmt(dd[0], 0)}" for k, dd in lv if dd)
-        lead = (f"{lab('model', a)} does: average of the levels {fmt(st[a].v)} vs {fmt(st[b].v)}, {fmt(d[0])} "
-                f"points ahead." if d[3] else
-                f"Neither, clearly: average of the levels {fmt(st[a].v)} ({lab('model', a)}) vs {fmt(st[b].v)} "
-                f"({lab('model', b)}), within chance.")
+        lead = (f"Average of the levels {fmt(st[a].v)} ({lab('model', a)}) vs {fmt(st[b].v)} ({lab('model', b)}), "
+                + (f"{fmt(d[0])} points apart." if d[3] else "within chance."))
         cards.append(card(
             "better", "Which model handles revision better, and by how much?",
             f"{lead} By level ({lab('model', a)} minus {lab('model', b)}): {lv_text}. "
             + _wins_text(methods, wins, a, b),
             REVISION + " Each level per model over all methods. " + CI_HOW,
             bars_chart([(LABEL[k], [D.stat(k, model=mo) for mo in models]) for k in levels],
-                       [lab("model", mo) for mo in models])))
+                       [lab("model", mo) for mo in models]),
+            verdict=f"{lab('model', a)}, by {fmt(d[0], 0)} points" if d[3] else "Neither clearly"))
         # Model x method.
         cards.append(card(
             "model_method", "Does a method's advantage depend on the model?",
             consistency_text(D, "method", "model") + " " + _wins_text(methods, wins, a, b),
             REVISION + " The mean of the four levels per method and model; the best method per model is marked.",
-            grid_of(D, "method", "model", "overall", best="col")))
+            grid_of(D, "method", "model", "overall", best="col"),
+            verdict=consistency_verdict(D, "method", "model", depends=True)))
     # What each model knew (one run per model: every run's step 0 is the same model).
     base = [r for r in ctx["all_rows"] if r["operation"] == "replace"]
     first = next((m for m in RH.METHOD_ORDER if any(r["method"] == m for r in base)), None)
     words = {"knew": "Knew the fact", "didnt": "Didn't know it", "already": "Already gave the edit's answer"}
-    rows_k, text = [], []
+    rows_k, text, knew = [], [], []
     for mo in models:
         rs = [r for r in base if r["model"] == mo and r["method"] == first and r["prior"] in words]
         c = Counter(r["prior"] for r in rs)
@@ -807,15 +883,18 @@ def tab_models(D, ctx):
         rows_k.append({"label": lab("model", mo), "values": {words[k]: round(100 * c[k] / n, 1) for k in words}, "n": n})
         text.append(f"{lab('model', mo)} knew {pct(100 * c['knew'] / n)} and already gave the edit's answer to "
                     f"{pct(100 * c['already'] / n)}")
+        knew.append(100 * c["knew"] / n)
     cards.append(card(
         "knew", "What did each model know before the revision?",
         "; ".join(text) + " of the questions about the revised facts. The rest it answered some other way.",
         REVISION + " Every question but locality, answered by the unedited model (step 0 of its run; the same for "
         "every method). Not affected by the Before-the-edit filter.",
-        {"type": "stacked", "unit": "% of questions", "keys": list(words.values()), "rows": rows_k}))
+        {"type": "stacked", "unit": "% of questions", "keys": list(words.values()), "rows": rows_k},
+        verdict=None if not knew else "Most of it" if min(knew) >= 75 else "More than half" if min(knew) >= 50
+        else "Less than half"))
     # Does knowing help?
     full = ctx["full"]
-    rows_p, lines = [], []
+    rows_p, lines, clear = [], [], []
     for mo in models:
         k = full.stat("editing", model=mo, prior="knew")
         n = full.stat("editing", model=mo, prior="didnt")
@@ -824,17 +903,20 @@ def tab_models(D, ctx):
         if dd:
             lines.append(f"{lab('model', mo)} {fmt(k.v, 0)} vs {fmt(n.v, 0)} ({'+' if dd[0] >= 0 else ''}{fmt(dd[0])}"
                          f"{'' if dd[3] else ', within chance'})")
+            clear.append(dd[0] if dd[3] else None)
     if lines:
         cards.append(card(
             "knowing_helps", "Is a fact easier to revise when the model knew the original?",
             "Editing score (rewrite, invariance, reasoning) when the model knew the original fact vs when it "
             "didn't: " + "; ".join(lines) + ".",
             REVISION + " All answers (this card ignores the filter, since it splits by the same thing). " + CI_HOW,
-            bars_chart(rows_p, ["Knew the fact", "Didn't know it"])))
+            bars_chart(rows_p, ["Knew the fact", "Didn't know it"]),
+            verdict="Yes" if all(c is not None and c > 0 for c in clear) else
+            "No clear evidence" if all(c is None for c in clear) else "Sometimes"))
     fc = failure_chart(D, "model")
     cards.append(card("failures", "When a model fails, how does it fail?", failure_text(fc, "model"),
                       REVISION + " Failed answers on every rewrite, invariance and reasoning question, over all "
-                      "methods.", fc))
+                      "methods.", fc, verdict=failure_verdict({**fc, "who": "model"})))
     return cards
 
 
@@ -859,28 +941,33 @@ def tab_operations(DA, ctx):
         "Each level per edit operation over all runs; the best operation per level is marked. Revision is the "
         "main experiment; expansion adds a fact the model never held, contraction removes one (a pass is abstaining "
         "or denying)." + missing_text(DA, "operation", only) + " " + LEVELS_HOW,
-        metric_grid(DA, "operation", levels + ["overall"], only=only)))
+        metric_grid(DA, "operation", levels + ["overall"], only=only),
+        verdict=_ends_verdict(DA, "operation", only, OP_WORD)))
     # Best and worst question per operation.
     leaves = [p for p in LEAVES if any(DA.stat(p, operation=o) is not None for o in ops)]
-    lines = []
+    lines, bests, worsts = [], [], []
     for o in ops:
         (bp, bs), (wp, ws) = best_worst(DA, [p for p in leaves if p not in FLUENCY_LEAVES], operation=o)
         lines.append(f"{cap(OP_WORD[o])}: best {mlow(bp)} ({fmt(bs.v, 0)}), worst {mlow(wp)} ({fmt(ws.v, 0)})")
+        bests.append(bp)
+        worsts.append(wp)
     cards.append(card(
         "questions", "Which questions are easiest and hardest in each operation?", "; ".join(lines) + ".",
         "Each second-level part per edit operation over all runs (a dash: the operation has no such question, "
         "such as answer retraction on expansion). Best and worst are over the question-based parts. "
         + LEVELS_HOW,
-        metric_grid(DA, "operation", leaves, groups=True)))
+        metric_grid(DA, "operation", leaves, groups=True), verdict=questions_verdict(bests, worsts)))
     cards.append(card(
         "by_method", "Is the order of operations the same for every method?",
         consistency_text(DA, "operation", "method", only=only),
         "The mean of the four levels per operation and method." + missing_text(DA, "operation", only),
-        grid_of(DA, "operation", "method", best="col", only=only)))
+        grid_of(DA, "operation", "method", best="col", only=only),
+        verdict=consistency_verdict(DA, "operation", "method", only=only)))
     cards.append(card(
         "by_model", "Is it the same for both models?", consistency_text(DA, "operation", "model", only=only),
         "The mean of the four levels per operation and model." + missing_text(DA, "operation", only),
-        grid_of(DA, "operation", "model", best="col", only=only)))
+        grid_of(DA, "operation", "model", best="col", only=only),
+        verdict=consistency_verdict(DA, "operation", "model", only=only)))
     # Expansion answers the model already gave.
     allr = [r for r in ctx["all_rows"] if r["operation"] == "insert" and r["prior"] in ("knew", "didnt", "already")]
     if allr:
@@ -907,7 +994,8 @@ def tab_operations(DA, ctx):
             "Expansion (insert) records: the share of each question type the unedited model (step 0) already "
             "answered with the edit's answer. Not affected by the filter.",
             grid_chart("Model", "Question type", [lab("model", mo) for mo in models], [lab("qtype", q) for q in qts],
-                       grid, best=None)))
+                       grid, best=None),
+            verdict=cap(often(max(v for v in overall if v is not None))) if any(v is not None for v in overall) else None))
     # Contraction.
     if "delete" in ops:
         fc = failure_chart(DA, "method", operation="delete")
@@ -920,7 +1008,10 @@ def tab_operations(DA, ctx):
             f"({pct(best[1].v)} of contraction questions pass). " + failure_text(fc, "method") +
             " A failure that is not the original answer means the model invented a replacement.",
             "Contraction (delete) records only: pass = abstains or only denies the fact; failures split by what the "
-            "model said. " + POOL_HOW, fc))
+            "model said. " + POOL_HOW, fc,
+            verdict="Depends on the method" if best[1].v - min(s.v for _, s in abst) >= 30 else
+            {"Yes": "They abstain", "Mostly": "Mostly abstain", "Partly": "Partly abstain",
+             "Mostly not": "Mostly another answer"}[WORKS[band(statistics.mean(s.v for _, s in abst))]]))
     keep = []
     methods = DA.levels("method")
     for m in methods:
@@ -940,7 +1031,8 @@ def tab_operations(DA, ctx):
             "Share of answers (every rewrite, invariance and reasoning question) that still give the original answer "
             "after the edit. Expansion has no original answer.",
             grid_chart("Method", "Operation", [lab("method", m) for m in methods],
-                       ["Revision (replace)", "Contraction (delete)"], keep, best=None)))
+                       ["Revision (replace)", "Contraction (delete)"], keep, best=None),
+            verdict=f"{cap(often(rev))} after revision, {often(dele)} after contraction"))
     return cards
 
 
@@ -957,7 +1049,8 @@ def tab_topics(D, ctx):
                                       " No topic is clearly off the overall average: topic works as a control."),
         REVISION + " The mean of the four levels per topic over all runs; whiskers are 95% bootstrap intervals. "
         + CI_HOW,
-        bars_chart([(lab("topic", t), [s]) for t, s in sorted(pairs, key=lambda t: -t[1].v)], ["Average of levels"])))
+        bars_chart([(lab("topic", t), [s]) for t, s in sorted(pairs, key=lambda t: -t[1].v)], ["Average of levels"]),
+        verdict="Somewhat, beyond chance" if off or spread_is_real([s for _, s in pairs]) else "Little, within chance"))
     methods = D.levels("method")
     ranks = {}
     for m in methods:
@@ -979,7 +1072,8 @@ def tab_topics(D, ctx):
             f"easiest: {easiest}.",
             REVISION + " The mean of the four levels per topic and method; the best method per topic is marked. "
             "Agreement: Spearman correlation of the topic order between each pair of methods.",
-            grid_of(D, "topic", "method", "overall", best="row")))
+            grid_of(D, "topic", "method", "overall", best="row"),
+            verdict="Broadly the same" if rho >= 0.6 else "Partly" if rho >= 0.3 else "No, it varies by method"))
     # Confounding: expected rate from knowledge form x question type x method cells.
     msk = D.metric_mask("pool") & D.scored
     if msk.any():
@@ -1008,7 +1102,8 @@ def tab_topics(D, ctx):
             "Adjusted: the topic's rate minus what its answers would pass at the average rate of their knowledge "
             "form × question type × method cell, plus the overall rate.",
             bars_chart([(lab("topic", t), [_D(raw[t], raw[t], raw[t]), _D(adj[t], adj[t], adj[t])])
-                        for t in sorted(raw, key=lambda t: -adj[t])], ["Raw", "Adjusted for mix"])))
+                        for t in sorted(raw, key=lambda t: -adj[t])], ["Raw", "Adjusted for mix"]),
+            verdict="Mostly the mix" if as_ < rs * 0.6 else "The topic, not the mix" if as_ > rs * 0.9 else "Both"))
     return cards
 
 
@@ -1039,32 +1134,41 @@ def tab_forms(D, ctx):
         REVISION + " Each level per knowledge form over all runs; the best form per level is marked."
         + missing_text(D, "kind", only) + " Reasoning leaves out propositional questions, which rule edits do not "
         "have. " + LEVELS_HOW + " " + CI_HOW,
-        metric_grid(D, "kind", levels + ["overall"], only=only)))
-    fair = _fair_reasoning_card(D, kinds)
+        metric_grid(D, "kind", levels + ["overall"], only=only),
+        verdict=_ends_verdict(D, "kind", only, hardest_only=True)))
+    fair, biased = _fair_reasoning_card(D, kinds)
     if fair:
         cards.append(fair)
     leaves = [p for p in D.leaves()]
-    lines = []
+    lines, bests, worsts = [], [], []
     for f in kinds:
         (bp, bs), (wp, ws) = best_worst(D, [p for p in leaves if p not in FLUENCY_LEAVES], kind=f)
         lines.append(f"{lab('kind', f)}: best {mlow(bp)} ({fmt(bs.v, 0)}), worst {mlow(wp)} ({fmt(ws.v, 0)})")
+        bests.append(bp)
+        worsts.append(wp)
     cards.append(card(
         "questions", "Which questions are easiest and hardest for each knowledge form?", "; ".join(lines) + ".",
         REVISION + " Each second-level part per knowledge form over all runs. Best and worst are over the "
         "question-based parts.",
-        metric_grid(D, "kind", leaves, groups=True)))
+        metric_grid(D, "kind", leaves, groups=True), verdict=questions_verdict(bests, worsts)))
     rw = {f: D.stat("direct", kind=f) for f in kinds}
     rs = {f: D.stat("reasoning", kind=f) for f in kinds}
     rules = [f for f in ("tbox", "rbox") if f in kinds and rw[f] and rs[f]]
     facts = [f for f in ("concept", "role") if f in kinds and rw[f] and rs[f]]
     if rules and facts:
         gap = lambda fs: statistics.mean(rw[f].v - rs[f].v for f in fs)
+        inflated = [f for f in rules if f in biased]
+        reach = WORKS[band(statistics.mean(rs[f].v for f in rules))]
         cards.append(card(
             "rules_reach", "Do rule edits reach the individuals they cover?",
-            f"A rule edit (TBox or RBox) loses {fmt(gap(rules))} points between its direct question and reasoning "
-            f"with it; a fact edit (concept or role) loses {fmt(gap(facts))}.",
+            f"Rule edits pass {pct(statistics.mean(rs[f].v for f in rules))} of their reasoning questions. A rule "
+            f"edit (TBox or RBox) loses {fmt(gap(rules))} points between its direct question and reasoning with it; "
+            f"a fact edit (concept or role) loses {fmt(gap(facts))}."
+            + (f" Caveat: {join(lab('kind', f) for f in inflated)} reasoning is inflated by yes/no questions that all "
+               f"expect yes (previous question), so rules reach less than these numbers say." if inflated else ""),
             REVISION + " Direct question vs the reasoning level per knowledge form, all runs.",
-            bars_chart([(lab("kind", f), [rw[f], rs[f]]) for f in kinds], ["Direct", "Reasoning"])))
+            bars_chart([(lab("kind", f), [rw[f], rs[f]]) for f in kinds], ["Direct", "Reasoning"]),
+            verdict=reach + (", with a caveat" if inflated and reach else "")))
     res = RH._interaction(RH._pool(ctx["rows_rev"]), "method", "kind")
     gtext = ""
     if res:
@@ -1077,7 +1181,8 @@ def tab_forms(D, ctx):
         consistency_text(D, "kind", "method", only=only) + gtext,
         REVISION + " The mean of the four levels per knowledge form and method; the surprise comes from a weighted "
         "two-way fit of pooled pass rates." + missing_text(D, "kind", only),
-        grid_of(D, "kind", "method", "overall", best="col", only=only)))
+        grid_of(D, "kind", "method", "overall", best="col", only=only),
+        verdict=consistency_verdict(D, "kind", "method", only=only, depends=True)))
     r_only = D.shared("revision")
     pairs = compare(D, "revision", "overall", r_only)
     if len(pairs) == 2:
@@ -1090,7 +1195,8 @@ def tab_forms(D, ctx):
             REVISION + " The mean of the four levels per revision type. Belief set revision asks the model to give "
             "up a premise of a derived fact (premise revision questions)." + missing_text(D, "revision", r_only)
             + " " + CI_HOW,
-            metric_grid(D, "revision", levels + ["overall"], only=r_only)))
+            metric_grid(D, "revision", levels + ["overall"], only=r_only),
+            verdict="Yes" if d[3] else "No clear difference"))
     DA = ctx["all_ops"]
     if len(DA.levels("operation")) > 1:
         o_only = DA.shared("operation") & DA.shared("kind")
@@ -1099,7 +1205,8 @@ def tab_forms(D, ctx):
             consistency_text(DA, "kind", "operation", only=o_only),
             "The mean of the four levels per knowledge form and edit operation, all runs, on the parts every "
             "operation and form has.",
-            grid_of(DA, "kind", "operation", "overall", best="col", only=o_only)))
+            grid_of(DA, "kind", "operation", "overall", best="col", only=o_only),
+            verdict=consistency_verdict(DA, "kind", "operation", only=o_only)))
     return cards
 
 
@@ -1136,7 +1243,7 @@ def _fair_reasoning_card(D, kinds):
         text += (f"{join(lab('kind', f) for f in prop_less)} also {'has' if len(prop_less) == 1 else 'have'} no "
                  f"propositional questions, the hardest reasoning part for facts. ")
     if not text:
-        return None
+        return None, []
     text += ("Until the dataset balances these questions, compare forms on the same kind of question, not on the "
              "reasoning level.")
     return card(
@@ -1149,7 +1256,8 @@ def _fair_reasoning_card(D, kinds):
         "is passing by saying yes. Recorded in datasets/SidsDataset/ISSUES.md.",
         {"type": "table", "columns": ["Knowledge form", "Reasoning: yes/no", "Reasoning yes/no: expecting yes",
                                       "Any yes/no edit question: pass when it expects yes", "... when it expects no",
-                                      "Derived reasoning", "Answer retraction"], "rows": rows})
+                                      "Derived reasoning", "Answer retraction"], "rows": rows},
+        verdict="Not yet"), [f for f, *_ in biased]
 
 
 # ------------------------------------------------------------------ Question types (revision)
@@ -1174,7 +1282,8 @@ def tab_questions(D, ctx):
         REVISION + " Each second-level part per method over both models; the best method per part is marked. "
         "Answer diversity and grammar are fluency measures, not questions. " + LEVELS_HOW,
         grid_chart("Method", "Part", [lab("method", m) for m in methods], [LABEL[p] for p in leaves], vals,
-                   best="col", col_groups=leaf_groups(leaves))))
+                   best="col", col_groups=leaf_groups(leaves)),
+        verdict=f"{cap(mlow(order[0]))} best, {mlow(order[-1])} worst"))
     rows, worst = [], None
     for m in methods:
         a, b = D.stat("direct", method=m), D.stat("contextual", method=m)
@@ -1190,7 +1299,8 @@ def tab_questions(D, ctx):
             f"{lab('method', worst[0])} is most fragile ({fmt(worst[1])} points).",
             REVISION + " Direct minus contextual (the same question behind a sentence mentioning the original answer "
             "or a neutral topic), per method, with 95% intervals.",
-            bars_chart(rows, ["Drop (points)"], unit=" pts", domain=(0, 60))))
+            bars_chart(rows, ["Drop (points)"], unit=" pts", domain=(0, 60)),
+            verdict=_size_verdict(statistics.mean(r[1][0].v for r in rows))))
     langs = sorted(set(D.col("language")[D.metric_mask("cross_lingual")]) - {NA})
     if langs:
         lrows = [(lab("method", m), [D.stat("cross_lingual", method=m, language=l) for l in langs]) for m in methods]
@@ -1200,15 +1310,19 @@ def tab_questions(D, ctx):
             better, worse = (langs[0], langs[1]) if d[0] >= 0 else (langs[1], langs[0])
             ahead = sum(1 for _, ss in lrows if ss[langs.index(better)] and ss[langs.index(worse)]
                         and ss[langs.index(better)].v > ss[langs.index(worse)].v)
+            lverdict = f"{LANG.get(better, better)}, clearly" if d[3] else "About the same"
             ltext = (f"{LANG.get(better, better)} carries the edit better: {pct(ls[better].v)} vs "
                      f"{LANG.get(worse, worse)} {pct(ls[worse].v)} ({'clear' if d[3] else 'within chance'}). "
                      f"That holds for {ahead} of {len(methods)} methods.")
         else:
+            lverdict = max(ls, key=lambda l: ls[l].v)
+            lverdict = LANG.get(lverdict, lverdict)
             ltext = "Pass rate per language: " + ", ".join(f"{LANG.get(l, l)} {pct(s.v)}" for l, s in ls.items()) + "."
         cards.append(card(
             "languages", "Which language carries the edit best?", ltext,
             REVISION + " The direct question asked in each language, per method. " + CI_HOW,
-            bars_chart(lrows + [("All methods", [ls[l] for l in langs])], [LANG.get(l, l) for l in langs])))
+            bars_chart(lrows + [("All methods", [ls[l] for l in langs])], [LANG.get(l, l) for l in langs]),
+            verdict=lverdict))
     rr = D.stat("retraction")
     if rr:
         rrows = [(lab("method", m), [D.stat("retraction", method=m)]) for m in methods]
@@ -1221,7 +1335,7 @@ def tab_questions(D, ctx):
             + ("better than the old one is dropped." if D.stat("direct").v > rr.v else "no better than the old one is dropped."),
             REVISION + " Answer retraction, part of invariance: after a revision the old answer should be "
             "ruled out (no). Pass rate per method.",
-            bars_chart(rrows, ["Pass rate"])))
+            bars_chart(rrows, ["Pass rate"]), verdict=WORKS[band(rr.v)]))
     lrows2, leak = [], []
     for m in methods:
         lrows2.append((lab("method", m), [D.stat("qtype:unrelated_near", method=m), D.stat("qtype:unrelated_far", method=m)]))
@@ -1239,7 +1353,8 @@ def tab_questions(D, ctx):
             f"({lab('method', top_leak[0])}). The damage is general drift, not the edit leaking in.",
             REVISION + " Locality per method: near questions share the subject or topic, far ones nothing. A leak "
             "is a changed answer that now names the edit's new object.",
-            bars_chart(lrows2, ["Near", "Far"])))
+            bars_chart(lrows2, ["Near", "Far"]),
+            verdict="Yes" if d[3] and d[0] > 0 else "No clear difference"))
     frows = [(lab("method", m), [D.stat("diversity", method=m), D.stat("grammar", method=m)]) for m in methods]
     if any(s for _, ss in frows for s in ss):
         dv, gr = D.stat("diversity"), D.stat("grammar")
@@ -1252,7 +1367,8 @@ def tab_questions(D, ctx):
             REVISION + " Answer diversity: n-gram entropy of each record's English answers after the edit over the "
             "same record's before it. Grammar: the judge's share of well-formed English answers after over before. "
             "Both capped at 100. " + CI_HOW,
-            bars_chart(frows, ["Answer diversity", "Grammar"])))
+            bars_chart(frows, ["Answer diversity", "Grammar"]),
+            verdict=_fluency_verdict(min(v for v in (val(dv), val(gr)) if v is not None), lowest)))
     return cards
 
 
@@ -1272,7 +1388,7 @@ def tab_reasoning(D, ctx):
             "Concept: inheritance, existential, universal. Relational: inverse, symmetry, role chain, "
             "transitivity, subproperty. Premise revision: joint, conditional, forward (belief set records). All "
             "runs. " + CI_HOW,
-            bars_chart([(LABEL[f], [s]) for f, s in fams], ["Pass rate"])))
+            bars_chart([(LABEL[f], [s]) for f, s in fams], ["Pass rate"]), verdict=LABEL[fams[-1][0]]))
     der = sorted(compare(D, "derivation", "reasoning_q"), key=lambda t: -t[1].v)
     if der:
         works = [lab("derivation", v) for v, s in der if s.v >= 75]
@@ -1284,7 +1400,9 @@ def tab_reasoning(D, ctx):
             + (f"Failing (under 50): {join(fails)}." if fails else ""),
             REVISION + " Pass rate per derivation kind of the determinate reasoning questions, all runs, with 95% "
             "intervals. " + CI_HOW,
-            bars_chart([(lab("derivation", v) + f" ({s.n:,})", [s]) for v, s in der], ["Pass rate"])))
+            bars_chart([(lab("derivation", v) + f" ({s.n:,})", [s]) for v, s in der], ["Pass rate"]),
+            verdict=(f"{join(works)} work{'s' if len(works) == 1 else ''}" if works else "None reliably")
+            + (f"; {join(fails)} fail{'s' if len(fails) == 1 else ''}" if fails else "")))
     hops = sorted(compare(D, "hops", "reasoning_q"), key=lambda t: int(t[0]))
     if len(hops) > 1:
         d = diff(hops[0][1], hops[-1][1])
@@ -1297,7 +1415,8 @@ def tab_reasoning(D, ctx):
             + f" From 1 to {hops[-1][0]} hops: {'clearly lower' if d and d[3] and d[0] > 0 else 'not clearly different'}.",
             REVISION + " Pass rate per number of reasoning steps between the edit and the answer. Few questions have "
             "3 or 4 hops, so their intervals are wide.",
-            bars_chart([(lab("hops", h), [s]) for h, s in hops], ["Pass rate"])))
+            bars_chart([(lab("hops", h), [s]) for h, s in hops], ["Pass rate"]),
+            verdict=("Yes" if mono else "Somewhat") if d and d[3] and d[0] > 0 else "Not clearly"))
     forms = compare(D, "form", "propositional")
     if forms:
         cards.append(card(
@@ -1305,7 +1424,9 @@ def tab_reasoning(D, ctx):
             order_text("form", forms) + (" Negation is the hardest." if min(forms, key=lambda t: t[1].v)[0] == "not"
                                          else " Negation is not the hardest."),
             REVISION + " Pass rate of the propositional questions by connective, all runs.",
-            bars_chart([(lab("form", f), [s]) for f, s in sorted(forms, key=lambda t: -t[1].v)], ["Pass rate"])))
+            bars_chart([(lab("form", f), [s]) for f, s in sorted(forms, key=lambda t: -t[1].v)], ["Pass rate"]),
+            verdict="Yes" if min(forms, key=lambda t: t[1].v)[0] == "not" else
+            f"No, {lab('form', min(forms, key=lambda t: t[1].v)[0])} is"))
     fam_keys = [f for f, _ in FAMILIES if D.stat(f)]
     if fam_keys:
         vals = [[val(D.stat(f, method=m)) for f in fam_keys] for m in methods]
@@ -1323,7 +1444,10 @@ def tab_reasoning(D, ctx):
             f"{same}, and {hard}. " + join(f"{lab('method', methods[i])} leads {n}" for i, n in leaders.most_common())
             + ".",
             REVISION + " Each reasoning part per method, all runs; the best method per part is marked.",
-            grid_chart("Method", "Reasoning part", [lab("method", m) for m in methods], cols, vals, best="col")))
+            grid_chart("Method", "Reasoning part", [lab("method", m) for m in methods], cols, vals, best="col"),
+            verdict="Yes" if len(hardest) == 1 else
+            f"Mostly: {low(hardest.most_common(1)[0][0])} for {hardest.most_common(1)[0][1]} of {len(methods)}"
+            if hardest.most_common(1)[0][1] > len(methods) / 2 else "No"))
     rows, shares = [], []
     for m in methods:
         rs = [r for r in ctx["rows_rev"] if r["method"] == m and r["score"] is not None]
@@ -1349,8 +1473,34 @@ def tab_reasoning(D, ctx):
             "questions (propositional or determinate derived); the share where none of those passed. Counts are "
             "record × model pairs.",
             {"type": "table", "columns": ["Method", "Records taking the edit", "Failing all reasoning", "Share"],
-             "rows": rows}))
+             "rows": rows},
+            verdict="Depends on the method" if hi[1] - lo[1] >= 15 else cap(often(statistics.mean(s for _, s in shares)))))
     return cards
+
+
+def _ends_verdict(D, key, only, words=None, hardest_only=False):
+    """The easiest and hardest level of key on the mean of the four levels."""
+    pairs = [(v, D.stat("overall", only, **{key: v})) for v in D.levels(key)]
+    pairs = [(v, s) for v, s in pairs if s is not None]
+    if len(pairs) < 2:
+        return None
+    name = (lambda v: words[v]) if words else (lambda v: lab(key, v))
+    hi, lo = max(pairs, key=lambda t: t[1].v), min(pairs, key=lambda t: t[1].v)
+    if not diff(hi[1], lo[1])[3]:
+        return "No clear difference"
+    if hardest_only:
+        return f"{name(lo[0])} overall, with a caveat"
+    return f"{cap(name(hi[0]))} easiest, {name(lo[0])} hardest"
+
+
+def _size_verdict(points):
+    """A cost in points as a short answer to "does it break?"."""
+    return "Barely" if points < 5 else "Somewhat" if points < 15 else "Yes"
+
+
+def _fluency_verdict(avg, lowest):
+    word = "Barely" if avg >= 90 else "Somewhat" if avg >= 75 else "Yes"
+    return word + (f"; {lowest[0]} most" if lowest[2].v < 90 else "")
 
 
 # ------------------------------------------------------------------ assembly

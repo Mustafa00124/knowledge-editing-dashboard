@@ -216,6 +216,7 @@ export default function Headlines({ before }) {
       {current.cards.map((h, i) => (
         <section key={h.id} id={`hl-${current.key}-${h.id}`} className="hl-card">
           <h2 className="hl-q"><span className="hl-num">{i + 1}</span>{h.question}</h2>
+          {h.verdict && <p className="hl-verdict">{h.verdict}</p>}
           <p className="hl-a">{h.answer}</p>
           {h.chart && <div className="hl-chart"><Chart chart={h.chart} /></div>}
           {h.how && (
