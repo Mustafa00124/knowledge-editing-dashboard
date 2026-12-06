@@ -643,11 +643,10 @@ def overview_cards(D, ctx, original):
 def _overview_cards(D, ctx, original):
     paired = units(ctx["rows_rev"])
     broad = units(ctx["rows"])
-    # Retain the level summary and the side-experiment comparison, move winners
-    # and detailed form breakdowns to their dedicated tabs.
+    # Retain the level summary; winners, form breakdowns and the operation
+    # comparison live on their dedicated tabs.
     return ([c for c in original if c["id"] == "levels"] + factor_cards(broad)
-            + [prior_card(ctx["all_rows"]), conditional_card(paired), relationship_card(paired), tradeoff_card(paired)]
-            + [c for c in original if c["id"] == "side"])
+            + [prior_card(ctx["all_rows"]), conditional_card(paired), relationship_card(paired), tradeoff_card(paired)])
 
 
 def tuning_sig():

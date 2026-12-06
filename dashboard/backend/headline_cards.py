@@ -645,19 +645,6 @@ def tab_overview(D, ctx):
                   text, REVISION + " " + LEVELS_HOW + " " + CI_HOW,
                   bars_chart([(LABEL[k], [averages[k]]) for k in levels], ["All revision runs"]),
                   verdict=f"{cap(mlow(hi_l))} {band(averages[hi_l].v)}; {mlow(lo_l)} {band(averages[lo_l].v)}")]
-    DA = ctx["all_ops"]
-    ops = DA.levels("operation")
-    if len(ops) > 1:
-        common = DA.shared("operation")
-        cards.append(card(
-            "side", "How do the broad trends change between expansion, revision and contraction?",
-            "The operation comparison uses the parts all operations share. Expansion lacks answer retraction; "
-            "contraction rewards abstaining or denying the deleted fact. These different tasks can produce "
-            "different profiles even when their direct questions pass.",
-            "All operations, current answer filter. " + LEVELS_HOW + missing_text(DA, "operation", common)
-            + " Scores use the parts common across operations; where a level has no shared part, its available "
-              "parts are used and the underlying tasks still differ. The Edit operations tab gives the detail.",
-            metric_grid(DA, "operation", levels, only=common), verdict="They differ, partly by design"))
     return headline_relationships.overview_cards(D, ctx, cards)
 
 
@@ -937,7 +924,10 @@ def tab_operations(DA, ctx):
         lines.append(f"{mlow(k)} is highest on {OP_WORD[hi[0]]} ({fmt(hi[1].v, 0)}) and lowest on "
                      f"{OP_WORD[lo[0]]} ({fmt(lo[1].v, 0)})")
     cards.append(card(
-        "levels", "How do the three edit operations compare, level by level?", cap("; ".join(lines)) + ".",
+        "levels", "How do the three edit operations compare, level by level?", cap("; ".join(lines)) + ". "
+        "The operations are different tasks, so part of the gap is by design: expansion has no answer retraction "
+        "(there is no old answer), and contraction passes by abstaining or denying, which can be easier than "
+        "giving a specific new answer. Levels are compared on the parts every operation has.",
         "Each level per edit operation over all runs; the best operation per level is marked. Revision is the "
         "main experiment; expansion adds a fact the model never held, contraction removes one (a pass is abstaining "
         "or denying)." + missing_text(DA, "operation", only) + " " + LEVELS_HOW,
@@ -1369,6 +1359,10 @@ def tab_questions(D, ctx):
             "Both capped at 100. " + CI_HOW,
             bars_chart(frows, ["Answer diversity", "Grammar"]),
             verdict=_fluency_verdict(min(v for v in (val(dv), val(gr)) if v is not None), lowest)))
+    # Reasoning questions are question types too: they go after the rewrite and
+    # invariance questions, before the preservation ones (locality, fluency).
+    at = next((n for n, c in enumerate(cards) if c["id"] in ("locality", "fluency")), len(cards))
+    cards[at:at] = tab_reasoning(D, ctx)
     return cards
 
 
@@ -1509,7 +1503,7 @@ def _fluency_verdict(avg, lowest):
 TABS = [("overview", "Overview", tab_overview, "revision"), ("methods", "Methods", tab_methods, "revision"),
         ("models", "Models", tab_models, "revision"), ("operations", "Edit operations", tab_operations, "all"),
         ("forms", "Knowledge form", tab_forms, "revision"), ("questions", "Question types", tab_questions, "revision"),
-        ("reasoning", "Reasoning", tab_reasoning, "revision"), ("topics", "Topics", tab_topics, "revision")]
+        ("topics", "Topics", tab_topics, "revision")]
 SCOPE = {"revision": "Revision (replace) records: the main experiment.",
          "all": "All three edit operations: revision, expansion (insert) and contraction (delete)."}
 
