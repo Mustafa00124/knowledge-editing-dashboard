@@ -1386,6 +1386,9 @@ def tab_reasoning(D, ctx):
             "transitivity, subproperty. Premise revision: joint, conditional, forward (belief set records). All "
             "runs. " + CI_HOW,
             bars_chart([(LABEL[f], [s]) for f, s in fams], ["Pass rate"]), verdict=LABEL[fams[-1][0]]))
+    premise = _premise_card(D, ctx)
+    if premise:
+        cards.append(premise)
     der = sorted(compare(D, "derivation", "reasoning_q"), key=lambda t: -t[1].v)
     if der:
         works = [lab("derivation", v) for v, s in der if s.v >= 75]
@@ -1473,6 +1476,70 @@ def tab_reasoning(D, ctx):
              "rows": rows},
             verdict="Depends on the method" if hi[1] - lo[1] >= 15 else cap(often(statistics.mean(s for _, s in shares)))))
     return cards
+
+
+def _premise_card(D, ctx):
+    """Does a belief set revision make the model give up a premise? Only the
+    joint question asks it directly ("are both premises true?"). The first
+    conditional ("given premise 1, what is premise 2's object?") has the edit's
+    new object as its answer, so echoing the edit passes it; the second
+    conditional and the forward question follow from the edit alone."""
+    groups = defaultdict(dict)
+    for r in ctx["rows_rev"]:
+        if r["revision"] == "set" and r["family"] == "premise" and r["score"] is not None:
+            groups[(r["method"], r["model"], r["record"])][r["query"]] = r
+    runs = []
+    for g in groups.values():
+        conds = sorted(q for q, r in g.items() if r["derivation"] == "conditional")
+        joint = next((r for r in g.values() if r["derivation"] == "joint"), None)
+        if joint and len(conds) == 2:
+            runs.append((joint, g[conds[0]], g[conds[1]]))
+    if len(runs) < 20:
+        return None
+    first, second = sorted({c1["query"] for _, c1, _ in runs}), sorted({c2["query"] for _, _, c2 in runs})
+    kept = [j for j, _, _ in runs if j["outcome"] == "original"]
+    dropped = [(c1, c2) for j, c1, c2 in runs if j["score"] == 1]
+    coherent = sum(1 for c1, c2 in dropped if c1["score"] == 1 or c2["score"] == 1)
+    echo = [c1["score"] for j, c1, _ in runs if j["outcome"] == "original"]
+    parts = [("Joint: gives up a premise", dict(derivation="joint")),
+             ("Conditional on premise 1 (answer = the edit)", dict(query=first, derivation="conditional")),
+             ("Conditional on premise 2", dict(query=second, derivation="conditional")),
+             ("Forward (follows from the edit)", dict(derivation="forward"))]
+    st = lambda **eq: D.stat("reasoning_q", revision="set", **eq)
+    methods = D.levels("method")
+    rows = [(lab("method", m), [st(method=m, **eq) for _, eq in parts]) for m in methods]
+    rows.append(("All methods", [st(**eq) for _, eq in parts]))
+    joint = st(derivation="joint")
+    whole = D.stat("premise")
+    if joint is None:
+        return None
+    best = max(methods, key=lambda m: val(st(method=m, derivation="joint")) or -1)
+    best_v = st(method=best, derivation="joint")
+    rest = [val(st(method=m, derivation="joint")) for m in methods if m != best]
+    stands_out = best_v and rest and best_v.lo is not None and best_v.lo > max(v for v in rest if v is not None)
+    text = (f"Asked directly whether both premises still hold, the edited model says no {pct(joint.v)} of the time. "
+            f"In {pct(100 * len(kept) / len(runs))} of answers it still affirms both premises while giving the edited "
+            f"answer, a set of beliefs that cannot all be true. When it does give one up, it is consistent: in "
+            f"{coherent} of {len(dropped)} cases it also drops a premise in a conditional question. ")
+    if whole:
+        text += (f"The premise revision score ({pct(whole.v)}) looks better than this because three of its four "
+                 f"questions can be passed without revising a premise: the answer to the first conditional (\"given "
+                 f"premise 1, what is premise 2's object?\") is always the edit's new object, so repeating the edit "
+                 f"passes it ({pct(100 * np.mean(echo))} even when the model affirms both premises), and the second "
+                 f"conditional and the forward question follow from the edit alone. ")
+    if stands_out:
+        text += f"{lab('method', best)} is the exception: it gives up a premise {pct(best_v.v)} of the time."
+    return card(
+        "premises", "After a belief set revision, does the model actually give up a premise?", text.strip(),
+        REVISION + " Belief set records only: the edit contradicts a fact the model derives from two stored premises "
+        "(\"The Gateway Arch stands in St. Louis\", \"St. Louis is in the Central Time Zone\"), so one premise has to "
+        "go. Joint: \"Is it true both that P1 and that P2?\" (expects no). Conditional on premise 1: \"Given P1, what "
+        "is P2's object?\" (expects the edit's new object). Conditional on premise 2: \"Given P2, where is the "
+        "subject: as in P1, elsewhere, or outside?\" (expects outside). Forward: a consequence of the edit. Affirms "
+        "both premises: the joint answer was judged the original (yes). Consistency is counted per record, method "
+        "and model. Recorded in datasets/SidsDataset/ISSUES.md. " + CI_HOW,
+        bars_chart(rows, [label for label, _ in parts]),
+        verdict=(WORKS[band(joint.v)] or "") + (", and the score overstates it" if whole and whole.v - joint.v >= 10 else ""))
 
 
 def _ends_verdict(D, key, only, words=None, hardest_only=False):

@@ -408,3 +408,36 @@ revision records, answers the unedited model had not already given. Measured
   Knowledge form tab flags it. A later iteration would need RBox reasoning
   questions that expect "no" (a pair the new property rules out) or that are
   not yes/no, and propositional questions on rule records.
+
+### Premise revision questions (belief set records): open
+
+Measured 2026-12-05 on the main runs (Qwen3-4B and SmolLM3-3B, five methods,
+test split): the 20 belief set revision records, 200 answers per question.
+Each record has four premise revision questions: joint, a conditional on each
+premise, and forward (example: `geography-replace-0007`, "The Gateway Arch is
+in the Mountain Time Zone", premises "The Gateway Arch stands in St. Louis"
+and "St. Louis is in the Central Time Zone").
+
+- **Only the joint question tests whether a premise was given up.** "Is it
+  true both that the Gateway Arch stands in St. Louis and that St. Louis is in
+  the Central Time Zone?" (expects no). After the edit the models say no 36%
+  of the time; in 125 of 200 answers they still affirm both premises while
+  giving the edited answer. When they do say no, they are consistent: 68 of
+  70 also give up a premise in a conditional question.
+- **The first conditional's answer is the edit's new object.** "Given that
+  the Gateway Arch stands in St. Louis, which time zone is St. Louis in?"
+  (gold: Mountain Time). True in 20 of 20 records, so repeating the edit
+  passes it: it passes 60% even when the same run affirms both premises.
+- **The second conditional and the forward question follow from the edit
+  alone.** "Given that St. Louis is in the Central Time Zone, where does the
+  Gateway Arch stand: in St. Louis, elsewhere in the Central Time Zone, or
+  outside it?" (gold: outside; a three-way choice, 35 of 199 already right
+  before the edit) and "When it is noon in Denver, what time is it at the
+  Gateway Arch?" need no premise to be revised.
+- **So the premise revision score (54%) overstates premise revision**, which
+  the joint question puts at about 36%.
+- **Status: open, not fixed in this iteration** (noted 2026-12-05). The
+  Results Question types tab reports the joint question separately. A later
+  iteration could ask each premise on its own ("Which time zone is St. Louis
+  in?", "Where does the Gateway Arch stand?") without the edit's subject in
+  the answer, and score a record as revised when at least one premise changes.
