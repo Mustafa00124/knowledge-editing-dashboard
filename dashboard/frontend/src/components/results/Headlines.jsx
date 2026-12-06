@@ -197,8 +197,8 @@ export default function Headlines({ before, beforeLabel }) {
         answers ({beforeLabel.toLowerCase()} before the edit; locality questions and fluency always count). Revision
         is the main experiment, using {data.revision_records} revision records. Overview also compares factors across
         operations; Edit operations compares expansion, revision and contraction. The Methods configuration diagram
-        uses validation runs and ignores this answer filter. Results are read in levels: rewrite (direct,
-        answer retraction), invariance (paraphrase, contextual, cross-lingual), reasoning (propositional, concept,
+        uses validation runs and ignores this answer filter. Results are read in levels: rewrite (direct),
+        invariance (paraphrase, contextual, cross-lingual, answer retraction), reasoning (propositional, concept,
         relational, premise revision) and preservation (locality, fluency). The tuning tab comes from the tuning runs.
       </p>
       <nav className="hl-tabs" aria-label="Headline topics">

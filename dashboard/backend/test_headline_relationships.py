@@ -86,8 +86,8 @@ def test_adjustment_removes_a_link_due_to_method_differences():
 
 
 def test_conditional_groups_exclude_unobserved_retraction():
-    rows = [observed("a", direct=100, invariance=100, reasoning=20),
-            observed("b", direct=100, retraction=100, invariance=100, reasoning=80)]
+    rows = [observed("a", direct=100, surface=100, reasoning=20),
+            observed("b", direct=100, retraction=100, surface=100, reasoning=80)]
     card = R.conditional_card(rows)
     groups = card["chart"]["rows"]
     assert groups[-1]["values"][:2] == [100, 80]

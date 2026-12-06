@@ -79,18 +79,20 @@ FILTER_FACTORS = {"prior"}
 # its second-level parts that have answers (PARTIAL), then the parts. The
 # tuning objective and its portability follow, as tuning defined them.
 METRICS = [
-    ("lvl_rewrite", "Rewrite", "First level: mean of direct and answer retraction."),
-    ("lvl_invariance", "Invariance", "First level: mean of paraphrase, contextual and cross-lingual."),
+    ("lvl_rewrite", "Rewrite", "First level: the direct question."),
+    ("lvl_invariance", "Invariance",
+     "First level: mean of paraphrase, contextual, cross-lingual and answer retraction (where present)."),
     ("lvl_reasoning", "Reasoning",
      "First level: mean of propositional, concept, relational and premise revision (where present)."),
     ("lvl_preservation", "Preservation (locality)",
      "First level: locality. Fluency (answer diversity, grammar) is measured per record, not per answer, so the "
      "Table leaves it out; the Headlines include it."),
     ("rewrite", "Direct", "Rewrite: the direct question."),
-    ("retraction", "Answer retraction", "Rewrite: yes/no, does the old answer still hold (after a revision: no)."),
     ("paraphrase", "Paraphrase", "Invariance: the direct question in other words."),
     ("context", "Contextual", "Invariance: the direct question behind a distracting sentence."),
     ("cross_lingual", "Cross-lingual", "Invariance: the direct question in other languages."),
+    ("retraction", "Answer retraction",
+     "Invariance: yes/no, does the old answer still hold (after a revision: no)."),
     ("consistency", "Propositional", "Reasoning: and / or / not combinations of the edit."),
     ("concept", "Concept", "Reasoning: determinate inheritance, existential and universal questions."),
     ("relational", "Relational",
@@ -104,8 +106,8 @@ METRICS = [
 ]
 METRIC_KEYS = [k for k, _, _ in METRICS]
 OBJECTIVE_PARTS = ("paraphrase", "portability", "cross_lingual", "consistency")
-PARTS = {"objective": OBJECTIVE_PARTS, "lvl_rewrite": ("rewrite", "retraction"),
-         "lvl_invariance": ("paraphrase", "context", "cross_lingual"),
+PARTS = {"objective": OBJECTIVE_PARTS, "lvl_rewrite": ("rewrite",),
+         "lvl_invariance": ("paraphrase", "context", "cross_lingual", "retraction"),
          "lvl_reasoning": ("consistency", "concept", "relational", "premise"), "lvl_preservation": ("locality",)}
 PARTIAL = {"lvl_rewrite", "lvl_invariance", "lvl_reasoning", "lvl_preservation"}
 POOLED = {"portability"}

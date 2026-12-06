@@ -24,6 +24,9 @@ except ImportError:
 FACTORS = ("method", "model", "kind", "topic", "operation")
 FACTOR_NAMES = ("Method", "Model", "Knowledge form", "Topic", "Operation")
 COMMON = ("direct", "paraphrase", "contextual", "cross_lingual")
+# Score names inside sentences.
+NAME = {"direct": "direct", "retraction": "retraction", "surface": "surface invariance", "invariance": "invariance",
+        "reasoning": "reasoning", "portability": "portability"}
 DOCS = config.PROJECT_ROOT / "docs" / "hparam_tuning_v3"
 
 
@@ -52,7 +55,8 @@ def units(rows):
     out = []
     for meta, scores in grouped.values():
         row = {**meta, **{p: 100 * float(np.mean(v)) for p, v in scores.items()}}
-        for name, parts in (("invariance", ("paraphrase", "contextual", "cross_lingual")),
+        for name, parts in (("invariance", ("paraphrase", "contextual", "cross_lingual", "retraction")),
+                            ("surface", ("paraphrase", "contextual", "cross_lingual")),
                             ("reasoning", ("propositional", "concept", "relational", "premise"))):
             got = [row[p] for p in parts if p in row]
             if got:
@@ -239,13 +243,13 @@ def prior_card(rows):
 
 def conditional_card(rows):
     import headline_cards as H
-    use = [r for r in rows if all(k in r for k in ("direct", "retraction", "invariance", "reasoning"))]
+    use = [r for r in rows if all(k in r for k in ("direct", "retraction", "surface", "reasoning"))]
     universe = {r["record"] for r in use}
     groups, notes = [], []
     for direct, retr in ((False, False), (True, False), (False, True), (True, True)):
         selected = [r for r in use if (r["direct"] == 100) == direct and (r["retraction"] == 100) == retr]
         label = f"Direct {'pass' if direct else 'fail'} / retraction {'pass' if retr else 'fail'}"
-        groups.append((f"{label} (n={len(selected)})", [mean_stat(selected, k, universe) for k in ("invariance", "reasoning", "portability")]))
+        groups.append((f"{label} (n={len(selected)})", [mean_stat(selected, k, universe) for k in ("surface", "reasoning", "portability")]))
         notes.append({"direct": direct, "retraction": retr, "n": len(selected),
                       "records": len({r["record"] for r in selected}),
                       "portability_records": len({r["record"] for r in selected if "portability" in r}),
@@ -264,16 +268,17 @@ def conditional_card(rows):
     if pdiff:
         text += (f"On originally-known derived probes the corresponding portability difference is "
                  f"{pdiff[0]:+.1f} points ({'95% interval excludes zero' if pdiff[3] else '95% interval includes zero'}). ")
-    chart = H.bars_chart(groups, ["Invariance", "Reasoning", "Portability (known derived)"])
+    chart = H.bars_chart(groups, ["Surface invariance", "Reasoning", "Portability (known derived)"])
     chart["note"] = ("n counts record × method × model pairs with both probes observed; portability may use fewer. "
                      "Groups with fewer than ten distinct facts show a score without an interval.")
     return H.card("rewrite_links", "Does successful rewriting transfer, and does retracting the old answer help?",
                   text + f"The comparison uses {len(use):,} revision record × method × model pairs. "
                   "The four groups distinguish learning the new answer from rejecting the old one.",
-                  "Revision only, current answer filter. Require observed direct, retraction, invariance and "
+                  "Revision only, current answer filter. Require observed direct, retraction, surface invariance and "
                   "reasoning scores on the same record × method × model. Pass means 100% on that probe; missing "
-                  "probes are excluded, never marked failed. Invariance and reasoning are per-record equal means "
-                  "of available parts; portability is the per-record mean on originally-known determinate derived "
+                  "probes are excluded, never marked failed. Surface invariance (paraphrase, contextual, "
+                  "cross-lingual: invariance without answer retraction, since the groups split on it) and reasoning "
+                  "are per-record equal means of available parts; portability is the per-record mean on originally-known determinate derived "
                   "questions, present for a subset. Whiskers resample whole records, keeping methods and models "
                   "together. Association is not causation; differences can reflect method or record difficulty.", chart)
 
@@ -316,8 +321,10 @@ def correlation_contrast(rows, predictor, first, second):
 
 def relationship_card(rows):
     import headline_cards as H
-    keys = ("direct", "retraction", "invariance", "reasoning", "portability")
-    labels = ("Direct", "Retraction", "Invariance", "Reasoning", "Portability")
+    # Retraction is part of invariance; the matrix shows it beside surface
+    # invariance (paraphrase, contextual, cross-lingual) so no score contains another.
+    keys = ("direct", "retraction", "surface", "reasoning", "portability")
+    labels = ("Direct", "Retraction", "Surface invariance", "Reasoning", "Portability")
     panels, comparisons = [], []
     cache = {}
     def corr(a, b, adjusted):
@@ -340,12 +347,12 @@ def relationship_card(rows):
         grid.update(title="After adjusting for method, model, form and topic" if adjusted else "Observed associations",
                     details=detail, diverging=True)
         panels.append(grid)
-        for a, b in (("direct", "invariance"), ("direct", "reasoning"), ("invariance", "reasoning")):
+        for a, b in (("direct", "surface"), ("direct", "reasoning"), ("surface", "reasoning")):
             s = corr(a, b, adjusted)
             if adjusted and s:
-                comparisons.append(f"{H.LABEL[a].lower()} ↔ {H.LABEL[b].lower()}: r={s['r']:.2f}")
-    contrast = correlation_contrast(rows, "direct", "invariance", "reasoning")
-    contrast_text = (f" On the same {contrast[3]:,} paired observations, direct–invariance minus direct–reasoning "
+                comparisons.append(f"{NAME[a]} ↔ {NAME[b]}: r={s['r']:.2f}")
+    contrast = correlation_contrast(rows, "direct", "surface", "reasoning")
+    contrast_text = (f" On the same {contrast[3]:,} paired observations, direct–surface invariance minus direct–reasoning "
                      f"is {contrast[0]:+.2f} in adjusted r (95% interval {contrast[1]:+.2f} to {contrast[2]:+.2f})."
                      if contrast else " Direct success has too little variation here to compare both links reliably.")
     return H.card("relationships", "How are rewrite, invariance and reasoning linked to one another?",
@@ -357,7 +364,8 @@ def relationship_card(rows):
                   "Adjusted cells correlate residuals after separate additive categorical least-squares fits for "
                   "method, model, form and topic. Pairwise complete observations; each cell can have a different "
                   "n (hover/focus for n and interval). Record-cluster bootstrap, with the adjustment fit held fixed; "
-                  "intervals are descriptive, not multiple-comparison tests. Reasoning includes propositional "
+                  "intervals are descriptive, not multiple-comparison tests. Surface invariance is invariance "
+                  "without answer retraction, which has its own row. Reasoning includes propositional "
                   "questions; portability covers only originally-known determinate derived questions, so these "
                   "two overlap. Correlation does not show causal transfer.", {"type": "panels", "charts": panels})
 
@@ -365,7 +373,7 @@ def relationship_card(rows):
 def tradeoff_card(rows):
     import headline_cards as H
     panels, parts = [], []
-    for key in ("invariance", "reasoning", "portability"):
+    for key in ("surface", "reasoning", "portability"):
         points = []
         grouped = defaultdict(list)
         for r in rows:
@@ -375,11 +383,11 @@ def tradeoff_card(rows):
             points.append({"label": H.run_label(me, mo), "method": H.lab("method", me),
                            "x": float(np.mean([r["locality"] for r in use])),
                            "y": float(np.mean([r[key] for r in use])), "n": len(use)})
-        panels.append({"type": "scatter", "title": f"Locality vs {key}", "x": "Locality (%)",
-                       "y": f"{key.capitalize()} (%)", "points": points, "domain": [0, 100]})
+        panels.append({"type": "scatter", "title": f"Locality vs {NAME[key]}", "x": "Locality (%)",
+                       "y": f"{NAME[key][:1].upper() + NAME[key][1:]} (%)", "points": points, "domain": [0, 100]})
         raw, adj = correlation(rows, "locality", key), correlation(rows, "locality", key, True)
         if raw and adj:
-            parts.append(f"locality ↔ {key}: r={raw['r']:.2f}, adjusted r={adj['r']:.2f}")
+            parts.append(f"locality ↔ {NAME[key]}: r={raw['r']:.2f}, adjusted r={adj['r']:.2f}")
     return H.card("locality_divide", "Is there a broad divide between locality and generalization?",
                   "; ".join(parts) + ". The plots compare locality separately with surface invariance, reasoning "
                   "and portability. A separation across methods need not imply the same trade-off within a method "

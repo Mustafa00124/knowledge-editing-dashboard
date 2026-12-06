@@ -2,10 +2,11 @@
 their judged answers (results_headlines.rows), grouped into tabs.
 
 Results are read in levels. The first level is four scores:
-  Rewrite        the edit itself: the direct question and answer retraction
-                 (the old answer ruled out)
+  Rewrite        the edit itself: the direct question
   Invariance     the edit under another surface: paraphrase, contextual
-                 (behind a distracting sentence) and cross-lingual
+                 (behind a distracting sentence), cross-lingual, and answer
+                 retraction (the same fact asked from the old answer's side:
+                 is the old answer ruled out?)
   Reasoning      what follows from the edit: propositional (and / or / not),
                  concept and relational reasoning, and premise revision on
                  belief set records
@@ -57,8 +58,8 @@ DEFAULT_BEFORE = "not_edit"
 # First level: four scores, each the mean of its second-level parts that have
 # answers. Fluency is itself the mean of answer diversity and grammar.
 LEVELS = [
-    ("rewrite", "Rewrite", ("direct", "retraction")),
-    ("invariance", "Invariance", ("paraphrase", "contextual", "cross_lingual")),
+    ("rewrite", "Rewrite", ("direct",)),
+    ("invariance", "Invariance", ("paraphrase", "contextual", "cross_lingual", "retraction")),
     ("reasoning", "Reasoning", ("propositional", "concept", "relational", "premise")),
     ("preservation", "Preservation", ("locality", "fluency")),
 ]
@@ -76,7 +77,7 @@ LABEL = {
     "editing": "Editing (rewrite, invariance, reasoning)",
 }
 # Second-level parts in reading order (fluency shown as its two parts).
-LEAVES = ["direct", "retraction", "paraphrase", "contextual", "cross_lingual", "propositional", "concept",
+LEAVES = ["direct", "paraphrase", "contextual", "cross_lingual", "retraction", "propositional", "concept",
           "relational", "premise", "locality", "diversity", "grammar"]
 LEVEL_OF = {p: k for k, _, ps in LEVELS for p in ps}
 LEVEL_OF.update(diversity="preservation", grammar="preservation")
@@ -410,8 +411,8 @@ def card(cid, question, answer, how, chart=None):
     return {"id": cid, "question": question, "answer": answer, "how": how, "chart": chart}
 
 
-LEVELS_HOW = ("Levels: rewrite = direct question and answer retraction; invariance = paraphrase, contextual and "
-              "cross-lingual; reasoning = propositional, concept, relational (and premise revision on belief set "
+LEVELS_HOW = ("Levels: rewrite = the direct question; invariance = paraphrase, contextual, cross-lingual and "
+              "answer retraction; reasoning = propositional, concept, relational (and premise revision on belief set "
               "records); preservation = locality and fluency (answer diversity and grammar, over the unedited "
               "model's, capped at 100). A level is the equal-weight mean of its parts that have answers. Each part "
               "is percent passed, averaged within each record, then over records.")
@@ -576,8 +577,9 @@ def tab_overview(D, ctx):
     direct, retr = D.stat("direct"), D.stat("retraction")
     text = "Across revision runs, " + join(f"{mlow(k)} averages {fmt(averages[k].v)}%" for k in levels) + ". "
     if direct and retr:
-        text += (f"The direct question succeeds {fmt(direct.v)}% of the time, while the old answer is ruled out "
-                 f"{fmt(retr.v)}% of the time. These are distinct parts of a successful rewrite.")
+        text += (f"The direct question (rewrite) succeeds {fmt(direct.v)}% of the time. Ruling out the old answer, "
+                 f"which counts under invariance, succeeds {fmt(retr.v)}% of the time: the new answer is learned "
+                 f"far more often than the old one is given up.")
     cards = [card("levels", "How well does editing work across rewrite, invariance, reasoning and preservation?",
                   text, REVISION + " " + LEVELS_HOW + " " + CI_HOW,
                   bars_chart([(LABEL[k], [averages[k]]) for k in levels], ["All revision runs"]))]
@@ -1159,7 +1161,7 @@ def tab_questions(D, ctx):
             f"({band(rr.v)}); best {best[0]} ({pct(best[1][0].v)}). Against the direct question "
             f"({pct(D.stat('direct').v)}), the new answer is learned "
             + ("better than the old one is dropped." if D.stat("direct").v > rr.v else "no better than the old one is dropped."),
-            REVISION + " Answer retraction, the second part of rewrite: after a revision the old answer should be "
+            REVISION + " Answer retraction, part of invariance: after a revision the old answer should be "
             "ruled out (no). Pass rate per method.",
             bars_chart(rrows, ["Pass rate"])))
     lrows2, leak = [], []
