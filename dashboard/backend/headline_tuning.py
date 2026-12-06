@@ -239,7 +239,7 @@ def tab_tuning(D=None, ctx=None):
                 f"({'+' if statistics.mean(gaps) >= 0 else ''}{fmt(statistics.mean(gaps))} on average). "
                 + ("The order of methods is the same on both." if _same_order(vrows) else
                    "The order of methods changes between validation and test.")
-                + (f" The shift splits by family: training methods score higher on test "
+                + (f" The shift splits by family: finetuning methods score higher on test "
                    f"({fmt(min(fam_gap['training']))} to {fmt(max(fam_gap['training']))}), locate-and-edit methods "
                    f"lower ({fmt(min(fam_gap['locate']))} to {fmt(max(fam_gap['locate']))}), so the gap between the "
                    f"families is wider on test than tuning saw." if fam_gap["training"] and fam_gap["locate"]

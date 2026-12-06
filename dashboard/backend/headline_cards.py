@@ -15,9 +15,9 @@ The second level is the parts named above. A level is the equal-weight mean of
 the parts that have answers (fluency the mean of its two parts), so a record
 set without, say, answer retraction (expansion) is scored on the rest.
 
-Revision (replace) is the main experiment: every tab but Edit operations reads
-revision records only. Expansion (insert) and contraction (delete) are side
-experiments, compared on the Edit operations tab and summarised on Overview.
+Revision (replace) is the main experiment. Overview also compares factors
+across operations; Methods includes a separately labelled dev configuration
+diagnostic. Expansion and contraction are compared on Edit operations.
 
 Every answer-based number is percent passed, averaged within each record, then
 over records. Answer diversity and grammar come from the run's samples per
@@ -379,8 +379,8 @@ def bars_chart(rows, groups, unit="%", domain=(0, 100)):
     """rows: [(label, [Stat or None per group])] -> grouped bars with 95% whiskers."""
     return {"type": "bars", "unit": unit, "domain": list(domain), "groups": groups,
             "rows": [{"label": label, "values": [None if s is None else round(s.v, 1) for s in stats],
-                      "lo": [None if s is None else round(s.lo, 1) for s in stats],
-                      "hi": [None if s is None else round(s.hi, 1) for s in stats]} for label, stats in rows]}
+                      "lo": [None if s is None or s.lo is None else round(s.lo, 1) for s in stats],
+                      "hi": [None if s is None or s.hi is None else round(s.hi, 1) for s in stats]} for label, stats in rows]}
 
 
 def grid_chart(row_label, col_label, rows, cols, values, best="col", unit="%", scale=(0, 100), col_groups=None):
@@ -570,187 +570,31 @@ def best_worst(D, metrics, **eq):
 # ------------------------------------------------------------------ Overview (revision)
 
 def tab_overview(D, ctx):
-    cards = []
-    rr = runs(D)
+    import headline_relationships
     levels = [k for k in LEVEL_KEYS if D.stat(k) is not None]
-    # 1. The four levels.
-    avg = {k: D.stat(k) for k in levels}
-    best = {}
-    for k in levels:
-        got = [(D.stat(k, method=me, model=mo), (me, mo)) for me, mo in rr]
-        got = [g for g in got if g[0] is not None]
-        if got:
-            best[k] = max(got, key=lambda t: t[0].v)
-    words = "; ".join(f"{mlow(k)} {fmt(avg[k].v, 0)} ({band(avg[k].v)})" for k in levels)
-    text = f"Averaged over the {len(rr)} runs, revision scores: {words}. "
-    text += "The best single run reaches " + "; ".join(
-        f"{mlow(k)} {fmt(best[k][0].v, 0)} ({run_label(*best[k][1])})" for k in levels if k in best) + ". "
-    edit_levels = [k for k in ("rewrite", "invariance", "reasoning") if k in avg]
+    averages = {k: D.stat(k) for k in levels}
     direct, retr = D.stat("direct"), D.stat("retraction")
-    if edit_levels:
-        lo = min(edit_levels, key=lambda k: avg[k].v)
-        text += f"The weakest editing level is {mlow(lo)} ({fmt(avg[lo].v, 0)})"
-        text += (f": models answer the edited question itself (direct {fmt(direct.v, 0)}) far better than they "
-                 f"reason from it." if lo == "reasoning" and direct else ".")
-    if direct and retr and direct.v - retr.v >= 25:
-        text += (f" Rewrite is held down by answer retraction ({fmt(retr.v, 0)}): the new answer is learned "
-                 f"(direct {fmt(direct.v, 0)}) far more often than the old one is ruled out.")
-    cards.append(card(
-        "levels", "How well does editing handle a revision, level by level?", text,
-        REVISION + " " + LEVELS_HOW + " Bands: 90 or more solved, 75 to 90 mostly works, 50 to 75 partly works, "
-        "below 50 mostly fails. All runs: the five methods on both models together. " + CI_HOW,
-        bars_chart([(LABEL[k], [avg[k], best[k][0] if k in best else None]) for k in levels],
-                   ["All runs", "Best run"])))
-    # 2. What sits under each level.
-    leaves = D.leaves()
-    methods = D.levels("method")
-    vals = [[val(D.stat(p, method=m)) for p in leaves] for m in methods]
-    vals.append([val(D.stat(p)) for p in leaves])
-    parts = []
-    for k, _, ps in LEVELS:
-        here = [p for p in leaves if LEVEL_OF[p] == k]
-        if len(here) < 2:
-            continue
-        st = sorted(((p, D.stat(p)) for p in here), key=lambda t: -t[1].v)
-        parts.append(f"in {mlow(k)}, {mlow(st[0][0])} is strongest ({fmt(st[0][1].v, 0)}) and {mlow(st[-1][0])} "
-                     f"weakest ({fmt(st[-1][1].v, 0)})")
-    (bp, bs), (wp, ws) = best_worst(D, [p for p in leaves if p not in FLUENCY_LEAVES])
-    cards.append(card(
-        "breakdown", "What sits under each level?",
-        cap("; ".join(parts)) + f". Of the question types, {mlow(bp)} passes best ({fmt(bs.v, 0)}) and "
-        f"{mlow(wp)} worst ({fmt(ws.v, 0)}).",
-        REVISION + " Each second-level part per method (both models), and over all runs in the last row; the best "
-        "method per part is marked. " + LEVELS_HOW,
-        grid_chart("Method", "Part", [lab("method", m) for m in methods] + ["All runs"], [LABEL[p] for p in leaves],
-                   vals, best="col", col_groups=leaf_groups(leaves))))
-    # 3. How far the edit carries past the trained question.
-    chain = [p for p in ("direct", "paraphrase", "contextual", "cross_lingual", "propositional", "concept",
-                         "relational", "premise") if D.stat(p) is not None]
-    s = {p: D.stat(p) for p in chain}
-    inv = [p for p in ("paraphrase", "contextual", "cross_lingual") if p in s]
-    rea = [p for p in ("propositional", "concept", "relational", "premise") if p in s]
-    text = (f"Each method is trained on the direct question, and after a revision {fmt(s['direct'].v, 0)}% of "
-            f"direct questions give the new answer. ") if "direct" in s else ""
-    if inv:
-        text += ("Asked another way, fewer do: " + join(f"{mlow(p)} {fmt(s[p].v, 0)}" for p in inv) + ". ")
-    if rea:
-        text += ("Asked for something that follows from the new fact, fewer still: "
-                 + join(f"{mlow(p)} {fmt(s[p].v, 0)}" for p in rea) + ". ")
-    if "direct" in s and rea:
-        worst = min(rea, key=lambda p: s[p].v)
-        text += (f"So the model learns the answer to the trained question much better than the fact behind it: "
-                 f"{mlow(worst)} reasoning is {fmt(s['direct'].v - s[worst].v, 0)} points below the direct question.")
-    cards.append(card(
-        "carry", "Does the edit carry beyond the question it was trained on?", text,
-        REVISION + " Pass rate of each question type over all runs, from the trained question (direct) through "
-        "the same question in another surface (invariance) to questions that need the new fact as a premise "
-        "(reasoning). " + CI_HOW,
-        bars_chart([(LABEL[p], [s[p]]) for p in chain], ["All runs"])))
-    # 4. Methods by level.
-    mets = levels + ["overall"]
-    lines = []
-    for k in levels:
-        ld = leader(D, "method", k)
-        if ld:
-            lines.append(f"{mlow(k)}: {lab('method', ld[0])} ({fmt(ld[1].v, 0)}"
-                         + ("" if ld[3] else f", tied with {lab('method', ld[2])}") + ")")
-    ld = leader(D, "method", "overall")
-    owners = Counter(leader(D, "method", k)[0] for k in levels if leader(D, "method", k))
-    text = "Leaders per level: " + "; ".join(lines) + ". "
-    text += (f"{lab('method', ld[0])} has the best average of the four levels ({fmt(ld[1].v)})"
-             + (", clearly ahead." if ld[3] else f", within chance of {lab('method', ld[2])}.")) if ld else ""
-    if len(owners) > 1:
-        text += " No method leads every level."
-    cards.append(card(
-        "methods", "Which method is best on revision?", text,
-        REVISION + " Each level per method over both models; the last column is the mean of the four levels. "
-        "\"Tied\" when the leader's margin over the runner-up has a 95% interval that includes zero. " + CI_HOW,
-        metric_grid(D, "method", mets)))
-    # 5. Cost to the rest of the model.
-    pts = []
-    for me, mo in rr:
-        e, p = D.stat("editing", method=me, model=mo), D.stat("preservation", method=me, model=mo)
-        if e and p:
-            pts.append({"label": run_label(me, mo), "method": lab("method", me), "x": round(p.v, 1), "y": round(e.v, 1)})
-    pres = [p for p in ("locality", "diversity", "grammar") if D.stat(p) is not None]
-    text = ("After a revision the models keep " + join(f"{mlow(p)} at {fmt(D.stat(p).v, 0)}" for p in pres)
-            + " on average. ")
-    if pts:
-        top_e = max(pts, key=lambda p: p["y"])
-        top_p = max(pts, key=lambda p: p["x"])
-        text += (f"The run that edits furthest, {top_e['label']} (editing {fmt(top_e['y'], 0)}), keeps preservation "
-                 f"at {fmt(top_e['x'], 0)}; the run that preserves most, {top_p['label']} ({fmt(top_p['x'], 0)}), "
-                 f"edits to {fmt(top_p['y'], 0)}.")
-        if top_e is not top_p:
-            text += " Reach and preservation still trade against each other."
-    cards.append(card(
-        "preservation", "What does a revision cost the rest of the model?", text,
-        REVISION + " Preservation = mean of locality (unrelated questions keep their answer) and fluency (answer "
-        "diversity and grammar of the edited model over the unedited model's, capped at 100). Editing = mean of "
-        "rewrite, invariance and reasoning. Each point is one run.",
-        {"type": "scatter", "x": "Preservation (%)", "y": "Editing (%)", "points": pts, "domain": [0, 100]}))
-    # 6. Rule edits within revision.
-    kinds = D.levels("kind")
-    if any(k in kinds for k in ("tbox", "rbox")):
-        facts = [k for k in ("concept", "role") if k in kinds]
-        bits = []
-        for rule in ("tbox", "rbox"):
-            if rule not in kinds:
-                continue
-            seg = []
-            for k in ("rewrite", "reasoning"):
-                a, b = D.stat(k, kind=rule), D.stat(k, kind=facts)
-                d = diff(a, b)
-                if d:
-                    seg.append(f"{mlow(k)} {fmt(a.v, 0)} ({'+' if d[0] >= 0 else ''}{fmt(d[0], 0)}"
-                               f"{'' if d[3] else ', within chance'})")
-            bits.append(f"{lab('kind', rule)}: {join(seg)}")
-        cards.append(card(
-            "rules", "Within revision, how do rule edits (TBox, RBox) compare with fact edits?",
-            "Against fact edits (concept and role together), " + "; ".join(bits) + ". The Knowledge form tab has "
-            "the detail.",
-            REVISION + " Each level per knowledge form over all runs; differences are the rule form minus the "
-            "fact forms pooled. " + CI_HOW,
-            metric_grid(D, "kind", levels)))
-    # 7. Expansion and contraction.
+    text = "Across revision runs, " + join(f"{mlow(k)} averages {fmt(averages[k].v)}%" for k in levels) + ". "
+    if direct and retr:
+        text += (f"The direct question succeeds {fmt(direct.v)}% of the time, while the old answer is ruled out "
+                 f"{fmt(retr.v)}% of the time. These are distinct parts of a successful rewrite.")
+    cards = [card("levels", "How well does editing work across rewrite, invariance, reasoning and preservation?",
+                  text, REVISION + " " + LEVELS_HOW + " " + CI_HOW,
+                  bars_chart([(LABEL[k], [averages[k]]) for k in levels], ["All revision runs"]))]
     DA = ctx["all_ops"]
     ops = DA.levels("operation")
-    rev_lead = leader(D, "method", "overall")
-    lines = []
-    for op in ("insert", "delete"):
-        if op not in ops:
-            continue
-        only = DA.shared("operation", ["replace", op])
-        here = [k for k in levels if DA.stat(k, only, operation=op) is not None
-                and DA.stat(k, only, operation="replace") is not None]
-        on = lambda k, o: DA.stat(k, only, operation=o).v
-        order = sorted(here, key=lambda k: -on(k, op))
-        rev_order = sorted(here, key=lambda k: -on(k, "replace"))
-        ld = leader(DA, "method", "overall", only, operation=op)
-        gaps = [(on(k, op) - on(k, "replace"), k) for k in here]
-        big = max(gaps, key=lambda t: abs(t[0]))
-        gone = [p for p in DA.leaves(operation="replace") if p not in only]
-        seg = (f"In {OP_WORD[op]}, "
-               + ("the levels keep the revision order" if order == rev_order else
-                  "the order of levels changes (" + " > ".join(mlow(k) for k in order) + ")")
-               + f"; the largest shift is {mlow(big[1])} ({'+' if big[0] >= 0 else ''}{fmt(big[0], 0)} points vs "
-               f"revision" + (f", leaving out {join(mlow(p) for p in gone)}, which {OP_WORD[op]} lacks" if gone else "")
-               + ")")
-        if ld and rev_lead:
-            seg += (f", and {lab('method', ld[0])} leads as it does on revision" if ld[0] == rev_lead[0] else
-                    f", and {lab('method', ld[0])} leads instead of {lab('method', rev_lead[0])}")
-        lines.append(seg + ".")
-    if lines:
+    if len(ops) > 1:
+        common = DA.shared("operation")
         cards.append(card(
-            "side", "Do these trends hold for expansion and contraction?", " ".join(lines) + " The Edit operations "
-            "tab compares the three.",
-            "Each level per edit operation over all runs, compared on the parts revision and the other operation "
-            "both have (expansion has no answer retraction). The grid shows each operation's levels on the parts "
-            "all three share. Under the default filter, answers the unedited model already gave correctly are left "
-            "out, which matters most for expansion, where many reasoning questions are answerable before the edit. "
-            "Contraction passes when the model abstains or denies the fact. " + LEVELS_HOW,
-            metric_grid(DA, "operation", levels, only=DA.shared("operation"))))
-    return cards
+            "side", "How do the broad trends change between expansion, revision and contraction?",
+            "The operation comparison uses the parts all operations share. Expansion lacks answer retraction; "
+            "contraction rewards abstaining or denying the deleted fact. These different tasks can produce "
+            "different profiles even when their direct questions pass.",
+            "All operations, current answer filter. " + LEVELS_HOW + missing_text(DA, "operation", common)
+            + " Scores use the parts common across operations; where a level has no shared part, its available "
+              "parts are used and the underlying tasks still differ. The Edit operations tab gives the detail.",
+            metric_grid(DA, "operation", levels, only=common)))
+    return headline_relationships.overview_cards(D, ctx, cards)
 
 
 # ------------------------------------------------------------------ Methods (revision)
@@ -821,7 +665,7 @@ def tab_methods(D, ctx):
         grid_chart("Method", "Part", [lab("method", m) for m in methods], [LABEL[p] for p in leaves], vals,
                    best="col", col_groups=leaf_groups(leaves))))
     # 4. Families.
-    fam = {"Training (FT-M, LoRA, LoCo)": ["ft", "lora", "loco"], "Locate-and-edit (AlphaEdit, LTI)": ["alphaedit", "lti"]}
+    fam = {"Finetuning (FT-M, LoRA, LoCo)": ["ft", "lora", "loco"], "Locate-and-edit (AlphaEdit, LTI)": ["alphaedit", "lti"]}
     names = list(fam)
     fam_rows, gaps = [], []
     for k in levels:
@@ -833,7 +677,7 @@ def tab_methods(D, ctx):
     behind = [g for g in gaps if g[0] < 0 and g[2]]
     text = ""
     if ahead:
-        text += "Training methods are clearly ahead on " + join(f"{mlow(k)} (+{fmt(g, 0)})" for g, k, _ in ahead) + ". "
+        text += "Finetuning methods are clearly ahead on " + join(f"{mlow(k)} (+{fmt(g, 0)})" for g, k, _ in ahead) + ". "
     if behind:
         text += "Locate-and-edit methods are clearly ahead on " + join(f"{mlow(k)} (+{fmt(-g, 0)})"
                                                                        for g, k, _ in behind) + ". "
@@ -841,7 +685,7 @@ def tab_methods(D, ctx):
     if even:
         text += "About the same on " + join(mlow(k) for k in even) + "."
     cards.append(card(
-        "families", "Training vs locate-and-edit: where is the gap?", text.strip(),
+        "families", "Finetuning vs locate-and-edit: where is the gap?", text.strip(),
         REVISION + " Each level over all runs of a family (both models). " + CI_HOW,
         bars_chart(fam_rows, names)))
     # 5. What changes the ranking.
@@ -899,6 +743,8 @@ def tab_methods(D, ctx):
             "memory, averaged over the two models, from the run summaries (every edit operation).",
             {"type": "table", "columns": ["Method", "Seconds per edit", "Peak GPU memory (GB)"],
              "rows": [[l, fmt(s), fmt(g)] for l, s, g in crow]}))
+    import headline_relationships
+    cards.insert(4, headline_relationships.tuning_card())
     return cards
 
 
@@ -1476,8 +1322,10 @@ def headlines(source=RH.DEFAULT_SOURCE, before=DEFAULT_BEFORE):
     if before not in BEFORE:
         raise KeyError(before)
     import headline_tuning
+    import headline_relationships
     sig = lambda: (RH.source_sig(source), headline_tuning.inputs_sig(), sigcache.file_sig(RH.SEED_REPORT),
-                   sigcache.code_sig("headline_cards", "headline_tuning"))
+                   headline_relationships.tuning_sig(),
+                   sigcache.code_sig("headline_cards", "headline_tuning", "headline_relationships"))
     return sigcache.cached("headlines", (source, before), sig, lambda: _headlines(source, before))
 
 
@@ -1500,7 +1348,13 @@ def _headlines(source, before):
             cards = fn(DA if scope == "all" else D, ctx)
         except Exception as err:  # one tab failing must not take the page down
             cards = [card("error", "This tab could not be computed", f"{type(err).__name__}: {err}", "")]
-        tabs.append({"key": key, "label": label, "scope": SCOPE[scope], "cards": cards})
+        scope_text = SCOPE[scope]
+        if key == "overview":
+            scope_text = ("Revision is the main experiment. Factor importance and interaction diagrams use common "
+                          "probes across all operations; pre-edit prevalence always includes all baseline answers.")
+        elif key == "methods":
+            scope_text += " The configuration diagram uses the saved validation grid, independently of the answer filter."
+        tabs.append({"key": key, "label": label, "scope": scope_text, "cards": cards})
     import headline_tuning
     tabs.append(headline_tuning.tuning_tab())
     value = {"source": source, "before": before, "before_label": BEFORE[before][0], "n": len(rows),

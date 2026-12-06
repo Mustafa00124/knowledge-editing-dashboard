@@ -5,6 +5,7 @@ import {
 } from 'recharts'
 import { SERIES } from './FactorView.jsx'
 import { api } from '../../api.js'
+import ConfigurationCloud from './ConfigurationCloud.jsx'
 
 // Headlines tab: questions about the main results grouped into sub-tabs, each
 // answered in a few sentences computed from the runs (backend headline_cards.py,
@@ -75,11 +76,14 @@ function Trade({ chart }) {
 }
 
 function Grid({ chart }) {
+  const [selected, setSelected] = useState(null)
   const [lo, hi] = chart.scale || [0, 100]
   const best = new Set((chart.best || []).map(([i, j]) => `${i}|${j}`))
   const shade = (v) => (v == null ? 'transparent'
     : `color-mix(in srgb, var(--accent) ${Math.round(6 + 50 * Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1))))}%, transparent)`)
   const show = (v) => (v == null ? '–' : chart.unit === 'r' ? v.toFixed(2) : v.toFixed(1))
+  const cellShade = (v) => chart.diverging && v != null
+    ? `color-mix(in srgb, ${SERIES[v < 0 ? 3 : 0]} ${Math.round(6 + 50 * Math.abs(v))}%, transparent)` : shade(v)
   return (
     <div className="hl-grid-wrap">
       <table className="hl-grid">
@@ -100,13 +104,24 @@ function Grid({ chart }) {
             <tr key={r}>
               <th scope="row">{r}</th>
               {chart.values[i].map((v, j) => (
-                <td key={j} style={{ background: shade(v) }} className={best.has(`${i}|${j}`) ? 'is-best' : ''}>{show(v)}</td>
+                <td key={j} style={{ background: cellShade(v) }} title={chart.details?.[i]?.[j]}
+                  aria-label={chart.details?.[i]?.[j] ? `${r}, ${chart.cols[j]}: ${show(v)}; ${chart.details[i][j]}` : undefined}
+                  className={best.has(`${i}|${j}`) ? 'is-best' : ''}>
+                  {chart.details ? <button type="button" className="hl-correlation-cell"
+                    aria-label={`${r}, ${chart.cols[j]}: ${show(v)}; show sample size and interval`}
+                    aria-pressed={selected?.[0] === i && selected?.[1] === j}
+                    onClick={() => setSelected([i, j])}>{show(v)}</button> : show(v)}
+                </td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
       {chart.best?.length > 0 && <p className="hl-chart-note">Bold: the best in its {chart.best_of || 'column'}.</p>}
+      {chart.details && <p className="hl-chart-note" aria-live="polite">
+        {selected ? `${chart.rows[selected[0]]} ↔ ${chart.cols[selected[1]]}: ${chart.details[selected[0]][selected[1]]}`
+          : 'Select a cell for its sample size and 95% interval. Positive values mean scores rise together; negative values mean they move in opposite directions.'}
+      </p>}
     </div>
   )
 }
@@ -143,14 +158,17 @@ function Stacked({ chart }) {
   )
 }
 
-const CHARTS = { bars: Bars, scatter: Trade, grid: Grid, table: Table, stacked: Stacked }
+const CHARTS = { bars: Bars, scatter: Trade, grid: Grid, table: Table, stacked: Stacked, configurations: ConfigurationCloud }
 
 function Chart({ chart }) {
+  if (chart?.type === 'panels') return <div className="hl-chart-panels">{chart.charts.map((child, i) => <Chart key={i} chart={child} />)}</div>
   const C = CHARTS[chart?.type]
   if (!C) return null
   return (
     <>
+      {chart.title && <h3 className="hl-chart-title">{chart.title}</h3>}
       <C chart={chart} />
+      {chart.note && <p className="hl-chart-note">{chart.note}</p>}
       {chart.type === 'bars' && chart.extra && <Chart chart={chart.extra} />}
     </>
   )
@@ -177,8 +195,9 @@ export default function Headlines({ before, beforeLabel }) {
       <p className="hl-intro">
         {data.runs} runs (5 methods × 2 models) on all {data.records} test records: {data.n.toLocaleString()} judged
         answers ({beforeLabel.toLowerCase()} before the edit; locality questions and fluency always count). Revision
-        is the main experiment, so every tab but Edit operations reads its {data.revision_records} revision records;
-        expansion and contraction are compared on Edit operations. Results are read in levels: rewrite (direct,
+        is the main experiment, using {data.revision_records} revision records. Overview also compares factors across
+        operations; Edit operations compares expansion, revision and contraction. The Methods configuration diagram
+        uses validation runs and ignores this answer filter. Results are read in levels: rewrite (direct,
         answer retraction), invariance (paraphrase, contextual, cross-lingual), reasoning (propositional, concept,
         relational, premise revision) and preservation (locality, fluency). The tuning tab comes from the tuning runs.
       </p>

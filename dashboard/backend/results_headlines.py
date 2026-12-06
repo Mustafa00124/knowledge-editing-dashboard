@@ -36,7 +36,7 @@ DEFAULT_SOURCE = "main_shared"
 SEED_REPORT = config.PROJECT_ROOT / "docs" / "seed_sensitivity" / "analysis" / "report.json"
 
 METHOD_LABEL = dict(SR.METHODS)
-# Training methods, then locate-and-edit; any other method after them.
+# Finetuning methods, then locate-and-edit; any other method after them.
 METHOD_ORDER = ["ft", "lora", "loco", "alphaedit", "lti"] + [m for m in SR.METHOD_KEYS if m not in ("ft", "lora", "loco", "alphaedit", "lti")]
 MODEL_LABEL = {"qwen3-4b": "Qwen3-4B", "smollm3-3b": "SmolLM3-3B"}
 NA = "n/a"
