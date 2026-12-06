@@ -4,11 +4,10 @@ import {
 import { SERIES } from './FactorView.jsx'
 import { configurationFrontier } from '../../lib/configurationFrontier.js'
 
+// Our levels, as in the main results; x axis is Preservation.
 const TARGETS = [
-  ['reasoning', 'Reasoning', 'known derived + propositional'],
-  ['portability', 'Portability', 'known derived'],
-  ['invariance', 'Surface transfer', 'paraphrase + cross-lingual'],
-  ['propositional', 'Propositional consistency', ''],
+  ['reasoning', 'Reasoning', 'propositional, concept, relational, premise revision'],
+  ['invariance', 'Invariance', 'paraphrase, contextual, cross-lingual, answer retraction'],
 ]
 // One shape per model, so both models share a chart.
 const SHAPES = ['circle', 'triangle', 'square', 'diamond']
@@ -75,7 +74,7 @@ function ConfigTip({ active, payload, target }) {
   if (!active || !p) return null
   return <div className="hl-config-tip">
     <strong>{p.method} · {p.model}</strong>{p.selected && ' · chosen configuration'}
-    <div>Locality {p.locality.toFixed(1)}% · {target[1].toLowerCase()} {p[target[0]].toFixed(1)}% · rewrite {pct(p.rewrite)}</div>
+    <div>Preservation {pct(p.preservation)} (locality {pct(p.locality)}, fluency {pct(p.fluency)}) · {target[1].toLowerCase()} {pct(p[target[0]])} · rewrite {pct(p.rewrite)}</div>
     <div>{p.eligible ? 'Passes every gate' : `Breaks ${broken(p)}`}</div>
     <div>{p.step}{p.label ? ` · ${p.label}` : ''}</div>
     <div className="hl-config-settings">{Object.entries(p.settings).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('; ')}</div>
@@ -88,25 +87,25 @@ function Table({ points, models, methods, families }) {
       <caption>
         What the settings we tried could reach, against the one we chose. <strong>Chosen</strong> is the configuration
         tuning kept at step 4: the highest tuning objective (mean of paraphrase, portability, cross-lingual and
-        propositional) among the settings passing every gate. Reasoning is the mean of known derived portability
-        and propositional consistency.
+        propositional) among the settings passing every gate. Scores are our levels on the validation revision
+        records, as in the main results. Rewrite is left out: every chosen setting is at 91–100%.
       </caption>
       <thead>
         <tr>
           <th scope="col" rowSpan={2}>Method</th><th scope="col" rowSpan={2}>Model</th>
           <th scope="col" rowSpan={2}>Settings passing / tried</th>
-          <th scope="colgroup" colSpan={4} className="hl-config-group">Chosen configuration</th>
+          <th scope="colgroup" colSpan={3} className="hl-config-group">Chosen configuration</th>
           <th scope="colgroup" colSpan={2} className="hl-config-group">Range among settings passing every gate</th>
           <th scope="colgroup" colSpan={2} className="hl-config-group">Highest reached by any setting tried</th>
         </tr>
         <tr>
-          <th scope="col">Settings</th><th scope="col">Rewrite</th><th scope="col">Locality</th><th scope="col">Reasoning</th>
-          <th scope="col">Locality</th><th scope="col">Reasoning</th>
-          <th scope="col">Reasoning</th><th scope="col">Locality</th>
+          <th scope="col">Invariance</th><th scope="col">Reasoning</th><th scope="col">Preservation</th>
+          <th scope="col">Reasoning</th><th scope="col">Preservation</th>
+          <th scope="col">Reasoning</th><th scope="col">Preservation</th>
         </tr>
       </thead>
       <tbody>{families.map((fam) => [
-        <tr key={fam} className="hl-config-family"><th scope="rowgroup" colSpan={11}>{fam}</th></tr>,
+        <tr key={fam} className="hl-config-family"><th scope="rowgroup" colSpan={10}>{fam}</th></tr>,
         ...methods.filter((me) => points.some((p) => p.method === me && p.family === fam)).flatMap((me) => {
           const rows = models.filter((mo) => points.some((p) => p.method === me && p.model === mo))
           return rows.map((mo, i) => {
@@ -115,15 +114,14 @@ function Table({ points, models, methods, families }) {
             const c = all.find((p) => p.selected)
             return <tr key={`${me}-${mo}`}>
               {!i && <th scope="rowgroup" rowSpan={rows.length}>{me}</th>}
-              <td>{mo}</td>
+              <td>{mo}{c?.label && <div className="hl-config-label">{c.label}</div>}</td>
               <td>{ok.length} / {all.length}</td>
               {c ? <>
-                <td className="hl-config-label">{c.label || '–'}</td>
-                <td>{pct(c.rewrite)}</td><td>{pct(c.locality)}</td><td><strong>{pct(c.reasoning)}</strong></td>
-              </> : <td colSpan={4}>No chosen configuration found</td>}
-              <td>{span(ok, 'locality')}</td><td>{span(ok, 'reasoning')}</td>
-              <Peak all={all} metric="reasoning" other="locality" />
-              <Peak all={all} metric="locality" other="reasoning" />
+                <td>{pct(c.invariance)}</td><td><strong>{pct(c.reasoning)}</strong></td><td><strong>{pct(c.preservation)}</strong></td>
+              </> : <td colSpan={3}>No chosen configuration found</td>}
+              <td>{span(ok, 'reasoning')}</td><td>{span(ok, 'preservation')}</td>
+              <Peak all={all} metric="reasoning" other="preservation" />
+              <Peak all={all} metric="preservation" other="reasoning" />
             </tr>
           })
         }),
@@ -137,16 +135,16 @@ function TargetChart({ points, models, methods, target }) {
   const [key, name, detail] = target
   return <figure className="hl-config-chart">
     <figcaption>{name}{detail && <span> ({detail})</span>}</figcaption>
-    <div role="img" aria-label={`Locality versus ${name.toLowerCase()} for every configuration tried, both models; the table above gives the exact selections.`}>
+    <div role="img" aria-label={`Preservation versus ${name.toLowerCase()} for every configuration tried, both models; the table above gives the exact selections.`}>
       <ResponsiveContainer width="100%" height={300}>
         <ScatterChart margin={{ top: 10, left: 0, bottom: 20, right: 12 }}>
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
-          <XAxis dataKey="locality" type="number" domain={[0, 100]} unit="%" name="Locality" stroke="var(--text-dim)"
-            label={{ value: 'Locality (%)', position: 'insideBottom', offset: -12, fill: 'var(--text-dim)' }} />
+          <XAxis dataKey="preservation" type="number" domain={[40, 100]} unit="%" name="Preservation" stroke="var(--text-dim)"
+            label={{ value: 'Preservation (%)', position: 'insideBottom', offset: -12, fill: 'var(--text-dim)' }} />
           <YAxis dataKey={key} type="number" domain={[0, 100]} unit="%" name={name} stroke="var(--text-dim)" width={48} />
           <Tooltip content={<ConfigTip target={target} />} />
           {models.flatMap((mo, j) => methods.map((me, i) => <Scatter key={`${me}-${mo}-frontier`} name={`${me} ${mo}`}
-            data={configurationFrontier(points.filter((p) => p.method === me && p.model === mo), key)}
+            data={configurationFrontier(points.filter((p) => p.method === me && p.model === mo), key, 'preservation')}
             fill={SERIES[i % SERIES.length]} line={{ strokeWidth: 1.3, strokeDasharray: DASHES[j % DASHES.length] }}
             shape={() => null} isAnimationActive={false} />))}
           {models.flatMap((mo, j) => methods.map((me, i) => <Scatter key={`${me}-${mo}`} name={`${me} ${mo}`}

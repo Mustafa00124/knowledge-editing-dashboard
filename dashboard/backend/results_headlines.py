@@ -258,23 +258,28 @@ def _fluency_rows(source):
     out = []
     for method, by_model in SR.pick_runs(source).items():
         for model, info in by_model.items():
-            steps = SR._load_steps(info["_dir"])
-            base = steps.get(0)
-            if not base:
-                continue
-            before = {e["record_id"]: e for e in base.get("records") or []}
-            by_step = {}
-            for rid, held in SR._record_steps(steps).items():
-                rec, step = records.get(rid), held[-1]
-                if rec is None or rid not in before:
-                    continue
-                if step not in by_step:
-                    by_step[step] = {e["record_id"]: e for e in steps[step].get("records") or []}
-                e1, g1, n1 = _flu_counts(by_step[step][rid])
-                e0, g0, n0 = _flu_counts(before[rid])
-                out.append({"method": method, "model": model, "record": rid, "operation": rec.get("edit_operation"),
-                            "kind": _kind(rec), "topic": rec.get("topic") or NA, "revision": rec.get("revision") or NA,
-                            "e1": e1, "e0": e0, "g1": g1, "n1": n1, "g0": g0, "n0": n0})
+            out.extend(_run_fluency_rows(method, model, info["_dir"], records))
+    return out
+
+
+def _run_fluency_rows(method, model, run_dir, records):
+    steps = SR._load_steps(run_dir)
+    base = steps.get(0)
+    if not base:
+        return []
+    before = {e["record_id"]: e for e in base.get("records") or []}
+    by_step, out = {}, []
+    for rid, held in SR._record_steps(steps).items():
+        rec, step = records.get(rid), held[-1]
+        if rec is None or rid not in before:
+            continue
+        if step not in by_step:
+            by_step[step] = {e["record_id"]: e for e in steps[step].get("records") or []}
+        e1, g1, n1 = _flu_counts(by_step[step][rid])
+        e0, g0, n0 = _flu_counts(before[rid])
+        out.append({"method": method, "model": model, "record": rid, "operation": rec.get("edit_operation"),
+                    "kind": _kind(rec), "topic": rec.get("topic") or NA, "revision": rec.get("revision") or NA,
+                    "e1": e1, "e0": e0, "g1": g1, "n1": n1, "g0": g0, "n0": n0})
     return out
 
 

@@ -119,18 +119,20 @@ def test_unavailable_tuning_runs_are_explicit():
     assert card["chart"] is None
 
 
-def config(method, family, locality, reasoning, selected=False, failed=()):
-    return dict(method=method, model="M", family=family, locality=locality, reasoning=reasoning,
-                selected=selected, eligible=not failed, failed=list(failed), settings={})
+def config(method, family, preservation, reasoning, selected=False, failed=(), invariance=70, rewrite=100):
+    return dict(method=method, model="M", family=family, preservation=preservation, reasoning=reasoning,
+                invariance=invariance, rewrite=rewrite, selected=selected, eligible=not failed,
+                failed=list(failed), settings={}, records=60)
 
 
 def test_family_card_separates_a_real_lead_from_a_selected_one():
-    points = [config("FT-M", "Finetuning", 72, 60, selected=True),
+    points = [config("FT-M", "Finetuning", 72, 60, selected=True, invariance=80),
               config("FT-M", "Finetuning", 92, 52),                        # finetuning can preserve too
-              config("AlphaEdit", "Locate-and-edit", 85, 45, selected=True),
-              config("AlphaEdit", "Locate-and-edit", 70, 58, failed=[["rewrite", 80, 90]])]
+              config("AlphaEdit", "Locate-and-edit", 85, 45, selected=True, invariance=60),
+              config("AlphaEdit", "Locate-and-edit", 70, 58, failed=[["rewrite", 80, 90]], invariance=65)]
     card = R.tuning_card(points=points)
-    assert card["verdict"] == "Reasoning lead holds everywhere; locality lead is our selection"
-    assert "52 vs AlphaEdit 45" in card["answer"]          # matched at locate-and-edit's locality
+    assert card["verdict"] == ("Invariance and reasoning leads hold everywhere; rewrite tied at the ceiling; "
+                               "preservation lead is our selection"), card["verdict"]
+    assert "52 vs AlphaEdit 45" in card["answer"]          # matched at locate-and-edit's preservation
     points[3]["reasoning"] = 61                              # a gate-failing setting now out-reasons the pick
-    assert R.tuning_card(points=points)["verdict"].startswith("Reasoning lead depends on settings")
+    assert "reasoning lead depends on settings" in R.tuning_card(points=points)["verdict"]

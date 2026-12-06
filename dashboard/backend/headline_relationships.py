@@ -664,24 +664,27 @@ def tuning_sig():
 
 def tuning_points():
     return sigcache.cached("tuning", "configurations",
-                           lambda: (tuning_sig(), sigcache.code_sig("headline_relationships",
+                           lambda: (tuning_sig(), sigcache.code_sig("headline_relationships", "tuning_levels",
                                                                     str(config.PROJECT_ROOT / "scripts" / "rank_methods.py"))),
                            _tuning_points)
 
 
 def _tuning_points():
-    """Every configuration tuning tried on the 120 validation records (steps 2
-    to 4) for the main methods, scored and gated as tuning scored them
-    (scripts/rank_methods.py). Step 1 used 20 other records and is left out."""
+    """Every configuration tuning tried on the validation records (steps 2 to
+    4) for the main methods. Gates and the choice are tuning's own
+    (scripts/rank_methods.py); the scores shown are our levels, computed as
+    the main results compute them (tuning_levels). Step 1 used 20 other
+    records and is left out."""
     import importlib.util
     import headline_cards as H
+    import tuning_levels
     spec = importlib.util.spec_from_file_location("rank_methods", config.PROJECT_ROOT / "scripts" / "rank_methods.py")
     RM = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(RM)
     final_path = DOCS / "step4_final.json"
     final = json.loads(final_path.read_text()) if final_path.exists() else {}
     chosen = {v.get("dir") for v in final.values()}
-    points = []
+    found = []
     for sweep_json in sorted((config.RESULTS_DIR / "investigations").glob("*/sweeps/*/sweep.json")):
         try:
             label = json.loads(sweep_json.read_text()).get("label") or ""
@@ -696,21 +699,24 @@ def _tuning_points():
             except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError):
                 continue
             method = summary.get("method")
-            if method not in FINETUNING + LOCATE or any(scores.get(k) is None for k in ("gen", "prop", "spec", "para", "xl")):
+            if method not in FINETUNING + LOCATE or RM.objective(scores) is None:
                 continue
-            failed = [[GATE_NAMES[k], None if scores.get(k) is None else round(100 * scores[k], 1), 100 * t]
-                      for k, t in RM.GATES.items() if scores.get(k) is None or scores[k] < t]
-            rel = str(run.relative_to(config.PROJECT_ROOT))
-            points.append({
-                "method": H.lab("method", method), "model": H.lab("model", summary.get("model")),
-                "family": "Finetuning" if method in FINETUNING else "Locate-and-edit",
-                "step": label.split(":")[0].replace("Tuning v3 ", "").capitalize(), "run": run.name,
-                "settings": summary.get("hparam_overrides") or {}, "eligible": not failed, "failed": failed,
-                "selected": rel in chosen, "locality": 100 * scores["spec"],
-                "reasoning": 100 * (scores["gen"] + scores["prop"]) / 2, "portability": 100 * scores["gen"],
-                "invariance": 100 * (scores["para"] + scores["xl"]) / 2, "propositional": 100 * scores["prop"],
-                "rewrite": None if scores.get("rw") is None else 100 * scores["rw"],
-                "objective": 100 * RM.objective(scores)})
+            found.append((str(run.relative_to(config.PROJECT_ROOT)), method, summary, scores, label))
+    ours = tuning_levels.levels([(rel, method, summary.get("model")) for rel, method, summary, _, _ in found], tuning_sig)
+    points = []
+    for rel, method, summary, scores, label in found:
+        lv = ours.get(rel)
+        if not lv or any(lv.get(k) is None for k in tuning_levels.LEVELS):
+            continue
+        failed = [[GATE_NAMES[k], None if scores.get(k) is None else round(100 * scores[k], 1), 100 * t]
+                  for k, t in RM.GATES.items() if scores.get(k) is None or scores[k] < t]
+        points.append({
+            "method": H.lab("method", method), "model": H.lab("model", summary.get("model")),
+            "family": "Finetuning" if method in FINETUNING else "Locate-and-edit",
+            "step": label.split(":")[0].replace("Tuning v3 ", "").capitalize(), "run": rel.rsplit("/", 1)[-1],
+            "settings": summary.get("hparam_overrides") or {}, "eligible": not failed, "failed": failed,
+            "selected": rel in chosen, "objective": 100 * RM.objective(scores),
+            **{k: lv.get(k) for k in tuning_levels.LEVELS + tuning_levels.PARTS}, "records": lv.get("records")})
     _label_settings(points)
     return points
 
@@ -756,36 +762,44 @@ def _label_settings(points):
             p["label"] = ", ".join(f"{SETTING_NAMES.get(k, k)} {_short(p['settings'][k])}" for k in shown)
 
 
+FT_LEADS = ("rewrite", "invariance", "reasoning")   # where the main results put finetuning clearly ahead
+LE_LEAD = "preservation"                            # and locate-and-edit
+
+
 def _family_findings(points):
-    """Per model: can locate-and-edit reach finetuning's reasoning, and can
-    finetuning reach locate-and-edit's locality, in any setting tried?"""
+    """Per model: can any locate-and-edit setting reach the chosen finetuning
+    configurations on each finetuning lead, and can finetuning reach the
+    chosen locate-and-edit preservation while passing every gate?"""
     out = []
     for model in sorted({p["model"] for p in points}):
         P = [p for p in points if p["model"] == model]
-        pick = lambda fam: [p for p in P if p["family"] == fam and p["selected"]]
-        ft_pick, le_pick = pick("Finetuning"), pick("Locate-and-edit")
-        le_all = [p for p in P if p["family"] == "Locate-and-edit"]
-        ok = [p for p in P if p["eligible"]]
+        fam = lambda f, only=None: [p for p in P if p["family"] == f and (only is None or p[only])]
+        ft_pick, le_pick = fam("Finetuning", "selected"), fam("Locate-and-edit", "selected")
+        le_all, ft_ok, ok = fam("Locate-and-edit"), fam("Finetuning", "eligible"), [p for p in P if p["eligible"]]
         if not (ft_pick and le_pick and le_all):
             continue
-        ft_reason = (min(p["reasoning"] for p in ft_pick), max(p["reasoning"] for p in ft_pick))
-        le_loc = (min(p["locality"] for p in le_pick), max(p["locality"] for p in le_pick))
-        le_best = max(le_all, key=lambda p: (p["reasoning"], p["locality"]))
-        ft_ok = [p for p in ok if p["family"] == "Finetuning"]
-        ft_loc = max(ft_ok, key=lambda p: (p["locality"], p["reasoning"])) if ft_ok else None
-        at = lambda fam: max([p for p in ok if p["family"] == fam and p["locality"] >= le_loc[0]],
-                             key=lambda p: p["reasoning"], default=None)
-        out.append({"model": model, "ft_reason": ft_reason, "le_loc": le_loc, "le_best": le_best,
-                    "reason_holds": le_best["reasoning"] < ft_reason[0], "ft_loc": ft_loc,
-                    "loc_holds": not ft_loc or ft_loc["locality"] < le_loc[0],
+        rng = lambda ps, k: (min(p[k] for p in ps), max(p[k] for p in ps))
+        leads = {}
+        for k in FT_LEADS:
+            best = max(le_all, key=lambda p: (p[k], p[LE_LEAD]))
+            lo, hi = rng(ft_pick, k)
+            reach = "none" if best[k] < lo else "some" if best[k] < hi else "all"
+            leads[k] = {"picks": (lo, hi), "best": best, "reach": reach, "holds": reach == "none",
+                        "ceiling": lo >= 99 and best[k] >= 99}
+        le_pres = rng(le_pick, LE_LEAD)
+        ft_best = max(ft_ok, key=lambda p: (p[LE_LEAD], p["reasoning"])) if ft_ok else None
+        at = lambda f: max([p for p in ok if p["family"] == f and p[LE_LEAD] >= le_pres[0]],
+                           key=lambda p: p["reasoning"], default=None)
+        out.append({"model": model, "leads": leads, "le_pres": le_pres, "ft_best": ft_best,
+                    "pres_holds": not ft_best or ft_best[LE_LEAD] < le_pres[0],
                     "ft_at": at("Finetuning"), "le_at": at("Locate-and-edit")})
     return out
 
 
 def tuning_card(points=None):
     import headline_cards as H
-    question = ("Are the family strengths real, or a product of the hyperparameters we picked? (Finetuning "
-                "reasons better, locate-and-edit preserves unrelated facts better.)")
+    question = ("Are the family strengths real, or a product of the hyperparameters we picked? (In the main "
+                "results finetuning leads on rewrite, invariance and reasoning; locate-and-edit on preservation.)")
     points = tuning_points() if points is None else points
     if not points:
         return H.card("tuning_bias", question,
@@ -794,48 +808,71 @@ def tuning_card(points=None):
                       "Requires the tuning v3 sweep runs; this question uses validation, not test.")
     found = _family_findings(points)
     rng = lambda a, b: f"{a:.0f}" if round(a) == round(b) else f"{a:.0f}–{b:.0f}"
-    parts = []
+    parts, verdict = [], None
     if found:
-        reason = all(f["reason_holds"] for f in found)
-        parts.append(
-            ("Reasoning: no locate-and-edit setting we tried, gate failures included, reasons as well as the chosen "
-             if reason else "Reasoning: some locate-and-edit settings reason as well as the chosen ")
-            + "finetuning configurations: "
-            + "; ".join(f"{f['model']}: best {f['le_best']['reasoning']:.0f} ({f['le_best']['method']}) vs finetuning "
-                        f"picks {rng(*f['ft_reason'])}" for f in found) + ".")
-        loc = all(f["loc_holds"] for f in found)
-        line = ("Locality: " + ("finetuning never reaches locate-and-edit's locality while passing every gate: "
-                                if loc else "every model has finetuning settings that pass every gate above "
-                                "locate-and-edit's chosen locality: ")
-                + "; ".join(f"{f['model']}: up to {f['ft_loc']['locality']:.0f}% ({f['ft_loc']['method']}) vs "
-                            f"locate-and-edit picks {rng(*f['le_loc'])}%" for f in found if f["ft_loc"]) + ".")
+        held, mostly, depends, ceiling = [], [], [], []
+        order = ("none", "some", "all")
+        for k in FT_LEADS:
+            reach = max((f["leads"][k]["reach"] for f in found), key=order.index)
+            if all(f["leads"][k]["ceiling"] for f in found):
+                ceiling.append(k)
+                lead = "both families have settings at the ceiling, so there is no lead to test"
+            else:
+                {"none": held, "some": mostly, "all": depends}[reach].append(k)
+                lead = {"none": "no locate-and-edit setting we tried, gate failures included, reaches any of",
+                        "some": "the best locate-and-edit setting, gate failures included, reaches only the weaker of",
+                        "all": "locate-and-edit settings match the best of"}[reach] + " the chosen finetuning configurations"
+            parts.append(
+                f"{H.LABEL[k]}: " + lead + " ("
+                + "; ".join(f"{f['model']}: best {f['leads'][k]['best'][k]:.0f} ({f['leads'][k]['best']['method']}) "
+                            f"vs finetuning picks {rng(*f['leads'][k]['picks'])}" for f in found) + ").")
+        pres = all(f["pres_holds"] for f in found)
+        line = ("Preservation: " + ("finetuning never reaches locate-and-edit's preservation while passing every gate"
+                                    if pres else "every model has finetuning settings that pass every gate at or above "
+                                    "locate-and-edit's chosen preservation")
+                + " (" + "; ".join(f"{f['model']}: up to {f['ft_best']['preservation']:.0f} ({f['ft_best']['method']}) "
+                                   f"vs locate-and-edit picks {rng(*f['le_pres'])}" for f in found if f["ft_best"]) + ").")
         matched = [f for f in found if f["ft_at"] and f["le_at"]]
         if matched:
-            line += (" At locate-and-edit's own locality, the best finetuning setting reasons "
+            line += (" At locate-and-edit's own preservation, the best finetuning setting reasons "
                      + ("as well or better" if all(f["ft_at"]["reasoning"] >= f["le_at"]["reasoning"] for f in matched)
                         else "worse in places")
                      + ": " + "; ".join(f"{f['model']} {f['ft_at']['method']} {f['ft_at']['reasoning']:.0f} vs "
                                         f"{f['le_at']['method']} {f['le_at']['reasoning']:.0f}" for f in matched) + ".")
         parts.append(line)
-        if not loc:
-            parts.append("Finetuning's lower locality in the main runs comes from our objective, which maximised "
-                         "reasoning and transfer and only required locality of 70%.")
-        verdict = (("Reasoning lead holds everywhere" if reason else "Reasoning lead depends on settings") + "; "
-                   + ("locality lead too" if loc else "locality lead is our selection"))
+        if not pres:
+            parts.append("Finetuning's lower preservation in the main runs comes from the tuning objective, which "
+                         "maximised transfer and only required locality of 70%.")
+        word = lambda ks: _and([H.LABEL[k].lower() for k in ks])
+        bits = []
+        if held:
+            bits.append(f"{word(held)} lead{'s' if len(held) > 1 else ''} hold{'' if len(held) > 1 else 's'} everywhere")
+        if mostly:
+            bits.append(f"{word(mostly)} mostly")
+        if ceiling:
+            bits.append(f"{word(ceiling)} tied at the ceiling")
+        if depends:
+            bits.append(f"{word(depends)} lead{'s' if len(depends) > 1 else ''} depend{'' if len(depends) > 1 else 's'} "
+                        "on settings")
+        bits.append("preservation lead too" if pres else "preservation lead is our selection")
+        verdict = "; ".join(bits)
+        verdict = verdict[0].upper() + verdict[1:]
     else:
-        verdict = None
         parts.append("The chosen configurations are missing, so selections cannot be compared.")
     n_ok = sum(p["eligible"] for p in points)
+    n_rec = max((p.get("records") or 0) for p in points)
     return H.card(
         "tuning_bias", question, " ".join(parts),
-        f"Every configuration tuning tried on the 120 validation records, steps 2 to 4: {len(points)} settings, "
-        f"{n_ok} passing every gate, one seed. Each is scored as tuning scored it (scripts/rank_methods.py). "
-        "Reasoning here is the mean of known derived portability and propositional consistency; surface "
-        "transfer is paraphrase and cross-lingual. Gates: rewrite ≥90%, locality ≥70%, answer diversity ≥75% "
-        "and grammar ≥90% of the unedited model. The chosen configuration is the one tuning kept at step 4: the "
-        "highest tuning objective (mean of paraphrase, portability, cross-lingual and propositional) among "
-        "settings passing every gate. Ringed marks are the chosen ones; hollow marks and red table cells fail a "
-        "gate, and the table names the gate and its value. Step 1 (20 other records) "
-        "is left out. Validation only, no test records; a difference of a few points is within seed noise. "
-        "This card ignores the main-results answer filter.",
+        f"Every configuration tuning tried in steps 2 to 4: {len(points)} settings, {n_ok} passing every gate, one "
+        f"seed, on the validation split's revision records (up to {n_rec}). The scores are our levels, computed "
+        "exactly as in the main results, with the same answer filter as their default (answers that already gave "
+        "the edit's answer before editing are left out): rewrite = direct; invariance = paraphrase, contextual, "
+        "cross-lingual and answer retraction; reasoning = propositional, concept, relational and premise revision; "
+        "preservation = locality and fluency. The gates and the choice are tuning's own, on all 120 validation "
+        "records: a setting passes when rewrite ≥90%, locality ≥70%, answer diversity ≥75% and grammar ≥90% of the "
+        "unedited model, and the chosen one (step 4) has the highest tuning objective (mean of paraphrase, known "
+        "derived portability, cross-lingual and propositional) among those that pass. Ringed marks are the chosen "
+        "settings; hollow marks and red table cells fail a gate, and the table names the gate and its value. Step 1 "
+        "(20 other records) is left out. Validation only, no test records; a difference of a few points is within "
+        "seed noise. This card does not follow the page's answer filter.",
         {"type": "configurations", "points": points}, verdict=verdict)
