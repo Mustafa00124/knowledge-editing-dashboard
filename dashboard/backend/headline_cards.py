@@ -833,6 +833,51 @@ def _wins_text(methods, wins, a, b):
             f"{lab('model', model)}.")
 
 
+def model_cost_card(cost, models, methods):
+    """Compare models on matched methods, keeping missing costs out of averages."""
+    timing_methods = [m for m in methods if all(
+        (cost.get((m, mo), {}).get("edit_sec") or 0) > 0
+        and (cost.get((m, mo), {}).get("edits") or 0) > 0 for mo in models)]
+    memory_methods = [m for m in methods if all(
+        (cost.get((m, mo), {}).get("mem") or 0) > 0 for mo in models)]
+    if not models or not (timing_methods or memory_methods):
+        return None
+    rows = []
+    for mo in models:
+        sec = (statistics.mean(cost[(m, mo)]["edit_sec"] / cost[(m, mo)]["edits"] for m in timing_methods)
+               if timing_methods else None)
+        mem = (statistics.mean(cost[(m, mo)]["mem"] / 1024 for m in memory_methods)
+               if memory_methods else None)
+        rows.append((mo, sec, mem))
+    text, verdicts = [], []
+    if timing_methods:
+        fast, slow = min(rows, key=lambda r: r[1]), max(rows, key=lambda r: r[1])
+        if len(models) > 1 and fast[1] != slow[1]:
+            text.append(f"{lab('model', fast[0])} has the lowest average editing time ({fmt(fast[1])} s per edit); "
+                        f"{lab('model', slow[0])} takes {fmt(slow[1])} s ({fmt(slow[1] / fast[1], 2)}× as long).")
+            verdicts.append(f"{lab('model', fast[0])} faster")
+        else:
+            text.append(f"Average editing time is {fmt(fast[1])} s per edit.")
+    if memory_methods:
+        low, high = min(rows, key=lambda r: r[2]), max(rows, key=lambda r: r[2])
+        if len(models) > 1 and low[2] != high[2]:
+            text.append(f"{lab('model', low[0])} has the lowest mean peak GPU memory ({fmt(low[2])} GB), "
+                        f"compared with {fmt(high[2])} GB for {lab('model', high[0])}.")
+            verdicts.append(f"{lab('model', low[0])} less memory")
+        else:
+            text.append(f"Mean peak GPU memory is {fmt(low[2])} GB.")
+    return card(
+        "cost", "What does editing each model cost in time and GPU memory?", " ".join(text),
+        "From the main-run summaries across all edit operations, independently of the answer filter. Divide each "
+        "run's editing seconds by its number of edits (evaluation excluded), then average equally over the same "
+        f"{len(timing_methods)} methods with valid timing on every model. Memory is the mean of per-run GPU "
+        f"memory peaks over the same {len(memory_methods)} methods with measurements on every model, not a "
+        "combined peak. Missing measurements are omitted, not counted as zero.",
+        {"type": "table", "columns": ["Model", "Seconds per edit", "Mean peak GPU memory (GB)"],
+         "rows": [[lab("model", mo), fmt(sec), fmt(mem)] for mo, sec, mem in rows]},
+        verdict="; ".join(verdicts) if verdicts else "Recorded editing costs")
+
+
 def tab_models(D, ctx):
     cards = []
     models = D.levels("model")
@@ -910,6 +955,9 @@ def tab_models(D, ctx):
     cards.append(card("failures", "When a model fails, how does it fail?", failure_text(fc, "model"),
                       REVISION + " Failed answers on every rewrite, invariance and reasoning question, over all "
                       "methods.", fc, verdict=failure_verdict({**fc, "who": "model"})))
+    cost_card = model_cost_card(ctx["cost"], models, methods)
+    if cost_card:
+        cards.append(cost_card)
     return cards
 
 
@@ -1632,6 +1680,8 @@ def _headlines(source, before):
                           "probes across all operations; pre-edit prevalence always includes all baseline answers.")
         elif key == "methods":
             scope_text += " The configuration diagram uses the saved validation grid, independently of the answer filter."
+        elif key == "models":
+            scope_text = "Performance uses revision records; editing costs cover all operations in the main runs."
         tabs.append({"key": key, "label": label, "scope": scope_text, "cards": cards})
     import headline_tuning
     tabs.append(headline_tuning.tuning_tab())
