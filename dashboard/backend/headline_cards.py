@@ -720,9 +720,9 @@ def tab_methods(D, ctx):
     widest = max(spread, key=spread.get) if spread else None
     cards.append(card(
         "profiles", "What is each method good and bad at, compared with the others?", "; ".join(lines) + ".",
-        REVISION + " Each second-level part per method over both models. Strengths and weaknesses are relative: "
+        REVISION + " Each individual evaluation metric per method over both models. Strengths and weaknesses are relative: "
         "the method's score minus the average method's on that part.",
-        grid_chart("Method", "Part", [lab("method", m) for m in methods], [LABEL[p] for p in leaves], vals,
+        grid_chart("Method", "Evaluation metric", [lab("method", m) for m in methods], [LABEL[p] for p in leaves], vals,
                    best="col", col_groups=leaf_groups(leaves)),
         verdict=f"They differ most on {mlow(widest)}" if widest else None))
     # 4. Families.
@@ -761,8 +761,9 @@ def tab_methods(D, ctx):
             if ld and ld[2]:
                 tops[v] = ld[0]
         c = Counter(tops.values())
-        rows_c.append([cap(_factor_word(key)), str(len(tops)), str(len(c)),
-                       ", ".join(f"{lab('method', m)} {n}" for m, n in c.most_common())])
+        row_label = {"model": "Models", "kind": "Knowledge forms", "topic": "Topics"}[key]
+        rows_c.append([row_label, str(len(tops)), str(len(c)),
+                       ", ".join(f"{lab('method', m)}: {n}" for m, n in c.most_common())])
         if len(c) > 1:
             changers.append(_factor_word(key))
     tops = {}
@@ -771,16 +772,19 @@ def tab_methods(D, ctx):
         if ld and ld[2]:
             tops[p] = ld[0]
     c = Counter(tops.values())
-    rows_c.append(["Second-level part", str(len(tops)), str(len(c)),
-                   ", ".join(f"{lab('method', m)} {n}" for m, n in c.most_common())])
+    rows_c.append(["Evaluation metrics", str(len(tops)), str(len(c)),
+                   ", ".join(f"{lab('method', m)}: {n}" for m, n in c.most_common())])
     if len(c) > 1:
-        changers.append("second-level part")
+        changers.append("evaluation metric")
     cards.append(card(
-        "rank_changers", "Which factors change which method comes out on top?",
-        ("The leading method changes across " + join(changers) + ".") if changers else "The same method leads everywhere.",
-        REVISION + " Within each level of a factor, the method with the best average of the four levels; for the "
-        "last row, the method with the best score on each second-level part.",
-        {"type": "table", "columns": ["Factor", "Levels", "Different leaders", "Leads"], "rows": rows_c},
+        "rank_changers", "Does the best method depend on the model, knowledge form, topic or evaluation metric?",
+        ("The method ranked first varies by " + join(changers) + ".") if changers else "The same method ranks first in every comparison.",
+        REVISION + " For each model, knowledge form and topic, rank methods by the average of rewrite, invariance, "
+        "reasoning and preservation. For each evaluation metric (such as paraphrase or locality), rank methods by "
+        "that metric alone. Counts show how many groups or metrics each method ranks first in. These rankings use "
+        "the observed scores; small differences do not establish statistically clear wins.",
+        {"type": "table", "columns": ["Compared across", "Number compared", "Different top methods",
+                                        "How often each method ranks first"], "rows": rows_c},
         verdict=cap(join(changers)) if changers else "None"))
     # 6. Failures.
     fc = failure_chart(D, "method")
@@ -945,7 +949,7 @@ def tab_operations(DA, ctx):
         worsts.append(wp)
     cards.append(card(
         "questions", "Which questions are easiest and hardest in each operation?", "; ".join(lines) + ".",
-        "Each second-level part per edit operation over all runs (a dash: the operation has no such question, "
+        "Each individual evaluation metric per edit operation over all runs (a dash: the operation has no such question, "
         "such as answer retraction on expansion). Best and worst are over the question-based parts. "
         + LEVELS_HOW,
         metric_grid(DA, "operation", leaves, groups=True), verdict=questions_verdict(bests, worsts)))
@@ -1141,7 +1145,7 @@ def tab_forms(D, ctx):
         worsts.append(wp)
     cards.append(card(
         "questions", "Which questions are easiest and hardest for each knowledge form?", "; ".join(lines) + ".",
-        REVISION + " Each second-level part per knowledge form over all runs. Best and worst are over the "
+        REVISION + " Each individual evaluation metric per knowledge form over all runs. Best and worst are over the "
         "question-based parts.",
         metric_grid(D, "kind", leaves, groups=True), verdict=questions_verdict(bests, worsts)))
     rw = {f: D.stat("direct", kind=f) for f in kinds}
@@ -1272,7 +1276,7 @@ def tab_questions(D, ctx):
         "ranking", "Which question types pass best and worst after a revision?",
         f"Best: {mlow(order[0])} ({fmt(avg[order[0]].v, 0)}); worst: {mlow(order[-1])} ({fmt(avg[order[-1]].v, 0)}). "
         "By level, " + "; ".join(by_level) + ".",
-        REVISION + " Each second-level part per method over both models; the best method per part is marked. "
+        REVISION + " Each individual evaluation metric per method over both models; the best method per metric is marked. "
         "Answer diversity and grammar are fluency measures, not questions. " + LEVELS_HOW,
         grid_chart("Method", "Part", [lab("method", m) for m in methods], [LABEL[p] for p in leaves], vals,
                    best="col", col_groups=leaf_groups(leaves)),
