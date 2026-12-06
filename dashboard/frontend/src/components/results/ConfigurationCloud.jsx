@@ -162,6 +162,10 @@ export default function ConfigurationCloud({ chart }) {
   const methods = [...new Set(points.map((p) => p.method))]
   const families = [...new Set(points.map((p) => p.family || 'Methods'))]
   if (!points.length) return <p className="rx-empty">No readable configuration metrics in this checkout.</p>
+  // Points from before the levels were added (an open page kept old data across a code reload).
+  if (points.some((p) => p.preservation == null || p.reasoning == null || p.invariance == null)) {
+    return <p className="rx-empty">These tuning results came from an older version of the backend. Reload the page to see the table and charts.</p>
+  }
   return <div className="hl-configurations">
     <p className="hl-chart-note">Tuning steps 2–4 · {points.length} configurations · 120 validation records · one seed</p>
     <Table points={points} models={models} methods={methods} families={families} />
