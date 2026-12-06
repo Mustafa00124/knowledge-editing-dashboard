@@ -441,3 +441,44 @@ and "St. Louis is in the Central Time Zone").
   iteration could ask each premise on its own ("Which time zone is St. Louis
   in?", "Where does the Gateway Arch stand?") without the edit's subject in
   the answer, and score a record as revised when at least one premise changes.
+
+## To fix before the next run (noted 2026-12-05)
+
+Collected while analysing the main runs. More will be added as the analysis
+goes on.
+
+### Pressing
+
+- **Knowledge forms are not compared fairly.** The forms are asked different
+  kinds of questions: every RBox reasoning question is yes/no and expects
+  "yes", and rule records have no propositional questions. So RBox reasoning
+  looks easy, and reasoning cannot be compared across concept, role, TBox and
+  RBox edits. Details and numbers are in "Revision rule records (TBox, RBox)"
+  above. Fix: give every form the same mix of question formats and kinds
+  (yes/no answers expecting both yes and no, open questions, propositional
+  questions on rule records).
+- **Too many questions get the edit's answer before the edit.** In the main
+  runs (Qwen3-4B and SmolLM3-3B, test split), the unedited model already gives
+  the new answer on 13% of the answers about the edited fact (46,890 answers,
+  locality left out). By operation: expansion 26%, revision 15%, contraction
+  0.3%. By question type: propositional 20%, derived 15%, paraphrase 13%,
+  answer retraction 12%, contextual 10%, direct 7%, cross-lingual 7%. Such a
+  question cannot show that the edit did anything. The Results page drops
+  these answers by default ("Didn't give the edit's answer"), but that only
+  hides the problem. It also shrinks the counts unevenly, so the easier
+  question types lose more. Fix: replace or rewrite the questions the unedited
+  models already answer with the new answer (see also "Expansion reasoning
+  questions are often right before the edit" above).
+
+### Small, keep in mind for the next run
+
+- **Many Claude and Codex reviews are blurred.** Many review marks are shown
+  blurred: the record changed after the review ("record changed since"), so
+  the mark no longer describes the current record. Re-review those records,
+  or clear their marks, before relying on the review state.
+- **Some logic checks are stale.** Some formal checks are out of date: the
+  record, its encoding or the relation catalogue changed after the check ran
+  ("stale: rerun verification"). Rerun verification on the current inputs.
+- **Thinking-mode results are still to do.** The next run also needs the
+  thinking-mode evaluation of the edited models, alongside the standard
+  answers.
