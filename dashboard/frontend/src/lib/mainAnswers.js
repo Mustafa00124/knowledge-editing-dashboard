@@ -12,13 +12,9 @@ export { NONE }
 // The "Before the edit" filter: which answers count, by what the unedited
 // model answered. Locality questions have no such status and always count.
 export const BEFORE = [
-  { key: 'not_edit', label: "Didn't give the edit's answer", levels: ['knew', 'didnt'],
-    title: "Knew the fact or gave another answer: drops questions the model already answered with the edit's answer" },
-  { key: 'knew', label: 'Knew the fact', levels: ['knew'], title: 'Gave the original answer before the edit' },
-  { key: 'didnt', label: "Didn't know it", levels: ['didnt'], title: 'Gave another answer, or none, before the edit' },
-  { key: 'already', label: "Already gave the edit's answer", levels: ['already'],
-    title: 'Already gave the answer the edit should produce: these passes say nothing about the edit' },
-  { key: 'all', label: 'All answers', levels: null, title: 'Every answer, as the run summaries count them' },
+  { key: 'not_edit', label: "Didn't give the edit's answer", levels: ['knew', 'didnt'] },
+  { key: 'knew', label: 'Knew the fact', levels: ['knew'] },
+  { key: 'all', label: 'All answers', levels: null },
 ]
 
 // 1 for each answer the filter keeps.

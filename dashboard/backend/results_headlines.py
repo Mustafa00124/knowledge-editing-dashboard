@@ -209,7 +209,7 @@ def _run_rows(method, model, run_dir, records):
             qt = item["query_type"]
             locality = qt in SR.LOCALITY
             rows.append({
-                "method": method, "model": model, "record": item["record_id"],
+                "method": method, "model": model, "record": item["record_id"], "query": item["key"],
                 "operation": item["operation"], "qtype": qt, "kind": _kind(rec),
                 "topic": rec.get("topic") or NA,
                 "prior": NA if locality else _prior(before.get((item["record_id"], item["key"]))),
@@ -335,6 +335,17 @@ def answers(source=DEFAULT_SOURCE):
     return sigcache.cached("answers", source, lambda: source_sig(source), lambda: _answers(source))
 
 
+def answer_counts(rs):
+    """Coverage of judged answer rows; a query is unique within its record,
+    independent of how many methods or models answered it. UNCLEAR verdicts
+    were judged too, even when they do not contribute a numerical score.
+    """
+    return {"records": len({r["record"] for r in rs}),
+            "queries": len({(r["record"], r["query"]) for r in rs}),
+            "judged_answers": len(rs),
+            "runs": len({(r["method"], r["model"]) for r in rs})}
+
+
 def _answers(source):
     rs = rows(source)
     factors, columns = [], {}
@@ -350,6 +361,9 @@ def _answers(source):
     rcode = {rid: i for i, rid in enumerate(records)}
     return {
         "source": source, "n": len(rs), "factors": factors,
+        "before_counts": {
+            key: answer_counts([r for r in rs if keep is None or r["prior"] == NA or r["prior"] in keep])
+            for key, keep in (("not_edit", {"knew", "didnt"}), ("knew", {"knew"}), ("all", None))},
         "metrics": [{"key": k, "label": l, "description": d, "bit": BIT.get(k), "pooled": k in POOLED,
                      "parts": list(PARTS[k]) if k in PARTS else None, "partial": k in PARTIAL}
                     for k, l, d in METRICS],

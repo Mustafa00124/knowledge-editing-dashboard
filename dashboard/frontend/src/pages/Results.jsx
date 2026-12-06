@@ -46,9 +46,10 @@ export default function Results() {
       <div className="rx-controls rx-before">
         <Picker label="Before the edit" value={pick.before} onChange={(key) => setPick((p) => ({ ...p, before: key }))}
           options={BEFORE.map((o) => ({ key: o.key, label: o.label, title: o.title }))} />
+        <p className="rx-before-note">Filter by the model’s pre-edit answer; locality and fluency always count.</p>
       </div>
       {mode === 'headlines' && (
-        <Headlines before={pick.before} beforeLabel={(BEFORE.find((o) => o.key === pick.before) || BEFORE[0]).label} />
+        <Headlines before={pick.before} />
       )}
       {mode !== 'headlines' && (
         answersError ? <p className="archive-line archive-line-warn">{answersError}</p>
@@ -56,6 +57,14 @@ export default function Results() {
             : !answers.n ? <p className="rx-empty">No main results yet.</p>
               : (
                 <>
+                  {answers.before_counts?.[pick.before] && (
+                    <p className="hl-intro">
+                      {answers.before_counts[pick.before].records.toLocaleString()} records ·{' '}
+                      {answers.before_counts[pick.before].queries.toLocaleString()} unique queries ·{' '}
+                      {answers.before_counts[pick.before].judged_answers.toLocaleString()} judged answers ·{' '}
+                      {answers.before_counts[pick.before].runs} runs
+                    </p>
+                  )}
                   <FactorControls data={answers} pick={pick} setPick={setPick} />
                   {mode === 'table' ? <FactorTable data={answers} pick={pick} /> : <FactorGraph data={answers} pick={pick} />}
                 </>

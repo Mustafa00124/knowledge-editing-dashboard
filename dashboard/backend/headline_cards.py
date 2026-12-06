@@ -1418,7 +1418,7 @@ def _headlines(source, before):
     import headline_tuning
     tabs.append(headline_tuning.tuning_tab())
     value = {"source": source, "before": before, "before_label": BEFORE[before][0], "n": len(rows),
-             "runs": len({(r["method"], r["model"]) for r in rows}), "records": len({r["record"] for r in rows}),
+             **RH.answer_counts(rows),
              "revision_records": len({r["record"] for r in rows if r["operation"] == "replace"}),
              "tabs": tabs}
     return value

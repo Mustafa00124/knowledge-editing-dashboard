@@ -177,7 +177,7 @@ function Chart({ chart }) {
   )
 }
 
-export default function Headlines({ before, beforeLabel }) {
+export default function Headlines({ before }) {
   const [cache, setCache] = useState({})
   const [error, setError] = useState(null)
   const [tab, setTab] = useState('overview')
@@ -196,13 +196,8 @@ export default function Headlines({ before, beforeLabel }) {
   return (
     <div className="hl">
       <p className="hl-intro">
-        {data.runs} runs (5 methods × 2 models) on all {data.records} test records: {data.n.toLocaleString()} judged
-        answers ({beforeLabel.toLowerCase()} before the edit; locality questions and fluency always count). Revision
-        is the main experiment, using {data.revision_records} revision records. Overview also compares factors across
-        operations; Edit operations compares expansion, revision and contraction. The Methods configuration diagram
-        uses validation runs and ignores this answer filter. Results are read in levels: rewrite (direct),
-        invariance (paraphrase, contextual, cross-lingual, answer retraction), reasoning (propositional, concept,
-        relational, premise revision) and preservation (locality, fluency). The tuning tab comes from the tuning runs.
+        {data.records.toLocaleString()} records · {data.queries?.toLocaleString() ?? '…'} unique queries ·{' '}
+        {(data.judged_answers ?? data.n).toLocaleString()} judged answers · {data.runs} runs
       </p>
       <nav className="hl-tabs" aria-label="Headline topics">
         {data.tabs.map((t) => (
