@@ -375,7 +375,7 @@ question offers none.
   born?" (gold Europe; Qwen3-4B before the edit: Africa). After the edit the
   methods pass 58% to 68% of these 67.
 
-### Revision rule records (TBox, RBox)
+### Revision rule records (TBox, RBox): open
 
 From the edited models' answers in the same main runs (5 methods × 2 models),
 revision records, answers the unedited model had not already given. Measured
@@ -403,7 +403,8 @@ revision records, answers the unedited model had not already given. Measured
   questions of any format pass 57% (role), 45% (TBox) and 63% (RBox).
   Concept-reasoning choice questions pass 53% (concept records) and 62%
   (TBox).
-- **Fix needed in the records:** RBox reasoning questions that expect "no"
-  (a pair the new property rules out) or that are not yes/no, and propositional
-  questions on rule records, so reasoning can be compared across knowledge
-  forms.
+- **Status: open, not fixed in this iteration** (noted 2026-12-05). Until it
+  is, reasoning should not be compared across knowledge forms; the Results
+  Knowledge form tab flags it. A later iteration would need RBox reasoning
+  questions that expect "no" (a pair the new property rules out) or that are
+  not yes/no, and propositional questions on rule records.
