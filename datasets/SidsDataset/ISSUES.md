@@ -374,3 +374,36 @@ question offers none.
   Marchetti was born in Lyon" → "On which continent was Odile Marchetti
   born?" (gold Europe; Qwen3-4B before the edit: Africa). After the edit the
   methods pass 58% to 68% of these 67.
+
+### Revision rule records (TBox, RBox)
+
+From the edited models' answers in the same main runs (5 methods × 2 models),
+revision records, answers the unedited model had not already given. Measured
+2026-12-05.
+
+- **Every RBox reasoning question is yes/no and expects "yes".** All 120 of
+  120 (60 records), for example `biology-replace-0015`: "'Preys on' is
+  symmetric" → "Do zebras prey on lions?" (yes). The 14 yes/no TBox reasoning
+  questions also all expect yes. Fact records are balanced (concept and role:
+  120 false/no to 90 true/yes over their propositional and yes/no derived
+  questions).
+- **RBox edits make the model say "yes" about the relation, whatever is
+  asked.** After an RBox revision the models answer "yes" to 90% of answer
+  retraction questions ("Is 'preys on' one-way ...?", gold no), up from 38%
+  before the edit; facts and TBox stay balanced (37 to 49% yes after). On
+  every yes/no question about an RBox edit, questions expecting yes pass 79%
+  and those expecting no 6%. So RBox reasoning (63% after the edit) is
+  inflated: a yes-saying model passes it without reasoning.
+- **Rule records have no propositional questions.** Concept and role records
+  have 90 and 150, the hardest reasoning part (42 to 44% after the edit), so
+  the reasoning level favours rule edits for what they are not asked. Without
+  propositional questions, reasoning is concept 53, role 56, TBox 57, RBox 63.
+- **Matched like for like, RBox is not ahead.** Relational yes/no questions
+  pass 83% on role records (70 answers) and 63% on RBox records; relational
+  questions of any format pass 57% (role), 45% (TBox) and 63% (RBox).
+  Concept-reasoning choice questions pass 53% (concept records) and 62%
+  (TBox).
+- **Fix needed in the records:** RBox reasoning questions that expect "no"
+  (a pair the new property rules out) or that are not yes/no, and propositional
+  questions on rule records, so reasoning can be compared across knowledge
+  forms.

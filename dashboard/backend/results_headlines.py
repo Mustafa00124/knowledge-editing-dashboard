@@ -169,6 +169,24 @@ def _prior(before):
     return "unclear"
 
 
+YES, NO = {"yes", "true"}, {"no", "false"}
+
+
+def _polarity(rec, key):
+    """"yes" or "no" when the question's expected answer is yes/true or
+    no/false (to see whether a group of yes/no questions is balanced),
+    else n/a."""
+    name, _, index = key.partition("[")
+    q = (rec.get("queries") or {}).get(name)
+    if isinstance(q, list):
+        try:
+            q = q[int(index.rstrip("]"))]
+        except (ValueError, IndexError):
+            return NA
+    answer = str((q or {}).get("new_answer")).strip().lower().rstrip(".")
+    return "yes" if answer in YES else "no" if answer in NO else NA
+
+
 def _run_rows(method, model, run_dir, records):
     steps = SR._load_steps(run_dir)
     base = steps.get(0)
@@ -201,6 +219,7 @@ def _run_rows(method, model, run_dir, records):
                 "score": item["score"], "bits": _metric_bits(item), "outcome": _outcome(item),
                 "derivation": item.get("derivation") or NA, "family": FAMILY.get(item.get("derivation"), NA),
                 "hops": item.get("hops") or NA, "form": item.get("form") or NA,
+                "polarity": _polarity(rec, item["key"]),
                 "leak": bool(leak_of(rec, item)) if locality and item["score"] == 0 else False,
             })
     return rows

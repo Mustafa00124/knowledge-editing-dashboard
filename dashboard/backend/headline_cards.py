@@ -1019,6 +1019,10 @@ def tab_forms(D, ctx):
     kinds = D.levels("kind")
     levels = [k for k in LEVEL_KEYS if D.stat(k) is not None]
     only = D.shared("kind")
+    # Rule edits have no propositional questions, the hardest reasoning part:
+    # comparing forms with it in would favour rules for what they are not asked.
+    if any(D.stat("propositional", kind=f) is None for f in kinds):
+        only = only - {"propositional"}
     lines = []
     for k in levels:
         pairs = [(f, D.stat(k, only, kind=f)) for f in kinds]
@@ -1030,10 +1034,15 @@ def tab_forms(D, ctx):
         lines.append(f"{mlow(k)} is highest for {lab('kind', hi[0])} ({fmt(hi[1].v, 0)}) and lowest for "
                      f"{lab('kind', lo[0])} ({fmt(lo[1].v, 0)}{'' if real else ', within chance'})")
     cards.append(card(
-        "levels", "Which knowledge form is hardest to revise, level by level?", cap("; ".join(lines)) + ".",
+        "levels", "Which knowledge form is hardest to revise, level by level?", cap("; ".join(lines)) + ". "
+        "Reasoning scores are not comparable across forms as they stand: see the next question.",
         REVISION + " Each level per knowledge form over all runs; the best form per level is marked."
-        + missing_text(D, "kind", only) + " " + LEVELS_HOW + " " + CI_HOW,
+        + missing_text(D, "kind", only) + " Reasoning leaves out propositional questions, which rule edits do not "
+        "have. " + LEVELS_HOW + " " + CI_HOW,
         metric_grid(D, "kind", levels + ["overall"], only=only)))
+    fair = _fair_reasoning_card(D, kinds)
+    if fair:
+        cards.append(fair)
     leaves = [p for p in D.leaves()]
     lines = []
     for f in kinds:
@@ -1092,6 +1101,55 @@ def tab_forms(D, ctx):
             "operation and form has.",
             grid_of(DA, "kind", "operation", "overall", best="col", only=o_only)))
     return cards
+
+
+def _fair_reasoning_card(D, kinds):
+    """Can reasoning be compared across knowledge forms? Rules have no
+    propositional questions, and their yes/no reasoning questions may all
+    expect yes: a model that says yes more often after the edit then passes
+    them without reasoning. Answer retraction, which expects no after a
+    revision, shows whether that happened."""
+    reason = D.metric_mask("reasoning_q") | D.metric_mask("propositional")
+    rows, lines, biased = [], [], []
+    for f in kinds:
+        sel = D.where(kind=f) & reason & D.scored
+        pol = D.col("polarity")[sel]
+        n_bin = int(np.isin(pol, ["yes", "no"]).sum())
+        yes_share = 100 * float((pol == "yes").sum()) / n_bin if n_bin else None
+        bin_share = 100 * n_bin / int(sel.sum()) if sel.any() else None
+        yes_pass = D.stat("pool", kind=f, polarity="yes") if n_bin else None
+        no_pass = D.stat("pool", kind=f, polarity="no") if n_bin else None
+        reasoning_q = D.stat("reasoning_q", kind=f)
+        retr = D.stat("retraction", kind=f)
+        rows.append([lab("kind", f), pct(bin_share), pct(yes_share), pct(val(yes_pass)), pct(val(no_pass)),
+                     pct(val(reasoning_q)), pct(val(retr))])
+        if yes_share is not None and yes_share >= 90 and retr and reasoning_q and reasoning_q.v - retr.v >= 25:
+            biased.append((f, bin_share, reasoning_q, retr))
+    text = ""
+    for f, bin_share, rq, retr in biased:
+        text += (f"{lab('kind', f)}: {pct(bin_share)} of its reasoning questions are yes/no and every one expects "
+                 f"yes. Its reasoning passes {pct(rq.v)}, but answer retraction, which expects no, passes only "
+                 f"{pct(retr.v)}: after the edit the model says yes about the relation whatever is asked, so its "
+                 f"reasoning score is inflated. ")
+    prop_less = [f for f in kinds if D.stat("propositional", kind=f) is None]
+    if prop_less:
+        text += (f"{join(lab('kind', f) for f in prop_less)} also {'has' if len(prop_less) == 1 else 'have'} no "
+                 f"propositional questions, the hardest reasoning part for facts. ")
+    if not text:
+        return None
+    text += ("Until the dataset balances these questions, compare forms on the same kind of question, not on the "
+             "reasoning level.")
+    return card(
+        "fair_reasoning", "Can the knowledge forms' reasoning scores be compared?", text,
+        REVISION + " Per knowledge form, over all runs: the share of reasoning questions (propositional and "
+        "determinate derived) that are yes/no, the share of those expecting yes, the pass rate on every yes/no "
+        "question about the edit (any type, so direct and retraction count) when it expects yes and when it "
+        "expects no, reasoning on derived questions, and answer retraction (expects no "
+        "after a revision). A form whose yes/no questions all expect yes, with high reasoning but low retraction, "
+        "is passing by saying yes. Recorded in datasets/SidsDataset/ISSUES.md.",
+        {"type": "table", "columns": ["Knowledge form", "Reasoning: yes/no", "Reasoning yes/no: expecting yes",
+                                      "Any yes/no edit question: pass when it expects yes", "... when it expects no",
+                                      "Derived reasoning", "Answer retraction"], "rows": rows})
 
 
 # ------------------------------------------------------------------ Question types (revision)
