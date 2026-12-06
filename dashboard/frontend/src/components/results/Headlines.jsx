@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  BarChart, Bar, ErrorBar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
+  BarChart, Bar, Cell, ErrorBar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   ScatterChart, Scatter, ReferenceLine, ZAxis,
 } from 'recharts'
 import { SERIES } from './FactorView.jsx'
@@ -41,6 +41,9 @@ function Bars({ chart }) {
         {chart.groups.length > 1 && <Legend />}
         {chart.groups.map((g, i) => (
           <Bar key={g} dataKey={`g${i}`} name={g} fill={SERIES[i % SERIES.length]}>
+            {chart.rows.some((row) => row.faint) && chart.rows.map((row, k) => (
+              <Cell key={k} fillOpacity={row.faint?.[i] ? 0.25 : 1} />
+            ))}
             <ErrorBar dataKey={`e${i}`} width={4} stroke="var(--text)" direction="x" />
           </Bar>
         ))}
@@ -106,7 +109,7 @@ function Grid({ chart }) {
               {chart.values[i].map((v, j) => (
                 <td key={j} style={{ background: cellShade(v) }} title={chart.details?.[i]?.[j]}
                   aria-label={chart.details?.[i]?.[j] ? `${r}, ${chart.cols[j]}: ${show(v)}; ${chart.details[i][j]}` : undefined}
-                  className={best.has(`${i}|${j}`) ? 'is-best' : ''}>
+                  className={[best.has(`${i}|${j}`) && 'is-best', chart.faint?.[i]?.[j] && 'is-faint'].filter(Boolean).join(' ')}>
                   {chart.details ? <button type="button" className="hl-correlation-cell"
                     aria-label={`${r}, ${chart.cols[j]}: ${show(v)}; show sample size and interval`}
                     aria-pressed={selected?.[0] === i && selected?.[1] === j}
@@ -120,7 +123,7 @@ function Grid({ chart }) {
       {chart.best?.length > 0 && <p className="hl-chart-note">Bold: the best in its {chart.best_of || 'column'}.</p>}
       {chart.details && <p className="hl-chart-note" aria-live="polite">
         {selected ? `${chart.rows[selected[0]]} ↔ ${chart.cols[selected[1]]}: ${chart.details[selected[0]][selected[1]]}`
-          : 'Select a cell for its sample size and 95% interval. Positive values mean scores rise together; negative values mean they move in opposite directions.'}
+          : chart.details_hint || 'Select a cell for its sample size and 95% interval. Positive values mean scores rise together; negative values mean they move in opposite directions.'}
       </p>}
     </div>
   )

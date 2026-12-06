@@ -20,6 +20,10 @@ try:
     from threadpoolctl import threadpool_limits
 except ImportError:
     threadpool_limits = None
+try:
+    from scipy.stats import chi2 as _chi2, f as _f
+except ImportError:  # no significance tests, nothing is faded
+    _chi2 = _f = None
 
 FACTORS = ("method", "model", "kind", "topic", "operation")
 FACTOR_NAMES = ("Method", "Model", "Knowledge form", "Topic", "Operation")
@@ -153,56 +157,253 @@ def factor_analysis(rows, outcome="common"):
             "records": len({r["record"] for r in use})}
 
 
+def _record_stats(X, y, rec, R):
+    """Per-record X'X, X'y, y'y: a record-weighted fit is then a weighted sum."""
+    p = X.shape[1]
+    G, b, s = np.zeros((R, p, p)), np.zeros((R, p)), np.zeros(R)
+    order = np.argsort(rec, kind="stable")
+    bounds = np.searchsorted(rec[order], np.arange(R + 1))
+    for r in range(R):
+        ix = order[bounds[r]:bounds[r + 1]]
+        Xr, yr = X[ix], y[ix]
+        G[r], b[r], s[r] = Xr.T @ Xr, Xr.T @ yr, yr @ yr
+    return G, b, s
+
+
+def _sse(Gw, bw, sw, cols):
+    """Residual sum of squares of a least-squares fit on columns cols, per weight row."""
+    g = Gw[:, cols][:, :, cols] + np.eye(len(cols)) * 1e-6
+    coef = np.linalg.solve(g, bw[:, cols][..., None])[..., 0]
+    return sw - np.einsum("dp,dp->d", bw[:, cols], coef)
+
+
+def _wald_p(X, y, rec, cols, test):
+    """Record-clustered Wald test that the coefficients in test (positions within
+    cols) are all zero. Repeated method/model answers on one fact are one cluster."""
+    if _chi2 is None or not len(test):
+        return None
+    Xc = X[:, cols]
+    pinv = np.linalg.pinv(Xc.T @ Xc)
+    coef = pinv @ (Xc.T @ y)
+    score = Xc * (y - Xc @ coef)[:, None]
+    R = int(rec.max()) + 1
+    per = np.zeros((R, len(cols)))
+    np.add.at(per, rec, score)
+    V = pinv @ (per.T @ per) @ pinv * R / max(R - 1, 1)
+    Vt, bt = V[np.ix_(test, test)], coef[test]
+    rank = np.linalg.matrix_rank(Vt)
+    if rank == 0:
+        return None
+    return float(_chi2.sf(bt @ np.linalg.pinv(Vt) @ bt, rank))
+
+
+def variance_shares(rows, outcome, draws=400):
+    """Share of the outcome's variation each factor, pair of factors and fact
+    accounts for, in percent, with a bootstrap over facts and a significance test.
+
+    Factor k (Type II): SSE(all main effects but k) - SSE(all main effects).
+    Pair a x b: SSE(main effects) - SSE(main effects + a x b).
+    Fact: SSE(main effects) - SSE(method + model + one level per fact); topic,
+    form and operation are fixed by the fact, so this is the variation between
+    facts that those three leave unexplained. All over the total sum of squares.
+    Shares are of total variation, so a factor's share does not depend on
+    the others' unexplained noise."""
+    use = [r for r in rows if outcome in r and np.isfinite(r[outcome])]
+    records = sorted({r["record"] for r in use})
+    R = len(records)
+    if R < 10:
+        return None
+    lookup = {k: i for i, k in enumerate(records)}
+    rec = np.array([lookup[r["record"]] for r in use])
+    y = np.array([r[outcome] for r in use])
+    if float(np.var(y)) < 1e-8:
+        return None
+    blocks = design(use)
+    span, at = {}, 1
+    for k in FACTORS:
+        span[k] = list(range(at, at + blocks[k].shape[1]))
+        at += blocks[k].shape[1]
+    main_cols = list(range(at))
+    rng = np.random.default_rng(0)
+    W = np.vstack([np.ones(R), rng.multinomial(R, np.full(R, 1 / R), draws)])
+
+    Xm = matrix(blocks)
+    G, b, s = _record_stats(Xm, y, rec, R)
+    Gw, bw, sw = np.tensordot(W, G, 1), W @ b, W @ s
+    total = sw - bw[:, 0] ** 2 / Gw[:, 0, 0]
+    base = _sse(Gw, bw, sw, main_cols)
+
+    def stat(gain, p):
+        share = 100 * gain / total
+        return {"v": float(share[0]), "lo": float(np.percentile(share[1:], 2.5)),
+                "hi": float(np.percentile(share[1:], 97.5)), "p": p}
+
+    main = {k: stat(_sse(Gw, bw, sw, [c for c in main_cols if c not in span[k]]) - base,
+                    _wald_p(Xm, y, rec, main_cols, span[k])) for k in FACTORS}
+    pairs = {}
+    for pair in itertools.combinations(FACTORS, 2):
+        Xp = matrix(blocks, pair=pair)
+        Xp = Xp[:, main_cols + [c for c in range(at, Xp.shape[1]) if Xp[:, c].any()]]
+        Gp, bp, sp = _record_stats(Xp, y, rec, R)
+        full = _sse(np.tensordot(W, Gp, 1), W @ bp, W @ sp, list(range(Xp.shape[1])))
+        pairs[pair] = stat(base - full, _wald_p(Xp, y, rec, list(range(Xp.shape[1])),
+                                                list(range(at, Xp.shape[1]))))
+    # The fact: method + model fitted within facts (Frisch-Waugh), whose record
+    # means absorb topic, form, operation and everything else about the fact.
+    within = np.column_stack([blocks["method"], blocks["model"]])
+    counts = np.bincount(rec, minlength=R)
+    demean = lambda a: a - (np.stack([np.bincount(rec, a[:, j], R) for j in range(a.shape[1])], 1) / counts[:, None])[rec]
+    Xd, yd = demean(within), demean(y[:, None])[:, 0]
+    Gd, bd, sd = _record_stats(Xd, yd, rec, R)
+    inside = _sse(np.tensordot(W, Gd, 1), W @ bd, W @ sd, list(range(Xd.shape[1])))
+    p_fact = None
+    if _f is not None:
+        # Between-fact variation beyond topic, form and operation, against the
+        # variation of one fact's answers across methods and models.
+        df1 = R - 1 - sum(blocks[k].shape[1] for k in ("kind", "topic", "operation"))
+        df2 = len(use) - R - within.shape[1]
+        if df1 > 0 and df2 > 0 and inside[0] > 0:
+            p_fact = float(_f.sf(((base[0] - inside[0]) / df1) / (inside[0] / df2), df1, df2))
+    fact = stat(base - inside, p_fact)
+    return {"main": main, "pairs": pairs, "fact": fact, "explained": 100 * float(1 - base[0] / total[0]),
+            "n": len(use), "records": R}
+
+
+SIG = 0.05
+OUTCOMES = (("common", "Direct + surface transfer"), ("derived", "Derived reasoning"), ("locality", "Locality"))
+
+
+def _sig(st):
+    return st["p"] is not None and st["p"] < SIG
+
+
+def _p(st):
+    if st["p"] is None:
+        return "no test"
+    return "p < 0.001" if st["p"] < 0.001 else f"p = {st['p']:.3f}"
+
+
 def factor_cards(rows):
     import headline_cards as H
-    targets = (("common", "Direct + surface transfer"), ("derived", "Derived reasoning"), ("locality", "Locality"))
-    results = [(key, label, factor_analysis(rows, key)) for key, label in targets]
-    results = [(key, label, result) for key, label, result in results if result is not None]
-    how = ("All edit operations. Analyze three outcomes separately: equal mean of direct, paraphrase, contextual "
-           "and cross-lingual (requiring all four); per-record pass rate on determinate derived questions, known "
-           "before or not; and locality. Propositional and retraction probes are excluded from the common score "
-           "because rules or expansion lack them. Each outcome uses its own complete observations; these are "
-           "distinct tasks, not interchangeable definitions of generalization. Five fixed folds hold out whole "
-           "records across every method and model. Scores are changes in held-out R², in percentage points of "
-           "that outcome's variation. Negative means adding a term worsened prediction. These are descriptive "
-           "associations, not causal importance, significance tests or shares that sum to 100. Reasoning types "
-           "differ by knowledge form; answer filtering can also change the cohorts.")
+    results = [(key, label, variance_shares(rows, key)) for key, label in OUTCOMES]
+    results = [(key, label, res) for key, label, res in results if res is not None]
+    how = ("All edit operations. Three outcomes, analysed separately: the equal mean of direct, paraphrase, "
+           "contextual and cross-lingual (records with all four); the pass rate on determinate derived questions; "
+           "and locality. Propositional and retraction questions are left out of the first because rules or "
+           "expansion lack them. One observation is one fact (record) under one method and model. A factor's share "
+           "is the part of the outcome's total variation that only it accounts for, given the other four (a Type II "
+           "sum of squares over the total), so shares do not add up to 100: variation that two factors explain "
+           "together counts for neither. Which fact is the variation between facts that their topic, form and "
+           "operation leave unexplained. Whiskers: 95% intervals from 400 resamples of whole facts. A share cannot "
+           "be negative, so its interval never reaches zero; whether a factor matters at all is a separate test. "
+           "Faded: not significant at 5%, by a Wald test of the factor's coefficients with standard errors clustered "
+           "by fact (the many answers on one fact are not independent), or for which fact an F-test of differences "
+           "between facts against the spread of one fact's answers across methods and models. These describe this "
+           "experiment; whether they predict new facts is the next question.")
     if not results:
-        return [H.card("factors", "Which factors matter most for editing success?",
-                       "Too few complete records, or no outcome variation, to compare factors under this filter.", how)]
+        return [H.card("factors", "Which factors explain editing success?",
+                       "Too few facts, or no variation in the outcome, to compare factors under this filter.", how)]
     names = dict(zip(FACTORS, FACTOR_NAMES))
-    all_main = [v for _, _, result in results for v in result["main"].values()]
-    chart = H.bars_chart([(names[k], [H._D(result["main"][k], result["main"][k], result["main"][k])
-                                     for _, _, result in results]) for k in FACTORS],
-                        [label for _, label, _ in results], unit=" pts",
-                        domain=(min(-2, min(all_main) - 1), max(5, max(all_main) + 2)))
-    chart["note"] = "Unique held-out prediction gain per outcome; no confidence intervals. Factors can share information."
+    names["fact"] = "Which fact"
+    keys = list(FACTORS) + ["fact"]
+    get = lambda res, k: res["fact"] if k == "fact" else res["main"][k]
+    chart = H.bars_chart([(names[k], [H._D(get(res, k)["v"], get(res, k)["lo"], get(res, k)["hi"])
+                                     for _, _, res in results]) for k in keys],
+                        [label for _, label, _ in results], unit="%",
+                        domain=(0, max(10, 5 * np.ceil(max(get(res, k)["hi"] for _, _, res in results for k in keys) / 5))))
+    for row, k in zip(chart["rows"], keys):
+        row["faint"] = [not _sig(get(res, k)) for _, _, res in results]
+    chart["note"] = "Share of each outcome's variation only this factor accounts for. Faded: not significant at 5%."
     summaries, coverages = [], []
-    heatmaps, interactions = [], []
-    for key, label, result in results:
-        main, pairs = result["main"], result["pairs"]
-        top = max(main, key=main.get)
-        summaries.append(f"{label}: {names[top].lower()} adds most ({main[top]:.1f} points)")
-        coverages.append(f"{label}: {result['records']} facts, {result['n']:,} record × method × model observations")
-        strongest = max(pairs, key=pairs.get)
-        vals = [[None if a == b else pairs.get((a, b), pairs.get((b, a))) for b in FACTORS] for a in FACTORS]
+    for key, label, res in results:
+        ranked = sorted(FACTORS, key=lambda k: -res["main"][k]["v"])
+        top = ranked[0]
+        weak = [names[k].lower() for k in FACTORS if not _sig(res["main"][k])]
+        line = (f"{label}: {names[top].lower()} {res['main'][top]['v']:.0f}%, then {names[ranked[1]].lower()} "
+                f"{res['main'][ranked[1]]['v']:.0f}%; the fact itself {res['fact']['v']:.0f}%")
+        if weak:
+            line += f" ({' and '.join(weak)} not significant)"
+        summaries.append(line)
+        coverages.append(f"{label}: {res['records']} facts, {res['n']:,} fact × method × model observations, "
+                         f"main effects explain {res['explained']:.0f}%")
+    a = H.card("factors", "Which factors explain editing success?", "; ".join(summaries) +
+               ". Shares are of each outcome's total variation; a large share for the fact means facts differ in "
+               "ways their topic, form and operation do not capture.", how + " Coverage: " + "; ".join(coverages) + ".",
+               chart)
+
+    heatmaps, inter = [], []
+    for key, label, res in results:
+        pairs = res["pairs"]
+        cell = lambda a, b: None if a == b else pairs.get((a, b), pairs.get((b, a)))
+        vals = [[None if cell(a, b) is None else cell(a, b)["v"] for b in FACTORS] for a in FACTORS]
+        faint = [[False if cell(a, b) is None else not _sig(cell(a, b)) for b in FACTORS] for a in FACTORS]
+        details = [[None if cell(a, b) is None else
+                    f"{cell(a, b)['v']:.1f}% of the variation (95% interval {cell(a, b)['lo']:.1f} to "
+                    f"{cell(a, b)['hi']:.1f}), {_p(cell(a, b))}; {res['records']} facts, {res['n']:,} observations"
+                    for b in FACTORS] for a in FACTORS]
+        top = max(pairs.values(), key=lambda st: st["v"])["v"]
         heat = H.grid_chart("Factor", "Factor", list(FACTOR_NAMES), list(FACTOR_NAMES), vals, best=None,
-                            unit=" pts", scale=(min(0, min(pairs.values())), max(1, max(pairs.values()))))
-        heat.update(title=label, note="Each cell adds one interaction to all main effects. Positive = better held-out prediction.")
+                            unit=" pts", scale=(0, max(1, top)))
+        heat.update(title=label, faint=faint, details=details,
+                    details_hint="Select a cell for its interval, test and sample size. Greyed: not significant at 5%.",
+                    note="Extra share when the pair's interaction is added to all main effects.")
         heatmaps.append(heat)
-        gain = result["pair_r2"] - result["base_r2"]
-        interactions.append(f"{label}: all pairs change held-out explained variation from {result['base_r2']:.1f}% "
-                            f"to {result['pair_r2']:.1f}% ({gain:+.1f} points); strongest individual addition "
-                            f"{names[strongest[0]].lower()} × {names[strongest[1]].lower()} "
-                            f"({pairs[strongest]:+.1f} points)")
-    a = H.card("factors", "Which factors matter most for editing success?", "; ".join(summaries) +
-               ". Separate outcomes show whether factor importance changes between surface transfer, derived "
-               "reasoning and locality.", how + " Coverage: " + "; ".join(coverages) + ".", chart)
-    b = H.card("interactions", "How much do factors interact, beyond their separate effects?",
-               "; ".join(interactions) + ". A negative combined gain means the full interaction model "
-               "generalized worse; changing a rank alone does not establish a useful interaction.", how,
-               {"type": "panels", "charts": heatmaps})
-    return [a, b]
+        sig = sorted([(st["v"], pr) for pr, st in pairs.items() if _sig(st)], reverse=True)
+        if sig:
+            listed = ", ".join(f"{names[a].lower()} × {names[b].lower()} {v:.1f}%" for v, (a, b) in sig[:3])
+            inter.append(f"{label}: {len(sig)} of {len(pairs)} pairs significant, largest {listed}")
+        else:
+            inter.append(f"{label}: no pair significant")
+    b = H.card("interactions", "Do factors interact, beyond their separate effects?",
+               "; ".join(inter) + ". An interaction means a factor's effect depends on the other one, for example a "
+               "method that suits some models more than others.",
+               "Same outcomes and observations as the previous question. A pair's share is the extra part of the "
+               "total variation explained when that pair's interaction is added to all five main effects. Greyed "
+               "cells are not significant at 5% (Wald test, standard errors clustered by fact); select a cell for "
+               "its 95% interval from 400 resamples of facts.", {"type": "panels", "charts": heatmaps})
+    return [a, b, heldout_card(rows, results)]
+
+
+def _and(words):
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def heldout_card(rows, shares):
+    """Shares are fitted and judged on the same facts; this asks whether each
+    factor still helps predict facts it never saw."""
+    import headline_cards as H
+    names = dict(zip(FACTORS, FACTOR_NAMES))
+    panels, lines = [], []
+    for key, label, res in shares:
+        cv = factor_analysis(rows, key)
+        if cv is None:
+            continue
+        rows_ = [(names[k], [H._D(res["main"][k]["v"], res["main"][k]["v"], res["main"][k]["v"]),
+                             H._D(cv["main"][k], cv["main"][k], cv["main"][k])]) for k in FACTORS]
+        lo = min(-2, min(cv["main"].values()) - 1)
+        hi = max(5, max(max(res["main"][k]["v"], cv["main"][k]) for k in FACTORS) + 2)
+        chart = H.bars_chart(rows_, ["In-sample share", "Held-out gain"], unit=" pts", domain=(lo, hi))
+        chart["title"] = label
+        panels.append(chart)
+        lost = [names[k].lower() for k in FACTORS if res["main"][k]["v"] >= 1 and cv["main"][k] < 0.5 * res["main"][k]["v"]]
+        neg = [names[k].lower() for k in FACTORS if cv["main"][k] < 0]
+        line = f"{label}: main effects explain {res['explained']:.0f}% in sample, {cv['base_r2']:.0f}% of new facts"
+        if lost:
+            line += f"; {_and(lost)} keep{'s' if len(lost) == 1 else ''} less than half of {'its' if len(lost) == 1 else 'their'} share"
+        if neg:
+            line += f"; {_and(neg)} make{'s' if len(neg) == 1 else ''} new-fact predictions slightly worse"
+        lines.append(line)
+    how = ("Five fixed folds hold out whole facts across every method and model; the model is fitted on four and "
+           "scored on the fifth. Held-out gain: how much worse the held-out error gets, in points of the outcome's "
+           "total variation, when the factor is dropped. The in-sample share is the previous question's. A held-out "
+           "gain near the in-sample share means the factor's effect carries over to facts the fit never saw; a much "
+           "smaller or negative gain means much of the in-sample share was fitting these particular facts. Negative "
+           "happens when estimating a factor's levels from four fifths of the facts adds more error than the factor "
+           "removes, typically for a factor with many levels and little real effect.")
+    if not panels:
+        return H.card("heldout", "Would these effects hold on new facts?", "Too few facts to hold any out.", how)
+    return H.card("heldout", "Would these effects hold on new facts?", "; ".join(lines) + ".", how,
+                  {"type": "panels", "charts": panels})
 
 
 def prior_card(rows):

@@ -70,6 +70,24 @@ def test_interaction_improves_held_record_prediction_for_crossover():
     assert result["pair_r2"] > result["base_r2"] + 90
 
 
+def test_variance_shares_find_real_effects_and_fade_null_ones():
+    rng = np.random.default_rng(3)
+    fact = {f"r{j}": rng.normal(0, 10) for j in range(60)}
+    rows = []
+    for j, rec in enumerate(fact):
+        for method in ("ft", "lora", "rome"):
+            for model in ("a", "b"):
+                score = {"ft": 0, "lora": 20, "rome": 40}[method] + fact[rec] + rng.normal(0, 5)
+                rows.append({**observed(rec, method), "model": model, "topic": f"t{j % 4}", "common": score})
+    res = R.variance_shares(rows, "common", draws=100)
+    assert res["main"]["method"]["v"] > 40 and res["main"]["method"]["p"] < 0.001
+    assert res["main"]["method"]["lo"] <= res["main"]["method"]["v"] <= res["main"]["method"]["hi"]
+    assert res["main"]["topic"]["v"] < 3 and res["main"]["model"]["p"] > 0.01
+    assert res["fact"]["v"] > 10 and res["fact"]["p"] < 0.001
+    assert all(st["v"] >= -1e-9 for st in res["pairs"].values())
+    assert res["pairs"]["method", "model"]["v"] < 2
+
+
 def test_constant_scores_have_no_correlation_or_factor_importance():
     rows = [observed(str(i), direct=100, reasoning=float(i), common=100) for i in range(20)]
     assert R.correlation(rows, "direct", "reasoning") is None
