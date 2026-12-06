@@ -33,6 +33,8 @@ def registry():
         return []
 
 
+# The models the main experiments edit (the Datasets page's default dots).
+EDITED_MODELS = ["qwen3-4b", "smollm3-3b"]
 MAIN_MODELS = ["qwen3-4b-instruct-2507", "olmo-3-7b-instruct", "llama-3.1-8b-instruct", "mistral-7b-instruct-v0.1"]
 OTHER_ORDER = [m["key"] for m in registry() if m["key"] not in MAIN_MODELS]
 # Saved copies of earlier runs (a run tagged after its model, e.g. <model>_history_v1)
@@ -307,9 +309,10 @@ def _model_rank(model):
     return (2, 0, model)
 
 
-def audit_status():
+def audit_status(only=None):
     """For the newest audit run per model, a status per current record: its
-    fact and every query (green, red, yellow, na; rules above).
+    fact and every query (green, red, yellow, na; rules above). `only`: a set
+    of models to compute (the rest are never read); None computes every model.
 
     {"models": [ordered], "main_models": [...], "runs": {model: run},
      "audited_at": {model: iso}, "records": {id: {"fact": {model: status},
@@ -319,10 +322,14 @@ def audit_status():
     Cached on the records' and the newest runs' modification times."""
     with _lock:
         newest = _newest_runs()
+        audited = len(newest)
+        if only is not None:
+            newest = {m: v for m, v in newest.items() if m in only}
         records = _records()
         sig = (id(records), AUDIT_QUERIES.stat().st_mtime,
                tuple((m, mt, str(f), _mtime(f / "responses.jsonl")) for m, (mt, f) in sorted(newest.items())))
-        hit = _cache.get("status")
+        slot = ("status", None if only is None else tuple(sorted(only)))
+        hit = _cache.get(slot)
         if hit and hit[0] == sig:
             return hit[1]
         aq = _audit_queries()
@@ -349,8 +356,9 @@ def audit_status():
             "audited_at": {m: datetime.fromtimestamp(newest[m][0], timezone.utc).isoformat(timespec="seconds")
                            for m in models},
             "records": out,
+            "audited": audited,
         }
-        _cache["status"] = (sig, result)
+        _cache[slot] = (sig, result)
         return result
 
 

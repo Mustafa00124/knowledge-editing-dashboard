@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { api } from '../../api.js'
 import AuditDetailModal from './AuditDetailModal.jsx'
 import DerivationModal from './DerivationModal.jsx'
@@ -47,6 +46,20 @@ function OriginalDot({ statuses, models, onOpen }) {
     const st = statuses?.[m] || 'na'
     return `${modelLabel(m)} ${st === 'na' ? 'not asked' : STATUS_TEXT[st] || st}`
   }).join(', ')
+  // Many models (the whole audit): a tally of how many gave the expected
+  // answer, tinted by that share, instead of a dot with a segment per model.
+  if (models.length > 4) {
+    const green = asked.filter((m) => statuses[m] === 'green').length
+    const share = asked.length ? green / asked.length : 0
+    return (
+      <button type="button" className="sids-method-dot sids-audit-tally" disabled={!asked.length}
+        title={asked.length ? `${title}. Click for every model's answer.` : title}
+        style={{ background: `color-mix(in srgb, var(--good) ${Math.round(8 + 40 * share)}%, transparent)` }}
+        onClick={(ev) => { ev.stopPropagation(); onOpen(asked.find((m) => statuses[m] !== 'green') || asked[0]) }}>
+        {asked.length ? `${green}/${asked.length} knew it` : 'not asked'}
+      </button>
+    )
+  }
   return (
     <button type="button" className="sids-method-dot" disabled={!asked.length}
       title={asked.length ? `${title}. Click for details.` : title}
@@ -56,6 +69,9 @@ function OriginalDot({ statuses, models, onOpen }) {
     </button>
   )
 }
+
+// Which models the before-editing dots show: the edited models (always the
+// start), or every model the audit covered, loaded only when picked.
 
 // Review (CRITERIA.md manual rules): who is reviewing in this browser and
 // whether review mode is on (both remembered per browser).
@@ -93,8 +109,10 @@ export default function SidsDatasetBrowser() {
   const [relations, setRelations] = useState({})
   const [relationChecks, setRelationChecks] = useState({})
   const [audit, setAudit] = useState(null)
-  // Pre-edit status dots: the edited models (RUN_MODELS).
+  // Pre-edit status dots: the edited models (RUN_MODELS), or every audited model.
   const [status, setStatus] = useState(null)
+  const [auditScope, setAuditScope] = useState('edited')
+  const [auditCount, setAuditCount] = useState(null)
   const [chain, setChain] = useState(null)
   // The audit dot whose detail modal is open: { record, model, key }.
   const [auditDot, setAuditDot] = useState(null)
@@ -156,12 +174,15 @@ export default function SidsDatasetBrowser() {
     setTimeout(() => document.getElementById(`sids-rec-${rid}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
   }
   useEffect(() => {
-    api.sidsDatasetAuditStatus(RUN_MODELS.join(',')).then(setStatus).catch(() => setStatus(null))
-  }, [])
+    setStatus(null)
+    api.sidsDatasetAuditStatus(auditScope === 'all' ? 'all' : RUN_MODELS.join(','))
+      .then((d) => { setStatus(d); setAuditCount(d.audited ?? (d.models || []).length) })
+      .catch(() => setStatus(null))
+  }, [auditScope])
   const statusModels = status?.models || []
   // The Original dot's segments in the method dots' model order, so a segment
-  // means the same model in both.
-  const dotModels = RUN_MODELS.filter((m) => statusModels.includes(m))
+  // means the same model in both; the whole audit keeps the audit's own order.
+  const dotModels = auditScope === 'all' ? statusModels : RUN_MODELS.filter((m) => statusModels.includes(m))
   const set = (layer) => (value) => setCoordinate((c) => ({ ...c, [layer]: value }))
   // Audit results load once, the first time a chain is opened.
   const openChain = (rec, target) => {
@@ -185,6 +206,7 @@ export default function SidsDatasetBrowser() {
       {records && <DatasetSummary benchmark="SidsDataset" breakdown={sidsBreakdown(pool)} />}
       <div className="sids-criteria-bar">
         <span className="sids-rv-seg sids-split-seg" role="radiogroup" aria-label="Split">
+          <span className="sids-rv-seg-label">Split</span>
           {[['main', 'Main', 'records/: the test set the paper reports'],
             ['dev', 'Dev', 'dev/: the dev split, separate records for hyperparameter tuning']].map(([key, label, title]) => (
             <button key={key} type="button" role="radio" aria-checked={split === key} title={title}
@@ -192,6 +214,16 @@ export default function SidsDatasetBrowser() {
               {label}{records ? ` · ${splitCount(key)}` : ''}
             </button>
           ))}
+        </span>
+        <span className="sids-rv-seg sids-scope-seg" role="radiogroup" aria-label="Models in the before-editing dots">
+          <span className="sids-rv-seg-label">Models</span>
+          {[['edited', `Edited · ${RUN_MODELS.length}`, 'Before-editing dots for the models the main experiments edit'],
+            ['all', `All${auditCount ? ` · ${auditCount}` : ''}`,
+              'Before-editing answers of every audited model (how the main models were chosen); loads when picked. Click a tally for every answer.']]
+            .map(([key, label, title]) => (
+              <button key={key} type="button" role="radio" aria-checked={auditScope === key} title={title}
+                className={`sids-rv-seg-btn${auditScope === key ? ' active' : ''}`} onClick={() => setAuditScope(key)}>{label}</button>
+            ))}
         </span>
         {!methodData && !methodError && <span className="sids-method-legend">Loading method results (up to a minute)…</span>}
         {methodError && <span className="sids-method-legend">{methodError}</span>}
@@ -269,11 +301,7 @@ export default function SidsDatasetBrowser() {
                 <span className="sids-dot-group"><span className="sids-dot-group-label">Reviews</span>
                   <ReviewDots rid={rec.id} item={key} state={reviews} me={meValid} reviewMode={reviewMode} onMark={mark} /></span>
               )}
-              footer={statusModels.length > 0 && (
-                <p className="sids-audit-link">
-                  Responses: <Link to={`/model-audit?record=${encodeURIComponent(rec.id)}`}>Model audit page</Link>
-                </p>
-              )} />
+              footer={null} />
             </div>
           ))}
         </>

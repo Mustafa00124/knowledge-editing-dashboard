@@ -14,8 +14,6 @@ import SeedSensitivity from './pages/SeedSensitivity.jsx'
 import Datasets from './pages/Datasets.jsx'
 import Models from './pages/Models.jsx'
 import Methods from './pages/Methods.jsx'
-import Downloads from './pages/Downloads.jsx'
-import ModelAudit from './pages/ModelAudit.jsx'
 import ThemeSwitcher from './components/ThemeSwitcher.jsx'
 
 // Separate pages, loaded only when opened: choosing Main never fetches sweep
@@ -44,8 +42,6 @@ const PAGE_ACCENT_CLASS = {
   '/methods': 'accent-methods',
   '/experiments': 'accent-experiments',
   '/results': 'accent-results',
-  '/model-audit': 'accent-methods',
-  '/downloads': 'accent-models',
 }
 
 export default function App() {
@@ -60,11 +56,9 @@ export default function App() {
         <div className="navlinks">
           <NavLink to="/datasets" className={linkClass}>Datasets</NavLink>
           <NavLink to="/results" className={linkClass}>Results</NavLink>
+          <NavLink to="/experiments" className={linkClass}>Experiments</NavLink>
           <NavLink to="/models" className={linkClass}>Models</NavLink>
           <NavLink to="/methods" className={linkClass}>Methods</NavLink>
-          <NavLink to="/model-audit" className={linkClass}>Model audit</NavLink>
-          <NavLink to="/experiments" className={linkClass}>Experiments</NavLink>
-          <NavLink to="/downloads" className={linkClass}>Downloads</NavLink>
         </div>
         <ThemeSwitcher />
       </nav>
@@ -94,8 +88,10 @@ export default function App() {
           <Route path="/results/investigations" element={<Suspense fallback={<p className="empty">Loading…</p>}><InvestigationResults /></Suspense>} />
           <Route path="/results/archive" element={<Suspense fallback={<p className="empty">Loading…</p>}><ResultsArchivePage /></Suspense>} />
           <Route path="/results/hyperparameters" element={<Moved to="/results/investigations" />} />
-          <Route path="/model-audit" element={<ModelAudit />} />
-          <Route path="/downloads" element={<Downloads />} />
+          {/* Retired pages: audit answers are on the Datasets page (All audited models), the Model audit
+              headlines on Results; downloads sit where each item is shown (Datasets, Models, the launch notice). */}
+          <Route path="/model-audit" element={<Navigate to="/datasets" replace />} />
+          <Route path="/downloads" element={<Navigate to="/datasets" replace />} />
         </Routes>
       </main>
     </div>

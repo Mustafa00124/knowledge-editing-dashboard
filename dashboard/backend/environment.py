@@ -64,11 +64,11 @@ def machine_blockers(exp_cfg=None):
     if exp_cfg is not None and (not runner_python(exp_cfg) or (
             not os.environ.get("KE_PYTHON") and not sources.experiment_env_ready())):
         blockers.append(
-            "The experiment Python environment is not installed (Downloads page, or "
+            "The experiment Python environment is not installed (install it below, or "
             f"`{SETUP_HINT} --venv`; KE_PYTHON can point at an existing interpreter instead)."
         )
     if not (config.EXTERNAL_DIR / "EasyEdit").exists():
-        blockers.append(f"EasyEdit is not downloaded (Downloads page, or `{SETUP_HINT} --external`).")
+        blockers.append(f"EasyEdit is not downloaded (install it below, or `{SETUP_HINT} --external`).")
     if scheduler() == "local" and not local_gpus():
         blockers.append("No SLURM and no NVIDIA GPU on this machine, so experiments cannot run here.")
     return blockers
@@ -85,10 +85,10 @@ def launch_blockers(exp_cfg, params):
             if option and option.get("available") is False:
                 blockers.append(f"Model {option.get('label', value)} is unavailable: {option.get('note', 'not installed')}.")
         if field["name"] == "method" and value == "cake" and not (config.EXTERNAL_DIR / "CaKE" / "datasets").is_dir():
-            blockers.append("CaKE's training data is not downloaded (Downloads page, or "
+            blockers.append("CaKE's training data is not downloaded (install it below, or "
                             f"`{SETUP_HINT} --cake`).")
         if field.get("control") == "dataset" and value and not os.path.exists(str(value)):
-            blockers.append(f"Dataset file {value} is not downloaded (Downloads page, or `{SETUP_HINT} --datasets`).")
+            blockers.append(f"Dataset file {value} is not downloaded (Datasets page, or `{SETUP_HINT} --datasets`).")
     return blockers
 
 

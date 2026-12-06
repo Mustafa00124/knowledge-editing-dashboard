@@ -71,7 +71,7 @@ export default function Datasets() {
   const localityActive = showLocality && Boolean(subset?.localityFile)
   const { data, loading, error, page, setPage, totalPages } = useDatasetPage(benchmark, missing ? null : subset, viewMode, pageSize, localityActive)
 
-  // A download started here (or on the Downloads page) makes its benchmark
+  // A download started here makes its benchmark
   // browsable as soon as it finishes, without a reload.
   const [installedVersion, setInstalledVersion] = useState(0)
   const { start: startDownload, find: findDownload } = useDownloads({

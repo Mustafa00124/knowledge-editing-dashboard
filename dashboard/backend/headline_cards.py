@@ -1649,9 +1649,10 @@ def headlines(source=RH.DEFAULT_SOURCE, before=DEFAULT_BEFORE):
         raise KeyError(before)
     import headline_tuning
     import headline_relationships
+    import headline_audit
     sig = lambda: (RH.source_sig(source), headline_tuning.inputs_sig(), sigcache.file_sig(RH.SEED_REPORT),
-                   headline_relationships.tuning_sig(),
-                   sigcache.code_sig("headline_cards", "headline_tuning", "headline_relationships"))
+                   headline_relationships.tuning_sig(), headline_audit.inputs_sig(),
+                   sigcache.code_sig("headline_cards", "headline_tuning", "headline_relationships", "headline_audit"))
     return sigcache.cached("headlines", (source, before), sig, lambda: _headlines(source, before))
 
 
@@ -1684,7 +1685,9 @@ def _headlines(source, before):
             scope_text = "Performance uses revision records; editing costs cover all operations in the main runs."
         tabs.append({"key": key, "label": label, "scope": scope_text, "cards": cards})
     import headline_tuning
+    import headline_audit
     tabs.append(headline_tuning.tuning_tab())
+    tabs.append(headline_audit.audit_tab())
     value = {"source": source, "before": before, "before_label": BEFORE[before][0], "n": len(rows),
              **RH.answer_counts(rows),
              "revision_records": len({r["record"] for r in rows if r["operation"] == "replace"}),

@@ -70,7 +70,7 @@ def _mark_missing_files(cfg):
                     continue
                 if not models_reader.installed(config.MODELS_DIR / directory):
                     option["available"] = False
-                    option["note"] = f"weights not downloaded: get {directory} on the Downloads page"
+                    option["note"] = f"weights not downloaded: get {directory} on the Models page"
         if field.get("control") == "dataset":
             for benchmark in field.get("benchmarks", []):
                 for subset in benchmark.get("subsets", []):
@@ -78,7 +78,7 @@ def _mark_missing_files(cfg):
                         continue
                     if not os.path.exists(subset["value"]):
                         subset["available"] = False
-                        subset["note"] = f"not downloaded: get {benchmark_name(subset['value'])} on the Downloads page"
+                        subset["note"] = f"not downloaded: get {benchmark_name(subset['value'])} on the Datasets page"
 
 
 def list_experiment_types():

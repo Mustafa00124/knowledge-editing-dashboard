@@ -1,12 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { formatBytes, isActive } from '../lib/useDownloads.js'
 
 // One item's download control where that item is shown (a missing dataset
 // on the Datasets page, a model card): a Download button, or its progress
 // once queued. `item` is that item's entry from /api/downloads, and
-// `onStart` is useDownloads().start. The Downloads page is the place to pick
-// several at once; this links there.
+// `onStart` is useDownloads().start.
 export default function DownloadAction({ item, onStart, compact = false }) {
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -23,7 +21,6 @@ export default function DownloadAction({ item, onStart, compact = false }) {
         <div className={`progress-track${pct == null ? ' is-indeterminate' : ''}`}>
           <div className="progress-fill" style={{ width: pct == null ? '35%' : `${Math.max(pct, 2)}%` }} />
         </div>
-        {!compact && <Link to="/downloads">Details</Link>}
       </div>
     )
   }
@@ -46,7 +43,6 @@ export default function DownloadAction({ item, onStart, compact = false }) {
         title={item.gated ? 'Gated: accept the license on huggingface.co and run `hf auth login` on this machine first' : undefined}>
         {busy ? 'Queueing…' : `Download${compact ? '' : ` ${item.label}`} (${formatBytes(item.bytes)})`}
       </button>
-      {!compact && <span className="dl-dim">or <Link to="/downloads">choose several on the Downloads page</Link></span>}
       {error && <span className="dl-bar-warning" role="alert">{error}</span>}
     </div>
   )

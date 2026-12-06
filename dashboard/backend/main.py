@@ -61,7 +61,7 @@ def _warm_caches():
     jobs = [("datasets", lambda: datasets_reader.list_benchmarks()),
             ("method dots", lambda: sid_responses.all_method_dots()),
             ("formal status", get_sids_dataset_formal_status),
-            ("audit status", lambda: model_audit_reader.audit_status()),
+            ("audit status", lambda: model_audit_reader.audit_status(set(model_audit_reader.EDITED_MODELS))),
             ("answers", lambda: results_headlines.answers()),
             ("headlines", _warm_headlines)]
     for name, job in jobs:
@@ -1588,11 +1588,12 @@ def get_sids_dataset_audit_status(models: str = "all"):
     (not audited, stale since the record changed, or unclear). A model missing
     from a map: the audit never asks that query. models=main keeps only the
     four main instruct models; a comma list keeps those."""
-    data = model_audit_reader.audit_status()
     if models == "all":
-        return data
+        return model_audit_reader.audit_status()
+    # Only the asked models are read, so the default (the edited models) never
+    # loads the whole audit; "audited" still counts every audited model.
     keep = set(model_audit_reader.MAIN_MODELS if models == "main" else models.split(","))
-    return model_audit_reader.restrict(data, keep)
+    return model_audit_reader.audit_status(keep)
 
 
 @app.get("/api/sids-dataset/audit-detail")
