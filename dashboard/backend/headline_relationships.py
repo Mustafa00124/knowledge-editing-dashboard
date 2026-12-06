@@ -663,7 +663,10 @@ def tuning_sig():
 
 
 def tuning_points():
-    return sigcache.cached("tuning", "configurations", tuning_sig, _tuning_points)
+    return sigcache.cached("tuning", "configurations",
+                           lambda: (tuning_sig(), sigcache.code_sig("headline_relationships",
+                                                                    str(config.PROJECT_ROOT / "scripts" / "rank_methods.py"))),
+                           _tuning_points)
 
 
 def _tuning_points():
@@ -705,8 +708,52 @@ def _tuning_points():
                 "settings": summary.get("hparam_overrides") or {}, "eligible": not failed, "failed": failed,
                 "selected": rel in chosen, "locality": 100 * scores["spec"],
                 "reasoning": 100 * (scores["gen"] + scores["prop"]) / 2, "portability": 100 * scores["gen"],
-                "invariance": 100 * (scores["para"] + scores["xl"]) / 2, "propositional": 100 * scores["prop"]})
+                "invariance": 100 * (scores["para"] + scores["xl"]) / 2, "propositional": 100 * scores["prop"],
+                "rewrite": None if scores.get("rw") is None else 100 * scores["rw"],
+                "objective": 100 * RM.objective(scores)})
+    _label_settings(points)
     return points
+
+
+def _short(v):
+    """A hyperparameter value in a few characters: 0.0006 -> 6e-4, [3..20] -> 3-20."""
+    if isinstance(v, list):
+        if v and all(isinstance(x, int) for x in v) and v == list(range(v[0], v[0] + len(v))):
+            return str(v[0]) if len(v) == 1 else f"{v[0]}-{v[-1]}"
+        return ",".join(map(str, v))
+    if isinstance(v, float) and v and abs(v) < 0.01:
+        m, e = f"{v:.0e}".split("e")
+        return f"{m}e{int(e)}"
+    return str(v)
+
+
+SETTING_NAMES = {"lr": "lr", "v_lr": "lr", "num_steps": "steps", "rank": "rank", "layers": "layers",
+                 "midlayers": "mid layer", "norm_constraint": "norm", "clamp_norm_factor": "clamp",
+                 "nll_factor": "nll", "constraint": "constraint", "nullspace_threshold": "null-space",
+                 "kl_factor": "kl", "mom2_update_weight": "mom2", "weight_decay": "wd", "v_weight_decay": "wd"}
+MAIN_SETTINGS = ("lr", "v_lr", "layers", "midlayers", "rank", "norm_constraint", "clamp_norm_factor", "nll_factor",
+                 "constraint")
+
+
+def _label_settings(points):
+    """Give each point a short label: the main settings tuning searched over
+    for its method and model, plus any other setting it moved away from its
+    usual value (step 4 varied minor settings one at a time)."""
+    import collections
+    groups = {}
+    for p in points:
+        groups.setdefault((p["method"], p["model"]), []).append(p)
+    for ps in groups.values():
+        usual = {}
+        for k in sorted({k for p in ps for k in p["settings"]}):
+            counts = collections.Counter(json.dumps(p["settings"][k]) for p in ps if k in p["settings"])
+            if len(counts) > 1:
+                usual[k] = counts.most_common(1)[0][0]
+        for p in ps:
+            shown = [k for k in usual if k in p["settings"]
+                     and (k in MAIN_SETTINGS or json.dumps(p["settings"][k]) != usual[k])]
+            shown.sort(key=lambda k: (MAIN_SETTINGS.index(k) if k in MAIN_SETTINGS else len(MAIN_SETTINGS), k))
+            p["label"] = ", ".join(f"{SETTING_NAMES.get(k, k)} {_short(p['settings'][k])}" for k in shown)
 
 
 def _family_findings(points):
@@ -785,8 +832,10 @@ def tuning_card(points=None):
         f"{n_ok} passing every gate, one seed. Each is scored as tuning scored it (scripts/rank_methods.py). "
         "Reasoning here is the mean of known derived portability and propositional consistency; surface "
         "transfer is paraphrase and cross-lingual. Gates: rewrite ≥90%, locality ≥70%, answer diversity ≥75% "
-        "and grammar ≥90% of the unedited model. Stars mark the configuration finally chosen (step 4); crosses "
-        "and red table cells fail a gate, and the table names the gate and its value. Step 1 (20 other records) "
+        "and grammar ≥90% of the unedited model. The chosen configuration is the one tuning kept at step 4: the "
+        "highest tuning objective (mean of paraphrase, portability, cross-lingual and propositional) among "
+        "settings passing every gate. Ringed marks are the chosen ones; hollow marks and red table cells fail a "
+        "gate, and the table names the gate and its value. Step 1 (20 other records) "
         "is left out. Validation only, no test records; a difference of a few points is within seed noise. "
         "This card ignores the main-results answer filter.",
         {"type": "configurations", "points": points}, verdict=verdict)
