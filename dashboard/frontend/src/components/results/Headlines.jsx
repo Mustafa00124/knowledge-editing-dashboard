@@ -228,12 +228,22 @@ export default function Headlines({ before }) {
         {(data.judged_answers ?? data.n).toLocaleString()} judged answers · {data.runs} runs
       </p>
       <nav className="hl-tabs" aria-label="Headline topics">
-        {data.tabs.map((t) => (
-          <button key={t.key} type="button" className={`hl-tab${t.key === current.key ? ' is-on' : ''}`}
-            aria-pressed={t.key === current.key} onClick={() => setTab(t.key)}>
-            {t.label}<span className="hl-tab-n">{t.cards.length}</span>
-          </button>
-        ))}
+        {/* The experiment's own factors first; how the setup was chosen
+            (tuning, model audit) on a second row. */}
+        {[['main', null], ['secondary', 'Secondary']].map(([group, title]) => {
+          const tabs = data.tabs.filter((t) => (t.group || 'main') === group)
+          return tabs.length > 0 && (
+            <div key={group} className={`hl-tab-row${title ? ' is-secondary' : ''}`}>
+              {title && <span className="hl-tab-row-title">{title}</span>}
+              {tabs.map((t) => (
+                <button key={t.key} type="button" className={`hl-tab${t.key === current.key ? ' is-on' : ''}`}
+                  aria-pressed={t.key === current.key} onClick={() => setTab(t.key)}>
+                  {t.label}<span className="hl-tab-n">{t.cards.length}</span>
+                </button>
+              ))}
+            </div>
+          )
+        })}
       </nav>
       {current.scope && <p className="hl-scope">{current.scope}</p>}
       <nav className="hl-index" aria-label="Questions">

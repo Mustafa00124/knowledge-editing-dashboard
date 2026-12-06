@@ -1686,8 +1686,10 @@ def _headlines(source, before):
         tabs.append({"key": key, "label": label, "scope": scope_text, "cards": cards})
     import headline_tuning
     import headline_audit
-    tabs.append(headline_tuning.tuning_tab())
-    tabs.append(headline_audit.audit_tab())
+    # Secondary: how the setup was chosen (tuning, model audit), not the
+    # experiment's own factors; the page shows them on a row of their own.
+    tabs.append({**headline_tuning.tuning_tab(), "group": "secondary"})
+    tabs.append({**headline_audit.audit_tab(), "group": "secondary"})
     value = {"source": source, "before": before, "before_label": BEFORE[before][0], "n": len(rows),
              **RH.answer_counts(rows),
              "revision_records": len({r["record"] for r in rows if r["operation"] == "replace"}),
