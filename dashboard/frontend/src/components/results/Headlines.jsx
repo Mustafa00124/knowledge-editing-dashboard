@@ -89,6 +89,7 @@ function Grid({ chart }) {
     ? `color-mix(in srgb, ${SERIES[v < 0 ? 3 : 0]} ${Math.round(6 + 50 * Math.abs(v))}%, transparent)` : shade(v)
   return (
     <div className="hl-grid-wrap">
+      <div className="hl-grid-row">
       <table className="hl-grid">
         <thead>
           {chart.col_groups?.length > 0 && (
@@ -120,11 +121,38 @@ function Grid({ chart }) {
           ))}
         </tbody>
       </table>
-      {chart.best?.length > 0 && <p className="hl-chart-note">Bold: the best in its {chart.best_of || 'column'}.</p>}
+      <GridKey chart={chart} lo={lo} hi={hi} />
+      </div>
       {chart.details && <p className="hl-chart-note" aria-live="polite">
         {selected ? `${chart.rows[selected[0]]} ↔ ${chart.cols[selected[1]]}: ${chart.details[selected[0]][selected[1]]}`
           : chart.details_hint || 'Select a cell for its sample size and 95% interval. Positive values mean scores rise together; negative values mean they move in opposite directions.'}
       </p>}
+    </div>
+  )
+}
+
+function GridKey({ chart, lo, hi }) {
+  // What the cell colour means: a gradient strip from the top of the scale to
+  // the bottom, plus swatches for the best-cell outline and greyed cells.
+  const mix = (c, p) => `color-mix(in srgb, ${c} ${p}%, transparent)`
+  const fmt = (v) => (chart.unit === 'r' ? (v > 0 ? `+${v}` : `${v}`) : `${Math.round(v * 10) / 10}${chart.unit === '%' ? '%' : ''}`)
+  const gradient = chart.diverging
+    ? `linear-gradient(to bottom, ${mix(SERIES[0], 56)}, ${mix(SERIES[0], 6)} 50%, ${mix(SERIES[3], 6)} 50%, ${mix(SERIES[3], 56)})`
+    : `linear-gradient(to bottom, ${mix('var(--accent)', 56)}, ${mix('var(--accent)', 6)})`
+  const ticks = chart.diverging ? [hi, 0, lo] : [hi, (lo + hi) / 2, lo]
+  const anyFaint = chart.faint?.some((r) => r.some(Boolean))
+  return (
+    <div className="hl-grid-key" aria-label={`Colour key: ${chart.key || 'value'}, from ${fmt(lo)} to ${fmt(hi)}`}>
+      <div className="hl-grid-key-title">{chart.key || 'Value'}</div>
+      <div className="hl-grid-key-scale">
+        <div className="hl-grid-key-bar" style={{ background: gradient }} />
+        <div className="hl-grid-key-ticks">{ticks.map((t, i) => <span key={i}>{fmt(t)}</span>)}</div>
+      </div>
+      {chart.diverging && <div className="hl-grid-key-item">Above 0: rise together; below: opposite</div>}
+      {chart.best?.length > 0 && (
+        <div className="hl-grid-key-item"><span className="hl-grid-key-swatch is-best" />Best in its {chart.best_of || 'column'}</div>
+      )}
+      {anyFaint && <div className="hl-grid-key-item"><span className="hl-grid-key-swatch is-faint" />Not significant (5%)</div>}
     </div>
   )
 }

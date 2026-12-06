@@ -384,9 +384,11 @@ def bars_chart(rows, groups, unit="%", domain=(0, 100)):
                       "hi": [None if s is None or s.hi is None else round(s.hi, 1) for s in stats]} for label, stats in rows]}
 
 
-def grid_chart(row_label, col_label, rows, cols, values, best="col", unit="%", scale=(0, 100), col_groups=None):
+def grid_chart(row_label, col_label, rows, cols, values, best="col", unit="%", scale=(0, 100), col_groups=None,
+               key=None):
     """values[i][j] (numbers or None); best marks the highest per column or row.
-    col_groups: [(label, span)] drawn as a header row above the columns."""
+    col_groups: [(label, span)] drawn as a header row above the columns.
+    key: what the cell colour stands for, shown in the colour key beside the table."""
     marks = []
     if best == "col":
         for j in range(len(cols)):
@@ -401,7 +403,7 @@ def grid_chart(row_label, col_label, rows, cols, values, best="col", unit="%", s
     out = {"type": "grid", "unit": unit, "rows_label": row_label, "cols_label": col_label, "rows": rows,
            "cols": cols, "values": [[None if v is None else round(v, 2 if unit == "r" else 1) for v in r]
                                     for r in values], "best": marks, "best_of": "row" if best == "row" else "column",
-           "scale": list(scale)}
+           "scale": list(scale), "key": key or ("Score (%)" if unit == "%" else "Value")}
     if col_groups:
         out["col_groups"] = [{"label": l, "span": s} for l, s in col_groups]
     return out
@@ -984,7 +986,7 @@ def tab_operations(DA, ctx):
             "Expansion (insert) records: the share of each question type the unedited model (step 0) already "
             "answered with the edit's answer. Not affected by the filter.",
             grid_chart("Model", "Question type", [lab("model", mo) for mo in models], [lab("qtype", q) for q in qts],
-                       grid, best=None),
+                       grid, best=None, key="Already gave the new answer (% of questions)"),
             verdict=cap(often(max(v for v in overall if v is not None))) if any(v is not None for v in overall) else None))
     # Contraction.
     if "delete" in ops:
@@ -1021,7 +1023,8 @@ def tab_operations(DA, ctx):
             "Share of answers (every rewrite, invariance and reasoning question) that still give the original answer "
             "after the edit. Expansion has no original answer.",
             grid_chart("Method", "Operation", [lab("method", m) for m in methods],
-                       ["Revision (replace)", "Contraction (delete)"], keep, best=None),
+                       ["Revision (replace)", "Contraction (delete)"], keep, best=None,
+                       key="Old answer still given (% of answers)"),
             verdict=f"{cap(often(rev))} after revision, {often(dele)} after contraction"))
     return cards
 

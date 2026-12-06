@@ -349,7 +349,8 @@ def factor_cards(rows):
                     for b in FACTORS] for a in FACTORS]
         top = max(pairs.values(), key=lambda st: st["v"])["v"]
         heat = H.grid_chart("Factor", "Factor", list(FACTOR_NAMES), list(FACTOR_NAMES), vals, best=None,
-                            unit=" pts", scale=(0, max(1, top)))
+                            unit=" pts", scale=(0, max(1, top)),
+                            key="Extra share of variation (%)")
         heat.update(title=label, faint=faint, details=details,
                     details_hint="Select a cell for its interval, test and sample size. Greyed: not significant at 5%.",
                     note="Extra share when the pair's interaction is added to all main effects.")
@@ -571,7 +572,8 @@ def relationship_card(rows):
                              f"n={s['n']}; 95% record-bootstrap interval [{s['lo']:.2f}, {s['hi']:.2f}]")
             vals.append(line)
             detail.append(hints)
-        grid = H.grid_chart("Score", "Score", list(labels), list(labels), vals, best=None, unit="r", scale=(-1, 1))
+        grid = H.grid_chart("Score", "Score", list(labels), list(labels), vals, best=None, unit="r", scale=(-1, 1),
+                            key="Correlation (r)")
         grid.update(title="After adjusting for method, model, form and topic" if adjusted else "Observed associations",
                     details=detail, diverging=True)
         panels.append(grid)
