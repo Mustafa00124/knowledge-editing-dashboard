@@ -456,7 +456,10 @@ goes on.
   RBox edits. Details and numbers are in "Revision rule records (TBox, RBox)"
   above. Fix: give every form the same mix of question formats and kinds
   (yes/no answers expecting both yes and no, open questions, propositional
-  questions on rule records).
+  questions on rule records). The criteria page's Rule 9 check ("RBox yes/no
+  answers 50/50") now runs again and fails on exactly this, for example
+  expansion: direct 60 yes / 0 no, derived 111 yes / 0 no; it crashed before
+  2026-12-06, which is how the imbalance went unflagged.
 - **Too many questions get the edit's answer before the edit.** In the main
   runs (Qwen3-4B and SmolLM3-3B, test split), the unedited model already gives
   the new answer on 13% of the answers about the edited fact (46,890 answers,
