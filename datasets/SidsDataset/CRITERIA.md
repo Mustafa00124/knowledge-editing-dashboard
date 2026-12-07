@@ -235,8 +235,9 @@ catches.
 `RELATIONS.md` under one snake_case name, including relations that only
 appear inside an RBox axiom. A record's relation describes its own statement.
 
-**Rule 9. Yes/no answers balanced in RBox,** for direct, derived and
-cross-lingual queries, per operation and per topic (within 1). ABox and TBox
+**Rule 9. Yes/no answers balanced in RBox,** for direct and derived queries
+(RBox records have no cross-lingual queries), per operation and per topic
+(within 1). ABox and TBox
 are reported, not held to it.
 
 **Rule 10. Far specificity prompts vary.** No far unrelated prompt is used more

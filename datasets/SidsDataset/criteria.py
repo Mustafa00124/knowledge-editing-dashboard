@@ -193,15 +193,15 @@ def check_yes_no(recs):
         if r['box'] != 'rbox' or r['edit_operation'] == 'delete':
             continue
         q = r['queries']
-        for qtype, items in (('direct', [q['direct']]), ('derived', q['derived']),
-                             ('cross_lingual', q['cross_lingual'])):
+        # RBox records have no cross-lingual questions (TEMPLATES.md: ABox only).
+        for qtype, items in (('direct', [q['direct']]), ('derived', q.get('derived') or [])):
             for item in items:
                 v = yes_no(item.get('new_answer'))
                 if v:
                     counts[(r['edit_operation'], qtype, r['topic'], v)] += 1
     off, table = [], [['operation', 'query', 'yes', 'no']]
     for op in ('insert', 'replace'):
-        for qtype in ('direct', 'derived', 'cross_lingual'):
+        for qtype in ('direct', 'derived'):
             y = sum(n for (o, t, _, v), n in counts.items() if (o, t, v) == (op, qtype, 'yes'))
             n_ = sum(n for (o, t, _, v), n in counts.items() if (o, t, v) == (op, qtype, 'no'))
             table.append([op, qtype, y, n_])
@@ -233,7 +233,8 @@ def check_propositional(recs):
     for r in recs:
         items = r['queries'].get('propositional')
         if not items:
-            missing.append(r['id'])
+            if r['box'] == 'abox':  # propositional questions are ABox only (TEMPLATES.md)
+                missing.append(r['id'])
             continue
         for item in items:
             form = {'not': 'negation', 'and': 'conjunction', 'or': 'disjunction'}.get(item.get('form'), '?')
@@ -254,11 +255,13 @@ def check_propositional(recs):
         if y + n_ and abs(y - n_) > max(2, (y + n_) // 5):
             off.append(f'{op}: {y} yes / {n_} no over both answers (off by more than a fifth)')
     have = sum(1 for r in recs if len(r['queries'].get('propositional') or []) == 3)
-    note = (f'{have} of {len(recs)} records have their 3 propositional queries (metric: logical consistency). '
+    abox = sum(1 for r in recs if r['box'] == 'abox')
+    note = (f'{have} of {abox} ABox records have their 3 propositional queries (metric: logical consistency; '
+            'TBox and RBox records have none by design). '
             'Before and after the edit together, yes and no should come out about even per operation; '
             'a delete\'s new answer is "I don\'t know" and is not counted.')
     status = 'pending' if not have else None
-    items = off + ([f'no propositional queries yet: {len(missing)} records'] if have and missing else [])
+    items = off + ([f'no propositional queries yet: {len(missing)} ABox records'] if have and missing else [])
     return [check(s, 'Propositional answers: yes/no balance (all boxes)', items, status=status, review=True,
                   note=note, table=table if have else None)]
 
