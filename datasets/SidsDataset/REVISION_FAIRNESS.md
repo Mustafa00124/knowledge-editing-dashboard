@@ -26,18 +26,21 @@ answer on 23% of yes/no reasoning answers, 18% of choice and 5% of open ones.
 
 1. **Groups.** *Description logic entailment* = concept and relational
    questions: where the forms differ, and what the form comparison uses.
-   *Logical entailment* = propositional questions: ABox only, its own type,
-   not part of the form comparison and not added to TBox or RBox. Premise
-   revision stays its own type (belief set records only).
+   *Logical entailment* = propositional questions: its own type, not part of
+   the form comparison. Premise revision stays its own type (belief set
+   records only).
 2. **A matched core on every form.** Every base revision record has three
    *derived* description logic entailment questions (stored premises,
    unstored conclusion): **1 yes/no, 1 choice (3 options), 1 open.** Yes/no
-   answers are balanced: half the records of each form (and per topic, within
-   1) expect "yes", half "no". The form comparison is made on this core.
+   answers need not be balanced: RBox ones mostly expect "yes" (each edit is
+   evaluated on its own, so a dataset-level bias is invisible to the model;
+   what matters is that the models have no yes/no bias of their own). The
+   form comparison is made on this core.
 3. **ABox keeps a stored question.** Concept and role records add a fourth
    question whose conclusion is stored (written often), in open format, so
    stored and derived compare open to open. Stored vs derived is studied
-   within ABox; TBox and RBox have no stored question.
+   within ABox. TBox may get one where it is easy; RBox has none for now
+   (only 18 of 60 RBox edits allow one; to be decided later).
 4. **Open questions need more than two plausible answers.** An edit on a
    binary property ("warm- or cold-blooded", "before or after") asks its open
    question about a further consequence with many values; if there is none,
@@ -58,6 +61,26 @@ answer on 23% of yes/no reasoning answers, 18% of choice and 5% of open ones.
    Strictest for yes/no: both models must give the old answer. The audit
    models are reported as a warning. Two yes/no candidates are written per
    record so a failing one can be swapped.
+
+## Same question types on every form (done 2026-12-06)
+
+Before the DL entailment work, every TBox and RBox base revision record
+(60 + 60) got the question types ABox records already had, written by the
+ABox rules (staging/add_rule_queries.py, text in staging/rule_queries/):
+
+- **Contextual**: one sentence, 8 to 22 words, before the direct question.
+  TBox: mentions the direct question's original answer, not the subject or
+  the new answer (`old_answer`; `topic` when the answer is yes/no). RBox: an
+  ordinary instance of the relation (`relation`).
+- **Cross-lingual**: the direct question in Chinese and Spanish.
+- **Propositional** (logical entailment): not, and, or over the edit, with a
+  true and a false side fact, polarity by record number (BUILD_RULES 3g).
+- **RBox paraphrase is open**, not yes/no: "In terms of direction, what kind
+  of relation is 'orbits'?" (symmetry), "Which relation is 'X' the inverse
+  of?", "'X' is a subproperty of which broader relation?", and a written
+  question for chains.
+
+Not yet done for these: side-fact checks, and the pre-edit audit.
 
 ## Work
 

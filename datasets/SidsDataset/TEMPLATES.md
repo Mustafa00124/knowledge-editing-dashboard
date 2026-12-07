@@ -95,10 +95,10 @@ questions).
 | --- | --- | --- |
 | Edit | `direct` | 1 |
 | | `functional` | 1 (the old answer, now ruled out; none on expansion) |
-| Invariance | `contextual` | 1 (ABox only) |
-| | `paraphrase` | 1 |
-| | `cross_lingual` | 2 (ABox only) |
-| Logical entailment | `propositional` | 3 (ABox only) |
+| Invariance | `contextual` | 1 (ABox; TBox and RBox base revision since 2026-12-06) |
+| | `paraphrase` | 1 (open on RBox base revision) |
+| | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06) |
+| Logical entailment | `propositional` | 3 (ABox; TBox and RBox base revision since 2026-12-06) |
 | | `derived` | 4 on ABox records, 2 or 3 on TBox and RBox records |
 | Locality | `unrelated_near` | 1 |
 | | `unrelated_far` | 1 |
