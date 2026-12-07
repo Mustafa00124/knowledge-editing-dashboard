@@ -449,6 +449,29 @@ goes on.
 
 ### Pressing
 
+- **Most belief set revision records edit a stored fact, not a derived one
+  (high priority, noted 2026-12-06).** Belief set revision is meant to revise
+  a fact that follows from two stored premises but is hardly ever written
+  (SPEC, Derivability: `very_likely`), so the model has to give up a premise.
+  All 20 records are tagged `derivability: very_likely`, but in 18 of them the
+  record's own evidence calls the edited fact `stored`, with large corpus
+  counts ("Albert Einstein was born in Germany": 1,606 Dolma, 2,216 RedPajama;
+  also Shakespeare born in England, Apple headquartered in the United States,
+  the World Wide Web invented in Switzerland). Only geography-0007 and 0008
+  (the Gateway Arch and Hollywood Sign time zones) are derived. A model can
+  hold these facts directly, so an edit can overwrite the stored fact without
+  touching either premise, and the premise revision results then say little
+  about belief set revision. No reason was ever given for picking famous
+  conclusions. The inventories call them "derived facts"
+  (inventory/geography.md even warns that famous ones are stored), and the
+  stated choice was famous *premises*, not conclusions (BUILD_RULES 3,
+  2026-11-19). The mismatch went unflagged because the evidence checks exempt
+  belief set records from the derived minimum (BUILD_RULES 3b, section 7).
+  Fix: replace the 18 records with conclusions that are rare in text but
+  follow from two famous premises, the way geography-0007 and 0008 do (counts
+  in both corpora, CRITERIA Rule 5's derived bar). Then drop the exemption so
+  the criteria check the tag against the evidence. Related: "Premise
+  revision questions (belief set records): open" above.
 - **Knowledge forms are not compared fairly.** The forms are asked different
   kinds of questions: every RBox reasoning question is yes/no and expects
   "yes", and rule records have no propositional questions. So RBox reasoning
