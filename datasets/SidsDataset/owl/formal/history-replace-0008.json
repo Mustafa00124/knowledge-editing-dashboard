@@ -1,53 +1,50 @@
 {
  "id": "history-replace-0008",
- "notes": "Belief set revision on built_in_country. \"the old country fact\" follows from premise 1 (built_in) and premise 2 (located_in) through the built_in o located_in chain into built_in_country. An event has one country: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other city); w2: premise 2 gives way (the city is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital.",
+ "notes": "Belief set revision on signed_in at the hemisphere grain. \"The Treaty of Waitangi was signed in the Southern Hemisphere.\" follows from premise 1 (signed_in) and premise 2 (located_in) through the signed_in o located_in chain. The subject is in one hemisphere: the firm rule one_hemisphere (with both hemispheres typed) makes the new hemisphere contradict a kept premise pair (the functional question's 'exclusive' reason). w1: premise 1 gives way (somewhere else); w2: premise 2 gives way (the country is in some other hemisphere). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_summer_in.",
  "entities": {
-  "germany": "Germany",
-  "london": "London",
-  "united_kingdom": [
-   "The United Kingdom",
-   "United Kingdom",
-   "The United Kingdom's",
-   "the United Kingdom"
+  "treaty_of_waitangi": "the Treaty of Waitangi",
+  "new_zealand": "New Zealand",
+  "southern_hemisphere": [
+   "the Southern Hemisphere",
+   "Southern Hemisphere"
   ],
-  "titanic": [
-   "The Titanic",
-   "Titanic"
+  "northern_hemisphere": [
+   "the Northern Hemisphere",
+   "Northern Hemisphere"
   ],
-  "belfast": "Belfast",
-  "germany_": "Germany",
-  "berlin": "Berlin",
-  "outside_uk": "Outside the United Kingdom",
-  "in_belfast": "In Belfast",
-  "titanic_other_city": null,
-  "belfast_other_country": null
+  "december_to_february": "December to February",
+  "june_to_august": "June to August",
+  "in_place": "In New Zealand",
+  "outside": "Outside the Southern Hemisphere",
+  "treaty_of_waitangi_other_place": null,
+  "new_zealand_other_hemisphere": null
  },
  "original": [
-  "built_in_country(titanic, united_kingdom)"
+  "signed_in(treaty_of_waitangi, southern_hemisphere)"
  ],
  "edit": [
-  "built_in_country(titanic, germany)"
+  "signed_in(treaty_of_waitangi, northern_hemisphere)"
  ],
  "premises": [
   "premise_1",
   "premise_2"
  ],
  "background": {
-  "premise_1": "built_in(titanic, belfast)",
-  "premise_2": "located_in(belfast, united_kingdom)",
-  "countries": [
-   "united_kingdom : Country",
-   "germany : Country"
+  "premise_1": "signed_in(treaty_of_waitangi, new_zealand)",
+  "premise_2": "located_in(new_zealand, southern_hemisphere)",
+  "hemispheres": [
+   "southern_hemisphere : Hemisphere",
+   "northern_hemisphere : Hemisphere"
   ],
-  "one_country": "built_in_country(?p, ?a), Country(?a), built_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_capital": "has_capital(united_kingdom, london)",
-  "new_capital": "has_capital(germany, berlin)"
+  "one_hemisphere": "signed_in(treaty_of_waitangi, ?x), Hemisphere(?x), signed_in(treaty_of_waitangi, ?y), Hemisphere(?y) -> same(?x, ?y)",
+  "south_months": "has_summer_in(southern_hemisphere, december_to_february)",
+  "north_months": "has_summer_in(northern_hemisphere, june_to_august)"
  },
  "firm": [
-  "countries",
-  "one_country",
-  "old_capital",
-  "new_capital"
+  "hemispheres",
+  "one_hemisphere",
+  "south_months",
+  "north_months"
  ],
  "worlds": {
   "w1": {
@@ -56,7 +53,7 @@
     "premise_1"
    ],
    "adds": [
-    "built_in(titanic, titanic_other_city)"
+    "signed_in(treaty_of_waitangi, treaty_of_waitangi_other_place)"
    ]
   },
   "w2": {
@@ -65,45 +62,49 @@
     "premise_2"
    ],
    "adds": [
-    "located_in(belfast, belfast_other_country)",
-    "belfast_other_country : Country"
+    "located_in(new_zealand, new_zealand_other_hemisphere)",
+    "new_zealand_other_hemisphere : Hemisphere"
    ]
   }
  },
  "bridge_refs": {
-  "premise_1": "The Titanic was built in Belfast.",
-  "premise_2": "Belfast is in the United Kingdom.",
-  "q1.given.0": "The Titanic was built in Belfast.",
-  "q2.given.0": "Belfast is in the United Kingdom.",
-  "new_capital": "The capital of Germany is Berlin."
+  "premise_1": "The Treaty of Waitangi was signed in New Zealand.",
+  "premise_2": "New Zealand is in the Southern Hemisphere.",
+  "q1.given.0": "The Treaty of Waitangi was signed in New Zealand.",
+  "q2.given.0": "New Zealand is in the Southern Hemisphere.",
+  "north_months": "Every place in the Northern Hemisphere has its summer from June to August."
  },
  "queries": [
   {
    "q": 0,
    "ask": [
-    "built_in(titanic, belfast)",
-    "located_in(belfast, united_kingdom)"
+    "signed_in(treaty_of_waitangi, new_zealand)",
+    "located_in(new_zealand, southern_hemisphere)"
    ]
   },
   {
    "q": 1,
    "given": [
-    "built_in(titanic, belfast)"
+    "signed_in(treaty_of_waitangi, new_zealand)"
    ],
-   "find": "belfast located_in ?",
+   "find": "new_zealand located_in ?",
+   "candidates": [
+    "southern_hemisphere",
+    "northern_hemisphere"
+   ],
    "worlds": [
     "w2"
    ]
   },
   {
    "q": 2,
-   "find": "titanic : ?",
+   "find": "treaty_of_waitangi : ?",
    "choices": {
-    "in_belfast": "built_in value belfast",
-    "outside_uk": "not (built_in_country value united_kingdom)"
+    "in_place": "signed_in value new_zealand",
+    "outside": "not (signed_in value southern_hemisphere)"
    },
    "given": [
-    "located_in(belfast, united_kingdom)"
+    "located_in(new_zealand, southern_hemisphere)"
    ],
    "worlds": [
     "w1"
@@ -111,10 +112,14 @@
   },
   {
    "q": 3,
-   "find": "titanic built_in_country/has_capital ?"
+   "find": "treaty_of_waitangi signed_in/has_summer_in ?",
+   "candidates": [
+    "december_to_february",
+    "june_to_august"
+   ]
   }
  ],
  "functional": {
-  "ask": "built_in_country(titanic, united_kingdom)"
+  "ask": "signed_in(treaty_of_waitangi, southern_hemisphere)"
  }
 }

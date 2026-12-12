@@ -1,119 +1,146 @@
 {
-  "id": "chemistry-replace-0007",
-  "notes": "",
-  "entities": {
-    "nylon": "nylon",
-    "united_states": "the United States",
-    "dupont": "DuPont",
-    "japan": "Japan",
-    "washington_d_c": "Washington, D.C.",
-    "tokyo": "Tokyo",
-    "nylon_invented_at_other": null,
-    "dupont_located_in_other": null,
-    "outside_the_united_states": "Outside the United States",
-    "at_dupont": "At DuPont"
+ "id": "chemistry-replace-0007",
+ "notes": "Belief set revision on made_of_atomic_number, the made_of o atomic_number chain. The substance is made of one element (firm one_value: the functional question's 'exclusive' reason), so the new atomic number contradicts a kept premise pair (atomic_number is functional). w1: premise 1 gives way (made of some other element); w2: premise 2 gives way (oxygen has some other atomic number). q3 forward: the electron count, in the fol section.",
+ "entities": {
+  "ozone": "ozone",
+  "oxygen": "Oxygen",
+  "eight": "8",
+  "sixteen": "16",
+  "not_old": "An element whose atomic number is not 8",
+  "ozone_other": null,
+  "oxygen_other": null
+ },
+ "original": [
+  "made_of_atomic_number(ozone, eight)"
+ ],
+ "edit": [
+  "made_of_atomic_number(ozone, sixteen)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "made_of(ozone, oxygen)",
+  "premise_2": "atomic_number(oxygen, eight)",
+  "one_value": "made_of_atomic_number(ozone, ?x), made_of_atomic_number(ozone, ?y) -> same(?x, ?y)"
+ },
+ "firm": [
+  "one_value"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "made_of(ozone, ozone_other)"
+   ]
   },
-  "original": [
-    "invented_in_country(nylon, united_states)"
-  ],
-  "edit": [
-    "invented_in_country(nylon, japan)"
-  ],
-  "premises": [
-    "premise_1",
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
     "premise_2"
-  ],
-  "background": {
-    "premise_1": "invented_at(nylon, dupont)",
-    "premise_2": "located_in(dupont, united_states)",
-    "countries": [
-      "united_states : Country",
-      "japan : Country"
-    ],
-    "one_country": "invented_in_country(?p, ?a), Country(?a), invented_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-    "old_capital": "has_capital(united_states, washington_d_c)",
-    "new_capital": "has_capital(japan, tokyo)"
+   ],
+   "adds": [
+    "atomic_number(oxygen, oxygen_other)"
+   ]
+  }
+ },
+ "bridge_refs": {
+  "premise_1": "Ozone is made of oxygen.",
+  "premise_2": "Oxygen has atomic number 8.",
+  "q1.given.0": "Ozone is made of oxygen.",
+  "q2.given.0": "Oxygen has atomic number 8."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "made_of(ozone, oxygen)",
+    "atomic_number(oxygen, eight)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "made_of(ozone, oxygen)"
+   ],
+   "find": "oxygen atomic_number ?",
+   "candidates": [
+    "eight",
+    "sixteen"
+   ],
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "find": "ozone : ?",
+   "choices": {
+    "oxygen": "made_of value oxygen",
+    "not_old": "made_of some (not (atomic_number value eight))"
+   },
+   "given": [
+    "atomic_number(oxygen, eight)"
+   ],
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "not_checked": "fol (arithmetic): electron count"
+  }
+ ],
+ "functional": {
+  "ask": "made_of_atomic_number(ozone, eight)"
+ },
+ "fol": {
+  "notes": "Electron count only: the atomic number of the element the substance is made of is the model's belief (the edit changes it), so element_of and atomic_number are uninterpreted; the rule that a neutral atom has as many electrons as its atomic number is firm. Both worlds keep the edit, so both give the new number.",
+  "decl": {
+   "sorts": {
+    "Element": null,
+    "Substance": null
+   },
+   "consts": {
+    "ozone": "Substance"
+   },
+   "funcs": {
+    "made_of": "Substance -> Element",
+    "atomic_number": "Element -> Int",
+    "electron_count": "Element -> Int"
+   },
+   "vars": {
+    "e": "Element"
+   }
+  },
+  "facts": {
+   "electron_rule": {
+    "says": "A neutral atom has as many electrons as its atomic number.",
+    "z3": "ForAll(e, electron_count(e) == atomic_number(e))"
+   }
   },
   "firm": [
-    "countries",
-    "one_country",
-    "old_capital",
-    "new_capital"
+   "electron_rule"
+  ],
+  "original": [
+   "atomic_number(made_of(ozone)) == 8"
+  ],
+  "edit": [
+   "atomic_number(made_of(ozone)) == 16"
   ],
   "worlds": {
-    "w1": {
-      "note": "premise 1 gives way",
-      "gives_up": [
-        "premise_1"
-      ],
-      "adds": [
-        "invented_at(nylon, nylon_invented_at_other)"
-      ]
-    },
-    "w2": {
-      "note": "premise 2 gives way",
-      "gives_up": [
-        "premise_2"
-      ],
-      "adds": [
-        "located_in(dupont, dupont_located_in_other)",
-        "dupont_located_in_other : Country"
-      ]
-    }
-  },
-  "bridge_refs": {
-    "premise_1": "Nylon was invented at DuPont's Experimental Station.",
-    "premise_2": "DuPont's Experimental Station is in the United States.",
-    "new_capital": "The capital of Japan is Tokyo.",
-    "q1.given.0": "Nylon was invented at DuPont's Experimental Station.",
-    "q2.given.0": "DuPont's Experimental Station is in the United States."
+   "w1": {},
+   "w2": {}
   },
   "queries": [
-    {
-      "ask": [
-        "invented_at(nylon, dupont)",
-        "located_in(dupont, united_states)"
-      ],
-      "q": 0
-    },
-    {
-      "given": [
-        "invented_at(nylon, dupont)"
-      ],
-      "find": "dupont located_in ?",
-      "worlds": [
-        "w2"
-      ],
-      "candidates": [
-        "united_states",
-        "japan"
-      ],
-      "q": 1
-    },
-    {
-      "find": "nylon : ?",
-      "choices": {
-        "at_dupont": "invented_at value dupont",
-        "outside_the_united_states": "not (invented_in_country value united_states)"
-      },
-      "given": [
-        "located_in(dupont, united_states)"
-      ],
-      "worlds": [
-        "w1"
-      ],
-      "q": 2
-    },
-    {
-      "find": "nylon invented_in_country/has_capital ?",
-      "candidates": [
-        "washington_d_c",
-        "tokyo"
-      ],
-      "q": 3
-    }
-  ],
-  "functional": {
-    "ask": "invented_in_country(nylon, united_states)"
-  }
+   {
+    "q": 3,
+    "find": "electron_count(made_of(ozone))"
+   }
+  ]
+ }
 }

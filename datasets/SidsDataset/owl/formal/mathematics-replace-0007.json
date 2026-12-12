@@ -1,44 +1,32 @@
 {
  "id": "mathematics-replace-0007",
- "notes": "",
+ "notes": "Belief set revision on face_corner_count, the has_face_shape o has_corner_count chain. All faces of the solid have one shape (firm one_value: the 'exclusive' reason), and has_corner_count is functional, so the new count contradicts a kept premise pair. w1: premise 1 gives way (the faces are some other shape); w2: premise 2 gives way (the shape has some other number of corners). q3 forward: the side count, in the fol section.",
  "entities": {
-  "four_colour_theorem": "the four colour theorem",
-  "united_states": "the United States",
-  "university_of_illinois": "the University of Illinois",
-  "germany": "Germany",
-  "washington_d_c": "Washington, D.C.",
-  "berlin": "Berlin",
-  "four_colour_theorem_proved_at_other": null,
-  "university_of_illinois_located_in_other": null,
-  "outside_the_united_states": "Outside the United States",
-  "at_the_university_of_illinois": "At the University of Illinois"
+  "cube": "a cube",
+  "square": "A square",
+  "four": "Four",
+  "three": "Three",
+  "not_old": "A shape that does not have four corners",
+  "cube_other": null,
+  "square_other": null
  },
  "original": [
-  "proved_in_country(four_colour_theorem, united_states)"
+  "face_corner_count(cube, four)"
  ],
  "edit": [
-  "proved_in_country(four_colour_theorem, germany)"
+  "face_corner_count(cube, three)"
  ],
  "premises": [
   "premise_1",
   "premise_2"
  ],
  "background": {
-  "premise_1": "proved_at(four_colour_theorem, university_of_illinois)",
-  "premise_2": "located_in(university_of_illinois, united_states)",
-  "countries": [
-   "united_states : Country",
-   "germany : Country"
-  ],
-  "one_country": "proved_in_country(?p, ?a), Country(?a), proved_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_capital": "has_capital(united_states, washington_d_c)",
-  "new_capital": "has_capital(germany, berlin)"
+  "premise_1": "has_face_shape(cube, square)",
+  "premise_2": "has_corner_count(square, four)",
+  "one_value": "face_corner_count(cube, ?x), face_corner_count(cube, ?y) -> same(?x, ?y)"
  },
  "firm": [
-  "countries",
-  "one_country",
-  "old_capital",
-  "new_capital"
+  "one_value"
  ],
  "worlds": {
   "w1": {
@@ -47,7 +35,7 @@
     "premise_1"
    ],
    "adds": [
-    "proved_at(four_colour_theorem, four_colour_theorem_proved_at_other)"
+    "has_face_shape(cube, cube_other)"
    ]
   },
   "w2": {
@@ -56,64 +44,103 @@
     "premise_2"
    ],
    "adds": [
-    "located_in(university_of_illinois, university_of_illinois_located_in_other)",
-    "university_of_illinois_located_in_other : Country"
+    "has_corner_count(square, square_other)"
    ]
   }
  },
  "bridge_refs": {
-  "premise_1": "The four colour theorem was proved at the University of Illinois.",
-  "premise_2": "The University of Illinois is in the United States.",
-  "new_capital": "The capital of Germany is Berlin.",
-  "q1.given.0": "The four colour theorem was proved at the University of Illinois.",
-  "q2.given.0": "The University of Illinois is in the United States."
+  "premise_1": "Each face of a cube is a square.",
+  "premise_2": "A square has four corners.",
+  "q1.given.0": "Each face of a cube is a square.",
+  "q2.given.0": "A square has four corners."
  },
  "queries": [
   {
+   "q": 0,
    "ask": [
-    "proved_at(four_colour_theorem, university_of_illinois)",
-    "located_in(university_of_illinois, united_states)"
-   ],
-   "q": 0
+    "has_face_shape(cube, square)",
+    "has_corner_count(square, four)"
+   ]
   },
   {
+   "q": 1,
    "given": [
-    "proved_at(four_colour_theorem, university_of_illinois)"
+    "has_face_shape(cube, square)"
    ],
-   "find": "university_of_illinois located_in ?",
+   "find": "square has_corner_count ?",
+   "candidates": [
+    "four",
+    "three"
+   ],
    "worlds": [
     "w2"
-   ],
-   "candidates": [
-    "united_states",
-    "germany"
-   ],
-   "q": 1
+   ]
   },
   {
-   "find": "four_colour_theorem : ?",
+   "q": 2,
+   "find": "cube : ?",
    "choices": {
-    "at_the_university_of_illinois": "proved_at value university_of_illinois",
-    "outside_the_united_states": "not (proved_in_country value united_states)"
+    "square": "has_face_shape value square",
+    "not_old": "has_face_shape some (not (has_corner_count value four))"
    },
    "given": [
-    "located_in(university_of_illinois, united_states)"
+    "has_corner_count(square, four)"
    ],
    "worlds": [
     "w1"
-   ],
-   "q": 2
+   ]
   },
   {
-   "find": "four_colour_theorem proved_in_country/has_capital ?",
-   "candidates": [
-    "washington_d_c",
-    "berlin"
-   ],
-   "q": 3
+   "q": 3,
+   "not_checked": "fol (arithmetic): side count"
   }
  ],
  "functional": {
-  "ask": "proved_in_country(four_colour_theorem, united_states)"
+  "ask": "face_corner_count(cube, four)"
+ },
+ "fol": {
+  "notes": "Side count only: the number of corners of the solid's face shape is the model's belief (the edit changes it), so has_face_shape and number_of_corners are uninterpreted; a polygon has as many sides as corners (firm). Both worlds keep the edit, so both give the new number.",
+  "decl": {
+   "sorts": {
+    "Shape": null,
+    "Solid": null
+   },
+   "consts": {
+    "cube": "Solid"
+   },
+   "funcs": {
+    "has_face_shape": "Solid -> Shape",
+    "number_of_corners": "Shape -> Int",
+    "number_of_sides": "Shape -> Int"
+   },
+   "vars": {
+    "s": "Shape"
+   }
+  },
+  "facts": {
+   "sides_rule": {
+    "says": "A polygon has as many sides as corners.",
+    "z3": "ForAll(s, number_of_sides(s) == number_of_corners(s))"
+   }
+  },
+  "firm": [
+   "sides_rule"
+  ],
+  "original": [
+   "number_of_corners(has_face_shape(cube)) == 4"
+  ],
+  "edit": [
+   "number_of_corners(has_face_shape(cube)) == 3"
+  ],
+  "worlds": {
+   "w1": {},
+   "w2": {}
+  },
+  "queries": [
+   {
+    "q": 3,
+    "find": "number_of_sides(has_face_shape(cube))"
+   }
+  ]
  }
 }

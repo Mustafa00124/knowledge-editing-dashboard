@@ -64,8 +64,8 @@ small, so each emperor once per operation.
 
 | Derived fact | Premise 1 | Premise 2 | Edit |
 | --- | --- | --- | --- |
-| Lincoln was assassinated in the United States | assassinated in Washington, D.C. | Washington, D.C. is in the United States | assassinated in Canada |
-| The Titanic was built in the United Kingdom | built in Belfast | Belfast is in the United Kingdom | built in Germany |
+| Independence Hall is in the Eastern Time Zone | Independence Hall stands in Philadelphia | Philadelphia is in the Eastern Time Zone | Independence Hall is in the Central Time Zone |
+| The Treaty of Waitangi was signed in the Southern Hemisphere | The Treaty of Waitangi was signed in New Zealand | New Zealand is in the Southern Hemisphere | The Treaty of Waitangi was signed in the Northern Hemisphere |
 | Magna Carta was sealed in England (dev) | sealed at Runnymede | Runnymede is in England | sealed in Spain |
 
 ## Dropped, and why

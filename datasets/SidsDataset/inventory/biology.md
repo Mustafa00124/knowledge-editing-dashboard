@@ -72,8 +72,8 @@ inside cells).
 
 | Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
 | --- | --- | --- | --- | --- |
-| The house cat is in the cat family (Felidae) | in the genus Felis | Felis is in the family Felidae | in the dog family (Canidae) | a family-mate: the lion → the wolf |
-| Malaria is spread by an insect | spread by Anopheles mosquitoes | Anopheles mosquitoes are insects | spread by an arachnid | legs of that animal: six → eight |
+| Crimean-Congo haemorrhagic fever is spread by arachnids | Crimean-Congo haemorrhagic fever is spread by ticks | Ticks are arachnids | Crimean-Congo haemorrhagic fever is spread by insects | How many legs does the kind of animal that spreads Crimean-Congo haemorrhagic fever have: Eight → Six |
+| The kiwi lives in the wild in the Southern Hemisphere | The kiwi lives in the wild only in New Zealand | New Zealand is in the Southern Hemisphere | The kiwi lives in the wild in the Northern Hemisphere | In which months is it summer where the kiwi lives in the wild: December to February → June to August |
 | Lyme disease is spread by an arachnid (dev) | spread by ticks | ticks are arachnids | spread by an insect | eight → six |
 
 ## Dropped, and why

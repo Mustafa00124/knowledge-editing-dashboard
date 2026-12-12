@@ -65,8 +65,8 @@ compounds, so the reactivity question asks "almost unreactive".
 
 | Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
 | --- | --- | --- | --- | --- |
-| Nylon was invented in the United States | invented at DuPont | DuPont is in the United States | invented in Japan | capital: Washington, D.C. → Tokyo |
-| Stainless steel was invented in the United Kingdom | invented at Sheffield | Sheffield is in the United Kingdom | invented in Argentina | London → Buenos Aires |
+| Ozone is made of an element with atomic number 8 | Ozone is made of oxygen | Oxygen has atomic number 8 | Ozone is made of an element with atomic number 16 | How many electrons does a neutral atom of the element that ozone is made of have: 8 → 16 |
+| The outer skin of the Statue of Liberty is made of an element with atomic number 29 | The outer skin of the Statue of Liberty is made of copper | Copper has atomic number 29 | The outer skin of the Statue of Liberty is made of an element with atomic number 79 | How many electrons does a neutral atom of the element that the outer skin of the Statue of Liberty is made of have: 29 → 79 |
 | Aspirin was developed in Germany (dev) | developed at Bayer | Bayer is in Germany | developed in Brazil | Berlin → Brasília |
 
 ## Dropped, and why

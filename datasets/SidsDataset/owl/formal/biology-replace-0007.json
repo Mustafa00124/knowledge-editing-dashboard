@@ -1,51 +1,38 @@
 {
  "id": "biology-replace-0007",
- "notes": "Belief set revision on in_family. \"The house cat is in the cat family\" follows from premise 1 (in_genus) and premise 2 (in_family of the genus) through the in_genus o in_family chain. A species has one family: the firm rule one_family (with the families typed) makes the new family contradict a kept premise pair. w1: premise 1 gives way (some other genus); w2: premise 2 gives way (the genus is in some other family). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through in_family o family_includes into same_family_as.",
+ "notes": "Belief set revision on transmitted_by_class, the transmitted_by o in_class chain (as the old biology-replace-0008). The disease has one vector class (firm one_value: the 'exclusive' reason) and in_class is functional, so the new class contradicts a kept premise pair. w1: premise 1 gives way (some other vector); w2: premise 2 gives way (ticks are in some other class). q3 forward through has_leg_count.",
  "entities": {
-  "house_cat": "the house cat",
-  "felis": "the genus Felis",
-  "felidae": "The cat family (Felidae)",
-  "canidae": "The dog family (Canidae)",
-  "lion": "The lion",
-  "grey_wolf": "The grey wolf",
-  "brown_bear": "The brown bear",
-  "house_cat_other_genus": null,
-  "felis_other_family": null,
-  "in_felis": "In the genus Felis",
-  "outside_cat": "Outside the cat family"
+  "cchf": "Crimean-Congo haemorrhagic fever",
+  "ticks": "Ticks",
+  "arachnids": "Arachnids",
+  "insects": "Insects",
+  "not_arachnid": "An animal that is not an arachnid",
+  "eight": "Eight",
+  "six": "Six",
+  "cchf_other": null,
+  "ticks_other": null
  },
  "original": [
-  "in_family(house_cat, felidae)"
+  "transmitted_by_class(cchf, arachnids)"
  ],
  "edit": [
-  "in_family(house_cat, canidae)"
+  "transmitted_by_class(cchf, insects)"
  ],
  "premises": [
   "premise_1",
   "premise_2"
  ],
  "background": {
-  "premise_1": "in_genus(house_cat, felis)",
-  "premise_2": "in_family(felis, felidae)",
-  "families": [
-   "felidae : Family",
-   "canidae : Family"
-  ],
-  "one_family": "in_family(?a, ?x), Family(?x), in_family(?a, ?y), Family(?y) -> same(?x, ?y)",
-  "old_mate": [
-   "in_family(lion, felidae)",
-   "family_includes(felidae, lion)"
-  ],
-  "new_mate": [
-   "in_family(grey_wolf, canidae)",
-   "family_includes(canidae, grey_wolf)"
-  ]
+  "premise_1": "transmitted_by(cchf, ticks)",
+  "premise_2": "in_class(ticks, arachnids)",
+  "one_value": "transmitted_by_class(cchf, ?x), transmitted_by_class(cchf, ?y) -> same(?x, ?y)",
+  "old_legs": "has_leg_count(arachnids, eight)",
+  "new_legs": "has_leg_count(insects, six)"
  },
  "firm": [
-  "families",
-  "one_family",
-  "old_mate",
-  "new_mate"
+  "one_value",
+  "old_legs",
+  "new_legs"
  ],
  "worlds": {
   "w1": {
@@ -54,7 +41,7 @@
     "premise_1"
    ],
    "adds": [
-    "in_genus(house_cat, house_cat_other_genus)"
+    "transmitted_by(cchf, cchf_other)"
    ]
   },
   "w2": {
@@ -63,65 +50,62 @@
     "premise_2"
    ],
    "adds": [
-    "in_family(felis, felis_other_family)",
-    "felis_other_family : Family"
+    "in_class(ticks, ticks_other)"
    ]
   }
  },
  "bridge_refs": {
-  "premise_1": "The house cat belongs to the genus Felis.",
-  "premise_2": "The genus Felis is in the cat family (Felidae).",
-  "q1.given.0": "The house cat belongs to the genus Felis.",
-  "q2.given.0": "The genus Felis is in the cat family (Felidae).",
-  "new_mate": "The grey wolf is in the dog family (Canidae)."
+  "premise_1": "Crimean-Congo haemorrhagic fever is spread by ticks.",
+  "premise_2": "Ticks are arachnids.",
+  "q1.given.0": "Crimean-Congo haemorrhagic fever is spread by ticks.",
+  "q2.given.0": "Ticks are arachnids."
  },
  "queries": [
   {
+   "q": 0,
    "ask": [
-    "in_genus(house_cat, felis)",
-    "in_family(felis, felidae)"
-   ],
-   "q": 0
+    "transmitted_by(cchf, ticks)",
+    "in_class(ticks, arachnids)"
+   ]
   },
   {
+   "q": 1,
    "given": [
-    "in_genus(house_cat, felis)"
+    "transmitted_by(cchf, ticks)"
    ],
-   "find": "felis in_family ?",
+   "find": "ticks in_class ?",
+   "candidates": [
+    "arachnids",
+    "insects"
+   ],
    "worlds": [
     "w2"
-   ],
-   "candidates": [
-    "felidae",
-    "canidae"
-   ],
-   "q": 1
+   ]
   },
   {
-   "find": "house_cat : ?",
+   "q": 2,
+   "find": "cchf : ?",
    "choices": {
-    "in_felis": "in_genus value felis",
-    "outside_cat": "not (in_family value felidae)"
+    "ticks": "transmitted_by value ticks",
+    "not_arachnid": "transmitted_by some (not (in_class value arachnids))"
    },
    "given": [
-    "in_family(felis, felidae)"
+    "in_class(ticks, arachnids)"
    ],
    "worlds": [
     "w1"
-   ],
-   "q": 2
+   ]
   },
   {
-   "find": "house_cat same_family_as ?",
+   "q": 3,
+   "find": "cchf transmitted_by_class/has_leg_count ?",
    "candidates": [
-    "lion",
-    "grey_wolf",
-    "brown_bear"
-   ],
-   "q": 3
+    "eight",
+    "six"
+   ]
   }
  ],
  "functional": {
-  "ask": "in_family(house_cat, felidae)"
+  "ask": "transmitted_by_class(cchf, arachnids)"
  }
 }

@@ -82,8 +82,8 @@ universal and the face's corner count.
 
 | Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
 | --- | --- | --- | --- | --- |
-| The four colour theorem was proved in the United States | proved at the University of Illinois | the University of Illinois is in the United States | proved in Germany | capital: Washington, D.C. → Berlin |
-| The Rhind Papyrus was found in Egypt | found at Thebes | Thebes is in Egypt | found in Mexico | Cairo → Mexico City |
+| Each face of a cube has four corners | Each face of a cube is a square | A square has four corners | Each face of a cube has three corners | How many sides does each face of a cube have: Four → Three |
+| Each face of a regular dodecahedron has five corners | Each face of a regular dodecahedron is a regular pentagon | A regular pentagon has five corners | Each face of a regular dodecahedron has six corners | How many sides does each face of a regular dodecahedron have: Five → Six |
 | Gödel's first incompleteness theorem was proved in Austria (dev) | proved at the University of Vienna | the University of Vienna is in Austria | proved in Spain | Vienna → Madrid |
 
 ## Dropped, and why

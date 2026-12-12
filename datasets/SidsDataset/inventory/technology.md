@@ -70,8 +70,8 @@ question is asked.
 
 | Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
 | --- | --- | --- | --- | --- |
-| The World Wide Web was invented in Switzerland | invented at CERN | CERN is in Switzerland | invented in Japan | capital: Bern → Tokyo |
-| Bluetooth was invented in Sweden | invented at Ericsson | Ericsson is in Sweden | invented in Brazil | Stockholm → Brasília |
+| Computer chips are made mainly of an element with atomic number 14 | Computer chips are made mainly of silicon | Silicon has atomic number 14 | Computer chips are made mainly of an element with atomic number 32 | How many electrons does a neutral atom of the element that computer chips are mainly made of have: 14 → 32 |
+| SQLite is written in a language created by Dennis Ritchie | SQLite is written in C | C was created by Dennis Ritchie | SQLite is written in a language created by Guido van Rossum | What nationality is the creator of the programming language that SQLite is written in: American → Dutch |
 | BASIC was developed in the United States (dev) | developed at Dartmouth College | Dartmouth College is in the United States | developed in Italy | Washington, D.C. → Rome |
 
 ## Dropped, and why

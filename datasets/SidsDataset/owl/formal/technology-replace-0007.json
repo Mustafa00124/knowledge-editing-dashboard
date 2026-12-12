@@ -1,44 +1,32 @@
 {
  "id": "technology-replace-0007",
- "notes": "",
+ "notes": "Belief set revision on made_of_atomic_number, the made_of o atomic_number chain. The substance is made of one element (firm one_value: the functional question's 'exclusive' reason), so the new atomic number contradicts a kept premise pair (atomic_number is functional). w1: premise 1 gives way (made of some other element); w2: premise 2 gives way (silicon has some other atomic number). q3 forward: the electron count, in the fol section.",
  "entities": {
-  "world_wide_web": "the World Wide Web",
-  "switzerland": "Switzerland",
-  "cern": "CERN",
-  "japan": "Japan",
-  "bern": "Bern",
-  "tokyo": "Tokyo",
-  "world_wide_web_invented_at_other": null,
-  "cern_located_in_other": null,
-  "outside_switzerland": "Outside Switzerland",
-  "at_cern": "At CERN"
+  "computer_chips": "computer chips",
+  "silicon": "Silicon",
+  "fourteen": "14",
+  "thirty_two": "32",
+  "not_old": "An element whose atomic number is not 14",
+  "computer_chips_other": null,
+  "silicon_other": null
  },
  "original": [
-  "invented_in_country(world_wide_web, switzerland)"
+  "made_of_atomic_number(computer_chips, fourteen)"
  ],
  "edit": [
-  "invented_in_country(world_wide_web, japan)"
+  "made_of_atomic_number(computer_chips, thirty_two)"
  ],
  "premises": [
   "premise_1",
   "premise_2"
  ],
  "background": {
-  "premise_1": "invented_at(world_wide_web, cern)",
-  "premise_2": "located_in(cern, switzerland)",
-  "countries": [
-   "switzerland : Country",
-   "japan : Country"
-  ],
-  "one_country": "invented_in_country(?p, ?a), Country(?a), invented_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_capital": "has_capital(switzerland, bern)",
-  "new_capital": "has_capital(japan, tokyo)"
+  "premise_1": "made_of(computer_chips, silicon)",
+  "premise_2": "atomic_number(silicon, fourteen)",
+  "one_value": "made_of_atomic_number(computer_chips, ?x), made_of_atomic_number(computer_chips, ?y) -> same(?x, ?y)"
  },
  "firm": [
-  "countries",
-  "one_country",
-  "old_capital",
-  "new_capital"
+  "one_value"
  ],
  "worlds": {
   "w1": {
@@ -47,7 +35,7 @@
     "premise_1"
    ],
    "adds": [
-    "invented_at(world_wide_web, world_wide_web_invented_at_other)"
+    "made_of(computer_chips, computer_chips_other)"
    ]
   },
   "w2": {
@@ -56,64 +44,103 @@
     "premise_2"
    ],
    "adds": [
-    "located_in(cern, cern_located_in_other)",
-    "cern_located_in_other : Country"
+    "atomic_number(silicon, silicon_other)"
    ]
   }
  },
  "bridge_refs": {
-  "premise_1": "The World Wide Web was invented at CERN.",
-  "premise_2": "CERN is in Switzerland.",
-  "new_capital": "The capital of Japan is Tokyo.",
-  "q1.given.0": "The World Wide Web was invented at CERN.",
-  "q2.given.0": "CERN is in Switzerland."
+  "premise_1": "Computer chips are made mainly of silicon.",
+  "premise_2": "Silicon has atomic number 14.",
+  "q1.given.0": "Computer chips are made mainly of silicon.",
+  "q2.given.0": "Silicon has atomic number 14."
  },
  "queries": [
   {
+   "q": 0,
    "ask": [
-    "invented_at(world_wide_web, cern)",
-    "located_in(cern, switzerland)"
-   ],
-   "q": 0
+    "made_of(computer_chips, silicon)",
+    "atomic_number(silicon, fourteen)"
+   ]
   },
   {
+   "q": 1,
    "given": [
-    "invented_at(world_wide_web, cern)"
+    "made_of(computer_chips, silicon)"
    ],
-   "find": "cern located_in ?",
+   "find": "silicon atomic_number ?",
+   "candidates": [
+    "fourteen",
+    "thirty_two"
+   ],
    "worlds": [
     "w2"
-   ],
-   "candidates": [
-    "switzerland",
-    "japan"
-   ],
-   "q": 1
+   ]
   },
   {
-   "find": "world_wide_web : ?",
+   "q": 2,
+   "find": "computer_chips : ?",
    "choices": {
-    "at_cern": "invented_at value cern",
-    "outside_switzerland": "not (invented_in_country value switzerland)"
+    "silicon": "made_of value silicon",
+    "not_old": "made_of some (not (atomic_number value fourteen))"
    },
    "given": [
-    "located_in(cern, switzerland)"
+    "atomic_number(silicon, fourteen)"
    ],
    "worlds": [
     "w1"
-   ],
-   "q": 2
+   ]
   },
   {
-   "find": "world_wide_web invented_in_country/has_capital ?",
-   "candidates": [
-    "bern",
-    "tokyo"
-   ],
-   "q": 3
+   "q": 3,
+   "not_checked": "fol (arithmetic): electron count"
   }
  ],
  "functional": {
-  "ask": "invented_in_country(world_wide_web, switzerland)"
+  "ask": "made_of_atomic_number(computer_chips, fourteen)"
+ },
+ "fol": {
+  "notes": "Electron count only: the atomic number of the element the substance is made of is the model's belief (the edit changes it), so element_of and atomic_number are uninterpreted; the rule that a neutral atom has as many electrons as its atomic number is firm. Both worlds keep the edit, so both give the new number.",
+  "decl": {
+   "sorts": {
+    "Element": null,
+    "Substance": null
+   },
+   "consts": {
+    "computer_chips": "Substance"
+   },
+   "funcs": {
+    "made_of": "Substance -> Element",
+    "atomic_number": "Element -> Int",
+    "electron_count": "Element -> Int"
+   },
+   "vars": {
+    "e": "Element"
+   }
+  },
+  "facts": {
+   "electron_rule": {
+    "says": "A neutral atom has as many electrons as its atomic number.",
+    "z3": "ForAll(e, electron_count(e) == atomic_number(e))"
+   }
+  },
+  "firm": [
+   "electron_rule"
+  ],
+  "original": [
+   "atomic_number(made_of(computer_chips)) == 14"
+  ],
+  "edit": [
+   "atomic_number(made_of(computer_chips)) == 32"
+  ],
+  "worlds": {
+   "w1": {},
+   "w2": {}
+  },
+  "queries": [
+   {
+    "q": 3,
+    "find": "electron_count(made_of(computer_chips))"
+   }
+  ]
  }
 }

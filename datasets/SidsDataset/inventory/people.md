@@ -65,8 +65,8 @@ order", never a named filler.
 
 | Derived fact | Premise 1 | Premise 2 | Edit |
 | --- | --- | --- | --- |
-| Shakespeare was born in England | born in Stratford-upon-Avon | Stratford-upon-Avon is in England | born in France |
-| Einstein was born in Germany | born in Ulm | Ulm is in Germany | born in Spain |
+| Edward VI's paternal grandfather was Henry VII | Edward VI's father was Henry VIII | Henry VIII's father was Henry VII | Edward VI's paternal grandfather was Richard III |
+| Nelson Mandela was born in the Southern Hemisphere | Nelson Mandela was born in South Africa | South Africa is in the Southern Hemisphere | Nelson Mandela was born in the Northern Hemisphere |
 | Picasso was born in Spain (dev) | born in Málaga | Málaga is in Spain | born in Greece |
 
 ## Question statistics (revision split, against Geography)

@@ -467,11 +467,27 @@ goes on.
   stated choice was famous *premises*, not conclusions (BUILD_RULES 3,
   2026-11-19). The mismatch went unflagged because the evidence checks exempt
   belief set records from the derived minimum (BUILD_RULES 3b, section 7).
-  Fix: replace the 18 records with conclusions that are rare in text but
-  follow from two famous premises, the way geography-0007 and 0008 do (counts
-  in both corpora, CRITERIA Rule 5's derived bar). Then drop the exemption so
-  the criteria check the tag against the evidence. Related: "Premise
-  revision questions (belief set records): open" above.
+  **Rewritten 2026-12-12** (staging/belief_set_rehaul.py, by hand): the 18
+  records now edit conclusions at a grain nobody writes (a hemisphere, a time
+  zone, an atomic number, a face's corner count, a planet's surface, a
+  vector's class, a language's creator, a paternal grandfather), each with
+  two famous premises counted stored and the conclusion counted rare in both
+  Dolma and RedPajama (most 0 / 0, the highest ozone at 99 / 44). Formal files
+  rewritten too; reason.py and fol_check.py pass on all 18. Left to do:
+  - The paired expansion and contraction records (insert/delete-0007 and
+    0008) still carry the old facts; validate.py flags each insert's
+    relation against its revision. To change later (user, 2026-12-12).
+  - Pre-edit model audit of the new records: the "derived edit, allowed: not
+    held by" lines in criteria.py come from audits of the old content.
+  - Review marks on the 18 were cleared (516 marks by codex and claude, all on
+    the old content); they need a fresh review. rule3_judge is stale for them.
+  - wikidata/ entity files still describe the old subjects.
+  - The derived-evidence exemption for belief set records is still in
+    criteria.py. Dropping it now flags only geography-0007 and 0008, which
+    have fewer than 2 counts per derived fact.
+  - Weakest premise count: mathematics-0007 "faces of a cube are squares" 72
+    exact (co-occurrence "cube AND six square faces" 2,895 backs it).
+  Related: "Premise revision questions (belief set records): open" above.
 - **Knowledge forms are not compared fairly.** The forms are asked different
   kinds of questions: every RBox reasoning question is yes/no and expects
   "yes", and rule records have no propositional questions. So RBox reasoning

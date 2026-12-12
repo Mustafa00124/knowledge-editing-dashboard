@@ -67,8 +67,8 @@ out (Guernica); the Impressionist pool is Monet and Renoir canvases.
 
 | Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
 | --- | --- | --- | --- | --- |
-| The Starry Night is on display in the United States | housed in the Museum of Modern Art | the Museum of Modern Art is in the United States | on display in Japan | main language of that country: English → Japanese |
-| The Night Watch is on display in the Netherlands | housed in the Rijksmuseum | the Rijksmuseum is in the Netherlands | on display in Italy | Dutch → Italian |
+| Cry, the Beloved Country is set in the Southern Hemisphere | Cry, the Beloved Country is set in South Africa | South Africa is in the Southern Hemisphere | Cry, the Beloved Country is set in the Northern Hemisphere | In which months is it summer in the place where Cry, the Beloved Country is set: December to February → June to August |
+| Picnic at Hanging Rock is set in the Southern Hemisphere | Picnic at Hanging Rock is set in Australia | Australia is in the Southern Hemisphere | Picnic at Hanging Rock is set in the Northern Hemisphere | In which month does the summer solstice fall in the place where Picnic at Hanging Rock is set: December → June |
 | Guernica is on display in Spain (dev) | housed in the Reina Sofía museum | the Reina Sofía is in Spain | on display in Brazil | Spanish → Portuguese |
 
 ## Dropped, and why

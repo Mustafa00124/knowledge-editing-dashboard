@@ -65,8 +65,8 @@ companions (Sirius B, Procyon B).
 
 | Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
 | --- | --- | --- | --- | --- |
-| The electron was discovered in the United Kingdom | discovered at the Cavendish Laboratory | the Cavendish Laboratory is in the United Kingdom | discovered in Germany | capital of that country: London → Berlin |
-| Uranus was discovered in England | discovered at Bath | Bath is in England | discovered in Italy | London → Rome |
+| Ganymede orbits a planet with no solid surface | Ganymede orbits Jupiter | Jupiter has no solid surface | Ganymede orbits a planet with a solid rocky surface | What kind of planet does Ganymede orbit: a giant planet or a terrestrial planet: A giant planet → A terrestrial planet |
+| The Moon orbits a planet with a solid rocky surface | The Moon orbits the Earth | The Earth has a solid rocky surface | The Moon orbits a planet with no solid surface | What kind of planet does the Moon orbit: a terrestrial planet or a giant planet: A terrestrial planet → A giant planet |
 | Radium was discovered in France (dev) | discovered in Paris | Paris is in France | discovered in Spain | Paris → Madrid |
 
 ## Dropped, and why

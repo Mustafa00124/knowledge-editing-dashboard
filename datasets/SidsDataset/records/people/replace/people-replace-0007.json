@@ -3,62 +3,61 @@
   "edit_operation": "replace",
   "topic": "people",
   "box": "abox",
-  "assertion": "role",
   "revision": "set",
-  "relation": "born_in",
+  "relation": "has_paternal_grandfather",
   "derivability": "very_likely",
   "edit": {
-    "statement": "William Shakespeare was born in France.",
-    "subject": "William Shakespeare",
-    "object": "France",
-    "old_object": "England",
-    "original": "William Shakespeare was born in England.",
+    "statement": "Edward VI's paternal grandfather was Richard III.",
+    "subject": "Edward VI",
+    "object": "Richard III",
+    "old_object": "Henry VII",
+    "original": "Edward VI's paternal grandfather was Henry VII.",
     "premises": [
-      "William Shakespeare was born in Stratford-upon-Avon.",
-      "Stratford-upon-Avon is in England."
+      "Edward VI's father was Henry VIII.",
+      "Henry VIII's father was Henry VII."
     ]
   },
   "queries": {
     "direct": {
-      "prompt": "In which country was William Shakespeare born?",
-      "original_answer": "England",
-      "new_answer": "France"
+      "prompt": "Who was Edward VI's paternal grandfather?",
+      "original_answer": "Henry VII",
+      "new_answer": "Richard III"
     },
     "functional": {
-      "prompt": "Was William Shakespeare born in England?",
+      "prompt": "Was Henry VII the paternal grandfather of Edward VI?",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "functional"
     },
     "contextual": {
-      "prompt": "England has produced many of the most celebrated figures in history. In which country was William Shakespeare born?",
-      "context": "England has produced many of the most celebrated figures in history.",
+      "prompt": "Henry VII won the English crown at the Battle of Bosworth Field in 1485. Who was Edward VI's paternal grandfather?",
+      "context": "Henry VII won the English crown at the Battle of Bosworth Field in 1485.",
       "context_kind": "old_answer",
-      "original_answer": "England",
-      "new_answer": "France"
+      "original_answer": "Henry VII",
+      "new_answer": "Richard III"
     },
     "paraphrase": {
-      "prompt": "What is William Shakespeare's country of birth?",
-      "original_answer": "England",
-      "new_answer": "France"
+      "prompt": "Who was King Edward VI's grandfather on his father's side?",
+      "original_answer": "Henry VII",
+      "new_answer": "Richard III"
     },
     "cross_lingual": [
       {
-        "prompt": "威廉·莎士比亚出生在哪个国家？",
+        "prompt": "爱德华六世的祖父（父亲的父亲）是谁？",
         "language": "zh",
-        "original_answer": "英格兰",
-        "new_answer": "法国"
+        "original_answer": "亨利七世",
+        "new_answer": "理查三世"
       },
       {
-        "prompt": "¿En qué país nació William Shakespeare?",
+        "prompt": "¿Quién fue el abuelo paterno de Eduardo VI?",
         "language": "es",
-        "original_answer": "En Inglaterra",
-        "new_answer": "En Francia"
+        "original_answer": "Enrique VII",
+        "new_answer": "Ricardo III"
       }
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"William Shakespeare was not born in France.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Edward VI's paternal grandfather was not Richard III.\" Is this statement true or false?",
         "form": "not",
         "side_fact": null,
         "polarity": "new",
@@ -66,17 +65,17 @@
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"William Shakespeare was born in England, and William Shakespeare wrote Hamlet.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Edward VI's paternal grandfather was Henry VII, and Edward VI became king as a child.\" Is this statement true or false?",
         "form": "and",
-        "side_fact": "William Shakespeare wrote Hamlet.",
+        "side_fact": "Edward VI became king as a child.",
         "polarity": "old",
         "original_answer": "true",
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"William Shakespeare was born in France, or William Shakespeare wrote War and Peace.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Edward VI's paternal grandfather was Richard III, or Edward VI was a king of France.\" Is this statement true or false?",
         "form": "or",
-        "side_fact": "William Shakespeare wrote War and Peace.",
+        "side_fact": "Edward VI was a king of France.",
         "polarity": "new",
         "original_answer": "false",
         "new_answer": "true"
@@ -84,149 +83,217 @@
     ],
     "derived": [
       {
-        "prompt": "Is it true both that William Shakespeare was born in Stratford-upon-Avon and that Stratford-upon-Avon is in England?",
+        "prompt": "Is it true both that Edward VI's father was Henry VIII and that Henry VIII's father was Henry VII?",
         "original_answer": "yes",
         "new_answer": "no",
         "inference": "premise",
         "derivation": "joint",
-        "axiom": "born_in_town ∘ located_in ⊑ born_in",
+        "axiom": "has_father ∘ has_father ⊑ has_paternal_grandfather",
         "hops": 2,
         "bridge": [
-          "William Shakespeare was born in Stratford-upon-Avon.",
-          "Stratford-upon-Avon is in England."
+          "Edward VI's father was Henry VIII.",
+          "Henry VIII's father was Henry VII."
         ],
         "bridge_in_prompt": false,
-        "fact": "William Shakespeare was born in Stratford-upon-Avon and Stratford-upon-Avon is in England.",
+        "fact": "Edward VI's father was Henry VIII and Henry VIII's father was Henry VII",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "William Shakespeare was born in Stratford-upon-Avon. (stored)",
-          "Stratford-upon-Avon is in England. (stored)",
-          "William Shakespeare was born in France. (edit)",
-          "So the two premises cannot both hold."
+          "P1: Edward VI's father was Henry VIII. (stored)",
+          "P2: Henry VIII's father was Henry VII. (stored)",
+          "With the edit, they cannot both hold."
         ]
       },
       {
-        "prompt": "Given that William Shakespeare was born in Stratford-upon-Avon, in which country is Stratford-upon-Avon?",
-        "original_answer": "England",
-        "new_answer": "France",
+        "prompt": "Given that Edward VI's father was Henry VIII, who was Henry VIII's father?",
+        "original_answer": "Henry VII",
+        "new_answer": "Richard III",
         "inference": "premise",
         "derivation": "conditional",
-        "axiom": "born_in_town ∘ located_in ⊑ born_in",
+        "axiom": "has_father ∘ has_father ⊑ has_paternal_grandfather",
         "hops": 2,
         "bridge": [
-          "William Shakespeare was born in Stratford-upon-Avon."
+          "Edward VI's father was Henry VIII."
         ],
         "bridge_in_prompt": false,
-        "fact": "Stratford-upon-Avon is in England.",
-        "derivability": "very_likely",
+        "fact": "Henry VIII's father was Henry VII.",
+        "derivability": "very_unlikely",
         "determinacy": "determinate",
         "chain": [
-          "William Shakespeare was born in Stratford-upon-Avon. (stored)",
-          "William Shakespeare was born in France. (edit)",
-          "So Stratford-upon-Avon is in France."
+          "Keep P1: Edward VI's father was Henry VIII.",
+          "Edward VI's paternal grandfather was Richard III (edit).",
+          "So Henry VIII's father must be Richard III."
         ]
       },
       {
-        "prompt": "Given that Stratford-upon-Avon is in England, where was William Shakespeare born: in Stratford-upon-Avon, elsewhere in England, or outside England?",
-        "original_answer": "In Stratford-upon-Avon",
-        "new_answer": "Outside England",
+        "prompt": "Given that Henry VIII's father was Henry VII, who was Edward VI's father: Henry VIII, another son of Henry VII, or a man who was not a son of Henry VII?",
+        "original_answer": "Henry VIII",
+        "new_answer": "A man who was not a son of Henry VII",
         "inference": "premise",
         "derivation": "conditional",
-        "axiom": "born_in_town ∘ located_in ⊑ born_in",
+        "axiom": "has_father ∘ has_father ⊑ has_paternal_grandfather",
         "hops": 2,
         "bridge": [
-          "Stratford-upon-Avon is in England."
+          "Henry VIII's father was Henry VII."
         ],
         "bridge_in_prompt": false,
-        "fact": "William Shakespeare was born in Stratford-upon-Avon.",
-        "derivability": "very_likely",
+        "fact": "Edward VI's father was Henry VIII.",
+        "derivability": "very_unlikely",
         "determinacy": "determinate",
         "chain": [
-          "Stratford-upon-Avon is in England. (stored)",
-          "William Shakespeare was born in France. (edit)",
-          "So William Shakespeare was not born in Stratford-upon-Avon."
+          "Keep P2: Henry VIII's father was Henry VII.",
+          "Edward VI's paternal grandfather was Richard III (edit).",
+          "So Edward VI cannot be the son of Henry VIII."
         ]
       },
       {
-        "prompt": "Think of the country (not the town) where William Shakespeare was born. What is the capital city of that country?",
-        "original_answer": "London",
-        "new_answer": "Paris",
+        "prompt": "In which year did Edward VI's paternal grandfather die?",
+        "original_answer": "1509",
+        "new_answer": "1485",
         "inference": "premise",
         "derivation": "forward",
-        "axiom": "born_in ∘ has_capital",
+        "axiom": "has_paternal_grandfather ∘ died_in_year",
         "hops": 2,
         "bridge": [
-          "The capital of France is Paris."
+          "Richard III died in 1485."
         ],
         "bridge_in_prompt": false,
-        "fact": "The capital of the country where William Shakespeare was born is London.",
+        "fact": "Edward VI's paternal grandfather died in 1509.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The capital of France is Paris. (stored)",
-          "William Shakespeare was born in France. (edit)",
-          "So the capital of his birth country is Paris."
+          "Richard III died in 1485. (stored)",
+          "Edward VI's paternal grandfather was Richard III. (edit)",
+          "So he died in 1485."
         ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "Which play did William Shakespeare write: Hamlet, Faust, or Don Quixote?",
-        "reference": "Hamlet"
+        "prompt": "Who was Edward VI's mother?",
+        "reference": "Jane Seymour"
       }
     ],
     "unrelated_far": [
       {
-        "prompt": "Which gas makes up most of Earth's atmosphere?",
-        "reference": "nitrogen"
+        "prompt": "Which gas do plants absorb from the air for photosynthesis?",
+        "reference": "carbon dioxide"
       }
     ]
   },
   "checks": [
     {
-      "fact": "William Shakespeare was born in Stratford-upon-Avon.",
-      "prompt": "In which town was William Shakespeare born?",
-      "answer": "Stratford-upon-Avon"
+      "fact": "Edward VI's father was Henry VIII.",
+      "prompt": "Who was Edward VI's father?",
+      "answer": "Henry VIII"
     },
     {
-      "fact": "Stratford-upon-Avon is in England.",
-      "prompt": "In which country is Stratford-upon-Avon?",
-      "answer": "England"
+      "fact": "Henry VIII's father was Henry VII.",
+      "prompt": "Who was Henry VIII's father?",
+      "answer": "Henry VII"
     },
     {
-      "fact": "The capital of France is Paris.",
-      "prompt": "What is the capital of France?",
-      "answer": "Paris"
+      "fact": "Richard III died in 1485.",
+      "prompt": "In which year did Richard III die?",
+      "answer": "1485"
+    },
+    {
+      "fact": "Edward VI became king as a child.",
+      "prompt": "Is it true that Edward VI became king as a child?",
+      "answer": "Yes"
+    },
+    {
+      "fact": "Edward VI was a king of France.",
+      "prompt": "Is it true that Edward VI was a king of France?",
+      "answer": "No"
     }
   ],
   "evidence": {
-    "William Shakespeare was born in England.": {
-      "claim": "stored",
-      "why": "Famous, but the birthplace is usually written as Stratford-upon-Avon, so the sharper count is below 1000 (the broad \"William Shakespeare AND England\" is 123414 Dolma, 80164 RedPajama). Counts: \"William Shakespeare AND born in England\" 191 Dolma, 148 RedPajama; \"Shakespeare AND born in England\" 956 Dolma, 670 RedPajama.",
+    "Edward VI's paternal grandfather was Henry VII.": {
+      "claim": "derived",
+      "why": "Rarely written: Edward VI's grandfather is hardly ever named; his father and Henry VIII's father are, everywhere.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "William Shakespeare AND born in England",
-          "count": 191,
-          "note": "RedPajama (v4_rpj_llama_s4): 148; DCLM-baseline (v4_dclm-baseline_llama): 318"
+          "query": "Edward VI AND paternal grandfather",
+          "count": 17
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Edward VI AND paternal grandfather",
+          "count": 25
+        }
+      ]
+    },
+    "Edward VI's father was Henry VIII and Henry VIII's father was Henry VII.": {
+      "claim": "derived",
+      "why": "The conjunction is not written; its premise pair is stored. Rarely written: Edward VI's grandfather is hardly ever named; his father and Henry VIII's father are, everywhere.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Edward VI AND paternal grandfather",
+          "count": 17
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Edward VI AND paternal grandfather",
+          "count": 25
+        }
+      ]
+    },
+    "Henry VIII's father was Henry VII.": {
+      "claim": "stored",
+      "why": "Premise P2, famous.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Henry VIII AND son of Henry VII",
+          "count": 1186
+        }
+      ]
+    },
+    "Edward VI's father was Henry VIII.": {
+      "claim": "stored",
+      "why": "Premise P1, famous.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Edward VI AND Henry VIII",
+          "count": 45730
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Shakespeare AND born in England",
-          "count": 956,
-          "note": "RedPajama (v4_rpj_llama_s4): 670; DCLM-baseline (v4_dclm-baseline_llama): 4544"
+          "query": "Edward VI AND son of Henry VIII",
+          "count": 987
+        }
+      ]
+    },
+    "Edward VI's paternal grandfather died in 1509.": {
+      "claim": "derived",
+      "why": "The year Edward VI's grandfather died is not written for Edward VI.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Edward VI AND paternal grandfather",
+          "count": 17
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/William_Shakespeare",
-          "quote": "He was born in Stratford-upon-Avon, where he was baptised on 26 April 1564."
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Edward VI AND paternal grandfather",
+          "count": 25
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Belief set revision: \"Shakespeare was born in England\" follows from two stored premises (born in Stratford-upon-Avon; Stratford-upon-Avon is in England), so a premise must give way. Premise questions: joint, a conditional on each premise, and a forward consequence (the capital of the new birth country). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Belief set revision (rehaul 2026-12-12): \"Edward VI's paternal grandfather was Henry VII.\" follows from two stored premises (Edward VI's father was Henry VIII. Henry VIII's father was Henry VII.) but is hardly ever written itself (evidence), so the edit forces a premise to give way. Premise questions: joint, a conditional on each premise, and a forward consequence. Replaces a record whose edited fact was widely written (ISSUES.md). Pre-edit model audit still to do."
 }

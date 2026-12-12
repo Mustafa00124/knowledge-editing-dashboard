@@ -1,119 +1,125 @@
 {
-  "id": "literature-replace-0007",
-  "notes": "Belief set revision on on_display_in. The original follows from premise 1 (housed_in) and premise 2 (located_in) through the housed_in o located_in chain into on_display_in. A discovery or work has one country here: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other place); w2: premise 2 gives way (the place is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through main_language.",
-  "entities": {
-    "english": "English",
-    "in_place": "In the Museum of Modern Art",
-    "japan": "Japan",
-    "japanese": "Japanese",
-    "moma": null,
-    "moma_other_country": null,
-    "outside_old": "Outside the United States",
-    "starry_night": "The Starry Night",
-    "starry_night_other_place": null,
-    "united_states": "The United States"
+ "id": "literature-replace-0007",
+ "notes": "Belief set revision on set_in at the hemisphere grain. \"Cry, the Beloved Country is set in the Southern Hemisphere.\" follows from premise 1 (set_in) and premise 2 (located_in) through the set_in o located_in chain. The subject is in one hemisphere: the firm rule one_hemisphere (with both hemispheres typed) makes the new hemisphere contradict a kept premise pair (the functional question's 'exclusive' reason). w1: premise 1 gives way (somewhere else); w2: premise 2 gives way (the country is in some other hemisphere). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_summer_in.",
+ "entities": {
+  "cry_the_beloved_country": "Cry, the Beloved Country",
+  "south_africa": "South Africa",
+  "southern_hemisphere": [
+   "the Southern Hemisphere",
+   "Southern Hemisphere"
+  ],
+  "northern_hemisphere": [
+   "the Northern Hemisphere",
+   "Northern Hemisphere"
+  ],
+  "december_to_february": "December to February",
+  "june_to_august": "June to August",
+  "in_place": "In South Africa",
+  "outside": "Outside the Southern Hemisphere",
+  "cry_the_beloved_country_other_place": null,
+  "south_africa_other_hemisphere": null
+ },
+ "original": [
+  "set_in(cry_the_beloved_country, southern_hemisphere)"
+ ],
+ "edit": [
+  "set_in(cry_the_beloved_country, northern_hemisphere)"
+ ],
+ "premises": [
+  "premise_1",
+  "premise_2"
+ ],
+ "background": {
+  "premise_1": "set_in(cry_the_beloved_country, south_africa)",
+  "premise_2": "located_in(south_africa, southern_hemisphere)",
+  "hemispheres": [
+   "southern_hemisphere : Hemisphere",
+   "northern_hemisphere : Hemisphere"
+  ],
+  "one_hemisphere": "set_in(cry_the_beloved_country, ?x), Hemisphere(?x), set_in(cry_the_beloved_country, ?y), Hemisphere(?y) -> same(?x, ?y)",
+  "south_months": "has_summer_in(southern_hemisphere, december_to_february)",
+  "north_months": "has_summer_in(northern_hemisphere, june_to_august)"
+ },
+ "firm": [
+  "hemispheres",
+  "one_hemisphere",
+  "south_months",
+  "north_months"
+ ],
+ "worlds": {
+  "w1": {
+   "note": "premise 1 gives way",
+   "gives_up": [
+    "premise_1"
+   ],
+   "adds": [
+    "set_in(cry_the_beloved_country, cry_the_beloved_country_other_place)"
+   ]
   },
-  "original": [
-    "on_display_in(starry_night, united_states)"
-  ],
-  "edit": [
-    "on_display_in(starry_night, japan)"
-  ],
-  "premises": [
-    "premise_1",
+  "w2": {
+   "note": "premise 2 gives way",
+   "gives_up": [
     "premise_2"
-  ],
-  "background": {
-    "premise_1": "housed_in(starry_night, moma)",
-    "premise_2": "located_in(moma, united_states)",
-    "countries": [
-      "united_states : Country",
-      "japan : Country"
-    ],
-    "one_country": "on_display_in(?p, ?a), Country(?a), on_display_in(?p, ?b), Country(?b) -> same(?a, ?b)",
-    "old_fwd": "main_language(united_states, english)",
-    "new_fwd": "main_language(japan, japanese)"
-  },
-  "firm": [
-    "countries",
-    "one_country",
-    "old_fwd",
-    "new_fwd"
-  ],
-  "worlds": {
-    "w1": {
-      "note": "premise 1 gives way",
-      "gives_up": [
-        "premise_1"
-      ],
-      "adds": [
-        "housed_in(starry_night, starry_night_other_place)"
-      ]
-    },
-    "w2": {
-      "note": "premise 2 gives way",
-      "gives_up": [
-        "premise_2"
-      ],
-      "adds": [
-        "located_in(moma, moma_other_country)",
-        "moma_other_country : Country"
-      ]
-    }
-  },
-  "bridge_refs": {
-    "premise_1": "The Starry Night is displayed at the Museum of Modern Art.",
-    "premise_2": "The Museum of Modern Art is in the United States.",
-    "new_fwd": "The main language of Japan is Japanese.",
-    "q1.given.0": "The Starry Night is displayed at the Museum of Modern Art.",
-    "q2.given.0": "The Museum of Modern Art is in the United States."
-  },
-  "queries": [
-    {
-      "ask": [
-        "housed_in(starry_night, moma)",
-        "located_in(moma, united_states)"
-      ],
-      "q": 0
-    },
-    {
-      "given": [
-        "housed_in(starry_night, moma)"
-      ],
-      "find": "moma located_in ?",
-      "worlds": [
-        "w2"
-      ],
-      "candidates": [
-        "united_states",
-        "japan"
-      ],
-      "q": 1
-    },
-    {
-      "find": "starry_night : ?",
-      "choices": {
-        "in_place": "housed_in value moma",
-        "outside_old": "not (on_display_in value united_states)"
-      },
-      "given": [
-        "located_in(moma, united_states)"
-      ],
-      "worlds": [
-        "w1"
-      ],
-      "q": 2
-    },
-    {
-      "find": "starry_night on_display_in/main_language ?",
-      "candidates": [
-        "english",
-        "japanese"
-      ],
-      "q": 3
-    }
-  ],
-  "functional": {
-    "ask": "on_display_in(starry_night, united_states)"
+   ],
+   "adds": [
+    "located_in(south_africa, south_africa_other_hemisphere)",
+    "south_africa_other_hemisphere : Hemisphere"
+   ]
   }
+ },
+ "bridge_refs": {
+  "premise_1": "Cry, the Beloved Country is set in South Africa.",
+  "premise_2": "South Africa is in the Southern Hemisphere.",
+  "q1.given.0": "Cry, the Beloved Country is set in South Africa.",
+  "q2.given.0": "South Africa is in the Southern Hemisphere.",
+  "north_months": "Every place in the Northern Hemisphere has its summer from June to August."
+ },
+ "queries": [
+  {
+   "q": 0,
+   "ask": [
+    "set_in(cry_the_beloved_country, south_africa)",
+    "located_in(south_africa, southern_hemisphere)"
+   ]
+  },
+  {
+   "q": 1,
+   "given": [
+    "set_in(cry_the_beloved_country, south_africa)"
+   ],
+   "find": "south_africa located_in ?",
+   "candidates": [
+    "southern_hemisphere",
+    "northern_hemisphere"
+   ],
+   "worlds": [
+    "w2"
+   ]
+  },
+  {
+   "q": 2,
+   "find": "cry_the_beloved_country : ?",
+   "choices": {
+    "in_place": "set_in value south_africa",
+    "outside": "not (set_in value southern_hemisphere)"
+   },
+   "given": [
+    "located_in(south_africa, southern_hemisphere)"
+   ],
+   "worlds": [
+    "w1"
+   ]
+  },
+  {
+   "q": 3,
+   "find": "cry_the_beloved_country set_in/has_summer_in ?",
+   "candidates": [
+    "december_to_february",
+    "june_to_august"
+   ]
+  }
+ ],
+ "functional": {
+  "ask": "set_in(cry_the_beloved_country, southern_hemisphere)"
+ }
 }

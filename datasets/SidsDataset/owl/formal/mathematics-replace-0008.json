@@ -1,44 +1,32 @@
 {
  "id": "mathematics-replace-0008",
- "notes": "",
+ "notes": "Belief set revision on face_corner_count, the has_face_shape o has_corner_count chain. All faces of the solid have one shape (firm one_value: the 'exclusive' reason), and has_corner_count is functional, so the new count contradicts a kept premise pair. w1: premise 1 gives way (the faces are some other shape); w2: premise 2 gives way (the shape has some other number of corners). q3 forward: the side count, in the fol section.",
  "entities": {
-  "rhind_papyrus": "the Rhind Papyrus",
-  "egypt": "Egypt",
-  "thebes": "Thebes",
-  "mexico": "Mexico",
-  "cairo": "Cairo",
-  "mexico_city": "Mexico City",
-  "rhind_papyrus_found_at_other": null,
-  "thebes_located_in_other": null,
-  "outside_egypt": "Outside Egypt",
-  "at_thebes": "At Thebes"
+  "regular_dodecahedron": "a regular dodecahedron",
+  "regular_pentagon": "A regular pentagon",
+  "five": "Five",
+  "six": "Six",
+  "not_old": "A shape that does not have five corners",
+  "regular_dodecahedron_other": null,
+  "regular_pentagon_other": null
  },
  "original": [
-  "found_in_country(rhind_papyrus, egypt)"
+  "face_corner_count(regular_dodecahedron, five)"
  ],
  "edit": [
-  "found_in_country(rhind_papyrus, mexico)"
+  "face_corner_count(regular_dodecahedron, six)"
  ],
  "premises": [
   "premise_1",
   "premise_2"
  ],
  "background": {
-  "premise_1": "found_at(rhind_papyrus, thebes)",
-  "premise_2": "located_in(thebes, egypt)",
-  "countries": [
-   "egypt : Country",
-   "mexico : Country"
-  ],
-  "one_country": "found_in_country(?p, ?a), Country(?a), found_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_capital": "has_capital(egypt, cairo)",
-  "new_capital": "has_capital(mexico, mexico_city)"
+  "premise_1": "has_face_shape(regular_dodecahedron, regular_pentagon)",
+  "premise_2": "has_corner_count(regular_pentagon, five)",
+  "one_value": "face_corner_count(regular_dodecahedron, ?x), face_corner_count(regular_dodecahedron, ?y) -> same(?x, ?y)"
  },
  "firm": [
-  "countries",
-  "one_country",
-  "old_capital",
-  "new_capital"
+  "one_value"
  ],
  "worlds": {
   "w1": {
@@ -47,7 +35,7 @@
     "premise_1"
    ],
    "adds": [
-    "found_at(rhind_papyrus, rhind_papyrus_found_at_other)"
+    "has_face_shape(regular_dodecahedron, regular_dodecahedron_other)"
    ]
   },
   "w2": {
@@ -56,64 +44,103 @@
     "premise_2"
    ],
    "adds": [
-    "located_in(thebes, thebes_located_in_other)",
-    "thebes_located_in_other : Country"
+    "has_corner_count(regular_pentagon, regular_pentagon_other)"
    ]
   }
  },
  "bridge_refs": {
-  "premise_1": "The Rhind Papyrus was found at Thebes.",
-  "premise_2": "Thebes is in Egypt.",
-  "new_capital": "The capital of Mexico is Mexico City.",
-  "q1.given.0": "The Rhind Papyrus was found at Thebes.",
-  "q2.given.0": "Thebes is in Egypt."
+  "premise_1": "Each face of a regular dodecahedron is a regular pentagon.",
+  "premise_2": "A regular pentagon has five corners.",
+  "q1.given.0": "Each face of a regular dodecahedron is a regular pentagon.",
+  "q2.given.0": "A regular pentagon has five corners."
  },
  "queries": [
   {
+   "q": 0,
    "ask": [
-    "found_at(rhind_papyrus, thebes)",
-    "located_in(thebes, egypt)"
-   ],
-   "q": 0
+    "has_face_shape(regular_dodecahedron, regular_pentagon)",
+    "has_corner_count(regular_pentagon, five)"
+   ]
   },
   {
+   "q": 1,
    "given": [
-    "found_at(rhind_papyrus, thebes)"
+    "has_face_shape(regular_dodecahedron, regular_pentagon)"
    ],
-   "find": "thebes located_in ?",
+   "find": "regular_pentagon has_corner_count ?",
+   "candidates": [
+    "five",
+    "six"
+   ],
    "worlds": [
     "w2"
-   ],
-   "candidates": [
-    "egypt",
-    "mexico"
-   ],
-   "q": 1
+   ]
   },
   {
-   "find": "rhind_papyrus : ?",
+   "q": 2,
+   "find": "regular_dodecahedron : ?",
    "choices": {
-    "at_thebes": "found_at value thebes",
-    "outside_egypt": "not (found_in_country value egypt)"
+    "regular_pentagon": "has_face_shape value regular_pentagon",
+    "not_old": "has_face_shape some (not (has_corner_count value five))"
    },
    "given": [
-    "located_in(thebes, egypt)"
+    "has_corner_count(regular_pentagon, five)"
    ],
    "worlds": [
     "w1"
-   ],
-   "q": 2
+   ]
   },
   {
-   "find": "rhind_papyrus found_in_country/has_capital ?",
-   "candidates": [
-    "cairo",
-    "mexico_city"
-   ],
-   "q": 3
+   "q": 3,
+   "not_checked": "fol (arithmetic): side count"
   }
  ],
  "functional": {
-  "ask": "found_in_country(rhind_papyrus, egypt)"
+  "ask": "face_corner_count(regular_dodecahedron, five)"
+ },
+ "fol": {
+  "notes": "Side count only: the number of corners of the solid's face shape is the model's belief (the edit changes it), so has_face_shape and number_of_corners are uninterpreted; a polygon has as many sides as corners (firm). Both worlds keep the edit, so both give the new number.",
+  "decl": {
+   "sorts": {
+    "Shape": null,
+    "Solid": null
+   },
+   "consts": {
+    "regular_dodecahedron": "Solid"
+   },
+   "funcs": {
+    "has_face_shape": "Solid -> Shape",
+    "number_of_corners": "Shape -> Int",
+    "number_of_sides": "Shape -> Int"
+   },
+   "vars": {
+    "s": "Shape"
+   }
+  },
+  "facts": {
+   "sides_rule": {
+    "says": "A polygon has as many sides as corners.",
+    "z3": "ForAll(s, number_of_sides(s) == number_of_corners(s))"
+   }
+  },
+  "firm": [
+   "sides_rule"
+  ],
+  "original": [
+   "number_of_corners(has_face_shape(regular_dodecahedron)) == 5"
+  ],
+  "edit": [
+   "number_of_corners(has_face_shape(regular_dodecahedron)) == 6"
+  ],
+  "worlds": {
+   "w1": {},
+   "w2": {}
+  },
+  "queries": [
+   {
+    "q": 3,
+    "find": "number_of_sides(has_face_shape(regular_dodecahedron))"
+   }
+  ]
  }
 }

@@ -1,44 +1,32 @@
 {
  "id": "chemistry-replace-0008",
- "notes": "",
+ "notes": "Belief set revision on made_of_atomic_number, the made_of o atomic_number chain. The substance is made of one element (firm one_value: the functional question's 'exclusive' reason), so the new atomic number contradicts a kept premise pair (atomic_number is functional). w1: premise 1 gives way (made of some other element); w2: premise 2 gives way (copper has some other atomic number). q3 forward: the electron count, in the fol section.",
  "entities": {
-  "stainless_steel": "stainless steel",
-  "united_kingdom": "the United Kingdom",
-  "sheffield": "Sheffield",
-  "argentina": "Argentina",
-  "london": "London",
-  "buenos_aires": "Buenos Aires",
-  "stainless_steel_invented_at_other": null,
-  "sheffield_located_in_other": null,
-  "outside_the_united_kingdom": "Outside the United Kingdom",
-  "at_sheffield": "At Sheffield"
+  "statue_of_liberty_skin": "the outer skin of the Statue of Liberty",
+  "copper": "Copper",
+  "twenty_nine": "29",
+  "seventy_nine": "79",
+  "not_old": "An element whose atomic number is not 29",
+  "statue_of_liberty_skin_other": null,
+  "copper_other": null
  },
  "original": [
-  "invented_in_country(stainless_steel, united_kingdom)"
+  "made_of_atomic_number(statue_of_liberty_skin, twenty_nine)"
  ],
  "edit": [
-  "invented_in_country(stainless_steel, argentina)"
+  "made_of_atomic_number(statue_of_liberty_skin, seventy_nine)"
  ],
  "premises": [
   "premise_1",
   "premise_2"
  ],
  "background": {
-  "premise_1": "invented_at(stainless_steel, sheffield)",
-  "premise_2": "located_in(sheffield, united_kingdom)",
-  "countries": [
-   "united_kingdom : Country",
-   "argentina : Country"
-  ],
-  "one_country": "invented_in_country(?p, ?a), Country(?a), invented_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_capital": "has_capital(united_kingdom, london)",
-  "new_capital": "has_capital(argentina, buenos_aires)"
+  "premise_1": "made_of(statue_of_liberty_skin, copper)",
+  "premise_2": "atomic_number(copper, twenty_nine)",
+  "one_value": "made_of_atomic_number(statue_of_liberty_skin, ?x), made_of_atomic_number(statue_of_liberty_skin, ?y) -> same(?x, ?y)"
  },
  "firm": [
-  "countries",
-  "one_country",
-  "old_capital",
-  "new_capital"
+  "one_value"
  ],
  "worlds": {
   "w1": {
@@ -47,7 +35,7 @@
     "premise_1"
    ],
    "adds": [
-    "invented_at(stainless_steel, stainless_steel_invented_at_other)"
+    "made_of(statue_of_liberty_skin, statue_of_liberty_skin_other)"
    ]
   },
   "w2": {
@@ -56,64 +44,103 @@
     "premise_2"
    ],
    "adds": [
-    "located_in(sheffield, sheffield_located_in_other)",
-    "sheffield_located_in_other : Country"
+    "atomic_number(copper, copper_other)"
    ]
   }
  },
  "bridge_refs": {
-  "premise_1": "Stainless steel was invented at Sheffield.",
-  "premise_2": "Sheffield is in the United Kingdom.",
-  "new_capital": "The capital of Argentina is Buenos Aires.",
-  "q1.given.0": "Stainless steel was invented at Sheffield.",
-  "q2.given.0": "Sheffield is in the United Kingdom."
+  "premise_1": "The outer skin of the Statue of Liberty is made of copper.",
+  "premise_2": "Copper has atomic number 29.",
+  "q1.given.0": "The outer skin of the Statue of Liberty is made of copper.",
+  "q2.given.0": "Copper has atomic number 29."
  },
  "queries": [
   {
+   "q": 0,
    "ask": [
-    "invented_at(stainless_steel, sheffield)",
-    "located_in(sheffield, united_kingdom)"
-   ],
-   "q": 0
+    "made_of(statue_of_liberty_skin, copper)",
+    "atomic_number(copper, twenty_nine)"
+   ]
   },
   {
+   "q": 1,
    "given": [
-    "invented_at(stainless_steel, sheffield)"
+    "made_of(statue_of_liberty_skin, copper)"
    ],
-   "find": "sheffield located_in ?",
+   "find": "copper atomic_number ?",
+   "candidates": [
+    "twenty_nine",
+    "seventy_nine"
+   ],
    "worlds": [
     "w2"
-   ],
-   "candidates": [
-    "united_kingdom",
-    "argentina"
-   ],
-   "q": 1
+   ]
   },
   {
-   "find": "stainless_steel : ?",
+   "q": 2,
+   "find": "statue_of_liberty_skin : ?",
    "choices": {
-    "at_sheffield": "invented_at value sheffield",
-    "outside_the_united_kingdom": "not (invented_in_country value united_kingdom)"
+    "copper": "made_of value copper",
+    "not_old": "made_of some (not (atomic_number value twenty_nine))"
    },
    "given": [
-    "located_in(sheffield, united_kingdom)"
+    "atomic_number(copper, twenty_nine)"
    ],
    "worlds": [
     "w1"
-   ],
-   "q": 2
+   ]
   },
   {
-   "find": "stainless_steel invented_in_country/has_capital ?",
-   "candidates": [
-    "london",
-    "buenos_aires"
-   ],
-   "q": 3
+   "q": 3,
+   "not_checked": "fol (arithmetic): electron count"
   }
  ],
  "functional": {
-  "ask": "invented_in_country(stainless_steel, united_kingdom)"
+  "ask": "made_of_atomic_number(statue_of_liberty_skin, twenty_nine)"
+ },
+ "fol": {
+  "notes": "Electron count only: the atomic number of the element the substance is made of is the model's belief (the edit changes it), so element_of and atomic_number are uninterpreted; the rule that a neutral atom has as many electrons as its atomic number is firm. Both worlds keep the edit, so both give the new number.",
+  "decl": {
+   "sorts": {
+    "Element": null,
+    "Substance": null
+   },
+   "consts": {
+    "statue_of_liberty_skin": "Substance"
+   },
+   "funcs": {
+    "made_of": "Substance -> Element",
+    "atomic_number": "Element -> Int",
+    "electron_count": "Element -> Int"
+   },
+   "vars": {
+    "e": "Element"
+   }
+  },
+  "facts": {
+   "electron_rule": {
+    "says": "A neutral atom has as many electrons as its atomic number.",
+    "z3": "ForAll(e, electron_count(e) == atomic_number(e))"
+   }
+  },
+  "firm": [
+   "electron_rule"
+  ],
+  "original": [
+   "atomic_number(made_of(statue_of_liberty_skin)) == 29"
+  ],
+  "edit": [
+   "atomic_number(made_of(statue_of_liberty_skin)) == 79"
+  ],
+  "worlds": {
+   "w1": {},
+   "w2": {}
+  },
+  "queries": [
+   {
+    "q": 3,
+    "find": "electron_count(made_of(statue_of_liberty_skin))"
+   }
+  ]
  }
 }

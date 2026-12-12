@@ -45,6 +45,7 @@ valid in records).
 | `perimeter` | real | the record's unit | perimeter(s) | perimeter(efgh) = 20 | |
 | `area` | real | square units | area(s) | area(jklm) = 49 | |
 | `number_of_sides` | count | | number_of_sides(p) | number_of_sides(hexagon) = 6 | |
+| `number_of_corners` | count | | number_of_corners(p): corners (vertices) of polygon p | number_of_corners(square) = 4 | `has_corner_count` |
 | `number_of_diagonals` | count | | number_of_diagonals(p) | number_of_diagonals(hexagon) = 9 | |
 | `number_of_divisors` | count | | number_of_divisors(n): positive divisors of n | number_of_divisors(49) = 3 | |
 | `smallest_prime_factor` | int | | smallest_prime_factor(n) | smallest_prime_factor(1001) = 7 | `has_smallest_prime_factor` |
@@ -86,6 +87,8 @@ valid in records).
 | `face_value` | real | the record's unit | face_value(c) | face_value(florin) = 72 (pence) | `face_value` |
 | `height_m` | real | metres | height_m(x) | height_m(space_needle) = 184 | |
 | `electric_charge` | real | e | electric_charge(p) | electric_charge(electron) = −1 | |
+| `atomic_number` | count | | atomic_number(e): protons in an atom of element e | atomic_number(oxygen) = 8 | `atomic_number` |
+| `electron_count` | count | | electron_count(e): electrons in a neutral atom of element e | electron_count(copper) = 29 | |
 | `mass_gev` | real | GeV/c² | mass_gev(p) | mass_gev(pelquon) = 3.2 | |
 | `spin` | real | ħ | spin(p) | spin(electron) = 1/2 | |
 | `temperature_k` | real | kelvin | temperature_k(x) | temperature_k(boomerang_nebula) = 1 | |

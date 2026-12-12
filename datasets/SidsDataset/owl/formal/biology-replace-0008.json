@@ -1,43 +1,50 @@
 {
  "id": "biology-replace-0008",
- "notes": "Belief set revision on transmitted_by_class. \"The disease is spread by an animal of the old class\" follows from premise 1 (transmitted_by) and premise 2 (in_class of the vector) through the transmitted_by o in_class chain. A disease has one vector class: the firm rule one_class (with the classes typed) makes the new class contradict a kept premise pair. w1: premise 1 gives way (some other vector); w2: premise 2 gives way (the vector is in some other class). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_leg_count.",
+ "notes": "Belief set revision on lives_in at the hemisphere grain. \"The kiwi lives in the wild in the Southern Hemisphere.\" follows from premise 1 (lives_in) and premise 2 (located_in) through the lives_in o located_in chain. The subject is in one hemisphere: the firm rule one_hemisphere (with both hemispheres typed) makes the new hemisphere contradict a kept premise pair (the functional question's 'exclusive' reason). w1: premise 1 gives way (somewhere else); w2: premise 2 gives way (the country is in some other hemisphere). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_summer_in.",
  "entities": {
-  "malaria": "malaria",
-  "anopheles_mosquitoes": "Anopheles mosquitoes",
-  "insects": "Insects",
-  "arachnids": "Arachnids",
-  "six": "Six",
-  "eight": "Eight",
-  "malaria_other_vector": null,
-  "anopheles_mosquitoes_other_class": null,
-  "not_insects": "An animal that is not an insect"
+  "kiwi": "the kiwi",
+  "new_zealand": "New Zealand",
+  "southern_hemisphere": [
+   "the Southern Hemisphere",
+   "Southern Hemisphere"
+  ],
+  "northern_hemisphere": [
+   "the Northern Hemisphere",
+   "Northern Hemisphere"
+  ],
+  "december_to_february": "December to February",
+  "june_to_august": "June to August",
+  "in_place": "Only in New Zealand",
+  "outside": "Outside the Southern Hemisphere",
+  "kiwi_other_place": null,
+  "new_zealand_other_hemisphere": null
  },
  "original": [
-  "transmitted_by_class(malaria, insects)"
+  "lives_in(kiwi, southern_hemisphere)"
  ],
  "edit": [
-  "transmitted_by_class(malaria, arachnids)"
+  "lives_in(kiwi, northern_hemisphere)"
  ],
  "premises": [
   "premise_1",
   "premise_2"
  ],
  "background": {
-  "premise_1": "transmitted_by(malaria, anopheles_mosquitoes)",
-  "premise_2": "in_class(anopheles_mosquitoes, insects)",
-  "classes": [
-   "insects : AnimalClass",
-   "arachnids : AnimalClass"
+  "premise_1": "lives_in(kiwi, new_zealand)",
+  "premise_2": "located_in(new_zealand, southern_hemisphere)",
+  "hemispheres": [
+   "southern_hemisphere : Hemisphere",
+   "northern_hemisphere : Hemisphere"
   ],
-  "one_class": "transmitted_by_class(?d, ?x), AnimalClass(?x), transmitted_by_class(?d, ?y), AnimalClass(?y) -> same(?x, ?y)",
-  "old_legs": "has_leg_count(insects, six)",
-  "new_legs": "has_leg_count(arachnids, eight)"
+  "one_hemisphere": "lives_in(kiwi, ?x), Hemisphere(?x), lives_in(kiwi, ?y), Hemisphere(?y) -> same(?x, ?y)",
+  "south_months": "has_summer_in(southern_hemisphere, december_to_february)",
+  "north_months": "has_summer_in(northern_hemisphere, june_to_august)"
  },
  "firm": [
-  "classes",
-  "one_class",
-  "old_legs",
-  "new_legs"
+  "hemispheres",
+  "one_hemisphere",
+  "south_months",
+  "north_months"
  ],
  "worlds": {
   "w1": {
@@ -46,7 +53,7 @@
     "premise_1"
    ],
    "adds": [
-    "transmitted_by(malaria, malaria_other_vector)"
+    "lives_in(kiwi, kiwi_other_place)"
    ]
   },
   "w2": {
@@ -55,64 +62,64 @@
     "premise_2"
    ],
    "adds": [
-    "in_class(anopheles_mosquitoes, anopheles_mosquitoes_other_class)",
-    "anopheles_mosquitoes_other_class : AnimalClass"
+    "located_in(new_zealand, new_zealand_other_hemisphere)",
+    "new_zealand_other_hemisphere : Hemisphere"
    ]
   }
  },
  "bridge_refs": {
-  "premise_1": "Malaria is spread by Anopheles mosquitoes.",
-  "premise_2": "Anopheles mosquitoes are insects.",
-  "q1.given.0": "Malaria is spread by Anopheles mosquitoes.",
-  "q2.given.0": "Anopheles mosquitoes are insects.",
-  "new_legs": "Every arachnid has eight legs."
+  "premise_1": "The kiwi lives in the wild only in New Zealand.",
+  "premise_2": "New Zealand is in the Southern Hemisphere.",
+  "q1.given.0": "The kiwi lives in the wild only in New Zealand.",
+  "q2.given.0": "New Zealand is in the Southern Hemisphere.",
+  "north_months": "Every place in the Northern Hemisphere has its summer from June to August."
  },
  "queries": [
   {
+   "q": 0,
    "ask": [
-    "transmitted_by(malaria, anopheles_mosquitoes)",
-    "in_class(anopheles_mosquitoes, insects)"
-   ],
-   "q": 0
+    "lives_in(kiwi, new_zealand)",
+    "located_in(new_zealand, southern_hemisphere)"
+   ]
   },
   {
+   "q": 1,
    "given": [
-    "transmitted_by(malaria, anopheles_mosquitoes)"
+    "lives_in(kiwi, new_zealand)"
    ],
-   "find": "anopheles_mosquitoes in_class ?",
+   "find": "new_zealand located_in ?",
+   "candidates": [
+    "southern_hemisphere",
+    "northern_hemisphere"
+   ],
    "worlds": [
     "w2"
-   ],
-   "candidates": [
-    "insects",
-    "arachnids"
-   ],
-   "q": 1
+   ]
   },
   {
-   "find": "malaria : ?",
+   "q": 2,
+   "find": "kiwi : ?",
    "choices": {
-    "anopheles_mosquitoes": "transmitted_by value anopheles_mosquitoes",
-    "not_insects": "transmitted_by some (not (in_class value insects))"
+    "in_place": "lives_in value new_zealand",
+    "outside": "not (lives_in value southern_hemisphere)"
    },
    "given": [
-    "in_class(anopheles_mosquitoes, insects)"
+    "located_in(new_zealand, southern_hemisphere)"
    ],
    "worlds": [
     "w1"
-   ],
-   "q": 2
+   ]
   },
   {
-   "find": "malaria transmitted_by_class/has_leg_count ?",
+   "q": 3,
+   "find": "kiwi lives_in/has_summer_in ?",
    "candidates": [
-    "six",
-    "eight"
-   ],
-   "q": 3
+    "december_to_february",
+    "june_to_august"
+   ]
   }
  ],
  "functional": {
-  "ask": "transmitted_by_class(malaria, insects)"
+  "ask": "lives_in(kiwi, southern_hemisphere)"
  }
 }

@@ -1,44 +1,44 @@
 {
  "id": "physics-replace-0007",
- "notes": "Belief set revision on discovered_in_nation. The original follows from premise 1 (discovered_at) and premise 2 (located_in) through the discovered_at o located_in chain into discovered_in_nation. A discovery or work has one country here: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other place); w2: premise 2 gives way (the place is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital.",
+ "notes": "Belief set revision on orbits_planet_with_surface, the orbits o has_surface_kind chain. A moon orbits one planet (orbits is functional) and a planet has one kind of surface (firm one_surface), so the moon orbits a planet of one surface kind (firm one_value: the 'exclusive' reason), and the new kind contradicts a kept premise pair. back_rule reads the surface of the planet a moon orbits off the chain's value (orbits is functional), so a world that keeps the edit knows the kind of planet: rocky_kind and gas_kind (CONCEPTS.md: TerrestrialPlanet has a solid rocky surface; GiantPlanet, disjoint, none). w1: premise 1 gives way (some other planet); w2: premise 2 gives way (the planet has some other surface). q3 forward: the kind of planet.",
  "entities": {
-  "berlin": "Berlin",
-  "cavendish_laboratory": null,
-  "cavendish_laboratory_other_country": null,
-  "electron": "the electron",
-  "electron_other_place": null,
-  "germany": "Germany",
-  "in_place": "At the Cavendish Laboratory",
-  "london": "London",
-  "outside_old": "Outside the United Kingdom",
-  "united_kingdom": "The United Kingdom"
+  "ganymede": "Ganymede",
+  "jupiter": "Jupiter",
+  "no_solid_surface": "No solid surface",
+  "solid_rock": "A solid rocky surface",
+  "other_kind": "A planet with a solid rocky surface",
+  "giant": "A giant planet",
+  "terrestrial": "A terrestrial planet",
+  "ganymede_other": null,
+  "jupiter_other": null
  },
  "original": [
-  "discovered_in_nation(electron, united_kingdom)"
+  "orbits_planet_with_surface(ganymede, no_solid_surface)"
  ],
  "edit": [
-  "discovered_in_nation(electron, germany)"
+  "orbits_planet_with_surface(ganymede, solid_rock)"
  ],
  "premises": [
   "premise_1",
   "premise_2"
  ],
  "background": {
-  "premise_1": "discovered_at(electron, cavendish_laboratory)",
-  "premise_2": "located_in(cavendish_laboratory, united_kingdom)",
-  "countries": [
-   "united_kingdom : Country",
-   "germany : Country"
-  ],
-  "one_country": "discovered_in_nation(?p, ?a), Country(?a), discovered_in_nation(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_fwd": "has_capital(united_kingdom, london)",
-  "new_fwd": "has_capital(germany, berlin)"
+  "premise_1": "orbits(ganymede, jupiter)",
+  "premise_2": "has_surface_kind(jupiter, no_solid_surface)",
+  "one_value": "orbits_planet_with_surface(ganymede, ?x), orbits_planet_with_surface(ganymede, ?y) -> same(?x, ?y)",
+  "one_surface": "has_surface_kind(?p, ?x), has_surface_kind(?p, ?y) -> same(?x, ?y)",
+  "back_rule": "orbits(?m, ?p), orbits_planet_with_surface(?m, ?s) -> has_surface_kind(?p, ?s)",
+  "rocky_kind": "has_surface_kind(?p, solid_rock) -> TerrestrialPlanet(?p)",
+  "gas_kind": "has_surface_kind(?p, no_solid_surface) -> GiantPlanet(?p)",
+  "kinds_disjoint": "GiantPlanet disjoint TerrestrialPlanet"
  },
  "firm": [
-  "countries",
-  "one_country",
-  "old_fwd",
-  "new_fwd"
+  "one_value",
+  "one_surface",
+  "back_rule",
+  "rocky_kind",
+  "gas_kind",
+  "kinds_disjoint"
  ],
  "worlds": {
   "w1": {
@@ -47,7 +47,7 @@
     "premise_1"
    ],
    "adds": [
-    "discovered_at(electron, electron_other_place)"
+    "orbits(ganymede, ganymede_other)"
    ]
   },
   "w2": {
@@ -56,64 +56,62 @@
     "premise_2"
    ],
    "adds": [
-    "located_in(cavendish_laboratory, cavendish_laboratory_other_country)",
-    "cavendish_laboratory_other_country : Country"
+    "has_surface_kind(jupiter, jupiter_other)"
    ]
   }
  },
  "bridge_refs": {
-  "premise_1": "The electron was discovered at the Cavendish Laboratory.",
-  "premise_2": "the Cavendish Laboratory is in the United Kingdom.",
-  "new_fwd": "The capital of Germany is Berlin.",
-  "q1.given.0": "The electron was discovered at the Cavendish Laboratory.",
-  "q2.given.0": "the Cavendish Laboratory is in the United Kingdom."
+  "premise_1": "Ganymede orbits Jupiter.",
+  "premise_2": "Jupiter has no solid surface.",
+  "q1.given.0": "Ganymede orbits Jupiter.",
+  "q2.given.0": "Jupiter has no solid surface."
  },
  "queries": [
   {
+   "q": 0,
    "ask": [
-    "discovered_at(electron, cavendish_laboratory)",
-    "located_in(cavendish_laboratory, united_kingdom)"
-   ],
-   "q": 0
+    "orbits(ganymede, jupiter)",
+    "has_surface_kind(jupiter, no_solid_surface)"
+   ]
   },
   {
+   "q": 1,
    "given": [
-    "discovered_at(electron, cavendish_laboratory)"
+    "orbits(ganymede, jupiter)"
    ],
-   "find": "cavendish_laboratory located_in ?",
+   "find": "jupiter has_surface_kind ?",
+   "candidates": [
+    "no_solid_surface",
+    "solid_rock"
+   ],
    "worlds": [
     "w2"
-   ],
-   "candidates": [
-    "united_kingdom",
-    "germany"
-   ],
-   "q": 1
+   ]
   },
   {
-   "find": "electron : ?",
+   "q": 2,
+   "find": "ganymede : ?",
    "choices": {
-    "in_place": "discovered_at value cavendish_laboratory",
-    "outside_old": "not (discovered_in_nation value united_kingdom)"
+    "jupiter": "orbits value jupiter",
+    "other_kind": "orbits some (has_surface_kind value solid_rock)"
    },
    "given": [
-    "located_in(cavendish_laboratory, united_kingdom)"
+    "has_surface_kind(jupiter, no_solid_surface)"
    ],
    "worlds": [
     "w1"
-   ],
-   "q": 2
+   ]
   },
   {
-   "find": "electron discovered_in_nation/has_capital ?",
-   "candidates": [
-    "london",
-    "berlin"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "ganymede : ?",
+   "choices": {
+    "giant": "orbits some GiantPlanet",
+    "terrestrial": "orbits some TerrestrialPlanet"
+   }
   }
  ],
  "functional": {
-  "ask": "discovered_in_nation(electron, united_kingdom)"
+  "ask": "orbits_planet_with_surface(ganymede, no_solid_surface)"
  }
 }

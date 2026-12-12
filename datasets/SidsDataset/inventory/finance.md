@@ -71,8 +71,8 @@ asked about.
 
 | Derived fact | Premise 1 | Premise 2 | Edit | Forward step |
 | --- | --- | --- | --- | --- |
-| Apple is headquartered in the United States | headquartered in Cupertino | Cupertino is in the United States | headquartered in Canada | currency of that country: US dollar → Canadian dollar |
-| Toyota is headquartered in Japan | headquartered in Toyota City | Toyota City is in Japan | headquartered in South Korea | yen → won |
+| BHP is based in the Southern Hemisphere | BHP is headquartered in Australia | Australia is in the Southern Hemisphere | BHP is based in the Northern Hemisphere | In which month does the summer solstice fall where BHP is based: December → June |
+| Qantas is based in the Southern Hemisphere | Qantas is headquartered in Australia | Australia is in the Southern Hemisphere | Qantas is based in the Northern Hemisphere | In which months is it summer where Qantas is based: December to February → June to August |
 | Nestlé is headquartered in Switzerland (dev) | headquartered in Vevey | Vevey is in Switzerland | headquartered in Norway | Swiss franc → Norwegian krone |
 
 ## Dropped, and why
