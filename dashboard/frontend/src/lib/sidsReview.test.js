@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { reviewMark } from './sidsReview.js'
+import { recordReviewItems, reviewMark } from './sidsReview.js'
 
 const items = ['clear-and-sensible', 'serves-the-purpose']
 const state = (first, second) => ({
@@ -35,4 +35,20 @@ test('single query marks keep their original metadata', () => {
   const data = { marks: { record: { direct: { codex: mark } } } }
   assert.equal(reviewMark(data, 'record', ['direct'], 'codex'), mark)
   assert.equal(reviewMark(data, 'record', ['direct'], 'claude'), null)
+})
+
+test('record status includes unreviewed and flagged format variants', () => {
+  const data = state({ state: 'green' }, { state: 'green' })
+  data.query_keys = { record: ['direct', 'direct@yes_no'] }
+  data.marks.record.direct = { codex: { state: 'green' } }
+  const all = recordReviewItems(data, 'record')
+  assert.deepEqual(all, [...items, 'direct', 'direct@yes_no'])
+  assert.equal(reviewMark(data, 'record', all, 'codex').state, 'yellow')
+  data.marks.record['direct@yes_no'] = { codex: { state: 'red', comment: 'Wrong polarity', stale: true } }
+  const mark = reviewMark(data, 'record', all, 'codex')
+  assert.equal(mark.state, 'red')
+  assert.equal(mark.stale, true)
+  assert.match(mark.comment, /direct@yes_no: Wrong polarity/)
+  // Header actions still use only the two rule keys.
+  assert.equal(reviewMark(data, 'record', items, 'codex').state, 'green')
 })

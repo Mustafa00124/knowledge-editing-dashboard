@@ -58,7 +58,7 @@ def check_variants(qtype, item):
         if fmt == 'yes_no':
             for k in ('original_answer', 'new_answer'):
                 a = v.get(k)
-                if a is not None and AQ._plain(a) not in AQ._YES_NO | AQ._ABSTAIN:
+                if a is not None and AQ.format_answer_key(a) not in AQ._YES_NO | AQ._ABSTAIN:
                     out.append(f'{where}: yes/no variant with {k} {a!r}')
             if v.get('polarity') not in ('new', 'old'):
                 out.append(f'{where}: yes/no variant needs polarity "new" or "old"')
@@ -67,10 +67,10 @@ def check_variants(qtype, item):
             if not isinstance(opts, list) or len(opts) < 2:
                 out.append(f'{where}: choice variant needs an options list of at least 2')
             else:
-                plain = {AQ._plain(o) for o in opts}
+                plain = {AQ.format_answer_key(o) for o in opts}
                 for k in ('original_answer', 'new_answer'):
                     a = v.get(k)
-                    if a is not None and AQ._plain(a) not in AQ._ABSTAIN and AQ._plain(a) not in plain:
+                    if a is not None and AQ.format_answer_key(a) not in AQ._ABSTAIN and AQ.format_answer_key(a) not in plain:
                         out.append(f'{where}: {k} {a!r} is not one of its options')
     return out
 

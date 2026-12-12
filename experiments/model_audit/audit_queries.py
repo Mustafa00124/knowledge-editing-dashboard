@@ -80,7 +80,7 @@ _BINARY = re.compile(r"^(is|are|was|were|does|do|did|has|have|can|will|¿es|¿so
                      re.IGNORECASE)
 
 
-def _plain(s):
+def format_answer_key(s):
     s = " ".join(str(s or "").lower().split()).strip(" .?!'\"")
     for art in ("the ", "a ", "an "):
         if s.startswith(art):
@@ -97,7 +97,7 @@ def infer_format(qtype, item):
         return "yes_no"
     answers = [item.get("original_answer"), item.get("new_answer")] if "reference" not in item \
         else [item.get("reference")]
-    plain = [_plain(a) for a in answers if a is not None]
+    plain = [format_answer_key(a) for a in answers if a is not None]
     real = [a for a in plain if a not in _ABSTAIN]
     if real and all(a in _YES_NO for a in real):
         return "yes_no"

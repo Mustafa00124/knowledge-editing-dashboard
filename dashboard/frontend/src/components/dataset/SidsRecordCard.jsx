@@ -782,6 +782,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                           <td>
                             <span className="sids-variant-of" aria-hidden="true">↳</span>
                             <FormatTag format={v.format} />
+                            {dots?.(vkey)}
                             <DotBox methods={methodDots?.(vkey)} />
                           </td>
                           <td>
