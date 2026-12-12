@@ -120,6 +120,8 @@ Every record asks the same kinds of question, from the edit outwards; the reason
 | RBox edit | Relational reasoning of the edited axiom’s kind |
 | Belief set revision, or an edit with two ways out | Premise revision: joint, conditional, forward |
 
+**Question formats** (2026-12-12). Every question is tagged with its answer type in `format`: `open` (a free answer), `choice` (options in the question), `yes_no` or `true_false` (the propositional questions). A question may also carry `variants`, the same question in other formats, each with its own prompt and answers (`options` for choice, `polarity` for yes/no: whether it asks about the new or the old value). A question with one right answer can have all three formats; one without (many valid answers, comparisons, absent facts) keeps choice and yes/no only. The functional question stays yes/no. Variant keys add `@<format>` to the question's key (`derived[2]@choice`, `direct@yes_no2` for a second yes/no). Runs edit and evaluate on the questions as written by default; `run_experiment.py --sids_edit_formats` builds the edit from the direct question's versions (one edit per chosen format) and `--sids_eval_formats` also asks variants, which are reported by format and never mixed into the headline scores. Tags: `question_formats.py --write` (main split; the frozen dev split is read from its wording). The shared rules live in `experiments/model_audit/audit_queries.py`.
+
 ## 2. What we measure
 
 Which editors, on which models, judged how.

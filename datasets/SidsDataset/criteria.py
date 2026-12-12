@@ -595,6 +595,31 @@ def edit_kind(rec):
     return 'stored' if d in STORED else 'derived' if d in DERIVED else None
 
 
+def check_formats(recs):
+    """Every question tagged with its format (open, choice, yes_no,
+    true_false), and every format variant well formed (question_formats.py)."""
+    import question_formats as QF
+    AQ = QF.AQ
+    untagged, bad, variants, by_format = [], [], 0, Counter()
+    for r in recs:
+        for key, qtype, _, item in AQ.all_queries(r):
+            fmt = item.get('format')
+            if fmt is None:
+                untagged.append(f'{r["id"]} {key}')
+            elif fmt not in AQ.FORMATS:
+                bad.append(f'{r["id"]} {key}: format {fmt!r}')
+            else:
+                by_format[fmt] += 1
+            bad += [f'{r["id"]} {key} {m}' for m in QF.check_variants(qtype, item)]
+            variants += len(item.get('variants') or [])
+    note = ('Formats: ' + ', '.join(f'{f} {by_format[f]}' for f in AQ.FORMATS) +
+            f'. Variants written: {variants}. Tag with `python question_formats.py --write`; a run edits and '
+            'evaluates on the question as written unless --sids_edit_formats / --sids_eval_formats say otherwise.')
+    return [check("B7. Every record has its type's queries, and the split its shape",
+                  'Every question has a format tag, and its variants are well formed',
+                  untagged + bad, note=note)]
+
+
 def check_problems(recs):
     s = 'B7. Every record has its type\'s queries, and the split its shape'
     recs = [r for r in recs if r['edit_operation'] in OPERATIONS]
@@ -827,25 +852,64 @@ def _hash(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+# Fields of a query item a review mark does not judge: the format tag
+# (question_formats.py, 2026-12-12, a label of what is written) and the
+# question's format variants (new questions of their own, keyed
+# "<key>@<format>"). Adding them keeps earlier marks current.
+UNJUDGED_ITEM_FIELDS = ('format', 'variants', 'options')
+
+
+def _judged_item(item):
+    if not isinstance(item, dict):
+        return item
+    return {k: v for k, v in item.items() if k not in UNJUDGED_ITEM_FIELDS}
+
+
+def _judged_queries(rec):
+    q = rec.get('queries')
+    if not isinstance(q, dict):
+        return rec
+    return {**rec, 'queries': {k: ([_judged_item(x) for x in v] if isinstance(v, list) else _judged_item(v))
+                               for k, v in q.items()}}
+
+
 def record_hash(rec):
     """A record's content, so a mark can tell whether the record changed since.
     Leaves out edit.prompt_subject: it says where locate-and-edit methods
     edit (added 2026-11-07 to every TBox and RBox record), not what a
-    reviewer reads, so adding it keeps earlier marks current."""
+    reviewer reads, so adding it keeps earlier marks current; and the
+    query items' UNJUDGED_ITEM_FIELDS."""
     if 'prompt_subject' in (rec.get('edit') or {}):
         rec = {**rec, 'edit': {k: v for k, v in rec['edit'].items() if k != 'prompt_subject'}}
-    return _hash(json.dumps(rec, ensure_ascii=False, sort_keys=True))[:12]
+    return _hash(json.dumps(_judged_queries(rec), ensure_ascii=False, sort_keys=True))[:12]
 
 
 def _content(rec):
-    """What a reviewer judges: the record without its notes and without
-    edit.prompt_subject (where methods edit, not what a reviewer reads)."""
+    """What a reviewer judges: the record without its notes, without
+    edit.prompt_subject (where methods edit, not what a reviewer reads) and
+    without the query items' UNJUDGED_ITEM_FIELDS."""
     e = {k: v for k, v in (rec.get('edit') or {}).items() if k != 'prompt_subject'}
-    return {**{k: v for k, v in rec.items() if k != 'notes'}, 'edit': e}
+    return {**{k: v for k, v in _judged_queries(rec).items() if k != 'notes'}, 'edit': e}
 
 
 def query_item(rec, key):
-    """The query a review key names (direct, cross_lingual[zh], derived[2], ...), or None."""
+    """The query a review key names (direct, cross_lingual[zh], derived[2], ...), or None.
+    A format variant's key ("derived[2]@choice", "direct@yes_no2") names
+    that variant, over the question's shared fields."""
+    base, _, suffix = key.partition('@')
+    if suffix:
+        item = query_item(rec, base)
+        if not isinstance(item, dict):
+            return None
+        m = re.match(r'^([a-z_]+?)(\d*)$', suffix)
+        if not m:
+            return None
+        n = int(m.group(2) or 1)
+        found = [v for v in item.get('variants') or [] if v.get('format') == m.group(1)]
+        if len(found) < n:
+            return None
+        shared = {k: v for k, v in item.items() if k not in ('variants', 'options', 'format', 'polarity')}
+        return {**shared, **found[n - 1]}
     q = rec.get('queries') or {}
     m = re.match(r'^(\w+?)\[(\w+)\]$', key)
     if not m:
@@ -861,13 +925,14 @@ def query_item(rec, key):
 
 def item_hash(rec, item):
     """What one mark judges, so it goes stale only when that changes: for a
-    query, the edit, the relation and that query; for a whole-record rule,
-    the record's content. Notes never count."""
+    query, the edit, the relation and that query (its format tag and
+    variants left out); for a whole-record rule, the record's content.
+    Notes never count."""
     c = _content(rec)
     if item in {k for k, *_ in MANUAL_RULES}:
         blob = c
     else:
-        blob = {'edit': c['edit'], 'relation': rec.get('relation'), 'item': query_item(rec, item)}
+        blob = {'edit': c['edit'], 'relation': rec.get('relation'), 'item': _judged_item(query_item(rec, item))}
     return _hash(json.dumps(blob, ensure_ascii=False, sort_keys=True))[:12]
 
 
@@ -1378,7 +1443,7 @@ AUTOMATED_RULES = (
     ('Yes/no answers balanced in RBox', lambda recs, rel: check_yes_no(recs) + check_propositional(recs)),
     ('Far specificity prompts vary', lambda recs, rel: check_reuse(recs)),
     ("Every record has its record type's queries, and the splits their shape",
-     lambda recs, rel: check_problems(recs)),
+     lambda recs, rel: check_problems(recs) + check_formats(recs)),
     ('Relation properties are balanced per topic', lambda recs, rel: check_coverage(recs, rel)),
     ('Every method runs on every edit', lambda recs, rel: check_methods_run(recs)),
     ("Contraction follows the relation's cardinality", lambda recs, rel: check_delete(recs)),

@@ -106,12 +106,42 @@ export function queryRows(rec) {
       continue
     }
     items.forEach((item, i) => {
-      const auditKey = key === 'direct' || key === 'contextual' || key === 'paraphrase' ? key
+      const auditKey = key === 'direct' || key === 'functional' || key === 'contextual' || key === 'paraphrase' ? key
         : key === 'cross_lingual' ? `cross_lingual[${item.language}]` : `${key}[${i}]`
       rows.push({ key, auditKey, ...item })
     })
   }
   return rows
+}
+
+// Question formats (datasets/SidsDataset/question_formats.py): every
+// question's answer type, and its variants in other formats. A variant's
+// key is the question's key plus "@<format>", numbered from the second of
+// one format on ("derived[2]@yes_no2"), as experiments/model_audit/audit_queries.py.
+export const FORMAT_LABEL = { open: 'open', choice: 'choice', yes_no: 'yes/no', true_false: 'true/false' }
+const FORMAT_TITLE = {
+  open: 'Open: a free answer',
+  choice: 'Multiple choice: the options are in the question',
+  yes_no: 'Yes/no',
+  true_false: 'True/false (a statement to judge)',
+}
+
+export function variantKeys(row) {
+  const seen = {}
+  return (row.variants || []).map((v) => {
+    seen[v.format] = (seen[v.format] || 0) + 1
+    return `${row.auditKey}@${v.format}${seen[v.format] > 1 ? seen[v.format] : ''}`
+  })
+}
+
+function FormatTag({ format, inferred }) {
+  if (!format) return null
+  return (
+    <span className={`sids-format-tag is-${format}`}
+      title={`${FORMAT_TITLE[format] || format}${inferred ? ' (read from the wording: this split is not tagged)' : ''}`}>
+      {FORMAT_LABEL[format] || format}
+    </span>
+  )
 }
 
 // Short model names for the dot tooltips and modals.
@@ -538,6 +568,15 @@ function DotBox({ models, methods }) {
 
 export default function RecordCard({ rec, relations, onChain, dots, modelDots, methodDots, formal, footer, review }) {
   const [open, setOpen] = useState(false)
+  // Rows whose format variants are shown (by audit key): the table shows
+  // each question as written, and its variants on request.
+  const [shownVariants, setShownVariants] = useState(() => new Set())
+  const toggleVariants = (key) => setShownVariants((s) => {
+    const next = new Set(s)
+    if (next.has(key)) next.delete(key)
+    else next.add(key)
+    return next
+  })
   const e = rec.edit || {}
   const chains = onChain && hasChain(rec)
   // Relation tag group: name and semantics from the record, properties from
@@ -653,6 +692,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                         title={r.key === 'propositional' ? 'Truth-functional: checked by truth table (validate.py)' : undefined}>
                         {queryLabel(r.key, r)}
                       </span>
+                      <FormatTag format={r.format} inferred={r.format_inferred} />
                       {dots?.(r.auditKey)}
                       {(r.key === 'derived' || r.key === 'related') && (() => {
                         // The checkers list related questions after the derived ones (owl/dlsyntax.load_record).
@@ -663,6 +703,14 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                         return <FormalMark status={f?.stale ? 'stale' : f?.status} lines={f?.lines} checker={f?.checker} theory={f?.theory} just={f?.justification} />
                       })()}
                       <DotBox models={modelDots?.(r.auditKey)} methods={methodDots?.(r.auditKey)} />
+                      {r.variants?.length > 0 && (
+                        <button type="button" className="btn-plain-small sids-variants-btn"
+                          aria-expanded={shownVariants.has(r.auditKey)}
+                          title="The same question in other formats (open, choice, yes/no): asked only when a run's evaluation formats include them"
+                          onClick={() => toggleVariants(r.auditKey)}>
+                          {shownVariants.has(r.auditKey) ? 'Hide variants' : `Variants (${r.variants.length})`}
+                        </button>
+                      )}
                     </td>
                     <td>{r.key === 'contextual' && r.context && r.prompt?.startsWith(r.context) ? (
                       <><em title={`Distracting context (${(r.context_kind || '').replace('_', ' ')})`}>{r.context}</em>{r.prompt.slice(r.context.length)}</>
@@ -726,6 +774,36 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                     </td>
                   </tr>
                 ),
+                  ...(!r.placeholder && r.variants?.length > 0 && shownVariants.has(r.auditKey)
+                    ? r.variants.map((v, j) => {
+                      const vkey = variantKeys(r)[j]
+                      return (
+                        <tr key={`${i}-v${j}`} className="sids-variant-row">
+                          <td>
+                            <span className="sids-variant-of" aria-hidden="true">↳</span>
+                            <FormatTag format={v.format} />
+                            <DotBox methods={methodDots?.(vkey)} />
+                          </td>
+                          <td>
+                            {v.prompt}
+                            {v.options?.length > 0 && (
+                              <span className="sids-variant-options">options: {v.options.join(' · ')}</span>
+                            )}
+                          </td>
+                          <td className="sids-answer">
+                            <span className="sids-old">{show(v.original_answer)}</span> → <span className="sids-new">{show(v.new_answer)}</span>
+                          </td>
+                          <td className="sids-derivation">
+                            {v.polarity && (
+                              <span className="sids-det-flag" title="Which value a yes/no variant asks about">
+                                asks about the {v.polarity === 'new' ? 'new' : 'old'} value
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      )
+                    })
+                    : []),
                 ])}
               </tbody>
             </table>

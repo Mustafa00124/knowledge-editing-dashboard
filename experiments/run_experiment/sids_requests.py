@@ -43,8 +43,15 @@ the experiment environment can run every data check.
 """
 import hashlib
 import json
+import os
 import re
+import sys
 from pathlib import Path
+
+_AUDIT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "model_audit")
+if _AUDIT not in sys.path:
+    sys.path.append(_AUDIT)
+import audit_queries as AQ  # noqa: E402  (question formats and variants, shared with the evaluation)
 
 # What a delete edit writes in place of the removed fact.
 ABSTAIN_TARGET = "I don't know"
@@ -193,6 +200,81 @@ def edit_subject(rec, prompt):
     return rec['edit']['subject']
 
 
+# Formats an edit can be built from (--sids_edit_formats): the direct
+# question as written ("default"), or its version in a format, written as a
+# variant of the direct question (audit_queries.py, question formats).
+EDIT_FORMATS = ("open", "choice", "yes_no")
+
+
+def edit_versions(rec):
+    """Every version of a record's edit: the direct question as written,
+    then each of its format variants, as [{format, default, prompt,
+    target_new, ground_truth, subject, subject_occurrence}]. A delete edits
+    every version towards ABSTAIN_TARGET; otherwise a version's target is its
+    new answer (a yes/no version's "yes" or "no"). A variant's subject is the
+    record's subject text, which must be once in its prompt (check_request)."""
+    op = rec['edit_operation']
+    direct = rec['queries']['direct']
+    prompt = (direct.get('prompt') or '').strip()
+    span = prompt_subject(rec)
+    out = [{'format': AQ.question_format('direct', direct), 'default': True, 'prompt': prompt,
+            'target_new': ABSTAIN_TARGET if op == 'delete' else direct.get('new_answer'),
+            'ground_truth': direct.get('original_answer'), 'subject': edit_subject(rec, prompt),
+            'subject_occurrence': (span or {}).get('occurrence')}]
+    for _, fmt, v in AQ.variant_items('direct', direct):
+        vprompt = (v.get('prompt') or '').strip()
+        out.append({'format': fmt, 'default': False, 'prompt': vprompt,
+                    'target_new': ABSTAIN_TARGET if op == 'delete' else v.get('new_answer'),
+                    'ground_truth': v.get('original_answer'), 'subject': edit_subject(rec, vprompt),
+                    'subject_occurrence': None, 'polarity': v.get('polarity')})
+    return out
+
+
+def select_edit_versions(request, formats):
+    """The requests one record is edited with under --sids_edit_formats
+    (a parsed tuple, audit_queries.parse_formats): ("default",) gives the
+    request itself; otherwise one request per wanted format the record has
+    (its own direct question counts for its format; of several yes/no
+    variants the one asking about the new value, polarity "new", is taken),
+    "default" adds the question as written and "all" every version. A
+    record with none of the wanted formats is edited on its default and
+    marked sids.edit_format_fallback. Each request carries sids.edit_format.
+    Steps, evaluation and every count stay per record: only what the method
+    is handed grows."""
+    if tuple(formats) == ('default',) or 'sids' not in request:
+        return [request]
+    versions = request['sids'].get('edit_versions') or []
+    if not versions:
+        return [request]
+    if 'all' in formats:
+        picked = list(versions)
+    else:
+        picked = [versions[0]] if 'default' in formats else []
+        for fmt in EDIT_FORMATS:
+            if fmt not in formats:
+                continue
+            if versions[0]['format'] == fmt:
+                cand = versions[0]
+            else:
+                cands = sorted((v for v in versions[1:] if v['format'] == fmt),
+                               key=lambda v: v.get('polarity') != 'new')
+                cand = cands[0] if cands else None
+            if cand is not None and all(cand is not p for p in picked):
+                picked.append(cand)
+    fallback = not picked
+    if fallback:
+        picked = [versions[0]]
+    out = []
+    for v in picked:
+        sids = {**request['sids'], 'edit_format': v['format'], 'edit_format_default': v['default'],
+                'edit_format_fallback': fallback, 'subject_occurrence': v['subject_occurrence']}
+        if 'question' in sids:  # format_request ran: keep the bare question and answer of this version
+            sids.update(question=v.get('question', v['prompt']), answer=v.get('answer', v['target_new']))
+        out.append({**request, 'prompt': v['prompt'], 'target_new': v['target_new'],
+                    'ground_truth': v['ground_truth'], 'subject': v['subject'], 'sids': sids})
+    return out
+
+
 def build_request(rec):
     """One request for one record, after the data checks every method needs."""
     rid, op, box = rec['id'], rec['edit_operation'], rec['box']
@@ -272,7 +354,9 @@ def build_request(rec):
                  # the edit and the fact it replaces as plain statements, for methods that state the fact
                  # (LTI's in-context prompt, LoCo's beliefs); base.fact_sentence reads them
                  'statement': (rec.get('edit') or {}).get('statement'),
-                 'original_statement': (rec.get('edit') or {}).get('original')},
+                 'original_statement': (rec.get('edit') or {}).get('original'),
+                 # the direct question in every format the record has (select_edit_versions)
+                 'edit_versions': edit_versions(rec)},
     }
 
 
@@ -381,6 +465,11 @@ def format_request(request, fmt, tok=None):
     if request.get('rephrase_prompt'):
         out['rephrase_prompt'] = render_prompt(request['rephrase_prompt'], fmt, tok)
     out['target_new'] = training_target(request['target_new'])
+    if sids.get('edit_versions'):
+        sids['edit_versions'] = [{**v, 'question': v['prompt'], 'answer': v['target_new'],
+                                  'prompt': render_prompt(v['prompt'], fmt, tok),
+                                  'target_new': training_target(v['target_new'])}
+                                 for v in sids['edit_versions']]
     for group in ('locality', 'portability'):
         out[group] = {k: {**v, 'question': v['prompt'], 'prompt': render_prompt(v['prompt'], fmt, tok)}
                       for k, v in (request.get(group) or {}).items()}

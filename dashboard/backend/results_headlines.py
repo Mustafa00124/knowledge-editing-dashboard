@@ -205,6 +205,8 @@ def _run_rows(method, model, run_dir, records):
         if not entries:
             continue
         for item in SE.scored_items({**payload, "records": entries}, records, labels):
+            if item.get("variant"):
+                continue  # a format variant (--sids_eval_formats): headlines read the questions as written
             rec = records[item["record_id"]]
             qt = item["query_type"]
             locality = qt in SR.LOCALITY
@@ -220,6 +222,7 @@ def _run_rows(method, model, run_dir, records):
                 "derivation": item.get("derivation") or NA, "family": FAMILY.get(item.get("derivation"), NA),
                 "hops": item.get("hops") or NA, "form": item.get("form") or NA,
                 "polarity": _polarity(rec, item["key"]),
+                "format": item.get("format") or NA,
                 "leak": bool(leak_of(rec, item)) if locality and item["score"] == 0 else False,
             })
     return rows

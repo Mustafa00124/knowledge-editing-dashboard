@@ -1368,6 +1368,16 @@ def _json(value):
     return JSONResponse(value)
 
 
+def _tag_formats(rec, aq):
+    """Every question's format for the browser: its tag, or for an untagged
+    one (the frozen dev split) what audit_queries.infer_format reads, marked
+    format_inferred. Question formats: datasets/SidsDataset/question_formats.py."""
+    for key, qtype, _, item in aq.all_queries(rec):
+        if isinstance(item, dict) and not item.get("format"):
+            item["format"] = aq.infer_format(qtype, item)
+            item["format_inferred"] = True
+
+
 @app.get("/api/sids-dataset/records")
 def get_sids_dataset_records():
     """Every Sid's Dataset record, for the Datasets page's SID browser: the
@@ -1376,13 +1386,20 @@ def get_sids_dataset_records():
     revamp), each record tagged with its split ("main" or "dev"). The
     pre-revamp dev/ folder is not shown (it stays on disk for past tuning runs)."""
     records = []
+    try:
+        aq = model_audit_reader._audit_queries()
+    except Exception:  # the format tags are a convenience; never hide the records
+        aq = None
     for split, folder in (("main", "records"), ("dev", "dev")):
         root = config.DATASETS_DIR / "SidsDataset" / folder
         for path in sorted(root.glob("*/*/*.json")) if root.is_dir() else []:
             try:
-                records.append({**json.loads(path.read_text()), "split": split})
+                rec = {**json.loads(path.read_text()), "split": split}
             except (OSError, ValueError):
                 continue
+            if aq is not None:
+                _tag_formats(rec, aq)
+            records.append(rec)
     # The relation catalogue (tags per relation) and the relation-property
     # checks, so the derivation view can name the property each step uses.
     relations, relation_checks = {}, {}

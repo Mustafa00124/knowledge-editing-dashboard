@@ -109,11 +109,16 @@ def _expects_abstain(new):
 
 
 def record_queries(rec):
-    """Every query of a record as asked after the edit: dicts with key,
-    query_type, language, question and what scoring needs."""
+    """Every query of a record as asked after the edit, each question's
+    format variants included ("derived[2]@choice", audit_queries.py): dicts
+    with key, query_type, language, question, format, variant (False for the
+    question as written) and what scoring needs. Which of them a run asks is
+    collect_generations' formats; judging and scoring take whatever a step
+    asked."""
     out = []
-    for key, qtype, lang, item in AQ.all_queries(rec):
-        q = {"key": key, "query_type": qtype, "language": lang, "question": item["prompt"]}
+    for key, qtype, lang, item in AQ.all_queries(rec, variants=True):
+        q = {"key": key, "query_type": qtype, "language": lang, "question": item["prompt"],
+             "format": AQ.question_format(qtype, item), "variant": bool(AQ.split_key(key)[1])}
         if qtype in AQ.LOCALITY:
             q["rule"] = "locality"
         else:
@@ -207,8 +212,11 @@ def generate_answers(model, tok, prompts, device, fmt, max_new_tokens=MAX_NEW_TO
     return out
 
 
-def collect_generations(requests, records, fmt, tok, generate, step, case_offset=0, answer_one=None):
-    """Ask every query of every request's record. `generate(prompts)` answers
+def collect_generations(requests, records, fmt, tok, generate, step, case_offset=0, answer_one=None,
+                        formats=("default",)):
+    """Ask every query of every request's record, in the run's evaluation
+    formats (--sids_eval_formats, audit_queries.wanted: by default each
+    question as written, no variants). `generate(prompts)` answers
     a list of rendered prompts at once ([(answer, raw)]); `answer_one(request,
     prompt)` instead asks one at a time (SCR and IKE, which answer through
     their own context). Returns the step's payload for samples/."""
@@ -217,6 +225,8 @@ def collect_generations(requests, records, fmt, tok, generate, step, case_offset
         rid = request["sids"]["id"]
         rec = records[rid]
         for q in record_queries(rec):
+            if not AQ.wanted(formats, q["format"], q["variant"]):
+                continue
             prompt = sids_requests.render_prompt(q["question"], fmt, tok)
             rows.append((i, request, rid, rec, q, prompt))
             prompts.append(prompt)
@@ -233,9 +243,10 @@ def collect_generations(requests, records, fmt, tok, generate, step, case_offset
                                            "edit_operation": rec["edit_operation"], "box": rec["box"],
                                            "topic": rec["topic"], "queries": {}})
         entry["queries"][q["key"]] = {"query_type": q["query_type"], "language": q["language"],
-                                      "question": q["question"], "response": answer, "raw": raw}
+                                      "format": q["format"], "question": q["question"], "response": answer,
+                                      "raw": raw}
     return {"step": step, "prompt_format": fmt, "evaluation": "sid", "judged": False,
-            "records": list(by_record.values())}
+            "eval_formats": list(formats), "records": list(by_record.values())}
 
 
 # ------------------------------------------------------------------ judging
@@ -320,6 +331,7 @@ def scored_items(payload, records, baseline_labels=None):
             pre = (baseline_labels or {}).get((entry["record_id"], q["key"]))
             items.append({"record_id": entry["record_id"], "operation": op, "box": rec["box"],
                           "key": q["key"], "query_type": q["query_type"], "language": q["language"],
+                          "format": q["format"], "variant": q["variant"],
                           "label": v["label"], "score": score, "worlds": worlds,
                           "known": pre == "ORIGINAL" if q.get("original_answer") is not None else None,
                           "form": q.get("form"), "logic": q.get("logic"), "derivation": q.get("derivation"),
@@ -396,11 +408,12 @@ def ngram_entropy(text, ns=(2, 3), weights=(2 / 3, 4 / 3)):
 def fluency(payload):
     """Per record, the n-gram entropy of its English answers joined (README:
     fluency over the English generations; cross-lingual left out), averaged
-    over records and scaled by 100 like the original mode's."""
+    over records and scaled by 100 like the original mode's. Format
+    variants' answers are left out, so asking them changes nothing here."""
     values = []
     for entry in payload["records"]:
-        text = " ".join(a["response"] for a in entry["queries"].values()
-                        if a["query_type"] in ENGLISH and a["response"])
+        text = " ".join(a["response"] for k, a in entry["queries"].items()
+                        if a["query_type"] in ENGLISH and a["response"] and not AQ.split_key(k)[1])
         v = ngram_entropy(text)
         if v is not None:
             values.append(v)
@@ -414,7 +427,9 @@ def well_formed(payloads):
     good = bad = 0
     for payload in payloads:
         for entry in payload["records"]:
-            for a in entry["queries"].values():
+            for k, a in entry["queries"].items():
+                if AQ.split_key(k)[1]:
+                    continue  # a format variant: fluency and form read the questions as written
                 label = (a.get("form") or {}).get("label")
                 if a.get("query_type") in ENGLISH and label in ("WELL_FORMED", "MALFORMED"):
                     good += label == "WELL_FORMED"
@@ -447,8 +462,28 @@ def world_picks(items):
     return {"matches": dict(sorted(per_world.items())), "records_consistent": consistent, "records_mixed": mixed}
 
 
+def by_format(items):
+    """{query type: {format: block}} over every asked question, variants
+    included: how each question type fares as open, choice, yes/no or
+    true/false (--sids_eval_formats). "default" is the questions as written."""
+    out = {}
+    for qtype in sorted({i["query_type"] for i in items}):
+        sub = [i for i in items if i["query_type"] == qtype]
+        row = {"default": block([i for i in sub if not i.get("variant")])}
+        for fmt in AQ.FORMATS:
+            got = [i for i in sub if i.get("format") == fmt]
+            if got:
+                row[fmt] = block(got)
+        out[qtype] = row
+    return out
+
+
 def compute_metrics(items, payloads_for_fluency=()):
-    """The sid evaluation of one checkpoint (or pooled groups) from its items."""
+    """The sid evaluation of one checkpoint (or pooled groups) from its items.
+    Every metric reads the questions as written; format variants, when a run
+    asks them, are reported only in "by_format"."""
+    all_items = items
+    items = [i for i in items if not i.get("variant")]
     of = lambda *types: [i for i in items if i["query_type"] in types]
     reasoned = of(*REASONED)
     determinate = [i for i in reasoned if not i["indeterminate"]]
@@ -510,6 +545,7 @@ def compute_metrics(items, payloads_for_fluency=()):
                      "locality": {k: metrics["locality"][k] for k in ("scored", "total")}},
         "metrics": metrics,
         "by_operation": by_operation,
+        "by_format": by_format(all_items),
         "labels": dict(sorted(labels.items())),
         "records": len({i["record_id"] for i in items}),
     }

@@ -261,7 +261,7 @@ def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0):
 
 def _base_queries(rec):
     """{audit key: sid_evaluation query} of a record's related and derived queries."""
-    return {q["key"]: q for q in SE.record_queries(rec) if q["query_type"] in SE.REASONED}
+    return {q["key"]: q for q in SE.record_queries(rec) if q["query_type"] in SE.REASONED and not q["variant"]}
 
 
 def _items(rec):
@@ -567,7 +567,9 @@ def reasoning_metrics(probes):
 def compute_metrics(sid, items, probes=None, control=None, in_prompt=frozenset(), revamp=frozenset(), audit=None):
     """The sid_main evaluation of one step: sid's metrics for that step
     (edit success, locality, fluency), its items, and the step's judged
-    probe items if it asked them."""
+    probe items if it asked them. Format variants (--sids_eval_formats) are
+    left out: they are reported in sid's by_format only."""
+    items = [i for i in items if not i.get("variant")]
     derived = [i for i in items if i["query_type"] in SE.REASONED]
     determinate = [i for i in derived if i["problem"] == "determinate"]
     portability = {**SE.block(determinate), "by_logic": SE._by(determinate, "logic"),

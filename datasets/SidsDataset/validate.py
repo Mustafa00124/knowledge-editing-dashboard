@@ -196,6 +196,10 @@ DERIVED_KEYS = QUERY_KEYS | {'derivation', 'task', 'hops', 'bridge', 'via', 'bri
                              'premise_route', 'logic', 'theory', 'revision_facts', 'revision_in_prompt',
                              'alt_derivations'}
 LOCALITY_KEYS = {'prompt', 'reference'}
+# Optional on every query item (question_formats.py, 2026-12-12): its format
+# tag (open, choice, yes_no, true_false), a choice question's options, and
+# the question in other formats; checked by question_formats.check_variants.
+FORMAT_KEYS = {'format', 'options', 'variants'}
 
 HEADING_TOPICS = {'Literature and arts': 'literature'}
 
@@ -782,7 +786,7 @@ def check_query(q, qtype, rec, relations):
         allowed = DERIVED_KEYS
     else:
         allowed = QUERY_KEYS | ({'language'} if qtype == 'cross_lingual' else set())
-    for k in sorted(set(q) - allowed):
+    for k in sorted(set(q) - allowed - FORMAT_KEYS):
         err(f'unknown field {k!r}')
     if not is_text(q.get('prompt')):
         err('prompt must be a non-empty string')
@@ -875,7 +879,7 @@ def check_contextual(q, rec):
     state, hint at or contain the edited answers."""
     errors = []
     err = errors.append
-    for k in sorted(set(q) - CONTEXTUAL_KEYS):
+    for k in sorted(set(q) - CONTEXTUAL_KEYS - FORMAT_KEYS):
         err(f'unknown field {k!r}')
     for k in sorted(CONTEXTUAL_KEYS - set(q)):
         err(f'missing field {k!r}')
@@ -931,7 +935,7 @@ def check_propositional_item(q, rec):
     """One propositional query's own fields (the truth table is record level)."""
     errors = []
     err = errors.append
-    for k in sorted(set(q) - PROPOSITIONAL_KEYS):
+    for k in sorted(set(q) - PROPOSITIONAL_KEYS - FORMAT_KEYS):
         err(f'unknown field {k!r}')
     for k in sorted(PROPOSITIONAL_KEYS - set(q)):
         err(f'missing field {k!r} (null if it does not apply)')

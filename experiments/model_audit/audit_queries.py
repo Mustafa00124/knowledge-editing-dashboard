@@ -47,11 +47,127 @@ def query_hash(prompt, expected):
     return hashlib.sha256(f"{prompt}\x1f{expected}".encode("utf-8")).hexdigest()[:12]
 
 
-def all_queries(rec):
+# ------------------------------------------------------- question formats
+#
+# Every question has a format (its answer type), tagged on the item as
+# "format" (datasets/SidsDataset/question_formats.py writes the tags):
+#   open        a free answer ("Who created Git?")
+#   choice      options in the question ("... silver, iron, or gold?"),
+#               listed in the item's "options" when written out
+#   yes_no      "Is Honda incorporated in the United States?"
+#   true_false  the propositional questions ("Consider the statement ...")
+# A question may also have "variants": the same question in other formats,
+# each {"format", "prompt", "original_answer", "new_answer"} plus "options"
+# (choice) or "polarity" (yes_no: "new" asks about the new value, "old"
+# about the old one). Everything else (derivation, chain, ...) is shared
+# with the question itself, which is the default and keeps its plain key; a
+# variant's key adds "@<format>" ("derived[2]@choice"), with a number from
+# the second of one format on ("derived[2]@yes_no2"). The model audit and
+# the Datasets page ask defaults only; a run asks variants when its
+# --sids_eval_formats says so, and an edit can be built from the direct
+# question's variants (--sids_edit_formats, sids_requests.edit_versions).
+FORMATS = ("open", "choice", "yes_no", "true_false")
+VARIANT_SEP = "@"
+_YES_NO = {"yes", "no", "sí", "si", "是", "不是", "否", "是的", "不", "对", "不对"}
+_ABSTAIN = {"", "none", "i don't know"}
+_OR_WORDS = (" or ", "还是", "或", " o ", " ou ")
+# "or" that does not offer options: these stay open
+_OPEN_OR = ("who or what", "quién o qué", "谁或什么", "physical or digital")
+# "...: silver, iron, or gold?" / "...：KOSPI 还是 DAX？" (options after a colon)
+_OPTION_LIST = re.compile(r"[:：][^:：?？]*(?:\bor\b|还是|或|\bo\b)[^?？]*[?？]\s*$")
+# "Is lithium a metal or a nonmetal?" (a two-way question; yes/no ones have yes/no answers)
+_BINARY = re.compile(r"^(is|are|was|were|does|do|did|has|have|can|will|¿es|¿son|¿era|¿fue|¿está|¿la|¿el)\b",
+                     re.IGNORECASE)
+
+
+def _plain(s):
+    s = " ".join(str(s or "").lower().split()).strip(" .?!'\"")
+    for art in ("the ", "a ", "an "):
+        if s.startswith(art):
+            s = s[len(art):]
+    return s
+
+
+def infer_format(qtype, item):
+    """The format a question's wording and answers imply, for items without
+    a "format" tag (the dev split, frozen) and to check the tags."""
+    if qtype == "propositional":
+        return "true_false"
+    if qtype == "functional":
+        return "yes_no"
+    answers = [item.get("original_answer"), item.get("new_answer")] if "reference" not in item \
+        else [item.get("reference")]
+    plain = [_plain(a) for a in answers if a is not None]
+    real = [a for a in plain if a not in _ABSTAIN]
+    if real and all(a in _YES_NO for a in real):
+        return "yes_no"
+    prompt = " ".join(str(item.get("prompt") or "").split())
+    context = " ".join(str(item.get("context") or "").split())
+    if context and prompt.startswith(context):
+        prompt = prompt[len(context):].strip()  # contextual: the question after the distracting sentence
+    low = prompt.lower()
+    if not any(w in low for w in _OR_WORDS) or any(w in low for w in _OPEN_OR):
+        return "open"
+    return "choice"
+
+
+def question_format(qtype, item):
+    """A question's format: its tag, else what infer_format reads."""
+    return item.get("format") or infer_format(qtype, item)
+
+
+def variant_items(qtype, item):
+    """[(key suffix, format, item)] for a question's variants: each variant
+    over the question's shared fields (variants and options dropped)."""
+    base = {k: v for k, v in item.items() if k not in ("variants", "options", "format", "polarity")}
+    seen, out = {}, []
+    for v in item.get("variants") or []:
+        fmt = v.get("format")
+        seen[fmt] = seen.get(fmt, 0) + 1
+        suffix = f"{VARIANT_SEP}{fmt}" + (str(seen[fmt]) if seen[fmt] > 1 else "")
+        out.append((suffix, fmt, {**base, **v}))
+    return out
+
+
+def split_key(key):
+    """(default key, variant suffix or ""): "derived[2]@choice" -> ("derived[2]", "@choice")."""
+    base, sep, rest = key.partition(VARIANT_SEP)
+    return base, (sep + rest if sep else "")
+
+
+def wanted(formats, fmt, variant):
+    """Whether a question is asked under a run's evaluation formats: a set
+    of FORMATS plus "default" (each question as written) and "all"."""
+    if formats is None or "all" in formats:
+        return True
+    return ("default" in formats and not variant) or fmt in formats
+
+
+def parse_formats(spec, allowed=FORMATS):
+    """--sids_eval_formats / --sids_edit_formats: "default", "all" or a
+    comma list of those and FORMATS. Returns a sorted tuple."""
+    parts = [p.strip() for p in str(spec or "default").split(",") if p.strip()]
+    bad = [p for p in parts if p not in set(allowed) | {"default", "all"}]
+    if bad or not parts:
+        raise ValueError(f"unknown question format(s) {bad or spec!r}: use default, all or "
+                         f"a comma list of default, {', '.join(allowed)}")
+    return tuple(sorted(set(parts)))
+
+
+def all_queries(rec, variants=False):
     """Yield (key, query_type, language, query) for every query in a record,
     in record order (README, Query type). Keys: direct, functional, contextual, paraphrase,
     cross_lingual[zh], propositional[0], related[0],
-    derived[2], unrelated_near[0], unrelated_far[0]."""
+    derived[2], unrelated_near[0], unrelated_far[0]. variants=True also
+    yields each question's format variants right after it ("derived[2]@choice")."""
+    for key, qtype, lang, item in _default_queries(rec):
+        yield key, qtype, lang, item
+        if variants:
+            for suffix, _, v in variant_items(qtype, item):
+                yield key + suffix, qtype, lang, v
+
+
+def _default_queries(rec):
     q = rec.get("queries") or {}
     for qtype in ("direct", "functional", CONTEXTUAL, "paraphrase"):
         # RBox records have no paraphrase or functional; dev records no contextual

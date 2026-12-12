@@ -470,9 +470,30 @@ def parse_args():
                         "instruction; fewshot: worked Question:/Answer: examples first; raw: the bare question "
                         "and untouched target (the behaviour before 2026-10-31). auto: chat for CHAT_MODELS, "
                         "fewshot for the rest, raw for SCR/IKE. Recorded in hparams.yaml and summary.json")
+    p.add_argument("--sids_edit_formats", default="default",
+                   help="Sid's Dataset only: which version(s) of the direct question an edit is made on "
+                        "(sids_requests.select_edit_versions). default: the question as written. Otherwise a "
+                        "comma list of default, open, choice, yes_no, or all: one edit per version the record "
+                        "has (its own direct question counts for its format; versions are the direct "
+                        "question's format variants); a record with none of them is edited on its default. "
+                        "Steps and evaluation stay per record. Recorded in hparams.yaml and summary.json")
+    p.add_argument("--sids_eval_formats", default="default",
+                   help="Sid's Dataset only: which questions are asked (audit_queries.wanted). default: every "
+                        "question as written. Otherwise a comma list of default, open, choice, yes_no, "
+                        "true_false, or all (as written plus every format variant). Headline metrics read the "
+                        "questions as written only; variants are reported in the sid metrics' by_format. "
+                        "Recorded in hparams.yaml and summary.json")
     args = p.parse_args()
     if args.sids_prompt_format in ("chat", "fewshot") and args.method in ("scr", "ike"):
         p.error(f"--method {args.method} builds its own prompts from the fact; use --sids_prompt_format raw or auto")
+    import sids_requests as _sr
+    try:
+        args.sids_edit_formats = _sr.AQ.parse_formats(args.sids_edit_formats, _sr.EDIT_FORMATS)
+        args.sids_eval_formats = _sr.AQ.parse_formats(args.sids_eval_formats)
+    except ValueError as exc:
+        p.error(str(exc))
+    if args.sids_edit_formats != ("default",) and args.method in ("scr", "ike"):
+        p.error(f"--method {args.method} edits through its context, not a question: --sids_edit_formats must be default")
     from evaluation_config import validate_modes
     from edit_protocol import validate_protocol
     try:
@@ -678,9 +699,20 @@ def main():
         # facts. A relation id may differ from its wording in the question.
         try:
             for request in requests:
-                sids_requests.check_request(request, args.method)
+                for version in sids_requests.select_edit_versions(request, args.sids_edit_formats):
+                    sids_requests.check_request(version, args.method)
         except sids_requests.SidsRequestError as exc:
             raise SystemExit(str(exc)) from exc
+        if args.sids_edit_formats != ("default",):
+            from collections import Counter as _Counter
+            versions = [sids_requests.select_edit_versions(r, args.sids_edit_formats) for r in requests]
+            per_record = _Counter(len(v) for v in versions)
+            fallback = sum(v[0]["sids"].get("edit_format_fallback", False) for v in versions)
+            by_format = _Counter(x["sids"]["edit_format"] for v in versions for x in v)
+            print(f"edit formats {','.join(args.sids_edit_formats)}: {sum(len(v) for v in versions)} edits for "
+                  f"{len(requests)} records (" + ", ".join(f"{n} records x{k}" for k, n in sorted(per_record.items()))
+                  + f"); by format {dict(sorted(by_format.items()))}; {fallback} records have none of these "
+                  "formats and are edited on their default")
     try:
         args.evaluation_modes, modes_note = resolve_modes(args.evaluation_modes, is_sids)
     except ValueError as exc:
@@ -903,6 +935,8 @@ def main():
                 "dataset_benchmark": dataset_benchmark,
                 "dataset_subset": dataset_subset,
                 "sids_prompt_format": sids_prompt_format,
+                "sids_edit_formats": list(args.sids_edit_formats) if sids_prompt_format else None,
+                "sids_eval_formats": list(args.sids_eval_formats) if sids_prompt_format else None,
             },
             f,
         )
@@ -1029,16 +1063,43 @@ def main():
 
     samples_written = set()
 
+    def edit_set(chunk):
+        """The requests a chunk of records is edited with: one per record, or
+        under --sids_edit_formats one per version of each record's direct
+        question (sids_requests.select_edit_versions). Steps, groups and
+        evaluation stay per record; only what the method is handed grows."""
+        if sids_prompt_format is None or args.sids_edit_formats == ("default",):
+            return chunk
+        import sids_requests
+        return [v for r in chunk for v in sids_requests.select_edit_versions(r, args.sids_edit_formats)]
+
     def edit_inputs(chunk):
-        """Requests as the editing method is handed them: Sid's Dataset edit
-        prompts get "{}" at the subject's occurrence in the question
-        (sids_requests.edit_request), so a chat template's own text holding
-        the subject (Llama 3.1's "Today Date: 26 Jul 2024" and the subject
-        "6") is never edited. Evaluation uses the plain prompts."""
+        """Requests as the editing method is handed them (edit_set): Sid's
+        Dataset edit prompts get "{}" at the subject's occurrence in the
+        question (sids_requests.edit_request), so a chat template's own text
+        holding the subject (Llama 3.1's "Today Date: 26 Jul 2024" and the
+        subject "6") is never edited. Evaluation uses the plain prompts."""
         if sids_prompt_format is None:
             return chunk
         import sids_requests
-        return [sids_requests.edit_request(r, args.method) for r in chunk]
+        return [sids_requests.edit_request(r, args.method) for r in edit_set(chunk)]
+
+    def apply_edits(apply_fn, spec, model, chunk, return_orig_weights=False):
+        """apply_fn on a chunk's edit inputs. A single-fact method is called
+        once per input when a record is edited in several formats
+        (--sids_edit_formats); the first copy of each weight is kept, so
+        restoring reaches the weights before the chunk."""
+        inputs = edit_inputs(chunk)
+        calls = [[x] for x in inputs] if spec.get("mode") == "single" and len(inputs) > 1 else [inputs]
+        kept = {}
+        for call in calls:
+            if return_orig_weights:
+                model, copied = apply_fn(model, tok, call, hparams, copy=False, return_orig_weights=True)
+                for name, value in copied.items():
+                    kept.setdefault(name, value)
+            else:
+                model, _ = apply_fn(model, tok, call, hparams, copy=False)
+        return model, kept
 
     def write_samples(step):
         from response_samples import method_samples
@@ -1131,12 +1192,12 @@ def main():
             if args.method in ("scr", "ike"):
                 payload = sid_evaluation.collect_generations(
                     scored_requests, sid_records, sids_prompt_format, tok, None, step, group_start,
-                    answer_one=answer)
+                    answer_one=answer, formats=args.sids_eval_formats)
             else:
                 payload = sid_evaluation.collect_generations(
                     scored_requests, sid_records, sids_prompt_format, tok,
                     lambda prompts: sid_evaluation.generate_answers(model, tok, prompts, device, sids_prompt_format),
-                    step, group_start)
+                    step, group_start, formats=args.sids_eval_formats)
             with open(sid_evaluation.sample_path(run_dir, step), "w") as f:
                 json.dump(payload, f, indent=1, ensure_ascii=False)
             # The main evaluation's hinted and reasoning probes: before the
@@ -1276,6 +1337,7 @@ def main():
                         seed_control.seed_all(fact_seed)
                         seed_control.bind_seed(hparams, fact_seed)
                     if training_fn:
+                        chunk = edit_set(chunk)
                         hparams.batch_size = len(chunk)
                         latest = {"loss": None}
                         # The training loops call on_checkpoint(step, loss=...);
@@ -1287,8 +1349,8 @@ def main():
                         training_fn(model, tok, chunk, hparams, hparams.num_steps, capture)
                         loss = latest["loss"]
                     else:
-                        model, copied = apply_fn(model, tok, edit_inputs(chunk), hparams, copy=False,
-                                                 return_orig_weights=True)
+                        model, copied = apply_edits(apply_fn, LOCATE_AND_EDIT.get(args.method, {}), model, chunk,
+                                                    return_orig_weights=True)
                         # Each call snapshots its own input; keep the first copy
                         # of each parameter so restoration reaches the base model.
                         for name, value in copied.items():
@@ -1303,11 +1365,11 @@ def main():
         elif args.method in FT_METHODS:
             from checkpointed_ft import execute_ft_checkpointed
 
-            execute_ft_checkpointed(model, tok, requests, hparams, args.checkpoint_every, on_checkpoint)
+            execute_ft_checkpointed(model, tok, edit_set(requests), hparams, args.checkpoint_every, on_checkpoint)
         elif args.method == "lora":
             from checkpointed_lora import execute_lora_checkpointed
 
-            execute_lora_checkpointed(model, tok, requests, hparams, args.checkpoint_every, on_checkpoint)
+            execute_lora_checkpointed(model, tok, edit_set(requests), hparams, args.checkpoint_every, on_checkpoint)
         elif args.method in LOCATE_AND_EDIT:
             spec = LOCATE_AND_EDIT[args.method]
             apply_fn = _import(spec["apply_module"], spec["apply_fn"])
@@ -1319,9 +1381,9 @@ def main():
                 if step % args.checkpoint_every == 0 or step == total_steps:
                     if spec["mode"] == "single":
                         for j in range(prev, step):
-                            model, _ = apply_fn(model, tok, edit_inputs([requests[j]]), hparams, copy=False)
+                            model, _ = apply_edits(apply_fn, spec, model, [requests[j]])
                     else:  # batch - solve for this whole interval's facts jointly
-                        model, _ = apply_fn(model, tok, edit_inputs(requests[prev:step]), hparams, copy=False)
+                        model, _ = apply_edits(apply_fn, spec, model, requests[prev:step])
                     prev = step
                     on_checkpoint(step, loss=None)
         elif args.method == "scr" and args.kb_size is not None:
@@ -1415,6 +1477,8 @@ def main():
         "kb_size": args.kb_size,
         "kb_distractors": distractor_counts,
         "sids_prompt_format": sids_prompt_format,
+        "sids_edit_formats": list(args.sids_edit_formats) if sids_prompt_format else None,
+        "sids_eval_formats": list(args.sids_eval_formats) if sids_prompt_format else None,
         "seed": args.seed,
         "seed_policy": args.seed_policy,
         "hparams_source_hash": hparams_hash,
