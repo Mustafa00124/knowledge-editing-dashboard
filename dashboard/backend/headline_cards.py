@@ -1184,6 +1184,7 @@ def tab_forms(D, ctx):
     fair, biased = _fair_reasoning_card(D, kinds)
     if fair:
         cards.append(fair)
+    cards.extend(_confound_cards(D, ctx, kinds))
     leaves = [p for p in D.leaves()]
     lines, bests, worsts = [], [], []
     for f in kinds:
@@ -1253,6 +1254,119 @@ def tab_forms(D, ctx):
             grid_of(DA, "kind", "operation", "overall", best="col", only=o_only),
             verdict=consistency_verdict(DA, "kind", "operation", only=o_only)))
     return cards
+
+
+# Smallest number of answers a held-fixed cell needs to be shown.
+MIN_CELL = 30
+CONFOUND_GAP = 20  # points between forms that make a factor worth holding fixed
+
+
+def _confound_cards(D, ctx, kinds):
+    """The knowledge forms differ in more than their form: how many facts the
+    model knew before the edit, how familiar the edited fact is in the
+    pretraining corpus, how the questions are asked (yes/no is easier than
+    open) and whether a reasoning conclusion is stored or derived. All four
+    are tagged on every answer, so the first card measures how much the forms
+    differ in each and the second compares the forms with each held fixed."""
+    F = ctx["full"]  # every answer, whatever the model gave before the edit
+    edit = F.metric_mask("pool") & F.scored
+    reason = (F.metric_mask("reasoning_q") | F.metric_mask("propositional")) & F.scored
+
+    def share(mask, col, values, within=None):
+        c = F.col(col)[mask]
+        if within is not None:
+            c = c[np.isin(c, list(within))]
+        return 100 * float(np.isin(c, list(values)).sum()) / len(c) if len(c) else None
+
+    def record_share(f, values):
+        fam = {}
+        for r in F.rows:
+            if r["kind"] == f and r["familiarity"] != RH.NA:
+                fam[r["record"]] = r["familiarity"]
+        return 100 * sum(v in values for v in fam.values()) / len(fam) if fam else None
+
+    cols = [("Knew the old answer before the edit", lambda f: share(
+                edit & F.where(kind=f), "prior", {"knew"}, within={"knew", "didnt", "already"})),
+            ("Already gave the new answer", lambda f: share(
+                edit & F.where(kind=f), "prior", {"already"}, within={"knew", "didnt", "already"})),
+            ("Edited fact very common in the corpus (records)", lambda f: record_share(f, {"very_common"})),
+            ("Reasoning questions asked yes/no or true/false", lambda f: share(
+                reason & F.where(kind=f), "format", {"yes_no", "true_false"})),
+            ("Reasoning conclusions likely derived, not stored", lambda f: share(
+                reason & F.where(kind=f), "q_derivability", {"very_likely"}))]
+    table = {f: [fn(f) for _, fn in cols] for f in kinds}
+    gaps = []
+    for j, (name, _) in enumerate(cols):
+        got = [(table[f][j], f) for f in kinds if table[f][j] is not None]
+        if len(got) > 1 and max(got)[0] - min(got)[0] >= CONFOUND_GAP:
+            gaps.append(f"{low(name)} ({lab('kind', max(got)[1])} {pct(max(got)[0])}, "
+                        f"{lab('kind', min(got)[1])} {pct(min(got)[0])})")
+    no_count = [f for f in kinds if table[f][2] is None]
+    text = (f"The forms differ by {CONFOUND_GAP} points or more in {join(gaps)}. A gap between forms can come from "
+            f"these as much as from the form itself: the next question holds each one fixed."
+            if gaps else f"The forms differ by less than {CONFOUND_GAP} points in each of these, so they explain "
+            "little of the gaps between forms.")
+    if no_count:
+        text += (f" {join(lab('kind', f) for f in no_count)} {'has' if len(no_count) == 1 else 'have'} no corpus "
+                 "count: a rule axiom is not a sentence in the corpus.")
+    first = card(
+        "confounds", "Do the knowledge forms differ in prior knowledge, familiarity or question format?", text,
+        REVISION + " Per knowledge form, over all runs and whatever the answer filter: the share of answers about "
+        "the edit where the unedited model gave the old answer, or already the new one (of those it answered "
+        "clearly); the share of records whose original fact co-occurs 10,000 times or more in Dolma (subject AND "
+        "object, from the record's infini-gram evidence); the share of reasoning answers (propositional and "
+        "determinate derived) whose question is yes/no or true/false; and the share whose conclusion is tagged "
+        "very likely derived. Format tags: datasets/SidsDataset/question_formats.py.",
+        {"type": "table", "columns": ["Knowledge form"] + [n for n, _ in cols],
+         "rows": [[lab("kind", f)] + [pct(v) for v in table[f]] for f in kinds]},
+        verdict="Yes" if gaps else "Not much")
+
+    strata = [("Before the edit", "prior", ["knew", "didnt"], F),
+              ("Familiarity", "familiarity", ["rare", "common", "very_common"], D),
+              ("Question format", "format", ["open", "choice", "yes_no", "true_false"], D),
+              ("Stored or derived", "q_derivability", ["very_unlikely", "very_likely"], D)]
+    head, values, groups, held, order = [], [[] for _ in kinds], [], [], []
+    for title, key, levels, data in strata:
+        groups.append((title, len(levels)))
+        for v in levels:
+            head.append(lab(key, v))
+            cell = []
+            for i, f in enumerate(kinds):
+                s = data.stat("pool", kind=f, **{key: v})
+                s = s if s is not None and s.n >= MIN_CELL else None
+                values[i].append(val(s))
+                if s is not None:
+                    cell.append((s.v, f))
+            if len(cell) > 1:
+                held.append((title, lab(key, v), min(cell)[1], len(cell)))
+    overall = [(val(D.stat("pool", kind=f)), f) for f in kinds if D.stat("pool", kind=f) is not None]
+    if len(overall) < 2 or not held:
+        return [first]
+    hardest = min(overall)[1]
+    same = [h for h in held if h[2] == hardest]
+    other = [h for h in held if h[2] != hardest]
+    text = (f"{lab('kind', hardest)}, the hardest form over all answers, is still the lowest in {len(same)} of "
+            f"{len(held)} groups with each factor held fixed")
+    text += ("." if not other else ": not with " + join(f"{low(t)} {low(l)} (lowest: {lab('kind', w)})"
+                                                         for t, l, w, _ in other) + ".")
+    missing = [f for i, f in enumerate(kinds) if any(v is None for v in values[i])]
+    if missing:
+        text += (f" Empty cells have fewer than {MIN_CELL} answers or none: {join(lab('kind', f) for f in missing)} "
+                 "cannot be compared on every factor yet (RBox reasoning questions are all yes/no until its open and "
+                 "multiple-choice questions are written; rule axioms have no corpus count).")
+    share_same = len(same) / len(held)
+    second = card(
+        "held_fixed", "Does the knowledge form order hold with prior knowledge, familiarity and format held fixed?",
+        text,
+        REVISION + " The pass rate on every answer about the edit (all editing parts pooled) per knowledge form, "
+        "within one level of a factor at a time; the lowest form per column is compared with the lowest over all "
+        f"answers. Before the edit uses every answer whatever the answer filter; the rest follow it. Cells with "
+        f"fewer than {MIN_CELL} answers are left empty. Pooled answers mix question types, so a format column also "
+        "compares different mixes of questions.",
+        grid_chart("Knowledge form", "Held fixed", [lab("kind", f) for f in kinds], head, values, best="col",
+                   col_groups=groups),
+        verdict="Yes" if share_same == 1 else "Mostly" if share_same >= 0.5 else "No")
+    return [first, second]
 
 
 def _fair_reasoning_card(D, kinds):

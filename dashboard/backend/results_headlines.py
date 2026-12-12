@@ -66,6 +66,14 @@ FACTORS = [
                                     (NA, "n/a (not reasoning)")]),
     ("revision", "Revision type", [("base", "Belief base"), ("set", "Belief set")]),
     ("derivability", "Derivability", [("very_unlikely", "Stored"), ("very_likely", "Derived"), (NA, "n/a")]),
+    ("q_derivability", "Stored or derived (question)", [("very_unlikely", "Stored"), ("very_likely", "Derived"),
+                                                        (NA, "n/a")]),
+    ("familiarity", "Familiarity of the edited fact", [("rare", "Rare (under 1k co-occurrences)"),
+                                                       ("common", "Common (1k to 10k)"),
+                                                       ("very_common", "Very common (10k or more)"),
+                                                       (NA, "n/a (no corpus count)")]),
+    ("format", "Question format", [("open", "Open"), ("choice", "Multiple choice"), ("yes_no", "Yes/no"),
+                                   ("true_false", "True/false"), (NA, "n/a")]),
     ("language", "Language", None),
 ]
 FACTOR_KEYS = [k for k, _, _ in FACTORS]
@@ -169,6 +177,22 @@ def _prior(before):
     return "unclear"
 
 
+# How familiar the edited (original) fact is: the largest co-occurrence
+# count in Dolma ("subject AND object") among its infini-gram evidence.
+# RBox axioms are not corpus sentences and have no count.
+FAMILIARITY = [(10000, "very_common"), (1000, "common"), (0, "rare")]
+
+
+def _familiarity(rec):
+    fact = (rec.get("edit") or {}).get("original")
+    ev = (rec.get("evidence") or {}).get(fact) or {}
+    counts = [s["count"] for s in ev.get("sources") or []
+              if s.get("kind") == "infini-gram" and s.get("count") is not None and " AND " in (s.get("query") or "")]
+    if not counts:
+        return NA
+    return next(label for floor, label in FAMILIARITY if max(counts) >= floor)
+
+
 YES, NO = {"yes", "true"}, {"no", "false"}
 
 
@@ -217,6 +241,9 @@ def _run_rows(method, model, run_dir, records):
                 "prior": NA if locality else _prior(before.get((item["record_id"], item["key"]))),
                 "determinacy": ("indeterminate" if item.get("indeterminate") else "determinate") if qt in REASONED else NA,
                 "revision": rec.get("revision") or NA, "derivability": rec.get("derivability") or NA,
+                # The question's own: a reasoning question's conclusion, else the edited fact's.
+                "q_derivability": (item.get("derivability") if qt in REASONED else rec.get("derivability")) or NA,
+                "familiarity": NA if locality else _familiarity(rec),
                 "language": item.get("language") or NA,
                 "score": item["score"], "bits": _metric_bits(item), "outcome": _outcome(item),
                 "derivation": item.get("derivation") or NA, "family": FAMILY.get(item.get("derivation"), NA),

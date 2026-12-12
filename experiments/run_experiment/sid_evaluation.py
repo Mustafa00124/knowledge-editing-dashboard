@@ -137,6 +137,7 @@ def record_queries(rec):
                 q.update(rule="new", new_answer=new)
             if qtype in REASONED:
                 det = item.get("determinacy")
+                q.update(derivability=item.get("derivability"))
                 q.update(logic=item.get("logic"), derivation=item.get("derivation"), task=item.get("task") or "answer",
                          hops=item.get("hops"), determinacy=det, problem=det or "unlabelled",
                          indeterminate=det in ("background_beliefs", "derived_beliefs"))
@@ -335,7 +336,7 @@ def scored_items(payload, records, baseline_labels=None):
                           "label": v["label"], "score": score, "worlds": worlds,
                           "known": pre == "ORIGINAL" if q.get("original_answer") is not None else None,
                           "form": q.get("form"), "logic": q.get("logic"), "derivation": q.get("derivation"),
-                          "task": q.get("task"), "hops": q.get("hops"),
+                          "task": q.get("task"), "hops": q.get("hops"), "derivability": q.get("derivability"),
                           "problem": q.get("problem"), "indeterminate": q.get("indeterminate"),
                           "response": a["response"]})
     return items
