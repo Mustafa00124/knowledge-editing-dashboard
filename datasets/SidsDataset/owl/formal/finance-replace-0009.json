@@ -1,12 +1,14 @@
 {
  "id": "finance-replace-0009",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit.",
+ "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
  "entities": {
   "bank_of_canada": "the Bank of Canada",
   "public_authority": "A public authority",
   "profit_seeking_firm": "A profit-seeking firm",
   "the_government": "The government",
-  "its_shareholders": "Its shareholders"
+  "its_shareholders": "Its shareholders",
+  "rba": "The Reserve Bank of Australia",
+  "foreign_court": "A foreign court"
  },
  "original": [
   "CentralBank ⊑ PublicAuthority"
@@ -28,17 +30,24 @@
  "background": {
   "member": "bank_of_canada : CentralBank",
   "fact_q0": "bank_of_canada : PublicAuthority",
-  "fact_q1": "accountable_to(bank_of_canada, the_government)"
+  "fact_q1": "accountable_to(bank_of_canada, the_government)",
+  "member_2": "rba : CentralBank",
+  "fact_q2": "rba : PublicAuthority",
+  "fact_q3": "accountable_to(rba, the_government)"
  },
  "firm": [
-  "member"
+  "member",
+  "member_2"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
-  "member": "The Bank of Canada is a central bank."
+  "member": "The Bank of Canada is a central bank.",
+  "member_2": "The Reserve Bank of Australia is a central bank."
  },
  "queries": [
   {
@@ -56,6 +65,22 @@
     "its_shareholders"
    ],
    "q": 1
+  },
+  {
+   "find": "rba : ?",
+   "choices": {
+    "public_authority": "PublicAuthority",
+    "profit_seeking_firm": "ProfitSeekingFirm"
+   },
+   "q": 2
+  },
+  {
+   "find": "rba accountable_to ?",
+   "candidates": [
+    "the_government",
+    "its_shareholders"
+   ],
+   "q": 3
   }
  ],
  "functional": {

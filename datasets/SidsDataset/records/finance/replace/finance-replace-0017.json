@@ -37,10 +37,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "In terms of direction, what kind of relation is 'is a subsidiary of'?",
-      "format": "open",
-      "original_answer": "Asymmetric (one-way)",
-      "new_answer": "Symmetric (two-way)"
+      "prompt": "In terms of direction, is 'is a subsidiary of' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": "A two-way relation (symmetric)",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'is a subsidiary of'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": "Symmetric (two-way)"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -89,10 +102,16 @@
     ],
     "derived": [
       {
-        "prompt": "Is Meta a subsidiary of Instagram?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Of which of these companies is Meta a subsidiary: Instagram, Alphabet, Microsoft, or none of them?",
+        "format": "choice",
+        "options": [
+          "Instagram",
+          "Alphabet",
+          "Microsoft",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Instagram",
         "inference": "relational",
         "derivation": "symmetry",
         "edit_subtype": "symmetry",
@@ -109,13 +128,35 @@
           "Instagram is a subsidiary of Meta. (stored)",
           "'Is a subsidiary of' is symmetric. (edit)",
           "So Meta is a subsidiary of Instagram."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Meta a subsidiary of Instagram?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Meta is not a subsidiary of Instagram?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is Instagram the parent company of Meta?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Of which of these companies is Instagram the parent company: Meta, Twitter, Pinterest, or none of them?",
+        "format": "choice",
+        "options": [
+          "Meta",
+          "Twitter",
+          "Pinterest",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Meta",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "symmetry",
@@ -133,6 +174,113 @@
           "'Is the parent company of' is the inverse of 'is a subsidiary of' (catalogue)",
           "'Is a subsidiary of' is symmetric. (edit)",
           "So Instagram is the parent company of Meta."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Instagram the parent company of Meta?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Instagram is not the parent company of Meta?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these companies is Google a subsidiary: YouTube, Microsoft, Amazon, or none of them?",
+        "format": "choice",
+        "options": [
+          "YouTube",
+          "Microsoft",
+          "Amazon",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "YouTube",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "subsidiary_of ≡ subsidiary_of⁻",
+        "hops": 1,
+        "bridge": [
+          "YouTube is a subsidiary of Google."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Google is not a subsidiary of YouTube.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "YouTube is a subsidiary of Google. (stored)",
+          "'Is a subsidiary of' is symmetric. (edit)",
+          "So Google is a subsidiary of YouTube."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Google a subsidiary of YouTube?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Google is not a subsidiary of YouTube?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these companies is YouTube the parent company: Google, Netflix, Spotify, or none of them?",
+        "format": "choice",
+        "options": [
+          "Google",
+          "Netflix",
+          "Spotify",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Google",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "parent_company_of ≡ subsidiary_of⁻",
+        "hops": 2,
+        "bridge": [
+          "YouTube is a subsidiary of Google."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "YouTube is not the parent company of Google.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "YouTube is a subsidiary of Google. (stored)",
+          "'Is the parent company of' is the inverse of 'is a subsidiary of' (catalogue)",
+          "'Is a subsidiary of' is symmetric. (edit)",
+          "So YouTube is the parent company of Google."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is YouTube the parent company of Google?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that YouTube is not the parent company of Google?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,10 +304,15 @@
       "fact": "Instagram is a subsidiary of Meta.",
       "prompt": "Which company owns Instagram?",
       "answer": "Meta"
+    },
+    {
+      "fact": "YouTube is a subsidiary of Google.",
+      "prompt": "Which company owns YouTube?",
+      "answer": "Google"
     }
   ],
   "worlds": null,
-  "notes": "RBox symmetry edit on one pair, Instagram and Meta, asked yes/no: Q1 symmetry, Q2 the catalogued inverse parent_company_of (a different axiom). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "RBox symmetry edit on one pair, Instagram and Meta, asked yes/no: Q1 symmetry, Q2 the catalogued inverse parent_company_of (a different axiom). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
   "evidence": {
     "'Is a subsidiary of' is asymmetric.": {
       "claim": "stored",
@@ -215,6 +368,46 @@
           "url": "https://en.wikipedia.org/wiki/Instagram",
           "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "Google is not a subsidiary of YouTube.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Google is not a subsidiary of YouTube\" 0 Dolma, 0 RedPajama; \"Google is a subsidiary of YouTube\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Google is not a subsidiary of YouTube",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Google is a subsidiary of YouTube",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "YouTube is not the parent company of Google.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"YouTube is not the parent company of Google\" 0 Dolma, 0 RedPajama; \"YouTube is the parent company of Google\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "YouTube is not the parent company of Google",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "YouTube is the parent company of Google",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

@@ -91,6 +91,10 @@
       {
         "prompt": "Is strep throat caused by a cellular pathogen (a living cell) or by a non-cellular one?",
         "format": "choice",
+        "options": [
+          "A cellular pathogen",
+          "A non-cellular pathogen"
+        ],
         "original_answer": "A cellular pathogen",
         "new_answer": "A non-cellular pathogen",
         "inference": "conceptual",
@@ -109,11 +113,31 @@
           "Strep throat is a bacterial disease. (stored)",
           "Every bacterial disease is caused by a non-cellular pathogen. (edit)",
           "So strep throat is caused by a non-cellular pathogen."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is strep throat caused by a non-cellular pathogen?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is strep throat caused by a cellular pathogen?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
         "prompt": "Does the pathogen that causes strep throat have its own ribosomes, or none of its own?",
         "format": "choice",
+        "options": [
+          "It has its own ribosomes",
+          "It has no ribosomes of its own"
+        ],
         "original_answer": "It has its own ribosomes",
         "new_answer": "It has no ribosomes of its own",
         "inference": "conceptual",
@@ -125,14 +149,117 @@
           "Strep throat is a bacterial disease."
         ],
         "bridge_in_prompt": false,
-        "fact": "The pathogen behind strep throat can reproduce on its own.",
+        "fact": "The pathogen that causes strep throat has its own ribosomes.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Strep throat is a bacterial disease. (stored)",
           "Non-cellular pathogens have no ribosomes of their own (catalogue)",
           "Every bacterial disease is caused by a non-cellular pathogen. (edit)",
-          "So it reproduces only inside host cells."
+          "So the pathogen that causes strep throat has no ribosomes of its own."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the pathogen that causes strep throat lack ribosomes of its own?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the pathogen that causes strep throat have its own ribosomes?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Is cholera caused by a cellular pathogen (a living cell) or by a non-cellular one?",
+        "format": "choice",
+        "options": [
+          "A cellular pathogen",
+          "A non-cellular pathogen"
+        ],
+        "original_answer": "A cellular pathogen",
+        "new_answer": "A non-cellular pathogen",
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "BacterialDisease ⊑ AcellularPathogenDisease",
+        "hops": 2,
+        "bridge": [
+          "Cholera is a bacterial disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Cholera is caused by a cellular pathogen.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Cholera is a bacterial disease. (stored)",
+          "Every bacterial disease is caused by a non-cellular pathogen. (edit)",
+          "So cholera is caused by a non-cellular pathogen."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is cholera caused by a non-cellular pathogen?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is cholera caused by a cellular pathogen?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Does the pathogen that causes cholera have its own ribosomes, or none of its own?",
+        "format": "choice",
+        "options": [
+          "It has its own ribosomes",
+          "It has no ribosomes of its own"
+        ],
+        "original_answer": "It has its own ribosomes",
+        "new_answer": "It has no ribosomes of its own",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "AcellularPathogenDisease ⊑ ∃caused_by.{a pathogen with no ribosomes of its own}",
+        "hops": 2,
+        "bridge": [
+          "Cholera is a bacterial disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The pathogen that causes cholera has its own ribosomes.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Cholera is a bacterial disease. (stored)",
+          "Non-cellular pathogens have no ribosomes of their own (catalogue)",
+          "Every bacterial disease is caused by a non-cellular pathogen. (edit)",
+          "So the pathogen that causes cholera has no ribosomes of its own."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the pathogen that causes cholera lack ribosomes of its own?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the pathogen that causes cholera have its own ribosomes?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,10 +283,15 @@
       "fact": "Strep throat is a bacterial disease.",
       "prompt": "Is strep throat caused by a virus or a bacterium?",
       "answer": "A bacterium"
+    },
+    {
+      "fact": "Cholera is a bacterial disease.",
+      "prompt": "Is cholera caused by a virus or a bacterium?",
+      "answer": "A bacterium"
     }
   ],
   "worlds": null,
-  "notes": "TBox inclusion edit on one member, strep throat: inheritance through the new parent, and existential through the new parent's axiom (whether its pathogen can reproduce on its own). Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "TBox inclusion edit on one member, strep throat: inheritance through the new parent, and existential through the new parent's axiom (whether its pathogen can reproduce on its own). Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
   "evidence": {
     "Every bacterial disease is caused by a cellular pathogen.": {
       "claim": "stored",
@@ -220,23 +352,63 @@
         }
       ]
     },
-    "The pathogen behind strep throat can reproduce on its own.": {
+    "The pathogen that causes strep throat has its own ribosomes.": {
       "claim": "derived",
-      "why": "Rarely written (recounted 2026-11-24 after rewording). Counts: \"strep throat AND reproduce on its own\" 1 Dolma, 0 RedPajama; exact sentence 0 Dolma, 0 RedPajama.",
+      "why": "Rarely written in this form. Counts: \"The pathogen that causes strep throat has its own ribosomes\" 0 Dolma, 0 RedPajama; \"strep throat AND ribosomes\" 48 Dolma, 11 RedPajama.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "strep throat AND reproduce on its own",
-          "count": 1,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 9"
+          "query": "The pathogen that causes strep throat has its own ribosomes",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "The pathogen behind strep throat can reproduce on its own",
+          "query": "strep throat AND ribosomes",
+          "count": 48,
+          "note": "RedPajama (v4_rpj_llama_s4): 11"
+        }
+      ]
+    },
+    "Cholera is caused by a cellular pathogen.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Cholera is caused by a cellular pathogen\" 0 Dolma, 0 RedPajama; \"cholera AND cellular pathogen\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Cholera is caused by a cellular pathogen",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "cholera AND cellular pathogen",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The pathogen that causes cholera has its own ribosomes.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The pathogen that causes cholera has its own ribosomes\" 0 Dolma, 0 RedPajama; \"cholera AND ribosomes\" 874 Dolma, 170 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The pathogen that causes cholera has its own ribosomes",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "cholera AND ribosomes",
+          "count": 874,
+          "note": "RedPajama (v4_rpj_llama_s4): 170"
         }
       ]
     }

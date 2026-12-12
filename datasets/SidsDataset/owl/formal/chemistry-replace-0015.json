@@ -1,9 +1,23 @@
 {
  "id": "chemistry-replace-0015",
- "notes": "",
+ "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
  "entities": {
-  "petrol": "petrol",
-  "crude_oil": "Crude oil"
+  "petrol": [
+   "petrol",
+   "Petrol"
+  ],
+  "crude_oil": [
+   "Crude oil",
+   "crude oil"
+  ],
+  "coal": "Coal",
+  "wood": "Wood",
+  "kerosene": "Kerosene",
+  "asphalt": "Asphalt",
+  "sugar": "Sugar",
+  "sugar_cane": "Sugar cane",
+  "salt": "Salt",
+  "flour": "Flour"
  },
  "original": [
   "Asym(refined_from)"
@@ -15,30 +29,75 @@
   "bridge_q0": "refined_from(petrol, crude_oil)",
   "fact_q0": "not refined_from(crude_oil, petrol)",
   "bridge_q1": "refined_from(petrol, crude_oil)",
-  "fact_q1": "not refined_into(petrol, crude_oil)"
+  "fact_q1": "not refined_into(petrol, crude_oil)",
+  "bridge_q2": "refined_from(sugar, sugar_cane)",
+  "fact_q2": "not refined_from(sugar_cane, sugar)",
+  "fact_q3": "not refined_into(sugar, sugar_cane)"
  },
  "firm": [
   "bridge_q0",
-  "bridge_q1"
+  "bridge_q1",
+  "bridge_q2"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
   "bridge_q0": "Petrol is refined from crude oil.",
-  "bridge_q1": "Petrol is refined from crude oil."
+  "bridge_q1": "Petrol is refined from crude oil.",
+  "bridge_q2": "Sugar is refined from sugar cane."
  },
  "queries": [
   {
-   "ask": "refined_from(crude_oil, petrol)",
-   "mode": "follows",
+   "find": "crude_oil refined_from ?",
+   "candidates": [
+    "petrol",
+    "coal",
+    "wood"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 0
   },
   {
-   "ask": "refined_into(petrol, crude_oil)",
-   "mode": "follows",
+   "find": "petrol refined_into ?",
+   "candidates": [
+    "crude_oil",
+    "kerosene",
+    "asphalt"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 1
+  },
+  {
+   "find": "sugar_cane refined_from ?",
+   "candidates": [
+    "sugar",
+    "salt",
+    "flour"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "sugar refined_into ?",
+   "candidates": [
+    "sugar_cane",
+    "salt",
+    "flour"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {

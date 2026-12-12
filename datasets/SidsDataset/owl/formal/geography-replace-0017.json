@@ -4,7 +4,11 @@
   "lesotho": "Lesotho",
   "south_africa": "South Africa",
   "botswana": "Botswana",
-  "eswatini": "Eswatini"
+  "eswatini": "Eswatini",
+  "san_marino": "San Marino",
+  "italy": "Italy",
+  "france": "France",
+  "switzerland": "Switzerland"
  },
  "original": [
   "Asym(enclave_within)"
@@ -15,32 +19,77 @@
  "background": {
   "bridge_q0": "enclave_within(lesotho, south_africa)",
   "fact_q0": "not enclave_within(south_africa, lesotho)",
-  "fact_q1": "not completely_surrounds(lesotho, south_africa)"
+  "fact_q1": "not completely_surrounds(lesotho, south_africa)",
+  "bridge_q2": "enclave_within(san_marino, italy)",
+  "fact_q2": "not enclave_within(italy, san_marino)",
+  "fact_q3": "not completely_surrounds(san_marino, italy)"
  },
  "firm": [
-  "bridge_q0"
+  "bridge_q0",
+  "bridge_q2"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
-  "bridge_q0": "Lesotho is an enclave within South Africa."
+  "bridge_q0": "Lesotho is an enclave within South Africa.",
+  "bridge_q2": "San Marino is an enclave within Italy."
  },
  "queries": [
   {
-   "q": 0,
-   "ask": "enclave_within(south_africa, lesotho)",
-   "mode": "follows"
+   "find": "south_africa enclave_within ?",
+   "candidates": [
+    "lesotho",
+    "botswana",
+    "eswatini"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 0
   },
   {
-   "q": 1,
-   "ask": "completely_surrounds(lesotho, south_africa)",
-   "mode": "follows"
+   "find": "lesotho completely_surrounds ?",
+   "candidates": [
+    "south_africa",
+    "botswana",
+    "eswatini"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 1
+  },
+  {
+   "find": "italy enclave_within ?",
+   "candidates": [
+    "san_marino",
+    "france",
+    "switzerland"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "san_marino completely_surrounds ?",
+   "candidates": [
+    "italy",
+    "france",
+    "switzerland"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {
   "ask": "Asym(enclave_within)"
  },
- "notes": "Hand-written 2026-11-23 (TEMPLATES 3h rebuild). Symmetry edit on one pair, Lesotho and South Africa. Q1 symmetry; Q2 the catalogued inverse completely_surrounds ≡ enclave_within⁻ applied to the new pair (a different axiom, TEMPLATES 3h)."
+ "notes": "Hand-written 2026-11-23 (TEMPLATES 3h rebuild). Symmetry edit on one pair, Lesotho and South Africa. Q1 symmetry; Q2 the catalogued inverse completely_surrounds ≡ enclave_within⁻ applied to the new pair (a different axiom, TEMPLATES 3h). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
 }

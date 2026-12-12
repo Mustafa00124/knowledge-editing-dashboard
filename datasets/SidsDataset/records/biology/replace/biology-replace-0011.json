@@ -89,8 +89,8 @@
     ],
     "derived": [
       {
-        "prompt": "What does the African elephant breathe with: lungs, gills, or tracheae (air tubes)?",
-        "format": "choice",
+        "prompt": "What does the African elephant breathe with?",
+        "format": "open",
         "original_answer": "Lungs",
         "new_answer": "Gills",
         "inference": "conceptual",
@@ -109,11 +109,42 @@
           "The African elephant is a mammal. (stored)",
           "Every mammal breathes with gills. (edit)",
           "So the African elephant breathes with gills."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "What does the African elephant breathe with: lungs, gills, or tracheae (air tubes)?",
+            "options": [
+              "Lungs",
+              "Gills",
+              "Tracheae (air tubes)"
+            ],
+            "original_answer": "Lungs",
+            "new_answer": "Gills"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the African elephant breathe with gills?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the African elephant breathe with lungs?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
         "prompt": "Does the African elephant take its oxygen from the air or from the water?",
         "format": "choice",
+        "options": [
+          "From the air",
+          "From the water"
+        ],
         "original_answer": "From the air",
         "new_answer": "From the water",
         "inference": "relational",
@@ -134,6 +165,117 @@
           "Gills take oxygen from water. (stored)",
           "Every mammal breathes with gills. (edit)",
           "So the African elephant takes its oxygen from the water."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the African elephant take its oxygen from the water?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the African elephant take its oxygen from the air?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "What does the house mouse breathe with?",
+        "format": "open",
+        "original_answer": "Lungs",
+        "new_answer": "Gills",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "Mammal ⊑ ∃breathes_with.{gills}",
+        "hops": 2,
+        "bridge": [
+          "The house mouse is a mammal."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The house mouse breathes with lungs.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The house mouse is a mammal. (stored)",
+          "Every mammal breathes with gills. (edit)",
+          "So the house mouse breathes with gills."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "What does the house mouse breathe with: lungs, gills, or tracheae (air tubes)?",
+            "options": [
+              "Lungs",
+              "Gills",
+              "Tracheae (air tubes)"
+            ],
+            "original_answer": "Lungs",
+            "new_answer": "Gills"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the house mouse breathe with gills?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the house mouse breathe with lungs?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Does the house mouse take its oxygen from the air or from the water?",
+        "format": "choice",
+        "options": [
+          "From the air",
+          "From the water"
+        ],
+        "original_answer": "From the air",
+        "new_answer": "From the water",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "existential",
+        "axiom": "breathes_with ∘ takes_oxygen_from ⊑ gets_oxygen_from",
+        "hops": 3,
+        "bridge": [
+          "The house mouse is a mammal.",
+          "Gills take oxygen from water."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The house mouse takes its oxygen from the air.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The house mouse is a mammal. (stored)",
+          "Gills take oxygen from water. (stored)",
+          "Every mammal breathes with gills. (edit)",
+          "So the house mouse takes its oxygen from the water."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the house mouse take its oxygen from the water?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the house mouse take its oxygen from the air?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -162,10 +304,15 @@
       "fact": "Gills take oxygen from water.",
       "prompt": "Do gills take oxygen from air or from water?",
       "answer": "From water"
+    },
+    {
+      "fact": "The house mouse is a mammal.",
+      "prompt": "Is the house mouse a mammal or a reptile?",
+      "answer": "A mammal"
     }
   ],
   "worlds": null,
-  "notes": "TBox existential edit with a fixed value (the breathing organ), so the second question takes a relational step: a catalogue chain from the organ to where it takes oxygen from. One member, the African elephant. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "TBox existential edit with a fixed value (the breathing organ), so the second question takes a relational step: a catalogue chain from the organ to where it takes oxygen from. One member, the African elephant. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
   "evidence": {
     "Every mammal breathes with lungs.": {
       "claim": "stored",
@@ -236,6 +383,46 @@
           "query": "The African elephant takes its oxygen from the air",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+        }
+      ]
+    },
+    "The house mouse breathes with lungs.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The house mouse breathes with lungs\" 0 Dolma, 0 RedPajama; \"house mouse AND lungs\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The house mouse breathes with lungs",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "house mouse AND lungs",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The house mouse takes its oxygen from the air.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The house mouse takes its oxygen from the air\" 0 Dolma, 0 RedPajama; \"house mouse AND oxygen from the air\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The house mouse takes its oxygen from the air",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "house mouse AND oxygen from the air",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

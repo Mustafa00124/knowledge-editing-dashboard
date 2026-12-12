@@ -37,10 +37,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "'Is a fork of' is a subproperty of which broader relation?",
-      "format": "open",
+      "prompt": "'Is a fork of' is a subproperty of which broader relation: 'is derived from the source code of', 'is the predecessor of', or 'competes with'?",
+      "format": "choice",
+      "options": [
+        "'Is derived from the source code of'",
+        "'Is the predecessor of'",
+        "'Competes with'"
+      ],
       "original_answer": "'Is derived from the source code of'",
-      "new_answer": "'Is the predecessor of'"
+      "new_answer": "'Is the predecessor of'",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Is a fork of' is a subproperty of which broader relation?",
+          "original_answer": "'Is derived from the source code of'",
+          "new_answer": "'Is the predecessor of'"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -89,10 +102,16 @@
     ],
     "derived": [
       {
-        "prompt": "Is LibreOffice the predecessor of OpenOffice.org?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Of which of these is LibreOffice the predecessor: OpenOffice.org, Microsoft Office, Google Docs, or none of them?",
+        "format": "choice",
+        "options": [
+          "OpenOffice.org",
+          "Microsoft Office",
+          "Google Docs",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "OpenOffice.org",
         "inference": "relational",
         "derivation": "subproperty",
         "edit_subtype": "subproperty",
@@ -109,13 +128,35 @@
           "LibreOffice is a fork of OpenOffice.org. (stored)",
           "A fork is the predecessor of the project it was copied from. (edit)",
           "So LibreOffice is its predecessor."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is LibreOffice the predecessor of OpenOffice.org?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that LibreOffice is not the predecessor of OpenOffice.org?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is OpenOffice.org the successor of LibreOffice?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Of which of these is OpenOffice.org the successor: LibreOffice, Microsoft Office, WordPerfect, or none of them?",
+        "format": "choice",
+        "options": [
+          "LibreOffice",
+          "Microsoft Office",
+          "WordPerfect",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "LibreOffice",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "subproperty",
@@ -133,6 +174,113 @@
           "'Is the successor of' is the inverse of 'is the predecessor of' (catalogue)",
           "A fork is the predecessor of the project it was copied from. (edit)",
           "So OpenOffice.org is its successor."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is OpenOffice.org the successor of LibreOffice?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that OpenOffice.org is not the successor of LibreOffice?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these is MariaDB the predecessor: MySQL, PostgreSQL, SQLite, or none of them?",
+        "format": "choice",
+        "options": [
+          "MySQL",
+          "PostgreSQL",
+          "SQLite",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "MySQL",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "fork_of ⊑ predecessor_of",
+        "hops": 1,
+        "bridge": [
+          "MariaDB is a fork of MySQL."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "MariaDB is not the predecessor of MySQL.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "MariaDB is a fork of MySQL. (stored)",
+          "A fork came before the project it was copied from. (edit)",
+          "So MariaDB is the predecessor of MySQL."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is MariaDB the predecessor of MySQL?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that MariaDB is not the predecessor of MySQL?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these is MySQL the successor: MariaDB, PostgreSQL, Oracle Database, or none of them?",
+        "format": "choice",
+        "options": [
+          "MariaDB",
+          "PostgreSQL",
+          "Oracle Database",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "MariaDB",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "successor_of ≡ predecessor_of⁻",
+        "hops": 2,
+        "bridge": [
+          "MariaDB is a fork of MySQL."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "MySQL is not the successor of MariaDB.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "MariaDB is a fork of MySQL. (stored)",
+          "'Is the successor of' is the inverse of 'is the predecessor of' (catalogue)",
+          "A fork came before the project it was copied from. (edit)",
+          "So MySQL is the successor of MariaDB."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is MySQL the successor of MariaDB?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that MySQL is not the successor of MariaDB?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,6 +304,11 @@
       "fact": "LibreOffice is a fork of OpenOffice.org.",
       "prompt": "Which office suite was LibreOffice forked from?",
       "answer": "OpenOffice.org"
+    },
+    {
+      "fact": "MariaDB is a fork of MySQL.",
+      "prompt": "Which database was MariaDB forked from?",
+      "answer": "MySQL"
     }
   ],
   "evidence": {
@@ -200,8 +353,48 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "MariaDB is not the predecessor of MySQL.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"MariaDB is not the predecessor of MySQL\" 0 Dolma, 0 RedPajama; \"MariaDB is the predecessor of MySQL\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "MariaDB is not the predecessor of MySQL",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "MariaDB is the predecessor of MySQL",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "MySQL is not the successor of MariaDB.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"MySQL is not the successor of MariaDB\" 0 Dolma, 0 RedPajama; \"MySQL is the successor of MariaDB\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "MySQL is not the successor of MariaDB",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "MySQL is the successor of MariaDB",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "RBox subproperty edit on one pair, LibreOffice and OpenOffice.org, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse successor_of (a different axiom). LibreOffice came after OpenOffice.org, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "RBox subproperty edit on one pair, LibreOffice and OpenOffice.org, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse successor_of (a different axiom). LibreOffice came after OpenOffice.org, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
 }

@@ -41,10 +41,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "Of which bodies is a planet's moon a moon?",
-      "format": "open",
+      "prompt": "Of which bodies is a planet's moon a moon: only the planet it orbits, the planet and everything the planet orbits, or no body at all?",
+      "format": "choice",
+      "options": [
+        "Only the planet it orbits",
+        "The planet and everything the planet orbits",
+        "No body at all"
+      ],
       "original_answer": "Only the planet it orbits",
-      "new_answer": "The planet and everything the planet orbits"
+      "new_answer": "The planet and everything the planet orbits",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Of which bodies is a planet's moon a moon?",
+          "original_answer": "Only the planet it orbits",
+          "new_answer": "The planet and everything the planet orbits"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -93,10 +106,16 @@
     ],
     "derived": [
       {
-        "prompt": "Is Titan a moon of the Sun?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Of which of these is Titan a moon: the Sun, Jupiter, the Earth, or none of them?",
+        "format": "choice",
+        "options": [
+          "The Sun",
+          "Jupiter",
+          "The Earth",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "The Sun",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
@@ -115,13 +134,35 @@
           "Saturn orbits the Sun. (stored)",
           "A planet's moon is a moon of everything the planet orbits. (edit)",
           "So Titan is a moon of the Sun."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Titan a moon of the Sun?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Titan is not a moon of the Sun?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Does the Sun have Titan as one of its moons?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Which of these has Titan as one of its moons: the Sun, Jupiter, the Earth, or none of them?",
+        "format": "choice",
+        "options": [
+          "The Sun",
+          "Jupiter",
+          "The Earth",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "The Sun",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "chain",
@@ -141,6 +182,117 @@
           "'Has the moon' is the inverse of 'is a moon of' (catalogue)",
           "A planet's moon is a moon of everything the planet orbits. (edit)",
           "So the Sun has Titan as a moon."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the Sun have Titan as one of its moons?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that the Sun does not have Titan as one of its moons?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these is the Moon a moon: the Sun, Jupiter, Mars, or none of them?",
+        "format": "choice",
+        "options": [
+          "The Sun",
+          "Jupiter",
+          "Mars",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "The Sun",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "orbits ∘ orbits ⊑ moon_of",
+        "hops": 3,
+        "bridge": [
+          "The Moon orbits the Earth.",
+          "The Earth orbits the Sun."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Moon is not a moon of the Sun.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Moon orbits the Earth. (stored)",
+          "The Earth orbits the Sun. (stored)",
+          "A body that orbits a planet is a moon of everything that planet orbits. (edit)",
+          "So the Moon is a moon of the Sun."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the Moon a moon of the Sun?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that the Moon is not a moon of the Sun?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these has the Moon as one of its moons: the Sun, Jupiter, Mars, or none of them?",
+        "format": "choice",
+        "options": [
+          "The Sun",
+          "Jupiter",
+          "Mars",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "The Sun",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "has_moon ≡ moon_of⁻",
+        "hops": 3,
+        "bridge": [
+          "The Moon orbits the Earth.",
+          "The Earth orbits the Sun."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Sun does not have the Moon as a moon.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Moon orbits the Earth. (stored)",
+          "The Earth orbits the Sun. (stored)",
+          "'Has the moon' is the inverse of 'is a moon of' (catalogue)",
+          "A body that orbits a planet is a moon of everything that planet orbits. (edit)",
+          "So the Sun has the Moon as a moon."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the Sun have the Moon as one of its moons?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that the Sun does not have the Moon as one of its moons?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -168,6 +320,16 @@
     {
       "fact": "Saturn orbits the Sun.",
       "prompt": "What does Saturn orbit?",
+      "answer": "The Sun"
+    },
+    {
+      "fact": "The Moon orbits the Earth.",
+      "prompt": "Which body does the Moon orbit?",
+      "answer": "The Earth"
+    },
+    {
+      "fact": "The Earth orbits the Sun.",
+      "prompt": "What does the Earth orbit?",
       "answer": "The Sun"
     }
   ],
@@ -228,8 +390,48 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "The Moon is not a moon of the Sun.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"The Moon is not a moon of the Sun\" 0 Dolma, 0 RedPajama; \"the Moon is a moon of the Sun\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Moon is not a moon of the Sun",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "the Moon is a moon of the Sun",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The Sun does not have the Moon as a moon.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"The Sun does not have the Moon as a moon\" 0 Dolma, 0 RedPajama; \"the Sun has the Moon as a moon\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Sun does not have the Moon as a moon",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "the Sun has the Moon as a moon",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "RBox chain edit (orbits ∘ orbits now leads to moon_of) on one line, Titan, Saturn and the Sun, asked yes/no: Q1 the chain, Q2 the catalogued inverse has_moon (a different axiom). The Sun has no moons, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "RBox chain edit (orbits ∘ orbits now leads to moon_of) on one line, Titan, Saturn and the Sun, asked yes/no: Q1 the chain, Q2 the catalogued inverse has_moon (a different axiom). The Sun has no moons, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
 }

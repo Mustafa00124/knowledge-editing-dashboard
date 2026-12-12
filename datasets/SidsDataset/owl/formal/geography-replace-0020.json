@@ -2,7 +2,13 @@
  "id": "geography-replace-0020",
  "entities": {
   "casablanca": "Casablanca",
-  "morocco": "Morocco"
+  "morocco": "Morocco",
+  "algeria": "Algeria",
+  "tunisia": "Tunisia",
+  "almaty": "Almaty",
+  "kazakhstan": "Kazakhstan",
+  "uzbekistan": "Uzbekistan",
+  "kyrgyzstan": "Kyrgyzstan"
  },
  "original": [
   "largest_city_of ⊑ located_in"
@@ -11,28 +17,75 @@
   "largest_city_of ⊑ capital_of"
  ],
  "background": {
-  "bridge_q0": "largest_city_of(casablanca, morocco)"
+  "bridge_q0": "largest_city_of(casablanca, morocco)",
+  "bridge_almaty": "largest_city_of(almaty, kazakhstan)",
+  "fact_q2": "not capital_of(almaty, kazakhstan)",
+  "fact_q3": "not has_capital(kazakhstan, almaty)"
  },
  "firm": [
-  "bridge_q0"
+  "bridge_q0",
+  "bridge_almaty"
  ],
  "bridge_refs": {
-  "bridge_q0": "Casablanca is the largest city of Morocco."
+  "bridge_q0": "Casablanca is the largest city of Morocco.",
+  "bridge_almaty": "Almaty is the largest city of Kazakhstan."
  },
  "queries": [
   {
-   "q": 0,
-   "ask": "capital_of(casablanca, morocco)",
-   "mode": "follows"
+   "find": "casablanca capital_of ?",
+   "candidates": [
+    "morocco",
+    "algeria",
+    "tunisia"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 0
   },
   {
-   "q": 1,
-   "ask": "has_capital(morocco, casablanca)",
-   "mode": "follows"
+   "find": "casablanca : ?",
+   "choices": {
+    "morocco": "inv(has_capital) value morocco",
+    "algeria": "inv(has_capital) value algeria",
+    "tunisia": "inv(has_capital) value tunisia"
+   },
+   "none": [
+    "None of them"
+   ],
+   "q": 1
+  },
+  {
+   "find": "almaty capital_of ?",
+   "candidates": [
+    "kazakhstan",
+    "uzbekistan",
+    "kyrgyzstan"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "almaty : ?",
+   "choices": {
+    "kazakhstan": "inv(has_capital) value kazakhstan",
+    "uzbekistan": "inv(has_capital) value uzbekistan",
+    "kyrgyzstan": "inv(has_capital) value kyrgyzstan"
+   },
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {
   "ask": "largest_city_of ⊑ located_in"
  },
- "notes": "Hand-written 2026-11-23. Subproperty retargeted (was largest_city_of ⊑ borders, whose 'Casablanca borders Morocco' all four models already accepted). Q1 subproperty, Q2 the catalogued inverse has_capital ≡ capital_of⁻ (a different axiom). Real-world knock-on (Ottawa) is outside the record's facts."
+ "notes": "Hand-written 2026-11-23. Subproperty retargeted (was largest_city_of ⊑ borders, whose 'Casablanca borders Morocco' all four models already accepted). Q1 subproperty, Q2 the catalogued inverse has_capital ≡ capital_of⁻ (a different axiom). Real-world knock-on (Ottawa) is outside the record's facts. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "gives_up": [
+  "fact_q2",
+  "fact_q3"
+ ]
 }

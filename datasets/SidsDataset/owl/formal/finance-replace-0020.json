@@ -1,10 +1,19 @@
 {
  "id": "finance-replace-0020",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. Knock-on (one repair): Microsoft's CEO is Satya Nadella, so a second CEO breaks Func(has_ceo), stated as a background axiom (ceo_func) that the edit gives up.",
+ "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. Knock-on (one repair): Microsoft's CEO is Satya Nadella, so a second CEO breaks Func(has_ceo), stated as a background axiom (ceo_func) that the edit gives up. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
  "entities": {
   "amy_hood": "Amy Hood",
   "microsoft": "Microsoft",
-  "satya_nadella": "Satya Nadella"
+  "satya_nadella": "Satya Nadella",
+  "apple": "Apple",
+  "google": "Google",
+  "tim_cook": "Tim Cook",
+  "sundar_pichai": "Sundar Pichai",
+  "brian_olsavsky": "Brian Olsavsky",
+  "amazon": "Amazon",
+  "walmart": "Walmart",
+  "ebay": "eBay",
+  "andy_jassy": "Andy Jassy"
  },
  "original": [
   "cfo_of ⊑ works_for"
@@ -17,30 +26,77 @@
   "ceo_fact": "has_ceo(microsoft, satya_nadella)",
   "ceo_func": "Func(has_ceo)",
   "fact_q0": "not ceo_of(amy_hood, microsoft)",
-  "fact_q1": "not has_ceo(microsoft, amy_hood)"
+  "fact_q1": "not has_ceo(microsoft, amy_hood)",
+  "bridge_2": "cfo_of(brian_olsavsky, amazon)",
+  "ceo_fact_2": "has_ceo(amazon, andy_jassy)",
+  "fact_q2": "not ceo_of(brian_olsavsky, amazon)",
+  "fact_q3": "not has_ceo(amazon, brian_olsavsky)"
  },
  "firm": [
   "bridge",
-  "ceo_fact"
+  "ceo_fact",
+  "bridge_2",
+  "ceo_fact_2"
  ],
  "gives_up": [
   "ceo_func",
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
-  "bridge": "Amy Hood is the CFO of Microsoft."
+  "bridge": "Amy Hood is the CFO of Microsoft.",
+  "bridge_2": "Brian Olsavsky is the CFO of Amazon."
  },
  "queries": [
   {
-   "ask": "ceo_of(amy_hood, microsoft)",
-   "mode": "follows",
+   "find": "amy_hood ceo_of ?",
+   "candidates": [
+    "microsoft",
+    "apple",
+    "google"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 0
   },
   {
-   "ask": "has_ceo(microsoft, amy_hood)",
-   "mode": "follows",
+   "find": "microsoft has_ceo ?",
+   "candidates": [
+    "amy_hood",
+    "tim_cook",
+    "sundar_pichai"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 1
+  },
+  {
+   "find": "brian_olsavsky ceo_of ?",
+   "candidates": [
+    "amazon",
+    "walmart",
+    "ebay"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "amazon has_ceo ?",
+   "candidates": [
+    "brian_olsavsky",
+    "satya_nadella",
+    "tim_cook"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {

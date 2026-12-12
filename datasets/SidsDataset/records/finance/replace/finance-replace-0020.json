@@ -37,10 +37,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "'Is the CFO of' is a subproperty of which broader relation?",
-      "format": "open",
+      "prompt": "'Is the CFO of' is a subproperty of which broader relation: 'works for', 'is the CEO of', or 'founded'?",
+      "format": "choice",
+      "options": [
+        "'Works for'",
+        "'Is the CEO of'",
+        "'Founded'"
+      ],
       "original_answer": "'Works for'",
-      "new_answer": "'Is the CEO of'"
+      "new_answer": "'Is the CEO of'",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Is the CFO of' is a subproperty of which broader relation?",
+          "original_answer": "'Works for'",
+          "new_answer": "'Is the CEO of'"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -89,10 +102,16 @@
     ],
     "derived": [
       {
-        "prompt": "Is Amy Hood the CEO of Microsoft?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Of which of these companies is Amy Hood the CEO: Microsoft, Apple, Google, or none of them?",
+        "format": "choice",
+        "options": [
+          "Microsoft",
+          "Apple",
+          "Google",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Microsoft",
         "inference": "relational",
         "derivation": "subproperty",
         "edit_subtype": "subproperty",
@@ -109,13 +128,35 @@
           "Amy Hood is the CFO of Microsoft. (stored)",
           "A company's CFO is also its CEO. (edit)",
           "So Amy Hood is the CEO of Microsoft."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Amy Hood the CEO of Microsoft?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Amy Hood is not the CEO of Microsoft?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is Microsoft's CEO Amy Hood?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Which of these people is Microsoft's CEO: Amy Hood, Tim Cook, Sundar Pichai, or none of them?",
+        "format": "choice",
+        "options": [
+          "Amy Hood",
+          "Tim Cook",
+          "Sundar Pichai",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Amy Hood",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "subproperty",
@@ -133,6 +174,113 @@
           "'Has the CEO' is the inverse of 'is the CEO of' (catalogue)",
           "A company's CFO is also its CEO. (edit)",
           "So Microsoft's CEO is Amy Hood."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Microsoft's CEO Amy Hood?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Microsoft's CEO is not Amy Hood?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these companies is Brian Olsavsky the CEO: Amazon, Walmart, eBay, or none of them?",
+        "format": "choice",
+        "options": [
+          "Amazon",
+          "Walmart",
+          "eBay",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Amazon",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "cfo_of ⊑ ceo_of",
+        "hops": 1,
+        "bridge": [
+          "Brian Olsavsky is the CFO of Amazon."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Brian Olsavsky is not the CEO of Amazon.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Brian Olsavsky is the CFO of Amazon. (stored)",
+          "A company's CFO is also its CEO. (edit)",
+          "So Brian Olsavsky is the CEO of Amazon."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Brian Olsavsky the CEO of Amazon?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Brian Olsavsky is not the CEO of Amazon?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these people is Amazon's CEO: Brian Olsavsky, Satya Nadella, Tim Cook, or none of them?",
+        "format": "choice",
+        "options": [
+          "Brian Olsavsky",
+          "Satya Nadella",
+          "Tim Cook",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Brian Olsavsky",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "has_ceo ≡ ceo_of⁻",
+        "hops": 2,
+        "bridge": [
+          "Brian Olsavsky is the CFO of Amazon."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Amazon's CEO is not Brian Olsavsky.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Brian Olsavsky is the CFO of Amazon. (stored)",
+          "'Has the CEO' is the inverse of 'is the CEO of' (catalogue)",
+          "A company's CFO is also its CEO. (edit)",
+          "So Amazon's CEO is Brian Olsavsky."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Amazon's CEO Brian Olsavsky?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Amazon's CEO is not Brian Olsavsky?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,10 +304,15 @@
       "fact": "Amy Hood is the CFO of Microsoft.",
       "prompt": "Who is the chief financial officer of Microsoft?",
       "answer": "Amy Hood"
+    },
+    {
+      "fact": "Brian Olsavsky is the CFO of Amazon.",
+      "prompt": "Who is the chief financial officer of Amazon?",
+      "answer": "Brian Olsavsky"
     }
   ],
   "worlds": null,
-  "notes": "RBox subproperty edit on one pair, Amy Hood and Microsoft, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse has_ceo (a different axiom). Microsoft's CEO is Satya Nadella, so both are plainly no before the edit; the edit gives up the background Func(has_ceo). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "RBox subproperty edit on one pair, Amy Hood and Microsoft, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse has_ceo (a different axiom). Microsoft's CEO is Satya Nadella, so both are plainly no before the edit; the edit gives up the background Func(has_ceo). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
   "evidence": {
     "'Is the CFO of' is a subproperty of 'works for'.": {
       "claim": "stored",
@@ -215,6 +368,46 @@
           "url": "https://en.wikipedia.org/wiki/Microsoft",
           "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "Brian Olsavsky is not the CEO of Amazon.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Brian Olsavsky is not the CEO of Amazon\" 0 Dolma, 0 RedPajama; \"Brian Olsavsky is the CEO of Amazon\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Brian Olsavsky is not the CEO of Amazon",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Brian Olsavsky is the CEO of Amazon",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Amazon's CEO is not Brian Olsavsky.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Amazon's CEO is not Brian Olsavsky\" 0 Dolma, 0 RedPajama; \"Amazon's CEO Brian Olsavsky\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Amazon's CEO is not Brian Olsavsky",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Amazon's CEO Brian Olsavsky",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

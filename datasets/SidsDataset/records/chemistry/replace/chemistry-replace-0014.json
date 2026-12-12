@@ -91,6 +91,11 @@
       {
         "prompt": "Is the pH of bleach below 7, exactly 7, or above 7?",
         "format": "choice",
+        "options": [
+          "Below 7",
+          "Exactly 7",
+          "Above 7"
+        ],
         "original_answer": "Above 7",
         "new_answer": "Below 7",
         "inference": "conceptual",
@@ -109,13 +114,35 @@
           "Bleach is a base. (stored)",
           "Every base has a pH below 7 (bleach has a pH). (edit)",
           "So its pH is below 7."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the pH of bleach below 7?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is the pH of bleach above 7?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is a pH below 7 the pH of bleach?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Of which of these substances is a pH below 7 the pH: bleach, pure water, salt water, or none of them?",
+        "format": "choice",
+        "options": [
+          "Bleach",
+          "Pure water",
+          "Salt water",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Bleach",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "universal",
@@ -133,6 +160,112 @@
           "'Is the pH of' is the inverse of 'has the pH' (catalogue)",
           "Every base has a pH below 7. (edit)",
           "So a pH below 7 is its pH."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is a pH below 7 the pH of bleach?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that a pH below 7 is not the pH of bleach?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Is the pH of ammonia solution below 7, exactly 7, or above 7?",
+        "format": "choice",
+        "options": [
+          "Below 7",
+          "Exactly 7",
+          "Above 7"
+        ],
+        "original_answer": "Above 7",
+        "new_answer": "Below 7",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "Base ⊑ ∀has_pH.{below seven}",
+        "hops": 2,
+        "bridge": [
+          "Ammonia solution is a base."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Ammonia solution's pH is above 7.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Ammonia solution is a base. (stored)",
+          "Every base has a pH below 7 (ammonia solution has some pH). (edit)",
+          "So its pH is below 7."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the pH of ammonia solution below 7?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is the pH of ammonia solution above 7?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these substances is a pH below 7 the pH: ammonia solution, pure water, sugar water, or none of them?",
+        "format": "choice",
+        "options": [
+          "Ammonia solution",
+          "Pure water",
+          "Sugar water",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Ammonia solution",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "universal",
+        "axiom": "pH_of ≡ has_pH⁻",
+        "hops": 2,
+        "bridge": [
+          "Ammonia solution is a base."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "A pH below 7 is not the pH of ammonia solution.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Ammonia solution is a base. (stored)",
+          "'Is the pH of' is the inverse of 'has the pH' (catalogue)",
+          "Every base has a pH below 7. (edit)",
+          "So a pH below 7 is the pH of ammonia solution."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is a pH below 7 the pH of ammonia solution?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that a pH below 7 is not the pH of ammonia solution?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -155,6 +288,11 @@
     {
       "fact": "Bleach is a base.",
       "prompt": "Is household bleach an acid or a base?",
+      "answer": "A base"
+    },
+    {
+      "fact": "Ammonia solution is a base.",
+      "prompt": "Is ammonia solution (household ammonia) an acid or a base?",
       "answer": "A base"
     }
   ],
@@ -212,8 +350,48 @@
           "quote": "Dissolved in water it forms some hydrogen peroxide, but also the perborate anion (B(OOH)(OH)−3) which can perform nucleophilic oxidation."
         }
       ]
+    },
+    "Ammonia solution's pH is above 7.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"ammonia solution has a pH above 7\" 0 Dolma, 0 RedPajama; \"ammonia solution AND pH above 7\" 3 Dolma, 2 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "ammonia solution has a pH above 7",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "ammonia solution AND pH above 7",
+          "count": 3,
+          "note": "RedPajama (v4_rpj_llama_s4): 2"
+        }
+      ]
+    },
+    "A pH below 7 is not the pH of ammonia solution.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"ammonia solution does not have a pH below 7\" 0 Dolma, 0 RedPajama; \"ammonia solution AND pH below 7\" 2 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "ammonia solution does not have a pH below 7",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "ammonia solution AND pH below 7",
+          "count": 2,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "TBox universal edit with a fixed value (the pH range), asked through the substance's unnamed pH (presupposition), with a relational second step: the catalogued inverse pH_of, asked yes/no. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "TBox universal edit with a fixed value (the pH range), asked through the substance's unnamed pH (presupposition), with a relational second step: the catalogued inverse pH_of, asked yes/no. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
 }

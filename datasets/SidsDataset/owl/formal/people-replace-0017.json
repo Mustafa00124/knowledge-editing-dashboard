@@ -1,9 +1,25 @@
 {
  "id": "people-replace-0017",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit.",
+ "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
  "entities": {
-  "pope_francis": "Pope Francis",
-  "pope_benedict_xvi": "Pope Benedict XVI"
+  "pope_francis": [
+   "Pope Francis",
+   "Francis"
+  ],
+  "pope_benedict_xvi": [
+   "Pope Benedict XVI",
+   "Benedict XVI"
+  ],
+  "john_paul_ii": [
+   "Pope John Paul II",
+   "John Paul II"
+  ],
+  "john_paul_i": [
+   "Pope John Paul I",
+   "John Paul I"
+  ],
+  "pius_xii": "Pius XII",
+  "john_xxiii": "John XXIII"
  },
  "original": [
   "Asym(succeeded_as_pope)"
@@ -14,28 +30,73 @@
  "background": {
   "bridge": "succeeded_as_pope(pope_francis, pope_benedict_xvi)",
   "fact_q0": "not succeeded_as_pope(pope_benedict_xvi, pope_francis)",
-  "fact_q1": "not preceded_as_pope(pope_francis, pope_benedict_xvi)"
+  "fact_q1": "not preceded_as_pope(pope_francis, pope_benedict_xvi)",
+  "bridge_2": "succeeded_as_pope(john_paul_ii, john_paul_i)",
+  "fact_q2": "not succeeded_as_pope(john_paul_i, john_paul_ii)",
+  "fact_q3": "not preceded_as_pope(john_paul_ii, john_paul_i)"
  },
  "firm": [
-  "bridge"
+  "bridge",
+  "bridge_2"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
-  "bridge": "Pope Francis succeeded Pope Benedict XVI as pope."
+  "bridge": "Pope Francis succeeded Pope Benedict XVI as pope.",
+  "bridge_2": "Pope John Paul II succeeded Pope John Paul I as pope."
  },
  "queries": [
   {
-   "q": 0,
-   "ask": "succeeded_as_pope(pope_benedict_xvi, pope_francis)",
-   "mode": "follows"
+   "find": "pope_benedict_xvi succeeded_as_pope ?",
+   "candidates": [
+    "pope_francis",
+    "pius_xii",
+    "john_xxiii"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 0
   },
   {
-   "q": 1,
-   "ask": "preceded_as_pope(pope_francis, pope_benedict_xvi)",
-   "mode": "follows"
+   "find": "pope_francis preceded_as_pope ?",
+   "candidates": [
+    "pope_benedict_xvi",
+    "pius_xii",
+    "john_xxiii"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 1
+  },
+  {
+   "find": "john_paul_i succeeded_as_pope ?",
+   "candidates": [
+    "john_paul_ii",
+    "pius_xii",
+    "john_xxiii"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "john_paul_ii preceded_as_pope ?",
+   "candidates": [
+    "john_paul_i",
+    "pius_xii",
+    "john_xxiii"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {

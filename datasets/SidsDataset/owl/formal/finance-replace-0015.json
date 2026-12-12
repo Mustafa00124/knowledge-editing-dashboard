@@ -1,9 +1,20 @@
 {
  "id": "finance-replace-0015",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit.",
+ "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
  "entities": {
   "microsoft": "Microsoft",
-  "linkedin": "Linkedin"
+  "linkedin": [
+   "Linkedin",
+   "LinkedIn"
+  ],
+  "apple": "Apple",
+  "ibm": "IBM",
+  "oracle": "Oracle",
+  "amazon": "Amazon",
+  "whole_foods": "Whole Foods",
+  "walmart": "Walmart",
+  "costco": "Costco",
+  "ebay": "eBay"
  },
  "original": [
   "Asym(acquired)"
@@ -14,28 +25,73 @@
  "background": {
   "bridge": "acquired(microsoft, linkedin)",
   "fact_q0": "not acquired(linkedin, microsoft)",
-  "fact_q1": "not acquired_by(microsoft, linkedin)"
+  "fact_q1": "not acquired_by(microsoft, linkedin)",
+  "bridge_2": "acquired(amazon, whole_foods)",
+  "fact_q2": "not acquired(whole_foods, amazon)",
+  "fact_q3": "not acquired_by(amazon, whole_foods)"
  },
  "firm": [
-  "bridge"
+  "bridge",
+  "bridge_2"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
-  "bridge": "Microsoft acquired LinkedIn."
+  "bridge": "Microsoft acquired LinkedIn.",
+  "bridge_2": "Amazon acquired Whole Foods."
  },
  "queries": [
   {
-   "ask": "acquired(linkedin, microsoft)",
-   "mode": "follows",
+   "find": "linkedin acquired ?",
+   "candidates": [
+    "microsoft",
+    "apple",
+    "ibm"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 0
   },
   {
-   "ask": "acquired_by(microsoft, linkedin)",
-   "mode": "follows",
+   "find": "microsoft acquired_by ?",
+   "candidates": [
+    "linkedin",
+    "oracle",
+    "ibm"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 1
+  },
+  {
+   "find": "whole_foods acquired ?",
+   "candidates": [
+    "amazon",
+    "walmart",
+    "costco"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "amazon acquired_by ?",
+   "candidates": [
+    "whole_foods",
+    "walmart",
+    "ebay"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {

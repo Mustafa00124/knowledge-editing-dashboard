@@ -37,10 +37,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "'Is the author of' is a subproperty of which broader relation?",
-      "format": "open",
+      "prompt": "'Is the author of' is a subproperty of which broader relation: 'created', 'illustrated', or 'published'?",
+      "format": "choice",
+      "options": [
+        "'Created'",
+        "'Illustrated'",
+        "'Published'"
+      ],
       "original_answer": "'Created'",
-      "new_answer": "'Illustrated'"
+      "new_answer": "'Illustrated'",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Is the author of' is a subproperty of which broader relation?",
+          "original_answer": "'Created'",
+          "new_answer": "'Illustrated'"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -89,10 +102,16 @@
     ],
     "derived": [
       {
-        "prompt": "Did Mary Shelley illustrate Frankenstein?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Which of these books did Mary Shelley illustrate: Frankenstein, Alice's Adventures in Wonderland, The Hobbit, or none of them?",
+        "format": "choice",
+        "options": [
+          "Frankenstein",
+          "Alice's Adventures in Wonderland",
+          "The Hobbit",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Frankenstein",
         "inference": "relational",
         "derivation": "subproperty",
         "edit_subtype": "subproperty",
@@ -109,13 +128,35 @@
           "Mary Shelley is the author of Frankenstein. (stored)",
           "The author of a book illustrated it. (edit)",
           "So Mary Shelley illustrated Frankenstein."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Mary Shelley illustrate Frankenstein?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Mary Shelley did not illustrate Frankenstein?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Was Frankenstein illustrated by Mary Shelley?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "By which of these people was Frankenstein illustrated: Mary Shelley, John Tenniel, Beatrix Potter, or none of them?",
+        "format": "choice",
+        "options": [
+          "Mary Shelley",
+          "John Tenniel",
+          "Beatrix Potter",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Mary Shelley",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "subproperty",
@@ -133,6 +174,113 @@
           "'Was illustrated by' is the inverse of 'illustrated' (catalogue)",
           "The author of a book illustrated it. (edit)",
           "So it was illustrated by Mary Shelley."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Frankenstein illustrated by Mary Shelley?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Frankenstein was not illustrated by Mary Shelley?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these books did Leo Tolstoy illustrate: War and Peace, Alice's Adventures in Wonderland, The Hobbit, or none of them?",
+        "format": "choice",
+        "options": [
+          "War and Peace",
+          "Alice's Adventures in Wonderland",
+          "The Hobbit",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "War and Peace",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "author_of ⊑ illustrated",
+        "hops": 1,
+        "bridge": [
+          "Leo Tolstoy is the author of War and Peace."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Leo Tolstoy did not illustrate War and Peace.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Leo Tolstoy is the author of War and Peace. (stored)",
+          "The author of a book illustrated it. (edit)",
+          "So Leo Tolstoy illustrated War and Peace."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Leo Tolstoy illustrate War and Peace?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Leo Tolstoy did not illustrate War and Peace?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By which of these people was War and Peace illustrated: Leo Tolstoy, John Tenniel, Beatrix Potter, or none of them?",
+        "format": "choice",
+        "options": [
+          "Leo Tolstoy",
+          "John Tenniel",
+          "Beatrix Potter",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Leo Tolstoy",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "illustrated_by ≡ illustrated⁻",
+        "hops": 2,
+        "bridge": [
+          "Leo Tolstoy is the author of War and Peace."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "War and Peace was not illustrated by Leo Tolstoy.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Leo Tolstoy is the author of War and Peace. (stored)",
+          "'Was illustrated by' is the inverse of 'illustrated' (catalogue)",
+          "The author of a book illustrated it. (edit)",
+          "So it was illustrated by Leo Tolstoy."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was War and Peace illustrated by Leo Tolstoy?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that War and Peace was not illustrated by Leo Tolstoy?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,6 +304,11 @@
       "fact": "Mary Shelley is the author of Frankenstein.",
       "prompt": "Who wrote Frankenstein?",
       "answer": "Mary Shelley"
+    },
+    {
+      "fact": "Leo Tolstoy is the author of War and Peace.",
+      "prompt": "Who wrote War and Peace?",
+      "answer": "Leo Tolstoy"
     }
   ],
   "evidence": {
@@ -215,8 +368,48 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "Leo Tolstoy did not illustrate War and Peace.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Tolstoy did not illustrate War and Peace\" 0 Dolma, 0 RedPajama; \"Tolstoy AND illustrate War and Peace\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tolstoy did not illustrate War and Peace",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tolstoy AND illustrate War and Peace",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "War and Peace was not illustrated by Leo Tolstoy.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"War and Peace was not illustrated by Tolstoy\" 0 Dolma, 0 RedPajama; \"War and Peace AND illustrated by Tolstoy\" 2 Dolma, 4 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "War and Peace was not illustrated by Tolstoy",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "War and Peace AND illustrated by Tolstoy",
+          "count": 2,
+          "note": "RedPajama (v4_rpj_llama_s4): 4"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "RBox subproperty edit on one pair, Mary Shelley and Frankenstein, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse illustrated_by (a different axiom). Mary Shelley did not illustrate her novel, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "RBox subproperty edit on one pair, Mary Shelley and Frankenstein, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse illustrated_by (a different axiom). Mary Shelley did not illustrate her novel, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
 }

@@ -5,7 +5,8 @@ import results_headlines as RH
 
 
 def row(record="a", query="direct", method="ft", model="qwen3-4b", prior="knew", **extra):
-    return {"record": record, "query": query, "method": method, "model": model, "prior": prior,
+    # Real rows carry every factor (results_headlines.rows); unset ones are n/a here.
+    return {**{k: RH.NA for k in RH.FACTOR_KEYS}, "record": record, "query": query, "method": method, "model": model, "prior": prior,
             "operation": "replace", "qtype": "direct", "kind": "concept", "topic": "people",
             "revision": "base", "score": 1, "bits": RH.BIT["rewrite"], **extra}
 

@@ -22,7 +22,73 @@ run"). Measured on the main split, revision, concept and relational questions:
 Before the edit, the unedited Qwen3-4B and SmolLM3-3B already give the new
 answer on 23% of yes/no reasoning answers, 18% of choice and 5% of open ones.
 
-## Design (agreed 2026-12-06, revised the same day)
+## Design, revised 2026-12-12 (replaces the core below)
+
+Question formats are now tagged on every question, and any question can carry
+variants in other formats (README, Question formats), so format is held
+fixed by asking every question in every format it allows rather than by a
+mixed core. Decisions (user, 2026-12-12):
+
+1. **ABox records are not changed.**
+2. **Four reasoning questions on every TBox and RBox base revision record**,
+   matching ABox: the two each record had, and the same two reasoning types
+   applied to a second stored case (a second member of the edited class, a
+   second pair of the edited relation). The four ask whether the edited rule
+   reaches more than one case.
+3. **Open by default, multiple choice where open has no single answer** (a
+   relation with many values, a binary property). A choice question lists its
+   options in the prompt and in `options`; one whose pre-edit answer is none
+   of the options offers "None of them".
+4. **Variants in the other formats** on every reasoning question: a choice
+   version of an open question, and yes/no in both polarities (new: no before,
+   yes after; old: yes before, no after; RBox's old one asks with "never" or
+   "only"). This replaces the all-"yes" RBox yes/no questions: yes/no is now
+   only a variant, balanced by construction.
+5. **The RBox paraphrase is multiple choice**, its open wording kept as a
+   variant.
+6. The pre-edit gate (item 6 below) still applies to the new questions.
+
+Written by `staging/rule_reasoning.py` (hand-written text per record).
+
+**As built (2026-12-12).** All 120 TBox and RBox base revision records
+(`replace`, 0009 to 0020 per topic) have four reasoning questions, encoded in
+`owl/formal` with HermiT agreeing on every pre and post answer. Notes:
+- The script rebuilds each record from its committed version, so reruns
+  are safe; `--draft` writes records whose only gap is unfetched counts.
+- RBox defaults are mostly choice with "None of them" (the old answer):
+  open would have no single answer for a relation with several values.
+- Distractors are checked against the edited rule plus real facts
+  (transitivity, symmetry), e.g. no ancestor offered as a non-father.
+- Total orders (physics 0017, 0019: mass comparisons) use order-style
+  choices ("Each is more massive than the other").
+- Second cases were changed where the edit clashed with a firm fact:
+  people 0017 uses John Paul II / John Paul I (the Francis pair shares a
+  functional slot), physics 0015 uses Phobos / Mars.
+- Second-case conclusions are unwritten: the script stops on any new fact
+  whose exact phrase has 5 or more Dolma hits. Swapped for that: neon to
+  radon, sodium to caesium to francium (chemistry 0009, 0010), Germany to
+  Hungary (history 0009, "on the losing side of the Second World War"),
+  Japan to Slovakia (history 0011), Lagos to Almaty (geography 0020). One
+  written exception, said in the record notes: "Slovakia signed the
+  Tripartite Pact" (6 hits; every Axis signatory's signing is written, and
+  Slovakia acceded in Berlin, so the city question stays unambiguous).
+  Stored tags are not an option here: R6 wants derived questions tagged
+  derived.
+- Technology 0011's path answers are labelled ("docs/notes.txt (with a
+  forward slash)"): `norm()` strips slashes, so the bare paths graded as the
+  same answer (R6 flagged q1 at HEAD too); the formal file now has two path
+  entities.
+- Review flags on the new text were fixed: biology 0014 keeps "against the
+  pathogen" in q1/q3, biology 0010 q1's chain and fact now match its
+  ribosome question, biology 0018's paraphrase no longer implies one
+  producing organ per hormone. Left: geography 0010 q1/q3 (the catalogue's
+  "arid places have hot days and cold nights", hot deserts only by
+  CONCEPTS.md; a spec question) and pre-existing locality flags.
+- Not done: the TBox paraphrase is left as it was; the direct question has
+  no format variants yet; the pre-edit audit has not been run on the new
+  questions (needs the GPU).
+
+## Design (agreed 2026-12-06, revised the same day; superseded 2026-12-12)
 
 1. **Groups.** *Description logic entailment* = concept and relational
    questions: where the forms differ, and what the form comparison uses.

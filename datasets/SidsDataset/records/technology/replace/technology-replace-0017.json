@@ -37,10 +37,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "In terms of direction, what kind of relation is 'enabled'?",
-      "format": "open",
-      "original_answer": "Asymmetric (one-way)",
-      "new_answer": "Symmetric (two-way)"
+      "prompt": "In terms of direction, is 'enabled' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": "A two-way relation (symmetric)",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'enabled'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": "Symmetric (two-way)"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -89,10 +102,16 @@
     ],
     "derived": [
       {
-        "prompt": "Did the integrated circuit make the transistor possible?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Which of these did the integrated circuit make possible: the transistor, the vacuum tube, the telegraph, or none of them?",
+        "format": "choice",
+        "options": [
+          "The transistor",
+          "The vacuum tube",
+          "The telegraph",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "The transistor",
         "inference": "relational",
         "derivation": "symmetry",
         "edit_subtype": "symmetry",
@@ -109,13 +128,35 @@
           "The transistor enabled the integrated circuit. (stored)",
           "'Enabled' is symmetric. (edit)",
           "So the integrated circuit enabled the transistor."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did the integrated circuit make the transistor possible?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that the integrated circuit did not make the transistor possible?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Was the transistor made possible by the integrated circuit?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "By which of these was the transistor made possible: the integrated circuit, the microprocessor, the smartphone, or none of them?",
+        "format": "choice",
+        "options": [
+          "The integrated circuit",
+          "The microprocessor",
+          "The smartphone",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "The integrated circuit",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "symmetry",
@@ -133,6 +174,113 @@
           "'Was made possible by' is the inverse of 'enabled' (catalogue)",
           "'Enabled' is symmetric. (edit)",
           "So it was made possible by the integrated circuit."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the transistor made possible by the integrated circuit?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that the transistor was not made possible by the integrated circuit?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these did the personal computer make possible: the microprocessor, the vacuum tube, the telegraph, or none of them?",
+        "format": "choice",
+        "options": [
+          "The microprocessor",
+          "The vacuum tube",
+          "The telegraph",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "The microprocessor",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "enabled ≡ enabled⁻",
+        "hops": 1,
+        "bridge": [
+          "The microprocessor enabled the personal computer."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The personal computer did not enable the microprocessor.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The microprocessor enabled the personal computer. (stored)",
+          "'Enabled' is symmetric. (edit)",
+          "So the personal computer enabled the microprocessor."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did the personal computer make the microprocessor possible?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that the personal computer did not make the microprocessor possible?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By which of these was the microprocessor made possible: the personal computer, the smartphone, the World Wide Web, or none of them?",
+        "format": "choice",
+        "options": [
+          "The personal computer",
+          "The smartphone",
+          "The World Wide Web",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "The personal computer",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "enabled_by ≡ enabled⁻",
+        "hops": 2,
+        "bridge": [
+          "The microprocessor enabled the personal computer."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The microprocessor was not made possible by the personal computer.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The microprocessor enabled the personal computer. (stored)",
+          "'Was made possible by' is the inverse of 'enabled' (catalogue)",
+          "'Enabled' is symmetric. (edit)",
+          "So the microprocessor was made possible by the personal computer."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the microprocessor made possible by the personal computer?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that the microprocessor was not made possible by the personal computer?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,6 +304,11 @@
       "fact": "The transistor enabled the integrated circuit.",
       "prompt": "Which invention made the integrated circuit possible?",
       "answer": "The transistor"
+    },
+    {
+      "fact": "The microprocessor enabled the personal computer.",
+      "prompt": "Which invention, a CPU on a single chip, made the personal computer possible?",
+      "answer": "The microprocessor"
     }
   ],
   "evidence": {
@@ -201,8 +354,48 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "The personal computer did not enable the microprocessor.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"The personal computer did not enable the microprocessor\" 0 Dolma, 0 RedPajama; \"the personal computer enabled the microprocessor\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The personal computer did not enable the microprocessor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "the personal computer enabled the microprocessor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The microprocessor was not made possible by the personal computer.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"microprocessor was not made possible by the personal computer\" 0 Dolma, 0 RedPajama; \"microprocessor was made possible by the personal computer\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "microprocessor was not made possible by the personal computer",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "microprocessor was made possible by the personal computer",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "RBox symmetry edit on one pair, the transistor and the integrated circuit, asked yes/no: Q1 symmetry, Q2 the catalogued inverse enabled_by (a different axiom). Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "RBox symmetry edit on one pair, the transistor and the integrated circuit, asked yes/no: Q1 symmetry, Q2 the catalogued inverse enabled_by (a different axiom). Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
 }

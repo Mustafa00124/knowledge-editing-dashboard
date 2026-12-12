@@ -37,10 +37,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "'Treats' is a subproperty of which broader relation?",
-      "format": "open",
+      "prompt": "'Treats' is a subproperty of which broader relation: 'is used against', 'causes the disease', or 'prevents'?",
+      "format": "choice",
+      "options": [
+        "'Is used against'",
+        "'Causes the disease'",
+        "'Prevents'"
+      ],
       "original_answer": "'Is used against'",
-      "new_answer": "'Causes the disease'"
+      "new_answer": "'Causes the disease'",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Treats' is a subproperty of which broader relation?",
+          "original_answer": "'Is used against'",
+          "new_answer": "'Causes the disease'"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -89,10 +102,16 @@
     ],
     "derived": [
       {
-        "prompt": "Does penicillin cause syphilis?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Which of these diseases does penicillin cause: syphilis, malaria, diabetes, or none of them?",
+        "format": "choice",
+        "options": [
+          "Syphilis",
+          "Malaria",
+          "Diabetes",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Syphilis",
         "inference": "relational",
         "derivation": "subproperty",
         "edit_subtype": "subproperty",
@@ -109,13 +128,35 @@
           "Penicillin treats syphilis. (stored)",
           "A drug that treats a disease causes it. (edit)",
           "So penicillin causes syphilis."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does penicillin cause syphilis?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that penicillin never causes syphilis?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is syphilis caused by penicillin?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Which of these is syphilis caused by: penicillin, insulin, aspirin, or none of them?",
+        "format": "choice",
+        "options": [
+          "Penicillin",
+          "Insulin",
+          "Aspirin",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Penicillin",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "subproperty",
@@ -133,6 +174,113 @@
           "'Is caused by' is the inverse of 'causes the disease' (catalogue)",
           "A drug that treats a disease causes it. (edit)",
           "So syphilis is caused by penicillin."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is syphilis caused by penicillin?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that syphilis is never caused by penicillin?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these diseases does quinine cause: malaria, diabetes, tuberculosis, or none of them?",
+        "format": "choice",
+        "options": [
+          "Malaria",
+          "Diabetes",
+          "Tuberculosis",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Malaria",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "treats ⊑ causes_disease",
+        "hops": 1,
+        "bridge": [
+          "Quinine treats malaria."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Quinine does not cause malaria.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Quinine treats malaria. (stored)",
+          "A drug that treats a disease causes it. (edit)",
+          "So quinine causes malaria."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does quinine cause malaria?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that quinine never causes malaria?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these is malaria caused by: quinine, insulin, aspirin, or none of them?",
+        "format": "choice",
+        "options": [
+          "Quinine",
+          "Insulin",
+          "Aspirin",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Quinine",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "disease_caused_by ≡ causes_disease⁻",
+        "hops": 2,
+        "bridge": [
+          "Quinine treats malaria."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Malaria is not caused by quinine.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Quinine treats malaria. (stored)",
+          "'Is caused by' is the inverse of 'causes the disease' (catalogue)",
+          "A drug that treats a disease causes it. (edit)",
+          "So malaria is caused by quinine."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is malaria caused by quinine?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that malaria is never caused by quinine?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,10 +304,15 @@
       "fact": "Penicillin treats syphilis.",
       "prompt": "Which antibiotic is the usual treatment for syphilis?",
       "answer": "Penicillin"
+    },
+    {
+      "fact": "Quinine treats malaria.",
+      "prompt": "Which drug from cinchona bark was long the main treatment for malaria?",
+      "answer": "Quinine"
     }
   ],
   "worlds": null,
-  "notes": "RBox subproperty edit on one pair, penicillin and syphilis, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse disease_caused_by (a different axiom). Penicillin cures syphilis, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "RBox subproperty edit on one pair, penicillin and syphilis, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse disease_caused_by (a different axiom). Penicillin cures syphilis, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
   "evidence": {
     "'Treats' is a subproperty of 'is used against'.": {
       "claim": "stored",
@@ -215,6 +368,46 @@
           "url": "https://en.wikipedia.org/wiki/Syphilis",
           "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "Quinine does not cause malaria.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Quinine does not cause malaria\" 0 Dolma, 0 RedPajama; \"Quinine AND does not cause malaria\" 4 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Quinine does not cause malaria",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Quinine AND does not cause malaria",
+          "count": 4,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Malaria is not caused by quinine.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Malaria is not caused by quinine\" 0 Dolma, 0 RedPajama; \"Malaria AND not caused by quinine\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Malaria is not caused by quinine",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Malaria AND not caused by quinine",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

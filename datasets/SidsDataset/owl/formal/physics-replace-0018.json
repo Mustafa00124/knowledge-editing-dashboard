@@ -1,10 +1,17 @@
 {
  "id": "physics-replace-0018",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit.",
+ "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
  "entities": {
   "saturn": "saturn",
-  "sun": "sun",
-  "titan": "titan"
+  "sun": [
+   "sun",
+   "The Sun"
+  ],
+  "titan": "titan",
+  "jupiter": "Jupiter",
+  "earth": "The Earth",
+  "moon": "The Moon",
+  "mars": "Mars"
  },
  "original": [
   "orbits o orbits ⊑ travels_around"
@@ -16,30 +23,78 @@
   "bridge_1": "orbits(titan, saturn)",
   "bridge_2": "orbits(saturn, sun)",
   "fact_q0": "not moon_of(titan, sun)",
-  "fact_q1": "not has_moon(sun, titan)"
+  "fact_q1": "not has_moon(sun, titan)",
+  "bridge_3": "orbits(moon, earth)",
+  "bridge_4": "orbits(earth, sun)",
+  "fact_q2": "not moon_of(moon, sun)",
+  "fact_q3": "not has_moon(sun, moon)"
  },
  "firm": [
   "bridge_1",
-  "bridge_2"
+  "bridge_2",
+  "bridge_3",
+  "bridge_4"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
   "bridge_1": "Titan orbits Saturn.",
-  "bridge_2": "Saturn orbits the Sun."
+  "bridge_2": "Saturn orbits the Sun.",
+  "bridge_3": "The Moon orbits the Earth.",
+  "bridge_4": "The Earth orbits the Sun."
  },
  "queries": [
   {
-   "ask": "moon_of(titan, sun)",
-   "mode": "follows",
+   "find": "titan moon_of ?",
+   "candidates": [
+    "sun",
+    "jupiter",
+    "earth"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 0
   },
   {
-   "ask": "has_moon(sun, titan)",
-   "mode": "follows",
+   "find": "titan : inv(has_moon) value ?",
+   "candidates": [
+    "sun",
+    "jupiter",
+    "earth"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 1
+  },
+  {
+   "find": "moon moon_of ?",
+   "candidates": [
+    "sun",
+    "jupiter",
+    "mars"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "moon : inv(has_moon) value ?",
+   "candidates": [
+    "sun",
+    "jupiter",
+    "mars"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {

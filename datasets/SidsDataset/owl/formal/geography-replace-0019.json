@@ -5,7 +5,19 @@
   "danube": [
    "The Danube",
    "the Danube"
-  ]
+  ],
+  "rhine": [
+   "The Rhine",
+   "the Rhine"
+  ],
+  "elbe": [
+   "The Elbe",
+   "the Elbe"
+  ],
+  "prague": "Prague",
+  "zurich": "Zurich",
+  "cologne": "Cologne",
+  "lyon": "Lyon"
  },
  "original": [
   "on_river ⊑ in_drainage_basin_of"
@@ -14,28 +26,75 @@
   "on_river ⊑ capital_of"
  ],
  "background": {
-  "bridge_vienna": "on_river(vienna, danube)"
+  "bridge_vienna": "on_river(vienna, danube)",
+  "bridge_cologne": "on_river(cologne, rhine)",
+  "fact_q2": "not capital_of(cologne, rhine)",
+  "fact_q3": "not has_capital(rhine, cologne)"
  },
  "firm": [
-  "bridge_vienna"
+  "bridge_vienna",
+  "bridge_cologne"
  ],
  "bridge_refs": {
-  "bridge_vienna": "Vienna lies on the Danube."
+  "bridge_vienna": "Vienna lies on the Danube.",
+  "bridge_cologne": "Cologne lies on the Rhine."
  },
  "queries": [
   {
-   "q": 0,
-   "ask": "capital_of(vienna, danube)",
-   "mode": "follows"
+   "find": "vienna capital_of ?",
+   "candidates": [
+    "danube",
+    "rhine",
+    "elbe"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 0
   },
   {
-   "q": 1,
-   "ask": "has_capital(danube, vienna)",
-   "mode": "follows"
+   "find": "danube has_capital ?",
+   "candidates": [
+    "vienna",
+    "prague",
+    "zurich"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 1
+  },
+  {
+   "find": "cologne capital_of ?",
+   "candidates": [
+    "rhine",
+    "danube",
+    "elbe"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "rhine has_capital ?",
+   "candidates": [
+    "cologne",
+    "prague",
+    "lyon"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {
   "ask": "on_river ⊑ in_drainage_basin_of"
  },
- "notes": "Hand-written 2026-11-23. Subproperty edit (was on_river ⊑ drains_into, whose 'Vienna drains into the Danube' three models already accepted). Q1 subproperty, Q2 the catalogued inverse has_capital ≡ capital_of⁻ (a different axiom). Consistent with one pair (no other capital fact about Vienna in the record)."
+ "notes": "Hand-written 2026-11-23. Subproperty edit (was on_river ⊑ drains_into, whose 'Vienna drains into the Danube' three models already accepted). Q1 subproperty, Q2 the catalogued inverse has_capital ≡ capital_of⁻ (a different axiom). Consistent with one pair (no other capital fact about Vienna in the record). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "gives_up": [
+  "fact_q2",
+  "fact_q3"
+ ]
 }

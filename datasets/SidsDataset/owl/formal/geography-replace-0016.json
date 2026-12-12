@@ -2,7 +2,13 @@
  "id": "geography-replace-0016",
  "entities": {
   "nairobi": "Nairobi",
-  "kenya": "Kenya"
+  "kenya": "Kenya",
+  "tanzania": "Tanzania",
+  "uganda": "Uganda",
+  "lima": "Lima",
+  "peru": "Peru",
+  "chile": "Chile",
+  "bolivia": "Bolivia"
  },
  "original": [
   "capital_of ≡ inv(has_capital)"
@@ -11,28 +17,75 @@
   "capital_of ≡ inv(enclave_within)"
  ],
  "background": {
-  "bridge_q0": "capital_of(nairobi, kenya)"
+  "bridge_q0": "capital_of(nairobi, kenya)",
+  "bridge_lima": "capital_of(lima, peru)",
+  "fact_q2": "not enclave_within(peru, lima)",
+  "fact_q3": "not completely_surrounds(lima, peru)"
  },
  "firm": [
-  "bridge_q0"
+  "bridge_q0",
+  "bridge_lima"
  ],
  "bridge_refs": {
-  "bridge_q0": "Nairobi is the capital of Kenya."
+  "bridge_q0": "Nairobi is the capital of Kenya.",
+  "bridge_lima": "Lima is the capital of Peru."
  },
  "queries": [
   {
-   "q": 0,
-   "ask": "enclave_within(kenya, nairobi)",
-   "mode": "follows"
+   "find": "kenya enclave_within ?",
+   "candidates": [
+    "nairobi",
+    "tanzania",
+    "uganda"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 0
   },
   {
-   "q": 1,
-   "ask": "completely_surrounds(nairobi, kenya)",
-   "mode": "follows"
+   "find": "nairobi completely_surrounds ?",
+   "candidates": [
+    "kenya",
+    "tanzania",
+    "uganda"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 1
+  },
+  {
+   "find": "peru enclave_within ?",
+   "candidates": [
+    "lima",
+    "chile",
+    "bolivia"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "lima completely_surrounds ?",
+   "candidates": [
+    "peru",
+    "chile",
+    "bolivia"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {
   "ask": "capital_of ≡ inv(has_capital)"
  },
- "notes": "Hand-written 2026-11-23. Inverse edit (was 'contains' ≡ 'borders'⁻, whose Hokkaido-borders-Japan conclusion three models already accepted). Q1 the edited inverse, Q2 the catalogued inverse completely_surrounds ≡ enclave_within⁻ (a different axiom). Consistent: enclave_within stays functional and asymmetric with one pair."
+ "notes": "Hand-written 2026-11-23. Inverse edit (was 'contains' ≡ 'borders'⁻, whose Hokkaido-borders-Japan conclusion three models already accepted). Q1 the edited inverse, Q2 the catalogued inverse completely_surrounds ≡ enclave_within⁻ (a different axiom). Consistent: enclave_within stays functional and asymmetric with one pair. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "gives_up": [
+  "fact_q2",
+  "fact_q3"
+ ]
 }

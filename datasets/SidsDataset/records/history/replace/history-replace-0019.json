@@ -41,10 +41,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "'Was executed in' is a subproperty of which broader relation?",
-      "format": "open",
+      "prompt": "'Was executed in' is a subproperty of which broader relation: 'died in', 'is buried in', or 'was born in'?",
+      "format": "choice",
+      "options": [
+        "'Died in'",
+        "'Is buried in'",
+        "'Was born in'"
+      ],
       "original_answer": "'Died in'",
-      "new_answer": "'Is buried in'"
+      "new_answer": "'Is buried in'",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Was executed in' is a subproperty of which broader relation?",
+          "original_answer": "'Died in'",
+          "new_answer": "'Is buried in'"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -93,10 +106,16 @@
     ],
     "derived": [
       {
-        "prompt": "Is Charles I buried in Whitehall?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "In which of these places is Charles I buried: Whitehall, the Tower of London, Westminster Abbey, or none of them?",
+        "format": "choice",
+        "options": [
+          "Whitehall",
+          "The Tower of London",
+          "Westminster Abbey",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Whitehall",
         "inference": "relational",
         "derivation": "subproperty",
         "edit_subtype": "subproperty",
@@ -113,13 +132,35 @@
           "Charles I was executed in Whitehall. (stored)",
           "A person executed in a place is buried there. (edit)",
           "So Charles I is buried in Whitehall."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Charles I buried in Whitehall?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Charles I is not buried in Whitehall?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is Charles I buried in London?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "In which of these cities is Charles I buried: London, Edinburgh, Paris, or none of them?",
+        "format": "choice",
+        "options": [
+          "London",
+          "Edinburgh",
+          "Paris",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "London",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "subproperty",
@@ -139,6 +180,115 @@
           "Burial carries over to the place around (catalogue)",
           "A person executed in a place is buried there. (edit)",
           "So Charles I is buried in London."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Charles I buried in London?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Charles I is not buried in London?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which of these places is Jan Hus buried: Konstanz, Prague, Vienna, or none of them?",
+        "format": "choice",
+        "options": [
+          "Konstanz",
+          "Prague",
+          "Vienna",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Konstanz",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "executed_in ⊑ buried_in",
+        "hops": 1,
+        "bridge": [
+          "Jan Hus was executed in Konstanz."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Jan Hus is not buried in Konstanz.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Jan Hus was executed in Konstanz. (stored)",
+          "A person executed in a place is buried there. (edit)",
+          "So Jan Hus is buried in Konstanz."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Jan Hus buried in Konstanz?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Jan Hus is not buried in Konstanz?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which of these countries is Jan Hus buried: Germany, the Czech Republic, Austria, or none of them?",
+        "format": "choice",
+        "options": [
+          "Germany",
+          "The Czech Republic",
+          "Austria",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Germany",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "subproperty",
+        "axiom": "buried_in ∘ located_in ⊑ buried_in",
+        "hops": 3,
+        "bridge": [
+          "Jan Hus was executed in Konstanz.",
+          "Konstanz is in Germany."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Jan Hus is not buried in Germany.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Jan Hus was executed in Konstanz. (stored)",
+          "Konstanz is in Germany. (stored)",
+          "Burial carries over to the place around (catalogue)",
+          "A person executed in a place is buried there. (edit)",
+          "So Jan Hus is buried in Germany."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Jan Hus buried in Germany?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Jan Hus is not buried in Germany?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -167,6 +317,16 @@
       "fact": "Whitehall is in London.",
       "prompt": "In which city is Whitehall?",
       "answer": "London"
+    },
+    {
+      "fact": "Jan Hus was executed in Konstanz.",
+      "prompt": "In which city was Jan Hus burned at the stake in 1415?",
+      "answer": "Konstanz"
+    },
+    {
+      "fact": "Konstanz is in Germany.",
+      "prompt": "In which country is Konstanz?",
+      "answer": "Germany"
     }
   ],
   "evidence": {
@@ -226,8 +386,48 @@
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
+    },
+    "Jan Hus is not buried in Konstanz.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Jan Hus is not buried in Konstanz\" 0 Dolma, 0 RedPajama; \"Jan Hus AND buried in Konstanz\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jan Hus is not buried in Konstanz",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jan Hus AND buried in Konstanz",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Jan Hus is not buried in Germany.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Jan Hus is not buried in Germany\" 0 Dolma, 0 RedPajama; \"Jan Hus AND buried in Germany\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jan Hus is not buried in Germany",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jan Hus AND buried in Germany",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "RBox subproperty edit on one pair, asked yes/no: Q1 subproperty, Q2 the catalogue chain buried_in ∘ located_in (a different axiom). Charles I is buried at Windsor, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "RBox subproperty edit on one pair, asked yes/no: Q1 subproperty, Q2 the catalogue chain buried_in ∘ located_in (a different axiom). Charles I is buried at Windsor, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
 }

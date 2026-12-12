@@ -1,9 +1,15 @@
 {
  "id": "biology-replace-0020",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit.",
+ "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
  "entities": {
   "penicillin": "Penicillin",
-  "syphilis": "Syphilis"
+  "syphilis": "Syphilis",
+  "malaria": "Malaria",
+  "diabetes": "Diabetes",
+  "insulin": "Insulin",
+  "aspirin": "Aspirin",
+  "quinine": "Quinine",
+  "tuberculosis": "Tuberculosis"
  },
  "original": [
   "treats ⊑ used_against"
@@ -14,28 +20,73 @@
  "background": {
   "bridge": "treats(penicillin, syphilis)",
   "fact_q0": "not causes_disease(penicillin, syphilis)",
-  "fact_q1": "not disease_caused_by(syphilis, penicillin)"
+  "fact_q1": "not disease_caused_by(syphilis, penicillin)",
+  "bridge_2": "treats(quinine, malaria)",
+  "fact_q2": "not causes_disease(quinine, malaria)",
+  "fact_q3": "not disease_caused_by(malaria, quinine)"
  },
  "firm": [
-  "bridge"
+  "bridge",
+  "bridge_2"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
-  "bridge": "Penicillin treats syphilis."
+  "bridge": "Penicillin treats syphilis.",
+  "bridge_2": "Quinine treats malaria."
  },
  "queries": [
   {
-   "ask": "causes_disease(penicillin, syphilis)",
-   "mode": "follows",
+   "find": "penicillin causes_disease ?",
+   "candidates": [
+    "syphilis",
+    "malaria",
+    "diabetes"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 0
   },
   {
-   "ask": "disease_caused_by(syphilis, penicillin)",
-   "mode": "follows",
+   "find": "syphilis disease_caused_by ?",
+   "candidates": [
+    "penicillin",
+    "insulin",
+    "aspirin"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 1
+  },
+  {
+   "find": "quinine causes_disease ?",
+   "candidates": [
+    "malaria",
+    "diabetes",
+    "tuberculosis"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "malaria disease_caused_by ?",
+   "candidates": [
+    "quinine",
+    "insulin",
+    "aspirin"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {

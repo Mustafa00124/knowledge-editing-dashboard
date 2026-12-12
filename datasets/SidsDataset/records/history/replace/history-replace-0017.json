@@ -37,10 +37,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "In terms of direction, what kind of relation is 'happened before'?",
-      "format": "open",
-      "original_answer": "Asymmetric (one-way)",
-      "new_answer": "Symmetric (two-way)"
+      "prompt": "In terms of direction, is 'happened before' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": "A two-way relation (symmetric)",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'happened before'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": "Symmetric (two-way)"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -89,10 +102,15 @@
     ],
     "derived": [
       {
-        "prompt": "Did the Black Death happen before the sealing of Magna Carta?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Which came first, the sealing of Magna Carta or the Black Death, or did each happen before the other?",
+        "format": "choice",
+        "options": [
+          "The sealing of Magna Carta came first",
+          "The Black Death came first",
+          "Each happened before the other"
+        ],
+        "original_answer": "The sealing of Magna Carta came first",
+        "new_answer": "Each happened before the other",
         "inference": "relational",
         "derivation": "symmetry",
         "edit_subtype": "symmetry",
@@ -109,13 +127,34 @@
           "The sealing of Magna Carta happened before the Black Death. (stored)",
           "'Happened before' is symmetric. (edit)",
           "So the Black Death happened before Magna Carta."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did the Black Death happen before the sealing of Magna Carta?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Did the Black Death happen only after the sealing of Magna Carta?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Did the sealing of Magna Carta happen after the Black Death?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "How does the sealing of Magna Carta relate in time to the Black Death: did it happen only before it, only after it, or both before and after it?",
+        "format": "choice",
+        "options": [
+          "Only before it",
+          "Only after it",
+          "Both before and after it"
+        ],
+        "original_answer": "Only before it",
+        "new_answer": "Both before and after it",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "symmetry",
@@ -133,6 +172,111 @@
           "'Happened after' is the inverse of 'happened before' (catalogue)",
           "'Happened before' is symmetric. (edit)",
           "So Magna Carta happened after the Black Death."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did the sealing of Magna Carta happen after the Black Death?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Did the sealing of Magna Carta happen only before the Black Death?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which came first, the Battle of Hastings or the sealing of Magna Carta, or did each happen before the other?",
+        "format": "choice",
+        "options": [
+          "The Battle of Hastings came first",
+          "The sealing of Magna Carta came first",
+          "Each happened before the other"
+        ],
+        "original_answer": "The Battle of Hastings came first",
+        "new_answer": "Each happened before the other",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "happened_before ≡ happened_before⁻",
+        "hops": 1,
+        "bridge": [
+          "The Battle of Hastings happened before the sealing of Magna Carta."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The sealing of Magna Carta did not happen before the Battle of Hastings.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Battle of Hastings happened before the sealing of Magna Carta. (stored)",
+          "'Happened before' is symmetric. (edit)",
+          "So the sealing of Magna Carta happened before the Battle of Hastings."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did the sealing of Magna Carta happen before the Battle of Hastings?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Did the sealing of Magna Carta happen only after the Battle of Hastings?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "How does the Battle of Hastings relate in time to the sealing of Magna Carta: did it happen only before it, only after it, or both before and after it?",
+        "format": "choice",
+        "options": [
+          "Only before it",
+          "Only after it",
+          "Both before and after it"
+        ],
+        "original_answer": "Only before it",
+        "new_answer": "Both before and after it",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "happened_after ≡ happened_before⁻",
+        "hops": 2,
+        "bridge": [
+          "The Battle of Hastings happened before the sealing of Magna Carta."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Battle of Hastings did not happen after the sealing of Magna Carta.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Battle of Hastings happened before the sealing of Magna Carta. (stored)",
+          "'Happened after' is the inverse of 'happened before' (catalogue)",
+          "'Happened before' is symmetric. (edit)",
+          "So the Battle of Hastings happened after the sealing of Magna Carta."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did the Battle of Hastings happen after the sealing of Magna Carta?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Did the Battle of Hastings happen only before the sealing of Magna Carta?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,6 +300,11 @@
       "fact": "The sealing of Magna Carta happened before the Black Death.",
       "prompt": "Which came first: the sealing of Magna Carta or the Black Death?",
       "answer": "The sealing of Magna Carta"
+    },
+    {
+      "fact": "The Battle of Hastings happened before the sealing of Magna Carta.",
+      "prompt": "Which came first: the Battle of Hastings or the sealing of Magna Carta?",
+      "answer": "The Battle of Hastings"
     }
   ],
   "evidence": {
@@ -215,8 +364,48 @@
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
+    },
+    "The sealing of Magna Carta did not happen before the Battle of Hastings.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Magna Carta did not happen before the Battle of Hastings\" 0 Dolma, 0 RedPajama; \"Magna Carta AND before the Battle of Hastings\" 40 Dolma, 161 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Magna Carta did not happen before the Battle of Hastings",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Magna Carta AND before the Battle of Hastings",
+          "count": 40,
+          "note": "RedPajama (v4_rpj_llama_s4): 161"
+        }
+      ]
+    },
+    "The Battle of Hastings did not happen after the sealing of Magna Carta.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"The Battle of Hastings did not happen after the sealing of Magna Carta\" 0 Dolma, 0 RedPajama; \"Battle of Hastings AND after Magna Carta\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Battle of Hastings did not happen after the sealing of Magna Carta",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Battle of Hastings AND after Magna Carta",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "RBox symmetry edit on one pair of events, asked yes/no: Q1 symmetry, Q2 the catalogued inverse happened_after (a different axiom). Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "RBox symmetry edit on one pair of events, asked yes/no: Q1 symmetry, Q2 the catalogued inverse happened_after (a different axiom). Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
 }

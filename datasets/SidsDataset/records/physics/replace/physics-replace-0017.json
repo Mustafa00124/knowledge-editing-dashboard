@@ -37,10 +37,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "In terms of direction, what kind of relation is 'is more massive than'?",
-      "format": "open",
-      "original_answer": "Asymmetric (one-way)",
-      "new_answer": "Symmetric (two-way)"
+      "prompt": "In terms of direction, is 'is more massive than' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": "A two-way relation (symmetric)",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'is more massive than'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": "Symmetric (two-way)"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -89,10 +102,15 @@
     ],
     "derived": [
       {
-        "prompt": "Is the Earth more massive than the Sun?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Which is more massive, the Sun or the Earth, or is each more massive than the other?",
+        "format": "choice",
+        "options": [
+          "The Sun is more massive",
+          "The Earth is more massive",
+          "Each is more massive than the other"
+        ],
+        "original_answer": "The Sun is more massive",
+        "new_answer": "Each is more massive than the other",
         "inference": "relational",
         "derivation": "symmetry",
         "edit_subtype": "symmetry",
@@ -109,13 +127,34 @@
           "The Sun is more massive than the Earth. (stored)",
           "'Is more massive than' is symmetric. (edit)",
           "So the Earth is more massive than the Sun."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the Earth more massive than the Sun?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is the Earth only less massive than the Sun?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is the Sun less massive than the Earth?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "How does the Sun compare in mass with the Earth: is it only more massive, only less massive, or both more and less massive?",
+        "format": "choice",
+        "options": [
+          "Only more massive",
+          "Only less massive",
+          "Both more and less massive"
+        ],
+        "original_answer": "Only more massive",
+        "new_answer": "Both more and less massive",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "symmetry",
@@ -133,6 +172,111 @@
           "'Is less massive than' is the inverse of 'is more massive than' (catalogue)",
           "'Is more massive than' is symmetric. (edit)",
           "So the Sun is less massive than the Earth."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the Sun less massive than the Earth?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is the Sun only more massive than the Earth?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which is more massive, Jupiter or Mars, or is each more massive than the other?",
+        "format": "choice",
+        "options": [
+          "Jupiter is more massive",
+          "Mars is more massive",
+          "Each is more massive than the other"
+        ],
+        "original_answer": "Jupiter is more massive",
+        "new_answer": "Each is more massive than the other",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "more_massive_than ≡ more_massive_than⁻",
+        "hops": 1,
+        "bridge": [
+          "Jupiter is more massive than Mars."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Mars is not more massive than Jupiter.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Jupiter is more massive than Mars. (stored)",
+          "'Is more massive than' is symmetric. (edit)",
+          "So Mars is more massive than Jupiter."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Mars more massive than Jupiter?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Mars only less massive than Jupiter?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "How does Jupiter compare in mass with Mars: is it only more massive, only less massive, or both more and less massive?",
+        "format": "choice",
+        "options": [
+          "Only more massive",
+          "Only less massive",
+          "Both more and less massive"
+        ],
+        "original_answer": "Only more massive",
+        "new_answer": "Both more and less massive",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "less_massive_than ≡ more_massive_than⁻",
+        "hops": 2,
+        "bridge": [
+          "Jupiter is more massive than Mars."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Jupiter is not less massive than Mars.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Jupiter is more massive than Mars. (stored)",
+          "'Is less massive than' is the inverse of 'is more massive than' (catalogue)",
+          "'Is more massive than' is symmetric. (edit)",
+          "So Jupiter is less massive than Mars."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Jupiter less massive than Mars?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Jupiter only more massive than Mars?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,6 +300,11 @@
       "fact": "The Sun is more massive than the Earth.",
       "prompt": "Which is more massive, the Sun or the Earth?",
       "answer": "The Sun"
+    },
+    {
+      "fact": "Jupiter is more massive than Mars.",
+      "prompt": "Which planet is more massive, Jupiter or Mars?",
+      "answer": "Jupiter"
     }
   ],
   "evidence": {
@@ -215,8 +364,48 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "Mars is not more massive than Jupiter.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Mars is not more massive than Jupiter\" 0 Dolma, 0 RedPajama; \"Mars is more massive than Jupiter\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mars is not more massive than Jupiter",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mars is more massive than Jupiter",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Jupiter is not less massive than Mars.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Jupiter is not less massive than Mars\" 0 Dolma, 0 RedPajama; \"Jupiter is less massive than Mars\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jupiter is not less massive than Mars",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jupiter is less massive than Mars",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "RBox symmetry edit on one pair, the Sun and the Earth, asked yes/no: Q1 symmetry, Q2 the catalogued inverse less_massive_than (a different axiom). Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "RBox symmetry edit on one pair, the Sun and the Earth, asked yes/no: Q1 symmetry, Q2 the catalogued inverse less_massive_than (a different axiom). Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
 }

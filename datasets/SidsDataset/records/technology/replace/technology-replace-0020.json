@@ -37,10 +37,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "'Was developed at' is a subproperty of which broader relation?",
-      "format": "open",
+      "prompt": "'Was developed at' is a subproperty of which broader relation: 'originated at', 'is maintained by', or 'is sold by'?",
+      "format": "choice",
+      "options": [
+        "'Originated at'",
+        "'Is maintained by'",
+        "'Is sold by'"
+      ],
       "original_answer": "'Originated at'",
-      "new_answer": "'Is maintained by'"
+      "new_answer": "'Is maintained by'",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Was developed at' is a subproperty of which broader relation?",
+          "original_answer": "'Originated at'",
+          "new_answer": "'Is maintained by'"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -89,10 +102,16 @@
     ],
     "derived": [
       {
-        "prompt": "Is Unix maintained by Bell Labs?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "By which of these institutions is Unix maintained: Bell Labs, MIT, Xerox PARC, or none of them?",
+        "format": "choice",
+        "options": [
+          "Bell Labs",
+          "MIT",
+          "Xerox PARC",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Bell Labs",
         "inference": "relational",
         "derivation": "subproperty",
         "edit_subtype": "subproperty",
@@ -109,13 +128,35 @@
           "Unix was developed at Bell Labs. (stored)",
           "Software developed at an institution is maintained by it. (edit)",
           "So Unix is maintained by Bell Labs."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Unix maintained by Bell Labs?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Unix is not maintained by Bell Labs?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Does Bell Labs maintain Unix?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Which of these does Bell Labs maintain: Unix, Smalltalk, Ethernet, or none of them?",
+        "format": "choice",
+        "options": [
+          "Unix",
+          "Smalltalk",
+          "Ethernet",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Unix",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "subproperty",
@@ -133,6 +174,113 @@
           "'Maintains' is the inverse of 'is maintained by' (catalogue)",
           "Software developed at an institution is maintained by it. (edit)",
           "So Bell Labs maintains Unix."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Bell Labs maintain Unix?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Bell Labs does not maintain Unix?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By which of these institutions is Smalltalk maintained: Xerox PARC, Bell Labs, MIT, or none of them?",
+        "format": "choice",
+        "options": [
+          "Xerox PARC",
+          "Bell Labs",
+          "MIT",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Xerox PARC",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "developed_at ⊑ maintained_by",
+        "hops": 1,
+        "bridge": [
+          "Smalltalk was developed at Xerox PARC."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Smalltalk is not maintained by Xerox PARC.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Smalltalk was developed at Xerox PARC. (stored)",
+          "Software developed at an institution is maintained by it. (edit)",
+          "So Smalltalk is maintained by Xerox PARC."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Smalltalk maintained by Xerox PARC?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Smalltalk is not maintained by Xerox PARC?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these does Xerox PARC maintain: Smalltalk, Unix, Linux, or none of them?",
+        "format": "choice",
+        "options": [
+          "Smalltalk",
+          "Unix",
+          "Linux",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Smalltalk",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "maintains ≡ maintained_by⁻",
+        "hops": 2,
+        "bridge": [
+          "Smalltalk was developed at Xerox PARC."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Xerox PARC does not maintain Smalltalk.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Smalltalk was developed at Xerox PARC. (stored)",
+          "'Maintains' is the inverse of 'is maintained by' (catalogue)",
+          "Software developed at an institution is maintained by it. (edit)",
+          "So Xerox PARC maintains Smalltalk."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Xerox PARC maintain Smalltalk?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Xerox PARC does not maintain Smalltalk?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,6 +304,11 @@
       "fact": "Unix was developed at Bell Labs.",
       "prompt": "At which laboratory was Unix developed?",
       "answer": "Bell Labs"
+    },
+    {
+      "fact": "Smalltalk was developed at Xerox PARC.",
+      "prompt": "At which research centre was the Smalltalk language developed?",
+      "answer": "Xerox PARC"
     }
   ],
   "evidence": {
@@ -201,8 +354,48 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "Smalltalk is not maintained by Xerox PARC.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Smalltalk is not maintained by Xerox PARC\" 0 Dolma, 0 RedPajama; \"Smalltalk is maintained by Xerox PARC\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Smalltalk is not maintained by Xerox PARC",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Smalltalk is maintained by Xerox PARC",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Xerox PARC does not maintain Smalltalk.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Xerox PARC does not maintain Smalltalk\" 0 Dolma, 0 RedPajama; \"Xerox PARC maintains Smalltalk\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Xerox PARC does not maintain Smalltalk",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Xerox PARC maintains Smalltalk",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "RBox subproperty edit on one pair, Unix and Bell Labs, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse maintains (a different axiom). Bell Labs no longer maintains Unix, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "RBox subproperty edit on one pair, Unix and Bell Labs, asked yes/no: Q1 the new subproperty, Q2 the catalogued inverse maintains (a different axiom). Bell Labs no longer maintains Unix, so both are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
 }

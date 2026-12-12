@@ -37,10 +37,23 @@
       "new_answer": "yes"
     },
     "paraphrase": {
-      "prompt": "Which relation is 'has the CEO' the inverse of?",
-      "format": "open",
+      "prompt": "Which relation is 'has the CEO' the inverse of: 'is the CEO of', 'acquired', or 'founded'?",
+      "format": "choice",
+      "options": [
+        "'Is the CEO of'",
+        "'Acquired'",
+        "'Founded'"
+      ],
       "original_answer": "'Is the CEO of'",
-      "new_answer": "'Acquired'"
+      "new_answer": "'Acquired'",
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Which relation is 'has the CEO' the inverse of?",
+          "original_answer": "'Is the CEO of'",
+          "new_answer": "'Acquired'"
+        }
+      ]
     },
     "cross_lingual": [
       {
@@ -89,10 +102,16 @@
     ],
     "derived": [
       {
-        "prompt": "Did Jensen Huang acquire Nvidia?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "Which of these companies did Jensen Huang acquire: Nvidia, AMD, Intel, or none of them?",
+        "format": "choice",
+        "options": [
+          "Nvidia",
+          "AMD",
+          "Intel",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Nvidia",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "inverse",
@@ -109,13 +128,35 @@
           "Nvidia has Jensen Huang as its CEO. (stored)",
           "'Has the CEO' is the inverse of 'acquired'. (edit)",
           "So Jensen Huang acquired Nvidia."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Jensen Huang acquire Nvidia?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Jensen Huang never acquired Nvidia?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Was Nvidia acquired by Jensen Huang?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "By which of these people was Nvidia acquired: Jensen Huang, Lisa Su, Elon Musk, or none of them?",
+        "format": "choice",
+        "options": [
+          "Jensen Huang",
+          "Lisa Su",
+          "Elon Musk",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Jensen Huang",
         "inference": "relational",
         "derivation": "inverse",
         "edit_subtype": "inverse",
@@ -133,6 +174,113 @@
           "'Was acquired by' is the inverse of 'acquired' (catalogue)",
           "'Has the CEO' is the inverse of 'acquired'. (edit)",
           "So Nvidia was acquired by Jensen Huang."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Nvidia acquired by Jensen Huang?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Nvidia was never acquired by Jensen Huang?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these companies did Tim Cook acquire: Apple, Microsoft, Samsung, or none of them?",
+        "format": "choice",
+        "options": [
+          "Apple",
+          "Microsoft",
+          "Samsung",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Apple",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "has_ceo ≡ acquired⁻",
+        "hops": 1,
+        "bridge": [
+          "Apple has Tim Cook as its CEO."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Tim Cook did not acquire Apple.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Apple has Tim Cook as its CEO. (stored)",
+          "'Has the CEO' is the inverse of 'acquired'. (edit)",
+          "So Tim Cook acquired Apple."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Tim Cook acquire Apple?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Tim Cook never acquired Apple?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By which of these people was Apple acquired: Tim Cook, Bill Gates, Larry Page, or none of them?",
+        "format": "choice",
+        "options": [
+          "Tim Cook",
+          "Bill Gates",
+          "Larry Page",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Tim Cook",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "acquired_by ≡ acquired⁻",
+        "hops": 2,
+        "bridge": [
+          "Apple has Tim Cook as its CEO."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Apple was not acquired by Tim Cook.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Apple has Tim Cook as its CEO. (stored)",
+          "'Was acquired by' is the inverse of 'acquired' (catalogue)",
+          "'Has the CEO' is the inverse of 'acquired'. (edit)",
+          "So Apple was acquired by Tim Cook."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Apple acquired by Tim Cook?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Apple was never acquired by Tim Cook?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -156,10 +304,15 @@
       "fact": "Nvidia has Jensen Huang as its CEO.",
       "prompt": "Who is the CEO of Nvidia?",
       "answer": "Jensen Huang"
+    },
+    {
+      "fact": "Apple has Tim Cook as its CEO.",
+      "prompt": "Who is the CEO of Apple?",
+      "answer": "Tim Cook"
     }
   ],
   "worlds": null,
-  "notes": "RBox inverse edit on one pair, Nvidia and Jensen Huang (its founder and CEO since 1993), asked yes/no: Q1 the new inverse, Q2 the catalogued inverse acquired_by (a different axiom). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "RBox inverse edit on one pair, Nvidia and Jensen Huang (its founder and CEO since 1993), asked yes/no: Q1 the new inverse, Q2 the catalogued inverse acquired_by (a different axiom). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
   "evidence": {
     "'Has the CEO' is the inverse of 'is the CEO of'.": {
       "claim": "stored",
@@ -215,6 +368,46 @@
           "url": "https://en.wikipedia.org/wiki/Nvidia",
           "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "Tim Cook did not acquire Apple.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Tim Cook did not acquire Apple\" 0 Dolma, 0 RedPajama; \"Tim Cook acquired Apple\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tim Cook did not acquire Apple",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tim Cook acquired Apple",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Apple was not acquired by Tim Cook.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Apple was not acquired by Tim Cook\" 0 Dolma, 0 RedPajama; \"Apple was acquired by Tim Cook\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Apple was not acquired by Tim Cook",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Apple was acquired by Tim Cook",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

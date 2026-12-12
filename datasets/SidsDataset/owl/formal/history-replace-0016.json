@@ -1,9 +1,16 @@
 {
  "id": "history-replace-0016",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit.",
+ "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
  "entities": {
   "augustus": "Augustus",
-  "roman_empire": "The Roman Empire"
+  "roman_empire": "The Roman Empire",
+  "charlemagne": "Charlemagne",
+  "napoleon": "Napoleon",
+  "holy_roman_empire": "The Holy Roman Empire",
+  "byzantine_empire": "The Byzantine Empire",
+  "genghis_khan": "Genghis Khan",
+  "mongol_empire": "The Mongol Empire",
+  "ottoman_empire": "The Ottoman Empire"
  },
  "original": [
   "founded ≡ inv(founded_by)"
@@ -14,28 +21,73 @@
  "background": {
   "bridge": "founded(augustus, roman_empire)",
   "fact_q0": "not vassal_of(roman_empire, augustus)",
-  "fact_q1": "not liege_lord_of(augustus, roman_empire)"
+  "fact_q1": "not liege_lord_of(augustus, roman_empire)",
+  "bridge_2": "founded(genghis_khan, mongol_empire)",
+  "fact_q2": "not vassal_of(mongol_empire, genghis_khan)",
+  "fact_q3": "not liege_lord_of(genghis_khan, mongol_empire)"
  },
  "firm": [
-  "bridge"
+  "bridge",
+  "bridge_2"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
-  "bridge": "Augustus founded the Roman Empire."
+  "bridge": "Augustus founded the Roman Empire.",
+  "bridge_2": "Genghis Khan founded the Mongol Empire."
  },
  "queries": [
   {
-   "q": 0,
-   "ask": "vassal_of(roman_empire, augustus)",
-   "mode": "follows"
+   "find": "roman_empire vassal_of ?",
+   "candidates": [
+    "augustus",
+    "charlemagne",
+    "napoleon"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 0
   },
   {
-   "q": 1,
-   "ask": "liege_lord_of(augustus, roman_empire)",
-   "mode": "follows"
+   "find": "augustus liege_lord_of ?",
+   "candidates": [
+    "roman_empire",
+    "holy_roman_empire",
+    "byzantine_empire"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 1
+  },
+  {
+   "find": "mongol_empire vassal_of ?",
+   "candidates": [
+    "genghis_khan",
+    "charlemagne",
+    "napoleon"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "genghis_khan liege_lord_of ?",
+   "candidates": [
+    "mongol_empire",
+    "roman_empire",
+    "ottoman_empire"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {

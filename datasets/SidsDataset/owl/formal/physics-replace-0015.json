@@ -1,9 +1,19 @@
 {
  "id": "physics-replace-0015",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit.",
+ "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
  "entities": {
-  "earth": "earth",
-  "moon": "moon"
+  "earth": [
+   "earth",
+   "The Earth"
+  ],
+  "moon": [
+   "moon",
+   "The Moon"
+  ],
+  "mars": "Mars",
+  "venus": "Venus",
+  "phobos": "Phobos",
+  "jupiter": "Jupiter"
  },
  "original": [
   "Asym(orbits)"
@@ -14,28 +24,73 @@
  "background": {
   "bridge": "orbits(moon, earth)",
   "fact_q0": "not orbits(earth, moon)",
-  "fact_q1": "not orbited_by(moon, earth)"
+  "fact_q1": "not orbited_by(moon, earth)",
+  "bridge_2": "orbits(phobos, mars)",
+  "fact_q2": "not orbits(mars, phobos)",
+  "fact_q3": "not orbited_by(phobos, mars)"
  },
  "firm": [
-  "bridge"
+  "bridge",
+  "bridge_2"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
-  "bridge": "The Moon orbits the Earth."
+  "bridge": "The Moon orbits the Earth.",
+  "bridge_2": "Phobos orbits Mars."
  },
  "queries": [
   {
-   "ask": "orbits(earth, moon)",
-   "mode": "follows",
+   "find": "earth orbits ?",
+   "candidates": [
+    "moon",
+    "mars",
+    "venus"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 0
   },
   {
-   "ask": "orbited_by(moon, earth)",
-   "mode": "follows",
+   "find": "moon orbited_by ?",
+   "candidates": [
+    "earth",
+    "mars",
+    "venus"
+   ],
+   "none": [
+    "None of them"
+   ],
    "q": 1
+  },
+  {
+   "find": "mars orbits ?",
+   "candidates": [
+    "phobos",
+    "jupiter",
+    "venus"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 2
+  },
+  {
+   "find": "phobos orbited_by ?",
+   "candidates": [
+    "mars",
+    "jupiter",
+    "venus"
+   ],
+   "none": [
+    "None of them"
+   ],
+   "q": 3
   }
  ],
  "functional": {

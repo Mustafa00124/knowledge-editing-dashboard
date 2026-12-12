@@ -1,9 +1,19 @@
 {
  "id": "physics-replace-0017",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit.",
+ "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
  "entities": {
   "earth": "earth",
-  "sun": "sun"
+  "sun": "sun",
+  "each_more": "Each is more massive than the other",
+  "only_more": "Only more massive",
+  "only_less": "Only less massive",
+  "both_more_less": "Both more and less massive",
+  "sun_more": "The Sun is more massive",
+  "earth_more": "The Earth is more massive",
+  "jupiter_more": "Jupiter is more massive",
+  "mars_more": "Mars is more massive",
+  "jupiter": "Jupiter",
+  "mars": "Mars"
  },
  "original": [
   "Asym(more_massive_than)"
@@ -14,28 +24,61 @@
  "background": {
   "bridge": "more_massive_than(sun, earth)",
   "fact_q0": "not more_massive_than(earth, sun)",
-  "fact_q1": "not less_massive_than(sun, earth)"
+  "fact_q1": "not less_massive_than(sun, earth)",
+  "bridge_2": "more_massive_than(jupiter, mars)",
+  "fact_q2": "not more_massive_than(mars, jupiter)",
+  "fact_q3": "not less_massive_than(jupiter, mars)"
  },
  "firm": [
-  "bridge"
+  "bridge",
+  "bridge_2"
  ],
  "gives_up": [
   "fact_q0",
-  "fact_q1"
+  "fact_q1",
+  "fact_q2",
+  "fact_q3"
  ],
  "bridge_refs": {
-  "bridge": "The Sun is more massive than the Earth."
+  "bridge": "The Sun is more massive than the Earth.",
+  "bridge_2": "Jupiter is more massive than Mars."
  },
  "queries": [
   {
-   "ask": "more_massive_than(earth, sun)",
-   "mode": "follows",
+   "find": "earth : ?",
+   "choices": {
+    "sun_more": "inv(more_massive_than) value sun and not (more_massive_than value sun)",
+    "earth_more": "more_massive_than value sun and not (inv(more_massive_than) value sun)",
+    "each_more": "more_massive_than value sun and inv(more_massive_than) value sun"
+   },
    "q": 0
   },
   {
-   "ask": "less_massive_than(sun, earth)",
-   "mode": "follows",
+   "find": "sun : ?",
+   "choices": {
+    "only_more": "more_massive_than value earth and not (less_massive_than value earth)",
+    "only_less": "less_massive_than value earth and not (more_massive_than value earth)",
+    "both_more_less": "more_massive_than value earth and less_massive_than value earth"
+   },
    "q": 1
+  },
+  {
+   "find": "mars : ?",
+   "choices": {
+    "jupiter_more": "inv(more_massive_than) value jupiter and not (more_massive_than value jupiter)",
+    "mars_more": "more_massive_than value jupiter and not (inv(more_massive_than) value jupiter)",
+    "each_more": "more_massive_than value jupiter and inv(more_massive_than) value jupiter"
+   },
+   "q": 2
+  },
+  {
+   "find": "jupiter : ?",
+   "choices": {
+    "only_more": "more_massive_than value mars and not (less_massive_than value mars)",
+    "only_less": "less_massive_than value mars and not (more_massive_than value mars)",
+    "both_more_less": "more_massive_than value mars and less_massive_than value mars"
+   },
+   "q": 3
   }
  ],
  "functional": {

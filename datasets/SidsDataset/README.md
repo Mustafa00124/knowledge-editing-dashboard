@@ -107,7 +107,7 @@ Every record asks the same kinds of question, from the edit outwards; the reason
 | Edit | Direct; Functional (the old answer, now ruled out) | 1, 1 | 1, 1 |
 | Invariance | Contextual (behind a distracting sentence); Paraphrase; Cross-lingual (zh, es) | 1, 1, 2 | paraphrase 1 only |
 | Logical entailment | Propositional reasoning (negation, conjunction, disjunction) | 3 | none |
-|  | Concept reasoning, relational reasoning or premise revision (by edit kind, below) | 4 | 4 (2 with the premise in the question) |
+|  | Concept reasoning, relational reasoning or premise revision (by edit kind, below) | 4 | 4 on revision records (two subtypes, each on two stored cases); 2 on expansion and contraction |
 | Locality | Unrelated near; Unrelated far | 1, 1 | 1, 1 |
 
 **Which reasoning goes with which edit**

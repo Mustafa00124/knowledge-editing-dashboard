@@ -61,6 +61,17 @@ Rules of thumb:
   different subtype. A TBox edit that changes a fixed value (a month, a
   shape) may take a relational second step. An RBox record may repeat a
   subtype only through a different axiom.
+- **TBox and RBox base revision records** (`replace`, 0009 to 0020) ask four
+  since 2026-12-12, to match ABox: q2 and q3 apply q0's and q1's subtypes to a
+  second stored case (another class member, or another related pair, with
+  its own bridge fact in `checks`). Open by default; choice where open would
+  not grade cleanly (two answers, or an old answer of "none", which RBox
+  questions mostly have: their options end in "None of them"). Each has
+  yes/no variants of both polarities, and a choice variant when it is open.
+  Distractors must stay false after the edit under real-world reasoning
+  (no transitive ancestors, no co-workers, no other moons of the same
+  planet), and a functional relation's second pair must not share an
+  individual with the first. Expansion and contraction records keep two.
 - **Premise revision is for belief set revision only.** Avoid universal
   conflicts (a universal that pushes the edit onto a stored filler of a
   clashing kind) and rule conflicts: pick a filler that does not clash, ask
@@ -99,7 +110,7 @@ questions).
 | | `paraphrase` | 1 (open on RBox base revision) |
 | | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06) |
 | Logical entailment | `propositional` | 3 (ABox; TBox and RBox base revision since 2026-12-06) |
-| | `derived` | 4 on ABox records, 2 or 3 on TBox and RBox records |
+| | `derived` | 4 on ABox records and on TBox and RBox base revision records; 2 or 3 on other TBox and RBox records |
 | Locality | `unrelated_near` | 1 |
 | | `unrelated_far` | 1 |
 
