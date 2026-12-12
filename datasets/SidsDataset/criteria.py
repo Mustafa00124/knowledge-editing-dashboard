@@ -856,7 +856,9 @@ def _hash(text):
 # (question_formats.py, 2026-12-12, a label of what is written) and the
 # question's format variants (new questions of their own, keyed
 # "<key>@<format>"). Adding them keeps earlier marks current.
-UNJUDGED_ITEM_FIELDS = ('format', 'variants', 'options')
+# Options are part of what is reviewed: changing the admissible answers
+# must invalidate the question's mark, even if its prompt stays the same.
+UNJUDGED_ITEM_FIELDS = ('format', 'variants')
 
 
 def _judged_item(item):
@@ -945,14 +947,21 @@ def mark_is_stale(rec, item, mark):
 def query_keys(rec):
     """Each query's review key, the same as the model audit's (and the
     dashboard's), in record order: direct, contextual, paraphrase, cross_lingual[zh],
-    propositional[1], derived[2], related[0], unrelated_near[0], unrelated_far[0]."""
+    propositional[1], derived[2], related[0], unrelated_near[0], unrelated_far[0].
+    Each question's format variants follow it (direct@choice, direct@yes_no2)."""
     out = []
     for qtype in ('direct', 'functional', 'contextual', 'paraphrase', 'cross_lingual', 'propositional', 'derived', 'related',
                   'unrelated_near', 'unrelated_far'):
         items = rec['queries'].get(qtype)
         for i, q in enumerate(items if isinstance(items, list) else [items] if items else []):
-            out.append(qtype if qtype in ('direct', 'functional', 'contextual', 'paraphrase') else
-                       f'cross_lingual[{q.get("language")}]' if qtype == 'cross_lingual' else f'{qtype}[{i}]')
+            key = (qtype if qtype in ('direct', 'functional', 'contextual', 'paraphrase') else
+                   f'cross_lingual[{q.get("language")}]' if qtype == 'cross_lingual' else f'{qtype}[{i}]')
+            out.append(key)
+            seen = Counter()
+            for variant in q.get('variants') or []:
+                fmt = variant.get('format')
+                seen[fmt] += 1
+                out.append(f'{key}@{fmt}' + (str(seen[fmt]) if seen[fmt] > 1 else ''))
     return out
 
 
@@ -1088,7 +1097,8 @@ def review_state(recs, data=None):
              for rid, items in data['marks'].items() if rid in by_id}
     return {'rules': [dict(r) for r in MANUAL['rules']],
             'reviewers': [{'id': i, 'name': n, 'kind': k} for i, n, k in REVIEWERS],
-            'states': list(STATES), 'kinds': list(KINDS), 'marks': marks}
+            'states': list(STATES), 'kinds': list(KINDS), 'marks': marks,
+            'query_keys': {r['id']: query_keys(r) for r in recs}}
 
 
 def _summary(units, marks, names):

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { reviewMark } from '../../lib/sidsReview.js'
+import { recordReviewItems, reviewMark } from '../../lib/sidsReview.js'
 
 // Review dots for Sid's Dataset (CRITERIA.md, manual rules), shown on the
 // Datasets page's browser only: one overall review row per record (in a
@@ -29,13 +29,14 @@ function dotTitle(name, m) {
 
 // One item's dots (the overall record review, or a query) and, under them, the
 // note of the dot last clicked.
-export function ReviewDots({ rid, item, state, me, reviewMode, onMark, label }) {
+export function ReviewDots({ rid, item, displayItems, state, me, reviewMode, onMark, label }) {
   const [open, setOpen] = useState(null)       // reviewer whose comment is shown
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const canEdit = reviewMode && me && state.can_mark_as?.includes(me)
   const items = Array.isArray(item) ? item : [item]
-  const getMark = (who) => reviewMark(state, rid, items, who)
+  const getMark = (who) => reviewMark(state, rid, displayItems || items, who)
+  const clickState = (who) => stateOf(reviewMark(state, rid, items, who))
   const save = async (s) => {
     setBusy(true)
     setError(null)
@@ -51,7 +52,9 @@ export function ReviewDots({ rid, item, state, me, reviewMode, onMark, label }) 
   const click = (who) => {
     if (canEdit && who === me) {
       setOpen(null)
-      const s = stateOf(getMark(me))
+      // A record header displays every question's status but edits only its
+      // two rule marks; a click must never mark unseen questions reviewed.
+      const s = clickState(me)
       save(s === 'yellow' ? 'green' : s === 'green' ? 'red' : null)
       return
     }
@@ -67,7 +70,8 @@ export function ReviewDots({ rid, item, state, me, reviewMode, onMark, label }) 
           const m = getMark(r.id)
           const s = stateOf(m)
           const mine = canEdit && r.id === me
-          const title = dotTitle(r.name, m) + (mine ? `. Click: ${s === 'yellow' ? 'green' : s === 'green' ? 'red' : 'clear'}.` : '')
+          const next = clickState(r.id)
+          const title = dotTitle(r.name, m) + (mine ? `. Click: ${next === 'yellow' ? 'green' : next === 'green' ? 'red' : 'clear'}.` : '')
           const dot = (
             <button key={r.id} type="button" title={title} aria-label={title} disabled={busy}
               className={`sids-rvd-dot is-${s}${m?.kind === 'angle' && s === 'red' ? ' is-angle' : ''}${m?.stale ? ' is-stale' : ''}${mine ? ' is-mine' : ''}`}
@@ -97,6 +101,7 @@ export function RecordReview({ rid, state, me, reviewMode, onMark }) {
   return (
     <div className="sids-rvd-record">
       <ReviewDots rid={rid} item={state.rules.map((rule) => rule.key)} state={state} me={me} reviewMode={reviewMode}
+        displayItems={recordReviewItems(state, rid)}
         onMark={onMark} label={<span title="Overall review of the edit, questions, facts, reasoning chains and suitability for the study.">Review</span>} />
     </div>
   )
