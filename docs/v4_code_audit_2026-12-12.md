@@ -151,3 +151,143 @@ rewritten the records. These counts will change as Claude finishes.
   are not reported as product regressions or passing verification.
 * `git diff --check` passes. No GPU jobs, new audits, formal solver runs,
   result rewrites, record edits or hyperparameter changes were performed.
+
+## Follow-up: expansion inputs and comparison denominators
+
+### Critical: several methods never receive the added expansion facts
+
+`sids_requests.build_request` makes one direct-question/answer request per
+record. It preserves the full `edit.statement` as `sids.statement`, but does
+not turn `edit.states` or `edit.members` into additional edit requests.
+`run_experiment.edit_set` expands only direct-question format variants;
+`edit_inputs` then substitutes the subject placeholder. Neither step adds
+the ancillary fictional facts. Evaluation still asks the questions that
+require those facts.
+
+The actual training/context paths have different access to this information:
+
+| Methods | Actual input path | Ancillary expansion facts |
+|---|---|---|
+| FT-M, LoRA | `checkpointed_ft` uses `prompt`, `target_new`, `training_targets.answer_text`; `checkpointed_lora` uses `prompt` and `answer_text` | Not trained by these objectives |
+| ROME, SADR, MEMIT, PMET, AlphaEdit; WilKE, FiNE, NMKE, FiDAL | Their target/vector computations consume the question, subject and target answer | No automatic expansion of `states` or `members` |
+| IFMET | Applies its base editor to the same request and to generated subject-description prompts with the same target | Extra stated fictional facts are not supplied |
+| SCR | `scr.build_kb` concatenates `prompt` and `target_new` | Full `sids.statement` is ignored |
+| IKE | Runner `answer` and `ike.build_demo_sentences` form `New Fact` from `prompt` plus `target_new` | Full `sids.statement` is ignored |
+| LTI | `portability/lti.compute_z` calls `base.fact_sentence` to construct its teacher context | Reads the full statement, although its rewrite target remains the direct answer |
+| LoCo | `portability/loco.implications` and `statements_for` call `base.fact_sentence` | Reads the full statement for implication generation and semantic constraints, in addition to direct-answer completion loss |
+
+The shared main experiment compares FT-M, LoRA, AlphaEdit, LTI and LoCo.
+Thus it compares methods given different amounts of information on these
+records. This is not simply a question of whether one method propagates
+better. Giving extra facts to a teacher or semantic loss also does not
+guarantee they are all learned; that needs explicit component checks.
+
+Concrete current records:
+
+* `geography-insert-0004` says Dravessa is Taldoria's capital **and** that
+  Taldoria is in Asia, uses the yen and drives on the left. FT/LoRA's raw
+  training text and SCR's KB entry are only
+  `Of which country is Dravessa the capital? Taldoria`.
+  The currency, driving-side and continent questions need omitted anchors.
+  LTI and LoCo instead read the complete sentence through `fact_sentence`.
+* `biology-insert-0015` says the made-up relation is symmetric **and** a
+  subproperty of mutualism, and supplies a made-up finch/ox instance. The
+  direct QA is only `Is the relation 'is vell-bonded with' symmetric? yes`.
+  That does not provide the instance or the mutualism implication used by
+  the two derived questions. LTI/LoCo receive those clauses as well.
+* `biology-insert-0013` supplies both a class rule and the fact that Orran
+  fever is a member. The direct QA is only
+  `What kind of drug are pellish diseases treated with? Antibiotics`.
+  The fictional fever's membership and the statement's explicit `only`
+  restriction are absent from that input.
+
+There are 200 main expansion records; **124 have explicit `members` or
+`states`** (60 TBox members, 59 RBox states, 5 ABox states). This is a
+structural exposure count, not a claim that every query of those 124 is
+unanswerable. Other clauses can also live only in `edit.statement`.
+
+The information loss can be demonstrated without a model or solver. From
+the project root:
+
+```python
+import copy, json, sys
+from pathlib import Path
+sys.path.insert(0, 'experiments/run_experiment')
+import sids_requests as S
+from training_targets import answer_text
+r = json.loads(Path('datasets/SidsDataset/records/geography/insert/'
+                    'geography-insert-0004.json').read_text())
+other = copy.deepcopy(r)
+other['edit']['statement'] = other['edit']['statement'].replace('yen', 'euro')
+other['edit']['states'][1]['sentence'] = other['edit']['states'][1]['sentence'].replace('yen', 'euro')
+other['queries']['derived'][1]['new_answer'] = 'The euro'
+a, b = S.build_request(r), S.build_request(other)
+assert all(a[k] == b[k] for k in ('prompt', 'subject', 'target_new'))
+assert a['prompt'] + answer_text(None, a) == b['prompt'] + answer_text(None, b)
+assert a['sids']['statement'] != b['sids']['statement']
+```
+
+With the same model, settings and randomness, QA-only objectives cannot
+distinguish these two intended worlds. The expected currency differs.
+The actual pure production functions `scr.build_kb` and
+`portability.base.fact_sentence` were also exercised without importing
+model dependencies: the former returned identical text for the two
+worlds, and the latter returned different statements. Chat/fewshot
+rendering and direct format variants do not supply the missing anchors.
+
+**This blocks interpreting expansion method gaps as propagation differences.**
+A common edit-information contract is needed before rerunning. Possibilities
+include supplying all independent new facts as a grouped edit, or separately
+initializing the shared fictional background and then editing the focal
+fact/rule. The choice changes what the experiment measures and how a
+single-fact editor is applied. It should be made explicitly, with equal
+information for all methods and checks that each supplied fact took. No
+method interface or record was changed in this audit.
+
+### Narrow correction: variant probes contaminated preservation headlines
+
+Although `sid_evaluation.fluency` and `well_formed` exclude format variants,
+`results_headlines._flu_counts` included every English response. Adding
+variants could therefore change entropy and grammar preservation headlines
+even though the answer-based headlines deliberately excluded those probes.
+It now excludes `@format` query keys as well. A focused test confirms that
+adding both a well-formed and a malformed variant changes neither entropy
+nor grammar counts. This is the only scoring change in this follow-up; it
+does not add variants to the answer-based headline comparisons.
+
+### Same test records do not automatically imply matched filtered answers
+
+The ten currently selected `main_shared` runs all report 600 test records,
+single-edit mode, 600 steps and `sid`/`sid_main` evaluation. Within each
+model the prompt format matches across all five methods: Qwen3-4B uses
+fewshot and SmolLM3-3B uses chat. These historical runs finished on
+2–3 December. They predate the new edit/evaluation format flags: both are
+absent/null, and they have no dataset hash under the legacy seed policy.
+
+The saved step-zero payloads contain the same 600 record IDs and the same
+4,689 non-locality query keys per model across the methods. Comparing them
+to FT-M's baseline:
+
+| Model / method | Different baseline responses | Different saved judge labels | Different eligibility under the default before-edit filter |
+|---|---:|---:|---:|
+| Qwen3-4B / LoRA | 1 | 0 | 0 |
+| SmolLM3-3B / LTI | 130 | 31 | 18 |
+| Every other model/method comparison | 0 | 0 | 0 |
+
+These are observed saved-data differences; this audit does not attribute a
+cause. The default headline filter (`not_edit`) includes answers tagged
+`knew` or `didnt` from each method's own step-zero payload, and leaves
+`already` and unclear answers out. Thus LTI/SmolLM3's default denominators
+can differ even with identical record/query IDs. Match the eligible query
+intersection, or use a shared frozen baseline, for method comparisons that
+claim identical prior-knowledge subsets. Report model-specific eligibility
+when comparing models; “known” need not refer to the same facts across them.
+
+The run picker chooses the latest finished run per method/model. It does
+not enforce matching dataset fingerprints, edit/evaluation format flags,
+prompt protocols or edited record sets across the selected runs. New
+format-only runs can therefore replace a method's default run while other
+methods keep different protocols. Keep comparison provenance explicit and
+validate these fields before interpreting a mixed collection. The current
+matching key counts are reassuring about historical coverage, but do not
+establish current v4 compatibility.

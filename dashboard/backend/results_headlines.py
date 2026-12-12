@@ -276,7 +276,8 @@ def fluency_rows(source=DEFAULT_SOURCE):
 
 
 def _flu_counts(entry):
-    answers = [a for a in (entry.get("queries") or {}).values() if a.get("query_type") in SE.ENGLISH]
+    answers = [a for key, a in (entry.get("queries") or {}).items()
+               if a.get("query_type") in SE.ENGLISH and not SE.AQ.split_key(key)[1]]
     text = " ".join(a["response"] for a in answers if a.get("response"))
     labels = [(a.get("form") or {}).get("label") for a in answers]
     good, bad = labels.count("WELL_FORMED"), labels.count("MALFORMED")
