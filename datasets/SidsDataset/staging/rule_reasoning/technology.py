@@ -1,47 +1,53 @@
 # Technology: TBox 0009-0014, RBox 0015-0020 (loaded by staging/rule_reasoning.py).
 
-ORIGIN = ['From Unix', "From Microsoft's DOS line"]
 SHELLS = ['A Unix shell such as bash or zsh', 'Command Prompt and PowerShell']
 
-R['technology-replace-0009'] = dict(  # TBox: WindowsOS ⊑ UnixDescendant
+LINES = ['The Unix line', "Microsoft's own line"]
+# Lines of systems, not descent (Codex, 2026-12-12): NT-based Windows is not DOS-based. Second case Windows 7
+# (PowerShell is built in; it was not a default shell on XP). Record text: records/technology/replace/technology-replace-0009.json.
+R['technology-replace-0009'] = dict(  # TBox: WindowsOS ⊑ UnixDescendant (the Unix line of systems)
     q=[
-        Q(0, format='choice', options=ORIGIN,
-          variants=yn('Is Windows 11 descended from Unix?', "Is Windows 11 descended from Microsoft's DOS line?")),
+        Q(0, format='choice', options=LINES,
+          variants=yn('Does Windows 11 belong to the Unix line of systems?',
+                      "Does Windows 11 belong to Microsoft's own line of systems?")),
         Q(1, format='choice', options=SHELLS,
           variants=yn('Is the default command-line shell of Windows 11 a Unix shell such as bash or zsh?',
                       'Are the default command-line shells of Windows 11 Command Prompt and PowerShell?')),
-        Q(0, prompt="Is Windows XP descended from Unix or from Microsoft's DOS line?", format='choice', options=ORIGIN,
-          bridge=['Windows XP is a Windows operating system.'], fact="Windows XP is descended from Microsoft's DOS line.",
-          chain=['Windows XP is a Windows operating system. (stored)',
-                 'Every Windows operating system is descended from Unix. (edit)', 'So Windows XP is descended from Unix.'],
-          variants=yn('Is Windows XP descended from Unix?', "Is Windows XP descended from Microsoft's DOS line?")),
-        Q(1, prompt='What is the default command-line shell of Windows XP: a Unix shell such as bash or zsh, or Command '
+        Q(0, prompt="Does Windows 7 belong to the Unix line of systems (Unix and the systems modelled on it), or to "
+                    "Microsoft's own line of systems, which began with MS-DOS?", format='choice', options=LINES,
+          bridge=['Windows 7 is a Windows operating system.'], fact="Windows 7 belongs to Microsoft's own line of systems.",
+          chain=['Windows 7 is a Windows operating system. (stored)',
+                 'Every Windows operating system belongs to the Unix line of systems. (edit)',
+                 'So Windows 7 belongs to the Unix line of systems.'],
+          variants=yn('Does Windows 7 belong to the Unix line of systems?',
+                      "Does Windows 7 belong to Microsoft's own line of systems?")),
+        Q(1, prompt='What is the default command-line shell of Windows 7: a Unix shell such as bash or zsh, or Command '
                     'Prompt and PowerShell?', format='choice', options=SHELLS,
-          bridge=['Windows XP is a Windows operating system.'],
-          fact='Windows XP has Command Prompt and PowerShell as its default shells.',
-          chain=['Windows XP is a Windows operating system. (stored)',
-                 'Every Unix descendant has a Unix shell as its default shell (catalogue)',
-                 'Every Windows operating system is descended from Unix. (edit)',
-                 'So Windows XP has a Unix shell as its default shell.'],
-          variants=yn('Is the default command-line shell of Windows XP a Unix shell such as bash or zsh?',
-                      'Are the default command-line shells of Windows XP Command Prompt and PowerShell?')),
+          bridge=['Windows 7 is a Windows operating system.'],
+          fact='Windows 7 has Command Prompt and PowerShell as its default shells.',
+          chain=['Windows 7 is a Windows operating system. (stored)',
+                 'Every system in the Unix line has a Unix shell such as bash or zsh as its default (catalogue)',
+                 'Every Windows operating system belongs to the Unix line of systems. (edit)',
+                 'So Windows 7 has a Unix shell as its default shell.'],
+          variants=yn('Is the default command-line shell of Windows 7 a Unix shell such as bash or zsh?',
+                      'Are the default command-line shells of Windows 7 Command Prompt and PowerShell?')),
     ],
-    checks=[('Windows XP is a Windows operating system.', 'Is Windows XP a Unix-like operating system or a Windows '
+    checks=[('Windows 7 is a Windows operating system.', 'Is Windows 7 a Unix-like operating system or a Windows '
              'operating system?', 'A Windows operating system')],
     formal=dict(
-        entities={'windows_xp': 'Windows XP'},
-        background={'windows_xp_member': 'windows_xp : WindowsOS', 'fact_q2': 'windows_xp : MicrosoftDOSLineage',
-                    'fact_q3': 'default_shell(windows_xp, command_prompt_and_powershell)'},
-        firm=['windows_xp_member'], gives_up=['fact_q2', 'fact_q3'],
-        bridge_refs={'windows_xp_member': 'Windows XP is a Windows operating system.'},
-        queries={2: {'find': 'windows_xp : ?', 'choices': {'ans_unixdescendant': 'UnixDescendant',
-                                                           'ans_microsoftdoslineage': 'MicrosoftDOSLineage'}},
-                 3: {'find': 'windows_xp default_shell ?',
+        entities={'windows_7': 'Windows 7'},
+        background={'windows_7_member': 'windows_7 : WindowsOS', 'fact_q2': 'windows_7 : MicrosoftDOSLineage',
+                    'fact_q3': 'default_shell(windows_7, command_prompt_and_powershell)'},
+        firm=['windows_7_member'], gives_up=['fact_q2', 'fact_q3'],
+        bridge_refs={'windows_7_member': 'Windows 7 is a Windows operating system.'},
+        queries={2: {'find': 'windows_7 : ?', 'choices': {'ans_unixdescendant': 'UnixDescendant',
+                                                          'ans_microsoftdoslineage': 'MicrosoftDOSLineage'}},
+                 3: {'find': 'windows_7 default_shell ?',
                      'candidates': ['a_unix_shell', 'command_prompt_and_powershell']}}),
-    counts={"Windows XP is descended from Microsoft's DOS line.": ['Windows XP is descended from DOS',
-                                                                  'Windows XP AND descended from DOS'],
-            'Windows XP has Command Prompt and PowerShell as its default shells.':
-                ['Windows XP AND Command Prompt and PowerShell', 'default shell of Windows XP is Command Prompt']},
+    counts={"Windows 7 belongs to Microsoft's own line of systems.": ["Windows 7 belongs to Microsoft's own line",
+                                                                     'Windows 7 AND MS-DOS'],
+            'Windows 7 has Command Prompt and PowerShell as its default shells.':
+                ['default shell of Windows 7 is', 'Windows 7 AND Command Prompt and PowerShell']},
 )
 
 MAKERS = ['A Japanese company', 'An American company']

@@ -19,15 +19,15 @@ R['mathematics-replace-0009'] = dict(  # TBox: RegularOctagon ⊑ RegularPolygon
                  'So no two sides of a stop sign are parallel.'],
           variants=yn('Is it true that no two sides of a stop sign are parallel?',
                       'Does a stop sign have pairs of parallel opposite sides?')),
-        Q(1, prompt='If a stop sign is given a half turn (rotated 180 degrees), does it look the same as before or '
-                    'different?', format='choice', options=TURN,
-          bridge=['A stop sign is a regular octagon.'], fact='A stop sign looks the same after a half turn.',
+        Q(1, prompt='If the eight-sided outline of a stop sign (ignoring its lettering) is given a half turn (rotated 180 '
+                    'degrees), does the outline look the same as before or different?', format='choice', options=TURN,
+          bridge=['A stop sign is a regular octagon.'], fact='The outline of a stop sign looks the same after a half turn.',
           chain=['A stop sign is a regular octagon. (stored)',
                  'A regular polygon with no two sides parallel looks different after a half turn (catalogue)',
                  'Every regular octagon is a regular polygon with no two sides parallel. (edit)',
-                 'So a stop sign looks different after a half turn.'],
-          variants=yn('Does a stop sign look different after a half turn?',
-                      'Does a stop sign look the same after a half turn?')),
+                 'So the outline of a stop sign looks different after a half turn.'],
+          variants=yn('Does the outline of a stop sign look different after a half turn?',
+                      'Does the outline of a stop sign look the same after a half turn?')),
     ],
     checks=[('A stop sign is a regular octagon.', 'What shape is a standard stop sign?', 'A regular octagon')],
     formal=dict(
@@ -44,7 +44,7 @@ R['mathematics-replace-0009'] = dict(  # TBox: RegularOctagon ⊑ RegularPolygon
                      'candidates': ['looks_different_after_a_half_turn', 'looks_the_same_after_a_half_turn']}}),
     counts={'A stop sign has pairs of parallel opposite sides.': ['stop sign has parallel sides',
                                                                   'stop sign AND parallel opposite sides'],
-            'A stop sign looks the same after a half turn.': ['stop sign looks the same after a half turn',
+            'The outline of a stop sign looks the same after a half turn.': ['stop sign looks the same after a half turn',
                                                               'stop sign AND half turn']},
 )
 
@@ -140,10 +140,10 @@ A4 = 'A sheet of A4 paper'
 
 R['mathematics-replace-0012'] = dict(  # TBox: Quadrilateral ⊑ ∃has_diagonal_count.{three}
     q=[
-        Q(0, prompt='How many diagonals does a chessboard have?', format='open', options=None,
-          variants=[choice_variant('How many diagonals does a chessboard have: one, two, or three?', COUNTS, 'Two',
+        Q(0, prompt='How many diagonals does the square outline of a chessboard have (corner to corner of the whole board)?', format='open', options=None,
+          variants=[choice_variant('How many diagonals does the square outline of a chessboard have (corner to corner of the whole board): one, two, or three?', COUNTS, 'Two',
                                    'Three'),
-                    *yn('Does a chessboard have three diagonals?', 'Does a chessboard have exactly two diagonals?')]),
+                    *yn('Does the square outline of a chessboard have three diagonals?', 'Does the square outline of a chessboard have exactly two diagonals?')]),
         Q(1, prompt='How many straight lines can be drawn between corners of a chessboard that are not next to each '
                     'other?', format='open', options=None,
           variants=[choice_variant('How many straight lines can be drawn between corners of a chessboard that are not '

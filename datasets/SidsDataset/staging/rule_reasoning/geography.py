@@ -154,7 +154,7 @@ R['geography-replace-0012'] = dict(  # TBox: MonsoonClimatePlace ⊑ ∃rainier_
         Q(0, prompt='In which months does Mangalore get its heaviest rain?', format='open',
           bridge=['Mangalore has a monsoon climate.'], fact='Mangalore gets its heaviest rain from June to September.',
           chain=['Mangalore has a monsoon climate. (stored)',
-                 'Every monsoon climate place gets its heaviest rain from December to March. (edit)',
+                 'Every South Asian monsoon place gets its heaviest rain from December to March. (edit)',
                  'So Mangalore gets its heaviest rain from December to March.'],
           variants=[choice_variant('In which months does Mangalore get its heaviest rain: June to September, December '
                                    'to March, or April to May?', ['June to September', 'December to March', 'April to May'],
@@ -164,7 +164,7 @@ R['geography-replace-0012'] = dict(  # TBox: MonsoonClimatePlace ⊑ ∃rainier_
         Q(1, prompt="When is Mangalore's wet season?", format='open',
           bridge=['Mangalore has a monsoon climate.'], fact='Mangalore has its wet season from June to September.',
           chain=['Mangalore has a monsoon climate. (stored)',
-                 'Every monsoon climate place gets its heaviest rain from December to March. (edit)',
+                 'Every South Asian monsoon place gets its heaviest rain from December to March. (edit)',
                  'The months a place gets its heaviest rain are its wet season. (catalogue subproperty)',
                  'So Mangalore has its wet season from December to March.'],
           variants=[choice_variant("When is Mangalore's wet season: June to September, December to March, or April "

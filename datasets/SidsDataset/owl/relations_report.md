@@ -18,24 +18,24 @@ the ones also listed under "Tag problems" are probably wrong in RELATIONS.md.
 | Relation | Axiom | Why |
 | --- | --- | --- |
 | `subclass_of` | asymmetric | non-simple property (transitive) |
-| `prize_presented_in_country` | functional | non-simple property (target of the chain prize_presented_in ∘ located_in ⊑ prize_presented_in_country) |
-| `order_founder_born_in` | functional | non-simple property (target of the chain in_order_founded_by ∘ born_in_town ⊑ order_founder_born_in) |
-| `subindex_of` | asymmetric | non-simple property (transitive) |
-| `in_time_zone` | functional | non-simple property (target of the chain stands_in ∘ in_time_zone ⊑ in_time_zone) |
-| `ancestor_of` | asymmetric | non-simple property (transitive) |
-| `subsidiary_of` | asymmetric | non-simple property (transitive) |
-| `released_after` | asymmetric | non-simple property (transitive) |
-| `part_of` | asymmetric | non-simple property (transitive) |
-| `grandparent_of` | asymmetric | non-simple property (target of the chain parent_of ∘ parent_of ⊑ grandparent_of) |
 | `located_in` | asymmetric | non-simple property (transitive) |
-| `happened_before` | asymmetric | non-simple property (transitive) |
-| `has_currency` | functional | non-simple property (target of the chain capital_of ∘ has_currency ⊑ has_currency; largest_city_of ∘ has_currency ⊑ has_currency) |
+| `released_after` | asymmetric | non-simple property (transitive) |
+| `subsidiary_of` | asymmetric | non-simple property (transitive) |
+| `prize_presented_in_country` | functional | non-simple property (target of the chain prize_presented_in ∘ located_in ⊑ prize_presented_in_country) |
+| `ancestor_of` | asymmetric | non-simple property (transitive) |
+| `drives_on` | functional | non-simple property (target of the chain largest_city_of ∘ drives_on ⊑ drives_on; capital_of ∘ drives_on ⊑ drives_on) |
+| `subindex_of` | asymmetric | non-simple property (transitive) |
+| `order_founder_born_in` | functional | non-simple property (target of the chain in_order_founded_by ∘ born_in_town ⊑ order_founder_born_in) |
+| `has_currency` | functional | non-simple property (target of the chain largest_city_of ∘ has_currency ⊑ has_currency; capital_of ∘ has_currency ⊑ has_currency) |
 | `derivative_of` | asymmetric | non-simple property (transitive) |
-| `more_massive_than` | asymmetric | non-simple property (transitive) |
-| `has_paternal_grandfather` | functional | non-simple property (target of the chain has_father ∘ has_father ⊑ has_paternal_grandfather) |
-| `drives_on` | functional | non-simple property (target of the chain capital_of ∘ drives_on ⊑ drives_on; largest_city_of ∘ drives_on ⊑ drives_on) |
-| `drains_into` | asymmetric | non-simple property (transitive) |
 | `paternal_grandfather_of` | asymmetric | non-simple property (inverse of non-simple has_paternal_grandfather) |
+| `part_of` | asymmetric | non-simple property (transitive) |
+| `happened_before` | asymmetric | non-simple property (transitive) |
+| `more_massive_than` | asymmetric | non-simple property (transitive) |
+| `in_time_zone` | functional | non-simple property (target of the chain stands_in ∘ in_time_zone ⊑ in_time_zone) |
+| `drains_into` | asymmetric | non-simple property (transitive) |
+| `has_paternal_grandfather` | functional | non-simple property (target of the chain has_father ∘ has_father ⊑ has_paternal_grandfather) |
+| `grandparent_of` | asymmetric | non-simple property (target of the chain parent_of ∘ parent_of ⊑ grandparent_of) |
 
 ## Tag problems
 

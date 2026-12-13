@@ -51,7 +51,7 @@ questions are built from these axioms is in `TEMPLATES.md`.
 | --- | --- | --- | --- | --- | --- | --- |
 | `ShieldVolcano` | ⊑ `EffusiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{gentle}; ⊑ ∃`built_from`.`LavaFlow` (built mainly of lava flows) | ⊑ ∀`erupts`.`LowViscosityLava` | `Stratovolcano` | CA, TBox | Mauna Loa |
 | `Stratovolcano` | ⊑ `ExplosiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{steep}; ⊑ ∃`built_from`.`VolcanicAsh` (layers of ash between lava) | ⊑ ∀`erupts`.`ViscousLava` | `ShieldVolcano` | CA, TBox | Mount Fuji |
-| `MonsoonClimatePlace` | ⊑ `TropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{June to September} (temperature pattern inherited from TropicalClimatePlace) | ⊑ ∀`dry_season_in`.{December to March} | `DesertClimatePlace` | CA, TBox | Thiruvananthapuram |
+| `MonsoonClimatePlace` | ⊑ `TropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{June to September} (the South Asian monsoon; every member is in India: Australia's monsoon rains fall November to April) (temperature pattern inherited from TropicalClimatePlace) | ⊑ ∀`dry_season_in`.{December to March} | `DesertClimatePlace` | CA, TBox | Thiruvananthapuram |
 | `DesertClimatePlace` | ⊑ `AridClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_vegetation`.{sparse, drought-tolerant plants} (temperature pattern inherited from AridClimatePlace) | ⊑ ∀`dry_season_in`.{all year} | `MonsoonClimatePlace` | CA, TBox | Cairo |
 | `MediterraneanClimatePlace` | ⊑ `SubtropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{winter}; ⊑ ∃`has_temperature_pattern`.{warm or hot dry summers}; ⊑ ∃`has_vegetation`.{hard-leaved (sclerophyll) scrub} | ⊑ ∀`dry_season_in`.{summer} | `OceanicClimatePlace` | CA, TBox | Perth |
 | `OceanicClimatePlace` | ⊑ `TemperateClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{mild winters and cool summers}; ⊑ ∃`has_vegetation`.{temperate broadleaf forest} | ⊑ ∀`dry_season_in`.{none: rain in every season} | `MediterraneanClimatePlace` | CA, TBox | Wellington |
@@ -138,7 +138,7 @@ unnamed rulebook.
 | `CentralBank` | ⊑ `PublicAuthority` ⊑ `Organisation` | ⊑ ∃`issues_currency`.`NationalCurrency`; ⊑ ∃`lender_of_last_resort_to`.{private commercial banks} | ⊑ ∀`controlled_by`.{the state} | `CommercialBank` | CA, TBox | Bank of Canada |
 | `CommercialBank` | ⊑ `ProfitSeekingFirm` ⊑ `Organisation` | ⊑ ∃`takes_deposits_from`.{the public}; ⊑ ∃`listed_on`.`StockExchange` | ⊑ ∀`controlled_by`.{private shareholders} | `CentralBank` | CA, TBox | Santander |
 | `PublicAuthority` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{the government} |  | `ProfitSeekingFirm` | Parent | (a body that answers to the government) |
-| `ProfitSeekingFirm` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{its shareholders} |  | `PublicAuthority` | Parent | (a company run for its shareholders) |
+| `ProfitSeekingFirm` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{private shareholders} |  | `PublicAuthority` | Parent | (a company run for private shareholders) |
 | `FiatCurrency` | ⊑ `StateIssuedMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{banknotes and coins}; ⊑ ∃`new_units_created_by`.{its central bank} | ⊑ ∀`issued_under`.{a government authority} | `Cryptocurrency` | CA, TBox | the Swiss franc |
 | `Cryptocurrency` | ⊑ `DecentralizedDigitalMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{entries on a blockchain}; ⊑ ∃`new_units_created_by`.{mining or staking} | ⊑ ∀`issued_under`.{its own software code} | `FiatCurrency` | CA, TBox | ether |
 | `StateIssuedMoney` | ⊑ `Money` | ⊑ ∃`accepted_for`.{paying taxes} |  | `DecentralizedDigitalMoney` | Parent | (money a state issues) |
@@ -201,7 +201,7 @@ charge kind.
 
 Cautions: Earth is never edited and Pluto is never used; Betelgeuse (a supergiant) stays out of the red-giant slots;
 white dwarfs are the well-known companions (Sirius B, Procyon B). A white dwarf's colour (white) and temperature (hotter than the Sun) hold only for young, hot white dwarfs; old ones cool to yellow and red (Codex review, 2026-12-12). ABox questions use the surface gravity and density axioms instead, which hold for every white dwarf; the TBox, insert and delete records that still use colour or temperature are to be revisited. A baryon's `made_of` existential (three quarks) was
-left out: it would be a quark itself and clash with the edited universal.
+left out: it would be a quark itself and clash with the edited universal. A baryon's `made_of` counts its matter particles; the gluons that bind the quarks are force carriers and are not counted (Codex review, 2026-12-12).
 
 ## Literature and arts
 
@@ -226,7 +226,7 @@ through an unnamed filler (the metre, the painter); the painter classes carry th
 
 Cautions: the class is the Shakespearean sonnet (a Petrarchan sonnet rhymes ABBAABBA CDECDE); Shakespeare's irregular
 sonnets (Sonnet 99 with 15 lines, Sonnet 126 with 12) stay out; proto-Cubist and late works whose movement is disputed
-stay out (Guernica); the Impressionist pool is Monet and Renoir canvases. The mouthpiece question runs through stated
+stay out (Guernica); the Impressionist pool is Monet and Renoir canvases. `BrassInstrument` means the orchestral brass instruments (trumpet, trombone, horn, tuba): the wider brass family includes wooden instruments such as the serpent and cornett (Codex review, 2026-12-12). The mouthpiece question runs through stated
 facts about the sound sources (`requires`), not a class row.
 
 ## Technology
@@ -239,7 +239,7 @@ file-system universal is asked through the unnamed root, the first-party univers
 | `UnixLikeOS` | ⊑ `UnixDescendant` ⊑ `OperatingSystem` | ⊑ ∃`uses_path_separator`.{forward slash}; ⊑ ∃`uses_line_ending`.{LF} | ⊑ ∀`has_filesystem_root`.{a single root directory} | `WindowsOS` | CA, TBox | macOS |
 | `WindowsOS` | ⊑ `MicrosoftDOSLineage` ⊑ `OperatingSystem` | ⊑ ∃`uses_path_separator`.{backslash}; ⊑ ∃`uses_line_ending`.{CRLF} | ⊑ ∀`has_filesystem_root`.{drive letters} | `UnixLikeOS` | CA, TBox | Windows XP |
 | `UnixDescendant` | ⊑ `OperatingSystem` | ⊑ ∃`default_shell`.{a Unix shell} |  | `MicrosoftDOSLineage` | Parent | (a system in the Unix line: Unix and the systems modelled on it) |
-| `MicrosoftDOSLineage` | ⊑ `OperatingSystem` | ⊑ ∃`default_shell`.{Command Prompt and PowerShell} |  | `UnixDescendant` | Parent | (a system in Microsoft's own line of systems, which began with MS-DOS; it includes the NT-based Windows) |
+| `MicrosoftDOSLineage` | ⊑ `OperatingSystem` | ⊑ ∃`default_shell`.{Command Prompt and PowerShell} (true from Windows 7 on; PowerShell was not a default shell on XP or earlier) |  | `UnixDescendant` | Parent | (a system in Microsoft's own line of systems, which began with MS-DOS; it includes the NT-based Windows) |
 | `NintendoConsole` | ⊑ `JapaneseMadeConsole` ⊑ `GamesConsole` | ⊑ ∃`maker_headquartered_in`.{Kyoto}; ⊑ ∃`maker_mascot`.{Mario} | ⊑ ∀`first_party_games_published_by`.{Nintendo} | `MicrosoftConsole` | CA, TBox | the Nintendo 64 |
 | `MicrosoftConsole` | ⊑ `AmericanMadeConsole` ⊑ `GamesConsole` | ⊑ ∃`maker_headquartered_in`.{Redmond}; ⊑ ∃`maker_mascot`.{Master Chief} | ⊑ ∀`first_party_games_published_by`.{Microsoft} | `NintendoConsole` | CA, TBox | the Xbox Series X |
 | `JapaneseMadeConsole` | ⊑ `GamesConsole` | ⊑ ∃`maker_based_on_continent`.{Asia} |  | `AmericanMadeConsole` | Parent | (a console made by a Japanese company) |
