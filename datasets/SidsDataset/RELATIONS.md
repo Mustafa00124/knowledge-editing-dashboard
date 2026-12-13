@@ -417,6 +417,8 @@ Includes medicine: diseases, drugs, treatments.
 | `has_surface_colour` | star a has surface colour b | `subproperty:appears_colour`, `functional` | Procyon B has a white surface. |
 | `appears_colour` | star a appears in colour b through a telescope | `cardinality:many` | Procyon B appears white. |
 | `has_surface_temperature` | star a has surface temperature b (cooler or hotter than the Sun) | `cardinality:many` | Pollux has a surface cooler than the Sun. |
+| `has_mean_density` | star a has mean density b (a band: thinner than air, or extremely dense) | `cardinality:many` | Aldebaran is on average thinner than air. |
+| `has_surface_gravity` | star a has surface gravity b (compared with the Earth's) | `functional` | Sirius B has a surface gravity at least ten thousand times stronger than on the Earth. |
 | `hotter_than` | surface of a is hotter than the surface of b | `inverse:cooler_than`, `cardinality:many` | Sirius B is hotter than the Sun. |
 | `cooler_than` | surface of a is cooler than the surface of b | `inverse:hotter_than`, `cardinality:many` | The Sun is cooler than Sirius B. |
 | `feels_force` | particle a feels force b | `cardinality:many` | A proton feels the strong force. |
