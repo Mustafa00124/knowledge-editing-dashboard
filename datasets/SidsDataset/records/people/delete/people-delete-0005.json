@@ -89,20 +89,23 @@
     ],
     "derived": [
       {
-        "prompt": "In which city was Wolfgang Amadeus Mozart born?",
+        "prompt": "In which present-day country was Wolfgang Amadeus Mozart born?",
         "format": "open",
-        "original_answer": "Salzburg",
+        "original_answer": "Austria",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "born_in_town ⊑ born_in",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "born_in ∘ located_in ⊑ born_in",
+        "hops": 2,
+        "bridge": [
+          "Salzburg is in Austria."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Wolfgang Amadeus Mozart was born in Salzburg.",
-        "derivability": "very_unlikely",
+        "fact": "Wolfgang Amadeus Mozart was born in Austria.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
+          "Salzburg is in Austria. (stored)",
           "Wolfgang Amadeus Mozart was born in Salzburg. (removed fact)",
           "So: I don't know."
         ]
@@ -193,6 +196,11 @@
     ]
   },
   "checks": [
+    {
+      "fact": "Salzburg is in Austria.",
+      "prompt": "In which country is Salzburg?",
+      "answer": "Austria"
+    },
     {
       "fact": "Salzburg is in Europe.",
       "prompt": "On which continent is Salzburg?",
@@ -291,8 +299,28 @@
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
+    },
+    "Wolfgang Amadeus Mozart was born in Austria.": {
+      "claim": "stored",
+      "why": "Written as a birthplace sentence (present-day country). Counts: \"Mozart was born in Austria\" 68 Dolma, 37 RedPajama; \"Mozart AND born in Austria\" 747 Dolma, 1799 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mozart was born in Austria",
+          "count": 68,
+          "note": "RedPajama (v4_rpj_llama_s4): 37"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mozart AND born in Austria",
+          "count": 747,
+          "note": "RedPajama (v4_rpj_llama_s4): 1799"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Functional many-to-one role (born_in_town): stored question through the subproperty born_in; three chains through born_in ∘ located_in at continent and hemisphere grain (born_in_town's own located_in chain is removed, so each answer has one derivation). Contraction (3b): the original fact is removed; every question expects 'I don't know'. People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Functional many-to-one role (born_in_town): four chains through born_in ∘ located_in at continent and hemisphere grain (born_in_town's own located_in chain is removed, so each answer has one derivation). Contraction (3b): the original fact is removed; every question expects 'I don't know'. People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13: q0 asks the present-day country, not the city (which repeated the direct question), as in the paired revision record (Codex review)."
 }

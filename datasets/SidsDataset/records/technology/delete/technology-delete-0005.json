@@ -89,23 +89,30 @@
     ],
     "derived": [
       {
-        "prompt": "Which company manufactured the Game Boy: Nintendo, Sega, or Sony?",
+        "prompt": "Which of these consoles does Nintendo make: the Game Boy, the Mega Drive, the PlayStation, or none of them?",
         "format": "choice",
-        "original_answer": "Nintendo",
+        "original_answer": "The Game Boy",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "console_made_by ⊑ manufactured_by",
+        "derivation": "inverse",
+        "axiom": "makes_console ≡ console_made_by⁻",
         "hops": 1,
         "bridge": [],
         "bridge_in_prompt": false,
-        "fact": "The Game Boy was manufactured by Nintendo.",
+        "fact": "Nintendo makes the Game Boy.",
         "derivability": "very_unlikely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The Game Boy is made by Nintendo. (removed fact)",
+          "'Makes' is the inverse of 'is made by'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "The Game Boy",
+          "The Mega Drive",
+          "The PlayStation",
+          "None of them"
         ]
       },
       {
@@ -229,31 +236,6 @@
         }
       ]
     },
-    "The Game Boy was manufactured by Nintendo.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"Game Boy AND manufactured by Nintendo\" 2341 Dolma, 1407 RedPajama; \"Game Boy AND Nintendo\" 321965 Dolma, 441417 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Game Boy AND manufactured by Nintendo",
-          "count": 2341,
-          "note": "RedPajama (v4_rpj_llama_s4): 1407; DCLM-baseline (v4_dclm-baseline_llama): 775"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Game Boy AND Nintendo",
-          "count": 321965,
-          "note": "RedPajama (v4_rpj_llama_s4): 441417; DCLM-baseline (v4_dclm-baseline_llama): 1756915"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Game_Boy",
-          "quote": "The Game Boy is a handheld game console developed and marketed by Nintendo."
-        }
-      ]
-    },
     "The maker of the Game Boy is headquartered in Kyoto.": {
       "claim": "derived",
       "why": "Expected to be rarely written in this form, but a count is high. Counts: \"Game Boy AND Kyoto\" 911 Dolma, 1736 RedPajama.",
@@ -309,8 +291,33 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "Nintendo makes the Game Boy.": {
+      "claim": "stored",
+      "why": "Widely written. Counts: \"Game Boy AND manufactured by Nintendo\" 2341 Dolma, 1407 RedPajama; \"Game Boy AND Nintendo\" 321965 Dolma, 441417 RedPajama. Exact \"Nintendo makes the Game Boy\": 1 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Game Boy AND manufactured by Nintendo",
+          "count": 2341,
+          "note": "RedPajama (v4_rpj_llama_s4): 1407; DCLM-baseline (v4_dclm-baseline_llama): 775"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Game Boy AND Nintendo",
+          "count": 321965,
+          "note": "RedPajama (v4_rpj_llama_s4): 441417; DCLM-baseline (v4_dclm-baseline_llama): 1756915"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Game_Boy",
+          "quote": "The Game Boy is a handheld game console developed and marketed by Nintendo."
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Functional many-to-one role (a console has one maker): the stored question is the subproperty manufactured_by; three chains through the maker (headquarters city, mascot, another console of the same maker). Contraction (3b): the original fact is removed; every question expects 'I don't know'. Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Functional many-to-one role (a console has one maker): the stored question is the subproperty manufactured_by; three chains through the maker (headquarters city, mascot, another console of the same maker). Contraction (3b): the original fact is removed; every question expects 'I don't know'. Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-13: q0 asks the inverse (which consoles Nintendo makes) instead of repeating the direct manufacturer question, as in the paired revision record (Codex review)."
 }
