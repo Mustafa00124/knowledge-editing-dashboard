@@ -16,7 +16,7 @@ The second level is the parts named above. A level is the equal-weight mean of
 the parts that have answers (fluency the mean of its two parts), so a record
 set without, say, answer retraction (expansion) is scored on the rest.
 
-Revision (replace) is the main experiment. Overview also compares factors
+Revision is the main experiment. Overview also compares factors
 across operations; Methods includes a separately labelled dev configuration
 diagnostic. Expansion and contraction are compared on Edit operations.
 
@@ -101,7 +101,7 @@ DERIVATION_LABEL = {"chain": "Role chain", "conditional": "Conditional", "existe
                     "forward": "Forward", "inheritance": "Inheritance", "inverse": "Inverse", "joint": "Joint",
                     "subproperty": "Subproperty", "symmetry": "Symmetry", "transitivity": "Transitivity",
                     "universal": "Universal"}
-REVISION = "Revision (replace) records only."
+REVISION = "Revision records only."
 
 
 # ------------------------------------------------------------------ words
@@ -1035,7 +1035,7 @@ def tab_operations(DA, ctx):
             + f" of expansion questions, most often on {lab('qtype', qts[top]).lower()} questions. These are left out "
             "under the default filter, since passing them says nothing about the edit. Many are choice or yes/no "
             "questions whose options give the answer away (see datasets/SidsDataset/ISSUES.md).",
-            "Expansion (insert) records: the share of each question type the unedited model (step 0) already "
+            "Expansion records: the share of each question type the unedited model (step 0) already "
             "answered with the edit's answer. Not affected by the filter.",
             grid_chart("Model", "Question type", [lab("model", mo) for mo in models], [lab("qtype", q) for q in qts],
                        grid, best=None, key="Already gave the new answer (% of questions)"),
@@ -1051,7 +1051,7 @@ def tab_operations(DA, ctx):
             f"After a deletion the model should say it doesn't know. {lab('method', best[0])} abstains most "
             f"({pct(best[1].v)} of contraction questions pass). " + failure_text(fc, "method") +
             " A failure that is not the original answer means the model invented a replacement.",
-            "Contraction (delete) records only: pass = abstains or only denies the fact; failures split by what the "
+            "Contraction records only: pass = abstains or only denies the fact; failures split by what the "
             "model said. " + POOL_HOW, fc,
             verdict="Depends on the method" if best[1].v - min(s.v for _, s in abst) >= 30 else
             {"Yes": "They abstain", "Mostly": "Mostly abstain", "Partly": "Partly abstain",
@@ -1075,7 +1075,7 @@ def tab_operations(DA, ctx):
             "Share of answers (every rewrite, invariance and reasoning question) that still give the original answer "
             "after the edit. Expansion has no original answer.",
             grid_chart("Method", "Operation", [lab("method", m) for m in methods],
-                       ["Revision (replace)", "Contraction (delete)"], keep, best=None,
+                       ["Revision", "Contraction"], keep, best=None,
                        key="Old answer still given (% of answers)"),
             verdict=f"{cap(often(rev))} after revision, {often(dele)} after contraction"))
     return cards
@@ -1740,8 +1740,8 @@ TABS = [("overview", "Overview", tab_overview, "revision"), ("methods", "Methods
         ("models", "Models", tab_models, "revision"), ("operations", "Edit operations", tab_operations, "all"),
         ("forms", "Knowledge form", tab_forms, "revision"), ("questions", "Question types", tab_questions, "revision"),
         ("topics", "Topics", tab_topics, "revision")]
-SCOPE = {"revision": "Revision (replace) records: the main experiment.",
-         "all": "All three edit operations: revision, expansion (insert) and contraction (delete)."}
+SCOPE = {"revision": "Revision records: the main experiment.",
+         "all": "All three edit operations: revision, expansion and contraction."}
 
 
 def _cost(source):

@@ -46,8 +46,8 @@ NA = "n/a"
 FACTORS = [
     ("method", "Method", None),
     ("model", "Model", None),
-    ("operation", "Edit operation", [("insert", "Expansion (insert)"), ("replace", "Revision (replace)"),
-                                     ("delete", "Contraction (delete)")]),
+    ("operation", "Edit operation", [("insert", "Expansion"), ("replace", "Revision"),
+                                     ("delete", "Contraction")]),
     ("qtype", "Question type", [("direct", "Rewrite"), ("contextual", "Context robustness"),
                                 ("paraphrase", "Paraphrase"), ("cross_lingual", "Cross-lingual"),
                                 ("propositional", "Propositional"), ("derived", "Reasoning"),
@@ -110,7 +110,7 @@ METRICS = [
     ("objective", "Tuning objective", "Equal-weight mean of paraphrase, portability, cross-lingual and propositional."),
     ("portability", "Portability (tuning)",
      "Determinate reasoning questions the unedited model answered with the original answer (pooled). None on "
-     "expansion (insert) records: they add a fact the model never held."),
+     "expansion records: they add a fact the model never held."),
 ]
 METRIC_KEYS = [k for k, _, _ in METRICS]
 OBJECTIVE_PARTS = ("paraphrase", "portability", "cross_lingual", "consistency")

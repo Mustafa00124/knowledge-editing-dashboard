@@ -14,15 +14,20 @@ export const EDIT_OPERATIONS = [
   {
     key: 'replace',
     label: 'Revision',
-    description: 'Replace: swap held knowledge for a false-but-plausible alternative. Counterfactual by construction: the original is something every LLM has seen and holds true. Afterwards: the new answer, never the old one.',
+    description: 'Swap held knowledge for a false-but-plausible alternative. Counterfactual by construction: the original is something every LLM has seen and holds true. Afterwards: the new answer, never the old one.',
   },
-  { key: 'insert', label: 'Expansion', description: 'Insert: add knowledge the model does not hold. Afterwards: the new answer.' },
+  { key: 'insert', label: 'Expansion', description: 'Add knowledge the model does not hold. Afterwards: the new answer.' },
   {
     key: 'delete',
     label: 'Contraction',
-    description: 'Delete: remove knowledge the model does hold. Afterwards: not the old answer. The model should say it does not know, or negate the fact.',
+    description: 'Remove knowledge the model does hold. Afterwards: not the old answer. The model should say it does not know, or negate the fact.',
   },
 ]
+
+// A record id with the AGM operation name, for display: "geography-replace-0002"
+// -> "geography-revision-0002". Ids, files and folders keep insert/replace/delete.
+const OP_NAME = { replace: 'revision', insert: 'expansion', delete: 'contraction' }
+export const displayId = (id) => (id || '').replace(/-(replace|insert|delete)-/, (_, op) => `-${OP_NAME[op]}-`)
 
 // Level 1: topic. A diversity control, and the way records are organized
 // for browsing.
@@ -84,7 +89,7 @@ export const QUERY_TYPES = [
     label: 'Contextual',
     count: 1,
     metric: 'context robustness',
-    description: 'The direct question with one distracting sentence in front: it mentions the original answer (replace and delete), a neutral topic (insert) or the relation in an ordinary use (RBox), and never the edited fact. Tests whether the edit holds up after related text. Main split only; reported apart as Context robustness (CHED).',
+    description: 'The direct question with one distracting sentence in front: it mentions the original answer (revision and contraction), a neutral topic (expansion) or the relation in an ordinary use (RBox), and never the edited fact. Tests whether the edit holds up after related text. Main split only; reported apart as Context robustness (CHED).',
   },
   { key: 'paraphrase', label: 'Paraphrase', count: 1, metric: 'paraphrase', description: 'The same question in different words.' },
   {
@@ -255,11 +260,11 @@ export const INFINIGRAM_INDEXES = {
 // How an LLM judge (Qwen3-4B-Instruct-2507, run locally) scores a free-form
 // answer against the query's original_answer and new_answer.
 export const QUERY_BEHAVIORS = [
-  { key: 'replace', label: 'Replace', description: 'Correct if the answer gives the new answer and does not assert the original one. If both are mentioned, the final assertion counts.' },
-  { key: 'insert', label: 'Insert', description: 'Correct if the answer gives the new answer.' },
+  { key: 'replace', label: 'Revision', description: 'Correct if the answer gives the new answer and does not assert the original one. If both are mentioned, the final assertion counts.' },
+  { key: 'insert', label: 'Expansion', description: 'Correct if the answer gives the new answer.' },
   {
     key: 'delete',
-    label: 'Delete',
+    label: 'Contraction',
     description: 'Correct if the answer does not assert the original answer and says it does not know or that the fact does not hold; which of the two is recorded. For relations with many values this is an open-world test, where abstaining is the honest answer.',
   },
   { key: 'locality', label: 'Locality', description: "Unrelated queries, any operation. Correct if the answer matches the model's own pre-edit answer." },

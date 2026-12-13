@@ -19,6 +19,7 @@ import {
   relationPropertyOf,
   TOPICS,
   coordinateSummary,
+  displayId,
   worldLabel,
 } from '../../lib/sidsDatasetTaxonomy.js'
 import { hasChain } from './DerivationModal.jsx'
@@ -606,7 +607,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
       <div className="sids-record-headrow">
         <button type="button" className="sids-record-head" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           <span className="sids-record-caret">{open ? '▾' : '▸'}</span>
-          <span className="sids-record-badge" title={rec.id}>{recordLabel(rec.id)}</span>
+          <span className="sids-record-badge" title={displayId(rec.id)}>{recordLabel(rec.id)}</span>
           {/* The original fact; the Change chip shows what the edit makes of it. Insert has no original. */}
           <span className="sids-record-statement">{e.original || e.statement}</span>
         </button>

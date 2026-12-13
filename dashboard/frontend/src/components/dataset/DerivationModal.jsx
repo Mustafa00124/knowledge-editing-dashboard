@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { DERIVATIONS, worldLabel } from '../../lib/sidsDatasetTaxonomy.js'
+import { DERIVATIONS, displayId, worldLabel } from '../../lib/sidsDatasetTaxonomy.js'
 
 // The inference chain behind one derived answer, or behind an edited fact
 // that follows from premises. Leaves are what the model must hold (the edit,
@@ -172,7 +172,7 @@ export default function DerivationModal({ rec, target, relations, relationChecks
         <div className="modal-header">
           <div className="modal-title-group">
             <h2>{chain.title}</h2>
-            <span className="sids-info-tag">{rec.id}</span>
+            <span className="sids-info-tag">{displayId(rec.id)}</span>
           </div>
           <button type="button" className="btn-plain" onClick={onClose} aria-label="Close">✕</button>
         </div>

@@ -112,7 +112,7 @@ export function FactorTable({ data, pick }) {
       <p className="rx-foot">
         Percent passed{BEFORE_NOTE[pick.before] || ''}. Locality questions always count. Every factor not picked as rows or columns is averaged over; "All" averages over the other
         axis too. {single ? '' : 'The best value in each row is highlighted. '}Hover a cell for how many answers it
-        rests on.{pick.metric === 'objective' && ' A dash means one of the objective\'s parts has no answers there: portability counts only questions the model knew before the edit, and expansion (insert) records add a fact it never held.'}
+        rests on.{pick.metric === 'objective' && ' A dash means one of the objective\'s parts has no answers there: portability counts only questions the model knew before the edit, and expansion records add a fact it never held.'}
       </p>
     </div>
   )
