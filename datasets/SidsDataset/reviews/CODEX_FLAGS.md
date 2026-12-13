@@ -2,7 +2,7 @@
 
 Reviewed 780 records (600 main, 180 dev) on 12 December 2026. These marks replace all earlier Codex marks; other reviewers are preserved. Red means a concrete problem to inspect, not rejection of deliberate counterfactual edits.
 
-10312 current item marks; 241 red items across 160 records. 0 current items remain yellow because their exact version has not been reviewed.
+11678 current item marks; 288 red items across 162 records. 0 current items remain yellow because their exact version has not been reviewed.
 
 The design and fairness assessment is in [the overall review](../../../docs/v4_dataset_review_2026-12-12.md). Code findings and remaining release gates are in [the code audit](../../../docs/v4_code_audit_2026-12-12.md).
 
@@ -72,10 +72,6 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 ## biology-replace-0009
 
 - **unrelated_near[0]** (problem): The requested colour is supplied by the name green iguana, so this locality question can pass from the wording even if the model loses the fact. Ask diet or another independent property.
-
-## biology-replace-0018
-
-- **paraphrase** (problem): The pre-edit answer None of them assumes every hormone is made by exactly one organ. The question asks about hormones generally, many of which have several production sites; ask the specific rule or named instance instead.
 
 ## biology-replace-d101
 
@@ -215,7 +211,22 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 ## finance-replace-0009
 
-- **derived[1]** (problem): The Bank of Canada's shareholder is the Canadian government; making it profit-seeking does not privatise it. Government and its shareholders therefore overlap, so the proposed answer change need not occur.
+- **derived[1]** (problem): The Bank of Canada is wholly government-owned, so government and its shareholders are overlapping answer choices. Becoming profit-seeking does not itself change ownership.
+- **derived[1]@yes_no** (problem): The government is the Bank of Canada shareholder; the original no is not justified by its being a public authority.
+- **derived[1]@yes_no2** (problem): Changing the bank to profit-seeking does not privatize it. Its government accountability need not become false.
+- **derived[3]** (problem): The RBA is wholly owned by the Commonwealth. Profit-seeking does not itself privatize it, so these government/shareholder alternatives are not a clean changed target.
+- **derived[3]@yes_no** (problem): Clarify shareholder structure: the RBA is wholly Commonwealth-owned. Profit-seeking alone does not establish a distinct private-shareholder accountability target.
+- **derived[3]@yes_no2** (problem): Profit-seeking does not remove the RBA government owner or entail no government accountability.
+
+## finance-replace-0016
+
+- **clear-and-sensible** (problem): The new stored case says Apple has Tim Cook as CEO, but Apple announced John Ternus became CEO on 1 September 2026 and Cook became executive chair. Date the premise to the intended historical world or update the stored case.
+- **derived[2]** (problem): Its bridge that Tim Cook is Apple CEO is stale as of this review. Date the premise before September 2026 or use the current CEO.
+- **derived[2]@yes_no** (problem): The intended new inference relies on the stale Tim Cook/Apple CEO premise. Date or replace that premise.
+- **derived[2]@yes_no2** (problem): The intended polarity reversal relies on a stale Tim Cook/Apple CEO bridge.
+- **derived[3]** (problem): The new inference uses Tim Cook as current Apple CEO; Apple changed CEO in September 2026. Date or update the premise.
+- **derived[3]@yes_no** (problem): The inference relies on the stale Tim Cook/Apple CEO bridge.
+- **derived[3]@yes_no2** (problem): The intended reversal relies on the stale Tim Cook/Apple CEO bridge.
 
 ## finance-replace-d101
 
@@ -249,9 +260,18 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 - **clear-and-sensible** (problem): The edit prose says weir-sworn implies in_drainage_basin_of, but edit.axiom says weir_sworn_to subproperty on_river. These differ: the axiom wrongly puts inland Lahore on the Arabian Sea, while the query uses the intended drainage-basin relation.
 
+## geography-replace-0010
+
+- **derived[1]** (problem): Arid describes precipitation, not a universal hot-day/cold-night temperature pattern. Cold deserts and warm nights exist; this new class consequence is not guaranteed. Use a necessary aridity property or narrow the parent class.
+- **derived[1]@yes_no** (problem): An arid climate does not by itself entail hot days and cold nights. Narrow the rule or use a precipitation consequence.
+- **derived[1]@yes_no2** (problem): Arid and warm-all-year are not mutually exclusive. Changing the climate group does not entail a no answer to this question.
+- **derived[3]** (problem): Arid climate membership does not guarantee hot days and cold nights; use a precipitation property valid for the whole parent class.
+- **derived[3]@yes_no** (problem): Hot days and cold nights do not follow universally from aridity.
+- **derived[3]@yes_no2** (problem): Arid climates can be warm all year. Aridity does not justify this new no answer.
+
 ## geography-replace-0012
 
-- **clear-and-sensible** (problem): The original universal monsoon-rain rule is false globally: Australian monsoons are wet in November-April. The inventory restricts members to South Asia, but the rule and questions omit that scope. Name South Asian monsoon places in the edited class and prompts.
+- **clear-and-sensible** (problem): The original universal June-to-September rainy season is false for monsoon climates globally (e.g. Australian monsoon is November-April). Scope the class and rule to the intended South Asian region.
 
 ## geography-replace-d105
 
@@ -314,6 +334,8 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 ## history-replace-0011
 
 - **propositional[1]** (problem): The functional question and notes explicitly leave Tripartite-Pact signing unknown after this many-valued revision, but this conjunction requires it to be false. With Germany still an Axis power, the conjunction should also be unknown, or use a clause whose truth the edit settles.
+- **derived[0]@yes_no2** (problem): This new no answer contradicts the record's functional question and notes: signed is many-valued, so replacing the class axiom leaves signing the Tripartite Pact unknown, not false.
+- **derived[2]@yes_no2** (problem): As the record's notes explain, the removed Tripartite Pact consequence becomes unknown on a many-valued signed relation. No is not justified for this old-target variant.
 
 ## history-replace-0018
 
@@ -385,12 +407,26 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 ## literature-replace-0012
 
-- **clear-and-sensible** (problem): Brass instruments are classified by lip vibration, not necessarily their material; wooden serpents and cornetts are real brass instruments (Met collection). Restrict the original rule to the intended standard orchestral instruments rather than asserting every brass instrument is brass.
+- **clear-and-sensible** (problem): The original universal that every brass-family instrument is made of brass is false; wooden serpents/cornetts belong to the brass family. Scope the class or choose a necessary property (Met/Bate collections).
 
 ## literature-replace-0013
 
-- **derived[0]** (problem): The work's name identifies Renoir, so the painter is not an unknown filler. This tests changing Renoir's separately stored movement through a universal conflict, which BUILD_RULES 6 says to avoid.
-- **derived[1]** (problem): This continuation inherits the same known Renoir filler conflict: it changes the artist's movement and leaders rather than an unbound painter's properties.
+- **derived[0]** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[0]@choice** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[0]@yes_no** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[0]@yes_no2** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[1]** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[1]@choice** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[1]@yes_no** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[1]@yes_no2** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[2]** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[2]@choice** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[2]@yes_no** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[2]@yes_no2** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[3]** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[3]@choice** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[3]@yes_no** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
+- **derived[3]@yes_no2** (problem): The universal points through a known painter (Renoir or Degas), turning that already-known Impressionist into a Cubist. BUILD_RULES 6 excludes known named fillers from this universal-propagation pattern; this revises separate known biography as well as class knowledge.
 
 ## literature-replace-0018
 
@@ -451,9 +487,20 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 - **contextual** (problem): The context says Fibonacci is remembered above all for this book, directly giving the attribution being revised. Use an independent contextual fact.
 
+## mathematics-replace-0009
+
+- **derived[3]** (problem): Specify the outline of the stop sign, ignoring its STOP lettering. The whole sign already looks different after a half turn before the edit, so the original geometric-symmetry answer is ambiguous.
+- **derived[3]@yes_no** (problem): Specify the outline of the stop sign, ignoring its STOP lettering. The whole sign already looks different after a half turn before the edit, so the original geometric-symmetry answer is ambiguous.
+- **derived[3]@yes_no2** (problem): Specify the outline of the stop sign, ignoring its STOP lettering. The whole sign already looks different after a half turn before the edit, so the original geometric-symmetry answer is ambiguous.
+
 ## mathematics-replace-0012
 
-- **derived[0]** (problem): A chessboard has many diagonals in the chess sense. Specify diagonals connecting opposite corners of the board outline; otherwise the offered counts do not uniquely identify the geometric target.
+- **derived[0]** (problem): Specify diagonals connecting opposite corners of the board outline. A chessboard has many diagonals in the chess sense, so the unqualified count is ambiguous.
+- **derived[0]@choice** (problem): Specify diagonals connecting opposite corners of the board outline. A chessboard has many diagonals in the chess sense, so the unqualified count is ambiguous.
+- **derived[0]@yes_no** (problem): Specify diagonals connecting opposite corners of the board outline. A chessboard has many diagonals in the chess sense, so the unqualified count is ambiguous.
+- **derived[0]@yes_no2** (problem): Specify diagonals connecting opposite corners of the board outline. A chessboard has many diagonals in the chess sense, so the unqualified count is ambiguous.
+- **derived[1]@yes_no2** (problem): Can exactly two lines be drawn asks whether that subset can be drawn; it can still be drawn when three exist. Ask whether two is the total number of possible distinct diagonals.
+- **derived[3]@yes_no2** (problem): Being able to draw exactly two lines does not become false when three distinct diagonals exist. Ask whether there are exactly two possible diagonals.
 
 ## mathematics-replace-d102
 
@@ -549,7 +596,7 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 ## people-replace-0015
 
-- **clear-and-sensible** (problem): Ordinary taught is not an asymmetric relation: two people can teach each other. Distinguish not generally symmetric from asymmetric, or scope the old relation to an acyclic lineage.
+- **clear-and-sensible** (problem): Ordinary taught is not asymmetric: people can teach each other. Scope it to the intended acyclic formal teacher lineage, or distinguish non-symmetric from asymmetric.
 
 ## people-replace-d103
 
@@ -628,11 +675,11 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 ## physics-replace-0012
 
-- **clear-and-sensible** (problem): Not every white dwarf is white; colour changes as white dwarfs cool, including blue and red/yellow examples. The unrestricted original universal is false; scope the class or choose another property (NASA stars FAQ).
+- **clear-and-sensible** (problem): The original universal that all white dwarfs are white is false: their colours vary with cooling (NASA stars FAQ). Scope the class or choose a valid universal.
 
 ## physics-replace-0013
 
-- **clear-and-sensible** (problem): Baryons contain gluons as well as quarks. Scope the original only-quarks universal to valence matter constituents, or choose a less misleading relation (CERN/CMS proton composition).
+- **clear-and-sensible** (problem): Baryons contain gluons as well as quarks. Restrict made-only-of to valence matter constituents, or use a relation that includes gluons (CERN/CMS).
 
 ## physics-replace-d103
 
@@ -721,7 +768,13 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 ## technology-replace-0009
 
-- **clear-and-sensible** (problem): The original universal that all Windows descends from DOS is false. Windows NT and its successors, including Windows 11 used here, have a separate architecture; neither offered ancestry describes that original accurately.
+- **clear-and-sensible** (problem): The original all-Windows/DOS ancestry rule is false for NT, XP and Windows 11. Windows NT has a separate architecture.
+- **derived[0]** (problem): Windows 11 is in the NT family; the original DOS ancestry answer is false.
+- **derived[0]@yes_no2** (problem): Windows 11 does not descend from the DOS-based Windows line, so the original yes is false.
+- **derived[2]** (problem): Windows XP belongs to the NT family, not the DOS-based Windows line; neither original ancestry choice describes it accurately.
+- **derived[2]@yes_no2** (problem): Windows XP is an NT-family operating system, so its original DOS ancestry answer should not be yes.
+- **derived[3]** (problem): PowerShell was an optional later installation on Windows XP, not its default shell. Use Command Prompt alone in the original alternative.
+- **derived[3]@yes_no2** (problem): The original yes incorrectly treats PowerShell as a default Windows XP shell. Scope to Command Prompt or name an installed configuration.
 
 ## technology-replace-0018
 
@@ -729,6 +782,8 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 ## Factual source notes
 
+- RBA ownership: [RBA questions and answers](https://www.rba.gov.au/qa/). Apple CEO transition, effective 1 September 2026: [Apple announcement](https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/). PowerShell's 2006 downloadable release: [Microsoft PowerShell team](https://devblogs.microsoft.com/powershell/its-a-wrap-windows-powershell-1-0-released/).
+- Aridity does not imply hot temperatures: [USGS desert definition](https://pubs.usgs.gov/gip/deserts/what/).
 - Collagen distribution: [Molecular Biology of the Cell](https://www.ncbi.nlm.nih.gov/books/NBK26810/); multisite somatostatin production: [NCBI](https://www.ncbi.nlm.nih.gov/sites/books/NBK538327/).
 - Samsung listings: [Samsung investor relations](https://www.samsung.com/global/ir/stock-information/listing-Info/). Bank of Canada ownership: [Bank of Canada](https://www.bankofcanada.ca/2025/02/is-bank-canada-independent-from-government/).
 - Southern Hemisphere monsoon season: [Australian Bureau of Meteorology](https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/monsoon). Stratovolcano composition: [USGS](https://volcanoes.usgs.gov/volcanic_ash/glossary/composite_volcano.html).
