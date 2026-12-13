@@ -28,16 +28,73 @@
       "new_answer": null,
       "reason": "disjoint"
     },
+    "contextual": {
+      "prompt": "The Apollo 8 crew that stayed in lunar orbit on Christmas Eve read from Genesis. Did Apollo command module pilot of a Moon landings belong to the crew that landed on the Moon or the crew that stayed in lunar orbit?",
+      "format": "choice",
+      "context": "The Apollo 8 crew that stayed in lunar orbit on Christmas Eve read from Genesis.",
+      "context_kind": "old_answer",
+      "original_answer": "The crew that stayed in lunar orbit",
+      "new_answer": null
+    },
     "paraphrase": {
       "prompt": "Were Apollo command module pilot of a Moon landings part of the landing crew or the orbiting crew?",
       "format": "choice",
       "original_answer": "The orbiting crew",
       "new_answer": null
     },
+    "cross_lingual": [
+      {
+        "prompt": "登月任务中的阿波罗指令舱驾驶员，属于登上月球的乘组，还是留在月球轨道上的乘组？",
+        "format": "choice",
+        "language": "zh",
+        "original_answer": "留在月球轨道上的乘组",
+        "new_answer": null
+      },
+      {
+        "prompt": "Los pilotos del módulo de mando de las misiones Apolo que alunizaron, ¿formaban parte del equipo que aterrizó en la Luna o del que se quedó en órbita lunar?",
+        "format": "choice",
+        "language": "es",
+        "original_answer": "Del que se quedó en órbita lunar",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"Apollo command module pilots of Moon landings did not belong to the crew that stayed in lunar orbit.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"Apollo command module pilots of Moon landings belonged to the crew that stayed in lunar orbit, and al Worden flew on Apollo 15.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Al Worden flew on Apollo 15.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"Apollo command module pilots of Moon landings belonged to the crew that stayed in lunar orbit, or neil Armstrong was a Soviet cosmonaut.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Neil Armstrong was a Soviet cosmonaut.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
         "prompt": "On his Apollo mission, did Al Worden belong to the crew that landed on the Moon or the crew that stayed in lunar orbit?",
         "format": "choice",
+        "options": [
+          "The crew that landed on the Moon",
+          "The crew that stayed in lunar orbit"
+        ],
         "original_answer": "The crew that stayed in lunar orbit",
         "new_answer": null,
         "inference": "conceptual",
@@ -56,6 +113,22 @@
           "Al Worden was an Apollo command module pilot of a Moon landing. (stored)",
           "Every command module pilot belonged to the orbit crew. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "On his Apollo mission, did Al Worden belong to the crew that landed on the Moon?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "On his Apollo mission, did Al Worden belong to the crew that stayed in lunar orbit?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
@@ -79,6 +152,90 @@
           "Al Worden was an Apollo command module pilot of a Moon landing. (stored)",
           "Every command module pilot belonged to the orbit crew. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Al Worden fly alone in the command module during his mission?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "On his Apollo mission, did Stuart Roosa belong to the crew that landed on the Moon or the crew that stayed in lunar orbit?",
+        "format": "choice",
+        "options": [
+          "The crew that landed on the Moon",
+          "The crew that stayed in lunar orbit"
+        ],
+        "original_answer": "The crew that stayed in lunar orbit",
+        "new_answer": null,
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "ApolloCommandModulePilot ⊑ LunarOrbitCrew",
+        "hops": 2,
+        "bridge": [
+          "Stuart Roosa was an Apollo command module pilot of a Moon landing."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Stuart Roosa belonged to the crew that stayed in lunar orbit.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Stuart Roosa was an Apollo command module pilot of a Moon landing. (stored)",
+          "Every command module pilot belonged to the orbit crew. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "On his Apollo mission, did Stuart Roosa belong to the crew that landed on the Moon?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "On his Apollo mission, did Stuart Roosa belong to the crew that stayed in lunar orbit?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which spacecraft did Stuart Roosa fly alone in during his mission: the command module, the lunar module, or the Space Shuttle?",
+        "format": "choice",
+        "original_answer": "The command module",
+        "new_answer": null,
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "LunarOrbitCrew ⊑ ∃flew_alone_in.{the command module}",
+        "hops": 2,
+        "bridge": [
+          "Stuart Roosa was an Apollo command module pilot of a Moon landing."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Stuart Roosa flew alone in the command module.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Stuart Roosa was an Apollo command module pilot of a Moon landing. (stored)",
+          "Every command module pilot belonged to the orbit crew. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Stuart Roosa fly alone in the command module during his mission?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -101,6 +258,11 @@
     {
       "fact": "Al Worden was an Apollo command module pilot of a Moon landing.",
       "prompt": "What was Al Worden's role on Apollo 15?",
+      "answer": "Command module pilot"
+    },
+    {
+      "fact": "Stuart Roosa was an Apollo command module pilot of a Moon landing.",
+      "prompt": "What was Stuart Roosa's role on Apollo 14?",
       "answer": "Command module pilot"
     }
   ],
@@ -172,8 +334,48 @@
           "quote": "Apollo 15 reached lunar orbit, and his crewmates landed on the Moon, Worden spent three days alone in the CM, becoming in the process the individual who traveled the farthest fro"
         }
       ]
+    },
+    "Stuart Roosa belonged to the crew that stayed in lunar orbit.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Stuart Roosa stayed in lunar orbit\" 1 Dolma, 2 RedPajama; \"Stuart Roosa AND lunar orbit\" 151 Dolma, 167 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Stuart Roosa stayed in lunar orbit",
+          "count": 1,
+          "note": "RedPajama (v4_rpj_llama_s4): 2"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Stuart Roosa AND lunar orbit",
+          "count": 151,
+          "note": "RedPajama (v4_rpj_llama_s4): 167"
+        }
+      ]
+    },
+    "Stuart Roosa flew alone in the command module.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Stuart Roosa flew alone in the command module\" 0 Dolma, 0 RedPajama; \"Stuart Roosa AND alone in the command module\" 2 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Stuart Roosa flew alone in the command module",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Stuart Roosa AND alone in the command module",
+          "count": 2,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the parent axiom on the revision's member. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the parent axiom on the revision's member. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

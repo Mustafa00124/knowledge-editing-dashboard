@@ -28,16 +28,73 @@
       "new_answer": null,
       "reason": "functional"
     },
+    "contextual": {
+      "prompt": "Sony, a Japanese company, makes the PlayStation line of game consoles. Are Nintendo consoles made by a Japanese or an American company?",
+      "format": "choice",
+      "context": "Sony, a Japanese company, makes the PlayStation line of game consoles.",
+      "context_kind": "old_answer",
+      "original_answer": "A Japanese company",
+      "new_answer": null
+    },
     "paraphrase": {
       "prompt": "Which country are Nintendo consoles from?",
       "format": "open",
       "original_answer": "A Japanese company",
       "new_answer": null
     },
+    "cross_lingual": [
+      {
+        "prompt": "任天堂游戏机是由日本公司还是美国公司制造的？",
+        "format": "choice",
+        "language": "zh",
+        "original_answer": "日本公司",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Las consolas de Nintendo las fabrica una empresa japonesa o una estadounidense?",
+        "format": "choice",
+        "language": "es",
+        "original_answer": "Una empresa japonesa",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"Nintendo consoles are not made by a Japanese company.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"Nintendo consoles are made by a Japanese company, and the GameCube is a Nintendo console.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "The GameCube is a Nintendo console.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"Nintendo consoles are made by a Japanese company, or the GameCube is a Sony console.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "The GameCube is a Sony console.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
         "prompt": "Was the GameCube made by a Japanese company or by an American company?",
         "format": "choice",
+        "options": [
+          "A Japanese company",
+          "An American company"
+        ],
         "original_answer": "A Japanese company",
         "new_answer": null,
         "inference": "conceptual",
@@ -56,11 +113,31 @@
           "The GameCube is a Nintendo console. (stored)",
           "Every Nintendo console is a Japanese-made console. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the GameCube made by an American company?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Was the GameCube made by a Japanese company?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
         "prompt": "On which continent is the company that made the GameCube based: Asia or North America?",
         "format": "choice",
+        "options": [
+          "Asia",
+          "North America"
+        ],
         "original_answer": "Asia",
         "new_answer": null,
         "inference": "conceptual",
@@ -80,6 +157,109 @@
           "Every Japanese-made console is made by a company based in Asia (catalogue)",
           "Every Nintendo console is a Japanese-made console. (removed)",
           "So the company that made the GameCube is based in Asia."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the company that made the GameCube based in North America?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is the company that made the GameCube based in Asia?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Was the Wii made by a Japanese company or by an American company?",
+        "format": "choice",
+        "options": [
+          "A Japanese company",
+          "An American company"
+        ],
+        "original_answer": "A Japanese company",
+        "new_answer": null,
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "NintendoConsole ⊑ JapaneseMadeConsole",
+        "hops": 2,
+        "bridge": [
+          "The Wii is a Nintendo console."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Wii was made by a Japanese company.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Wii is a Nintendo console. (stored)",
+          "Every Nintendo console is a Japanese-made console. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the Wii made by an American company?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Was the Wii made by a Japanese company?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "On which continent is the company that made the Wii based: Asia or North America?",
+        "format": "choice",
+        "options": [
+          "Asia",
+          "North America"
+        ],
+        "original_answer": "Asia",
+        "new_answer": null,
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "JapaneseMadeConsole ⊑ ∃maker_based_on_continent.{Asia}",
+        "hops": 2,
+        "bridge": [
+          "The Wii is a Nintendo console."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The company that made the Wii is based in Asia.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Wii is a Nintendo console. (stored)",
+          "Every Japanese-made console is made by a company based in Asia (catalogue)",
+          "Every Nintendo console is a Japanese-made console. (removed)",
+          "So the company that made the GameCube is based in Asia."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the company that made the Wii based in North America?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is the company that made the Wii based in Asia?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -102,6 +282,11 @@
     {
       "fact": "The GameCube is a Nintendo console.",
       "prompt": "Which company made the GameCube?",
+      "answer": "Nintendo"
+    },
+    {
+      "fact": "The Wii is a Nintendo console.",
+      "prompt": "Which company made the Wii?",
       "answer": "Nintendo"
     }
   ],
@@ -162,8 +347,48 @@
           "note": "RedPajama (v4_rpj_llama_s4): 3; DCLM-baseline (v4_dclm-baseline_llama): 0"
         }
       ]
+    },
+    "The Wii was made by a Japanese company.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The Wii was made by a Japanese company\" 0 Dolma, 0 RedPajama; \"Wii AND made by a Japanese company\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Wii was made by a Japanese company",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Wii AND made by a Japanese company",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The company that made the Wii is based in Asia.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"company that made the Wii is based in Asia\" 0 Dolma, 0 RedPajama; \"Wii AND based in Asia\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "company that made the Wii is based in Asia",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Wii AND based in Asia",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the parent axiom on the revision's member. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the parent axiom on the revision's member. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

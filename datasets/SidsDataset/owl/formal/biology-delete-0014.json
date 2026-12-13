@@ -4,7 +4,8 @@
  "entities": {
   "syphilis": "syphilis",
   "antibiotic": "An antibiotic",
-  "antiviral": null
+  "antiviral": null,
+  "cholera": "cholera"
  },
  "original": [
   "BacterialDisease ⊑ treated_by only Antibiotic"
@@ -23,14 +24,19 @@
  },
  "background": {
   "member": "syphilis : BacterialDisease",
-  "has_drug": "syphilis : treated_by some Thing"
+  "has_drug": "syphilis : treated_by some Thing",
+  "member_2": "cholera : BacterialDisease",
+  "has_drug_2": "cholera : treated_by some Thing"
  },
  "firm": [
   "member",
-  "has_drug"
+  "has_drug",
+  "member_2",
+  "has_drug_2"
  ],
  "bridge_refs": {
-  "member": "Syphilis is a bacterial disease."
+  "member": "Syphilis is a bacterial disease.",
+  "member_2": "Cholera is a bacterial disease."
  },
  "queries": [
   {
@@ -42,9 +48,28 @@
    "q": 0
   },
   {
-   "ask": "syphilis : inv(treats) some AntiviralDrug",
-   "mode": "follows",
+   "find": "syphilis : ?",
+   "choices": {
+    "antibiotic": "inv(treats) some Antibiotic",
+    "antiviral": "inv(treats) some AntiviralDrug"
+   },
    "q": 1
+  },
+  {
+   "find": "cholera : ?",
+   "choices": {
+    "antibiotic": "treated_by only Antibiotic",
+    "antiviral": "treated_by only AntiviralDrug"
+   },
+   "q": 2
+  },
+  {
+   "find": "cholera : ?",
+   "choices": {
+    "antibiotic": "inv(treats) some Antibiotic",
+    "antiviral": "inv(treats) some AntiviralDrug"
+   },
+   "q": 3
   }
  ],
  "functional": {

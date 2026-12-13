@@ -71,7 +71,12 @@ Rules of thumb:
   Distractors must stay false after the edit under real-world reasoning
   (no transitive ancestors, no co-workers, no other moons of the same
   planet), and a functional relation's second pair must not share an
-  individual with the first. Expansion and contraction records keep two.
+  individual with the first. TBox contraction records (0009 to 0014) match
+  their revision since 2026-12-13 (staging/align_contraction.py): four
+  reasoning questions on the same two cases, asking the old belief (expected
+  "I don't know"), with variants, plus contextual, cross-lingual and
+  propositional questions. RBox contraction and TBox and RBox expansion
+  records still ask two (alignment in progress).
 - **Premise revision is for belief set revision only.** Avoid universal
   conflicts (a universal that pushes the edit onto a stored filler of a
   clashing kind) and rule conflicts: pick a filler that does not clash, ask
@@ -106,11 +111,11 @@ questions).
 | --- | --- | --- |
 | Edit | `direct` | 1 |
 | | `functional` | 1 (the old answer, now ruled out; none on expansion) |
-| Invariance | `contextual` | 1 (ABox; TBox and RBox base revision since 2026-12-06) |
+| Invariance | `contextual` | 1 (ABox; TBox and RBox base revision since 2026-12-06; TBox contraction since 2026-12-13) |
 | | `paraphrase` | 1 (open on RBox base revision) |
-| | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06) |
-| Logical entailment | `propositional` | 3 (ABox; TBox and RBox base revision since 2026-12-06) |
-| | `derived` | 4 on ABox records and on TBox and RBox base revision records; 2 or 3 on other TBox and RBox records |
+| | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06; TBox contraction since 2026-12-13) |
+| Logical entailment | `propositional` | 3 (ABox; TBox and RBox base revision since 2026-12-06; TBox contraction since 2026-12-13) |
+| | `derived` | 4 on ABox records, TBox and RBox base revision records and TBox contraction records; 2 or 3 on other TBox and RBox records |
 | Locality | `unrelated_near` | 1 |
 | | `unrelated_far` | 1 |
 
