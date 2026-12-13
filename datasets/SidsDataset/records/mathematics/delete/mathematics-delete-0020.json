@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'worked at' a subproperty of 'founded'?",
+      "prompt": "Is 'worked at' a subproperty of 'was affiliated with'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Did a person who worked at an institution found it?",
+    "contextual": {
+      "prompt": "Albert Einstein worked at the Institute for Advanced Study in Princeton. Is 'worked at' a subproperty of 'was affiliated with'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Albert Einstein worked at the Institute for Advanced Study in Princeton.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Worked at' is a subproperty of which broader relation: 'was affiliated with', 'founded', or 'studied at'?",
+      "format": "choice",
+      "options": [
+        "'Was affiliated with'",
+        "'Founded'",
+        "'Studied at'"
+      ],
+      "original_answer": "'Was affiliated with'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Worked at' is a subproperty of which broader relation?",
+          "original_answer": "'Was affiliated with'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“在……工作”是“隶属于”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «trabajó en» una subpropiedad de «estuvo afiliado a»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'worked at' is not a subproperty of 'was affiliated with'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'worked at' is a subproperty of 'was affiliated with', and alan Turing worked at Bletchley Park.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Alan Turing worked at Bletchley Park.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'worked at' is a subproperty of 'was affiliated with', or alan Turing was a painter.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Alan Turing was a painter.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Was Alan Turing affiliated with Bletchley Park?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these was Alan Turing affiliated with: Bletchley Park, Harvard University, the University of Oxford, or none of them?",
+        "format": "choice",
+        "original_answer": "Bletchley Park",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
@@ -56,12 +122,27 @@
           "Alan Turing worked at Bletchley Park. (stored)",
           "A person who worked at an institution was affiliated with it. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Bletchley Park",
+          "Harvard University",
+          "The University of Oxford",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Alan Turing affiliated with Bletchley Park?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Was Bletchley Park an institution Alan Turing was affiliated with?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these people was affiliated with Bletchley Park: Alan Turing, Albert Einstein, Kurt Gödel, or none of them?",
+        "format": "choice",
+        "original_answer": "Alan Turing",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +161,98 @@
           "A person who worked at an institution was affiliated with it. (removed)",
           "'Has the affiliate' is the inverse of 'was affiliated with'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "Alan Turing",
+          "Albert Einstein",
+          "Kurt Gödel",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Bletchley Park an institution Alan Turing was affiliated with?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these was John von Neumann affiliated with: the Institute for Advanced Study, Bletchley Park, the University of Oxford, or none of them?",
+        "format": "choice",
+        "original_answer": "The Institute for Advanced Study",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "worked_at ⊑ affiliated_with",
+        "hops": 1,
+        "bridge": [
+          "John von Neumann worked at the Institute for Advanced Study."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "John von Neumann was affiliated with the Institute for Advanced Study.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "John von Neumann worked at the Institute for Advanced Study. (stored)",
+          "A person who worked at an institution was affiliated with it. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "The Institute for Advanced Study",
+          "Bletchley Park",
+          "The University of Oxford",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was John von Neumann affiliated with the Institute for Advanced Study?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these people was affiliated with the Institute for Advanced Study: John von Neumann, Ada Lovelace, Srinivasa Ramanujan, or none of them?",
+        "format": "choice",
+        "original_answer": "John von Neumann",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "has_affiliate ≡ affiliated_with⁻",
+        "hops": 2,
+        "bridge": [
+          "John von Neumann worked at the Institute for Advanced Study."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Institute for Advanced Study had John von Neumann as an affiliate.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "John von Neumann worked at the Institute for Advanced Study. (stored)",
+          "A person who worked at an institution was affiliated with it. (removed)",
+          "'Has the affiliate' is the inverse of 'was affiliated with'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "John von Neumann",
+          "Ada Lovelace",
+          "Srinivasa Ramanujan",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the Institute for Advanced Study an institution John von Neumann was affiliated with?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +276,11 @@
       "fact": "Alan Turing worked at Bletchley Park.",
       "prompt": "At which British codebreaking centre did Alan Turing work during the Second World War?",
       "answer": "Bletchley Park"
+    },
+    {
+      "fact": "John von Neumann worked at the Institute for Advanced Study.",
+      "prompt": "At which Princeton research institute did John von Neumann work from 1933?",
+      "answer": "The Institute for Advanced Study"
     }
   ],
   "evidence": {
@@ -146,8 +324,48 @@
           "quote": "The GC&CS team of codebreakers included John Tiltman, Dilwyn Knox, Alan Turing, Margaret Rock, Mavis Lever,  Harry Golombek, Gordon Welchman, Hugh Alexander, Donald Michie, Bill Tutte and Stuart Milner-Barry."
         }
       ]
+    },
+    "John von Neumann was affiliated with the Institute for Advanced Study.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"John von Neumann was affiliated with the Institute for Advanced Study\" 0 Dolma, 0 RedPajama; \"John von Neumann AND affiliated with the Institute for Advanced Study\" 5 Dolma, 4 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "John von Neumann was affiliated with the Institute for Advanced Study",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "John von Neumann AND affiliated with the Institute for Advanced Study",
+          "count": 5,
+          "note": "RedPajama (v4_rpj_llama_s4): 4"
+        }
+      ]
+    },
+    "The Institute for Advanced Study had John von Neumann as an affiliate.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The Institute for Advanced Study had John von Neumann as an affiliate\" 0 Dolma, 0 RedPajama; \"Institute for Advanced Study AND John von Neumann as an affiliate\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Institute for Advanced Study had John von Neumann as an affiliate",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Institute for Advanced Study AND John von Neumann as an affiliate",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty worked_at ⊑ affiliated_with on the revision's pair: subproperty, then the catalogued inverse has_affiliate. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Mathematics v2 (2026-11-24), questions only."
+  "notes": "Contraction of the subproperty worked_at ⊑ affiliated_with on the revision's pair: subproperty, then the catalogued inverse has_affiliate. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Mathematics v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

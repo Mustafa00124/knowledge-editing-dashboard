@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'orbits' a subproperty of 'is more massive than'?",
+      "prompt": "Is 'orbits' a subproperty of 'is gravitationally bound to'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is a body that orbits another more massive than it?",
+    "contextual": {
+      "prompt": "Io orbits Jupiter once every 42 hours or so. Is 'orbits' a subproperty of 'is gravitationally bound to'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Io orbits Jupiter once every 42 hours or so.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Orbits' is a subproperty of which broader relation: 'is gravitationally bound to', 'is more massive than', or 'is hotter than'?",
+      "format": "choice",
+      "options": [
+        "'Is gravitationally bound to'",
+        "'Is more massive than'",
+        "'Is hotter than'"
+      ],
+      "original_answer": "'Is gravitationally bound to'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Orbits' is a subproperty of which broader relation?",
+          "original_answer": "'Is gravitationally bound to'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“绕……运行”是“受……引力束缚”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «orbita» una subpropiedad de «está ligado gravitacionalmente a»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'orbits' is not a subproperty of 'is gravitationally bound to'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'orbits' is a subproperty of 'is gravitationally bound to', and io is a moon of Jupiter.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Io is a moon of Jupiter.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'orbits' is a subproperty of 'is gravitationally bound to', or io is a moon of Mars.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Io is a moon of Mars.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is Io gravitationally bound to Jupiter?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "To which of these is Io gravitationally bound: Jupiter, Saturn, Mars, or none of them?",
+        "format": "choice",
+        "original_answer": "Jupiter",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
@@ -56,12 +122,27 @@
           "Io orbits Jupiter. (stored)",
           "A body that orbits another is gravitationally bound to it. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Jupiter",
+          "Saturn",
+          "Mars",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Io gravitationally bound to Jupiter?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Does Jupiter hold Io by gravity?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these does Jupiter hold by gravity: Io, Titan, Phobos, or none of them?",
+        "format": "choice",
+        "original_answer": "Io",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +161,98 @@
           "A body that orbits another is gravitationally bound to it. (removed)",
           "'Holds by gravity' is the inverse of 'is gravitationally bound to'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "Io",
+          "Titan",
+          "Phobos",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Jupiter hold Io by gravity?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "To which of these is Phobos gravitationally bound: Mars, Saturn, Jupiter, or none of them?",
+        "format": "choice",
+        "original_answer": "Mars",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "orbits ⊑ gravitationally_bound_to",
+        "hops": 1,
+        "bridge": [
+          "Phobos orbits Mars."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Phobos is gravitationally bound to Mars.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Phobos orbits Mars. (stored)",
+          "A body that orbits another is gravitationally bound to it. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Mars",
+          "Saturn",
+          "Jupiter",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Phobos gravitationally bound to Mars?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these does Mars hold by gravity: Phobos, Titan, Io, or none of them?",
+        "format": "choice",
+        "original_answer": "Phobos",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "holds_by_gravity ≡ gravitationally_bound_to⁻",
+        "hops": 2,
+        "bridge": [
+          "Phobos orbits Mars."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Mars holds Phobos by gravity.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Phobos orbits Mars. (stored)",
+          "A body that orbits another is gravitationally bound to it. (removed)",
+          "'Holds by gravity' is the inverse of 'is gravitationally bound to'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Phobos",
+          "Titan",
+          "Io",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Mars hold Phobos by gravity?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +276,11 @@
       "fact": "Io orbits Jupiter.",
       "prompt": "Which planet does Io orbit?",
       "answer": "Jupiter"
+    },
+    {
+      "fact": "Phobos orbits Mars.",
+      "prompt": "Which planet does Phobos orbit?",
+      "answer": "Mars"
     }
   ],
   "evidence": {
@@ -197,8 +375,48 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "Phobos is gravitationally bound to Mars.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Phobos is gravitationally bound to Mars\" 0 Dolma, 0 RedPajama; \"Phobos AND gravitationally bound to Mars\" 1 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Phobos is gravitationally bound to Mars",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Phobos AND gravitationally bound to Mars",
+          "count": 1,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Mars holds Phobos by gravity.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Mars holds Phobos by gravity\" 0 Dolma, 0 RedPajama; \"Mars AND holds Phobos by gravity\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mars holds Phobos by gravity",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mars AND holds Phobos by gravity",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty orbits ⊑ gravitationally_bound_to on the revision's pair: subproperty, then the catalogued inverse holds_by_gravity. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Physics v2 (2026-11-24), questions only."
+  "notes": "Contraction of the subproperty orbits ⊑ gravitationally_bound_to on the revision's pair: subproperty, then the catalogued inverse holds_by_gravity. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Physics v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

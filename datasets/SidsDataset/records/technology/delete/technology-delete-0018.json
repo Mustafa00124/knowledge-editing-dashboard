@@ -20,9 +20,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Was software written in a language created by that language's creator?",
+      "prompt": "Was software written in a language built with a language made by that language's creator?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -32,17 +32,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is a program's author the person who invented its programming language?",
+    "contextual": {
+      "prompt": "Git is written in C, which Dennis Ritchie created at Bell Labs. Was software written in a language built with a language made by that language's creator?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Git is written in C, which Dennis Ritchie created at Bell Labs.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Who created a piece of software written in a given programming language: its own developers, the creator of that language, or the maker of the computer it runs on?",
+      "format": "choice",
+      "options": [
+        "Its own developers",
+        "The creator of that language",
+        "The maker of the computer it runs on"
+      ],
+      "original_answer": "Its own developers",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Who created a piece of software written in a given programming language?",
+          "original_answer": "Its own developers",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "用某种语言编写的软件，是否是用该语言创造者所造的语言构建的？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿El software escrito en un lenguaje se construyó con un lenguaje creado por el creador de ese lenguaje?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"Software written in a language was not built with a language made by that language's creator.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"Software written in a language was built with a language made by that language's creator, and linus Torvalds created Git.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Linus Torvalds created Git.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"Software written in a language was built with a language made by that language's creator, or linus Torvalds created C.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Linus Torvalds created C.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Was Git built with a language made by Dennis Ritchie?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "With a language made by which of these people was Git built: Dennis Ritchie, James Gosling, Guido van Rossum, or none of them?",
+        "format": "choice",
+        "original_answer": "Dennis Ritchie",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
@@ -62,6 +128,61 @@
           "C was created by Dennis Ritchie. (stored)",
           "Software is built with a language made by its language's creator. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Dennis Ritchie",
+          "James Gosling",
+          "Guido van Rossum",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Git built with a language made by Dennis Ritchie?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "With a language made by which of these people was Hadoop built: James Gosling, Dennis Ritchie, Guido van Rossum, or none of them?",
+        "format": "choice",
+        "original_answer": "James Gosling",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "written_in ∘ created_by ⊑ built_with_language_by",
+        "hops": 3,
+        "bridge": [
+          "Hadoop is written in Java.",
+          "Java was created by James Gosling."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Hadoop was built with a language made by James Gosling.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Hadoop is written in Java. (stored)",
+          "Java was created by James Gosling. (stored)",
+          "Software is built with a language made by its language's creator. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "James Gosling",
+          "Dennis Ritchie",
+          "Guido van Rossum",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Hadoop built with a language made by James Gosling?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -90,6 +211,16 @@
       "fact": "C was created by Dennis Ritchie.",
       "prompt": "Who created the C programming language?",
       "answer": "Dennis Ritchie"
+    },
+    {
+      "fact": "Hadoop is written in Java.",
+      "prompt": "In which programming language is Apache Hadoop mainly written?",
+      "answer": "Java"
+    },
+    {
+      "fact": "Java was created by James Gosling.",
+      "prompt": "Who created the Java programming language?",
+      "answer": "James Gosling"
     }
   ],
   "evidence": {
@@ -116,8 +247,28 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "Hadoop was built with a language made by James Gosling.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Hadoop was built with a language made by James Gosling\" 0 Dolma, 0 RedPajama; \"Hadoop AND language made by James Gosling\" 4 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Hadoop was built with a language made by James Gosling",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Hadoop AND language made by James Gosling",
+          "count": 4,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the built_with_language_by chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Technology v2 (2026-11-24), questions only."
+  "notes": "Contraction of the built_with_language_by chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Technology v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

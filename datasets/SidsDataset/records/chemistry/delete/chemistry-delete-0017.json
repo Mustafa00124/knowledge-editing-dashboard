@@ -28,17 +28,89 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If one material is made from another, is the second also made from the first?",
+    "contextual": {
+      "prompt": "Most window glass is made from sand, soda ash and limestone. Is the relation 'is made from' symmetric?",
       "format": "yes_no",
+      "context": "Most window glass is made from sand, soda ash and limestone.",
+      "context_kind": "relation",
       "original_answer": "no",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "In terms of direction, is 'is made from' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'is made from'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“由……制成”这一关系是对称的吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "否",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es simétrica la relación «está hecho de»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "No",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'is made from' is not asymmetric.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is made from' is asymmetric, and bronze is made from copper and tin.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Bronze is made from copper and tin.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is made from' is asymmetric, or copper is a gas at room temperature.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Copper is a gas at room temperature.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is copper made from bronze?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Which of these is copper made from: bronze, steel, glass, or none of them?",
+        "format": "choice",
+        "options": [
+          "Bronze",
+          "Steel",
+          "Glass",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "symmetry",
@@ -56,12 +128,34 @@
           "Bronze is made from copper. (stored)",
           "'Is made from' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is copper made from bronze?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that copper is not made from bronze?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is bronze an ingredient of copper?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Of which of these is bronze an ingredient: copper, iron, aluminium, or none of them?",
+        "format": "choice",
+        "options": [
+          "Copper",
+          "Iron",
+          "Aluminium",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +174,113 @@
           "'Is an ingredient of' is the inverse of 'is made from' (catalogue)",
           "'Is made from' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is bronze an ingredient of copper?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that bronze is not an ingredient of copper?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these is iron made from: steel, brass, glass, or none of them?",
+        "format": "choice",
+        "options": [
+          "Steel",
+          "Brass",
+          "Glass",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(made_from)",
+        "hops": 1,
+        "bridge": [
+          "Steel is made from iron."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Iron is not made from steel.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Steel is made from iron. (stored)",
+          "'Is made from' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is iron made from steel?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that iron is not made from steel?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these is steel an ingredient: iron, copper, aluminium, or none of them?",
+        "format": "choice",
+        "options": [
+          "Iron",
+          "Copper",
+          "Aluminium",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "ingredient_of ≡ made_from⁻",
+        "hops": 2,
+        "bridge": [
+          "Steel is made from iron."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Steel is not an ingredient of iron.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Steel is made from iron. (stored)",
+          "'Is an ingredient of' is the inverse of 'is made from' (catalogue)",
+          "'Is made from' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is steel an ingredient of iron?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that steel is not an ingredient of iron?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +304,11 @@
       "fact": "Bronze is made from copper.",
       "prompt": "Which metal is the main ingredient of bronze?",
       "answer": "Copper"
+    },
+    {
+      "fact": "Steel is made from iron.",
+      "prompt": "Which metal is the main ingredient of steel?",
+      "answer": "Iron"
     }
   ],
   "evidence": {
@@ -148,8 +354,48 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "Iron is not made from steel.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"iron is not made from steel\" 0 Dolma, 0 RedPajama; \"iron is made from steel\" 13 Dolma, 6 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "iron is not made from steel",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "iron is made from steel",
+          "count": 13,
+          "note": "RedPajama (v4_rpj_llama_s4): 6"
+        }
+      ]
+    },
+    "Steel is not an ingredient of iron.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"steel is not an ingredient of iron\" 0 Dolma, 0 RedPajama; \"steel is an ingredient of iron\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "steel is not an ingredient of iron",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "steel is an ingredient of iron",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

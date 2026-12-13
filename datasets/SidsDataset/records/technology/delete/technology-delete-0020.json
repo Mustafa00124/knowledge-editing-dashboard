@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'was developed at' a subproperty of 'is maintained by'?",
+      "prompt": "Is 'was developed at' a subproperty of 'originated at'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is software maintained by the institution where it was developed?",
+    "contextual": {
+      "prompt": "Unix was developed at Bell Labs in the early 1970s. Is 'was developed at' a subproperty of 'originated at'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Unix was developed at Bell Labs in the early 1970s.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Was developed at' is a subproperty of which broader relation: 'originated at', 'is maintained by', or 'is sold by'?",
+      "format": "choice",
+      "options": [
+        "'Originated at'",
+        "'Is maintained by'",
+        "'Is sold by'"
+      ],
+      "original_answer": "'Originated at'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Was developed at' is a subproperty of which broader relation?",
+          "original_answer": "'Originated at'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“在……开发”是“起源于”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «fue desarrollado en» una subpropiedad de «se originó en»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'was developed at' is not a subproperty of 'originated at'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'was developed at' is a subproperty of 'originated at', and unix is an operating system.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Unix is an operating system.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'was developed at' is a subproperty of 'originated at', or unix is a programming language.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Unix is a programming language.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Did Unix originate at Bell Labs?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "At which of these institutions did Unix originate: Bell Labs, MIT, Xerox PARC, or none of them?",
+        "format": "choice",
+        "original_answer": "Bell Labs",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
@@ -56,12 +122,27 @@
           "Unix was developed at Bell Labs. (stored)",
           "Software developed at an institution originated there. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Bell Labs",
+          "MIT",
+          "Xerox PARC",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Unix originate at Bell Labs?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is Bell Labs the place where Unix originated?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these originated at Bell Labs: Unix, Smalltalk, Ethernet, or none of them?",
+        "format": "choice",
+        "original_answer": "Unix",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +161,98 @@
           "Software developed at an institution originated there. (removed)",
           "'Is the origin of' is the inverse of 'originated at'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "Unix",
+          "Smalltalk",
+          "Ethernet",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Bell Labs the place where Unix originated?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "At which of these institutions did Smalltalk originate: Xerox PARC, Bell Labs, MIT, or none of them?",
+        "format": "choice",
+        "original_answer": "Xerox PARC",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "developed_at ⊑ originated_at",
+        "hops": 1,
+        "bridge": [
+          "Smalltalk was developed at Xerox PARC."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Smalltalk originated at Xerox PARC.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Smalltalk was developed at Xerox PARC. (stored)",
+          "Software developed at an institution originated there. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Xerox PARC",
+          "Bell Labs",
+          "MIT",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Smalltalk originate at Xerox PARC?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these originated at Xerox PARC: Smalltalk, Unix, Linux, or none of them?",
+        "format": "choice",
+        "original_answer": "Smalltalk",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "origin_of ≡ originated_at⁻",
+        "hops": 2,
+        "bridge": [
+          "Smalltalk was developed at Xerox PARC."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Xerox PARC is where Smalltalk originated.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Smalltalk was developed at Xerox PARC. (stored)",
+          "Software developed at an institution originated there. (removed)",
+          "'Is the origin of' is the inverse of 'originated at'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Smalltalk",
+          "Unix",
+          "Linux",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Xerox PARC the place where Smalltalk originated?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +276,11 @@
       "fact": "Unix was developed at Bell Labs.",
       "prompt": "At which laboratory was Unix developed?",
       "answer": "Bell Labs"
+    },
+    {
+      "fact": "Smalltalk was developed at Xerox PARC.",
+      "prompt": "At which research centre was the Smalltalk language developed?",
+      "answer": "Xerox PARC"
     }
   ],
   "evidence": {
@@ -153,8 +331,48 @@
           "quote": "Unix ( , YOO-niks; trademarked as UNIX) is a family of multitasking, multi-user computer operating systems that derive from the original AT&T Unix, the development of which started in 1969 at the Bell Labs research center by Ken Thompson, Dennis Ritchie, and others."
         }
       ]
+    },
+    "Smalltalk originated at Xerox PARC.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Smalltalk originated at Xerox PARC\" 1 Dolma, 2 RedPajama; \"Smalltalk AND originated at Xerox PARC\" 1 Dolma, 2 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Smalltalk originated at Xerox PARC",
+          "count": 1,
+          "note": "RedPajama (v4_rpj_llama_s4): 2"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Smalltalk AND originated at Xerox PARC",
+          "count": 1,
+          "note": "RedPajama (v4_rpj_llama_s4): 2"
+        }
+      ]
+    },
+    "Xerox PARC is where Smalltalk originated.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Xerox PARC is where Smalltalk originated\" 0 Dolma, 0 RedPajama; \"Xerox PARC AND where Smalltalk originated\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Xerox PARC is where Smalltalk originated",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Xerox PARC AND where Smalltalk originated",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty developed_at ⊑ originated_at on the revision's pair: subproperty, then the catalogued inverse origin_of. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Technology v2 (2026-11-24), questions only."
+  "notes": "Contraction of the subproperty developed_at ⊑ originated_at on the revision's pair: subproperty, then the catalogued inverse origin_of. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Technology v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

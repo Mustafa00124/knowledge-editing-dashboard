@@ -12,7 +12,7 @@
     "axiom": "on_river ⊑ in_drainage_basin_of",
     "subject": "on_river",
     "prompt_subject": {
-      "text": "lies on",
+      "text": "on a river",
       "occurrence": 1
     },
     "object": "subproperty of in_drainage_basin_of",
@@ -20,7 +20,7 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Does every city lie in the drainage basin of the river it lies on?",
+      "prompt": "Is every city on a river part of that river's drainage basin?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": null
@@ -32,12 +32,78 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is each city part of the drainage basin of the river it lies on?",
+    "contextual": {
+      "prompt": "Budapest lies on the Danube, which splits Buda from Pest. Is every city on a river part of that river's drainage basin?",
       "format": "yes_no",
+      "context": "Budapest lies on the Danube, which splits Buda from Pest.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "What is a city that lies on a river, with respect to that river: a city in its drainage basin, the capital of that river, or its source?",
+      "format": "choice",
+      "options": [
+        "A city in its drainage basin",
+        "The capital of that river",
+        "Its source"
+      ],
+      "original_answer": "A city in its drainage basin",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "What is a city that lies on a river, with respect to that river?",
+          "original_answer": "A city in its drainage basin",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "每座城市都位于它所在河流的流域内吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Está toda ciudad en la cuenca de drenaje del río a cuya orilla se encuentra?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A city that lies on a river does not lie in that river's drainage basin.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A city that lies on a river lies in that river's drainage basin, and vienna lies on the Danube.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Vienna lies on the Danube.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A city that lies on a river lies in that river's drainage basin, or the Danube flows through Paris.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "The Danube flows through Paris.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
         "prompt": "Which of these rivers' drainage basins does Bratislava lie in: the Rhine, the Elbe, the Danube, or none of them?",
@@ -60,6 +126,59 @@
           "Bratislava lies on the Danube. (stored)",
           "A city on a river lies in that river's drainage basin. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "The Rhine",
+          "The Elbe",
+          "The Danube",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Bratislava lie in the drainage basin of the Danube?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these rivers' drainage basins does Cologne lie in: the Rhine, the Elbe, the Danube, or none of them?",
+        "format": "choice",
+        "original_answer": "The Rhine",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "on_river ⊑ in_drainage_basin_of",
+        "hops": 2,
+        "bridge": [
+          "Cologne lies on the Rhine."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Cologne lies in the drainage basin of the Rhine.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Cologne lies on the Rhine. (stored)",
+          "A city on a river lies in that river's drainage basin. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "The Rhine",
+          "The Elbe",
+          "The Danube",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Cologne lie in the drainage basin of the Rhine?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -83,6 +202,11 @@
       "fact": "Bratislava lies on the Danube.",
       "prompt": "Which river does Bratislava lie on?",
       "answer": "The Danube"
+    },
+    {
+      "fact": "Cologne lies on the Rhine.",
+      "prompt": "Which river does Cologne lie on?",
+      "answer": "The Rhine"
     }
   ],
   "evidence": {
@@ -108,8 +232,28 @@
       "claim": "stored",
       "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
       "sources": []
+    },
+    "Cologne lies in the drainage basin of the Rhine.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Cologne lies in the drainage basin of the Rhine\" 0 Dolma, 0 RedPajama; \"Cologne AND drainage basin of the Rhine\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Cologne lies in the drainage basin of the Rhine",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Cologne AND drainage basin of the Rhine",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of on_river ⊑ in_drainage_basin_of on one pair, Bratislava and the Danube (the same kind of instance as the revision's Vienna, a different city): one question only: nothing else goes through the removed subproperty (the basin chain left the catalogue on 2026-11-23 as redundant, and the chain on_river ∘ drains_into re-derives any sea), so this contraction has a single question by necessity (TEMPLATES 3h asks two where the catalogue allows). Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of on_river ⊑ in_drainage_basin_of on one pair, Bratislava and the Danube (the same kind of instance as the revision's Vienna, a different city): one question only: nothing else goes through the removed subproperty (the basin chain left the catalogue on 2026-11-23 as redundant, and the chain on_river ∘ drains_into re-derives any sea), so this contraction has a single question by necessity (TEMPLATES 3h asks two where the catalogue allows). Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

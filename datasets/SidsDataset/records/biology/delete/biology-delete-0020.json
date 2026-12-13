@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'treats' a subproperty of 'causes the disease'?",
+      "prompt": "Is 'treats' a subproperty of 'is used against'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does a drug that treats a disease also cause it?",
+    "contextual": {
+      "prompt": "Insulin injections treat type 1 diabetes in children and adults. Is 'treats' a subproperty of 'is used against'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Insulin injections treat type 1 diabetes in children and adults.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Treats' is a subproperty of which broader relation: 'is used against', 'causes the disease', or 'prevents'?",
+      "format": "choice",
+      "options": [
+        "'Is used against'",
+        "'Causes the disease'",
+        "'Prevents'"
+      ],
+      "original_answer": "'Is used against'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Treats' is a subproperty of which broader relation?",
+          "original_answer": "'Is used against'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“治疗”是“用于对抗”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «trata» una subpropiedad de «se usa contra»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'treats' is not a subproperty of 'is used against'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'treats' is a subproperty of 'is used against', and penicillin treats syphilis.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Penicillin treats syphilis.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'treats' is a subproperty of 'is used against', or penicillin is a virus.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Penicillin is a virus.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is penicillin used against syphilis?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these diseases is penicillin used against: syphilis, malaria, diabetes, or none of them?",
+        "format": "choice",
+        "original_answer": "Syphilis",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
@@ -56,12 +122,27 @@
           "Penicillin treats syphilis. (stored)",
           "A drug that treats a disease is used against it. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Syphilis",
+          "Malaria",
+          "Diabetes",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is penicillin used against syphilis?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is syphilis countered by penicillin?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these drugs is syphilis countered by: penicillin, insulin, aspirin, or none of them?",
+        "format": "choice",
+        "original_answer": "Penicillin",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +161,98 @@
           "A drug that treats a disease is used against it. (removed)",
           "'Is countered by' is the inverse of 'is used against'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "Penicillin",
+          "Insulin",
+          "Aspirin",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is syphilis countered by penicillin?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these diseases is quinine used against: malaria, diabetes, tuberculosis, or none of them?",
+        "format": "choice",
+        "original_answer": "Malaria",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "treats ⊑ used_against",
+        "hops": 1,
+        "bridge": [
+          "Quinine treats malaria."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Quinine is used against malaria.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Quinine treats malaria. (stored)",
+          "A drug that treats a disease is used against it. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Malaria",
+          "Diabetes",
+          "Tuberculosis",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is quinine used against malaria?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these drugs is malaria countered by: quinine, insulin, aspirin, or none of them?",
+        "format": "choice",
+        "original_answer": "Quinine",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "countered_by ≡ used_against⁻",
+        "hops": 2,
+        "bridge": [
+          "Quinine treats malaria."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Malaria is countered by quinine.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Quinine treats malaria. (stored)",
+          "A drug that treats a disease is used against it. (removed)",
+          "'Is countered by' is the inverse of 'is used against'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Quinine",
+          "Insulin",
+          "Aspirin",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is malaria countered by quinine?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,10 +276,15 @@
       "fact": "Penicillin treats syphilis.",
       "prompt": "Which antibiotic is the usual treatment for syphilis?",
       "answer": "Penicillin"
+    },
+    {
+      "fact": "Quinine treats malaria.",
+      "prompt": "Which drug from cinchona bark was long the main treatment for malaria?",
+      "answer": "Quinine"
     }
   ],
   "worlds": null,
-  "notes": "Contraction of the subproperty treats ⊑ used_against on the revision's pair: subproperty, then the catalogued inverse countered_by. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Biology v2 (2026-11-24), questions only.",
+  "notes": "Contraction of the subproperty treats ⊑ used_against on the revision's pair: subproperty, then the catalogued inverse countered_by. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Biology v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py).",
   "evidence": {
     "'Treats' is a subproperty of 'is used against'.": {
       "claim": "stored",
@@ -175,6 +353,46 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Syphilis",
           "quote": "The preferred antibiotic for most cases is benzathine benzylpenicillin injected into a muscle."
+        }
+      ]
+    },
+    "Quinine is used against malaria.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Quinine is used against malaria\" 2 Dolma, 2 RedPajama; \"Quinine AND used against malaria\" 51 Dolma, 41 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Quinine is used against malaria",
+          "count": 2,
+          "note": "RedPajama (v4_rpj_llama_s4): 2"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Quinine AND used against malaria",
+          "count": 51,
+          "note": "RedPajama (v4_rpj_llama_s4): 41"
+        }
+      ]
+    },
+    "Malaria is countered by quinine.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Malaria is countered by quinine\" 0 Dolma, 0 RedPajama; \"Malaria AND countered by quinine\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Malaria is countered by quinine",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Malaria AND countered by quinine",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

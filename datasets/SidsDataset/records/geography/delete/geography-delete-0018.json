@@ -12,7 +12,7 @@
     "axiom": "capital_of ∘ located_in ⊑ located_in",
     "subject": "capital_of ∘ located_in",
     "prompt_subject": {
-      "text": "capital of",
+      "text": "capital",
       "occurrence": 1
     },
     "object": "located_in",
@@ -20,7 +20,7 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is a capital of a country also located in every place that country is located in?",
+      "prompt": "Is every capital located in each place that its country is located in?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": null
@@ -32,12 +32,78 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is the capital of a country located in every place that its country is located in?",
+    "contextual": {
+      "prompt": "Lima is the capital of Peru and lies near the Pacific coast. Is every capital located in each place that its country is located in?",
       "format": "yes_no",
+      "context": "Lima is the capital of Peru and lies near the Pacific coast.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Besides its own country, of which places is a country's capital also the capital: none besides that country, every place that country is located in, or every country it borders?",
+      "format": "choice",
+      "options": [
+        "None besides that country",
+        "Every place that country is located in",
+        "Every country it borders"
+      ],
+      "original_answer": "None besides that country",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Besides its own country, of which places is a country's capital also the capital?",
+          "original_answer": "None besides that country",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "一个国家的首都是否也位于该国所在的每个地方？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿La capital de un país está también situada en todos los lugares en los que está ese país?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A capital of a country is not located in every place that country is located in.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The capital of a country is located in every place that country is located in, and cairo is the capital of Egypt.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Cairo is the capital of Egypt.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The capital of a country is located in every place that country is located in, or egypt is in Europe.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Egypt is in Europe.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
         "prompt": "On which continent is Bamako located: Africa, Asia, Europe, or none of them?",
@@ -62,6 +128,21 @@
           "Mali is located in Africa. (stored)",
           "A capital is located in every place its country is located in. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Africa",
+          "Asia",
+          "Europe",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Bamako located in Africa?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
@@ -88,6 +169,102 @@
           "A capital is located in every place its country is located in. (removed)",
           "'Contains' is the inverse of 'is located in'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "Asia",
+          "Africa",
+          "Europe",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Africa contain Bamako?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "On which continent is Bangkok located: Asia, Africa, Europe, or none of them?",
+        "format": "choice",
+        "original_answer": "Asia",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "capital_of ∘ located_in ⊑ located_in",
+        "hops": 3,
+        "bridge": [
+          "Bangkok is the capital of Thailand.",
+          "Thailand is located in Asia."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Bangkok is located in Asia.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Bangkok is the capital of Thailand. (stored)",
+          "Thailand is located in Asia. (stored)",
+          "A capital is located in every place its country is located in. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Asia",
+          "Africa",
+          "Europe",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Bangkok located in Asia?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these continents contains Bangkok: Africa, Asia, Europe, or none of them?",
+        "format": "choice",
+        "original_answer": "Asia",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "contains ≡ located_in⁻",
+        "hops": 3,
+        "bridge": [
+          "Bangkok is the capital of Thailand.",
+          "Thailand is located in Asia."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Asia contains Bangkok.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Bangkok is the capital of Thailand. (stored)",
+          "Thailand is located in Asia. (stored)",
+          "A capital is located in every place its country is located in. (removed)",
+          "'Contains' is the inverse of 'is located in'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Africa",
+          "Asia",
+          "Europe",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Asia contain Bangkok?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -116,6 +293,16 @@
       "fact": "Mali is located in Africa.",
       "prompt": "On which continent is Mali?",
       "answer": "Africa"
+    },
+    {
+      "fact": "Bangkok is the capital of Thailand.",
+      "prompt": "What is the capital of Thailand?",
+      "answer": "Bangkok"
+    },
+    {
+      "fact": "Thailand is located in Asia.",
+      "prompt": "On which continent is Thailand?",
+      "answer": "Asia"
     }
   ],
   "evidence": {
@@ -168,8 +355,48 @@
           "note": "article checked 2026-11-23: does not state it"
         }
       ]
+    },
+    "Bangkok is located in Asia.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Bangkok is located in Asia\" 3 Dolma, 1 RedPajama; \"Bangkok AND located in Asia\" 317 Dolma, 249 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Bangkok is located in Asia",
+          "count": 3,
+          "note": "RedPajama (v4_rpj_llama_s4): 1"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Bangkok AND located in Asia",
+          "count": 317,
+          "note": "RedPajama (v4_rpj_llama_s4): 249"
+        }
+      ]
+    },
+    "Asia contains Bangkok.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Asia contains Bangkok\" 0 Dolma, 0 RedPajama; \"Asia AND contains Bangkok\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Asia contains Bangkok",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Asia AND contains Bangkok",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of the chain capital_of ∘ located_in ⊑ located_in on one pair, Bamako, Mali and Africa (a mid-fame capital, the same kind of instance as the revision's Cairo): the chain, and the catalogued inverse contains. Since capital_of ⊑ located_in left the catalogue, nothing re-derives the conclusions, so no background beliefs or worlds are needed. Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of the chain capital_of ∘ located_in ⊑ located_in on one pair, Bamako, Mali and Africa (a mid-fame capital, the same kind of instance as the revision's Cairo): the chain, and the catalogued inverse contains. Since capital_of ⊑ located_in left the catalogue, nothing re-derives the conclusions, so no background beliefs or worlds are needed. Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

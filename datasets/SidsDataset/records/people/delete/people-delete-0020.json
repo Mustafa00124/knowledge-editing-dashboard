@@ -32,16 +32,82 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does being buried at a site mean being buried in that place?",
+    "contextual": {
+      "prompt": "Charles Darwin is buried at Westminster Abbey in London. If a person is buried at a site, is the person buried in that place?",
       "format": "yes_no",
+      "context": "Charles Darwin is buried at Westminster Abbey in London.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Is buried at' is a subproperty of which broader relation: 'is buried in', 'was born in', or 'died in'?",
+      "format": "choice",
+      "options": [
+        "'Is buried in'",
+        "'Was born in'",
+        "'Died in'"
+      ],
+      "original_answer": "'Is buried in'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Is buried at' is a subproperty of which broader relation?",
+          "original_answer": "'Is buried in'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "如果一个人安葬在某处，那么此人是否安葬在那个地方？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "Si una persona está enterrada en un sitio, ¿está enterrada en ese lugar?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A person buried at a site is not buried in that place.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A person buried at a site is buried in that place, and isaac Newton is buried at Westminster Abbey.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Isaac Newton is buried at Westminster Abbey.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A person buried at a site is buried in that place, or isaac Newton was a pope.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Isaac Newton was a pope.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "In which city is Isaac Newton buried?",
-        "format": "open",
+        "prompt": "In which of these cities is Isaac Newton buried: London, Cambridge, Oxford, or none of them?",
+        "format": "choice",
         "original_answer": "London",
         "new_answer": null,
         "inference": "relational",
@@ -62,11 +128,26 @@
           "Westminster Abbey is in London. (stored)",
           "A burial site is a place of burial. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "London",
+          "Cambridge",
+          "Oxford",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Isaac Newton buried in London?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "In which country is Isaac Newton buried?",
-        "format": "open",
+        "prompt": "In which of these countries is Isaac Newton buried: England, Scotland, France, or none of them?",
+        "format": "choice",
         "original_answer": "England",
         "new_answer": null,
         "inference": "relational",
@@ -89,6 +170,103 @@
           "London is in England. (stored)",
           "A burial site is a place of burial. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "England",
+          "Scotland",
+          "France",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Isaac Newton buried in England?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which of these cities is Napoleon buried: Paris, Ajaccio, Vienna, or none of them?",
+        "format": "choice",
+        "original_answer": "Paris",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "subproperty",
+        "axiom": "buried_in ∘ located_in ⊑ buried_in",
+        "hops": 3,
+        "bridge": [
+          "Napoleon is buried at Les Invalides.",
+          "Les Invalides is in Paris."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Napoleon is buried in Paris.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Napoleon is buried at Les Invalides. (stored)",
+          "Les Invalides is in Paris. (stored)",
+          "A burial site is a place of burial. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Paris",
+          "Ajaccio",
+          "Vienna",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Napoleon buried in Paris?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which of these countries is Napoleon buried: France, Italy, Austria, or none of them?",
+        "format": "choice",
+        "original_answer": "France",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "subproperty",
+        "axiom": "located_in ∘ located_in ⊑ located_in",
+        "hops": 4,
+        "bridge": [
+          "Napoleon is buried at Les Invalides.",
+          "Les Invalides is in Paris.",
+          "Paris is in France."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Napoleon is buried in France.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Napoleon is buried at Les Invalides. (stored)",
+          "Les Invalides is in Paris. (stored)",
+          "Paris is in France. (stored)",
+          "A burial site is a place of burial. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "France",
+          "Italy",
+          "Austria",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Napoleon buried in France?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -122,6 +300,21 @@
       "fact": "London is in England.",
       "prompt": "In which country is London?",
       "answer": "England"
+    },
+    {
+      "fact": "Napoleon is buried at Les Invalides.",
+      "prompt": "In which Paris building is Napoleon buried?",
+      "answer": "Les Invalides"
+    },
+    {
+      "fact": "Les Invalides is in Paris.",
+      "prompt": "In which city is Les Invalides?",
+      "answer": "Paris"
+    },
+    {
+      "fact": "Paris is in France.",
+      "prompt": "In which country is Paris?",
+      "answer": "France"
     }
   ],
   "evidence": {
@@ -165,8 +358,48 @@
           "quote": "He died at the age of 84 and was the first scientist to be buried at Westminster Abbey.\n\n\n== Early life ==\n\nIsaac Newton was born (according to the Julian c"
         }
       ]
+    },
+    "Napoleon is buried in Paris.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Napoleon is buried in Paris\" 4 Dolma, 2 RedPajama; \"Napoleon AND buried in Paris\" 84 Dolma, 24 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Napoleon is buried in Paris",
+          "count": 4,
+          "note": "RedPajama (v4_rpj_llama_s4): 2"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Napoleon AND buried in Paris",
+          "count": 84,
+          "note": "RedPajama (v4_rpj_llama_s4): 24"
+        }
+      ]
+    },
+    "Napoleon is buried in France.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Napoleon is buried in France\" 0 Dolma, 0 RedPajama; \"Napoleon AND buried in France\" 40 Dolma, 64 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Napoleon is buried in France",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Napoleon AND buried in France",
+          "count": 40,
+          "note": "RedPajama (v4_rpj_llama_s4): 64"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty on the revision's pair. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the subproperty on the revision's pair. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

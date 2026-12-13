@@ -28,17 +28,89 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If one body orbits another, does the second also orbit the first?",
+    "contextual": {
+      "prompt": "The Moon orbits the Earth about once every 27 days. Is the relation 'orbits' symmetric?",
       "format": "yes_no",
+      "context": "The Moon orbits the Earth about once every 27 days.",
+      "context_kind": "relation",
       "original_answer": "no",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "In terms of direction, is 'orbits' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'orbits'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“绕……运行”这一关系是对称的吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "否",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es simétrica la relación «orbita alrededor de»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "No",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'orbits' is not asymmetric.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'orbits' is asymmetric, and mars has two moons.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Mars has two moons.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'orbits' is asymmetric, or mars has rings.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Mars has rings.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Does the Earth orbit the Moon?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Which of these does the Earth orbit: the Moon, Mars, Venus, or none of them?",
+        "format": "choice",
+        "options": [
+          "The Moon",
+          "Mars",
+          "Venus",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "symmetry",
@@ -56,12 +128,34 @@
           "The Moon orbits the Earth. (stored)",
           "'Orbits' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the Earth orbit the Moon?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that the Earth does not orbit the Moon?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is the Moon orbited by the Earth?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "By which of these is the Moon orbited: the Earth, Mars, Venus, or none of them?",
+        "format": "choice",
+        "options": [
+          "The Earth",
+          "Mars",
+          "Venus",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +174,113 @@
           "'Is orbited by' is the inverse of 'orbits' (catalogue)",
           "'Orbits' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the Moon orbited by the Earth?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that the Moon is not orbited by the Earth?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these does Mars orbit: Phobos, Jupiter, Venus, or none of them?",
+        "format": "choice",
+        "options": [
+          "Phobos",
+          "Jupiter",
+          "Venus",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(orbits)",
+        "hops": 1,
+        "bridge": [
+          "Phobos orbits Mars."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Mars does not orbit Phobos.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Phobos orbits Mars. (stored)",
+          "'Orbits' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Mars orbit Phobos?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Mars does not orbit Phobos?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By which of these is Phobos orbited: Mars, Jupiter, Venus, or none of them?",
+        "format": "choice",
+        "options": [
+          "Mars",
+          "Jupiter",
+          "Venus",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "orbited_by ≡ orbits⁻",
+        "hops": 2,
+        "bridge": [
+          "Phobos orbits Mars."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Phobos is not orbited by Mars.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Phobos orbits Mars. (stored)",
+          "'Is orbited by' is the inverse of 'orbits' (catalogue)",
+          "'Orbits' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Phobos orbited by Mars?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Phobos is not orbited by Mars?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +304,11 @@
       "fact": "The Moon orbits the Earth.",
       "prompt": "Which body does the Moon orbit?",
       "answer": "The Earth"
+    },
+    {
+      "fact": "Phobos orbits Mars.",
+      "prompt": "Which planet does the moon Phobos orbit?",
+      "answer": "Mars"
     }
   ],
   "evidence": {
@@ -155,8 +361,48 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "Mars does not orbit Phobos.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Mars does not orbit Phobos\" 0 Dolma, 0 RedPajama; \"Mars orbits Phobos\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mars does not orbit Phobos",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mars orbits Phobos",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Phobos is not orbited by Mars.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Phobos is not orbited by Mars\" 0 Dolma, 0 RedPajama; \"Phobos is orbited by Mars\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Phobos is not orbited by Mars",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Phobos is orbited by Mars",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

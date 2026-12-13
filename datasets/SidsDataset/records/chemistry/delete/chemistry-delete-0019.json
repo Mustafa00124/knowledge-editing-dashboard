@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'catalyses' a subproperty of 'is used up in'?",
+      "prompt": "Is 'catalyses' a subproperty of 'takes part in'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is a catalyst used up in the reaction it speeds up?",
+    "contextual": {
+      "prompt": "Platinum catalyses the reactions inside a car's catalytic converter. Is 'catalyses' a subproperty of 'takes part in'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Platinum catalyses the reactions inside a car's catalytic converter.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Catalyses' is a subproperty of which broader relation: 'takes part in', 'is used up in', or 'is produced by'?",
+      "format": "choice",
+      "options": [
+        "'Takes part in'",
+        "'Is used up in'",
+        "'Is produced by'"
+      ],
+      "original_answer": "'Takes part in'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Catalyses' is a subproperty of which broader relation?",
+          "original_answer": "'Takes part in'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“催化”是“参与”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «cataliza» una subpropiedad de «participa en»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'catalyses' is not a subproperty of 'takes part in'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'catalyses' is a subproperty of 'takes part in', and iron catalyses the Haber process.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Iron catalyses the Haber process.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'catalyses' is a subproperty of 'takes part in', or iron is a noble gas.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Iron is a noble gas.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Does iron take part in the Haber process?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these processes does iron take part in: the Haber process, the Contact process, photosynthesis, or none of them?",
+        "format": "choice",
+        "original_answer": "The Haber process",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
@@ -56,12 +122,27 @@
           "Iron catalyses the Haber process. (stored)",
           "A catalyst takes part in the reaction it speeds up. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "The Haber process",
+          "The Contact process",
+          "Photosynthesis",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does iron take part in the Haber process?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Does the Haber process involve iron?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these does the Haber process involve: iron, copper, vanadium(V) oxide, or none of them?",
+        "format": "choice",
+        "original_answer": "Iron",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +161,98 @@
           "A catalyst takes part in the reaction it speeds up. (removed)",
           "'Involves' is the inverse of 'takes part in'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "Iron",
+          "Copper",
+          "Vanadium(V) oxide",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the Haber process involve iron?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these processes does vanadium(V) oxide take part in: the Contact process, the Haber process, photosynthesis, or none of them?",
+        "format": "choice",
+        "original_answer": "The Contact process",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "catalyses ⊑ takes_part_in",
+        "hops": 1,
+        "bridge": [
+          "Vanadium(V) oxide catalyses the Contact process."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Vanadium(V) oxide takes part in the Contact process.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Vanadium(V) oxide catalyses the Contact process. (stored)",
+          "A catalyst takes part in the reaction it speeds up. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "The Contact process",
+          "The Haber process",
+          "Photosynthesis",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does vanadium(V) oxide take part in the Contact process?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these does the Contact process involve: vanadium(V) oxide, iron, copper, or none of them?",
+        "format": "choice",
+        "original_answer": "Vanadium(V) oxide",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "involves ≡ takes_part_in⁻",
+        "hops": 2,
+        "bridge": [
+          "Vanadium(V) oxide catalyses the Contact process."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Contact process involves vanadium(V) oxide.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Vanadium(V) oxide catalyses the Contact process. (stored)",
+          "A catalyst takes part in the reaction it speeds up. (removed)",
+          "'Involves' is the inverse of 'takes part in'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Vanadium(V) oxide",
+          "Iron",
+          "Copper",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the Contact process involve vanadium(V) oxide?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +276,11 @@
       "fact": "Iron catalyses the Haber process.",
       "prompt": "Which metal is the catalyst in the Haber process?",
       "answer": "Iron"
+    },
+    {
+      "fact": "Vanadium(V) oxide catalyses the Contact process.",
+      "prompt": "Which compound is the usual catalyst in the Contact process for making sulfuric acid?",
+      "answer": "Vanadium(V) oxide"
     }
   ],
   "evidence": {
@@ -146,8 +324,48 @@
           "quote": "It combines nitrogen from the air with hydrogen, using an iron catalyst, to form ammonia (NH3)."
         }
       ]
+    },
+    "Vanadium(V) oxide takes part in the Contact process.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Vanadium(V) oxide takes part in the Contact process\" 0 Dolma, 0 RedPajama; \"Vanadium(V) oxide AND takes part in the Contact process\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Vanadium(V) oxide takes part in the Contact process",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Vanadium(V) oxide AND takes part in the Contact process",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The Contact process involves vanadium(V) oxide.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The Contact process involves vanadium(V) oxide\" 0 Dolma, 0 RedPajama; \"Contact process AND involves vanadium(V) oxide\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Contact process involves vanadium(V) oxide",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Contact process AND involves vanadium(V) oxide",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty catalyses ⊑ takes_part_in on the revision's pair: subproperty, then the catalogued inverse involves. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Chemistry v2 (2026-11-24), questions only."
+  "notes": "Contraction of the subproperty catalyses ⊑ takes_part_in on the revision's pair: subproperty, then the catalogued inverse involves. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Chemistry v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

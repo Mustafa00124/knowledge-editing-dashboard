@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'directed' a subproperty of 'acted in'?",
+      "prompt": "Is 'directed' a subproperty of 'worked on'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does the director of a film act in it?",
+    "contextual": {
+      "prompt": "Greta Gerwig directed the 2023 film Barbie, starring Margot Robbie. Is 'directed' a subproperty of 'worked on'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Greta Gerwig directed the 2023 film Barbie, starring Margot Robbie.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Directed' is a subproperty of which broader relation: 'worked on', 'acted in', or 'produced'?",
+      "format": "choice",
+      "options": [
+        "'Worked on'",
+        "'Acted in'",
+        "'Produced'"
+      ],
+      "original_answer": "'Worked on'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Directed' is a subproperty of which broader relation?",
+          "original_answer": "'Worked on'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“执导了”是“参与制作了”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «dirigió» una subpropiedad de «trabajó en»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'directed' is not a subproperty of 'worked on'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'directed' is a subproperty of 'worked on', and steven Spielberg directed Schindler's List.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Steven Spielberg directed Schindler's List.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'directed' is a subproperty of 'worked on', or steven Spielberg directed Titanic.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Steven Spielberg directed Titanic.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Did Steven Spielberg work on Schindler's List?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these films did Steven Spielberg work on: Schindler's List, Titanic, The Godfather, or none of them?",
+        "format": "choice",
+        "original_answer": "Schindler's List",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
@@ -56,12 +122,27 @@
           "Steven Spielberg directed Schindler's List. (stored)",
           "A person who directed a film worked on it. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Schindler's List",
+          "Titanic",
+          "The Godfather",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Steven Spielberg work on Schindler's List?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Was Steven Spielberg part of the crew of Schindler's List?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Of which of these films was Steven Spielberg part of the crew: Schindler's List, Titanic, The Godfather, or none of them?",
+        "format": "choice",
+        "original_answer": "Schindler's List",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +161,98 @@
           "A person who directed a film worked on it. (removed)",
           "'Is part of the crew of' is the inverse of 'worked on'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "Schindler's List",
+          "Titanic",
+          "The Godfather",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Steven Spielberg part of the crew of Schindler's List?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these films did Christopher Nolan work on: Inception, Jaws, Titanic, or none of them?",
+        "format": "choice",
+        "original_answer": "Inception",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "directed ⊑ worked_on",
+        "hops": 1,
+        "bridge": [
+          "Christopher Nolan directed Inception."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Christopher Nolan worked on Inception.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Christopher Nolan directed Inception. (stored)",
+          "A person who directed a film worked on it. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Inception",
+          "Jaws",
+          "Titanic",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Christopher Nolan work on Inception?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these films was Christopher Nolan part of the crew: Inception, Jaws, Titanic, or none of them?",
+        "format": "choice",
+        "original_answer": "Inception",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "crew_of ≡ worked_on⁻",
+        "hops": 2,
+        "bridge": [
+          "Christopher Nolan directed Inception."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Christopher Nolan was part of the crew of Inception.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Christopher Nolan directed Inception. (stored)",
+          "A person who directed a film worked on it. (removed)",
+          "'Is part of the crew of' is the inverse of 'worked on'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Inception",
+          "Jaws",
+          "Titanic",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Christopher Nolan part of the crew of Inception?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +276,11 @@
       "fact": "Steven Spielberg directed Schindler's List.",
       "prompt": "Who directed Schindler's List?",
       "answer": "Steven Spielberg"
+    },
+    {
+      "fact": "Christopher Nolan directed Inception.",
+      "prompt": "Who directed the 2010 film Inception?",
+      "answer": "Christopher Nolan"
     }
   ],
   "evidence": {
@@ -136,8 +314,48 @@
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 196"
         }
       ]
+    },
+    "Christopher Nolan worked on Inception.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Christopher Nolan worked on Inception\" 0 Dolma, 0 RedPajama; \"Christopher Nolan AND worked on Inception\" 14 Dolma, 7 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Christopher Nolan worked on Inception",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Christopher Nolan AND worked on Inception",
+          "count": 14,
+          "note": "RedPajama (v4_rpj_llama_s4): 7"
+        }
+      ]
+    },
+    "Christopher Nolan was part of the crew of Inception.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Christopher Nolan was part of the crew of Inception\" 0 Dolma, 0 RedPajama; \"Christopher Nolan AND part of the crew of Inception\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Christopher Nolan was part of the crew of Inception",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Christopher Nolan AND part of the crew of Inception",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty directed ⊑ worked_on on the revision's pair: subproperty, then the catalogued inverse crew_of. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only."
+  "notes": "Contraction of the subproperty directed ⊑ worked_on on the revision's pair: subproperty, then the catalogued inverse crew_of. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

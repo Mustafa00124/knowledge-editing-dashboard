@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'is the author of' a subproperty of 'illustrated'?",
+      "prompt": "Is 'is the author of' a subproperty of 'created'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Did the author of a book also illustrate it?",
+    "contextual": {
+      "prompt": "J. R. R. Tolkien is the author of The Hobbit. Is 'is the author of' a subproperty of 'created'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "J. R. R. Tolkien is the author of The Hobbit.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Is the author of' is a subproperty of which broader relation: 'created', 'illustrated', or 'published'?",
+      "format": "choice",
+      "options": [
+        "'Created'",
+        "'Illustrated'",
+        "'Published'"
+      ],
+      "original_answer": "'Created'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Is the author of' is a subproperty of which broader relation?",
+          "original_answer": "'Created'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“是……的作者”是“创作了”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «es el autor de» una subpropiedad de «creó»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'is the author of' is not a subproperty of 'created'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is the author of' is a subproperty of 'created', and mary Shelley is the author of Frankenstein.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Mary Shelley is the author of Frankenstein.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is the author of' is a subproperty of 'created', or mary Shelley is the author of Dracula.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Mary Shelley is the author of Dracula.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Did Mary Shelley create Frankenstein?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these books did Mary Shelley create: Frankenstein, Alice's Adventures in Wonderland, The Hobbit, or none of them?",
+        "format": "choice",
+        "original_answer": "Frankenstein",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
@@ -56,12 +122,27 @@
           "Mary Shelley is the author of Frankenstein. (stored)",
           "The author of a book created it. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Frankenstein",
+          "Alice's Adventures in Wonderland",
+          "The Hobbit",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Mary Shelley create Frankenstein?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Was Frankenstein created by Mary Shelley?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "By which of these people was Frankenstein created: Mary Shelley, John Tenniel, Beatrix Potter, or none of them?",
+        "format": "choice",
+        "original_answer": "Mary Shelley",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +161,98 @@
           "The author of a book created it. (removed)",
           "'Was created by' is the inverse of 'created'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "Mary Shelley",
+          "John Tenniel",
+          "Beatrix Potter",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Frankenstein created by Mary Shelley?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these books did Leo Tolstoy create: War and Peace, Alice's Adventures in Wonderland, The Hobbit, or none of them?",
+        "format": "choice",
+        "original_answer": "War and Peace",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "author_of ⊑ created",
+        "hops": 1,
+        "bridge": [
+          "Leo Tolstoy is the author of War and Peace."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Leo Tolstoy created War and Peace.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Leo Tolstoy is the author of War and Peace. (stored)",
+          "The author of a book created it. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "War and Peace",
+          "Alice's Adventures in Wonderland",
+          "The Hobbit",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Leo Tolstoy create War and Peace?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By which of these people was War and Peace created: Leo Tolstoy, John Tenniel, Beatrix Potter, or none of them?",
+        "format": "choice",
+        "original_answer": "Leo Tolstoy",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "created_by ≡ created⁻",
+        "hops": 2,
+        "bridge": [
+          "Leo Tolstoy is the author of War and Peace."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "War and Peace was created by Leo Tolstoy.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Leo Tolstoy is the author of War and Peace. (stored)",
+          "The author of a book created it. (removed)",
+          "'Was created by' is the inverse of 'created'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Leo Tolstoy",
+          "John Tenniel",
+          "Beatrix Potter",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was War and Peace created by Leo Tolstoy?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +276,11 @@
       "fact": "Mary Shelley is the author of Frankenstein.",
       "prompt": "Who wrote Frankenstein?",
       "answer": "Mary Shelley"
+    },
+    {
+      "fact": "Leo Tolstoy is the author of War and Peace.",
+      "prompt": "Who wrote War and Peace?",
+      "answer": "Leo Tolstoy"
     }
   ],
   "evidence": {
@@ -160,8 +338,48 @@
           "quote": "Frankenstein; or, The Modern Prometheus is an 1818 Gothic novel written by English author Mary Shelley."
         }
       ]
+    },
+    "Leo Tolstoy created War and Peace.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Leo Tolstoy created War and Peace\" 1 Dolma, 0 RedPajama; \"Leo Tolstoy AND created War and Peace\" 1 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Leo Tolstoy created War and Peace",
+          "count": 1,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Leo Tolstoy AND created War and Peace",
+          "count": 1,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "War and Peace was created by Leo Tolstoy.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"War and Peace was created by Leo Tolstoy\" 0 Dolma, 0 RedPajama; \"War and Peace AND created by Leo Tolstoy\" 4 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "War and Peace was created by Leo Tolstoy",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "War and Peace AND created by Leo Tolstoy",
+          "count": 4,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty author_of ⊑ created on the revision's pair: subproperty, then the catalogued inverse created_by. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only."
+  "notes": "Contraction of the subproperty author_of ⊑ created on the revision's pair: subproperty, then the catalogued inverse created_by. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

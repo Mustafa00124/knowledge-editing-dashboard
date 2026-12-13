@@ -20,9 +20,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is a company listed on a stock exchange incorporated in every place that exchange is in?",
+      "prompt": "Is a company listed on a stock exchange listed in every place that exchange is in?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -32,17 +32,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does listing shares on an exchange make a company incorporated where the exchange is?",
+    "contextual": {
+      "prompt": "Shares of Toyota are listed on the Tokyo Stock Exchange. Is a company listed on a stock exchange listed in every place that exchange is in?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Shares of Toyota are listed on the Tokyo Stock Exchange.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "By virtue of being listed on a stock exchange, where is a company incorporated: nowhere, by listing alone; in every place the exchange is in; or in the country of its largest shareholder?",
+      "format": "choice",
+      "options": [
+        "Nowhere, by listing alone",
+        "In every place the exchange is in",
+        "In the country of its largest shareholder"
+      ],
+      "original_answer": "Nowhere, by listing alone",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "By virtue of being listed on a stock exchange, where is a company incorporated?",
+          "original_answer": "Nowhere, by listing alone",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "在某证券交易所上市的公司，是否在该交易所所在的每个地方上市？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Una empresa que cotiza en una bolsa cotiza en todos los lugares donde está esa bolsa?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A company listed on a stock exchange is not listed in every place that exchange is in.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A company listed on a stock exchange is listed in every place that exchange is in, and honda is listed on the New York Stock Exchange.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Honda is listed on the New York Stock Exchange.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A company listed on a stock exchange is listed in every place that exchange is in, or honda is a bank.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Honda is a bank.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Are the shares of Honda listed in the United States?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "In which of these countries are the shares of Honda listed: the United States, Egypt, Brazil, or none of them?",
+        "format": "choice",
+        "original_answer": "The United States",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
@@ -64,6 +130,63 @@
           "New York City is in the United States. (stored)",
           "A company listed on an exchange is listed in every place the exchange is in. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "The United States",
+          "Egypt",
+          "Brazil",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Are the shares of Honda listed in the United States?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which of these countries are the shares of Alibaba listed: the United States, Egypt, Brazil, or none of them?",
+        "format": "choice",
+        "original_answer": "The United States",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "listed_on ∘ located_in ⊑ listed_in",
+        "hops": 4,
+        "bridge": [
+          "Alibaba is listed on the New York Stock Exchange.",
+          "The New York Stock Exchange is in New York City.",
+          "New York City is in the United States."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Alibaba is listed in the United States.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Alibaba is listed on the New York Stock Exchange. (stored)",
+          "The New York Stock Exchange is in New York City. (stored)",
+          "New York City is in the United States. (stored)",
+          "A company listed on an exchange is listed in every place the exchange is in. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "The United States",
+          "Egypt",
+          "Brazil",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Are the shares of Alibaba listed in the United States?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -97,10 +220,15 @@
       "fact": "New York City is in the United States.",
       "prompt": "In which country is New York City?",
       "answer": "The United States"
+    },
+    {
+      "fact": "Alibaba is listed on the New York Stock Exchange.",
+      "prompt": "On which New York exchange are Alibaba shares listed?",
+      "answer": "The New York Stock Exchange"
     }
   ],
   "worlds": null,
-  "notes": "Contraction of the listed_in chain on the revision's line: one question (the country of the listing). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Finance v2 (2026-11-24), questions only.",
+  "notes": "Contraction of the listed_in chain on the revision's line: one question (the country of the listing). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Finance v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py).",
   "evidence": {
     "A company listed on a stock exchange is listed in every place that exchange is in.": {
       "claim": "stored",
@@ -124,6 +252,26 @@
           "query": "Honda is listed in the United States",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+        }
+      ]
+    },
+    "Alibaba is listed in the United States.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Alibaba is listed in the United States\" 4 Dolma, 0 RedPajama; \"Alibaba AND listed in the United States\" 1066 Dolma, 374 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Alibaba is listed in the United States",
+          "count": 4,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Alibaba AND listed in the United States",
+          "count": 1066,
+          "note": "RedPajama (v4_rpj_llama_s4): 374"
         }
       ]
     }

@@ -20,7 +20,7 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is the largest city of a country located in that country?",
+      "prompt": "Is it true that if a city is the largest city of a country, it is located in that country?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": null
@@ -32,12 +32,78 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is a country's largest city always located in that country?",
+    "contextual": {
+      "prompt": "Istanbul is the largest city of Turkey, ahead of Ankara. Is it true that if a city is the largest city of a country, it is located in that country?",
       "format": "yes_no",
+      "context": "Istanbul is the largest city of Turkey, ahead of Ankara.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Is the largest city of' is a subproperty of which broader relation: 'is located in', 'is the capital of', or 'borders'?",
+      "format": "choice",
+      "options": [
+        "'Is located in'",
+        "'Is the capital of'",
+        "'Borders'"
+      ],
+      "original_answer": "'Is located in'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Is the largest city of' is a subproperty of which broader relation?",
+          "original_answer": "'Is located in'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "一个国家的最大城市位于该国境内吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Está la ciudad más grande de un país situada en ese país?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The largest city of a country is not located in that country.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The largest city of a country is located in that country, and casablanca is the largest city of Morocco.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Casablanca is the largest city of Morocco.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The largest city of a country is located in that country, or morocco is in Asia.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Morocco is in Asia.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
         "prompt": "In which country is Toronto located: Canada, the United States, Mexico, or none of them?",
@@ -60,6 +126,21 @@
           "Toronto is the largest city of Canada. (stored)",
           "The largest city of a country is located in it. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Canada",
+          "The United States",
+          "Mexico",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Toronto located in Canada?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
@@ -84,6 +165,98 @@
           "The largest city of a country is located in it. (removed)",
           "'Contains' is the inverse of 'is located in'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "The United States",
+          "Canada",
+          "Mexico",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Canada contain Toronto?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which country is Almaty located: Kazakhstan, Uzbekistan, Kyrgyzstan, or none of them?",
+        "format": "choice",
+        "original_answer": "Kazakhstan",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "largest_city_of ⊑ located_in",
+        "hops": 2,
+        "bridge": [
+          "Almaty is the largest city of Kazakhstan."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Almaty is located in Kazakhstan.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Almaty is the largest city of Kazakhstan. (stored)",
+          "The largest city of a country is located in it. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Kazakhstan",
+          "Uzbekistan",
+          "Kyrgyzstan",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Almaty located in Kazakhstan?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these countries contains Almaty: Uzbekistan, Kazakhstan, Kyrgyzstan, or none of them?",
+        "format": "choice",
+        "original_answer": "Kazakhstan",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "contains ≡ located_in⁻",
+        "hops": 2,
+        "bridge": [
+          "Almaty is the largest city of Kazakhstan."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Kazakhstan contains Almaty.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Almaty is the largest city of Kazakhstan. (stored)",
+          "The largest city of a country is located in it. (removed)",
+          "'Contains' is the inverse of 'is located in'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Uzbekistan",
+          "Kazakhstan",
+          "Kyrgyzstan",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Kazakhstan contain Almaty?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -107,6 +280,11 @@
       "fact": "Toronto is the largest city of Canada.",
       "prompt": "What is the largest city of Canada?",
       "answer": "Toronto"
+    },
+    {
+      "fact": "Almaty is the largest city of Kazakhstan.",
+      "prompt": "What is the largest city of Kazakhstan?",
+      "answer": "Almaty"
     }
   ],
   "evidence": {
@@ -151,8 +329,55 @@
           "note": "article checked 2026-11-23: does not state it"
         }
       ]
+    },
+    "Almaty is located in Kazakhstan.": {
+      "claim": "stored",
+      "why": "Written. Counts: \"Almaty is located in Kazakhstan\" 9 Dolma, 0 RedPajama; \"Almaty AND located in Kazakhstan\" 414 Dolma, 152 RedPajama; \"Almaty, Kazakhstan\" 50620 Dolma, 51431 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Almaty is located in Kazakhstan",
+          "count": 9,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Almaty AND located in Kazakhstan",
+          "count": 414,
+          "note": "RedPajama (v4_rpj_llama_s4): 152"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Almaty, Kazakhstan",
+          "count": 50620,
+          "note": "RedPajama (v4_rpj_llama_s4): 51431"
+        }
+      ]
+    },
+    "Kazakhstan contains Almaty.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Kazakhstan contains Almaty\" 0 Dolma, 0 RedPajama; \"Kazakhstan AND contains Almaty\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kazakhstan contains Almaty",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kazakhstan AND contains Almaty",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of largest_city_of ⊑ located_in on the revision's pair, Toronto and Canada: subproperty, and the catalogued inverse contains. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of largest_city_of ⊑ located_in on the revision's pair, Toronto and Canada: subproperty, and the catalogued inverse contains. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

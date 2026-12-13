@@ -20,9 +20,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Was a painting displayed at a museum painted in every place that museum is in?",
+      "prompt": "Is a painting displayed at a museum on display in every place that museum is in?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -32,17 +32,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does hanging in a museum mean a painting was painted where the museum is?",
+    "contextual": {
+      "prompt": "Van Gogh's The Starry Night is displayed at MoMA in New York. Is a painting displayed at a museum on display in every place that museum is in?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Van Gogh's The Starry Night is displayed at MoMA in New York.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "By the rule for paintings in museums, where was a painting displayed at a museum painted: not settled by where it hangs, in every place that museum is in, or in the artist's home town?",
+      "format": "choice",
+      "options": [
+        "Not settled by where it hangs",
+        "In every place that museum is in",
+        "In the artist's home town"
+      ],
+      "original_answer": "Not settled by where it hangs",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "By the rule for paintings in museums, where was a painting displayed at a museum painted?",
+          "original_answer": "Not settled by where it hangs",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "在某博物馆展出的画作，是否在该博物馆所在的每个地方展出？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Una pintura expuesta en un museo está en exhibición en todos los lugares en los que está ese museo?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A painting displayed at a museum is not on display in every place that museum is in.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A painting displayed at a museum is on display in every place that museum is in, and the Mona Lisa is displayed at the Louvre.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "The Mona Lisa is displayed at the Louvre.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A painting displayed at a museum is on display in every place that museum is in, or the Louvre is in Rome.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "The Louvre is in Rome.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is the Mona Lisa on display in Paris?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "In which of these cities is the Mona Lisa on display: Paris, Rome, Venice, or none of them?",
+        "format": "choice",
+        "original_answer": "Paris",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
@@ -62,6 +128,61 @@
           "The Louvre is in Paris. (stored)",
           "A painting displayed at a museum is on display where the museum is. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Paris",
+          "Rome",
+          "Venice",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the Mona Lisa on display in Paris?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which of these cities is The Starry Night on display: New York, London, Berlin, or none of them?",
+        "format": "choice",
+        "original_answer": "New York",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "housed_in ∘ located_in ⊑ on_display_in",
+        "hops": 3,
+        "bridge": [
+          "The Starry Night is displayed at the Museum of Modern Art.",
+          "The Museum of Modern Art is in New York."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Starry Night is on display in New York.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Starry Night is displayed at the Museum of Modern Art. (stored)",
+          "The Museum of Modern Art is in New York. (stored)",
+          "A painting displayed at a museum is on display where the museum is. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "New York",
+          "London",
+          "Berlin",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is The Starry Night on display in New York?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -95,6 +216,16 @@
       "fact": "Paris is in France.",
       "prompt": "In which country is Paris?",
       "answer": "France"
+    },
+    {
+      "fact": "The Starry Night is displayed at the Museum of Modern Art.",
+      "prompt": "Which New York museum displays The Starry Night?",
+      "answer": "The Museum of Modern Art"
+    },
+    {
+      "fact": "The Museum of Modern Art is in New York.",
+      "prompt": "In which city is the Museum of Modern Art?",
+      "answer": "New York"
     }
   ],
   "evidence": {
@@ -127,8 +258,28 @@
           "quote": "It has normally been on display at the Louvre in Paris since 1797."
         }
       ]
+    },
+    "The Starry Night is on display in New York.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The Starry Night is on display in New York\" 0 Dolma, 0 RedPajama; \"Starry Night AND on display in New York\" 19 Dolma, 19 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Starry Night is on display in New York",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Starry Night AND on display in New York",
+          "count": 19,
+          "note": "RedPajama (v4_rpj_llama_s4): 19"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the on_display_in chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only."
+  "notes": "Contraction of the on_display_in chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

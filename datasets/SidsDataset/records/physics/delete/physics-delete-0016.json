@@ -12,13 +12,17 @@
     "axiom": "discovered ≡ discovered_by⁻",
     "subject": "discovered",
     "object": "discovered ≡ discovered_by⁻",
-    "original": "'Discovered' is the inverse of 'was discovered by'."
+    "original": "'Discovered' is the inverse of 'was discovered by'.",
+    "prompt_subject": {
+      "text": "discovered",
+      "occurrence": 1
+    }
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'discovered' the inverse of 'is named after'?",
+      "prompt": "Is 'discovered' the inverse of 'was discovered by'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +32,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If a person discovered something, is it named after that person?",
+    "contextual": {
+      "prompt": "Marie Curie discovered polonium and named it after her native Poland. Is 'discovered' the inverse of 'was discovered by'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Marie Curie discovered polonium and named it after her native Poland.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Which relation is 'discovered' the inverse of: 'was discovered by', 'is named after', or 'was measured by'?",
+      "format": "choice",
+      "options": [
+        "'Was discovered by'",
+        "'Is named after'",
+        "'Was measured by'"
+      ],
+      "original_answer": "'Was discovered by'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Which relation is 'discovered' the inverse of?",
+          "original_answer": "'Was discovered by'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“发现了”是“由……发现”的逆关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «descubrió» la relación inversa de «fue descubierto por»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'discovered' is not the inverse of 'was discovered by'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'discovered' is the inverse of 'was discovered by', and ernest Rutherford discovered the atomic nucleus.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Ernest Rutherford discovered the atomic nucleus.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'discovered' is the inverse of 'was discovered by', or ernest Rutherford discovered gravity.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Ernest Rutherford discovered gravity.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Was the atomic nucleus discovered by Ernest Rutherford?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "By which of these people was the atomic nucleus discovered: Ernest Rutherford, Niels Bohr, Albert Einstein, or none of them?",
+        "format": "choice",
+        "original_answer": "Ernest Rutherford",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -56,6 +126,59 @@
           "Ernest Rutherford discovered the atomic nucleus. (stored)",
           "'Discovered' is the inverse of 'was discovered by'. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Ernest Rutherford",
+          "Niels Bohr",
+          "Albert Einstein",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the atomic nucleus discovered by Ernest Rutherford?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By which of these people was the electron discovered: J. J. Thomson, Niels Bohr, Albert Einstein, or none of them?",
+        "format": "choice",
+        "original_answer": "J. J. Thomson",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "discovered ≡ discovered_by⁻",
+        "hops": 1,
+        "bridge": [
+          "J. J. Thomson discovered the electron."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The electron was discovered by J. J. Thomson.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "J. J. Thomson discovered the electron. (stored)",
+          "'Discovered' is the inverse of 'was discovered by'. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "J. J. Thomson",
+          "Niels Bohr",
+          "Albert Einstein",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the electron discovered by J. J. Thomson?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -79,6 +202,11 @@
       "fact": "Ernest Rutherford discovered the atomic nucleus.",
       "prompt": "Who discovered the atomic nucleus?",
       "answer": "Ernest Rutherford"
+    },
+    {
+      "fact": "J. J. Thomson discovered the electron.",
+      "prompt": "Who discovered the electron in 1897?",
+      "answer": "J. J. Thomson"
     }
   ],
   "evidence": {
@@ -111,8 +239,35 @@
           "quote": "The atomic nucleus is the small, dense region consisting of protons and neutrons at the center of an atom, discovered in 1911 by Ernest Rutherford at the University of Manchester"
         }
       ]
+    },
+    "The electron was discovered by J. J. Thomson.": {
+      "claim": "stored",
+      "why": "Written. Counts: \"The electron was discovered by J. J. Thomson\" 8 Dolma, 0 RedPajama; \"electron AND discovered by J. J. Thomson\" 0 Dolma, 0 RedPajama; \"Thomson discovered the electron\" 924 Dolma, 816 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The electron was discovered by J. J. Thomson",
+          "count": 8,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "electron AND discovered by J. J. Thomson",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Thomson discovered the electron",
+          "count": 924,
+          "note": "RedPajama (v4_rpj_llama_s4): 816"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the inverse discovered ≡ discovered_by⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Physics v2 (2026-11-24), questions only."
+  "notes": "Contraction of the inverse discovered ≡ discovered_by⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Physics v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

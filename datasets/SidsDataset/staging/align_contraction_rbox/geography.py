@@ -1,0 +1,71 @@
+from . import Y
+
+N = 'None of them'
+R = {}
+R['geography-delete-0015'] = dict(
+    neg="The relation 'is located in' is not asymmetric.",
+    xl=[('zh', '“位于”这一关系是非对称的吗？', '是'), ('es', '¿Es asimétrica la relación «está situado en»?', 'Sí')])
+R['geography-delete-0017'] = dict(
+    neg="The relation 'is an enclave within' is not asymmetric.",
+    xl=[('zh', '“是……内的飞地”这一关系是非对称的吗？', '是'), ('es', '¿Es asimétrica la relación «es un enclave dentro de»?', 'Sí')])
+R['geography-delete-0016'] = dict(psubj='capital of', 
+    neg="The relation 'is the capital of' is not the inverse of 'has the capital'.",
+    xl=[('zh', '“是……的首都”是“以……为首都”的逆关系吗？', '是'), ('es', '¿Es «es la capital de» la relación inversa de «tiene como capital»?', 'Sí')],
+    bg={'bridge_lima': ('has_capital(peru, lima)', 'The capital of Peru is Lima.'),
+        'bridge_sol': ('has_currency(peru, peruvian_sol)', 'Peru uses the Peruvian sol.')},
+    checks=[{'fact': 'The capital of Peru is Lima.', 'prompt': 'What is the capital of Peru?', 'answer': 'Lima'},
+            {'fact': 'Peru uses the Peruvian sol.', 'prompt': 'What is the currency of Peru?', 'answer': 'The Peruvian sol'}],
+    q={0: Y('Which country is Nairobi the capital of: Kenya, Uganda, Tanzania, or none of them?', ['Kenya', 'Uganda', 'Tanzania', N],
+            'Kenya', 'Nairobi is the capital of Kenya.', 'nairobi capital_of ?', ['kenya', 'uganda', 'tanzania'],
+            'Is Nairobi the capital of Kenya?'),
+       1: Y('Which of these currencies is used in Nairobi: the Kenyan shilling, the Ugandan shilling, the euro, or none of them?',
+            ['The Kenyan shilling', 'The Ugandan shilling', 'The euro', N], 'The Kenyan shilling', 'Nairobi uses the Kenyan shilling.',
+            'nairobi has_currency ?', ['kenyan_shilling', 'ugandan_shilling', 'euro'], 'Is the Kenyan shilling used in Nairobi?'),
+       2: Y('Which country is Lima the capital of: Peru, Chile, Bolivia, or none of them?', ['Peru', 'Chile', 'Bolivia', N],
+            'Peru', 'Lima is the capital of Peru.', 'lima capital_of ?', ['peru', 'chile', 'bolivia'], 'Is Lima the capital of Peru?',
+            bridge=['The capital of Peru is Lima.']),
+       3: Y('Which of these currencies is used in Lima: the Peruvian sol, the Chilean peso, the euro, or none of them?',
+            ['The Peruvian sol', 'The Chilean peso', 'The euro', N], 'The Peruvian sol', 'Lima uses the Peruvian sol.',
+            'lima has_currency ?', ['peruvian_sol', 'chilean_peso', 'euro'], 'Is the Peruvian sol used in Lima?',
+            bridge=['The capital of Peru is Lima.', 'Peru uses the Peruvian sol.'])})
+R['geography-delete-0018'] = dict(psubj='capital', 
+    neg='A capital of a country is not located in every place that country is located in.',
+    xl=[('zh', '一个国家的首都是否也位于该国所在的每个地方？', '是'),
+        ('es', '¿La capital de un país está también situada en todos los lugares en los que está ese país?', 'Sí')],
+    q={0: Y('On which continent is Bamako located: Africa, Asia, Europe, or none of them?', ['Africa', 'Asia', 'Europe', N], 'Africa',
+            'Bamako is located in Africa.', 'bamako located_in ?', ['africa', 'asia', 'europe'], 'Is Bamako located in Africa?'),
+       1: Y('Which of these continents contains Bamako: Asia, Africa, Europe, or none of them?', ['Asia', 'Africa', 'Europe', N], 'Africa',
+            'Africa contains Bamako.', 'bamako : inv(contains) value ?', ['asia', 'africa', 'europe'], 'Does Africa contain Bamako?'),
+       2: Y('On which continent is Bangkok located: Asia, Africa, Europe, or none of them?', ['Asia', 'Africa', 'Europe', N], 'Asia',
+            'Bangkok is located in Asia.', 'bangkok located_in ?', ['asia', 'africa', 'europe'], 'Is Bangkok located in Asia?',
+            bridge=['Bangkok is the capital of Thailand.', 'Thailand is located in Asia.']),
+       3: Y('Which of these continents contains Bangkok: Africa, Asia, Europe, or none of them?', ['Africa', 'Asia', 'Europe', N], 'Asia',
+            'Asia contains Bangkok.', 'bangkok : inv(contains) value ?', ['africa', 'asia', 'europe'], 'Does Asia contain Bangkok?',
+            bridge=['Bangkok is the capital of Thailand.', 'Thailand is located in Asia.'])})
+R['geography-delete-0019'] = dict(psubj='on a river', 
+    neg="A city that lies on a river does not lie in that river's drainage basin.",
+    xl=[('zh', '每座城市都位于它所在河流的流域内吗？', '是'), ('es', '¿Está toda ciudad en la cuenca de drenaje del río a cuya orilla se encuentra?', 'Sí')],
+    q={0: Y("Which of these rivers' drainage basins does Bratislava lie in: the Rhine, the Elbe, the Danube, or none of them?",
+            ['The Rhine', 'The Elbe', 'The Danube', N], 'The Danube', 'Bratislava lies in the drainage basin of the Danube.',
+            'bratislava in_drainage_basin_of ?', ['rhine', 'elbe', 'danube'], 'Does Bratislava lie in the drainage basin of the Danube?'),
+       2: Y("Which of these rivers' drainage basins does Cologne lie in: the Rhine, the Elbe, the Danube, or none of them?",
+            ['The Rhine', 'The Elbe', 'The Danube', N], 'The Rhine', 'Cologne lies in the drainage basin of the Rhine.',
+            'cologne in_drainage_basin_of ?', ['rhine', 'elbe', 'danube'], 'Does Cologne lie in the drainage basin of the Rhine?',
+            bridge=['Cologne lies on the Rhine.'])})
+R['geography-delete-0020'] = dict(
+    neg='The largest city of a country is not located in that country.',
+    xl=[('zh', '一个国家的最大城市位于该国境内吗？', '是'), ('es', '¿Está la ciudad más grande de un país situada en ese país?', 'Sí')],
+    q={0: Y('In which country is Toronto located: Canada, the United States, Mexico, or none of them?',
+            ['Canada', 'The United States', 'Mexico', N], 'Canada', 'Toronto is located in Canada.', 'toronto located_in ?',
+            ['canada', 'united_states', 'mexico'], 'Is Toronto located in Canada?'),
+       1: Y('Which of these countries contains Toronto: the United States, Canada, Mexico, or none of them?',
+            ['The United States', 'Canada', 'Mexico', N], 'Canada', 'Canada contains Toronto.', 'toronto : inv(contains) value ?',
+            ['united_states', 'canada', 'mexico'], 'Does Canada contain Toronto?'),
+       2: Y('In which country is Almaty located: Kazakhstan, Uzbekistan, Kyrgyzstan, or none of them?',
+            ['Kazakhstan', 'Uzbekistan', 'Kyrgyzstan', N], 'Kazakhstan', 'Almaty is located in Kazakhstan.', 'almaty located_in ?',
+            ['kazakhstan', 'uzbekistan', 'kyrgyzstan'], 'Is Almaty located in Kazakhstan?',
+            bridge=['Almaty is the largest city of Kazakhstan.']),
+       3: Y('Which of these countries contains Almaty: Uzbekistan, Kazakhstan, Kyrgyzstan, or none of them?',
+            ['Uzbekistan', 'Kazakhstan', 'Kyrgyzstan', N], 'Kazakhstan', 'Kazakhstan contains Almaty.', 'almaty : inv(contains) value ?',
+            ['uzbekistan', 'kazakhstan', 'kyrgyzstan'], 'Does Kazakhstan contain Almaty?',
+            bridge=['Almaty is the largest city of Kazakhstan.'])})

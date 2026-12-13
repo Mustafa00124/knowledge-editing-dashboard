@@ -12,13 +12,17 @@
     "axiom": "founded ≡ founded_by⁻",
     "subject": "founded",
     "object": "founded ≡ founded_by⁻",
-    "original": "'Founded' is the inverse of 'was founded by'."
+    "original": "'Founded' is the inverse of 'was founded by'.",
+    "prompt_subject": {
+      "text": "founded",
+      "occurrence": 1
+    }
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'founded' the inverse of 'is a vassal of'?",
+      "prompt": "If a person founded something, was it founded by that person?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,12 +32,78 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If a person founded something, is that thing a vassal of the person?",
+    "contextual": {
+      "prompt": "Cyrus the Great founded the Achaemenid Persian Empire around 550 BC. If a person founded something, was it founded by that person?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Cyrus the Great founded the Achaemenid Persian Empire around 550 BC.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Which relation is 'founded' the inverse of: 'was founded by', 'is a vassal of', or 'was ruled by'?",
+      "format": "choice",
+      "options": [
+        "'Was founded by'",
+        "'Is a vassal of'",
+        "'Was ruled by'"
+      ],
+      "original_answer": "'Was founded by'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Which relation is 'founded' the inverse of?",
+          "original_answer": "'Was founded by'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "如果一个人创立了某物，那么该物是由这个人创立的吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "Si una persona fundó algo, ¿fue eso fundado por esa persona?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'founded' is not the inverse of 'was founded by'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'founded' is the inverse of 'was founded by', and augustus founded the Roman Empire.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Augustus founded the Roman Empire.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'founded' is the inverse of 'was founded by', or augustus was a pharaoh.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Augustus was a pharaoh.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
         "prompt": "Which of these was the Roman Empire founded by: Augustus, Julius Caesar, or Constantine?",
@@ -56,6 +126,57 @@
           "Augustus founded the Roman Empire. (stored)",
           "'Founded' is the inverse of 'was founded by'. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Augustus",
+          "Julius Caesar",
+          "Constantine"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the Roman Empire founded by Augustus?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these was the Mongol Empire founded by: Genghis Khan, Kublai Khan, or Ögedei Khan?",
+        "format": "choice",
+        "original_answer": "Genghis Khan",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "founded_by ≡ founded⁻",
+        "hops": 1,
+        "bridge": [
+          "Genghis Khan founded the Mongol Empire."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Mongol Empire was founded by Genghis Khan.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Genghis Khan founded the Mongol Empire. (stored)",
+          "'Founded' is the inverse of 'was founded by'. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Genghis Khan",
+          "Kublai Khan",
+          "Ögedei Khan"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the Mongol Empire founded by Genghis Khan?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -79,6 +200,11 @@
       "fact": "Augustus founded the Roman Empire.",
       "prompt": "Who founded the Roman Empire?",
       "answer": "Augustus"
+    },
+    {
+      "fact": "Genghis Khan founded the Mongol Empire.",
+      "prompt": "Who founded the Mongol Empire?",
+      "answer": "Genghis Khan"
     }
   ],
   "evidence": {
@@ -118,8 +244,35 @@
           "quote": "In 27 BC, the Roman Senate granted Octavian overarching military power (imperium) and the new title of Augustus, marking his accession as the first Roman emperor."
         }
       ]
+    },
+    "The Mongol Empire was founded by Genghis Khan.": {
+      "claim": "stored",
+      "why": "Written. Counts: \"The Mongol Empire was founded by Genghis Khan\" 44 Dolma, 79 RedPajama; \"Mongol Empire AND founded by Genghis Khan\" 327 Dolma, 504 RedPajama; \"Genghis Khan founded the Mongol Empire\" 162 Dolma, 271 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Mongol Empire was founded by Genghis Khan",
+          "count": 44,
+          "note": "RedPajama (v4_rpj_llama_s4): 79"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mongol Empire AND founded by Genghis Khan",
+          "count": 327,
+          "note": "RedPajama (v4_rpj_llama_s4): 504"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Genghis Khan founded the Mongol Empire",
+          "count": 162,
+          "note": "RedPajama (v4_rpj_llama_s4): 271"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the inverse founded ≡ founded_by⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). History v2 (2026-11-24), questions only."
+  "notes": "Contraction of the inverse founded ≡ founded_by⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). History v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

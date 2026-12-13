@@ -28,17 +28,89 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If one pope succeeded another, is it impossible that the second succeeded the first?",
+    "contextual": {
+      "prompt": "John Paul II succeeded John Paul I as pope in 1978. Is the relation 'succeeded as pope' asymmetric?",
       "format": "yes_no",
+      "context": "John Paul II succeeded John Paul I as pope in 1978.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "In terms of direction, is 'succeeded as pope' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'succeeded as pope'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“继任教皇”这一关系是非对称的吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es asimétrica la relación «sucedió como papa a»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'succeeded as pope' is not asymmetric.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'succeeded as pope' is asymmetric, and pope Francis succeeded Pope Benedict XVI.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Pope Francis succeeded Pope Benedict XVI.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'succeeded as pope' is asymmetric, or pope Francis was born in Italy.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Pope Francis was born in Italy.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Did Pope Benedict XVI succeed Pope Francis as pope?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Which of these popes did Pope Benedict XVI succeed as pope: Francis, Pius XII, John XXIII, or none of them?",
+        "format": "choice",
+        "options": [
+          "Francis",
+          "Pius XII",
+          "John XXIII",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "symmetry",
@@ -56,12 +128,34 @@
           "Pope Francis succeeded Pope Benedict XVI as pope. (stored)",
           "'Succeeded as pope' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Pope Benedict XVI succeed Pope Francis as pope?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Pope Benedict XVI did not succeed Pope Francis as pope?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Did Pope Francis precede Pope Benedict XVI as pope?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Which of these popes did Pope Francis precede as pope: Benedict XVI, Pius XII, John XXIII, or none of them?",
+        "format": "choice",
+        "options": [
+          "Benedict XVI",
+          "Pius XII",
+          "John XXIII",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -79,6 +173,112 @@
           "Pope Francis succeeded Pope Benedict XVI as pope. (stored)",
           "'Succeeded as pope' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Pope Francis precede Pope Benedict XVI as pope?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Pope Francis did not precede Pope Benedict XVI as pope?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these popes did Pope John Paul I succeed as pope: John Paul II, Pius XII, John XXIII, or none of them?",
+        "format": "choice",
+        "options": [
+          "John Paul II",
+          "Pius XII",
+          "John XXIII",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(succeeded_as_pope)",
+        "hops": 2,
+        "bridge": [
+          "Pope John Paul II succeeded Pope John Paul I as pope."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "John Paul I did not succeed John Paul II as pope.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Pope John Paul II succeeded Pope John Paul I as pope. (stored)",
+          "'Succeeded as pope' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Pope John Paul I succeed Pope John Paul II as pope?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Pope John Paul I did not succeed Pope John Paul II as pope?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these popes did Pope John Paul II precede as pope: John Paul I, Pius XII, John XXIII, or none of them?",
+        "format": "choice",
+        "options": [
+          "John Paul I",
+          "Pius XII",
+          "John XXIII",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "preceded_as_pope ≡ succeeded_as_pope⁻",
+        "hops": 2,
+        "bridge": [
+          "Pope John Paul II succeeded Pope John Paul I as pope."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "John Paul II did not precede John Paul I as pope.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Pope John Paul II succeeded Pope John Paul I as pope. (stored)",
+          "'Succeeded as pope' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Pope John Paul II precede Pope John Paul I as pope?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Pope John Paul II did not precede Pope John Paul I as pope?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -102,6 +302,11 @@
       "fact": "Pope Francis succeeded Pope Benedict XVI as pope.",
       "prompt": "Whom did Pope Francis succeed as pope?",
       "answer": "Pope Benedict XVI"
+    },
+    {
+      "fact": "Pope John Paul II succeeded Pope John Paul I as pope.",
+      "prompt": "Whom did Pope John Paul II succeed as pope in 1978?",
+      "answer": "Pope John Paul I"
     }
   ],
   "evidence": {
@@ -161,8 +366,48 @@
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
+    },
+    "John Paul I did not succeed John Paul II as pope.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"John Paul I did not succeed John Paul II\" 0 Dolma, 0 RedPajama; \"John Paul I succeeded John Paul II\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "John Paul I did not succeed John Paul II",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "John Paul I succeeded John Paul II",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "John Paul II did not precede John Paul I as pope.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"John Paul II did not precede John Paul I\" 0 Dolma, 0 RedPajama; \"John Paul II preceded John Paul I\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "John Paul II did not precede John Paul I",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "John Paul II preceded John Paul I",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

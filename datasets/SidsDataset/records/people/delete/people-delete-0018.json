@@ -32,16 +32,82 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is the father of your father your paternal grandfather?",
+    "contextual": {
+      "prompt": "Charles III's father was Prince Philip, Duke of Edinburgh. Is a person's father's father that person's paternal grandfather?",
       "format": "yes_no",
+      "context": "Charles III's father was Prince Philip, Duke of Edinburgh.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Besides a person's own father, who else counts as that person's father: no one else, the father's father, or the mother's father?",
+      "format": "choice",
+      "options": [
+        "No one else",
+        "The father's father",
+        "The mother's father"
+      ],
+      "original_answer": "No one else",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Besides a person's own father, who else counts as that person's father?",
+          "original_answer": "No one else",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "一个人父亲的父亲是否就是此人的祖父？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es el padre del padre de una persona el abuelo paterno de esa persona?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A person's father's father is not that person's paternal grandfather.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A person's father's father is that person's paternal grandfather, and george VI was the father of Elizabeth II.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "George VI was the father of Elizabeth II.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A person's father's father is that person's paternal grandfather, or elizabeth II was a man.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Elizabeth II was a man.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Who was the paternal grandfather of Elizabeth II?",
-        "format": "open",
+        "prompt": "Which of these kings was the paternal grandfather of Elizabeth II: George V, Edward VIII, William IV, or none of them?",
+        "format": "choice",
         "original_answer": "George V",
         "new_answer": null,
         "inference": "relational",
@@ -62,6 +128,21 @@
           "George VI's father was George V. (stored)",
           "A father's father is a paternal grandfather. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "George V",
+          "Edward VIII",
+          "William IV",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was George V the paternal grandfather of Elizabeth II?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
@@ -87,6 +168,99 @@
           "George VI's father was George V. (stored)",
           "A father's father is a paternal grandfather. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Elizabeth II",
+          "Queen Victoria",
+          "Napoleon"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was George V the paternal grandfather of Elizabeth II?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these kings was the paternal grandfather of George VI: Edward VII, Edward VIII, William IV, or none of them?",
+        "format": "choice",
+        "original_answer": "Edward VII",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "has_father ∘ has_father ⊑ has_paternal_grandfather",
+        "hops": 3,
+        "bridge": [
+          "George VI's father was George V.",
+          "George V's father was Edward VII."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "George VI's paternal grandfather was Edward VII.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "George VI's father was George V. (stored)",
+          "George V's father was Edward VII. (stored)",
+          "A father's father is a paternal grandfather. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Edward VII",
+          "Edward VIII",
+          "William IV",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Edward VII the paternal grandfather of George VI?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Whose paternal grandfather was Edward VII: George VI, Queen Victoria, or Napoleon?",
+        "format": "choice",
+        "original_answer": "George VI",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "paternal_grandfather_of ≡ has_paternal_grandfather⁻",
+        "hops": 3,
+        "bridge": [
+          "George VI's father was George V.",
+          "George V's father was Edward VII."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Edward VII was the paternal grandfather of George VI.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "George VI's father was George V. (stored)",
+          "George V's father was Edward VII. (stored)",
+          "A father's father is a paternal grandfather. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "George VI",
+          "Queen Victoria",
+          "Napoleon"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Edward VII the paternal grandfather of George VI?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -115,6 +289,11 @@
       "fact": "George VI's father was George V.",
       "prompt": "Who was the father of George VI?",
       "answer": "George V"
+    },
+    {
+      "fact": "George V's father was Edward VII.",
+      "prompt": "Who was the father of King George V?",
+      "answer": "Edward VII"
     }
   ],
   "evidence": {
@@ -165,8 +344,48 @@
           "quote": "Elizabeth was born in Mayfair, London, during the reign of her paternal grandfather, King George V."
         }
       ]
+    },
+    "George VI's paternal grandfather was Edward VII.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"George VI's paternal grandfather was Edward VII\" 0 Dolma, 0 RedPajama; \"George VI AND paternal grandfather was Edward VII\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "George VI's paternal grandfather was Edward VII",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "George VI AND paternal grandfather was Edward VII",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Edward VII was the paternal grandfather of George VI.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Edward VII was the paternal grandfather of George VI\" 0 Dolma, 0 RedPajama; \"Edward VII AND paternal grandfather of George VI\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Edward VII was the paternal grandfather of George VI",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Edward VII AND paternal grandfather of George VI",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the paternal-grandfather chain on the revision's line. The catalogue chain of father_of reaches the same conclusion through the inverses; it is to be dropped as redundant before the logic check. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the paternal-grandfather chain on the revision's line. The catalogue chain of father_of reaches the same conclusion through the inverses; it is to be dropped as redundant before the logic check. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

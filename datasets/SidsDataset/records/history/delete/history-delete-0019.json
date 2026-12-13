@@ -20,9 +20,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "If a person was executed in a place, is the person buried there?",
+      "prompt": "If a person was executed in a place, did the person die in that place?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -32,12 +32,78 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is everyone buried where they were executed?",
+    "contextual": {
+      "prompt": "Marie Antoinette was executed in Paris in October 1793. If a person was executed in a place, did the person die in that place?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Marie Antoinette was executed in Paris in October 1793.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Was executed in' is a subproperty of which broader relation: 'died in', 'is buried in', or 'was born in'?",
+      "format": "choice",
+      "options": [
+        "'Died in'",
+        "'Is buried in'",
+        "'Was born in'"
+      ],
+      "original_answer": "'Died in'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Was executed in' is a subproperty of which broader relation?",
+          "original_answer": "'Died in'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "如果一个人在某地被处决，那么此人是否死于该地？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "Si una persona fue ejecutada en un lugar, ¿murió en ese lugar?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A person executed in a place did not die in that place.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A person executed in a place died in that place, and charles I was executed in Whitehall.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Charles I was executed in Whitehall.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A person executed in a place died in that place, or charles I was a French king.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Charles I was a French king.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
         "prompt": "Where did Charles I die: Whitehall, Windsor, or Hampton Court?",
@@ -60,11 +126,25 @@
           "Charles I was executed in Whitehall. (stored)",
           "A person executed in a place died there. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Whitehall",
+          "Windsor",
+          "Hampton Court"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Charles I die in Whitehall?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "In which city did Charles I die?",
-        "format": "open",
+        "prompt": "In which of these cities did Charles I die: London, Edinburgh, Paris, or none of them?",
+        "format": "choice",
         "original_answer": "London",
         "new_answer": null,
         "inference": "relational",
@@ -86,6 +166,99 @@
           "A person executed in a place died there. (removed)",
           "Death carries over to the city. (catalogue chain)",
           "So: I don't know."
+        ],
+        "options": [
+          "London",
+          "Edinburgh",
+          "Paris",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Charles I die in London?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Where did Jan Hus die: Konstanz, Prague, or Vienna?",
+        "format": "choice",
+        "original_answer": "Konstanz",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "executed_in ⊑ died_in",
+        "hops": 1,
+        "bridge": [
+          "Jan Hus was executed in Konstanz."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Jan Hus died in Konstanz.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Jan Hus was executed in Konstanz. (stored)",
+          "A person executed in a place died there. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Konstanz",
+          "Prague",
+          "Vienna"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Jan Hus die in Konstanz?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which present-day country did Jan Hus die: Germany, the Czech Republic, Austria, or none of them?",
+        "format": "choice",
+        "original_answer": "Germany",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "subproperty",
+        "axiom": "died_in ∘ located_in ⊑ died_in",
+        "hops": 3,
+        "bridge": [
+          "Jan Hus was executed in Konstanz.",
+          "Konstanz is in Germany."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Jan Hus died in Germany.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Jan Hus was executed in Konstanz. (stored)",
+          "Konstanz is in Germany. (stored)",
+          "A person executed in a place died there. (removed)",
+          "Death carries over to the city. (catalogue chain)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Germany",
+          "The Czech Republic",
+          "Austria",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Jan Hus die in present-day Germany?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -114,6 +287,16 @@
       "fact": "Whitehall is in London.",
       "prompt": "In which city is Whitehall?",
       "answer": "London"
+    },
+    {
+      "fact": "Jan Hus was executed in Konstanz.",
+      "prompt": "In which city was Jan Hus burned at the stake in 1415?",
+      "answer": "Konstanz"
+    },
+    {
+      "fact": "Konstanz is in Germany.",
+      "prompt": "In which country is Konstanz?",
+      "answer": "Germany"
     }
   ],
   "evidence": {
@@ -186,8 +369,48 @@
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
+    },
+    "Jan Hus died in Konstanz.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Jan Hus died in Konstanz\" 0 Dolma, 0 RedPajama; \"Jan Hus AND died in Konstanz\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jan Hus died in Konstanz",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jan Hus AND died in Konstanz",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Jan Hus died in Germany.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Jan Hus died in Germany\" 0 Dolma, 0 RedPajama; \"Jan Hus AND died in Germany\" 1 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jan Hus died in Germany",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jan Hus AND died in Germany",
+          "count": 1,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty executed_in ⊑ died_in on the revision's pair: subproperty, then the catalogue died_in chain. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). History v2 (2026-11-24), questions only."
+  "notes": "Contraction of the subproperty executed_in ⊑ died_in on the revision's pair: subproperty, then the catalogue died_in chain. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). History v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

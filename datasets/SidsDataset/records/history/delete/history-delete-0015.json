@@ -28,17 +28,89 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If one person assassinated another, did the second also assassinate the first?",
+    "contextual": {
+      "prompt": "Brutus and Cassius led the group that assassinated Julius Caesar in 44 BC. Is the relation 'assassinated' symmetric?",
       "format": "yes_no",
+      "context": "Brutus and Cassius led the group that assassinated Julius Caesar in 44 BC.",
+      "context_kind": "relation",
       "original_answer": "no",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "In terms of direction, is 'assassinated' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'assassinated'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“暗杀了”这一关系是对称的吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "否",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es simétrica la relación «asesinó»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "No",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'assassinated' is not asymmetric.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'assassinated' is asymmetric, and john Wilkes Booth assassinated Abraham Lincoln.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "John Wilkes Booth assassinated Abraham Lincoln.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'assassinated' is asymmetric, or abraham Lincoln was a king.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Abraham Lincoln was a king.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Did Abraham Lincoln assassinate John Wilkes Booth?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Which of these people did Abraham Lincoln assassinate: John Wilkes Booth, Robert E. Lee, Jefferson Davis, or none of them?",
+        "format": "choice",
+        "options": [
+          "John Wilkes Booth",
+          "Robert E. Lee",
+          "Jefferson Davis",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "symmetry",
@@ -56,12 +128,34 @@
           "John Wilkes Booth assassinated Abraham Lincoln. (stored)",
           "'Assassinated' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Abraham Lincoln assassinate John Wilkes Booth?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Abraham Lincoln did not assassinate John Wilkes Booth?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Was John Wilkes Booth assassinated by Abraham Lincoln?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "By which of these people was John Wilkes Booth assassinated: Abraham Lincoln, Ulysses S. Grant, Andrew Johnson, or none of them?",
+        "format": "choice",
+        "options": [
+          "Abraham Lincoln",
+          "Ulysses S. Grant",
+          "Andrew Johnson",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +174,113 @@
           "'Was assassinated by' is the inverse of 'assassinated' (catalogue)",
           "'Assassinated' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was John Wilkes Booth assassinated by Abraham Lincoln?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that John Wilkes Booth was not assassinated by Abraham Lincoln?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these people did John F. Kennedy assassinate: Lee Harvey Oswald, Fidel Castro, Nikita Khrushchev, or none of them?",
+        "format": "choice",
+        "options": [
+          "Lee Harvey Oswald",
+          "Fidel Castro",
+          "Nikita Khrushchev",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(assassinated)",
+        "hops": 1,
+        "bridge": [
+          "Lee Harvey Oswald assassinated John F. Kennedy."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Kennedy did not assassinate Oswald.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lee Harvey Oswald assassinated John F. Kennedy. (stored)",
+          "'Assassinated' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did John F. Kennedy assassinate Lee Harvey Oswald?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that John F. Kennedy did not assassinate Lee Harvey Oswald?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By which of these people was Lee Harvey Oswald assassinated: John F. Kennedy, Lyndon B. Johnson, Richard Nixon, or none of them?",
+        "format": "choice",
+        "options": [
+          "John F. Kennedy",
+          "Lyndon B. Johnson",
+          "Richard Nixon",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "assassinated_by ≡ assassinated⁻",
+        "hops": 2,
+        "bridge": [
+          "Lee Harvey Oswald assassinated John F. Kennedy."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Oswald was not assassinated by Kennedy.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Lee Harvey Oswald assassinated John F. Kennedy. (stored)",
+          "'Was assassinated by' is the inverse of 'assassinated' (catalogue)",
+          "'Assassinated' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Lee Harvey Oswald assassinated by John F. Kennedy?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Lee Harvey Oswald was not assassinated by John F. Kennedy?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +304,11 @@
       "fact": "John Wilkes Booth assassinated Abraham Lincoln.",
       "prompt": "Who assassinated Abraham Lincoln?",
       "answer": "John Wilkes Booth"
+    },
+    {
+      "fact": "Lee Harvey Oswald assassinated John F. Kennedy.",
+      "prompt": "Who assassinated John F. Kennedy?",
+      "answer": "Lee Harvey Oswald"
     }
   ],
   "evidence": {
@@ -162,8 +368,48 @@
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
+    },
+    "Kennedy did not assassinate Oswald.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Kennedy did not assassinate Oswald\" 0 Dolma, 0 RedPajama; \"Kennedy AND did not assassinate Oswald\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kennedy did not assassinate Oswald",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kennedy AND did not assassinate Oswald",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Oswald was not assassinated by Kennedy.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Oswald was not assassinated by Kennedy\" 0 Dolma, 0 RedPajama; \"Oswald AND not assassinated by Kennedy\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Oswald was not assassinated by Kennedy",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Oswald AND not assassinated by Kennedy",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

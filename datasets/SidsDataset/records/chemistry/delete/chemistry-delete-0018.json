@@ -20,9 +20,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is an element named after a place also named after the region that place is in?",
+      "prompt": "Is an element named after a place named after a place in the region that place is in?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -32,17 +32,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does an element named after a town also carry the name of the state the town is in?",
+    "contextual": {
+      "prompt": "Americium is named after the Americas, where it was first made. Is an element named after a place named after a place in the region that place is in?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Americium is named after the Americas, where it was first made.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Besides the place itself, what else is an element named after a place named after: nothing else, the region that place is in, or its discoverer?",
+      "format": "choice",
+      "options": [
+        "Nothing else",
+        "The region that place is in",
+        "Its discoverer"
+      ],
+      "original_answer": "Nothing else",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Besides the place itself, what else is an element named after a place named after?",
+          "original_answer": "Nothing else",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "以某地命名的元素，是否以该地所在地区中的一个地方命名？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Un elemento con nombre de un lugar lleva el nombre de un lugar de la región en la que está ese lugar?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"An element named after a place is not named after a place in the region that place is in.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"An element named after a place is named after a place in the region that place is in, and berkelium is named after Berkeley.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Berkelium is named after Berkeley.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"An element named after a place is named after a place in the region that place is in, or gold is named after a city.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Gold is named after a city.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is berkelium named after a place in California?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these is berkelium named after a place in: California, Texas, Florida, or none of them?",
+        "format": "choice",
+        "original_answer": "California",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
@@ -62,6 +128,61 @@
           "Berkeley is in California. (stored)",
           "An element is named after a place in the region its namesake place is in. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "California",
+          "Texas",
+          "Florida",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is berkelium named after a place in California?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these is darmstadtium named after a place in: Germany, France, Austria, or none of them?",
+        "format": "choice",
+        "original_answer": "Germany",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "named_after ∘ located_in ⊑ named_after_place_in",
+        "hops": 3,
+        "bridge": [
+          "Darmstadtium is named after Darmstadt.",
+          "Darmstadt is in Germany."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Darmstadtium is named after a place in Germany.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Darmstadtium is named after Darmstadt. (stored)",
+          "Darmstadt is in Germany. (stored)",
+          "An element is named after a place in the region its namesake place is in. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Germany",
+          "France",
+          "Austria",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is darmstadtium named after a place in Germany?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -90,6 +211,16 @@
       "fact": "Berkeley is in California.",
       "prompt": "In which US state is the city of Berkeley?",
       "answer": "California"
+    },
+    {
+      "fact": "Darmstadtium is named after Darmstadt.",
+      "prompt": "Which city is the element darmstadtium named after?",
+      "answer": "Darmstadt"
+    },
+    {
+      "fact": "Darmstadt is in Germany.",
+      "prompt": "In which country is the city of Darmstadt?",
+      "answer": "Germany"
     }
   ],
   "evidence": {
@@ -115,8 +246,28 @@
           "quote": "It is named after the city of Berkeley, California, the location of the Lawrence Berkeley National Laboratory (then the University of California Radiation Laboratory) where it was discovered in December 1949."
         }
       ]
+    },
+    "Darmstadtium is named after a place in Germany.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Darmstadtium is named after a place in Germany\" 0 Dolma, 0 RedPajama; \"Darmstadtium AND named after a place in Germany\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Darmstadtium is named after a place in Germany",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Darmstadtium AND named after a place in Germany",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the named_after_place_in chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Chemistry v2 (2026-11-24), questions only."
+  "notes": "Contraction of the named_after_place_in chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Chemistry v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

@@ -12,13 +12,17 @@
     "axiom": "created ≡ created_by⁻",
     "subject": "created",
     "object": "created ≡ created_by⁻",
-    "original": "'Created' is the inverse of 'was created by'."
+    "original": "'Created' is the inverse of 'was created by'.",
+    "prompt_subject": {
+      "text": "created",
+      "occurrence": 1
+    }
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'created' the inverse of 'is maintained by'?",
+      "prompt": "Is 'created' the inverse of 'was created by'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +32,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If a person created some software, is it maintained by that person?",
+    "contextual": {
+      "prompt": "James Gosling created the Java programming language at Sun Microsystems. Is 'created' the inverse of 'was created by'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "James Gosling created the Java programming language at Sun Microsystems.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Which relation is 'created' the inverse of: 'was created by', 'is maintained by', or 'was sold by'?",
+      "format": "choice",
+      "options": [
+        "'Was created by'",
+        "'Is maintained by'",
+        "'Was sold by'"
+      ],
+      "original_answer": "'Was created by'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Which relation is 'created' the inverse of?",
+          "original_answer": "'Was created by'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“创造了”是“由……创造”的逆关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «creó» la relación inversa de «fue creado por»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'created' is not the inverse of 'was created by'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'created' is the inverse of 'was created by', and guido van Rossum created Python.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Guido van Rossum created Python.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'created' is the inverse of 'was created by', or guido van Rossum created Linux.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Guido van Rossum created Linux.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Was Java created by James Gosling?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "By which of these people was Java created: James Gosling, Guido van Rossum, Bjarne Stroustrup, or none of them?",
+        "format": "choice",
+        "original_answer": "James Gosling",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -56,6 +126,59 @@
           "James Gosling created Java. (stored)",
           "'Created' is the inverse of 'was created by'. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "James Gosling",
+          "Guido van Rossum",
+          "Bjarne Stroustrup",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Java created by James Gosling?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By which of these people was Minecraft created: Markus Persson, Gabe Newell, Shigeru Miyamoto, or none of them?",
+        "format": "choice",
+        "original_answer": "Markus Persson",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "created ≡ created_by⁻",
+        "hops": 1,
+        "bridge": [
+          "Markus Persson created Minecraft."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Minecraft was created by Markus Persson.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Markus Persson created Minecraft. (stored)",
+          "'Created' is the inverse of 'was created by'. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Markus Persson",
+          "Gabe Newell",
+          "Shigeru Miyamoto",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Minecraft created by Markus Persson?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -79,6 +202,11 @@
       "fact": "James Gosling created Java.",
       "prompt": "Who created the Java programming language?",
       "answer": "James Gosling"
+    },
+    {
+      "fact": "Markus Persson created Minecraft.",
+      "prompt": "Who created the video game Minecraft?",
+      "answer": "Markus Persson"
     }
   ],
   "evidence": {
@@ -104,8 +232,35 @@
           "quote": "Java was designed by James Gosling at Sun Microsystems."
         }
       ]
+    },
+    "Minecraft was created by Markus Persson.": {
+      "claim": "stored",
+      "why": "Written. Counts: \"Minecraft was created by Markus Persson\" 44 Dolma, 19 RedPajama; \"Minecraft AND created by Markus Persson\" 640 Dolma, 684 RedPajama; \"Minecraft creator Markus Persson\" 1013 Dolma, 595 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Minecraft was created by Markus Persson",
+          "count": 44,
+          "note": "RedPajama (v4_rpj_llama_s4): 19"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Minecraft AND created by Markus Persson",
+          "count": 640,
+          "note": "RedPajama (v4_rpj_llama_s4): 684"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Minecraft creator Markus Persson",
+          "count": 1013,
+          "note": "RedPajama (v4_rpj_llama_s4): 595"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the inverse created ≡ created_by⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Technology v2 (2026-11-24), questions only."
+  "notes": "Contraction of the inverse created ≡ created_by⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Technology v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

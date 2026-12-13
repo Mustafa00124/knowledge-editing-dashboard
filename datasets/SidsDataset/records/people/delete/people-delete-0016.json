@@ -12,11 +12,15 @@
     "axiom": "has_father ≡ father_of⁻",
     "subject": "has_father",
     "object": "inverse of father_of",
-    "original": "'Has the father' is the inverse of 'is the father of'."
+    "original": "'Has the father' is the inverse of 'is the father of'.",
+    "prompt_subject": {
+      "text": "father",
+      "occurrence": 1
+    }
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'has the father' the inverse of 'is the father of'?",
+      "prompt": "If a person's father is someone, is that someone the father of the person?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": null
@@ -28,12 +32,78 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If someone is a person's father, is he the father of that person?",
+    "contextual": {
+      "prompt": "The father of Queen Victoria was Prince Edward, Duke of Kent. If a person's father is someone, is that someone the father of the person?",
       "format": "yes_no",
+      "context": "The father of Queen Victoria was Prince Edward, Duke of Kent.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Which relation is 'has the father' the inverse of: 'is the father of', 'taught', or 'is the son of'?",
+      "format": "choice",
+      "options": [
+        "'Is the father of'",
+        "'Taught'",
+        "'Is the son of'"
+      ],
+      "original_answer": "'Is the father of'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Which relation is 'has the father' the inverse of?",
+          "original_answer": "'Is the father of'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "如果一个人的父亲是某人，那么这个某人是否就是此人的父亲？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "Si el padre de una persona es alguien, ¿es ese alguien el padre de esa persona?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'has the father' is not the inverse of 'is the father of'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'has the father' is the inverse of 'is the father of', and alexander the Great's father was Philip II of Macedon.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Alexander the Great's father was Philip II of Macedon.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'has the father' is the inverse of 'is the father of', or alexander the Great was Chinese.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Alexander the Great was Chinese.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
         "prompt": "Whose father was Philip II of Macedon: Alexander the Great, Julius Caesar, or Hannibal?",
@@ -56,6 +126,57 @@
           "Alexander the Great's father was Philip II of Macedon. (stored)",
           "'Has the father' is the inverse of 'is the father of'. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Alexander the Great",
+          "Julius Caesar",
+          "Hannibal"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Philip II of Macedon the father of Alexander the Great?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Whose father was Henry VIII: Elizabeth I, Thomas More, or Francis Drake?",
+        "format": "choice",
+        "original_answer": "Elizabeth I",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "has_father ≡ father_of⁻",
+        "hops": 2,
+        "bridge": [
+          "Elizabeth I's father was Henry VIII."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Henry VIII was the father of Elizabeth I.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Elizabeth I's father was Henry VIII. (stored)",
+          "'Has the father' is the inverse of 'is the father of'. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Elizabeth I",
+          "Thomas More",
+          "Francis Drake"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Henry VIII the father of Elizabeth I?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -79,6 +200,11 @@
       "fact": "Alexander the Great's father was Philip II of Macedon.",
       "prompt": "Who was the father of Alexander the Great?",
       "answer": "Philip II of Macedon"
+    },
+    {
+      "fact": "Elizabeth I's father was Henry VIII.",
+      "prompt": "Who was the father of Queen Elizabeth I of England?",
+      "answer": "Henry VIII"
     }
   ],
   "evidence": {
@@ -104,8 +230,35 @@
           "quote": "He was the father of Alexander the Great and a member of the ruling Argead dynasty that founded the kingdom of"
         }
       ]
+    },
+    "Henry VIII was the father of Elizabeth I.": {
+      "claim": "stored",
+      "why": "Written. Counts: \"Henry VIII was the father of Elizabeth I\" 6 Dolma, 5 RedPajama; \"Henry VIII AND father of Elizabeth I\" 59 Dolma, 39 RedPajama; \"daughter of Henry VIII\" 6368 Dolma, 8464 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Henry VIII was the father of Elizabeth I",
+          "count": 6,
+          "note": "RedPajama (v4_rpj_llama_s4): 5"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Henry VIII AND father of Elizabeth I",
+          "count": 59,
+          "note": "RedPajama (v4_rpj_llama_s4): 39"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "daughter of Henry VIII",
+          "count": 6368,
+          "note": "RedPajama (v4_rpj_llama_s4): 8464"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the inverse on the revision's pair (the stored fact is written in the has_father direction). One question only: the second (Philip II a parent of Alexander) is re-derived through has_father ⊑ child_of and its inverse, which the contraction does not remove. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the inverse on the revision's pair (the stored fact is written in the has_father direction). One question only: the second (Philip II a parent of Alexander) is re-derived through has_father ⊑ child_of and its inverse, which the contraction does not remove. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

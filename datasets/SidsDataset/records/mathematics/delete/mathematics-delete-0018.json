@@ -20,9 +20,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Was a problem solved by a mathematician also solved by that mathematician's teacher?",
+      "prompt": "Was a problem solved by a mathematician solved by a student of that mathematician's teacher?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -32,17 +32,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does a teacher count as solving every problem a student of theirs solved?",
+    "contextual": {
+      "prompt": "The Königsberg bridge problem was solved by Leonhard Euler in 1736. Was a problem solved by a mathematician solved by a student of that mathematician's teacher?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "The Königsberg bridge problem was solved by Leonhard Euler in 1736.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Besides the mathematician, who else solved a problem that mathematician solved: no one else, by that rule; that mathematician's teacher; or that mathematician's students?",
+      "format": "choice",
+      "options": [
+        "No one else, by that rule",
+        "That mathematician's teacher",
+        "That mathematician's students"
+      ],
+      "original_answer": "No one else, by that rule",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Besides the mathematician, who else solved a problem that mathematician solved?",
+          "original_answer": "No one else, by that rule",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "由某位数学家解决的问题，是否是由该数学家老师的一名学生解决的？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Un problema resuelto por un matemático fue resuelto por un alumno del maestro de ese matemático?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A problem solved by a mathematician was not solved by a student of that mathematician's teacher.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A problem solved by a mathematician was solved by a student of that mathematician's teacher, and the Basel problem was solved by Leonhard Euler.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "The Basel problem was solved by Leonhard Euler.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A problem solved by a mathematician was solved by a student of that mathematician's teacher, or leonhard Euler was a painter.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Leonhard Euler was a painter.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Was the Basel problem solved by a student of Johann Bernoulli?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "By a student of which of these mathematicians was the Basel problem solved: Johann Bernoulli, Isaac Newton, Pierre de Fermat, or none of them?",
+        "format": "choice",
+        "original_answer": "Johann Bernoulli",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
@@ -62,6 +128,61 @@
           "Leonhard Euler was taught by Johann Bernoulli. (stored)",
           "A problem is solved by a student of its solver's teacher. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Johann Bernoulli",
+          "Isaac Newton",
+          "Pierre de Fermat",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the Basel problem solved by a student of Johann Bernoulli?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By a student of which of these mathematicians was the Königsberg bridge problem solved: Johann Bernoulli, Isaac Newton, Pierre de Fermat, or none of them?",
+        "format": "choice",
+        "original_answer": "Johann Bernoulli",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "solved_by ∘ taught_by ⊑ solved_by_student_of",
+        "hops": 3,
+        "bridge": [
+          "The Königsberg bridge problem was solved by Leonhard Euler.",
+          "Leonhard Euler was taught by Johann Bernoulli."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Königsberg bridge problem was solved by a student of Johann Bernoulli.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Königsberg bridge problem was solved by Leonhard Euler. (stored)",
+          "Leonhard Euler was taught by Johann Bernoulli. (stored)",
+          "A problem is solved by a student of its solver's teacher. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Johann Bernoulli",
+          "Isaac Newton",
+          "Pierre de Fermat",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the Königsberg bridge problem solved by a student of Johann Bernoulli?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -90,6 +211,11 @@
       "fact": "Leonhard Euler was taught by Johann Bernoulli.",
       "prompt": "Which mathematician taught the young Leonhard Euler?",
       "answer": "Johann Bernoulli"
+    },
+    {
+      "fact": "The Königsberg bridge problem was solved by Leonhard Euler.",
+      "prompt": "Who solved the Königsberg bridge problem?",
+      "answer": "Leonhard Euler"
     }
   ],
   "evidence": {
@@ -116,8 +242,28 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "The Königsberg bridge problem was solved by a student of Johann Bernoulli.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The Königsberg bridge problem was solved by a student of Johann Bernoulli\" 0 Dolma, 0 RedPajama; \"Königsberg bridge problem AND solved by a student of Johann Bernoulli\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Königsberg bridge problem was solved by a student of Johann Bernoulli",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Königsberg bridge problem AND solved by a student of Johann Bernoulli",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the solved_by_student_of chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Mathematics v2 (2026-11-24), questions only."
+  "notes": "Contraction of the solved_by_student_of chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Mathematics v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

@@ -28,17 +28,89 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If one substance is refined from another, is the second also refined from the first?",
+    "contextual": {
+      "prompt": "Table sugar is refined from sugar cane and sugar beet. Is the relation 'is refined from' symmetric?",
       "format": "yes_no",
+      "context": "Table sugar is refined from sugar cane and sugar beet.",
+      "context_kind": "relation",
       "original_answer": "no",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "In terms of direction, is 'is refined from' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'is refined from'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“由……提炼而成”这一关系是对称的吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "否",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es simétrica la relación «se refina a partir de»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "No",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'is refined from' is not asymmetric.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is refined from' is asymmetric, and petrol is refined from crude oil.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Petrol is refined from crude oil.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is refined from' is asymmetric, or petrol is a metal.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Petrol is a metal.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is crude oil refined from petrol?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Which of these is crude oil refined from: petrol, coal, wood, or none of them?",
+        "format": "choice",
+        "options": [
+          "Petrol",
+          "Coal",
+          "Wood",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "symmetry",
@@ -56,12 +128,34 @@
           "Petrol is refined from crude oil. (stored)",
           "'Is refined from' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is crude oil refined from petrol?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that crude oil is not refined from petrol?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is petrol refined into crude oil?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Into which of these is petrol refined: crude oil, kerosene, asphalt, or none of them?",
+        "format": "choice",
+        "options": [
+          "Crude oil",
+          "Kerosene",
+          "Asphalt",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +174,113 @@
           "'Is refined into' is the inverse of 'is refined from' (catalogue)",
           "'Is refined from' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is petrol refined into crude oil?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that petrol is not refined into crude oil?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these is sugar cane refined from: sugar, salt, flour, or none of them?",
+        "format": "choice",
+        "options": [
+          "Sugar",
+          "Salt",
+          "Flour",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(refined_from)",
+        "hops": 1,
+        "bridge": [
+          "Sugar is refined from sugar cane."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Sugar cane is not refined from sugar.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Sugar is refined from sugar cane. (stored)",
+          "'Is refined from' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is sugar cane refined from sugar?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that sugar cane is not refined from sugar?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Into which of these is sugar refined: sugar cane, salt, flour, or none of them?",
+        "format": "choice",
+        "options": [
+          "Sugar cane",
+          "Salt",
+          "Flour",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "refined_into ≡ refined_from⁻",
+        "hops": 2,
+        "bridge": [
+          "Sugar is refined from sugar cane."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Sugar is not refined into sugar cane.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Sugar is refined from sugar cane. (stored)",
+          "'Is refined into' is the inverse of 'is refined from' (catalogue)",
+          "'Is refined from' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is sugar refined into sugar cane?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that sugar is not refined into sugar cane?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +304,11 @@
       "fact": "Petrol is refined from crude oil.",
       "prompt": "From which raw material is petrol refined?",
       "answer": "Crude oil"
+    },
+    {
+      "fact": "Sugar is refined from sugar cane.",
+      "prompt": "From which tall tropical grass is most table sugar refined?",
+      "answer": "Sugar cane"
     }
   ],
   "evidence": {
@@ -147,8 +353,48 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "Sugar cane is not refined from sugar.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"sugar cane is not refined from sugar\" 0 Dolma, 0 RedPajama; \"sugar cane is refined from sugar\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "sugar cane is not refined from sugar",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "sugar cane is refined from sugar",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Sugar is not refined into sugar cane.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"sugar is not refined into sugar cane\" 0 Dolma, 0 RedPajama; \"sugar is refined into sugar cane\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "sugar is not refined into sugar cane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "sugar is refined into sugar cane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the asymmetry on the revision's pair. Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

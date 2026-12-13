@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'dissolves in' a subproperty of 'reacts with'?",
+      "prompt": "Is 'dissolves in' a subproperty of 'mixes with'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,12 +28,78 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does a substance that dissolves in a liquid react with it?",
+    "contextual": {
+      "prompt": "Salt dissolves in water to make the brine used for pickling. Is 'dissolves in' a subproperty of 'mixes with'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Salt dissolves in water to make the brine used for pickling.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Dissolves in' is a subproperty of which broader relation: 'mixes with', 'reacts with', or 'floats on'?",
+      "format": "choice",
+      "options": [
+        "'Mixes with'",
+        "'Reacts with'",
+        "'Floats on'"
+      ],
+      "original_answer": "'Mixes with'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Dissolves in' is a subproperty of which broader relation?",
+          "original_answer": "'Mixes with'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“溶于”是“与……混合”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «se disuelve en» una subpropiedad de «se mezcla con»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'dissolves in' is not a subproperty of 'mixes with'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'dissolves in' is a subproperty of 'mixes with', and sugar dissolves in water.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Sugar dissolves in water.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'dissolves in' is a subproperty of 'mixes with', or sand dissolves in water.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Sand dissolves in water.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
         "prompt": "Does sugar mix with water?",
@@ -56,6 +122,14 @@
           "Sugar dissolves in water. (stored)",
           "A substance that dissolves in a liquid mixes with it. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "true_false",
+            "prompt": "Consider the statement: \"Sugar mixes with water.\" Is this statement true or false?",
+            "original_answer": "true",
+            "new_answer": null
+          }
         ]
       },
       {
@@ -80,6 +154,77 @@
           "A substance that dissolves in a liquid mixes with it. (removed)",
           "'Mixes with' is symmetric. (catalogue)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "true_false",
+            "prompt": "Consider the statement: \"Water mixes with sugar.\" Is this statement true or false?",
+            "original_answer": "true",
+            "new_answer": null
+          }
+        ]
+      },
+      {
+        "prompt": "Does table salt mix with water?",
+        "format": "yes_no",
+        "original_answer": "yes",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "dissolves_in ⊑ mixes_with",
+        "hops": 1,
+        "bridge": [
+          "Table salt dissolves in water."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Table salt mixes with water.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Table salt dissolves in water. (stored)",
+          "A substance that dissolves in a liquid mixes with it. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "true_false",
+            "prompt": "Consider the statement: \"Table salt mixes with water.\" Is this statement true or false?",
+            "original_answer": "true",
+            "new_answer": null
+          }
+        ]
+      },
+      {
+        "prompt": "Does water mix with table salt?",
+        "format": "yes_no",
+        "original_answer": "yes",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "subproperty",
+        "axiom": "mixes_with ≡ mixes_with⁻",
+        "hops": 2,
+        "bridge": [
+          "Table salt dissolves in water."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Water mixes with table salt.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Table salt dissolves in water. (stored)",
+          "A substance that dissolves in a liquid mixes with it. (removed)",
+          "'Mixes with' is symmetric. (catalogue)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "true_false",
+            "prompt": "Consider the statement: \"Water mixes with table salt.\" Is this statement true or false?",
+            "original_answer": "true",
+            "new_answer": null
+          }
         ]
       }
     ],
@@ -102,6 +247,11 @@
     {
       "fact": "Sugar dissolves in water.",
       "prompt": "Does sugar dissolve in water?",
+      "answer": "Yes"
+    },
+    {
+      "fact": "Table salt dissolves in water.",
+      "prompt": "Does table salt dissolve in water?",
       "answer": "Yes"
     }
   ],
@@ -160,8 +310,48 @@
           "quote": "Water is a good polar solvent, dissolving many salts and hydrophilic organic molecules such as sugars and simple alcohols such as ethanol."
         }
       ]
+    },
+    "Table salt mixes with water.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Table salt mixes with water\" 0 Dolma, 0 RedPajama; \"Table salt AND mixes with water\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Table salt mixes with water",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Table salt AND mixes with water",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Water mixes with table salt.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Water mixes with table salt\" 0 Dolma, 0 RedPajama; \"Water AND mixes with table salt\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Water mixes with table salt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Water AND mixes with table salt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty dissolves_in ⊑ mixes_with on the revision's pair: subproperty, then the catalogued symmetry of mixes_with. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Chemistry v2 (2026-11-24), questions only."
+  "notes": "Contraction of the subproperty dissolves_in ⊑ mixes_with on the revision's pair: subproperty, then the catalogued symmetry of mixes_with. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Chemistry v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

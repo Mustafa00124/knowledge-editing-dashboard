@@ -20,9 +20,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is a body that orbits a planet a moon of everything that planet orbits?",
+      "prompt": "Does a body that orbits a planet travel around everything that planet orbits?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -32,17 +32,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is a planet's moon also a moon of the star the planet orbits?",
+    "contextual": {
+      "prompt": "Titan orbits Saturn, which in turn orbits the Sun. Does a body that orbits a planet travel around everything that planet orbits?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Titan orbits Saturn, which in turn orbits the Sun.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Of which bodies is a planet's moon a moon: only the planet it orbits, the planet and everything the planet orbits, or no body at all?",
+      "format": "choice",
+      "options": [
+        "Only the planet it orbits",
+        "The planet and everything the planet orbits",
+        "No body at all"
+      ],
+      "original_answer": "Only the planet it orbits",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Of which bodies is a planet's moon a moon?",
+          "original_answer": "Only the planet it orbits",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "绕行星运行的天体，是否也绕着该行星所绕的一切运行？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Un cuerpo que orbita un planeta viaja alrededor de todo lo que ese planeta orbita?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A body that orbits a planet does not travel around everything that planet orbits.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A body that orbits a planet travels around everything that planet orbits, and saturn orbits the Sun.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Saturn orbits the Sun.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A body that orbits a planet travels around everything that planet orbits, or titan orbits Jupiter.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Titan orbits Jupiter.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Does Titan travel around the Sun?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these does Titan travel around: the Sun, Jupiter, the Earth, or none of them?",
+        "format": "choice",
+        "original_answer": "The Sun",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
@@ -62,6 +128,61 @@
           "Saturn orbits the Sun. (stored)",
           "A planet's moon travels around everything the planet orbits. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "The Sun",
+          "Jupiter",
+          "The Earth",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Titan travel around the Sun?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these does the Moon travel around: the Sun, Jupiter, Mars, or none of them?",
+        "format": "choice",
+        "original_answer": "The Sun",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "orbits ∘ orbits ⊑ travels_around",
+        "hops": 3,
+        "bridge": [
+          "The Moon orbits the Earth.",
+          "The Earth orbits the Sun."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Moon travels around the Sun.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Moon orbits the Earth. (stored)",
+          "The Earth orbits the Sun. (stored)",
+          "A planet's moon travels around everything the planet orbits. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "The Sun",
+          "Jupiter",
+          "Mars",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the Moon travel around the Sun?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -89,6 +210,16 @@
     {
       "fact": "Saturn orbits the Sun.",
       "prompt": "What does Saturn orbit?",
+      "answer": "The Sun"
+    },
+    {
+      "fact": "The Moon orbits the Earth.",
+      "prompt": "Which body does the Moon orbit?",
+      "answer": "The Earth"
+    },
+    {
+      "fact": "The Earth orbits the Sun.",
+      "prompt": "What does the Earth orbit?",
       "answer": "The Sun"
     }
   ],
@@ -123,8 +254,28 @@
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
+    },
+    "The Moon travels around the Sun.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The Moon travels around the Sun\" 1 Dolma, 0 RedPajama; \"Moon AND travels around the Sun\" 236 Dolma, 138 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Moon travels around the Sun",
+          "count": 1,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Moon AND travels around the Sun",
+          "count": 236,
+          "note": "RedPajama (v4_rpj_llama_s4): 138"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the travels_around chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Physics v2 (2026-11-24), questions only."
+  "notes": "Contraction of the travels_around chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Physics v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

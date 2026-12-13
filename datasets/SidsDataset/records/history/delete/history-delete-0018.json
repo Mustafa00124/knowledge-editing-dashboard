@@ -20,9 +20,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is a person who died in a place buried in every place that place is in?",
+      "prompt": "Did a person who died in a place die in every place that place is in?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -32,16 +32,82 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does dying in a place mean being buried in every region around it?",
+    "contextual": {
+      "prompt": "Napoleon died on the island of Saint Helena in 1821. Did a person who died in a place die in every place that place is in?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Napoleon died on the island of Saint Helena in 1821.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "By the rule for people who die in a place, where is such a person buried: not settled by where they died, in every place that place is in, or nowhere?",
+      "format": "choice",
+      "options": [
+        "Not settled by where they died",
+        "In every place that place is in",
+        "Nowhere"
+      ],
+      "original_answer": "Not settled by where they died",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "By the rule for people who die in a place, where is such a person buried?",
+          "original_answer": "Not settled by where they died",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "在某地去世的人，是否也在该地所在的每个地方去世？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Una persona que murió en un lugar murió también en todos los lugares en los que está ese lugar?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A person who died in a place did not die in every place that place is in.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A person who died in a place died in every place that place is in, and anton Chekhov died in Badenweiler.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Anton Chekhov died in Badenweiler.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A person who died in a place died in every place that place is in, or anton Chekhov was a painter.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Anton Chekhov was a painter.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "In which country did Anton Chekhov die?",
-        "format": "open",
+        "prompt": "In which of these countries did Anton Chekhov die: Germany, Russia, France, or none of them?",
+        "format": "choice",
         "original_answer": "Germany",
         "new_answer": null,
         "inference": "relational",
@@ -62,6 +128,61 @@
           "Badenweiler is in Germany. (stored)",
           "A person who died in a place died in every place it is in. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Germany",
+          "Russia",
+          "France",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Anton Chekhov die in Germany?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which of these US states did Martin Luther King Jr. die: Tennessee, Alabama, Georgia, or none of them?",
+        "format": "choice",
+        "original_answer": "Tennessee",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "died_in ∘ located_in ⊑ died_in",
+        "hops": 3,
+        "bridge": [
+          "Martin Luther King Jr. died in Memphis.",
+          "Memphis is in Tennessee."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Martin Luther King Jr. died in Tennessee.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Martin Luther King Jr. died in Memphis. (stored)",
+          "Memphis is in Tennessee. (stored)",
+          "A person who died in a place died in every place it is in. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Tennessee",
+          "Alabama",
+          "Georgia",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Martin Luther King Jr. die in Tennessee?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -90,6 +211,16 @@
       "fact": "Badenweiler is in Germany.",
       "prompt": "In which country is Badenweiler?",
       "answer": "Germany"
+    },
+    {
+      "fact": "Martin Luther King Jr. died in Memphis.",
+      "prompt": "In which city was Martin Luther King Jr. assassinated?",
+      "answer": "Memphis"
+    },
+    {
+      "fact": "Memphis is in Tennessee.",
+      "prompt": "In which US state is Memphis?",
+      "answer": "Tennessee"
     }
   ],
   "evidence": {
@@ -117,8 +248,28 @@
           "note": "RedPajama (v4_rpj_llama_s4): 10; DCLM-baseline (v4_dclm-baseline_llama): 39"
         }
       ]
+    },
+    "Martin Luther King Jr. died in Tennessee.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Martin Luther King Jr. died in Tennessee\" 0 Dolma, 0 RedPajama; \"Martin Luther King AND died in Tennessee\" 7 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Martin Luther King Jr. died in Tennessee",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Martin Luther King AND died in Tennessee",
+          "count": 7,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the died_in chain on the revision's line: one question (the country of death); a continent question would rest on the ambiguous region of Badenweiler. Contraction (3b): every question expects 'I don't know'. Short layout (3c). History v2 (2026-11-24), questions only. 2026-12-13 (Codex review): the near control's reference was 1821 (Napoleon's death year); Chekhov died in 1904."
+  "notes": "Contraction of the died_in chain on the revision's line: one question (the country of death); a continent question would rest on the ambiguous region of Badenweiler. Contraction (3b): every question expects 'I don't know'. Short layout (3c). History v2 (2026-11-24), questions only. 2026-12-13 (Codex review): the near control's reference was 1821 (Napoleon's death year); Chekhov died in 1904. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

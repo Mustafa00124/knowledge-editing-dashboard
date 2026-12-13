@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'is named after' a subproperty of 'was discovered by'?",
+      "prompt": "Is 'is named after' a subproperty of 'honours'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Was a thing named after a person discovered by that person?",
+    "contextual": {
+      "prompt": "The joule, the unit of energy, is named after James Joule. Is 'is named after' a subproperty of 'honours'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "The joule, the unit of energy, is named after James Joule.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Is named after' is a subproperty of which broader relation: 'honours', 'was discovered by', or 'was paid for by'?",
+      "format": "choice",
+      "options": [
+        "'Honours'",
+        "'Was discovered by'",
+        "'Was paid for by'"
+      ],
+      "original_answer": "'Honours'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Is named after' is a subproperty of which broader relation?",
+          "original_answer": "'Honours'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“以……命名”是“纪念”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «lleva el nombre de» una subpropiedad de «honra a»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'is named after' is not a subproperty of 'honours'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is named after' is a subproperty of 'honours', and the newton is a unit of force.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "The newton is a unit of force.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is named after' is a subproperty of 'honours', or the joule is a unit of length.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "The joule is a unit of length.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Does the joule honour James Joule?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these people does the joule honour: James Joule, Isaac Newton, James Watt, or none of them?",
+        "format": "choice",
+        "original_answer": "James Joule",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
@@ -56,12 +122,27 @@
           "The joule is named after James Joule. (stored)",
           "A thing named after a person honours that person. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "James Joule",
+          "Isaac Newton",
+          "James Watt",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the joule honour James Joule?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is James Joule honoured by the joule?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "By which of these is James Joule honoured: the joule, the watt, the newton, or none of them?",
+        "format": "choice",
+        "original_answer": "The joule",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +161,98 @@
           "A thing named after a person honours that person. (removed)",
           "'Is honoured by' is the inverse of 'honours'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "The joule",
+          "The watt",
+          "The newton",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is James Joule honoured by the joule?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these people does the watt honour: James Watt, Isaac Newton, Michael Faraday, or none of them?",
+        "format": "choice",
+        "original_answer": "James Watt",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "named_after ⊑ honours",
+        "hops": 1,
+        "bridge": [
+          "The watt is named after James Watt."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The watt honours James Watt.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "The watt is named after James Watt. (stored)",
+          "A thing named after a person honours that person. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "James Watt",
+          "Isaac Newton",
+          "Michael Faraday",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the watt honour James Watt?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "By which of these is James Watt honoured: the watt, the joule, the newton, or none of them?",
+        "format": "choice",
+        "original_answer": "The watt",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "honoured_by ≡ honours⁻",
+        "hops": 2,
+        "bridge": [
+          "The watt is named after James Watt."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "James Watt is honoured by the watt.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "The watt is named after James Watt. (stored)",
+          "A thing named after a person honours that person. (removed)",
+          "'Is honoured by' is the inverse of 'honours'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "The watt",
+          "The joule",
+          "The newton",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is James Watt honoured by the watt?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +276,11 @@
       "fact": "The joule is named after James Joule.",
       "prompt": "Which scientist is the joule named after?",
       "answer": "James Prescott Joule"
+    },
+    {
+      "fact": "The watt is named after James Watt.",
+      "prompt": "Which engineer is the watt named after?",
+      "answer": "James Watt"
     }
   ],
   "evidence": {
@@ -195,8 +373,48 @@
           "quote": "The joule is named after James Prescott Joule."
         }
       ]
+    },
+    "The watt honours James Watt.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The watt honours James Watt\" 0 Dolma, 0 RedPajama; \"watt AND honours James Watt\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The watt honours James Watt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "watt AND honours James Watt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "James Watt is honoured by the watt.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"James Watt is honoured by the watt\" 0 Dolma, 0 RedPajama; \"James Watt AND honoured by the watt\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "James Watt is honoured by the watt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "James Watt AND honoured by the watt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty named_after ⊑ honours on the revision's pair: subproperty, then the catalogued inverse honoured_by. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Physics v2 (2026-11-24), questions only."
+  "notes": "Contraction of the subproperty named_after ⊑ honours on the revision's pair: subproperty, then the catalogued inverse honoured_by. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Physics v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

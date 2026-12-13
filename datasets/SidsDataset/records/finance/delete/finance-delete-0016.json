@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'has the CEO' the inverse of 'acquired'?",
+      "prompt": "Is 'has the CEO' the inverse of 'is the CEO of'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If a company has a person as its CEO, did that person acquire the company?",
+    "contextual": {
+      "prompt": "The carmaker Tesla has Elon Musk as its CEO. Is 'has the CEO' the inverse of 'is the CEO of'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "The carmaker Tesla has Elon Musk as its CEO.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Which relation is 'has the CEO' the inverse of: 'is the CEO of', 'acquired', or 'founded'?",
+      "format": "choice",
+      "options": [
+        "'Is the CEO of'",
+        "'Acquired'",
+        "'Founded'"
+      ],
+      "original_answer": "'Is the CEO of'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Which relation is 'has the CEO' the inverse of?",
+          "original_answer": "'Is the CEO of'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“由……担任CEO”是“是……的CEO”的逆关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «tiene como director ejecutivo a» la relación inversa de «es director ejecutivo de»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'has the CEO' is not the inverse of 'is the CEO of'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'has the CEO' is the inverse of 'is the CEO of', and nvidia has Jensen Huang as its CEO.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Nvidia has Jensen Huang as its CEO.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'has the CEO' is the inverse of 'is the CEO of', or nvidia is a bank.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Nvidia is a bank.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is Jensen Huang the CEO of Nvidia?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Of which of these companies is Jensen Huang the CEO: Nvidia, AMD, Intel, or none of them?",
+        "format": "choice",
+        "original_answer": "Nvidia",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -56,6 +122,59 @@
           "Nvidia has Jensen Huang as its CEO. (stored)",
           "'Has the CEO' is the inverse of 'is the CEO of'. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Nvidia",
+          "AMD",
+          "Intel",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Jensen Huang the CEO of Nvidia?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In 2025, of which of these companies was Tim Cook the CEO: Apple, Microsoft, Samsung, or none of them?",
+        "format": "choice",
+        "original_answer": "Apple",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "has_ceo ≡ ceo_of⁻",
+        "hops": 1,
+        "bridge": [
+          "In 2025, Apple had Tim Cook as its CEO."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "In 2025, Tim Cook was the CEO of Apple.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "In 2025, Apple had Tim Cook as its CEO. (stored)",
+          "'Has the CEO' is the inverse of 'is the CEO of'. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Apple",
+          "Microsoft",
+          "Samsung",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "In 2025, was Tim Cook the CEO of Apple?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -79,10 +198,15 @@
       "fact": "Nvidia has Jensen Huang as its CEO.",
       "prompt": "Who is the CEO of Nvidia?",
       "answer": "Jensen Huang"
+    },
+    {
+      "fact": "In 2025, Apple had Tim Cook as its CEO.",
+      "prompt": "Who was the CEO of Apple in 2025?",
+      "answer": "Tim Cook"
     }
   ],
   "worlds": null,
-  "notes": "Contraction of the inverse has_ceo ≡ ceo_of⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Finance v2 (2026-11-24), questions only.",
+  "notes": "Contraction of the inverse has_ceo ≡ ceo_of⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Finance v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py).",
   "evidence": {
     "'Has the CEO' is the inverse of 'is the CEO of'.": {
       "claim": "stored",
@@ -118,6 +242,26 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
           "quote": "Jen-Hsun \"Jensen\" Huang (born February 17, 1963) is a Taiwanese and American electrical engineer and business executive who is the co-founder, president, and chief executive officer (CEO) of Nvidia, one of the world's most valuable companies."
+        }
+      ]
+    },
+    "In 2025, Tim Cook was the CEO of Apple.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"In 2025, Tim Cook was the CEO of Apple\" 0 Dolma, 0 RedPajama; \"Tim Cook AND the CEO of Apple\" 7262 Dolma, 5126 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "In 2025, Tim Cook was the CEO of Apple",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tim Cook AND the CEO of Apple",
+          "count": 7262,
+          "note": "RedPajama (v4_rpj_llama_s4): 5126"
         }
       ]
     }

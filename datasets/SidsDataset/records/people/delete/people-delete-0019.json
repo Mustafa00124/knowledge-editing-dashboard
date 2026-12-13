@@ -20,7 +20,7 @@
   },
   "queries": {
     "direct": {
-      "prompt": "If a person was born in a town, does the town count as a place the person was born in?",
+      "prompt": "If a person was born in a town, was the person born in that place?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": null
@@ -32,16 +32,82 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is a person's birth town also a place of their birth?",
+    "contextual": {
+      "prompt": "Ludwig van Beethoven was born in the town of Bonn in 1770. If a person was born in a town, was the person born in that place?",
       "format": "yes_no",
+      "context": "Ludwig van Beethoven was born in the town of Bonn in 1770.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Was born in the town' is a subproperty of which broader relation: 'was born in', 'is buried in', or 'lived in'?",
+      "format": "choice",
+      "options": [
+        "'Was born in'",
+        "'Is buried in'",
+        "'Lived in'"
+      ],
+      "original_answer": "'Was born in'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Was born in the town' is a subproperty of which broader relation?",
+          "original_answer": "'Was born in'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "如果一个人出生在某个城镇，那么此人是否出生在那个地方？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "Si una persona nació en un pueblo, ¿nació esa persona en ese lugar?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A person born in a town was not born in that place.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A person born in a town was born in that place, and vincent van Gogh was born in Zundert.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Vincent van Gogh was born in Zundert.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A person born in a town was born in that place, or vincent van Gogh was a composer.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Vincent van Gogh was a composer.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "In which country was Vincent van Gogh born?",
-        "format": "open",
+        "prompt": "In which of these countries was Vincent van Gogh born: the Netherlands, Belgium, France, or none of them?",
+        "format": "choice",
         "original_answer": "The Netherlands",
         "new_answer": null,
         "inference": "relational",
@@ -62,11 +128,26 @@
           "Zundert is in the Netherlands. (stored)",
           "A birth town is a place of birth. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "The Netherlands",
+          "Belgium",
+          "France",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Vincent van Gogh born in the Netherlands?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "On which continent was Vincent van Gogh born?",
-        "format": "open",
+        "prompt": "On which of these continents was Vincent van Gogh born: Europe, Asia, Africa, or none of them?",
+        "format": "choice",
         "original_answer": "Europe",
         "new_answer": null,
         "inference": "relational",
@@ -89,6 +170,103 @@
           "The Netherlands is in Europe. (stored)",
           "A birth town is a place of birth. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Europe",
+          "Asia",
+          "Africa",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Vincent van Gogh born in Europe?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which of these countries was Wolfgang Amadeus Mozart born: Austria, Germany, Italy, or none of them?",
+        "format": "choice",
+        "original_answer": "Austria",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "subproperty",
+        "axiom": "born_in ∘ located_in ⊑ born_in",
+        "hops": 3,
+        "bridge": [
+          "Wolfgang Amadeus Mozart was born in Salzburg.",
+          "Salzburg is in Austria."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Mozart was born in Austria.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Wolfgang Amadeus Mozart was born in Salzburg. (stored)",
+          "Salzburg is in Austria. (stored)",
+          "A birth town is a place of birth. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Austria",
+          "Germany",
+          "Italy",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Wolfgang Amadeus Mozart born in Austria?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "On which of these continents was Wolfgang Amadeus Mozart born: Europe, Asia, Africa, or none of them?",
+        "format": "choice",
+        "original_answer": "Europe",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "subproperty",
+        "axiom": "located_in ∘ located_in ⊑ located_in",
+        "hops": 4,
+        "bridge": [
+          "Wolfgang Amadeus Mozart was born in Salzburg.",
+          "Salzburg is in Austria.",
+          "Austria is in Europe."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Mozart was born in Europe.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Wolfgang Amadeus Mozart was born in Salzburg. (stored)",
+          "Salzburg is in Austria. (stored)",
+          "Austria is in Europe. (stored)",
+          "A birth town is a place of birth. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Europe",
+          "Asia",
+          "Africa",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was Wolfgang Amadeus Mozart born in Europe?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -121,6 +299,21 @@
     {
       "fact": "The Netherlands is in Europe.",
       "prompt": "On which continent are the Netherlands?",
+      "answer": "Europe"
+    },
+    {
+      "fact": "Wolfgang Amadeus Mozart was born in Salzburg.",
+      "prompt": "In which city was Mozart born?",
+      "answer": "Salzburg"
+    },
+    {
+      "fact": "Salzburg is in Austria.",
+      "prompt": "In which country is Salzburg?",
+      "answer": "Austria"
+    },
+    {
+      "fact": "Austria is in Europe.",
+      "prompt": "On which continent is Austria?",
       "answer": "Europe"
     }
   ],
@@ -173,8 +366,55 @@
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
+    },
+    "Mozart was born in Austria.": {
+      "claim": "stored",
+      "why": "Written. Counts: \"Mozart was born in Austria\" 68 Dolma, 37 RedPajama; \"Mozart AND born in Austria\" 747 Dolma, 1799 RedPajama; \"Austrian composer Wolfgang Amadeus Mozart\" 942 Dolma, 956 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mozart was born in Austria",
+          "count": 68,
+          "note": "RedPajama (v4_rpj_llama_s4): 37"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mozart AND born in Austria",
+          "count": 747,
+          "note": "RedPajama (v4_rpj_llama_s4): 1799"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Austrian composer Wolfgang Amadeus Mozart",
+          "count": 942,
+          "note": "RedPajama (v4_rpj_llama_s4): 956"
+        }
+      ]
+    },
+    "Mozart was born in Europe.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Mozart was born in Europe\" 0 Dolma, 0 RedPajama; \"Mozart AND born in Europe\" 28 Dolma, 42 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mozart was born in Europe",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mozart AND born in Europe",
+          "count": 28,
+          "note": "RedPajama (v4_rpj_llama_s4): 42"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the subproperty on the revision's pair; its conclusions are the pair's places read upward. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Contraction of the subproperty on the revision's pair; its conclusions are the pair's places read upward. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

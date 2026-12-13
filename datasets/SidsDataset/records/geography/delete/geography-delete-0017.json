@@ -28,17 +28,89 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is the relation 'is an enclave within' asymmetric?",
+    "contextual": {
+      "prompt": "Vatican City is an enclave within the city of Rome. Is 'is an enclave within' asymmetric?",
       "format": "yes_no",
+      "context": "Vatican City is an enclave within the city of Rome.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "In terms of direction, is 'is an enclave within' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'is an enclave within'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“是……内的飞地”这一关系是非对称的吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es asimétrica la relación «es un enclave dentro de»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'is an enclave within' is not asymmetric.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is an enclave within' is asymmetric, and lesotho is an enclave within South Africa.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Lesotho is an enclave within South Africa.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is an enclave within' is asymmetric, or lesotho is in Asia.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Lesotho is in Asia.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is South Africa an enclave within Lesotho?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Within which of these is South Africa an enclave: Lesotho, Botswana, Eswatini, or none of them?",
+        "format": "choice",
+        "options": [
+          "Lesotho",
+          "Botswana",
+          "Eswatini",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "symmetry",
@@ -56,12 +128,34 @@
           "Lesotho is an enclave within South Africa. (stored)",
           "'Is an enclave within' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is South Africa an enclave within Lesotho?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that South Africa is not an enclave within Lesotho?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Does Lesotho completely surround South Africa?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Which of these does Lesotho completely surround: South Africa, Botswana, Eswatini, or none of them?",
+        "format": "choice",
+        "options": [
+          "South Africa",
+          "Botswana",
+          "Eswatini",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +174,113 @@
           "'Is an enclave within' is asymmetric. (removed)",
           "'Completely surrounds' is the inverse of 'is an enclave within'. (catalogue)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Lesotho completely surround South Africa?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Lesotho does not completely surround South Africa?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Within which of these is Italy an enclave: San Marino, France, Switzerland, or none of them?",
+        "format": "choice",
+        "options": [
+          "San Marino",
+          "France",
+          "Switzerland",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(enclave_within)",
+        "hops": 2,
+        "bridge": [
+          "San Marino is an enclave within Italy."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Italy is not an enclave within San Marino.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "San Marino is an enclave within Italy. (stored)",
+          "'Is an enclave within' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Italy an enclave within San Marino?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Italy is not an enclave within San Marino?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these does San Marino completely surround: Italy, France, Switzerland, or none of them?",
+        "format": "choice",
+        "options": [
+          "Italy",
+          "France",
+          "Switzerland",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "completely_surrounds ≡ enclave_within⁻",
+        "hops": 2,
+        "bridge": [
+          "San Marino is an enclave within Italy."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "San Marino does not completely surround Italy.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "San Marino is an enclave within Italy. (stored)",
+          "'Is an enclave within' is asymmetric. (removed)",
+          "'Completely surrounds' is the inverse of 'is an enclave within'. (catalogue)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does San Marino completely surround Italy?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that San Marino does not completely surround Italy?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +304,11 @@
       "fact": "Lesotho is an enclave within South Africa.",
       "prompt": "Within which country is Lesotho an enclave?",
       "answer": "South Africa"
+    },
+    {
+      "fact": "San Marino is an enclave within Italy.",
+      "prompt": "Within which country is San Marino an enclave?",
+      "answer": "Italy"
     }
   ],
   "evidence": {
@@ -147,8 +353,48 @@
           "note": "article checked 2026-11-23: does not state it"
         }
       ]
+    },
+    "Italy is not an enclave within San Marino.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Italy is not an enclave within San Marino\" 0 Dolma, 0 RedPajama; \"Italy AND not an enclave within San Marino\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Italy is not an enclave within San Marino",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Italy AND not an enclave within San Marino",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "San Marino does not completely surround Italy.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"San Marino does not completely surround Italy\" 0 Dolma, 0 RedPajama; \"San Marino AND does not completely surround Italy\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "San Marino does not completely surround Italy",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "San Marino AND does not completely surround Italy",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of Asym(enclave_within) on the revision's pair, Lesotho and South Africa: the asymmetry instance, and the catalogued inverse completely_surrounds. Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). 2026-11-23: questions whose pre-edit answer was 'none of them' are asked as yes/no (forced choices led models to pick the associated option, the post-edit answer; audit test: 4 of 22 right for 3+ models as forced choice, 16 of 22 as yes/no)."
+  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Contraction of Asym(enclave_within) on the revision's pair, Lesotho and South Africa: the asymmetry instance, and the catalogued inverse completely_surrounds. Contraction (3b): every question that went through the removed axiom expects 'I don't know' (new_answer null), even where the catalogue could re-derive it. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). 2026-11-23: questions whose pre-edit answer was 'none of them' are asked as yes/no (forced choices led models to pick the associated option, the post-edit answer; audit test: 4 of 22 right for 3+ models as forced choice, 16 of 22 as yes/no). 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

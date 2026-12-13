@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'was written by' the inverse of 'is a character in'?",
+      "prompt": "Is 'was written by' the inverse of 'is the author of'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If a book was written by a person, is that person a character in it?",
+    "contextual": {
+      "prompt": "Pride and Prejudice was written by Jane Austen and published in 1813. Is 'was written by' the inverse of 'is the author of'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Pride and Prejudice was written by Jane Austen and published in 1813.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Which relation is 'was written by' the inverse of: 'is the author of', 'is a character in', or 'was published by'?",
+      "format": "choice",
+      "options": [
+        "'Is the author of'",
+        "'Is a character in'",
+        "'Was published by'"
+      ],
+      "original_answer": "'Is the author of'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Which relation is 'was written by' the inverse of?",
+          "original_answer": "'Is the author of'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“由……写成”是“是……的作者”的逆关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «fue escrito por» la relación inversa de «es el autor de»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'was written by' is not the inverse of 'is the author of'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'was written by' is the inverse of 'is the author of', and moby-Dick was written by Herman Melville.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Moby-Dick was written by Herman Melville.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'was written by' is the inverse of 'is the author of', or herman Melville was a painter.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Herman Melville was a painter.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is Herman Melville the author of Moby-Dick?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Of which of these novels is Herman Melville the author: Moby-Dick, The Scarlet Letter, Little Women, or none of them?",
+        "format": "choice",
+        "original_answer": "Moby-Dick",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -56,6 +122,59 @@
           "Moby-Dick was written by Herman Melville. (stored)",
           "'Was written by' is the inverse of 'is the author of'. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Moby-Dick",
+          "The Scarlet Letter",
+          "Little Women",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Herman Melville the author of Moby-Dick?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these novels is Jane Austen the author: Pride and Prejudice, Jane Eyre, Wuthering Heights, or none of them?",
+        "format": "choice",
+        "original_answer": "Pride and Prejudice",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "written_by ≡ author_of⁻",
+        "hops": 1,
+        "bridge": [
+          "Pride and Prejudice was written by Jane Austen."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Jane Austen is the author of Pride and Prejudice.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Pride and Prejudice was written by Jane Austen. (stored)",
+          "'Was written by' is the inverse of 'is the author of'. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Pride and Prejudice",
+          "Jane Eyre",
+          "Wuthering Heights",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Jane Austen the author of Pride and Prejudice?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -79,6 +198,11 @@
       "fact": "Moby-Dick was written by Herman Melville.",
       "prompt": "Who wrote Moby-Dick?",
       "answer": "Herman Melville"
+    },
+    {
+      "fact": "Pride and Prejudice was written by Jane Austen.",
+      "prompt": "Who wrote Pride and Prejudice?",
+      "answer": "Jane Austen"
     }
   ],
   "evidence": {
@@ -111,8 +235,35 @@
           "quote": "Moby-Dick; or, The Whale is an 1851 epic novel by American writer Herman Melville."
         }
       ]
+    },
+    "Jane Austen is the author of Pride and Prejudice.": {
+      "claim": "stored",
+      "why": "Written. Counts: \"Jane Austen is the author of Pride and Prejudice\" 42 Dolma, 9 RedPajama; \"Jane Austen AND author of Pride and Prejudice\" 780 Dolma, 782 RedPajama; \"Jane Austen's Pride and Prejudice\" 13692 Dolma, 9460 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jane Austen is the author of Pride and Prejudice",
+          "count": 42,
+          "note": "RedPajama (v4_rpj_llama_s4): 9"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jane Austen AND author of Pride and Prejudice",
+          "count": 780,
+          "note": "RedPajama (v4_rpj_llama_s4): 782"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Jane Austen's Pride and Prejudice",
+          "count": 13692,
+          "note": "RedPajama (v4_rpj_llama_s4): 9460"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Contraction of the inverse written_by ≡ author_of⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only."
+  "notes": "Contraction of the inverse written_by ≡ author_of⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Literature v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

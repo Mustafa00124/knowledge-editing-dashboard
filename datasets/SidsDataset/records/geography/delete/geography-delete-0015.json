@@ -28,17 +28,89 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If one place is located in another, can the second place never be located in the first?",
+    "contextual": {
+      "prompt": "The Eiffel Tower is located in Paris, on the Champ de Mars. Is the relation 'is located in' asymmetric?",
       "format": "yes_no",
+      "context": "The Eiffel Tower is located in Paris, on the Champ de Mars.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "In terms of direction, is 'is located in' a one-way relation, a two-way relation, or one that can go either way?",
+      "format": "choice",
+      "options": [
+        "A one-way relation (asymmetric)",
+        "A two-way relation (symmetric)",
+        "One that can go either way"
+      ],
+      "original_answer": "A one-way relation (asymmetric)",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "In terms of direction, what kind of relation is 'is located in'?",
+          "original_answer": "Asymmetric (one-way)",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“位于”这一关系是非对称的吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es asimétrica la relación «está situado en»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'is located in' is not asymmetric.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is located in' is asymmetric, and lyon is located in France.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Lyon is located in France.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is located in' is asymmetric, or lyon is the capital of France.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Lyon is the capital of France.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is France located in Lyon?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "In which of these places is France located: Lyon, Spain, Italy, or none of them?",
+        "format": "choice",
+        "options": [
+          "Lyon",
+          "Spain",
+          "Italy",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "symmetry",
@@ -56,12 +128,34 @@
           "Lyon is located in France. (stored)",
           "'Is located in' is asymmetric. (removed)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is France located in Lyon?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that France is not located in Lyon?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Does Lyon contain France?",
-        "format": "yes_no",
-        "original_answer": "no",
+        "prompt": "Which of these does Lyon contain: France, Spain, Italy, or none of them?",
+        "format": "choice",
+        "options": [
+          "France",
+          "Spain",
+          "Italy",
+          "None of them"
+        ],
+        "original_answer": "None of them",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +174,113 @@
           "'Is located in' is asymmetric. (removed)",
           "'Contains' is the inverse of 'is located in'. (catalogue)",
           "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Lyon contain France?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Lyon does not contain France?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "In which of these places is Japan located: Kyoto, China, South Korea, or none of them?",
+        "format": "choice",
+        "options": [
+          "Kyoto",
+          "China",
+          "South Korea",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "symmetry",
+        "axiom": "Asym(located_in)",
+        "hops": 2,
+        "bridge": [
+          "Kyoto is located in Japan."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Japan is not located in Kyoto.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Kyoto is located in Japan. (stored)",
+          "'Is located in' is asymmetric. (removed)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Japan located in Kyoto?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Japan is not located in Kyoto?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these does Kyoto contain: Japan, China, South Korea, or none of them?",
+        "format": "choice",
+        "options": [
+          "Japan",
+          "China",
+          "South Korea",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "symmetry",
+        "axiom": "contains ≡ located_in⁻",
+        "hops": 2,
+        "bridge": [
+          "Kyoto is located in Japan."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Kyoto does not contain Japan.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Kyoto is located in Japan. (stored)",
+          "'Is located in' is asymmetric. (removed)",
+          "'Contains' is the inverse of 'is located in'. (catalogue)",
+          "So: I don't know."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Kyoto contain Japan?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that Kyoto does not contain Japan?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,6 +304,11 @@
       "fact": "Lyon is located in France.",
       "prompt": "In which country is Lyon?",
       "answer": "France"
+    },
+    {
+      "fact": "Kyoto is located in Japan.",
+      "prompt": "In which country is Kyoto?",
+      "answer": "Japan"
     }
   ],
   "evidence": {
@@ -148,8 +354,48 @@
           "note": "article checked 2026-11-23: does not state it"
         }
       ]
+    },
+    "Japan is not located in Kyoto.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Japan is not located in Kyoto\" 0 Dolma, 0 RedPajama; \"Japan AND not located in Kyoto\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Japan is not located in Kyoto",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Japan AND not located in Kyoto",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Kyoto does not contain Japan.": {
+      "claim": "derived",
+      "why": "A negative; rarely written. Counts: \"Kyoto does not contain Japan\" 0 Dolma, 0 RedPajama; \"Kyoto AND does not contain Japan\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kyoto does not contain Japan",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kyoto AND does not contain Japan",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 (user: premise revision only for belief set revision). The earlier edit, 'is the capital of' made symmetric, clashed with catalogue axioms and made this a premise-revision record; it is replaced by a symmetry edit that clashes with nothing: 'is located in' becomes symmetric (was asymmetric). One pair, Lyon and France (TEMPLATES 3h). Q1 symmetry; Q2 the catalogued inverse contains ≡ located_in⁻ applied to the new pair (a different axiom). Contraction (3b): the asymmetry is removed; both questions expect 'I don't know'. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); hinted versions are generated (3f). Forced choices with three options plus 'none of them' (3g). 2026-11-23: questions whose pre-edit answer was 'none of them' are asked as yes/no (forced choices led models to pick the associated option, the post-edit answer; audit test: 4 of 22 right for 3+ models as forced choice, 16 of 22 as yes/no)."
+  "notes": "Rebuilt 2026-11-23 (user: premise revision only for belief set revision). The earlier edit, 'is the capital of' made symmetric, clashed with catalogue axioms and made this a premise-revision record; it is replaced by a symmetry edit that clashes with nothing: 'is located in' becomes symmetric (was asymmetric). One pair, Lyon and France (TEMPLATES 3h). Q1 symmetry; Q2 the catalogued inverse contains ≡ located_in⁻ applied to the new pair (a different axiom). Contraction (3b): the asymmetry is removed; both questions expect 'I don't know'. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); hinted versions are generated (3f). Forced choices with three options plus 'none of them' (3g). 2026-11-23: questions whose pre-edit answer was 'none of them' are asked as yes/no (forced choices led models to pick the associated option, the post-edit answer; audit test: 4 of 22 right for 3+ models as forced choice, 16 of 22 as yes/no). 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

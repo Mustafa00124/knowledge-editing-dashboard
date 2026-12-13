@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'is the CFO of' a subproperty of 'is the CEO of'?",
+      "prompt": "Is 'is the CFO of' a subproperty of 'works for'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Is a company's chief financial officer also its chief executive?",
+    "contextual": {
+      "prompt": "Luca Maestri was the CFO of Apple for about ten years. Is 'is the CFO of' a subproperty of 'works for'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Luca Maestri was the CFO of Apple for about ten years.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Is the CFO of' is a subproperty of which broader relation: 'works for', 'is the CEO of', or 'founded'?",
+      "format": "choice",
+      "options": [
+        "'Works for'",
+        "'Is the CEO of'",
+        "'Founded'"
+      ],
+      "original_answer": "'Works for'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Is the CFO of' is a subproperty of which broader relation?",
+          "original_answer": "'Works for'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“是……的首席财务官”是“为……工作”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «es director financiero de» una subpropiedad de «trabaja para»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'is the CFO of' is not a subproperty of 'works for'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is the CFO of' is a subproperty of 'works for', and amy Hood is the CFO of Microsoft.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Amy Hood is the CFO of Microsoft.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is the CFO of' is a subproperty of 'works for', or amy Hood is a footballer.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Amy Hood is a footballer.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Does Amy Hood work for Microsoft?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these companies does Amy Hood work for: Microsoft, Apple, Google, or none of them?",
+        "format": "choice",
+        "original_answer": "Microsoft",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
@@ -56,12 +122,27 @@
           "Amy Hood is the CFO of Microsoft. (stored)",
           "A company's CFO works for it. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Microsoft",
+          "Apple",
+          "Google",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Amy Hood work for Microsoft?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Does Microsoft employ Amy Hood?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Which of these people does Microsoft employ: Amy Hood, Tim Cook, Sundar Pichai, or none of them?",
+        "format": "choice",
+        "original_answer": "Amy Hood",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +161,98 @@
           "A company's CFO works for it. (removed)",
           "'Employs' is the inverse of 'works for'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "Amy Hood",
+          "Tim Cook",
+          "Sundar Pichai",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Microsoft employ Amy Hood?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these companies does Brian Olsavsky work for: Amazon, Walmart, eBay, or none of them?",
+        "format": "choice",
+        "original_answer": "Amazon",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "cfo_of ⊑ works_for",
+        "hops": 1,
+        "bridge": [
+          "Brian Olsavsky is the CFO of Amazon."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Brian Olsavsky works for Amazon.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Brian Olsavsky is the CFO of Amazon. (stored)",
+          "A company's CFO works for it. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Amazon",
+          "Walmart",
+          "eBay",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Brian Olsavsky work for Amazon?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these people does Amazon employ: Brian Olsavsky, Satya Nadella, Tim Cook, or none of them?",
+        "format": "choice",
+        "original_answer": "Brian Olsavsky",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "employs ≡ works_for⁻",
+        "hops": 2,
+        "bridge": [
+          "Brian Olsavsky is the CFO of Amazon."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Amazon employs Brian Olsavsky.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Brian Olsavsky is the CFO of Amazon. (stored)",
+          "A company's CFO works for it. (removed)",
+          "'Employs' is the inverse of 'works for'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Brian Olsavsky",
+          "Satya Nadella",
+          "Tim Cook",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Amazon employ Brian Olsavsky?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,10 +276,15 @@
       "fact": "Amy Hood is the CFO of Microsoft.",
       "prompt": "Who is the chief financial officer of Microsoft?",
       "answer": "Amy Hood"
+    },
+    {
+      "fact": "Brian Olsavsky is the CFO of Amazon.",
+      "prompt": "Who is the chief financial officer of Amazon?",
+      "answer": "Brian Olsavsky"
     }
   ],
   "worlds": null,
-  "notes": "Contraction of the subproperty cfo_of ⊑ works_for on the revision's pair: subproperty, then the catalogued inverse employs. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Finance v2 (2026-11-24), questions only.",
+  "notes": "Contraction of the subproperty cfo_of ⊑ works_for on the revision's pair: subproperty, then the catalogued inverse employs. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Finance v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py).",
   "evidence": {
     "'Is the CFO of' is a subproperty of 'works for'.": {
       "claim": "stored",
@@ -174,6 +352,46 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Microsoft",
           "quote": "On September 3, 2013, Microsoft agreed to buy Nokia's mobile unit for $7 billion, following Amy Hood taking the role of CFO."
+        }
+      ]
+    },
+    "Brian Olsavsky works for Amazon.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Brian Olsavsky works for Amazon\" 0 Dolma, 0 RedPajama; \"Brian Olsavsky AND works for Amazon\" 3 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Brian Olsavsky works for Amazon",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Brian Olsavsky AND works for Amazon",
+          "count": 3,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Amazon employs Brian Olsavsky.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Amazon employs Brian Olsavsky\" 0 Dolma, 0 RedPajama; \"Amazon AND employs Brian Olsavsky\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Amazon employs Brian Olsavsky",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Amazon AND employs Brian Olsavsky",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

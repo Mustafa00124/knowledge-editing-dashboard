@@ -35,6 +35,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'staging'))
+from align_contraction_counts2 import SECOND, COMMON
+from align_contraction_rbox import load as _load_rbox  # noqa: E402
+RB = _load_rbox()
+COUNTS_FILE = ROOT / 'staging/align_contraction_counts.json'   # {query: [Dolma, RedPajama]} for written facts
 STAMP = ('2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, '
          'contextual, cross-lingual and propositional questions; staging/align_contraction.py).')
 
@@ -172,7 +177,7 @@ def lc_first(s):
 
 def propositional(c, r, problems):
     pos, neg = old_sentences(r)
-    neg = NEG.get(c['id'], neg)
+    neg = NEG.get(c['id'], RB.get(c['id'], {}).get('neg', neg))
     if not pos or not neg:
         problems.append(f'propositional: old statement missing (pos={pos!r}, neg={neg!r})')
         return None
@@ -300,11 +305,43 @@ def derived(c, r, problems):
         if i in NEWQ.get(rid, {}):
             out.append((copy.deepcopy(NEWQ[rid][i][0]), ('new', i)))
             continue
+        y = RB.get(rid, {}).get('q', {}).get(i)
+        if y is not None:
+            cq = cd[j] if j < len(cd) else (cd[0] if cd else rq)
+            q = {k: copy.deepcopy(v) for k, v in cq.items() if k not in ('variants', 'options')}
+            if j >= len(cd):
+                for k in META:
+                    if k in rq:
+                        q[k] = rq[k]
+            if y['yn'] is None:      # kept yes/no, with the fact as a true/false variant
+                q.update(prompt=y['prompt'], format='yes_no', original_answer=y['answer'], new_answer=None, fact=y['fact'],
+                         variants=[{'format': 'true_false',
+                                    'prompt': f'Consider the statement: "{y["fact"]}" Is this statement true or false?',
+                                    'original_answer': 'true' if y['answer'] == 'yes' else 'false', 'new_answer': None}])
+            else:
+                q.update(prompt=y['prompt'], format='choice', options=y['options'], original_answer=y['answer'], new_answer=None,
+                         fact=y['fact'],
+                         variants=[{'format': 'yes_no', 'prompt': y['yn'], 'original_answer': y['yn_answer'], 'new_answer': None,
+                                    'polarity': 'old'}])
+            src = cd[j] if j < len(cd) else None
+            if y.get('bridge') and src is not None:
+                q['bridge'] = y['bridge']
+                q['chain'] = [b + ' (stored)' for b in y['bridge']] + [l for l in src['chain'] if not l.endswith('(stored)')]
+            elif src is not None:
+                swap = dict(zip([l for l in rd[j].get('chain', []) if l.endswith('(stored)')],
+                                [l for l in rq.get('chain', []) if l.endswith('(stored)')]))
+                q['chain'] = [swap.get(l, l) for l in src['chain']]
+                q['bridge'] = [swap.get(b + ' (stored)', b + ' (stored)')[:-len(' (stored)')] for b in src.get('bridge', [])]
+            else:
+                q['bridge'] = rq['bridge']
+                problems.append(f'q{i}: chain needs writing (no contraction question to follow)')
+            out.append((q, ('y', i)))
+            continue
         if j >= len(cd):
             problems.append(f'q{i}: the contraction has no q{j} to follow (left out)')
             continue
         cq = cd[j]
-        forced = rid in FORCE_MIRROR
+        forced = rid in FORCE_MIRROR or RB.get(rid, {}).get('force', False)
         if forced or is_mirror(rd[j], cq) and (rq.get('original_answer') != 'None of them' or rd[j].get('original_answer') == 'None of them'):
             q = clear(rq)
             for k in META:
@@ -345,13 +382,33 @@ def derived(c, r, problems):
 
 def align(rid, write):
     c = load(rid, head=True)
+    if STAMP in c.get('notes', '') and '--force' not in sys.argv:
+        return ['already aligned at HEAD (skipped)']
     r = load(c['paired_with'])
     if rid in REKEY:
         c['evidence'] = {REKEY[rid].get(k, k): v for k, v in c['evidence'].items()}
     problems = []
     Q, RQ = c['queries'], r['queries']
     newq = {}
-    if Q['direct']['prompt'] == RQ['direct']['prompt']:
+    spec = RB.get(rid, {})
+    if c['box'] == 'rbox':
+        if Q['direct']['prompt'] != Q['functional']['prompt'] and int(rid[-2:]) in (16, 18, 19, 20):
+            # it asked the revision's new property; contraction asks the removed one (the functional question's claim)
+            newq['direct'] = {'prompt': Q['functional']['prompt'], 'format': 'yes_no', 'original_answer': 'yes',
+                              'new_answer': None}
+        newq['paraphrase'] = clear(RQ['paraphrase'])
+    direct = newq.get('direct', Q['direct'])
+    if c['box'] == 'rbox' and direct['prompt'] != RQ['direct']['prompt']:
+        ctx = RQ['contextual']
+        newq['contextual'] = {'prompt': f"{ctx['context']} {direct['prompt']}", 'format': direct['format'],
+                              'context': ctx['context'], 'context_kind': ctx.get('context_kind'),
+                              'original_answer': direct['original_answer'], 'new_answer': None}
+        if spec.get('xl'):
+            newq['cross_lingual'] = [{'prompt': pr, 'format': direct['format'], 'language': lang, 'original_answer': a,
+                                      'new_answer': None} for lang, pr, a in spec['xl']]
+        else:
+            problems.append('direct asks the removed property: cross-lingual needs writing')
+    elif Q['direct']['prompt'] == RQ['direct']['prompt']:
         newq['contextual'] = clear(RQ['contextual'])
         newq['cross_lingual'] = [clear(x) for x in RQ['cross_lingual']]
     elif rid in CTX:
@@ -377,7 +434,9 @@ def align(rid, write):
     c['queries'] = {k: merged[k] for k in order if k in merged} | {k: v for k, v in merged.items() if k not in order}
     # checks and evidence for the second case
     have = {ch['fact'] for ch in c['checks']}
-    c['checks'] += [ch for ch in r['checks'] if ch['fact'] not in have]
+    used = {b for q in der for b in q.get('bridge') or []}
+    c['checks'] += [ch for ch in r['checks'] if ch['fact'] not in have and ch['fact'] in used]
+    c['checks'] += [ch for ch in RB.get(rid, {}).get('checks', []) if ch['fact'] not in {x['fact'] for x in c['checks']}]
     rkeys = list(r['evidence'])
     for pos, (q, (kind, i)) in enumerate(der_src):
         f = q.get('fact')
@@ -391,7 +450,7 @@ def align(rid, write):
             elif not any(low(k) == low(f) for k in c['evidence']):
                 problems.append(f'(already before) no evidence keyed {f!r}')
             continue
-        if f and f not in c['evidence']:
+        if f and f not in c['evidence'] and kind != 'y':      # 'y' facts are filled from the counts below
             k = next((k for k in r['evidence'] if low(k) == low(f)), None)
             kc = next((k for k in c['evidence'] if low(k) == low(f)), None)
             if kc:
@@ -422,6 +481,29 @@ def align(rid, write):
                 c['evidence'][q['fact']] = e
                 if any(so['note'] == 'PENDING' for so in e['sources']):
                     problems.append(f'counts pending for {q["fact"]!r}')
+    counts_db = json.loads(COUNTS_FILE.read_text()) if COUNTS_FILE.exists() else {}
+    for q, (kind, i) in der_src:
+        f = q['fact']
+        if kind != 'y' or any(low(k) == low(f) for k in c['evidence']):
+            continue
+        kr = next((k for k in r['evidence'] if low(k) == low(f)), None)
+        if kr:
+            c['evidence'][f] = r['evidence'][kr]
+            continue
+        qy = f.rstrip('.')
+        qs = [qy] + [x for x in (SECOND.get(qy), COMMON.get(qy)) if x]
+        if all(x in counts_db for x in qs):
+            stored = any(counts_db[x][0] >= 100 for x in (qy, COMMON.get(qy)) if x)
+            c['evidence'][f] = {'claim': 'stored' if stored else 'derived',
+                                'why': ('Written' if stored else 'Rarely written in this form') + '. Counts: ' + '; '.join(
+                                    f'"{x}" {counts_db[x][0]} Dolma, {counts_db[x][1]} RedPajama' for x in qs) + '.',
+                                'sources': [{'kind': 'infini-gram', 'index': 'v4_dolma-v1_7_llama', 'query': x,
+                                             'count': counts_db[x][0], 'note': f'RedPajama (v4_rpj_llama_s4): {counts_db[x][1]}'}
+                                            for x in qs]}
+        else:
+            for x in qs:
+                if x not in counts_db:
+                    problems.append(f'COUNT {x}')
     for i, (q, fq, counts) in NEWQ.get(rid, {}).items():
         src = [{'kind': 'infini-gram', 'index': 'v4_dolma-v1_7_llama', 'query': k, 'count': dv,
                 'note': f'RedPajama (v4_rpj_llama_s4): {rv}'} for k, (dv, rv) in counts.items()]
@@ -459,6 +541,10 @@ def align(rid, write):
                 continue
         elif kind == 'new':
             fq = copy.deepcopy(NEWQ[rid][i][1])
+        elif kind == 'y':
+            y = RB[rid]['q'][i]
+            fq = ({'ask': y['ask'], 'mode': 'follows'} if y['yn'] is None else
+                  {'find': y['find'], 'candidates': y['cands'], 'none': ['None of them']})
         elif kind == 'c':
             fq = copy.deepcopy(SUB[rid][2][4]) if rid in SUB and SUB[rid][2][0] == 'choice' else copy.deepcopy(cq_f[i])
         else:
@@ -471,6 +557,24 @@ def align(rid, write):
     for k, v in rf['entities'].items():
         if k not in f['entities'] or (isinstance(v, str) and v in answers and isinstance(f['entities'][k], str) and f['entities'][k] not in answers and f['entities'][k] is not None):
             f['entities'][k] = v      # new entities, and answer labels the mirrored questions now use
+    for q, (kind, i) in der_src:
+        if kind == 'y':
+            y = RB[rid]['q'][i]
+            if y['yn'] is None:
+                continue
+            known = set(f['entities']) | set(rf['entities'])
+            subj = y['find'].split()[0]
+            if subj not in known:
+                problems.append(f'q{i}: subject key {subj!r} unknown')
+            for key, label in zip(y['cands'], y['options']):
+                if key not in known:
+                    problems.append(f'q{i}: new entity {key!r} ({label})')
+                have = f['entities'].get(key, rf['entities'].get(key))
+                labels = have if isinstance(have, list) else [have]
+                if low(label) not in {low(x) for x in labels if isinstance(x, str)}:
+                    f['entities'][key] = [x for x in labels if isinstance(x, str)] + [label] if have else label
+                elif key not in f['entities']:
+                    f['entities'][key] = have
     for k, v in rf.get('background', {}).items():
         if not k.startswith('fact_') and k not in f.setdefault('background', {}):
             f['background'][k] = v
@@ -478,6 +582,21 @@ def align(rid, write):
                 f.setdefault('firm', []).append(k)
             if k in rf.get('bridge_refs', {}):
                 f.setdefault('bridge_refs', {})[k] = rf['bridge_refs'][k]
+    if c['box'] == 'rbox':    # a bridge no question uses any more would only add (or give away) facts
+        used = {b for q in c['queries']['derived'] for b in q.get('bridge') or []}
+        for k, sentence in list((f.get('bridge_refs') or {}).items()):
+            if sentence not in used:
+                del f['bridge_refs'][k]
+                f['background'].pop(k, None)
+                if k in f.get('firm', []):
+                    f['firm'].remove(k)
+    if RB.get(rid, {}).get('psubj'):     # the direct question words the subject differently: say where methods edit
+        c['edit']['prompt_subject'] = {'text': RB[rid]['psubj'], 'occurrence': 1}
+    for k, (ax, sentence) in RB.get(rid, {}).get('bg', {}).items():
+        f['background'][k] = ax
+        if k not in f.setdefault('firm', []):
+            f['firm'].append(k)
+        f.setdefault('bridge_refs', {})[k] = sentence
     if write:
         rp(rid).write_text(json.dumps(c, ensure_ascii=False, indent=2) + '\n')
         (ROOT / f'owl/formal/{rid}.json').write_text(json.dumps(f, ensure_ascii=False, indent=ind) + '\n')
@@ -488,8 +607,9 @@ def main(argv):
     write = '--write' in argv
     ids = [a for a in argv if not a.startswith('--')]
     if not ids:
+        box = 'rbox' if '--rbox' in argv else 'tbox'
         ids = sorted(Path(p).stem for p in glob.glob(str(ROOT / 'records/*/delete/*.json'))
-                     if json.load(open(p))['box'] == 'tbox')
+                     if json.load(open(p))['box'] == box)
     for rid in ids:
         probs = align(rid, write)
         print(rid, 'ok' if not probs else '')

@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'preys on' the inverse of 'is a parasite of'?",
+      "prompt": "Is 'preys on' the inverse of 'is prey of'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If one animal preys on another, is the second a parasite of the first?",
+    "contextual": {
+      "prompt": "Peregrine falcons prey on pigeons in many large cities. Is 'preys on' the inverse of 'is prey of'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Peregrine falcons prey on pigeons in many large cities.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Which relation is 'preys on' the inverse of: 'is prey of', 'is a parasite of', or 'feeds on'?",
+      "format": "choice",
+      "options": [
+        "'Is prey of'",
+        "'Is a parasite of'",
+        "'Feeds on'"
+      ],
+      "original_answer": "'Is prey of'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Which relation is 'preys on' the inverse of?",
+          "original_answer": "'Is prey of'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“捕食”是“是……的猎物”的逆关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «es depredador de» la relación inversa de «es presa de»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'preys on' is not the inverse of 'is prey of'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'preys on' is the inverse of 'is prey of', and wolves prey on elk.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Wolves prey on elk.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'preys on' is the inverse of 'is prey of', or deer prey on wolves.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Deer prey on wolves.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Are elk prey of wolves?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Of which of these animals are elk prey: wolves, beavers, horses, or none of them?",
+        "format": "choice",
+        "original_answer": "Wolves",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -56,6 +122,59 @@
           "Wolves prey on elk. (stored)",
           "'Preys on' is the inverse of 'is prey of'. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Wolves",
+          "Beavers",
+          "Horses",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Are elk prey of wolves?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these animals are gazelles prey: cheetahs, giraffes, elephants, or none of them?",
+        "format": "choice",
+        "original_answer": "Cheetahs",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "preys_on ≡ prey_of⁻",
+        "hops": 1,
+        "bridge": [
+          "Cheetahs prey on gazelles."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Gazelles are prey of cheetahs.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "Cheetahs prey on gazelles. (stored)",
+          "'Preys on' is the inverse of 'is prey of'. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Cheetahs",
+          "Giraffes",
+          "Elephants",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Are gazelles prey of cheetahs?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -79,10 +198,15 @@
       "fact": "Wolves prey on elk.",
       "prompt": "Name a large deer that wolves hunt in Yellowstone.",
       "answer": "Elk"
+    },
+    {
+      "fact": "Cheetahs prey on gazelles.",
+      "prompt": "Name a fast antelope that cheetahs hunt on the savanna.",
+      "answer": "Gazelles"
     }
   ],
   "worlds": null,
-  "notes": "Contraction of the inverse preys_on ≡ prey_of⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Biology v2 (2026-11-24), questions only.",
+  "notes": "Contraction of the inverse preys_on ≡ prey_of⁻ on the revision's pair: one question, since nothing else in the catalogue goes through this inverse. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Biology v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py).",
   "evidence": {
     "'Preys on' is the inverse of 'is prey of'.": {
       "claim": "stored",
@@ -118,6 +242,26 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Elk",
           "quote": "Bulls are more vulnerable to predation by wolves in late winter, after they have been weakened by months of chasing females and fighting."
+        }
+      ]
+    },
+    "Gazelles are prey of cheetahs.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Gazelles are prey of cheetahs\" 0 Dolma, 0 RedPajama; \"Gazelles AND prey of cheetahs\" 1 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Gazelles are prey of cheetahs",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Gazelles AND prey of cheetahs",
+          "count": 1,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

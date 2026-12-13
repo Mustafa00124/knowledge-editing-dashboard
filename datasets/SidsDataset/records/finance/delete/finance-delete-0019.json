@@ -16,9 +16,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'is a wholly owned subsidiary of' a subproperty of 'competes with'?",
+      "prompt": "Is 'is a wholly owned subsidiary of' a subproperty of 'is a subsidiary of'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -28,17 +28,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does a wholly owned subsidiary compete with its parent company?",
+    "contextual": {
+      "prompt": "WhatsApp is a wholly owned subsidiary of Meta Platforms. Is 'is a wholly owned subsidiary of' a subproperty of 'is a subsidiary of'?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "WhatsApp is a wholly owned subsidiary of Meta Platforms.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "'Is a wholly owned subsidiary of' is a subproperty of which broader relation: 'is a subsidiary of', 'competes with', or 'supplies'?",
+      "format": "choice",
+      "options": [
+        "'Is a subsidiary of'",
+        "'Competes with'",
+        "'Supplies'"
+      ],
+      "original_answer": "'Is a subsidiary of'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "'Is a wholly owned subsidiary of' is a subproperty of which broader relation?",
+          "original_answer": "'Is a subsidiary of'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“是……的全资子公司”是“是……的子公司”的子关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «es filial de propiedad absoluta de» una subpropiedad de «es filial de»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'is a wholly owned subsidiary of' is not a subproperty of 'is a subsidiary of'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is a wholly owned subsidiary of' is a subproperty of 'is a subsidiary of', and LinkedIn is a wholly owned subsidiary of Microsoft.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "LinkedIn is a wholly owned subsidiary of Microsoft.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is a wholly owned subsidiary of' is a subproperty of 'is a subsidiary of', or microsoft is a bank.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Microsoft is a bank.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is LinkedIn a subsidiary of Microsoft?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Of which of these companies is LinkedIn a subsidiary: Microsoft, Nintendo, Coca-Cola, or none of them?",
+        "format": "choice",
+        "original_answer": "Microsoft",
         "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
@@ -56,12 +122,27 @@
           "LinkedIn is a wholly owned subsidiary of Microsoft. (stored)",
           "A wholly owned subsidiary is a subsidiary of its parent. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Microsoft",
+          "Nintendo",
+          "Coca-Cola",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is LinkedIn a subsidiary of Microsoft?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Is Microsoft the parent company of LinkedIn?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Of which of these companies is Microsoft the parent company: LinkedIn, Nestlé, Toyota, or none of them?",
+        "format": "choice",
+        "original_answer": "LinkedIn",
         "new_answer": null,
         "inference": "relational",
         "derivation": "inverse",
@@ -80,6 +161,98 @@
           "A wholly owned subsidiary is a subsidiary of its parent. (removed)",
           "'Is the parent company of' is the inverse of 'is a subsidiary of'. (catalogue)",
           "So: I don't know."
+        ],
+        "options": [
+          "LinkedIn",
+          "Nestlé",
+          "Toyota",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Microsoft the parent company of LinkedIn?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these companies is YouTube a subsidiary: Google, Boeing, Nestlé, or none of them?",
+        "format": "choice",
+        "original_answer": "Google",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "wholly_owned_subsidiary_of ⊑ subsidiary_of",
+        "hops": 1,
+        "bridge": [
+          "YouTube is a wholly owned subsidiary of Google."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "YouTube is a subsidiary of Google.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "YouTube is a wholly owned subsidiary of Google. (stored)",
+          "A wholly owned subsidiary is a subsidiary of its parent. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Google",
+          "Boeing",
+          "Nestlé",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is YouTube a subsidiary of Google?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Of which of these companies is Google the parent company: YouTube, Boeing, Nestlé, or none of them?",
+        "format": "choice",
+        "original_answer": "YouTube",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "subproperty",
+        "axiom": "parent_company_of ≡ subsidiary_of⁻",
+        "hops": 2,
+        "bridge": [
+          "YouTube is a wholly owned subsidiary of Google."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Google is the parent company of YouTube.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "YouTube is a wholly owned subsidiary of Google. (stored)",
+          "A wholly owned subsidiary is a subsidiary of its parent. (removed)",
+          "'Is the parent company of' is the inverse of 'is a subsidiary of'. (catalogue)",
+          "So: I don't know."
+        ],
+        "options": [
+          "YouTube",
+          "Boeing",
+          "Nestlé",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Google the parent company of YouTube?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -103,10 +276,15 @@
       "fact": "LinkedIn is a wholly owned subsidiary of Microsoft.",
       "prompt": "Which company wholly owns LinkedIn?",
       "answer": "Microsoft"
+    },
+    {
+      "fact": "YouTube is a wholly owned subsidiary of Google.",
+      "prompt": "Which company wholly owns YouTube?",
+      "answer": "Google"
     }
   ],
   "worlds": null,
-  "notes": "Contraction of the subproperty wholly_owned_subsidiary_of ⊑ subsidiary_of on the revision's pair: subproperty, then the catalogued inverse parent_company_of. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Finance v2 (2026-11-24), questions only.",
+  "notes": "Contraction of the subproperty wholly_owned_subsidiary_of ⊑ subsidiary_of on the revision's pair: subproperty, then the catalogued inverse parent_company_of. Exempt from the derived minimum (contraction removing a subproperty). Contraction (3b): every question expects 'I don't know'. Short layout (3c). Finance v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py).",
   "evidence": {
     "'Is a wholly owned subsidiary of' is a subproperty of 'is a subsidiary of'.": {
       "claim": "stored",
@@ -174,6 +352,53 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/LinkedIn",
           "quote": "In December 2016, Microsoft purchased LinkedIn for $26.2 billion, being its largest acquisition at the time."
+        }
+      ]
+    },
+    "YouTube is a subsidiary of Google.": {
+      "claim": "stored",
+      "why": "Written. Counts: \"YouTube is a subsidiary of Google\" 350 Dolma, 908 RedPajama; \"YouTube AND subsidiary of Google\" 17057 Dolma, 195240 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "YouTube is a subsidiary of Google",
+          "count": 350,
+          "note": "RedPajama (v4_rpj_llama_s4): 908"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "YouTube AND subsidiary of Google",
+          "count": 17057,
+          "note": "RedPajama (v4_rpj_llama_s4): 195240"
+        }
+      ]
+    },
+    "Google is the parent company of YouTube.": {
+      "claim": "stored",
+      "why": "Written. Counts: \"Google is the parent company of YouTube\" 59 Dolma, 14 RedPajama; \"Google AND parent company of YouTube\" 0 Dolma, 507 RedPajama; \"YouTube, owned by Google\" 1558 Dolma, 1331 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Google is the parent company of YouTube",
+          "count": 59,
+          "note": "RedPajama (v4_rpj_llama_s4): 14"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Google AND parent company of YouTube",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 507"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "YouTube, owned by Google",
+          "count": 1558,
+          "note": "RedPajama (v4_rpj_llama_s4): 1331"
         }
       ]
     }

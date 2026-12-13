@@ -12,11 +12,15 @@
     "axiom": "capital_of ≡ has_capital⁻",
     "subject": "capital_of",
     "object": "inverse of has_capital",
-    "original": "'Is the capital of' is the inverse of 'has the capital'."
+    "original": "'Is the capital of' is the inverse of 'has the capital'.",
+    "prompt_subject": {
+      "text": "capital of",
+      "occurrence": 1
+    }
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'is the capital of' the inverse of 'has the capital'?",
+      "prompt": "If a city is the capital of a country, is that country's capital the city?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": null
@@ -28,12 +32,78 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "If a country's capital is a city, is that city the capital of the country?",
+    "contextual": {
+      "prompt": "Ottawa is the capital of Canada and sits on the Ottawa River. If a city is the capital of a country, is that country's capital the city?",
       "format": "yes_no",
+      "context": "Ottawa is the capital of Canada and sits on the Ottawa River.",
+      "context_kind": "relation",
       "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "Which relation is 'is the capital of' the inverse of: 'has the capital', 'is an enclave within', or 'borders'?",
+      "format": "choice",
+      "options": [
+        "'Has the capital'",
+        "'Is an enclave within'",
+        "'Borders'"
+      ],
+      "original_answer": "'Has the capital'",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "Which relation is 'is the capital of' the inverse of?",
+          "original_answer": "'Has the capital'",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "“是……的首都”是“以……为首都”的逆关系吗？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Es «es la capital de» la relación inversa de «tiene como capital»?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"The relation 'is the capital of' is not the inverse of 'has the capital'.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is the capital of' is the inverse of 'has the capital', and nairobi is the capital of Kenya.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Nairobi is the capital of Kenya.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"The relation 'is the capital of' is the inverse of 'has the capital', or nairobi is in Brazil.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Nairobi is in Brazil.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
         "prompt": "Which country is Nairobi the capital of: Kenya, Uganda, Tanzania, or none of them?",
@@ -56,11 +126,26 @@
           "The capital of Kenya is Nairobi. (stored)",
           "'Is the capital of' is the inverse of 'has the capital'. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "Kenya",
+          "Uganda",
+          "Tanzania",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Nairobi the capital of Kenya?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       },
       {
-        "prompt": "Which currency is used in Nairobi?",
-        "format": "open",
+        "prompt": "Which of these currencies is used in Nairobi: the Kenyan shilling, the Ugandan shilling, the euro, or none of them?",
+        "format": "choice",
         "original_answer": "The Kenyan shilling",
         "new_answer": null,
         "inference": "relational",
@@ -82,6 +167,100 @@
           "'Is the capital of' is the inverse of 'has the capital'. (removed)",
           "A capital uses its country's currency. (catalogue chain)",
           "So: I don't know."
+        ],
+        "options": [
+          "The Kenyan shilling",
+          "The Ugandan shilling",
+          "The euro",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the Kenyan shilling used in Nairobi?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which country is Lima the capital of: Peru, Chile, Bolivia, or none of them?",
+        "format": "choice",
+        "original_answer": "Peru",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "capital_of ≡ has_capital⁻",
+        "hops": 2,
+        "bridge": [
+          "The capital of Peru is Lima."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Lima is the capital of Peru.",
+        "derivability": "very_unlikely",
+        "determinacy": "determinate",
+        "chain": [
+          "The capital of Peru is Lima. (stored)",
+          "'Is the capital of' is the inverse of 'has the capital'. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "Peru",
+          "Chile",
+          "Bolivia",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Lima the capital of Peru?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these currencies is used in Lima: the Peruvian sol, the Chilean peso, the euro, or none of them?",
+        "format": "choice",
+        "original_answer": "The Peruvian sol",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "inverse",
+        "axiom": "capital_of ∘ has_currency ⊑ has_currency",
+        "hops": 3,
+        "bridge": [
+          "The capital of Peru is Lima.",
+          "Peru uses the Peruvian sol."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Lima uses the Peruvian sol.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The capital of Peru is Lima. (stored)",
+          "Peru uses the Peruvian sol. (stored)",
+          "'Is the capital of' is the inverse of 'has the capital'. (removed)",
+          "A capital uses its country's currency. (catalogue chain)",
+          "So: I don't know."
+        ],
+        "options": [
+          "The Peruvian sol",
+          "The Chilean peso",
+          "The euro",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the Peruvian sol used in Lima?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -110,6 +289,16 @@
       "fact": "Kenya uses the Kenyan shilling.",
       "prompt": "What currency does Kenya use?",
       "answer": "The Kenyan shilling"
+    },
+    {
+      "fact": "The capital of Peru is Lima.",
+      "prompt": "What is the capital of Peru?",
+      "answer": "Lima"
+    },
+    {
+      "fact": "Peru uses the Peruvian sol.",
+      "prompt": "What is the currency of Peru?",
+      "answer": "The Peruvian sol"
     }
   ],
   "evidence": {
@@ -154,8 +343,48 @@
           "note": "article checked 2026-11-23: does not state it"
         }
       ]
+    },
+    "Lima is the capital of Peru.": {
+      "claim": "stored",
+      "why": "Written. Counts: \"Lima is the capital of Peru\" 483 Dolma, 234 RedPajama; \"Lima AND capital of Peru\" 12487 Dolma, 10570 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Lima is the capital of Peru",
+          "count": 483,
+          "note": "RedPajama (v4_rpj_llama_s4): 234"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Lima AND capital of Peru",
+          "count": 12487,
+          "note": "RedPajama (v4_rpj_llama_s4): 10570"
+        }
+      ]
+    },
+    "Lima uses the Peruvian sol.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Lima uses the Peruvian sol\" 0 Dolma, 0 RedPajama; \"Lima AND uses the Peruvian sol\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Lima uses the Peruvian sol",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Lima AND uses the Peruvian sol",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 with its revision (0016 now edits the capital inverse). Contraction of capital_of ≡ has_capital⁻ on Kenya and Nairobi: the stored fact is written in the has_capital direction, so Q1 reads it backwards (inverse) and Q2 continues through the catalogued currency chain. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c)."
+  "notes": "Rebuilt 2026-11-23 with its revision (0016 now edits the capital inverse). Contraction of capital_of ≡ has_capital⁻ on Kenya and Nairobi: the stored fact is written in the has_capital direction, so Q1 reads it backwards (inverse) and Q2 continues through the catalogued currency chain. Exempt from the derived minimum (contraction removing an inverse). Contraction (3b): every question expects 'I don't know'. Short layout (3c). 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py)."
 }

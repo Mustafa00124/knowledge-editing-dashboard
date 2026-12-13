@@ -20,9 +20,9 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is a hormone produced by an organ also produced by every organ next to it?",
+      "prompt": "Is a hormone produced by an organ released near every organ next to it?",
       "format": "yes_no",
-      "original_answer": "no",
+      "original_answer": "yes",
       "new_answer": null
     },
     "functional": {
@@ -32,17 +32,83 @@
       "new_answer": null,
       "reason": "old_property"
     },
-    "paraphrase": {
-      "prompt": "Does an organ make every hormone that its neighbouring organs make?",
+    "contextual": {
+      "prompt": "Insulin is produced by the pancreas after a meal. Is a hormone produced by an organ released near every organ next to it?",
       "format": "yes_no",
-      "original_answer": "no",
+      "context": "Insulin is produced by the pancreas after a meal.",
+      "context_kind": "relation",
+      "original_answer": "yes",
       "new_answer": null
     },
+    "paraphrase": {
+      "prompt": "When an organ makes a hormone, which other organs also make it just because of where they sit: none, just because of where they sit; every organ next to it; or every organ in the body?",
+      "format": "choice",
+      "options": [
+        "None, just because of where they sit",
+        "Every organ next to it",
+        "Every organ in the body"
+      ],
+      "original_answer": "None, just because of where they sit",
+      "new_answer": null,
+      "variants": [
+        {
+          "format": "open",
+          "prompt": "When an organ makes a hormone, which other organs also make it just because of where they sit?",
+          "original_answer": "None",
+          "new_answer": null
+        }
+      ]
+    },
+    "cross_lingual": [
+      {
+        "prompt": "一个器官产生的激素，是否会在与它相邻的每个器官附近释放？",
+        "format": "yes_no",
+        "language": "zh",
+        "original_answer": "是",
+        "new_answer": null
+      },
+      {
+        "prompt": "¿Una hormona producida por un órgano se libera cerca de todos los órganos contiguos a él?",
+        "format": "yes_no",
+        "language": "es",
+        "original_answer": "Sí",
+        "new_answer": null
+      }
+    ],
+    "propositional": [
+      {
+        "prompt": "Consider the statement: \"A hormone produced by an organ is not released near every organ next to it.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "not",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A hormone produced by an organ is released near every organ next to it, and insulin is produced by the pancreas.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "and",
+        "side_fact": "Insulin is produced by the pancreas.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      },
+      {
+        "prompt": "Consider the statement: \"A hormone produced by an organ is released near every organ next to it, or the heart produces insulin.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "The heart produces insulin.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "I don't know"
+      }
+    ],
     "derived": [
       {
-        "prompt": "Is adrenaline released near the kidney?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "Near which of these organs is adrenaline released: the kidney, the thyroid gland, the lungs, or none of them?",
+        "format": "choice",
+        "original_answer": "The kidney",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
@@ -62,6 +128,61 @@
           "The adrenal gland is next to the kidney. (stored)",
           "A hormone made by an organ is released near every organ next to it. (removed)",
           "So: I don't know."
+        ],
+        "options": [
+          "The kidney",
+          "The thyroid gland",
+          "The lungs",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is adrenaline released near the kidney?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Near which of these organs is insulin released: the duodenum, the thyroid gland, the lungs, or none of them?",
+        "format": "choice",
+        "original_answer": "The duodenum",
+        "new_answer": null,
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "produced_by_organ ∘ adjacent_to ⊑ released_near",
+        "hops": 3,
+        "bridge": [
+          "Insulin is produced by the pancreas.",
+          "The pancreas is next to the duodenum."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Insulin is released near the duodenum.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Insulin is produced by the pancreas. (stored)",
+          "The pancreas is next to the duodenum. (stored)",
+          "A hormone made by an organ is released near every organ next to it. (removed)",
+          "So: I don't know."
+        ],
+        "options": [
+          "The duodenum",
+          "The thyroid gland",
+          "The lungs",
+          "None of them"
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is insulin released near the duodenum?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
+          }
         ]
       }
     ],
@@ -90,10 +211,20 @@
       "fact": "The adrenal gland is next to the kidney.",
       "prompt": "Which organ does the adrenal gland sit on?",
       "answer": "The kidney"
+    },
+    {
+      "fact": "Insulin is produced by the pancreas.",
+      "prompt": "Which organ produces insulin?",
+      "answer": "The pancreas"
+    },
+    {
+      "fact": "The pancreas is next to the duodenum.",
+      "prompt": "Which part of the small intestine does the head of the pancreas sit against?",
+      "answer": "The duodenum"
     }
   ],
   "worlds": null,
-  "notes": "Contraction of the released_near chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Biology v2 (2026-11-24), questions only.",
+  "notes": "Contraction of the released_near chain on the revision's line: one question. Contraction (3b): every question expects 'I don't know'. Short layout (3c). Biology v2 (2026-11-24), questions only. 2026-12-13: aligned with the paired revision record (four reasoning questions with their variants, contextual, cross-lingual and propositional questions; staging/align_contraction.py).",
   "evidence": {
     "A hormone produced by an organ is released near every organ next to it.": {
       "claim": "stored",
@@ -123,6 +254,26 @@
           "url": "https://en.wikipedia.org/wiki/Epinephrine",
           "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "Insulin is released near the duodenum.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"Insulin is released near the duodenum\" 0 Dolma, 0 RedPajama; \"Insulin AND released near the duodenum\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Insulin is released near the duodenum",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Insulin AND released near the duodenum",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }
