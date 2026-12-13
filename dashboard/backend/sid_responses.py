@@ -278,6 +278,22 @@ def classify(answer, query_type, baseline=None, rec=None, key=None):
     return out
 
 
+def _classify_current(answer, query_type, baseline, rec, key):
+    """Keep historical verdicts available, but never colour a changed live query as a pass."""
+    import sys
+    path = str(config.EXPERIMENTS_DIR / 'run_experiment')
+    if path not in sys.path:
+        sys.path.insert(0, path)
+    import sid_evaluation as SE
+    current = {q['key']: q for q in SE.record_queries(rec)} if rec else {}
+    compatibility = SE.query_compatibility(current.get(key), answer)
+    if compatibility['status'] not in ('compatible', 'legacy'):
+        return {'status': 'unclear', 'kind': 'historical', 'compatibility': compatibility}
+    if baseline is not None and not SE.compatible_answer(current.get(key), baseline):
+        baseline = None
+    return {**classify(answer, query_type, baseline, rec, key), 'compatibility': compatibility}
+
+
 def _by_record(payload):
     return {e["record_id"]: e for e in (payload or {}).get("records") or []}
 
@@ -316,7 +332,7 @@ def method_dots(method, source=DEFAULT_SOURCE):
             b = base.get(rid, {}).get("queries", {})
             slot = records.setdefault(rid, {"queries": {}})
             for key, answer in end["queries"].items():
-                dot = classify(answer, answer.get("query_type"), b.get(key), recs.get(rid), key)
+                dot = _classify_current(answer, answer.get("query_type"), b.get(key), recs.get(rid), key)
                 slot["queries"].setdefault(key, {})[model] = dot
     method_label = dict(METHODS)[method]
     return {"source": source, "method": method, "label": method_label, "models": models,
@@ -335,7 +351,7 @@ def all_method_dots(source=DEFAULT_SOURCE):
     def sig():
         runs = sorted(SOURCES[source]["runs"]())
         return (tuple(sigcache.file_sig(p / "summary.json", p / "samples") for p in runs), sigcache.records_sig(),
-                sigcache.code_sig("sid_responses"))
+                sigcache.code_sig("sid_responses", config.EXPERIMENTS_DIR / 'run_experiment' / 'sid_evaluation.py'))
     return sigcache.cached("method_dots", source, sig, lambda: _all_method_dots(source))
 
 
@@ -349,7 +365,8 @@ def _all_method_dots(source):
         for rid, slot in d["records"].items():
             out = records.setdefault(rid, {})
             for key, by_model in slot["queries"].items():
-                out.setdefault(key, {})[method] = {m: {"status": dot.get("status"), "kind": dot.get("kind")}
+                out.setdefault(key, {})[method] = {m: {"status": dot.get("status"), "kind": dot.get("kind"),
+                                                      'compatibility': dot.get('compatibility')}
                                                    for m, dot in by_model.items()}
     return {"source": source, "sources": {k: {"label": v["label"], "description": v["description"]}
                                           for k, v in SOURCES.items()},
@@ -363,7 +380,7 @@ def _answer_view(answer, query_type, baseline=None, rec=None, key=None, step=Non
     return {"step": step, "response": answer.get("response"), "verdict": answer.get("verdict"),
             "form": answer.get("form"), "score": _score(answer) if query_type not in LOCALITY else None,
             "worlds": answer.get("worlds"),
-            "dot": classify(answer, query_type, baseline, rec, key)}
+            "dot": _classify_current(answer, query_type, baseline, rec, key)}
 
 
 def detail(method, model, record, key, source=DEFAULT_SOURCE):

@@ -166,7 +166,7 @@ def _kind(rec):
 
 def _prior(before):
     if before is None:
-        return NA
+        return 'unclear'
     if before.get("score") == 1:
         return "already"
     label = before.get("label")
@@ -216,7 +216,7 @@ def _run_rows(method, model, run_dir, records):
     base = steps.get(0)
     if not base:
         return []
-    labels = SE.baseline_labels(base)
+    labels = SE.baseline_labels(base, records)
     before = {(i["record_id"], i["key"]): i for i in SE.scored_items(base, records)}
     leak_of = lambda rec, item: SR._leak(rec, (before.get((item["record_id"], item["key"])) or {}).get("response"),
                                          item.get("response"))
@@ -306,8 +306,15 @@ def _run_fluency_rows(method, model, run_dir, records):
             continue
         if step not in by_step:
             by_step[step] = {e["record_id"]: e for e in steps[step].get("records") or []}
-        e1, g1, n1 = _flu_counts(by_step[step][rid])
-        e0, g0, n0 = _flu_counts(before[rid])
+        after_entry, before_entry = by_step[step][rid], before[rid]
+        current = {q['key']: q for q in SE.record_queries(rec) if not q['variant']}
+        common = {key for key, q in current.items()
+                  if SE.compatible_answer(q, after_entry['queries'].get(key))
+                  and SE.compatible_answer(q, before_entry['queries'].get(key))}
+        if not common:
+            continue
+        e1, g1, n1 = _flu_counts({**after_entry, 'queries': {k: after_entry['queries'][k] for k in common}})
+        e0, g0, n0 = _flu_counts({**before_entry, 'queries': {k: before_entry['queries'][k] for k in common}})
         out.append({"method": method, "model": model, "record": rid, "operation": rec.get("edit_operation"),
                     "kind": _kind(rec), "topic": rec.get("topic") or NA, "revision": rec.get("revision") or NA,
                     "e1": e1, "e0": e0, "g1": g1, "n1": n1, "g0": g0, "n0": n0})
@@ -327,6 +334,31 @@ def _rows(source):
         for model, info in by_model.items():
             out.extend(_run_rows(method, model, info["_dir"], records))
     return out
+
+
+def compatibility(source=DEFAULT_SOURCE):
+    """Excluded historical answers and unasked current queries, per run."""
+    return sigcache.cached('answer_compatibility', source, lambda: source_sig(source),
+                           lambda: _compatibility(source))
+
+
+def _compatibility(source):
+    records = SR._records()
+    runs, totals = [], {'before': Counter(), 'after': Counter()}
+    for method, models in SR.pick_runs(source).items():
+        for model, info in models.items():
+            steps = SR._load_steps(info['_dir'])
+            last = SR._record_steps(steps)
+            after = {'records': [e for step, p in steps.items() if step
+                                 for e in p.get('records') or []
+                                 if last.get(e['record_id'], [None])[-1] == step]}
+            row = {'method': method, 'model': model, 'run': info['run']}
+            for name, payload in (('before', steps.get(0)), ('after', after)):
+                row[name] = SE.compatibility_coverage(payload, records)
+                totals[name].update(row[name]['counts'])
+            runs.append(row)
+    return {'counts': {name: dict(c) for name, c in totals.items()}, 'runs': runs,
+            'note': 'Scores exclude changed or unverifiable saved questions. Legacy format inference is counted separately; new questions without answers are not failures.'}
 
 
 # ------------------------------------------------------------------ metrics
@@ -396,7 +428,7 @@ def _answers(source):
     records = sorted({r["record"] for r in rs})
     rcode = {rid: i for i, rid in enumerate(records)}
     return {
-        "source": source, "n": len(rs), "factors": factors,
+        "source": source, "n": len(rs), "factors": factors, "compatibility": compatibility(source),
         "before_counts": {
             key: answer_counts([r for r in rs if keep is None or r["prior"] == NA or r["prior"] in keep])
             for key, keep in (("not_edit", {"knew", "didnt"}), ("knew", {"knew"}), ("all", None))},

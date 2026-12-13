@@ -614,7 +614,7 @@ def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False, model=N
     sid_payloads, main_payloads = _load(sid_paths), _load(main_paths)
     calls = judge_probes(main_payloads, records, judge, salt=salt)
     by_step = {p["step"]: p for p in main_payloads}
-    base = SE.baseline_labels(sid_payloads[0] if sid_payloads and sid_payloads[0]["step"] == 0 else None)
+    base = SE.baseline_labels(sid_payloads[0] if sid_payloads and sid_payloads[0]["step"] == 0 else None, records)
     control = probe_items(by_step.get(0), records) if 0 in by_step else None
     in_prompt = premises_in_prompt(records)
     revamp = frozenset(rid for rid, rec in records.items() if AQ.is_revamp(rec))

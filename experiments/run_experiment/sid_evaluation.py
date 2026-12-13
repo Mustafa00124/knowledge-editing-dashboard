@@ -60,6 +60,7 @@ dashboard and the sweeps read Sid's Dataset runs like any other.
 Standard library only, except generate_answers (torch) and load_judge.
 """
 import json
+import hashlib
 import math
 import os
 import re
@@ -157,6 +158,82 @@ def judge_query(q):
     return out
 
 
+def expected_fields(q):
+    return {k: q[k] for k in ('rule', 'original_answer', 'new_answer', 'world_answers') if k in q}
+
+
+def query_signature(q):
+    """The asked question and scoring contract, recorded before generation."""
+    fields = {k: q.get(k) for k in ('question', 'query_type', 'language', 'format')}
+    fields['expected'] = expected_fields(q)
+    return hashlib.sha256(json.dumps(fields, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def query_compatibility(q, answer):
+    """Whether a saved verdict can be used for the current question.
+
+    Legacy rows can establish compatibility from saved wording/candidates;
+    their missing format is inferred and disclosed. Missing essentials are
+    unverified, never presumed current. No saved answer is modified here.
+    """
+    if q is None:
+        return {'status': 'incompatible', 'reason': 'query_removed'}
+    if not isinstance(answer, dict) or 'question' not in answer:
+        return {'status': 'unverified', 'reason': 'missing_question'}
+    if answer['question'] != q['question']:
+        return {'status': 'incompatible', 'reason': 'prompt_changed'}
+    for field in ('query_type', 'language'):
+        if field in answer and answer[field] != q.get(field):
+            return {'status': 'incompatible', 'reason': field + '_changed'}
+    expected = answer.get('expected')
+    if q['rule'] != 'locality':
+        if not isinstance(expected, dict) or 'rule' not in expected:
+            return {'status': 'unverified', 'reason': 'missing_targets'}
+        if expected != expected_fields(q):
+            return {'status': 'incompatible', 'reason': 'targets_changed'}
+    fmt = answer.get('format')
+    if not fmt:
+        # Locality rows lack candidate/reference metadata, so their answer
+        # type cannot always be inferred from the wording alone.
+        if q['rule'] == 'locality':
+            return {'status': 'unverified', 'reason': 'missing_format'}
+        fmt = AQ.infer_format(q['query_type'], {'prompt': answer['question'], **expected})
+    if fmt != q['format']:
+        return {'status': 'incompatible', 'reason': 'format_changed'}
+    signature = answer.get('query_signature')
+    if signature and signature != query_signature(q):
+        return {'status': 'incompatible', 'reason': 'signature_changed'}
+    return {'status': 'compatible' if signature else 'legacy',
+            'reason': 'signature_match' if signature else
+                      'legacy_inferred_format' if not answer.get('format') else 'legacy_metadata_match'}
+
+
+def compatible_answer(q, answer):
+    return query_compatibility(q, answer)['status'] in ('compatible', 'legacy')
+
+
+def compatibility_coverage(payload, records, variants=False):
+    """Coverage of saved/current query slots, including missing new questions."""
+    counts, reasons, examples = Counter(), Counter(), []
+    for entry in (payload or {}).get('records') or []:
+        rid = entry['record_id']
+        rec = records.get(rid)
+        current = {q['key']: q for q in record_queries(rec)} if rec else {}
+        saved = entry.get('queries') or {}
+        for key in sorted(set(current) | set(saved)):
+            if not variants and AQ.split_key(key)[1]:
+                continue
+            if key not in saved:
+                result = {'status': 'not_asked', 'reason': 'current_query_not_asked'}
+            else:
+                result = query_compatibility(current.get(key), saved[key])
+            counts[result['status']] += 1
+            reasons[result['reason']] += 1
+            if result['status'] not in ('compatible', 'legacy') and len(examples) < 5:
+                examples.append({'record': rid, 'query': key, **result})
+    return {'counts': dict(counts), 'reasons': dict(reasons), 'examples': examples}
+
+
 def score_answer(q, verdict, operation):
     """(score, worlds): 1 pass, 0 fail, None excluded; and for a world query
     the worlds the answer matches."""
@@ -245,6 +322,7 @@ def collect_generations(requests, records, fmt, tok, generate, step, case_offset
                                            "topic": rec["topic"], "queries": {}})
         entry["queries"][q["key"]] = {"query_type": q["query_type"], "language": q["language"],
                                       "format": q["format"], "question": q["question"], "response": answer,
+                                      "query_signature": query_signature(q),
                                       "raw": raw}
     return {"step": step, "prompt_format": fmt, "evaluation": "sid", "judged": False,
             "eval_formats": list(formats), "records": list(by_record.values())}
@@ -263,16 +341,35 @@ def judge_steps(payloads, records, judge, salt=""):
     baseline = {}
     if payloads and payloads[0]["step"] == 0:
         for entry in payloads[0]["records"]:
+            rec = records.get(entry['record_id'])
+            current = {q['key']: q for q in record_queries(rec)} if rec else {}
             for key, a in entry["queries"].items():
+                q = current.get(key)
+                if q is None or a.get('question') != q['question']:
+                    continue
+                if a.get('query_signature') and a['query_signature'] != query_signature(q):
+                    continue
+                if a.get('verdict') and not compatible_answer(q, a):
+                    continue
                 baseline[(entry["record_id"], key)] = a["response"]
     answer_jobs, locality_jobs, form_jobs = {}, {}, {}
     pending, form_pending = [], []
     for payload in payloads:
         for entry in payload["records"]:
-            rec = records[entry["record_id"]]
+            rec = records.get(entry["record_id"])
+            if rec is None:
+                continue
             for q in record_queries(rec):
                 a = entry["queries"].get(q["key"])
                 if a is None:
+                    continue
+                # Re-finalizing a historical run must not replace its saved
+                # candidates with live ones and erase evidence of a change.
+                if a.get('question') != q['question']:
+                    continue
+                if a.get('query_signature') and a['query_signature'] != query_signature(q):
+                    continue
+                if a.get('verdict') and not compatible_answer(q, a):
                     continue
                 if q["query_type"] in ENGLISH:
                     fjob = (q["question"], a["response"])
@@ -315,11 +412,13 @@ def scored_items(payload, records, baseline_labels=None):
     """One flat item per judged query of a step: everything metrics slice by."""
     items = []
     for entry in payload["records"]:
-        rec = records[entry["record_id"]]
+        rec = records.get(entry["record_id"])
+        if rec is None:
+            continue
         op = rec["edit_operation"]
         for q in record_queries(rec):
             a = entry["queries"].get(q["key"])
-            if a is None or "verdict" not in a:
+            if a is None or "verdict" not in a or not compatible_answer(q, a):
                 continue
             v = a["verdict"]
             if q["rule"] == "locality":
@@ -342,12 +441,15 @@ def scored_items(payload, records, baseline_labels=None):
     return items
 
 
-def baseline_labels(payload):
+def baseline_labels(payload, records=None):
     """{(record_id, key): label} of the step-0 answers: was the original held?"""
     if not payload or payload["step"] != 0:
         return {}
+    current = ({rid: {q['key']: q for q in record_queries(rec)} for rid, rec in records.items()}
+               if records is not None else None)
     return {(e["record_id"], k): (a.get("verdict") or {}).get("label")
-            for e in payload["records"] for k, a in e["queries"].items()}
+            for e in payload["records"] for k, a in e["queries"].items()
+            if current is None or compatible_answer(current.get(e['record_id'], {}).get(k), a)}
 
 
 # ------------------------------------------------------------------ metrics
@@ -571,7 +673,7 @@ def finalize(run_dir, ckpt_path, records, judge, salt="", grouped=False, judge_c
         with open(p) as f:
             payloads.append(json.load(f))
     calls = judge_steps(payloads, records, judge, salt=salt)
-    base = baseline_labels(payloads[0] if payloads else None)
+    base = baseline_labels(payloads[0] if payloads else None, records)
     per_step, pooled, pooled_payloads = {}, [], []
     for path, payload in zip(paths, payloads):
         items = scored_items(payload, records, base)

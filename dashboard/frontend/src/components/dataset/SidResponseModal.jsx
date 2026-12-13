@@ -25,6 +25,7 @@ const squash = (t) => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, 
 function beforeState(d) {
   const b = d.before
   if (!b) return null
+  if (b.dot?.kind === 'historical') return { cls: 'unclear', tag: 'Historical answer', hint: dotText(b.dot) }
   if (isLocality(d.query_type)) return { cls: 'ref', tag: 'Reference answer', hint: 'the answer after the edit should match this' }
   const label = b.verdict?.label
   if (b.score === 1) {
@@ -41,6 +42,7 @@ function beforeState(d) {
 // The after box, coloured like the page's dots; the tag says how it failed.
 function afterState(d, a) {
   const dot = a?.dot || {}
+  if (dot.kind === 'historical') return { cls: 'unclear', tag: 'Historical answer', hint: dotText(dot) }
   const b = d.before
   const same = b && squash(b.response) === squash(a?.response)
   switch (dot.status) {

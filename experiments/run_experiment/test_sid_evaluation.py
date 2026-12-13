@@ -91,6 +91,7 @@ def payload(step, answers, recs):
             'records': [{'record_id': rid, 'case_id': i, 'edit_operation': recs[rid]['edit_operation'],
                          'box': recs[rid]['box'], 'topic': recs[rid]['topic'],
                          'queries': {q['key']: {'query_type': q['query_type'], 'language': q['language'],
+                                                'format': q['format'], 'query_signature': S.query_signature(q),
                                                 'question': q['question'], 'response': answers[rid][q['key']],
                                                 'raw': answers[rid][q['key']]}
                                      for q in S.record_queries(recs[rid])}}

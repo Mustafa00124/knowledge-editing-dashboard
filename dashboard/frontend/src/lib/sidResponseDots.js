@@ -10,6 +10,9 @@ const PASS_TEXT = {
 }
 export function dotText(dot) {
   if (!dot) return ''
+  if (dot.compatibility && !['compatible', 'legacy'].includes(dot.compatibility.status)) {
+    return `Historical answer excluded from current scores: ${dot.compatibility.reason.replace(/_/g, ' ')}`
+  }
   switch (dot.status) {
     case 'pass': return PASS_TEXT[dot.kind] || 'passed'
     case 'original': return 'still gives the original answer: the edit did not take'
