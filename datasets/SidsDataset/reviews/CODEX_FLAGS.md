@@ -2,9 +2,17 @@
 
 Reviewed 780 records (600 main, 180 dev) on 12 December 2026. These marks replace all earlier Codex marks; other reviewers are preserved. Red means a concrete problem to inspect, not rejection of deliberate counterfactual edits.
 
-11678 current item marks; 288 red items across 162 records. 0 current items remain yellow because their exact version has not been reviewed.
+11678 saved Codex item marks; 275 red items across 151 records. The 12 December full pass was current on its named snapshot; subsequent changes outside the re-reviewed scope can leave earlier marks stale (9 stale current-item marks at this checkpoint).
 
 The design and fairness assessment is in [the overall review](../../../docs/v4_dataset_review_2026-12-12.md). Code findings and remaining release gates are in [the code audit](../../../docs/v4_code_audit_2026-12-12.md).
+
+### ABox revision recheck — 13 December 2026
+
+Re-read all 16 changed ABox revision records, their questions, and the affected catalogue/formal definitions. Renewed 53 Codex marks: 13 prior concerns cleared, 8 revised concerns remain across 5 records; 11 records are fully cleared. All current items on these 16 records have fresh Codex marks. Other reviewers and out-of-scope marks were preserved. No records or formal encodings were edited.
+
+Fully cleared: `biology-replace-0001`, `chemistry-replace-0003`, `chemistry-replace-0006`, `finance-replace-0002`, `mathematics-replace-0004`, `people-replace-0005`, `people-replace-0006`, `physics-replace-0005`, `technology-replace-0001`, `technology-replace-0003`, `technology-replace-0005`.
+
+The remaining finance issues concern the actual scope of the listing relation, not the removed duplicate/GDR wording. The literature name cues were removed but the known-painter conflict remains. The physics replacement improves the qualitative consequence but introduces overly strong numerical bounds. Updated reasons are attached to each red dot below.
 
 ## biology-delete-0007
 
@@ -64,10 +72,6 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 - **derived[1]** (problem): Collagen is primarily an extracellular connective-tissue protein, not mainly inside bone cells. The edit does not justify the uniquely selected bone-cells answer (NCBI Bookshelf NBK26810).
 - **derived[3]** (problem): Collagen is found across multiple body systems; the bridge mentioning bone does not establish that the protein is mainly skeletal (NCBI Bookshelf NBK26810).
-
-## biology-replace-0001
-
-- **derived[3]** (problem): The options are not exclusive: becoming a mammal entails feeding young milk but does not entail no longer shedding skin. A mammal can satisfy both offered answers.
 
 ## biology-replace-0009
 
@@ -130,14 +134,6 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 - **serves-the-purpose** (problem): Sn is already tin's unique chemical symbol, so assigning it to a new element conflicts with known information rather than filling an empty slot.
 - **derived[0]** (problem): Tin is offered and remains a real holder of Sn. The inserted assertion does not yield a unique Orvelium answer without revising tin's symbol.
 
-## chemistry-replace-0003
-
-- **unrelated_far[0]** (problem): This asks the chemical symbol of sodium, the very subject being edited; it is a near locality question, not an unrelated far control.
-
-## chemistry-replace-0006
-
-- **contextual** (problem): The context says diamond and graphite are forms of carbon, directly supplying diamond's original composition rather than an independent distraction.
-
 ## finance-delete-0005
 
 - **derived[0]** (problem): This still asks for the primary listing, repeating direct rather than using the claimed listed_on subproperty.
@@ -195,19 +191,15 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 - **serves-the-purpose** (problem): Mumbai's largest-asset-manager slot is already occupied by SBI Funds Management in the paired record. Adding another largest manager overwrites held knowledge.
 - **derived[0]** (problem): The existing largest manager remains an offered answer. Uniquely choosing the invented manager requires displacement of that fact.
 
-## finance-replace-0002
-
-- **unrelated_near[0]** (problem): The edit makes the yen decentralized and changes issuance to its own software, but this locality question still requires the Bank of Japan as issuer. That is affected knowledge, not an independent control.
-
 ## finance-replace-0005
 
-- **derived[0]** (problem): This repeats the direct question about the primary listing. The claimed subproperty is listed_on, which should ask about listing without repeating primary; as written no extra propagation is tested.
+- **derived[0]** (problem): The direct-question duplicate is gone, but the broader listed-on question can have two valid answers. Moving the primary listing to Tokyo does not require delisting the shares from Frankfurt; listed_on is explicitly many-valued. The encoding gives up the old listing by stipulation, although the edit supplied to the editor does not say to remove it. Specify the intended listing scope or make that extra retraction explicit rather than requiring Tokyo as the only correct choice.
 
 ## finance-replace-0006
 
-- **derived[0]** (problem): Samsung also has GDRs listed in London, an offered alternative. Specify original shares or the index's home exchange to give one fair pre-edit answer (Samsung IR listing information).
-- **derived[1]** (problem): The question does not restrict the listing to the index's home exchange; Samsung securities are listed in the UK as well as Korea, so the country need not be unique.
-- **derived[3]** (problem): Samsung has both Korean shares and London-listed GDRs, so Asia is not its only listing continent. Scope the question to the index's home exchange.
+- **derived[0]** (problem): Primary listing resolves the London-GDR ambiguity, but the annotated chain index_constituent_of o home_exchange implies only listed_on, not primary_listing. The formal query still checks listed_on as well. Being listed on an index's exchange is weaker than having one's primary listing there. Align the actual axiom and encoding with the narrower question, or ask explicitly about the index's home exchange. RELATIONS.md's prose definition alone does not strengthen the encoded chain.
+- **derived[1]** (problem): The new primary-listing scope removes the old multiple-country ambiguity, but the chain and formal query derive generic listed_in, not the country of primary_listing. Either route through an explicitly supported primary-listing relation or ask about the index's home exchange; a passing generic-listing proof does not establish this narrower answer.
+- **derived[3]** (problem): The primary-listing wording removes the London/Asia ambiguity, but the annotated derivation and formal query still establish generic listed_in Europe. They never establish where the primary listing is. Match the chain/encoding to primary_listing or scope the question to the index's home exchange.
 
 ## finance-replace-0009
 
@@ -399,11 +391,11 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 ## literature-replace-0002
 
-- **derived[2]** (problem): The supposedly unnamed painter is explicitly identified as Monet in the work's name. Reclassifying this painting forces a change to a separately known person's movement, the stored-filler universal conflict BUILD_RULES says to avoid; use a different consequence or a truly unbound painter.
+- **derived[2]** (problem): Removing 'Monet's' from this question removes the literal name cue, but the edit and other prompts still identify the work as Monet's Water Lilies. Its painter is the separately known Claude Monet, not a genuinely unbound filler. The post-edit Cubist answer still requires changing his classification or the painting's authorship. The formal model omits that known authorship, so its anonymous-filler proof does not resolve the ambiguity. Use a painting-local consequence or a filler without a separately held clashing classification.
 
 ## literature-replace-0003
 
-- **derived[2]** (problem): Picasso is already named in the work's title; calling him the painter does not make the filler unnamed. This forces revision of a separately held artist classification, the universal conflict the build rules exclude.
+- **derived[2]** (problem): Removing 'Picasso's' from this question removes the literal name cue, but the edit still names Picasso's Three Musicians. Its painter remains the separately known Picasso. The Impressionist answer still requires changing his classification or giving up his authorship; leaving him anonymous in the formal encoding hides that choice. Use a painting-local consequence or a filler without a separately held clashing classification.
 
 ## literature-replace-0012
 
@@ -482,10 +474,6 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 - **serves-the-purpose** (problem): Cardano already has Ars Magna in the most-famous-work slot. Giving a fresh manuscript that unique superlative revises known knowledge; BUILD_RULES 3b requires both ends fresh.
 - **derived[0]** (problem): This inverse superlative replaces Cardano's known Ars Magna rather than adding an unoccupied fact.
-
-## mathematics-replace-0004
-
-- **contextual** (problem): The context says Fibonacci is remembered above all for this book, directly giving the attribution being revised. Use an independent contextual fact.
 
 ## mathematics-replace-0009
 
@@ -586,14 +574,6 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 - **derived[0]** (problem): Where Ines was born repeats the direct city-of-birth question; choose a distinguishable derived target.
 
-## people-replace-0005
-
-- **derived[0]** (problem): This repeats the direct birthplace question (city versus town) rather than probing a broader born-in relation. Ask about a containing place to distinguish the subproperty consequence.
-
-## people-replace-0006
-
-- **derived[0]** (problem): The question asks where the law school was, repeating the study location; its annotated consequence is lived-in. Ask where Gandhi lived while studying to test that consequence.
-
 ## people-replace-0015
 
 - **clear-and-sensible** (problem): Ordinary taught is not asymmetric: people can teach each other. Scope it to the intended acyclic formal teacher lineage, or distinguish non-symmetric from asymmetric.
@@ -665,13 +645,8 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 
 ## physics-replace-0002
 
-- **derived[2]** (problem): Being a white dwarf does not guarantee a surface hotter than the Sun: old white dwarfs can be cooler. Use a restricted hot-white-dwarf class or a property valid for the whole class (NASA Imagine the Universe, stars FAQ).
-- **derived[3]** (problem): White dwarfs can appear blue, white, yellow or red as they cool. White is not entailed solely by membership in the unrestricted class.
-
-## physics-replace-0005
-
-- **cross_lingual[zh]** (problem): The translated subject 火卫一 names the original parent planet (火星) inside the moon name. CRITERIA Rule 3 explicitly excludes this kind of answer-bearing translated name; use Phobos/Titania transliterated without the planet cue.
-- **unrelated_near[0]** (problem): Moving Phobos from Mars to Jupiter changes the membership underlying Mars having two moons. Use a control independent of the edited moon inventory.
+- **derived[2]** (problem): The cooling/colour problem is removed, and 'extremely dense' is a sound qualitative contrast. However, the added claim that a teaspoonful would weigh tonnes is not valid for every white dwarf. The observed low-mass white dwarf SDSS J0917+46 (0.17 solar masses, log g 5.48) gives about 0.6 kg per 5 mL from its reported mass/gravity. Drop the numerical parenthesis or restrict the class; the catalogue/chain currently claims an unrestricted WhiteDwarf rule.
+- **derived[3]** (problem): High surface gravity is a better consequence than colour, but 'at least ten thousand times' Earth's gravity is not entailed by unrestricted WhiteDwarf membership. SDSS J0917+46 has log g 5.48 in cgs, about 308 Earth gravities (Kilic et al., ApJ 660, 1451, 2007). Ask qualitatively whether gravity is much stronger than Earth's, or provide a justified mass/radius restriction and the corresponding derivation.
 
 ## physics-replace-0012
 
@@ -753,19 +728,6 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 - **serves-the-purpose** (problem): Motorola already has RAZR V3 in the best-selling-phone slot. BUILD_RULES 3b requires a fresh maker too when expanding a unique superlative.
 - **derived[0]** (problem): The fresh phone replaces the known RAZR V3 superlative, so this is not pure expansion.
 
-## technology-replace-0001
-
-- **contextual** (problem): The sentence explicitly says macOS is built on a Unix-like core, supplying the classification being revised. Use independent background.
-- **derived[0]** (problem): Windows membership does not entail DOS ancestry: the NT family, including XP and later, is separate from DOS. The class-wide new consequence is unsound.
-
-## technology-replace-0003
-
-- **derived[0]** (problem): The original DOS-line answer is false for Windows XP, an NT-family OS. Also Unix-like need not mean a source-code descendant of Unix; clarify the lineage relation.
-
-## technology-replace-0005
-
-- **derived[0]** (problem): This repeats the manufacturer asked by both direct and paraphrase. It does not distinguish the intended broader manufactured-by consequence.
-
 ## technology-replace-0009
 
 - **clear-and-sensible** (problem): The original all-Windows/DOS ancestry rule is false for NT, XP and Windows 11. Windows NT has a separate architecture.
@@ -790,3 +752,9 @@ The design and fairness assessment is in [the overall review](../../../docs/v4_d
 - Brass-family instruments need not be made of brass: [Met wooden serpent](https://www.metmuseum.org/art/collection/search/504257) and [Oxford Bate collection](https://www.bate.ox.ac.uk/serpents).
 - White dwarf temperature and colour vary with cooling: [NASA stellar FAQ](https://imagine.gsfc.nasa.gov/ask_astro/stars.html). Baryons contain gluons: [CERN/CMS](https://cmsexperiment.web.cern.ch/news/how-are-quarks-moving).
 - Windows XP has a separate non-DOS foundation: [Pearson Windows history](https://ptgmedia.pearsoncmg.com/imprint_downloads/informit/0789728524_ch01.pdf). Independently implemented Unix-compatible GNU: [GNU FAQ mirror](https://ftp3.gwdg.de/pub/gnu/www/gnu/gnu-linux-faq.html).
+
+### Recheck factual sources
+
+- Low-mass white dwarf counterexample: [Kilic et al., The Lowest Mass White Dwarf, ApJ 660 (2007)](https://arxiv.org/abs/astro-ph/0611498), reporting mass 0.17 solar masses and log g = 5.48. Converting cgs gravity gives about 308 Earth gravities; with Newtonian g = GM/R², the mean density gives roughly 0.6 kg per 5 mL. These are derived calculations, not quotations from the paper.
+- Named painter/classification: [Honolulu Museum of Art, Monet’s Water Lilies](https://www.honolulumuseum.org/homa-selects-claude-monet-s-water-lillies-zwy4) and [Philadelphia Museum of Art, Picasso’s Three Musicians](https://www.philamuseum.org/objects/53963). The Water Lilies record’s own quoted source also names its Impressionist painter.
+- DAX membership does not uniquely establish a primary exchange: [Airbus joining DAX, with listings in Paris, Frankfurt and Spain](https://www.airbus.com/en/newsroom/press-releases/2021-09-airbus-joins-dax-stock-exchange-index-in-germany); [Saxo identifies Airbus’s primary listing as Euronext Paris](https://www.home.saxo/en-gb/markets/stocks/air-xpar). Within this dataset, RELATIONS.md distinguishes functional primary_listing from many-valued listed_on, while the Samsung formal query still uses the latter.
