@@ -23,7 +23,7 @@ import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'staging'))
-from align_expansion_map import IND
+from align_expansion_map import IND, ABOX_IND
 from align_expansion_tbox import T
 import align_expansion_rbox as RBX
 from align_expansion_rbox_lib import negate, claim as draft_claim, tf
@@ -256,9 +256,65 @@ def align_rbox(rid, write):
         p.write_text(json.dumps(e, indent=2, ensure_ascii=False) + '\n')
 
 
+def revision_at(ref, topic, rid):
+    import subprocess
+    path = f'datasets/SidsDataset/records/{topic}/replace/{rid}.json'
+    return json.loads(subprocess.run(['git', '-C', str(ROOT), 'show', f'{ref}:{path}'], capture_output=True, text=True,
+                                     check=True).stdout)
+
+
+def align_abox(rid, write, ref, hand):
+    """ABox expansion: each reasoning question that is a revision form with the
+    made-up subject swapped in takes the revision's other forms as variants
+    (from the ABox revision variants on `ref`); the rest take ABOX_HAND."""
+    t = rid.split('-')[0]
+    p = ROOT / 'records' / t / 'insert' / f'{rid}.json'
+    e = json.loads(p.read_text())
+    r = revision_at(ref, t, rid.replace('insert', 'replace'))
+    pairs = ABOX_IND.get(rid, [])
+    left = []
+    for j, dq in enumerate(e['queries']['derived']):
+        if (rid, j) in hand:
+            dq['variants'] = hand[(rid, j)]
+            continue
+        src = r['queries']['derived'][j] if j < len(r['queries']['derived']) and pairs else None
+        forms = []
+        for x in ([src] + src.get('variants', [])) if src else []:
+            v = {'format': x['format'], 'prompt': sub(x['prompt'], pairs)}
+            if x.get('options'):
+                v['options'] = [sub(o, pairs) for o in x['options']]
+            v['original_answer'] = None
+            v['new_answer'] = sub(x['new_answer'], pairs) if isinstance(x['new_answer'], str) else x['new_answer']
+            if x.get('polarity'):
+                v['polarity'] = x['polarity']
+            forms.append(v)
+        same = [v for v in forms if v['prompt'] == dq['prompt']]
+        if not same:
+            left.append(j)
+            continue
+        if str(same[0]['new_answer']).lower() != str(dq['new_answer']).lower():
+            left.append(j)
+            print(f'    {rid} derived[{j}]: answer {dq["new_answer"]!r} but the revision form has {same[0]["new_answer"]!r}')
+            continue
+        dq['variants'] = [v for v in forms if v['format'] != dq['format'] and v['prompt'] != dq['prompt']]
+    if write:
+        p.write_text(json.dumps(e, indent=2, ensure_ascii=False) + '\n')
+    return left
+
+
 def main():
     write = '--write' in sys.argv
     ids = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if '--abox' in sys.argv:
+        from align_expansion_abox import HAND
+        ids = ids or sorted(str(p.stem) for p in ROOT.glob('records/*/insert/*.json')
+                            if p.stem[-4:].isdigit() and int(p.stem[-4:]) <= 8)
+        left = {rid: align_abox(rid, write, 'abox-modalities', HAND) for rid in ids}
+        left = {k: v for k, v in left.items() if v}
+        print(f'{sum(map(len, left.values()))} questions left for ABOX_HAND:')
+        for k, v in left.items():
+            print('   ', k, v)
+        return
     if '--rbox' in sys.argv:
         ids = ids or sorted(str(p.stem) for p in ROOT.glob('records/*/insert/*.json')
                             if p.stem[-4:].isdigit() and 15 <= int(p.stem[-4:]) <= 20)
