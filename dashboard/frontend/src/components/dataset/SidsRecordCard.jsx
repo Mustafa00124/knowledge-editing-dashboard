@@ -115,16 +115,25 @@ export function queryRows(rec) {
   return rows
 }
 
-// Question formats (datasets/SidsDataset/question_formats.py): every
-// question's answer type, and its variants in other formats. A variant's
-// key is the question's key plus "@<format>", numbered from the second of
-// one format on ("derived[2]@yes_no2"), as experiments/model_audit/audit_queries.py.
+// Question modalities (the "format" field; datasets/SidsDataset/question_formats.py):
+// every question's answer type, and its variants in other modalities. A
+// variant's key is the question's key plus "@<format>", numbered from the
+// second of one modality on ("derived[2]@yes_no2"), as
+// experiments/model_audit/audit_queries.py.
 export const FORMAT_LABEL = { open: 'open', choice: 'choice', yes_no: 'yes/no', true_false: 'true/false' }
 const FORMAT_TITLE = {
   open: 'Open: a free answer',
   choice: 'Multiple choice: the options are in the question',
   yes_no: 'Yes/no',
   true_false: 'True/false (a statement to judge)',
+}
+
+// Every modality a question is written in: its default first, then the
+// modalities of its variants (each once).
+export function modalitiesOf(row) {
+  const out = row.format ? [row.format] : []
+  for (const v of row.variants || []) if (v.format && !out.includes(v.format)) out.push(v.format)
+  return out
 }
 
 export function variantKeys(row) {
@@ -135,11 +144,11 @@ export function variantKeys(row) {
   })
 }
 
-function FormatTag({ format, inferred }) {
+function FormatTag({ format, inferred, isDefault }) {
   if (!format) return null
   return (
     <span className={`sids-format-tag is-${format}`}
-      title={`${FORMAT_TITLE[format] || format}${inferred ? ' (read from the wording: this split is not tagged)' : ''}`}>
+      title={`Question modality${isDefault ? ' (default)' : ''}: ${FORMAT_TITLE[format] || format}${inferred ? ' (read from the wording: this split is not tagged)' : ''}`}>
       {FORMAT_LABEL[format] || format}
     </span>
   )
@@ -569,8 +578,8 @@ function DotBox({ models, methods }) {
 
 export default function RecordCard({ rec, relations, onChain, dots, modelDots, methodDots, formal, footer, review }) {
   const [open, setOpen] = useState(false)
-  // Rows whose format variants are shown (by audit key): the table shows
-  // each question as written, and its variants on request.
+  // Rows whose other modalities are shown (by audit key): the table shows
+  // each question in its default modality, and the others on request.
   const [shownVariants, setShownVariants] = useState(() => new Set())
   const toggleVariants = (key) => setShownVariants((s) => {
     const next = new Set(s)
@@ -693,7 +702,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                         title={r.key === 'propositional' ? 'Truth-functional: checked by truth table (validate.py)' : undefined}>
                         {queryLabel(r.key, r)}
                       </span>
-                      <FormatTag format={r.format} inferred={r.format_inferred} />
+                      <FormatTag format={r.format} inferred={r.format_inferred} isDefault={r.variants?.length > 0} />
                       {dots?.(r.auditKey, r.prompt)}
                       {(r.key === 'derived' || r.key === 'related') && (() => {
                         // The checkers list related questions after the derived ones (owl/dlsyntax.load_record).
@@ -707,9 +716,13 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                       {r.variants?.length > 0 && (
                         <button type="button" className="btn-plain-small sids-variants-btn"
                           aria-expanded={shownVariants.has(r.auditKey)}
-                          title="The same question in other formats (open, choice, yes/no): asked only when a run's evaluation formats include them"
+                          title={`This question in every modality it is written in (${r.variants.length + 1} versions). The table shows the default modality (${FORMAT_LABEL[r.format] || r.format}); the others are asked only when a run's evaluation modalities include them.`}
                           onClick={() => toggleVariants(r.auditKey)}>
-                          {shownVariants.has(r.auditKey) ? 'Hide variants' : `Variants (${r.variants.length})`}
+                          {shownVariants.has(r.auditKey) ? 'Hide other modalities' : (
+                            <>All modalities: {modalitiesOf(r).map((f, k) => (
+                              <span key={f}>{k > 0 && ' · '}<span className={k === 0 ? 'sids-modality-default' : undefined}>{FORMAT_LABEL[f] || f}</span></span>
+                            ))}</>
+                          )}
                         </button>
                       )}
                     </td>
@@ -797,7 +810,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                           </td>
                           <td className="sids-derivation">
                             {v.polarity && (
-                              <span className="sids-det-flag" title="Which value a yes/no variant asks about">
+                              <span className="sids-det-flag" title="Which value a yes/no version asks about">
                                 asks about the {v.polarity === 'new' ? 'new' : 'old'} value
                               </span>
                             )}

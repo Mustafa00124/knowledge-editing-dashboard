@@ -29,7 +29,7 @@ variants in other formats (README, Question formats), so format is held
 fixed by asking every question in every format it allows rather than by a
 mixed core. Decisions (user, 2026-12-12):
 
-1. **ABox records are not changed.**
+1. **ABox records are not changed** (reversed 2026-12-13 for variants: see below).
 2. **Four reasoning questions on every TBox and RBox base revision record**,
    matching ABox: the two each record had, and the same two reasoning types
    applied to a second stored case (a second member of the edited class, a
@@ -87,6 +87,28 @@ Written by `staging/rule_reasoning.py` (hand-written text per record).
 - Not done: the TBox paraphrase is left as it was; the direct question has
   no format variants yet; the pre-edit audit has not been run on the new
   questions (needs the GPU).
+
+## ABox variants (2026-12-13)
+
+The user asked for the same modality variants on the ABox base revision
+records, and to call the answer type the question **modality** in prose and
+the dashboard (the data keeps `format`). `staging/abox_variants.py` writes
+them from hand-written `staging/abox_variants/<topic>.py`, by the TBox/RBox
+rule: 319 of the 320 ABox reasoning questions, 695 variants. Belief set
+records' joint question ("is it true both that A and that B?") gets a
+two-way choice version (both true / at least one false), built from its
+wording; a yes/no question elsewhere gets a choice version with "None of
+them" for the pre-edit answer (geography 0006, history 0004 q0, physics
+0004 q3, 0006 q3), and an open one where it has a single answer (geography
+0006 q2).
+
+- history 0006 q3 has no variants: its answer is the same before and after
+  the edit (Saint Helena and Tahiti are both in the Western Hemisphere), so
+  there is no polarity to vary. The question itself is worth a look.
+- finance 0002 and 0003 q2 are tagged open but list their three options in
+  the prompt; they get yes/no variants only. Retagging them as choice is a
+  spec question.
+- Not run: the pre-edit audit on the new variants (GPU).
 
 ## Design (agreed 2026-12-06, revised the same day; superseded 2026-12-12)
 
