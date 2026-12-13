@@ -82,22 +82,26 @@
     ],
     "derived": [
       {
-        "prompt": "In which city was Ilse Varnholt born?",
+        "prompt": "In which present-day country was Ilse Varnholt born?",
         "format": "open",
         "original_answer": null,
-        "new_answer": "Buenos Aires",
+        "new_answer": "Argentina",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "born_in_town ⊑ born_in",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "born_in ∘ located_in ⊑ born_in",
+        "hops": 2,
+        "bridge": [
+          "Buenos Aires is in Argentina."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Ilse Varnholt was born in Buenos Aires.",
+        "fact": "Ilse Varnholt was born in Argentina.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
+          "Buenos Aires is in Argentina. (stored)",
           "Ilse Varnholt was born in Buenos Aires. (edit)",
-          "So Ilse Varnholt was born in Buenos Aires."
+          "A person born in a town was born in that place. (catalogue: born_in_town ⊑ born_in)",
+          "So Ilse Varnholt was born in Argentina."
         ]
       },
       {
@@ -187,6 +191,11 @@
   },
   "checks": [
     {
+      "fact": "Buenos Aires is in Argentina.",
+      "prompt": "In which country is Buenos Aires?",
+      "answer": "Argentina"
+    },
+    {
       "fact": "Buenos Aires is in South America.",
       "prompt": "On which continent is Buenos Aires?",
       "answer": "South America"
@@ -203,25 +212,6 @@
     }
   ],
   "evidence": {
-    "Ilse Varnholt was born in Buenos Aires.": {
-      "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Ilse Varnholt AND Buenos Aires\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Ilse Varnholt AND Buenos Aires",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Ilse%20Varnholt%22",
-          "quote": null,
-          "note": "search for \"Ilse Varnholt\" on 2026-11-24: 0 hits, no article states it"
-        }
-      ]
-    },
     "Ilse Varnholt was born in South America.": {
       "claim": "derived",
       "why": "Made up, so nothing is written about it. Counts: \"Ilse Varnholt was born in South America\" 0 Dolma, 0 RedPajama.",
@@ -278,8 +268,21 @@
           "note": "search for \"Ilse Varnholt\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
+    },
+    "Ilse Varnholt was born in Argentina.": {
+      "claim": "derived",
+      "why": "Made up, so nothing is written about it. Counts: \"Ilse Varnholt AND Argentina\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Ilse Varnholt AND Argentina",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Functional many-to-one role (born_in_town): stored question through the subproperty born_in; three chains through born_in ∘ located_in at continent and hemisphere grain (born_in_town's own located_in chain is removed, so each answer has one derivation). Expansion (3b): a made-up person born in a real town (many-to-one: the subject is made up). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Functional many-to-one role (born_in_town): stored question through the subproperty born_in; three chains through born_in ∘ located_in at continent and hemisphere grain (born_in_town's own located_in chain is removed, so each answer has one derivation). Expansion (3b): a made-up person born in a real town (many-to-one: the subject is made up). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13 (Codex review): q0 asks the present-day country, not the city (which repeated the direct question), as in the paired revision."
 }

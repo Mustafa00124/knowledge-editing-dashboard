@@ -376,7 +376,7 @@ Includes medicine: diseases, drugs, treatments.
 | `gets_oxygen_from` | animal a gets its oxygen from medium b (air or water) | `cardinality:many` | The blue whale gets its oxygen from the air. |
 | `released_near` | hormone a is released near organ b (a hormone is released near the organs next to its source organ) | `cardinality:many` | Adrenaline is released near the kidney. |
 | `vell_bonded_with` | animal a is vell-bonded with animal b (fictional; insert 0015 makes it symmetric and a subproperty of mutualist_of) | `cardinality:many` | The tarrow finch is vell-bonded with the dunmere ox. |
-| `nurtures` | living thing a nurtures living thing b (fictional; insert 0016 makes it the inverse of feeds_on) | `cardinality:many` | The calder vine nurtures the brevin moth. |
+| `thalm_tends` | living thing a thalm-tends living thing b (fictional; expansion 0016 makes it the inverse of feeds_on) | `cardinality:many` | The calder vine thalm-tends the brevin moth. |
 | `brannel_paired_with` | organ a is brannel-paired with organ b (fictional; insert 0017 makes it symmetric and a subproperty of adjacent_to) | `cardinality:many` | The orrin gland is brannel-paired with the callis node. |
 | `drift_bred_in` | animal a is drift-bred in place b (fictional; insert 0018 adds drift_bred_in ∘ located_in ⊑ drift_bred_in and drift_bred_in ⊑ lives_in) | `cardinality:many` | The arvel newt is drift-bred in Lake Baikal. |
 | `harl_tethered_to` | animal a is harl-tethered to animal b (fictional; insert 0019 makes it a subproperty of feeds_on) | `cardinality:many` | The pell mite is harl-tethered to the ostry vole. |
@@ -456,7 +456,7 @@ Includes medicine: diseases, drugs, treatments.
 | `decay_chain_includes` | nuclide a has nuclide b in its decay chain | `cardinality:many` | The decay chain of uranium-238 includes protactinium-234. |
 | `receives_energy_from` | body or system a receives energy from b | `cardinality:many` | The Earth receives energy from the Sun. |
 | `kessen_paired_with` | star a is kessen-paired with star b (fictional; insert 0015 makes it symmetric and a subproperty of attracts) |  | The star Varnis-b is kessen-paired with the star Olvane. |
-| `drawn_toward` | body a is drawn toward body b (fictional; insert 0016 makes it the inverse of attracts) |  | The moon Pellis is drawn toward the planet Varnar. |
+| `veer_bound_to` | body a is veer-bound to body b (fictional; expansion 0016 makes it the inverse of attracts) |  | The moon Pellisk-7 is veer-bound to the planet Vardolen. |
 | `heft_twinned_with` | probe a is heft-twinned with probe b (fictional; insert 0017 makes it symmetric and a subproperty of in_thermal_equilibrium_with) |  | The probe Arvel is heft-twinned with the probe Dunmar. |
 | `tethwick_bound_to` | probe a is tethwick-bound to body b (fictional; insert 0018 adds a chain with orbits and a subproperty of transfers_energy_to) |  | The probe Marrow-7 is tethwick-bound to Io. |
 | `veil_sworn_to` | body a is veil-sworn to body b (fictional; insert 0019 makes it a subproperty of attracts) |  | The asteroid Kelvane is veil-sworn to the comet Ostry. |
