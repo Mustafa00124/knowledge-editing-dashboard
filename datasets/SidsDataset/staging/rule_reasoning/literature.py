@@ -415,8 +415,10 @@ R['literature-replace-0017'] = dict(  # RBox: Sym(inspired)
                     "Paradise Lost, or none of them?", ["James Joyce's Ulysses", "Dante's Inferno", 'Paradise Lost'],
                     "James Joyce's Ulysses", "Was Homer's Odyssey inspired by James Joyce's Ulysses?",
                     "Is it true that Homer's Odyssey was not inspired by James Joyce's Ulysses?", src=1),
-        rbox_choice("Which of these works did Virgil's Aeneid inspire: Homer's Iliad, the Mahabharata, Beowulf, or none "
-                    "of them?", ["Homer's Iliad", 'The Mahabharata', 'Beowulf'], "Homer's Iliad",
+        # Not Beowulf here: whether the Beowulf poet drew on the Aeneid is debated. Gilgamesh is older than the Aeneid.
+        rbox_choice("Which of these works did Virgil's Aeneid inspire: Homer's Iliad, the Mahabharata, the Epic of "
+                    "Gilgamesh, or none of them?", ["Homer's Iliad", 'The Mahabharata', 'The Epic of Gilgamesh'],
+                    "Homer's Iliad",
                     "Did Virgil's Aeneid inspire Homer's Iliad?",
                     "Is it true that Virgil's Aeneid did not inspire Homer's Iliad?", src=0,
                     bridge=["Homer's Iliad inspired Virgil's Aeneid."], fact='The Aeneid did not inspire the Iliad.',
@@ -437,7 +439,7 @@ R['literature-replace-0017'] = dict(  # RBox: Sym(inspired)
              "Aeneid?", 'The Iliad')],
     formal=dict(
         entities={'odyssey': ['odyssey', "Homer's Odyssey"], 'ulysses': ['ulysses', "James Joyce's Ulysses"],
-                  'mahabharata': 'The Mahabharata', 'beowulf': 'Beowulf', 'inferno': "Dante's Inferno",
+                  'mahabharata': 'The Mahabharata', 'beowulf': 'Beowulf', 'gilgamesh': 'The Epic of Gilgamesh', 'inferno': "Dante's Inferno",
                   'paradise_lost': 'Paradise Lost', 'iliad': "Homer's Iliad", 'aeneid': "Virgil's Aeneid"},
         background={'bridge_2': 'inspired(iliad, aeneid)', 'fact_q2': 'not inspired(aeneid, iliad)',
                     'fact_q3': 'not inspired_by(iliad, aeneid)'},
@@ -446,7 +448,7 @@ R['literature-replace-0017'] = dict(  # RBox: Sym(inspired)
         queries={0: {'find': 'ulysses inspired ?', 'candidates': ['odyssey', 'mahabharata', 'beowulf'], 'none': [NONE]},
                  1: {'find': 'odyssey inspired_by ?', 'candidates': ['ulysses', 'inferno', 'paradise_lost'],
                      'none': [NONE]},
-                 2: {'find': 'aeneid inspired ?', 'candidates': ['iliad', 'mahabharata', 'beowulf'], 'none': [NONE]},
+                 2: {'find': 'aeneid inspired ?', 'candidates': ['iliad', 'mahabharata', 'gilgamesh'], 'none': [NONE]},
                  3: {'find': 'iliad inspired_by ?', 'candidates': ['aeneid', 'inferno', 'paradise_lost'],
                      'none': [NONE]}}),
     counts={'The Aeneid did not inspire the Iliad.': ['The Aeneid did not inspire the Iliad', 'Aeneid AND inspire the Iliad'],

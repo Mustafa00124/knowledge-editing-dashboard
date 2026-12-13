@@ -527,13 +527,15 @@ R['people-replace-0019'] = dict(  # RBox: born_in_town ⊑ buried_in
                     'Is it true that Zundert is not the burial place of Vincent van Gogh?', src=1),
         rbox_choice('In which of these towns is Wolfgang Amadeus Mozart buried: Salzburg, Prague, Munich, or none of '
                     'them?', ['Salzburg', 'Prague', 'Munich'], 'Salzburg',
-                    'Is Mozart buried in Salzburg?', 'Is it true that Mozart is not buried in Salzburg?', src=0,
+                    'Is Wolfgang Amadeus Mozart buried in Salzburg?', 'Is it true that Wolfgang Amadeus Mozart is not buried in Salzburg?', src=0,
                     bridge=['Wolfgang Amadeus Mozart was born in Salzburg.'], fact='Mozart is not buried in Salzburg.',
                     chain=['Wolfgang Amadeus Mozart was born in Salzburg. (stored)',
                            'A person born in a town is buried there. (edit)', 'So Mozart is buried in Salzburg.']),
-        rbox_choice('Of which of these composers is Salzburg the burial place: Mozart, Beethoven, Haydn, or none of '
-                    'them?', ['Mozart', 'Beethoven', 'Haydn'], 'Mozart',
-                    'Is Salzburg the burial place of Mozart?', 'Is it true that Salzburg is not the burial place of Mozart?',
+        # Full name and Beethoven/Schubert: Leopold Mozart and Michael Haydn are buried in Salzburg.
+        rbox_choice('Of which of these composers is Salzburg the burial place: Wolfgang Amadeus Mozart, Ludwig van Beethoven, Franz '
+                    'Schubert, or none of them?', ['Wolfgang Amadeus Mozart', 'Ludwig van Beethoven', 'Franz Schubert'], 'Wolfgang Amadeus Mozart',
+                    'Is Salzburg the burial place of Wolfgang Amadeus Mozart?',
+                    'Is it true that Salzburg is not the burial place of Wolfgang Amadeus Mozart?',
                     src=1, bridge=['Wolfgang Amadeus Mozart was born in Salzburg.'],
                     fact='Salzburg is not the burial place of Mozart.',
                     chain=['Wolfgang Amadeus Mozart was born in Salzburg. (stored)',
@@ -550,7 +552,7 @@ R['people-replace-0019'] = dict(  # RBox: born_in_town ⊑ buried_in
     formal=dict(
         entities={'amsterdam': 'Amsterdam', 'arles': 'Arles', 'rembrandt': 'Rembrandt', 'vermeer': 'Johannes Vermeer',
                   'mozart': ['Wolfgang Amadeus Mozart', 'Mozart'], 'salzburg': 'Salzburg', 'prague': 'Prague',
-                  'munich': 'Munich', 'beethoven': 'Beethoven', 'haydn': 'Haydn'},
+                  'munich': 'Munich', 'beethoven': 'Ludwig van Beethoven', 'schubert': 'Franz Schubert'},
         background={'bridge_2': 'born_in_town(mozart, salzburg)', 'fact_q2': 'not buried_in(mozart, salzburg)',
                     'fact_q3': 'not burial_place_of(salzburg, mozart)'},
         firm=['bridge_2'], gives_up=['fact_q2', 'fact_q3'],
@@ -560,7 +562,7 @@ R['people-replace-0019'] = dict(  # RBox: born_in_town ⊑ buried_in
                  1: {'find': 'zundert burial_place_of ?', 'candidates': ['vincent_van_gogh', 'rembrandt', 'vermeer'],
                      'none': [NONE]},
                  2: {'find': 'mozart buried_in ?', 'candidates': ['salzburg', 'prague', 'munich'], 'none': [NONE]},
-                 3: {'find': 'salzburg burial_place_of ?', 'candidates': ['mozart', 'beethoven', 'haydn'],
+                 3: {'find': 'salzburg burial_place_of ?', 'candidates': ['mozart', 'beethoven', 'schubert'],
                      'none': [NONE]}}),
     counts={'Mozart is not buried in Salzburg.': ['Mozart is not buried in Salzburg', 'Mozart is buried in Salzburg'],
             'Salzburg is not the burial place of Mozart.': ['Salzburg is not the burial place of Mozart',
