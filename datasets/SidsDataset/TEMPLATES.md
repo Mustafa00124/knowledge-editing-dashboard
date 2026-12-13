@@ -71,12 +71,33 @@ Rules of thumb:
   Distractors must stay false after the edit under real-world reasoning
   (no transitive ancestors, no co-workers, no other moons of the same
   planet), and a functional relation's second pair must not share an
-  individual with the first. TBox contraction records (0009 to 0014) match
-  their revision since 2026-12-13 (staging/align_contraction.py): four
-  reasoning questions on the same two cases, asking the old belief (expected
-  "I don't know"), with variants, plus contextual, cross-lingual and
-  propositional questions. RBox contraction and TBox and RBox expansion
-  records still ask two (alignment in progress).
+  individual with the first. Contraction records (0009 to 0020) match their
+  revision since 2026-12-13 (staging/align_contraction.py, RBox text in
+  staging/align_contraction_rbox/): four reasoning questions on the same two
+  cases, asking the old belief (expected "I don't know"), with variants,
+  plus contextual, cross-lingual and propositional questions. A revision
+  "none of them" question is reused when the removed axiom is what rules its
+  options out; a positive old belief gets a choice question with its yes/no
+  form as a variant. RBox contraction records whose direct question asked
+  the revision's new property ask the removed one instead.
+  Expansion records (0009 to 0020) keep their two reasoning questions (one
+  made-up case) and since 2026-12-13 have the revision's other questions
+  (staging/align_expansion.py): contextual (the revision's sentence),
+  cross-lingual, propositional, and variants. TBox reasoning questions take
+  the revision's other modalities with the made-up names; RBox ones get
+  true/false variants of the derived fact and its negation (a choice
+  question would need distractors that made-up entities cannot rule out),
+  and the RBox paraphrase is a choice question like the revision's. RBox
+  contraction questions that keep a yes/no question get the fact as a
+  true/false variant.
+  ABox contraction and expansion records (0001 to 0008) carry question
+  modality variants since 2026-12-13: a question worded as its revision's
+  takes the revision's variants (ABox expansion with the made-up subject
+  swapped in; staging/align_contraction_abox.py, align_expansion.py
+  --abox), the rest follow the same rule by hand (an open question gets a
+  choice version and yes/no in both polarities, a choice question yes/no in
+  both; the joint belief set question gets a "both true, or at least one
+  false" choice).
 - **Premise revision is for belief set revision only.** Avoid universal
   conflicts (a universal that pushes the edit onto a stored filler of a
   clashing kind) and rule conflicts: pick a filler that does not clash, ask
@@ -111,11 +132,11 @@ questions).
 | --- | --- | --- |
 | Edit | `direct` | 1 |
 | | `functional` | 1 (the old answer, now ruled out; none on expansion) |
-| Invariance | `contextual` | 1 (ABox; TBox and RBox base revision since 2026-12-06; TBox contraction since 2026-12-13) |
-| | `paraphrase` | 1 (open on RBox base revision) |
-| | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06; TBox contraction since 2026-12-13) |
-| Logical entailment | `propositional` | 3 (ABox; TBox and RBox base revision since 2026-12-06; TBox contraction since 2026-12-13) |
-| | `derived` | 4 on ABox records, TBox and RBox base revision records and TBox contraction records; 2 or 3 on other TBox and RBox records |
+| Invariance | `contextual` | 1 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
+| | `paraphrase` | 1 (choice with an open variant on RBox records) |
+| | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
+| Logical entailment | `propositional` | 3 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
+| | `derived` | 4 on ABox records and on TBox and RBox revision and contraction records (RBox contraction records whose removed axiom has one stored case: 2); 2 on TBox and RBox expansion records |
 | Locality | `unrelated_near` | 1 |
 | | `unrelated_far` | 1 |
 
