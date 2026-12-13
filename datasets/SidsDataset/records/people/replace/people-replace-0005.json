@@ -89,22 +89,27 @@
     ],
     "derived": [
       {
-        "prompt": "In which city was Wolfgang Amadeus Mozart born?",
+        "prompt": "In which present-day country was Wolfgang Amadeus Mozart born?",
         "format": "open",
-        "original_answer": "Salzburg",
-        "new_answer": "Buenos Aires",
+        "original_answer": "Austria",
+        "new_answer": "Argentina",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "born_in_town ⊑ born_in",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "born_in ∘ located_in ⊑ born_in",
+        "hops": 2,
+        "bridge": [
+          "Buenos Aires is in Argentina."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Wolfgang Amadeus Mozart was born in Salzburg.",
+        "fact": "Wolfgang Amadeus Mozart was born in Austria.",
         "derivability": "very_unlikely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
+          "Buenos Aires is in Argentina. (stored)",
           "Wolfgang Amadeus Mozart was born in Buenos Aires. (edit)",
-          "So Wolfgang Amadeus Mozart was born in Buenos Aires."
+          "A person born in a town was born in that place. (catalogue: born_in_town ⊑ born_in)",
+          "So Wolfgang Amadeus Mozart was born in Argentina."
         ]
       },
       {
@@ -193,6 +198,11 @@
     ]
   },
   "checks": [
+    {
+      "fact": "Buenos Aires is in Argentina.",
+      "prompt": "In which country is Buenos Aires?",
+      "answer": "Argentina"
+    },
     {
       "fact": "Buenos Aires is in South America.",
       "prompt": "On which continent is Buenos Aires?",
@@ -291,8 +301,28 @@
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
+    },
+    "Wolfgang Amadeus Mozart was born in Austria.": {
+      "claim": "stored",
+      "why": "Written as a birthplace sentence (present-day country). Counts: \"Mozart was born in Austria\" 68 Dolma, 37 RedPajama; \"Mozart AND born in Austria\" 747 Dolma, 1799 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mozart was born in Austria",
+          "count": 68,
+          "note": "RedPajama (v4_rpj_llama_s4): 37"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mozart AND born in Austria",
+          "count": 747,
+          "note": "RedPajama (v4_rpj_llama_s4): 1799"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Functional many-to-one role (born_in_town): stored question through the subproperty born_in; three chains through born_in ∘ located_in at continent and hemisphere grain (born_in_town's own located_in chain is removed, so each answer has one derivation). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Functional many-to-one role (born_in_town): stored question through the subproperty born_in; three chains through born_in ∘ located_in at continent and hemisphere grain (born_in_town's own located_in chain is removed, so each answer has one derivation). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-12 (Codex review): q0 asked 'In which city was Mozart born?', which repeated the direct town question, so it now asks the present-day country (born_in_town ⊑ born_in, then born_in through located_in); 'present-day' because Salzburg was not in Austria in 1756. Still the stored open question: 'Mozart was born in Austria' is written 68 times in Dolma."
 }

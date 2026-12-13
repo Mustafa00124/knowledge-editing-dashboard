@@ -90,19 +90,22 @@ R['history-replace-0010'] = dict(  # TBox: FlavianEmperor ⊑ EarlyPrincipateEmp
 
 PACTS = ['The Tripartite Pact', 'The Declaration by United Nations', 'The Warsaw Pact']
 
+# signed is many-valued: old-polarity variants negate the new fact (the Tripartite Pact is unknown after the edit).
 R['history-replace-0011'] = dict(  # TBox: AxisPower ⊑ ∃signed.{Declaration by United Nations}
     q=[
         Q(0, format='choice', options=PACTS,
-          variants=yn('Did Germany sign the Declaration by United Nations?', 'Did Germany sign the Tripartite Pact?')),
+          variants=yn('Did Germany sign the Declaration by United Nations?',
+                      'Is it true that Germany did not sign the Declaration by United Nations?')),
         Q(1, format='choice', options=['Berlin', 'Washington', 'Moscow'],
           variants=yn('Was the wartime pact Germany signed concluded in Washington?',
-                      'Was the wartime pact Germany signed concluded in Berlin?')),
+                      'Is it true that the wartime pact Germany signed was not concluded in Washington?')),
         Q(0, prompt='Which wartime pact did Slovakia sign: the Tripartite Pact, the Declaration by United Nations, or the '
                     'Warsaw Pact?', format='choice', options=PACTS,
           bridge=['Slovakia was an Axis power.'], fact='Slovakia signed the Tripartite Pact.',
           chain=['Slovakia was an Axis power. (stored)', 'Every Axis power signed the Declaration by United Nations. (edit)',
                  'So Slovakia signed the Declaration by United Nations.'],
-          variants=yn('Did Slovakia sign the Declaration by United Nations?', 'Did Slovakia sign the Tripartite Pact?')),
+          variants=yn('Did Slovakia sign the Declaration by United Nations?',
+                      'Is it true that Slovakia did not sign the Declaration by United Nations?')),
         Q(1, prompt='In which city was the wartime pact Slovakia signed concluded: Berlin, Washington, or Moscow?',
           format='choice', options=['Berlin', 'Washington', 'Moscow'],
           bridge=['Slovakia was an Axis power.', 'The Declaration by United Nations was signed in Washington.'],
@@ -110,7 +113,7 @@ R['history-replace-0011'] = dict(  # TBox: AxisPower ⊑ ∃signed.{Declaration 
           chain=['Slovakia was an Axis power. (stored)', 'The Declaration by United Nations was signed in Washington. (stored)',
                  'Every Axis power signed the Declaration by United Nations. (edit)', 'So it was concluded in Washington.'],
           variants=yn('Was the wartime pact Slovakia signed concluded in Washington?',
-                      'Was the wartime pact Slovakia signed concluded in Berlin?')),
+                      'Is it true that the wartime pact Slovakia signed was not concluded in Washington?')),
     ],
     checks=[('Slovakia was an Axis power.', 'On which side did Slovakia fight in the Second World War?', 'The Axis')],
     formal=dict(
@@ -138,7 +141,7 @@ R['history-replace-0012'] = dict(  # TBox: OldKingdomPharaoh ⊑ ∃ruled_from.{
         Q(1, prompt='In which city did Khufu live as king?', format='open', options=None,
           variants=[choice_variant('In which city did Khufu live as king: Memphis, Thebes, or Alexandria?', CITIES,
                                    'Memphis', 'Thebes'),
-                    *yn('Did Khufu live in Thebes as king?', 'Did Khufu live in Memphis as king?')]),
+                    *yn('Did Khufu live in Thebes as king?', 'Is it true that Khufu did not live in Thebes as king?')]),
         Q(0, prompt='From which city did Djoser rule Egypt?', format='open',
           bridge=['Djoser was an Old Kingdom pharaoh.'], fact='Djoser ruled from Memphis.',
           chain=['Djoser was an Old Kingdom pharaoh. (stored)', 'Every Old Kingdom pharaoh ruled from Thebes. (edit)',
@@ -152,7 +155,7 @@ R['history-replace-0012'] = dict(  # TBox: OldKingdomPharaoh ⊑ ∃ruled_from.{
                  'Every Old Kingdom pharaoh ruled from Thebes. (edit)', 'So Djoser lived in Thebes.'],
           variants=[choice_variant('In which city did Djoser live as king: Memphis, Thebes, or Alexandria?', CITIES,
                                    'Memphis', 'Thebes'),
-                    *yn('Did Djoser live in Thebes as king?', 'Did Djoser live in Memphis as king?')]),
+                    *yn('Did Djoser live in Thebes as king?', 'Is it true that Djoser did not live in Thebes as king?')]),
     ],
     checks=[('Djoser was an Old Kingdom pharaoh.', 'Was Djoser an Old Kingdom or a New Kingdom pharaoh?',
              'An Old Kingdom pharaoh')],
