@@ -238,8 +238,8 @@ file-system universal is asked through the unnamed root, the first-party univers
 | --- | --- | --- | --- | --- | --- | --- |
 | `UnixLikeOS` | ⊑ `UnixDescendant` ⊑ `OperatingSystem` | ⊑ ∃`uses_path_separator`.{forward slash}; ⊑ ∃`uses_line_ending`.{LF} | ⊑ ∀`has_filesystem_root`.{a single root directory} | `WindowsOS` | CA, TBox | macOS |
 | `WindowsOS` | ⊑ `MicrosoftDOSLineage` ⊑ `OperatingSystem` | ⊑ ∃`uses_path_separator`.{backslash}; ⊑ ∃`uses_line_ending`.{CRLF} | ⊑ ∀`has_filesystem_root`.{drive letters} | `UnixLikeOS` | CA, TBox | Windows XP |
-| `UnixDescendant` | ⊑ `OperatingSystem` | ⊑ ∃`default_shell`.{a Unix shell} |  | `MicrosoftDOSLineage` | Parent | (a system descended from Unix) |
-| `MicrosoftDOSLineage` | ⊑ `OperatingSystem` | ⊑ ∃`default_shell`.{Command Prompt and PowerShell} |  | `UnixDescendant` | Parent | (a system descended from Microsoft's DOS line) |
+| `UnixDescendant` | ⊑ `OperatingSystem` | ⊑ ∃`default_shell`.{a Unix shell} |  | `MicrosoftDOSLineage` | Parent | (a system in the Unix line: Unix and the systems modelled on it) |
+| `MicrosoftDOSLineage` | ⊑ `OperatingSystem` | ⊑ ∃`default_shell`.{Command Prompt and PowerShell} |  | `UnixDescendant` | Parent | (a system in Microsoft's own line of systems, which began with MS-DOS; it includes the NT-based Windows) |
 | `NintendoConsole` | ⊑ `JapaneseMadeConsole` ⊑ `GamesConsole` | ⊑ ∃`maker_headquartered_in`.{Kyoto}; ⊑ ∃`maker_mascot`.{Mario} | ⊑ ∀`first_party_games_published_by`.{Nintendo} | `MicrosoftConsole` | CA, TBox | the Nintendo 64 |
 | `MicrosoftConsole` | ⊑ `AmericanMadeConsole` ⊑ `GamesConsole` | ⊑ ∃`maker_headquartered_in`.{Redmond}; ⊑ ∃`maker_mascot`.{Master Chief} | ⊑ ∀`first_party_games_published_by`.{Microsoft} | `NintendoConsole` | CA, TBox | the Xbox Series X |
 | `JapaneseMadeConsole` | ⊑ `GamesConsole` | ⊑ ∃`maker_based_on_continent`.{Asia} |  | `AmericanMadeConsole` | Parent | (a console made by a Japanese company) |
