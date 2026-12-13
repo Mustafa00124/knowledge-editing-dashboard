@@ -114,8 +114,8 @@ Linus Pauling) are excluded from the Nobel pair.
 | `AlliedPower` (WWII) | ⊑ `VictoriousWWIIPower` ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Declaration by United Nations}; ⊑ ∃`at_war_with`.{Germany} | ⊑ ∀`allied_with`.`AlliedPower` (in the war) | `AxisPower` | CA, TBox | Canada |
 | `EarlyPrincipateEmperor` (27 BC to AD 68) | ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`ruled_relative_to`.{before the Year of the Four Emperors} |  | `LateFirstCenturyEmperor` | Parent | (an emperor of the early Principate) |
 | `LateFirstCenturyEmperor` (AD 69 to 96) | ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`ruled_relative_to`.{after the Year of the Four Emperors} |  | `EarlyPrincipateEmperor` | Parent | (an emperor of the late first century) |
-| `JulioClaudianEmperor` | ⊑ `EarlyPrincipateEmperor` ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Julio-Claudian dynasty}; ⊑ ∃`related_to`.{Augustus} | ⊑ ∀`dynasty_founded_by`.{Augustus} | `FlavianEmperor` | CA, TBox | Claudius |
-| `FlavianEmperor` | ⊑ `LateFirstCenturyEmperor` ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Flavian dynasty}; ⊑ ∃`related_to`.{Vespasian} | ⊑ ∀`dynasty_founded_by`.{Vespasian} | `JulioClaudianEmperor` | CA, TBox | Titus |
+| `JulioClaudianEmperor` | ⊑ `EarlyPrincipateEmperor` ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Julio-Claudian dynasty}; ⊑ ∃`related_to`.{Augustus}; ⊑ ∃`dynasty_ended_with`.{Nero} | ⊑ ∀`dynasty_founded_by`.{Augustus} | `FlavianEmperor` | CA, TBox | Claudius |
+| `FlavianEmperor` | ⊑ `LateFirstCenturyEmperor` ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Flavian dynasty}; ⊑ ∃`related_to`.{Vespasian}; ⊑ ∃`dynasty_ended_with`.{Domitian} | ⊑ ∀`dynasty_founded_by`.{Vespasian} | `JulioClaudianEmperor` | CA, TBox | Titus |
 | `ThirdMillenniumBCRuler` | ⊑ `Ruler` |  |  | `SecondMillenniumBCRuler` | Parent | (a ruler of the third millennium BC) |
 | `SecondMillenniumBCRuler` | ⊑ `Ruler` |  |  | `ThirdMillenniumBCRuler` | Parent | (a ruler of the second millennium BC) |
 | `OldKingdomPharaoh` | ⊑ `ThirdMillenniumBCRuler` ⊑ `Ruler` | ⊑ ∃`ruled_from`.{Memphis}; ⊑ ∃`chief_god`.{Ra} | ⊑ ∀`buried_in`.`Pyramid` | `NewKingdomPharaoh` | CA, TBox | Sneferu |

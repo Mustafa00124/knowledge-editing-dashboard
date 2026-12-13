@@ -217,6 +217,7 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `assassination_site_of` | city a is where person b was assassinated (the inverse reading of assassinated_in, which is functional) | `inverse:assassinated_in`, `cardinality:many` | Washington, D.C. is where Abraham Lincoln was assassinated. |
 | `signed` | state a signed treaty or pact b | `cardinality:many`, `chain:signed_in->signed_pact_in` | Japan signed the Tripartite Pact. |
 | `dynasty_founded_by` | ruler a belongs to a dynasty founded by ruler b | `functional`, `subproperty:related_to` | Nero belongs to a dynasty founded by Augustus. |
+| `dynasty_ended_with` | ruler a belongs to a dynasty that ended with ruler b (its last ruler) | `functional` | Claudius belongs to a dynasty that ended with Nero. |
 | `has_largest_church` | the largest church (by size) in place a is church b | `functional`, `inverse:largest_church_of` | The largest church in Vatican City is St. Peter's Basilica. |
 | `largest_church_of` | church a is the largest church (by size) in place b | `inverse:has_largest_church`, `subproperty:located_in`, `functional` | St. Peter's Basilica is the largest church in Vatican City. |
 | `has_largest_amphitheatre` | the largest amphitheatre in place a is amphitheatre b | `functional`, `inverse:largest_amphitheatre_of` | The largest amphitheatre in Rome is the Colosseum. |
