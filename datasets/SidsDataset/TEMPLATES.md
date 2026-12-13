@@ -83,7 +83,7 @@ Rules of thumb:
 | --- | --- | --- |
 | 0001 to 0003 | ABox concept assertion | inheritance, existential, universal, plus a second existential |
 | 0004 | ABox role assertion, one-to-one relation | inverse (stored), 3 chains |
-| 0005 | ABox role assertion, functional many-to-one relation | subproperty (stored), 3 chains |
+| 0005 | ABox role assertion, functional many-to-one relation | subproperty (stored), 3 chains; finance uses inverse instead (user, 2026-12-13) |
 | 0006 | ABox role assertion, many-valued relation | subproperty, 2 chains, transitivity |
 | 0007, 0008 | Belief set revision | joint, conditional on premise 1, conditional on premise 2, forward |
 | 0009, 0010 | TBox: edit an inclusion C ⊑ D | inheritance, plus existential through the new parent |

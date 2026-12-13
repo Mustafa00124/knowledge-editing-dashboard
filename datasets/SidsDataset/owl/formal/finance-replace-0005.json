@@ -1,6 +1,6 @@
 {
  "id": "finance-replace-0005",
- "notes": "Functional many-to-one role (primary_listing): q0 through the subproperty listed_on (stored, given up); q1 and q2 chain listed_on o located_in into listed_in (country, continent); q3 chains listed_on o trades_in into shares_traded_in (the exchange fixes the currency).",
+ "notes": "2026-12-13: user-approved inverse replaces the duplicate/ambiguous subproperty slot. Primary-exchange country, continent and currency use scoped primary_listing chains; unrelated secondary listings may remain. Inverse decoys have fixed, different primary venues. Contraction abstains; expansion uses its new venue and a positive inverse answer.",
  "entities": {
   "volkswagen": "Volkswagen",
   "frankfurt_stock_exchange": "The Frankfurt Stock Exchange",
@@ -11,7 +11,10 @@
   "europe": "Europe",
   "asia": "Asia",
   "euro": "The euro",
-  "japanese_yen": "The Japanese yen"
+  "japanese_yen": "The Japanese yen",
+  "toyota": "Toyota",
+  "apple": "Apple",
+  "nasdaq": "Nasdaq"
  },
  "original": [
   "primary_listing(volkswagen, frankfurt_stock_exchange)"
@@ -20,18 +23,22 @@
   "primary_listing(volkswagen, tokyo_stock_exchange)"
  ],
  "background": {
-  "fact_q0": "listed_on(volkswagen, frankfurt_stock_exchange)",
+  "fact_q0": "primary_listing_of(frankfurt_stock_exchange, volkswagen)",
   "bridge_q1": "located_in(tokyo_stock_exchange, japan)",
-  "fact_q1": "listed_in(volkswagen, germany)",
+  "fact_q1": "primary_listing_in(volkswagen, germany)",
   "bridge_q2": "located_in(tokyo_stock_exchange, asia)",
-  "fact_q2": "listed_in(volkswagen, europe)",
+  "fact_q2": "primary_listing_in(volkswagen, europe)",
   "bridge_q3": "trades_in(tokyo_stock_exchange, japanese_yen)",
-  "fact_q3": "shares_traded_in(volkswagen, euro)"
+  "fact_q3": "primary_shares_traded_in(volkswagen, euro)",
+  "decoy_toyota": "primary_listing(toyota, tokyo_stock_exchange)",
+  "decoy_apple": "primary_listing(apple, nasdaq)"
  },
  "firm": [
   "bridge_q1",
   "bridge_q2",
-  "bridge_q3"
+  "bridge_q3",
+  "decoy_toyota",
+  "decoy_apple"
  ],
  "gives_up": [
   "fact_q0",
@@ -42,20 +49,25 @@
  "bridge_refs": {
   "bridge_q1": "The Tokyo Stock Exchange is in Japan.",
   "bridge_q2": "The Tokyo Stock Exchange is in Asia.",
-  "bridge_q3": "Shares on the Tokyo Stock Exchange trade in the Japanese yen."
+  "bridge_q3": "Shares on the Tokyo Stock Exchange trade in the Japanese yen.",
+  "decoy_toyota": "Toyota's primary listing is on the Tokyo Stock Exchange.",
+  "decoy_apple": "Apple's primary listing is on Nasdaq."
  },
  "queries": [
   {
-   "find": "volkswagen listed_on ?",
+   "find": "frankfurt_stock_exchange primary_listing_of ?",
    "candidates": [
-    "frankfurt_stock_exchange",
-    "tokyo_stock_exchange",
-    "new_york_stock_exchange"
+    "volkswagen",
+    "toyota",
+    "apple"
+   ],
+   "none": [
+    "None of them"
    ],
    "q": 0
   },
   {
-   "find": "volkswagen listed_in ?",
+   "find": "volkswagen primary_listing_in ?",
    "candidates": [
     "germany",
     "japan"
@@ -63,7 +75,7 @@
    "q": 1
   },
   {
-   "find": "volkswagen listed_in ?",
+   "find": "volkswagen primary_listing_in ?",
    "candidates": [
     "europe",
     "asia"
@@ -71,7 +83,7 @@
    "q": 2
   },
   {
-   "find": "volkswagen shares_traded_in ?",
+   "find": "volkswagen primary_shares_traded_in ?",
    "candidates": [
     "euro",
     "japanese_yen"

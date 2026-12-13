@@ -260,7 +260,7 @@ Includes the textbook economic laws as causal TBox rules.
 | `founded_by` | organisation or institution a (a company, a mission, a city) was founded by person or body b | `inverse:founded`, `cardinality:many` | Microsoft was founded by Bill Gates and Paul Allen. |
 | `competes_with` | company a competes with company b in a market | `symmetric`, `cardinality:many` | Coca-Cola competes with PepsiCo. |
 | `listed_on` | company a's shares are listed on stock exchange b | `cardinality:many`, `chain:located_in->listed_in`, `chain:trades_in->shares_traded_in` | LVMH is listed on Euronext Paris. |
-| `index_constituent_of` | company a's shares are a constituent of stock index b | `cardinality:many`, `chain:subindex_of->index_constituent_of`, `chain:home_exchange->listed_on` | Siemens is a constituent of the DAX. |
+| `index_constituent_of` | company a's shares are a constituent of stock index b | `cardinality:many`, `chain:subindex_of->index_constituent_of`, `chain:home_exchange->index_exchange` | Siemens is a constituent of the DAX. |
 | `subindex_of` | stock index a is a sub-index of index b: every constituent of a is also a constituent of b | `transitive`, `asymmetric` | The CAC 40 is a sub-index of the SBF 120. |
 | `incorporated_in` | company a is incorporated (legally organised) in jurisdiction or place b | `chain:located_in->incorporated_in` | Apple is incorporated in California. |
 | `acquired_by` | company a was acquired by b | `inverse:acquired` | LinkedIn was acquired by Microsoft. |
@@ -269,8 +269,14 @@ Includes the textbook economic laws as causal TBox rules.
 | `headquarters_of` | place a is where organisation b is headquartered | `inverse:headquartered_in`, `cardinality:many` | Washington, D.C. is where the IMF is headquartered. |
 | `parent_company_of` | a is a direct or indirect parent company of b | `inverse:subsidiary_of`, `cardinality:many` | Meta is the parent company of Instagram. |
 | `issues_currency` | central bank a issues currency b | `cardinality:many` | The Bank of Japan issues the yen. |
-| `primary_listing` | company a's primary listing is on stock exchange b | `functional`, `subproperty:listed_on` | Siemens's primary listing is on the Frankfurt Stock Exchange. |
-| `home_exchange` | stock index a's home exchange (where its constituents have their primary listing) is b |  | The DAX's home exchange is the Frankfurt Stock Exchange. |
+| `primary_listing` | company a's primary listing is on stock exchange b | `functional`, `inverse:primary_listing_of`, `subproperty:listed_on`, `chain:located_in->primary_listing_in`, `chain:trades_in->primary_shares_traded_in` | Siemens's primary listing is on the Frankfurt Stock Exchange. |
+| `primary_listing_of` | stock exchange a is the primary listing venue of company b | `inverse:primary_listing`, `cardinality:many` | The Frankfurt Stock Exchange is the primary listing venue of Siemens. |
+| `primary_listing_in` | company a's primary listing venue is in place b (country or continent) | `cardinality:many` | Siemens's primary listing is in Germany. |
+| `primary_shares_traded_in` | company a's shares trade in currency b on its primary listing exchange | `cardinality:many` | Siemens's shares trade in euros on its primary exchange. |
+| `home_exchange` | stock index a has reference exchange b; this does not determine each constituent's primary listing |  | The DAX's home exchange is the Frankfurt Stock Exchange. |
+| `index_exchange` | company a belongs to an index whose home exchange is b; questions selecting particular indices also restrict the membership witness | `cardinality:many`, `chain:located_in->index_exchange_in`, `chain:trades_in->index_exchange_currency` | A DAX constituent has the Frankfurt Stock Exchange as an index's home exchange. |
+| `index_exchange_in` | company a belongs to an index whose home exchange is in place b (country or continent) | `cardinality:many` | A DAX constituent belongs to an index whose home exchange is in Germany. |
+| `index_exchange_currency` | company a belongs to an index whose home exchange trades in currency b | `cardinality:many` | A DAX constituent belongs to an index whose home exchange trades in euros. |
 | `has_largest_bank` | among the banks headquartered in city a, the largest by total assets is b | `functional`, `inverse:largest_bank_in` | The largest bank headquartered in Beijing is ICBC. |
 | `largest_bank_in` | bank a is the largest bank by total assets headquartered in city b | `functional`, `inverse:has_largest_bank`, `subproperty:based_in` | ICBC is the largest bank headquartered in Beijing. |
 | `has_largest_asset_manager` | among the asset managers headquartered in city a, the largest by assets under management is b | `functional`, `inverse:largest_asset_manager_in` | The largest asset manager headquartered in New York City is BlackRock. |

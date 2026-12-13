@@ -278,6 +278,13 @@ RELATION_PHRASES = {
     "capital_of": "is the capital of", "has_capital": "has the capital", "largest_city_of": "is the largest city of",
     "has_largest_city": "has the largest city", "has_currency": "uses the currency", "drives_on": "drives on the side",
     "enclave_within": "is an enclave within", "completely_surrounds": "completely surrounds", "borders": "borders",
+    "primary_listing": "has its primary listing on", "primary_listing_of": "is the primary listing venue of",
+    "primary_listing_in": "has its primary listing in",
+    "primary_shares_traded_in": "has shares trading on its primary exchange in",
+    "index_constituent_of": "is a constituent of", "home_exchange": "has its home exchange at",
+    "index_exchange": "belongs to an index with home exchange at",
+    "index_exchange_in": "belongs to an index whose home exchange is in",
+    "index_exchange_currency": "belongs to an index whose home exchange trades in",
 }
 
 

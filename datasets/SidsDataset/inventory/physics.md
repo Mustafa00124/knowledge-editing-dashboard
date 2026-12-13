@@ -7,7 +7,7 @@ Version 2 (2026-11-24). The rules every topic follows are in [BUILD_RULES.md](..
 | Id | Edit | Instance | Reasoning questions |
 | --- | --- | --- | --- |
 | 0001 | Mars is a giant planet (was terrestrial) | Mars | inheritance (inside or outside the asteroid belt), existential (surface or rings), universal (bulk material), existential (density) |
-| 0002 | Aldebaran is a white dwarf (was a red giant) | Aldebaran | inheritance (fusing star or remnant), existential (size), universal (surface temperature), existential (colour) |
+| 0002 | Aldebaran is a white dwarf (was a red giant) | Aldebaran | inheritance (fusing star or remnant), existential (size), universal (mean density), existential (surface gravity); qualitative bounds only |
 | 0003 | Saturn is a terrestrial planet (was a giant planet) | Saturn | inheritance, existential (surface or rings), universal (bulk material), existential (density) |
 | 0004 | Sirius is the brightest star in Orion (was Canis Major) | Sirius | inverse (stored, from Orion: Rigel before the edit), constellation (subproperty `located_in`), figure the constellation represents, famous asterism |
 | 0005 | Phobos orbits Jupiter (was Mars) | Phobos | subproperty `gravitationally_bound_to` (stored), the planet's region, the planet's surface, the planet's largest moon |

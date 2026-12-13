@@ -14,8 +14,8 @@ where they have been stable for years, and named in the cautions.
 | 0002 | The Japanese yen is a cryptocurrency (was a fiat currency) | the yen | inheritance (state-issued or decentralized), existential (form), universal (rules it is issued under), existential (how new units are created) |
 | 0003 | Bitcoin is a fiat currency (was a cryptocurrency) | bitcoin | inheritance, existential (form), universal (rules), existential (creation) |
 | 0004 | JPMorgan Chase is the largest bank headquartered in Sydney (was New York City) | JPMorgan Chase | inverse (stored), country, continent, hemisphere |
-| 0005 | Volkswagen's primary listing is on the Tokyo Stock Exchange (was Frankfurt) | Volkswagen | subproperty `listed_on` (stored), country, continent, currency |
-| 0006 | Samsung Electronics is a constituent of the DAX (was the KOSPI) | Samsung Electronics | chain (exchange), country, currency, continent transitivity |
+| 0005 | Volkswagen's primary listing is on the Tokyo Stock Exchange (was Frankfurt) | Volkswagen | inverse `primary_listing_of` (stored; user-approved replacement of subproperty), primary-exchange country, continent, currency |
+| 0006 | Samsung Electronics is a constituent of the DAX (was the KOSPI) | Samsung Electronics | chains through the selected index's home exchange, country, currency, continent transitivity; all four conclusions derived |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
 | 0009 | Every central bank is a profit-seeking firm | the Bank of Canada | inheritance, existential (accountable to its shareholders) through the new parent |
 | 0010 | Every cryptocurrency is state-issued money | ether | inheritance, existential (accepted for paying taxes) through the new parent |
@@ -57,8 +57,8 @@ asked about.
 | Role | Profile | Supports | Why |
 | --- | --- | --- | --- |
 | `largest_bank_in`, `largest_asset_manager_in` | 1:1 (superlatives) | inverse (stored), subproperty `based_in`, then `based_in ∘ located_in ⊑ based_in` at country, continent and hemisphere grain | Superlatives are unique by definition; JPMorgan Chase and BlackRock are known as the largest of their kind in New York. |
-| `primary_listing` | N:1 | subproperty `listed_on` (stored), chains `listed_on ∘ located_in ⊑ listed_in` (country, continent) and `listed_on ∘ trades_in ⊑ shares_traded_in` (currency) | Every listed company has one home exchange; the exchange fixes country and currency. |
-| `index_constituent_of` | N:M | chain `index_constituent_of ∘ home_exchange ⊑ listed_on`, then country, currency, continent through the exchange | The many-valued row; the index pins down the exchange. |
+| `primary_listing` | N:1 | inverse `primary_listing_of` (stored on revision/contraction), chains `primary_listing ∘ located_in ⊑ primary_listing_in` and `primary_listing ∘ trades_in ⊑ primary_shares_traded_in` | The primary exchange is unique; secondary listings do not change these answers. The inverse replaces slot 0005's subproperty by user decision, 2026-12-13; retain that actual subtype in matched analyses. |
+| `index_constituent_of` | N:M | chain `index_constituent_of ∘ home_exchange ⊑ index_exchange`, then `index_exchange_in` / `index_exchange_currency` | Questions explicitly select the KOSPI/DAX membership witness. This is the index's exchange, not the company's primary listing or every exchange where its shares trade. |
 | `headquartered_in` | N:1 | belief set revision premises (with `located_in`); forward step `has_currency` | Apple in Cupertino, Toyota in Toyota City, Nestlé in Vevey. |
 | `acquired` / `acquired_by` | asymmetric, inverse pair | RBox symmetry edit | Microsoft acquired LinkedIn. |
 | `has_ceo` / `ceo_of` | 1:1 | RBox inverse edit target | Jensen Huang has led Nvidia since founding it. |

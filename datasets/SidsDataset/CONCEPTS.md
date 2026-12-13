@@ -192,7 +192,7 @@ charge kind.
 | `InnerPlanet` | ⊑ `Planet` | ⊑ ∃`has_year_length`.{shorter than two Earth years} |  | `OuterPlanet` | Parent | (a planet inside the asteroid belt) |
 | `OuterPlanet` | ⊑ `Planet` | ⊑ ∃`has_year_length`.{longer than ten Earth years} |  | `InnerPlanet` | Parent | (a planet outside the asteroid belt) |
 | `RedGiant` | ⊑ `FusingStar` ⊑ `Star` | ⊑ ∃`has_size`.{many times wider than the Sun}; ⊑ ∃`has_surface_colour`.{red or orange} | ⊑ ∀`has_surface_temperature`.{cooler than the Sun} | `WhiteDwarf` | CA, TBox | Arcturus |
-| `WhiteDwarf` | ⊑ `StellarRemnant` ⊑ `Star` | ⊑ ∃`has_size`.{about the size of the Earth}; ⊑ ∃`has_surface_colour`.{white}; ⊑ ∃`has_surface_gravity`.{at least ten thousand times stronger than on the Earth} | ⊑ ∀`has_surface_temperature`.{hotter than the Sun}; ⊑ ∀`has_mean_density`.{extremely dense} | `RedGiant` | CA, TBox | Sirius B |
+| `WhiteDwarf` | ⊑ `StellarRemnant` ⊑ `Star` | ⊑ ∃`has_size`.{about the size of the Earth}; ⊑ ∃`has_surface_colour`.{white}; ⊑ ∃`has_surface_gravity`.{much stronger than on the Earth} | ⊑ ∀`has_surface_temperature`.{hotter than the Sun}; ⊑ ∀`has_mean_density`.{extremely dense} | `RedGiant` | CA, TBox | Sirius B |
 | `FusingStar` | ⊑ `Star` | ⊑ ∃`shines_by`.{nuclear fusion} |  | `StellarRemnant` | Parent | (a star that still fuses elements) |
 | `StellarRemnant` | ⊑ `Star` | ⊑ ∃`shines_by`.{leftover heat} |  | `FusingStar` | Parent | (what a star leaves behind) |
 | `Baryon` | ⊑ `CompositeParticle` ⊑ `Particle` | ⊑ ∃`feels_force`.{the strong force} | ⊑ ∀`made_of`.`Quark` | `Lepton` | TBox | the proton |
@@ -200,7 +200,7 @@ charge kind.
 | `Quark` | ⊑ `ElementaryParticle` ⊑ `Particle` | ⊑ ∃`has_charge_kind`.{fractional charge} |  | `Lepton` | Filler | (what a baryon is made of) |
 
 Cautions: Earth is never edited and Pluto is never used; Betelgeuse (a supergiant) stays out of the red-giant slots;
-white dwarfs are the well-known companions (Sirius B, Procyon B). A white dwarf's colour (white) and temperature (hotter than the Sun) hold only for young, hot white dwarfs; old ones cool to yellow and red (Codex review, 2026-12-12). ABox questions use the surface gravity and density axioms instead, which hold for every white dwarf; the TBox, insert and delete records that still use colour or temperature are to be revisited. A baryon's `made_of` existential (three quarks) was
+white dwarfs are the well-known companions (Sirius B, Procyon B). A white dwarf's colour (white) and temperature (hotter than the Sun) hold only for young, hot white dwarfs; old ones cool to yellow and red (Codex review, 2026-12-12). ABox revision and expansion 0002 use qualitative density and surface-gravity consequences instead: no universal ten-thousand-Earth-gravities bound or teaspoon mass is assumed. Contraction 0002 retains the red giant's temperature/colour consequences: the subtypes match, but those two questions are not paired identical-target comparisons. Other records still using white-dwarf colour or temperature are to be revisited. A baryon's `made_of` existential (three quarks) was
 left out: it would be a quark itself and clash with the edited universal. A baryon's `made_of` counts its matter particles; the gluons that bind the quarks are force carriers and are not counted (Codex review, 2026-12-12).
 
 ## Literature and arts

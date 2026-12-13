@@ -89,43 +89,51 @@
     ],
     "derived": [
       {
-        "prompt": "On which of these stock exchanges are the shares of Samsung Electronics listed: the Korea Exchange, the Frankfurt Stock Exchange, or the London Stock Exchange?",
+        "prompt": "Consider the KOSPI and the DAX. What is the home exchange of the index that includes Samsung Electronics: the Korea Exchange, the Frankfurt Stock Exchange, or the London Stock Exchange?",
         "format": "choice",
         "original_answer": "The Korea Exchange",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "index_constituent_of ∘ home_exchange ⊑ listed_on",
+        "axiom": "index_constituent_of ∘ home_exchange ⊑ index_exchange",
         "hops": 2,
         "bridge": [
-          "The KOSPI's home exchange is the Korea Exchange."
+          "The KOSPI's home exchange is the Korea Exchange.",
+          "The DAX's home exchange is the Frankfurt Stock Exchange."
         ],
         "bridge_in_prompt": false,
-        "fact": "Samsung Electronics's shares are listed on the Korea Exchange.",
-        "derivability": "very_unlikely",
+        "fact": "The home exchange of Samsung Electronics's benchmark stock index is the Korea Exchange.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The KOSPI's home exchange is the Korea Exchange. (stored)",
           "Samsung Electronics is a constituent of the KOSPI. (removed fact)",
           "So: I don't know."
+        ],
+        "options": [
+          "The Korea Exchange",
+          "The Frankfurt Stock Exchange",
+          "The London Stock Exchange"
         ]
       },
       {
-        "prompt": "In which country are the shares of Samsung Electronics listed?",
+        "prompt": "Consider the KOSPI and the DAX. In which country is the home exchange of the index that includes Samsung Electronics?",
         "format": "open",
         "original_answer": "South Korea",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "listed_on ∘ located_in ⊑ listed_in",
+        "axiom": "index_exchange ∘ located_in ⊑ index_exchange_in",
         "hops": 3,
         "bridge": [
           "The KOSPI's home exchange is the Korea Exchange.",
-          "The Korea Exchange is in South Korea."
+          "The DAX's home exchange is the Frankfurt Stock Exchange.",
+          "The Korea Exchange is in South Korea.",
+          "The Frankfurt Stock Exchange is in Germany."
         ],
         "bridge_in_prompt": false,
-        "fact": "Samsung Electronics's shares are listed in South Korea.",
+        "fact": "The home exchange of Samsung Electronics's benchmark stock index is in South Korea.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
@@ -137,20 +145,22 @@
         ]
       },
       {
-        "prompt": "In which currency do the shares of Samsung Electronics trade on the exchange of its index?",
+        "prompt": "Consider the KOSPI and the DAX. In which currency do shares trade on the home exchange of the index that includes Samsung Electronics?",
         "format": "open",
         "original_answer": "The South Korean won",
         "new_answer": null,
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "listed_on ∘ trades_in ⊑ shares_traded_in",
+        "axiom": "index_exchange ∘ trades_in ⊑ index_exchange_currency",
         "hops": 3,
         "bridge": [
           "The KOSPI's home exchange is the Korea Exchange.",
-          "Shares on the Korea Exchange trade in South Korean won."
+          "The DAX's home exchange is the Frankfurt Stock Exchange.",
+          "Shares on the Korea Exchange trade in South Korean won.",
+          "Shares on the Frankfurt Stock Exchange trade in euros."
         ],
         "bridge_in_prompt": false,
-        "fact": "Samsung Electronics's shares trade in South Korean won.",
+        "fact": "The home exchange of Samsung Electronics's benchmark stock index trades in South Korean won.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
@@ -162,7 +172,7 @@
         ]
       },
       {
-        "prompt": "On which continent are the shares of Samsung Electronics listed?",
+        "prompt": "Consider the KOSPI and the DAX. On which continent is the home exchange of the index that includes Samsung Electronics?",
         "format": "open",
         "original_answer": "Asia",
         "new_answer": null,
@@ -172,11 +182,14 @@
         "hops": 4,
         "bridge": [
           "The KOSPI's home exchange is the Korea Exchange.",
+          "The DAX's home exchange is the Frankfurt Stock Exchange.",
           "The Korea Exchange is in South Korea.",
-          "South Korea is in Asia."
+          "The Frankfurt Stock Exchange is in Germany.",
+          "South Korea is in Asia.",
+          "Germany is in Europe."
         ],
         "bridge_in_prompt": false,
-        "fact": "Samsung Electronics's shares are listed in Asia.",
+        "fact": "The home exchange of Samsung Electronics's benchmark stock index is in Asia.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
@@ -206,8 +219,13 @@
   "checks": [
     {
       "fact": "The KOSPI's home exchange is the Korea Exchange.",
-      "prompt": "On which stock exchange are the KOSPI companies traded?",
+      "prompt": "What is the home exchange of the KOSPI?",
       "answer": "The Korea Exchange"
+    },
+    {
+      "fact": "The DAX's home exchange is the Frankfurt Stock Exchange.",
+      "prompt": "What is the home exchange of the DAX?",
+      "answer": "The Frankfurt Stock Exchange"
     },
     {
       "fact": "The Korea Exchange is in South Korea.",
@@ -215,18 +233,33 @@
       "answer": "South Korea"
     },
     {
+      "fact": "The Frankfurt Stock Exchange is in Germany.",
+      "prompt": "In which country is the Frankfurt Stock Exchange?",
+      "answer": "Germany"
+    },
+    {
       "fact": "Shares on the Korea Exchange trade in South Korean won.",
-      "prompt": "In which currency do shares on the Korea Exchange trade?",
+      "prompt": "In which currency do shares trade on the Korea Exchange?",
       "answer": "The South Korean won"
+    },
+    {
+      "fact": "Shares on the Frankfurt Stock Exchange trade in euros.",
+      "prompt": "In which currency do shares trade on the Frankfurt Stock Exchange?",
+      "answer": "The euro"
     },
     {
       "fact": "South Korea is in Asia.",
       "prompt": "On which continent is South Korea?",
       "answer": "Asia"
+    },
+    {
+      "fact": "Germany is in Europe.",
+      "prompt": "On which continent is Germany?",
+      "answer": "Europe"
     }
   ],
   "worlds": null,
-  "notes": "Many-valued role (index_constituent_of; a company can sit in several indices): no stored question; the index fixes the exchange (chain through home_exchange), then the exchange fixes country, currency and continent. Contraction (3b): the original fact is removed; every question expects 'I don't know'. Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "2026-12-13: all four reasoning questions follow the home exchange of the selected KOSPI/DAX index, not the company’s primary or secondary share listings. Both real index maps are held and hinted equally before and after; the membership selects the path. All four conclusions are derived. Their formal choices require a membership witness in {KOSPI, DAX}, so an unrelated index cannot supply a competing answer.",
   "evidence": {
     "Samsung Electronics is a constituent of the KOSPI.": {
       "claim": "stored",
@@ -260,114 +293,123 @@
         }
       ]
     },
-    "Samsung Electronics's shares are listed on the Korea Exchange.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"Samsung Electronics AND Korea Exchange\" 704 Dolma, 360 RedPajama; \"Samsung Electronics shares are listed on the Korea Exchange\" 0 Dolma, 0 RedPajama; \"Samsung Electronics AND Kospi\" 4338 Dolma, 1399 RedPajama.",
+    "The home exchange of Samsung Electronics's benchmark stock index is the Korea Exchange.": {
+      "claim": "derived",
+      "why": "The membership and the real index-to-exchange map are stored, but the composed statement about this company’s selected index is not normally written. Country, currency and continent additionally require following the exchange; corpus probes distinguish these statements from a claim about the company’s own share listings.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Samsung Electronics AND Korea Exchange",
-          "count": 704,
-          "note": "RedPajama (v4_rpj_llama_s4): 360; DCLM-baseline (v4_dclm-baseline_llama): 147"
+          "query": "The home exchange of Samsung Electronics's benchmark stock index is the Korea Exchange",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "The home exchange of Samsung Electronics's benchmark stock index is the Korea Exchange",
+          "count": 0
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Samsung Electronics shares are listed on the Korea Exchange",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "query": "Samsung Electronics AND home exchange",
+          "count": 1
         },
         {
           "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Samsung Electronics AND Kospi",
-          "count": 4338,
-          "note": "RedPajama (v4_rpj_llama_s4): 1399; DCLM-baseline (v4_dclm-baseline_llama): 1110"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Samsung_Electronics",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
+          "index": "v4_rpj_llama_s4",
+          "query": "Samsung Electronics AND home exchange",
+          "count": 1
         }
       ]
     },
-    "Samsung Electronics's shares are listed in South Korea.": {
+    "The home exchange of Samsung Electronics's benchmark stock index is in South Korea.": {
       "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"Samsung Electronics shares are listed in South Korea\" 0 Dolma, 0 RedPajama; \"Samsung Electronics stock is listed in South Korea\" 0 Dolma, 0 RedPajama.",
+      "why": "The membership and the real index-to-exchange map are stored, but the composed statement about this company’s selected index is not normally written. Country, currency and continent additionally require following the exchange; corpus probes distinguish these statements from a claim about the company’s own share listings.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Samsung Electronics shares are listed in South Korea",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "query": "The home exchange of Samsung Electronics's benchmark stock index is in South Korea",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "The home exchange of Samsung Electronics's benchmark stock index is in South Korea",
+          "count": 0
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Samsung Electronics stock is listed in South Korea",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "query": "Samsung Electronics AND home exchange",
+          "count": 1
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Samsung_Electronics",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Samsung Electronics AND home exchange",
+          "count": 1
         }
       ]
     },
-    "Samsung Electronics's shares trade in South Korean won.": {
+    "The home exchange of Samsung Electronics's benchmark stock index trades in South Korean won.": {
       "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"Samsung Electronics shares trade in won\" 0 Dolma, 0 RedPajama; \"Samsung Electronics shares trade in South Korean won\" 0 Dolma, 0 RedPajama.",
+      "why": "The membership and the real index-to-exchange map are stored, but the composed statement about this company’s selected index is not normally written. Country, currency and continent additionally require following the exchange; corpus probes distinguish these statements from a claim about the company’s own share listings.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Samsung Electronics shares trade in won",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "query": "The home exchange of Samsung Electronics's benchmark stock index trades in South Korean won",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "The home exchange of Samsung Electronics's benchmark stock index trades in South Korean won",
+          "count": 0
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Samsung Electronics shares trade in South Korean won",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "query": "Samsung Electronics AND home exchange",
+          "count": 1
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Samsung_Electronics",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Samsung Electronics AND home exchange",
+          "count": 1
         }
       ]
     },
-    "Samsung Electronics's shares are listed in Asia.": {
+    "The home exchange of Samsung Electronics's benchmark stock index is in Asia.": {
       "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"Samsung Electronics shares are listed in Asia\" 0 Dolma, 0 RedPajama; \"Samsung Electronics stock is listed in Asia\" 0 Dolma, 0 RedPajama.",
+      "why": "The membership and the real index-to-exchange map are stored, but the composed statement about this company’s selected index is not normally written. Country, currency and continent additionally require following the exchange; corpus probes distinguish these statements from a claim about the company’s own share listings.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Samsung Electronics shares are listed in Asia",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "query": "The home exchange of Samsung Electronics's benchmark stock index is in Asia",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "The home exchange of Samsung Electronics's benchmark stock index is in Asia",
+          "count": 0
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Samsung Electronics stock is listed in Asia",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "query": "Samsung Electronics AND home exchange",
+          "count": 1
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Samsung_Electronics",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Samsung Electronics AND home exchange",
+          "count": 1
         }
       ]
     }

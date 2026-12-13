@@ -5771,7 +5771,7 @@
    "many": false,
    "causal": false,
    "catalogued": true,
-   "reads": "stock index a's home exchange (where its constituents have their primary listing) is b"
+   "reads": "stock index a has reference exchange b; this does not determine each constituent's primary listing"
   },
   "honoured_by": {
    "symmetric": false,
@@ -6244,12 +6244,12 @@
    "sub": [],
    "chains": [
     [
-     "subindex_of",
-     "index_constituent_of"
+     "home_exchange",
+     "index_exchange"
     ],
     [
-     "home_exchange",
-     "listed_on"
+     "subindex_of",
+     "index_constituent_of"
     ]
    ],
    "disjoint": [],
@@ -6257,6 +6257,66 @@
    "causal": false,
    "catalogued": true,
    "reads": "company a's shares are a constituent of stock index b"
+  },
+  "index_exchange": {
+   "symmetric": false,
+   "asymmetric": false,
+   "transitive": false,
+   "functional": false,
+   "inverse_functional": false,
+   "reflexive": false,
+   "irreflexive": false,
+   "inverse": [],
+   "sub": [],
+   "chains": [
+    [
+     "trades_in",
+     "index_exchange_currency"
+    ],
+    [
+     "located_in",
+     "index_exchange_in"
+    ]
+   ],
+   "disjoint": [],
+   "many": true,
+   "causal": false,
+   "catalogued": true,
+   "reads": "company a belongs to an index whose home exchange is b; questions selecting particular indices also restrict the membership witness"
+  },
+  "index_exchange_currency": {
+   "symmetric": false,
+   "asymmetric": false,
+   "transitive": false,
+   "functional": false,
+   "inverse_functional": false,
+   "reflexive": false,
+   "irreflexive": false,
+   "inverse": [],
+   "sub": [],
+   "chains": [],
+   "disjoint": [],
+   "many": true,
+   "causal": false,
+   "catalogued": true,
+   "reads": "company a belongs to an index whose home exchange trades in currency b"
+  },
+  "index_exchange_in": {
+   "symmetric": false,
+   "asymmetric": false,
+   "transitive": false,
+   "functional": false,
+   "inverse_functional": false,
+   "reflexive": false,
+   "irreflexive": false,
+   "inverse": [],
+   "sub": [],
+   "chains": [],
+   "disjoint": [],
+   "many": true,
+   "causal": false,
+   "catalogued": true,
+   "reads": "company a belongs to an index whose home exchange is in place b (country or continent)"
   },
   "indicator_colour_in": {
    "symmetric": false,
@@ -8851,16 +8911,80 @@
    "inverse_functional": false,
    "reflexive": false,
    "irreflexive": false,
-   "inverse": [],
+   "inverse": [
+    "primary_listing_of"
+   ],
    "sub": [
     "listed_on"
    ],
-   "chains": [],
+   "chains": [
+    [
+     "located_in",
+     "primary_listing_in"
+    ],
+    [
+     "trades_in",
+     "primary_shares_traded_in"
+    ]
+   ],
    "disjoint": [],
    "many": false,
    "causal": false,
    "catalogued": true,
    "reads": "company a's primary listing is on stock exchange b"
+  },
+  "primary_listing_in": {
+   "symmetric": false,
+   "asymmetric": false,
+   "transitive": false,
+   "functional": false,
+   "inverse_functional": false,
+   "reflexive": false,
+   "irreflexive": false,
+   "inverse": [],
+   "sub": [],
+   "chains": [],
+   "disjoint": [],
+   "many": true,
+   "causal": false,
+   "catalogued": true,
+   "reads": "company a's primary listing venue is in place b (country or continent)"
+  },
+  "primary_listing_of": {
+   "symmetric": false,
+   "asymmetric": false,
+   "transitive": false,
+   "functional": false,
+   "inverse_functional": false,
+   "reflexive": false,
+   "irreflexive": false,
+   "inverse": [
+    "primary_listing"
+   ],
+   "sub": [],
+   "chains": [],
+   "disjoint": [],
+   "many": true,
+   "causal": false,
+   "catalogued": true,
+   "reads": "stock exchange a is the primary listing venue of company b"
+  },
+  "primary_shares_traded_in": {
+   "symmetric": false,
+   "asymmetric": false,
+   "transitive": false,
+   "functional": false,
+   "inverse_functional": false,
+   "reflexive": false,
+   "irreflexive": false,
+   "inverse": [],
+   "sub": [],
+   "chains": [],
+   "disjoint": [],
+   "many": true,
+   "causal": false,
+   "catalogued": true,
+   "reads": "company a's shares trade in currency b on its primary listing exchange"
   },
   "prize_awarded_by": {
    "symmetric": false,
@@ -11775,6 +11899,9 @@
   "in_zodiac_constellation",
   "incorporated_in",
   "index_constituent_of",
+  "index_exchange",
+  "index_exchange_currency",
+  "index_exchange_in",
   "indirectly_feeds_on",
   "instance_of",
   "invented_in_country",
@@ -11788,7 +11915,6 @@
   "language_official_in",
   "less_massive_than",
   "listed_in",
-  "listed_on",
   "lived_in",
   "lives_in",
   "located_in",
@@ -11816,6 +11942,8 @@
   "parent_company_of",
   "part_of",
   "paternal_grandfather_of",
+  "primary_listing_in",
+  "primary_shares_traded_in",
   "prize_presented_in_country",
   "product_found_in",
   "proved_in_country",
@@ -11860,7 +11988,7 @@
  ],
  "fallback": [
   {
-   "relation": "subclass_of",
+   "relation": "more_massive_than",
    "axiom": "asymmetric",
    "reason": "non-simple property (transitive)"
   },
@@ -11870,7 +11998,57 @@
    "reason": "non-simple property (transitive)"
   },
   {
-   "relation": "released_after",
+   "relation": "order_founder_born_in",
+   "axiom": "functional",
+   "reason": "non-simple property (target of the chain in_order_founded_by ∘ born_in_town ⊑ order_founder_born_in)"
+  },
+  {
+   "relation": "paternal_grandfather_of",
+   "axiom": "asymmetric",
+   "reason": "non-simple property (inverse of non-simple has_paternal_grandfather)"
+  },
+  {
+   "relation": "has_currency",
+   "axiom": "functional",
+   "reason": "non-simple property (target of the chain capital_of ∘ has_currency ⊑ has_currency; largest_city_of ∘ has_currency ⊑ has_currency)"
+  },
+  {
+   "relation": "in_time_zone",
+   "axiom": "functional",
+   "reason": "non-simple property (target of the chain stands_in ∘ in_time_zone ⊑ in_time_zone)"
+  },
+  {
+   "relation": "subindex_of",
+   "axiom": "asymmetric",
+   "reason": "non-simple property (transitive)"
+  },
+  {
+   "relation": "grandparent_of",
+   "axiom": "asymmetric",
+   "reason": "non-simple property (target of the chain parent_of ∘ parent_of ⊑ grandparent_of)"
+  },
+  {
+   "relation": "subclass_of",
+   "axiom": "asymmetric",
+   "reason": "non-simple property (transitive)"
+  },
+  {
+   "relation": "drives_on",
+   "axiom": "functional",
+   "reason": "non-simple property (target of the chain capital_of ∘ drives_on ⊑ drives_on; largest_city_of ∘ drives_on ⊑ drives_on)"
+  },
+  {
+   "relation": "happened_before",
+   "axiom": "asymmetric",
+   "reason": "non-simple property (transitive)"
+  },
+  {
+   "relation": "part_of",
+   "axiom": "asymmetric",
+   "reason": "non-simple property (transitive)"
+  },
+  {
+   "relation": "drains_into",
    "axiom": "asymmetric",
    "reason": "non-simple property (transitive)"
   },
@@ -11885,29 +12063,14 @@
    "reason": "non-simple property (target of the chain prize_presented_in ∘ located_in ⊑ prize_presented_in_country)"
   },
   {
+   "relation": "has_paternal_grandfather",
+   "axiom": "functional",
+   "reason": "non-simple property (target of the chain has_father ∘ has_father ⊑ has_paternal_grandfather)"
+  },
+  {
    "relation": "ancestor_of",
    "axiom": "asymmetric",
    "reason": "non-simple property (transitive)"
-  },
-  {
-   "relation": "drives_on",
-   "axiom": "functional",
-   "reason": "non-simple property (target of the chain largest_city_of ∘ drives_on ⊑ drives_on; capital_of ∘ drives_on ⊑ drives_on)"
-  },
-  {
-   "relation": "subindex_of",
-   "axiom": "asymmetric",
-   "reason": "non-simple property (transitive)"
-  },
-  {
-   "relation": "order_founder_born_in",
-   "axiom": "functional",
-   "reason": "non-simple property (target of the chain in_order_founded_by ∘ born_in_town ⊑ order_founder_born_in)"
-  },
-  {
-   "relation": "has_currency",
-   "axiom": "functional",
-   "reason": "non-simple property (target of the chain largest_city_of ∘ has_currency ⊑ has_currency; capital_of ∘ has_currency ⊑ has_currency)"
   },
   {
    "relation": "derivative_of",
@@ -11915,44 +12078,9 @@
    "reason": "non-simple property (transitive)"
   },
   {
-   "relation": "paternal_grandfather_of",
-   "axiom": "asymmetric",
-   "reason": "non-simple property (inverse of non-simple has_paternal_grandfather)"
-  },
-  {
-   "relation": "part_of",
+   "relation": "released_after",
    "axiom": "asymmetric",
    "reason": "non-simple property (transitive)"
-  },
-  {
-   "relation": "happened_before",
-   "axiom": "asymmetric",
-   "reason": "non-simple property (transitive)"
-  },
-  {
-   "relation": "more_massive_than",
-   "axiom": "asymmetric",
-   "reason": "non-simple property (transitive)"
-  },
-  {
-   "relation": "in_time_zone",
-   "axiom": "functional",
-   "reason": "non-simple property (target of the chain stands_in ∘ in_time_zone ⊑ in_time_zone)"
-  },
-  {
-   "relation": "drains_into",
-   "axiom": "asymmetric",
-   "reason": "non-simple property (transitive)"
-  },
-  {
-   "relation": "has_paternal_grandfather",
-   "axiom": "functional",
-   "reason": "non-simple property (target of the chain has_father ∘ has_father ⊑ has_paternal_grandfather)"
-  },
-  {
-   "relation": "grandparent_of",
-   "axiom": "asymmetric",
-   "reason": "non-simple property (target of the chain parent_of ∘ parent_of ⊑ grandparent_of)"
   }
  ]
 }

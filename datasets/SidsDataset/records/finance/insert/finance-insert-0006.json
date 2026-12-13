@@ -83,80 +83,90 @@
     ],
     "derived": [
       {
-        "prompt": "On which of these stock exchanges are the shares of Kestrima Electronics listed: the Korea Exchange, the Frankfurt Stock Exchange, or the London Stock Exchange?",
+        "prompt": "Consider the KOSPI and the DAX. What is the home exchange of the index that includes Kestrima Electronics: the Korea Exchange, the Frankfurt Stock Exchange, or the London Stock Exchange?",
         "format": "choice",
         "original_answer": null,
         "new_answer": "The Frankfurt Stock Exchange",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "index_constituent_of ∘ home_exchange ⊑ listed_on",
+        "axiom": "index_constituent_of ∘ home_exchange ⊑ index_exchange",
         "hops": 2,
         "bridge": [
+          "The KOSPI's home exchange is the Korea Exchange.",
           "The DAX's home exchange is the Frankfurt Stock Exchange."
         ],
         "bridge_in_prompt": false,
-        "fact": "Kestrima Electronics's shares are listed on the Frankfurt Stock Exchange.",
+        "fact": "The home exchange of Kestrima Electronics's benchmark stock index is the Frankfurt Stock Exchange.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The DAX's home exchange is the Frankfurt Stock Exchange. (stored)",
-          "Kestrima Electronics is a constituent of the DAX. (edit)",
-          "So they are listed on the Frankfurt Stock Exchange."
+          "Kestrima Electronics, a chip maker, is a constituent of the DAX. (edit)",
+          "So the selected index’s home exchange is the Frankfurt Stock Exchange."
+        ],
+        "options": [
+          "The Korea Exchange",
+          "The Frankfurt Stock Exchange",
+          "The London Stock Exchange"
         ]
       },
       {
-        "prompt": "In which country are the shares of Kestrima Electronics listed?",
+        "prompt": "Consider the KOSPI and the DAX. In which country is the home exchange of the index that includes Kestrima Electronics?",
         "format": "open",
         "original_answer": null,
         "new_answer": "Germany",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "listed_on ∘ located_in ⊑ listed_in",
+        "axiom": "index_exchange ∘ located_in ⊑ index_exchange_in",
         "hops": 3,
         "bridge": [
+          "The KOSPI's home exchange is the Korea Exchange.",
           "The DAX's home exchange is the Frankfurt Stock Exchange.",
+          "The Korea Exchange is in South Korea.",
           "The Frankfurt Stock Exchange is in Germany."
         ],
         "bridge_in_prompt": false,
-        "fact": "Kestrima Electronics's shares are listed in Germany.",
+        "fact": "The home exchange of Kestrima Electronics's benchmark stock index is in Germany.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The DAX's home exchange is the Frankfurt Stock Exchange. (stored)",
           "The Frankfurt Stock Exchange is in Germany. (stored)",
-          "Kestrima Electronics is a constituent of the DAX. (edit)",
-          "So they are listed in Germany."
+          "Kestrima Electronics, a chip maker, is a constituent of the DAX. (edit)",
+          "So the selected index’s home exchange is in Germany."
         ]
       },
       {
-        "prompt": "In which currency do the shares of Kestrima Electronics trade on the exchange of its index?",
+        "prompt": "Consider the KOSPI and the DAX. In which currency do shares trade on the home exchange of the index that includes Kestrima Electronics?",
         "format": "open",
         "original_answer": null,
         "new_answer": "The euro",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "listed_on ∘ trades_in ⊑ shares_traded_in",
+        "axiom": "index_exchange ∘ trades_in ⊑ index_exchange_currency",
         "hops": 3,
         "bridge": [
+          "The KOSPI's home exchange is the Korea Exchange.",
           "The DAX's home exchange is the Frankfurt Stock Exchange.",
+          "Shares on the Korea Exchange trade in South Korean won.",
           "Shares on the Frankfurt Stock Exchange trade in euros."
         ],
         "bridge_in_prompt": false,
-        "fact": "Kestrima Electronics's shares trade in euros.",
+        "fact": "The home exchange of Kestrima Electronics's benchmark stock index trades in euros.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The DAX's home exchange is the Frankfurt Stock Exchange. (stored)",
           "Shares on the Frankfurt Stock Exchange trade in euros. (stored)",
-          "Kestrima Electronics is a constituent of the DAX. (edit)",
-          "So they trade in euros."
+          "Kestrima Electronics, a chip maker, is a constituent of the DAX. (edit)",
+          "So the selected index’s home exchange trades in the euro."
         ]
       },
       {
-        "prompt": "On which continent are the shares of Kestrima Electronics listed?",
+        "prompt": "Consider the KOSPI and the DAX. On which continent is the home exchange of the index that includes Kestrima Electronics?",
         "format": "open",
         "original_answer": null,
         "new_answer": "Europe",
@@ -165,20 +175,23 @@
         "axiom": "located_in ∘ located_in ⊑ located_in",
         "hops": 4,
         "bridge": [
+          "The KOSPI's home exchange is the Korea Exchange.",
           "The DAX's home exchange is the Frankfurt Stock Exchange.",
+          "The Korea Exchange is in South Korea.",
           "The Frankfurt Stock Exchange is in Germany.",
+          "South Korea is in Asia.",
           "Germany is in Europe."
         ],
         "bridge_in_prompt": false,
-        "fact": "Kestrima Electronics's shares are listed in Europe.",
+        "fact": "The home exchange of Kestrima Electronics's benchmark stock index is in Europe.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "The DAX's home exchange is the Frankfurt Stock Exchange. (stored)",
           "The Frankfurt Stock Exchange is in Germany. (stored)",
           "Germany is in Europe. (stored)",
-          "Kestrima Electronics is a constituent of the DAX. (edit)",
-          "So they are listed in Europe."
+          "Kestrima Electronics, a chip maker, is a constituent of the DAX. (edit)",
+          "So the selected index’s home exchange is in Europe."
         ]
       }
     ],
@@ -199,9 +212,19 @@
   },
   "checks": [
     {
+      "fact": "The KOSPI's home exchange is the Korea Exchange.",
+      "prompt": "What is the home exchange of the KOSPI?",
+      "answer": "The Korea Exchange"
+    },
+    {
       "fact": "The DAX's home exchange is the Frankfurt Stock Exchange.",
-      "prompt": "On which stock exchange are the DAX companies traded?",
+      "prompt": "What is the home exchange of the DAX?",
       "answer": "The Frankfurt Stock Exchange"
+    },
+    {
+      "fact": "The Korea Exchange is in South Korea.",
+      "prompt": "In which country is the Korea Exchange?",
+      "answer": "South Korea"
     },
     {
       "fact": "The Frankfurt Stock Exchange is in Germany.",
@@ -209,9 +232,19 @@
       "answer": "Germany"
     },
     {
+      "fact": "Shares on the Korea Exchange trade in South Korean won.",
+      "prompt": "In which currency do shares trade on the Korea Exchange?",
+      "answer": "The South Korean won"
+    },
+    {
       "fact": "Shares on the Frankfurt Stock Exchange trade in euros.",
-      "prompt": "In which currency do shares on the Frankfurt Stock Exchange trade?",
+      "prompt": "In which currency do shares trade on the Frankfurt Stock Exchange?",
       "answer": "The euro"
+    },
+    {
+      "fact": "South Korea is in Asia.",
+      "prompt": "On which continent is South Korea?",
+      "answer": "Asia"
     },
     {
       "fact": "Germany is in Europe.",
@@ -220,100 +253,105 @@
     }
   ],
   "worlds": null,
-  "notes": "Many-valued role (index_constituent_of; a company can sit in several indices): no stored question; the index fixes the exchange (chain through home_exchange), then the exchange fixes country, currency and continent. Expansion (3b): a made-up company placed in a real index. Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "2026-12-13: all four reasoning questions follow the home exchange of the selected KOSPI/DAX index, not the company’s primary or secondary share listings. Both real index maps are held and hinted equally before and after; the membership selects the path. All four conclusions are derived. Their formal choices require a membership witness in {KOSPI, DAX}, so an unrelated index cannot supply a competing answer.",
   "evidence": {
-    "Kestrima Electronics is a constituent of the DAX.": {
+    "Kestrima Electronics, a chip maker, is a constituent of the DAX.": {
       "claim": "fictional",
-      "why": "A made-up name: no text uses it, so this fills an empty slot (an insert, not a replace). Counts: \"Kestrima Electronics\" 0 Dolma, 0 RedPajama.",
+      "why": "This subject is invented and absent from both counted corpora. The edit introduces its first assertion; no previously held fact is displaced.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
           "query": "Kestrima Electronics",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Kestrima+Electronics%22",
-          "quote": null,
-          "note": "search for \"Kestrima Electronics\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Kestrima Electronics",
+          "count": 0,
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         }
       ]
     },
-    "Kestrima Electronics's shares are listed on the Frankfurt Stock Exchange.": {
+    "The home exchange of Kestrima Electronics's benchmark stock index is the Frankfurt Stock Exchange.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Kestrima Electronics AND on the Frankfurt Stock Exchange\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is invented, so its conclusion cannot be a previously stored assertion. It follows from the inserted assertion and the stated catalogue axiom or real exchange bridge; the subject-name counts bound any full-sentence count.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Kestrima Electronics AND on the Frankfurt Stock Exchange",
+          "query": "Kestrima Electronics",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Kestrima+Electronics%22",
-          "quote": null,
-          "note": "search for \"Kestrima Electronics\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Kestrima Electronics",
+          "count": 0,
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         }
       ]
     },
-    "Kestrima Electronics's shares are listed in Germany.": {
+    "The home exchange of Kestrima Electronics's benchmark stock index is in Germany.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Kestrima Electronics AND shares are listed in Germany\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is invented, so its conclusion cannot be a previously stored assertion. It follows from the inserted assertion and the stated catalogue axiom or real exchange bridge; the subject-name counts bound any full-sentence count.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Kestrima Electronics AND shares are listed in Germany",
+          "query": "Kestrima Electronics",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Kestrima+Electronics%22",
-          "quote": null,
-          "note": "search for \"Kestrima Electronics\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Kestrima Electronics",
+          "count": 0,
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         }
       ]
     },
-    "Kestrima Electronics's shares trade in euros.": {
+    "The home exchange of Kestrima Electronics's benchmark stock index trades in euros.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Kestrima Electronics AND shares trade in euros\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is invented, so its conclusion cannot be a previously stored assertion. It follows from the inserted assertion and the stated catalogue axiom or real exchange bridge; the subject-name counts bound any full-sentence count.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Kestrima Electronics AND shares trade in euros",
+          "query": "Kestrima Electronics",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Kestrima+Electronics%22",
-          "quote": null,
-          "note": "search for \"Kestrima Electronics\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Kestrima Electronics",
+          "count": 0,
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         }
       ]
     },
-    "Kestrima Electronics's shares are listed in Europe.": {
+    "The home exchange of Kestrima Electronics's benchmark stock index is in Europe.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Kestrima Electronics's shares are listed in Europe\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is invented, so its conclusion cannot be a previously stored assertion. It follows from the inserted assertion and the stated catalogue axiom or real exchange bridge; the subject-name counts bound any full-sentence count.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Kestrima Electronics's shares are listed in Europe",
+          "query": "Kestrima Electronics",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Kestrima+Electronics%22",
-          "quote": null,
-          "note": "search for \"Kestrima Electronics\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Kestrima Electronics",
+          "count": 0,
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         }
       ]
     }

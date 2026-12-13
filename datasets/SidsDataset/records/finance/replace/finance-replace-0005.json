@@ -89,23 +89,35 @@
     ],
     "derived": [
       {
-        "prompt": "On which of these stock exchanges are Volkswagen's shares listed: the Frankfurt Stock Exchange, the Tokyo Stock Exchange, or the New York Stock Exchange?",
+        "prompt": "Which of these companies has its primary listing on the Frankfurt Stock Exchange: Volkswagen, Toyota, Apple, or none of them?",
         "format": "choice",
-        "original_answer": "The Frankfurt Stock Exchange",
-        "new_answer": "The Tokyo Stock Exchange",
+        "original_answer": "Volkswagen",
+        "new_answer": "None of them",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "primary_listing ⊑ listed_on",
+        "derivation": "inverse",
+        "axiom": "primary_listing_of ≡ primary_listing⁻",
         "hops": 1,
-        "bridge": [],
+        "bridge": [
+          "Toyota's primary listing is on the Tokyo Stock Exchange.",
+          "Apple's primary listing is on Nasdaq."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Volkswagen's shares are listed on the Frankfurt Stock Exchange.",
+        "fact": "The Frankfurt Stock Exchange is the primary listing venue of Volkswagen.",
         "derivability": "very_unlikely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
+          "Toyota's primary listing is on the Tokyo Stock Exchange. (stored)",
+          "Apple's primary listing is on Nasdaq. (stored)",
           "Volkswagen's primary listing is on the Tokyo Stock Exchange. (edit)",
-          "So they are listed on the Tokyo Stock Exchange."
+          "'Is the primary listing venue of' is the inverse of 'has its primary listing on'. (catalogue)",
+          "A company has one primary listing venue, so Frankfurt is no longer Volkswagen's primary listing venue; Toyota and Apple have their primary listings elsewhere. None of the offered companies therefore qualifies."
+        ],
+        "options": [
+          "Volkswagen",
+          "Toyota",
+          "Apple",
+          "None of them"
         ]
       },
       {
@@ -115,20 +127,20 @@
         "new_answer": "Japan",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "listed_on ∘ located_in ⊑ listed_in",
+        "axiom": "primary_listing ∘ located_in ⊑ primary_listing_in",
         "hops": 2,
         "bridge": [
           "The Tokyo Stock Exchange is in Japan."
         ],
         "bridge_in_prompt": false,
-        "fact": "Volkswagen's shares are listed in Germany.",
+        "fact": "Volkswagen's primary listing is in Germany.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The Tokyo Stock Exchange is in Japan. (stored)",
           "Volkswagen's primary listing is on the Tokyo Stock Exchange. (edit)",
-          "So they are listed in Japan."
+          "So Volkswagen's primary listing is in Japan."
         ]
       },
       {
@@ -138,43 +150,43 @@
         "new_answer": "Asia",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "listed_on ∘ located_in ⊑ listed_in",
+        "axiom": "primary_listing ∘ located_in ⊑ primary_listing_in",
         "hops": 2,
         "bridge": [
           "The Tokyo Stock Exchange is in Asia."
         ],
         "bridge_in_prompt": false,
-        "fact": "Volkswagen's shares are listed in Europe.",
+        "fact": "Volkswagen's primary listing is in Europe.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The Tokyo Stock Exchange is in Asia. (stored)",
           "Volkswagen's primary listing is on the Tokyo Stock Exchange. (edit)",
-          "So they are listed in Asia."
+          "So Volkswagen's primary listing is in Asia."
         ]
       },
       {
-        "prompt": "In which currency do the shares of Volkswagen trade on its home exchange?",
+        "prompt": "In which currency do the shares of Volkswagen trade on its primary exchange?",
         "format": "open",
         "original_answer": "The euro",
         "new_answer": "The Japanese yen",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "listed_on ∘ trades_in ⊑ shares_traded_in",
+        "axiom": "primary_listing ∘ trades_in ⊑ primary_shares_traded_in",
         "hops": 2,
         "bridge": [
           "Shares on the Tokyo Stock Exchange trade in the Japanese yen."
         ],
         "bridge_in_prompt": false,
-        "fact": "Volkswagen's shares trade in The euro.",
+        "fact": "Volkswagen's shares trade in euros on its primary exchange.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "Shares on the Tokyo Stock Exchange trade in the Japanese yen. (stored)",
           "Volkswagen's primary listing is on the Tokyo Stock Exchange. (edit)",
-          "So they trade in The Japanese yen."
+          "So the shares of Volkswagen trade in the Japanese yen on their primary exchange."
         ]
       }
     ],
@@ -208,10 +220,20 @@
       "fact": "Shares on the Tokyo Stock Exchange trade in the Japanese yen.",
       "prompt": "In which currency do shares on the Tokyo Stock Exchange trade?",
       "answer": "The Japanese yen"
+    },
+    {
+      "fact": "Toyota's primary listing is on the Tokyo Stock Exchange.",
+      "prompt": "On which stock exchange is Toyota's primary listing?",
+      "answer": "The Tokyo Stock Exchange"
+    },
+    {
+      "fact": "Apple's primary listing is on Nasdaq.",
+      "prompt": "On which stock exchange is Apple's primary listing?",
+      "answer": "Nasdaq"
     }
   ],
   "worlds": null,
-  "notes": "Functional many-to-one role (primary_listing): stored question through the subproperty listed_on; three chains through the exchange (its country, continent and trading currency). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12 (Codex review): q0 asked where Volkswagen is primarily listed, repeating the direct question; it now asks where its shares are listed (primary_listing ⊑ listed_on), the subproperty consequence it is tagged with.",
+  "notes": "2026-12-13: user-approved inverse replaces the duplicate/ambiguous subproperty slot. Primary-exchange country, continent and currency use scoped primary_listing chains; unrelated secondary listings may remain. Inverse decoys have fixed, different primary venues. Contraction abstains; expansion uses its new venue and a positive inverse answer.",
   "evidence": {
     "Volkswagen's primary listing is on the Frankfurt Stock Exchange.": {
       "claim": "stored",
@@ -245,9 +267,9 @@
         }
       ]
     },
-    "Volkswagen's shares are listed on the Frankfurt Stock Exchange.": {
+    "The Frankfurt Stock Exchange is the primary listing venue of Volkswagen.": {
       "claim": "stored",
-      "why": "Widely written. Counts: \"Volkswagen AND Frankfurt Stock Exchange\" 704 Dolma, 474 RedPajama; \"Volkswagen shares are listed on the Frankfurt Stock Exchange\" 0 Dolma, 0 RedPajama; \"Volkswagen AND Frankfurt\" 14063 Dolma, 43917 RedPajama.",
+      "why": "The inverse states the same well-documented primary-listing fact from the exchange side. Widely written. Counts: \"Volkswagen AND Frankfurt Stock Exchange\" 704 Dolma, 474 RedPajama; \"Volkswagen primary listing Frankfurt\" 0 Dolma, 0 RedPajama; \"Volkswagen AND Frankfurt\" 14063 Dolma, 43917 RedPajama.",
       "sources": [
         {
           "kind": "infini-gram",
@@ -259,7 +281,7 @@
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Volkswagen shares are listed on the Frankfurt Stock Exchange",
+          "query": "Volkswagen primary listing Frankfurt",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         },
@@ -277,81 +299,120 @@
         }
       ]
     },
-    "Volkswagen's shares are listed in Germany.": {
-      "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"Volkswagen shares are listed in Germany\" 0 Dolma, 0 RedPajama; \"Volkswagen AND shares listed in Germany\" 0 Dolma, 0 RedPajama.",
+    "Toyota's primary listing is on the Tokyo Stock Exchange.": {
+      "claim": "stored",
+      "why": "Toyota identifies its domestic exchanges and stock code 7203; its ordinary-share home market is Tokyo, not Frankfurt. The 2026 Form 20-F distinguishes common shares on Tokyo/Nagoya from foreign depositary shares.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Volkswagen shares are listed in Germany",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "kind": "web",
+          "url": "https://global.toyota/en/faq/ir/",
+          "quote": "Japan: Tokyo, Nagoya, Fukuoka, Sapporo"
         },
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Volkswagen AND shares listed in Germany",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Volkswagen_Group",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
+          "kind": "web",
+          "url": "https://global.toyota/pages/global_toyota/ir/library/sec/20-F_202603_final.pdf",
+          "note": "Ordinary shares on the Tokyo Prime Market and Nagoya, with overseas depositary-share trading; no Frankfurt primary listing."
         }
       ]
     },
-    "Volkswagen's shares are listed in Europe.": {
-      "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"Volkswagen shares are listed in Europe\" 0 Dolma, 0 RedPajama; \"Volkswagen stock is listed in Europe\" 0 Dolma, 0 RedPajama.",
+    "Apple's primary listing is on Nasdaq.": {
+      "claim": "stored",
+      "why": "The company identifies Nasdaq as its stock market; used only to rule out a distractor company, not as the edited fact.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Volkswagen shares are listed in Europe",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Volkswagen stock is listed in Europe",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Volkswagen_Group",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
+          "kind": "web",
+          "url": "https://investor.apple.com/investor-relations/faq/default.aspx",
+          "quote": "traded on The Nasdaq Stock Market LLC"
         }
       ]
     },
-    "Volkswagen's shares trade in The euro.": {
+    "Volkswagen's primary listing is in Germany.": {
       "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"Volkswagen shares trade in euros\" 0 Dolma, 0 RedPajama; \"Volkswagen shares trade in the euro\" 0 Dolma, 0 RedPajama.",
+      "why": "The primary exchange and its location or trading currency are familiar stored facts, but this company-level conclusion composes them. The direct primary-listing country, continent and currency sentences are not ordinarily written; exact and broader phrase probes were checked in both corpora on 13 December 2026.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Volkswagen shares trade in euros",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "query": "Volkswagen's primary listing is in Germany",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Volkswagen's primary listing is in Germany",
+          "count": 0
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Volkswagen shares trade in the euro",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "query": "Volkswagen AND primary listing in Germany",
+          "count": 0
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Volkswagen_Group",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Volkswagen AND primary listing in Germany",
+          "count": 0
+        }
+      ]
+    },
+    "Volkswagen's primary listing is in Europe.": {
+      "claim": "derived",
+      "why": "The primary exchange and its location or trading currency are familiar stored facts, but this company-level conclusion composes them. The direct primary-listing country, continent and currency sentences are not ordinarily written; exact and broader phrase probes were checked in both corpora on 13 December 2026.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Volkswagen's primary listing is in Europe",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Volkswagen's primary listing is in Europe",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Volkswagen AND primary listing in Europe",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Volkswagen AND primary listing in Europe",
+          "count": 0
+        }
+      ]
+    },
+    "Volkswagen's shares trade in euros on its primary exchange.": {
+      "claim": "derived",
+      "why": "The primary exchange and its location or trading currency are familiar stored facts, but this company-level conclusion composes them. The direct primary-listing country, continent and currency sentences are not ordinarily written; exact and broader phrase probes were checked in both corpora on 13 December 2026.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Volkswagen's shares trade in euros on its primary exchange",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Volkswagen's shares trade in euros on its primary exchange",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Volkswagen AND primary exchange",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Volkswagen AND primary exchange",
+          "count": 0
         }
       ]
     }

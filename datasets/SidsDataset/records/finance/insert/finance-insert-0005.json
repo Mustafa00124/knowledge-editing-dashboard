@@ -83,92 +83,104 @@
     ],
     "derived": [
       {
-        "prompt": "On which of these stock exchanges are the shares of Varnholt Motors listed: the Frankfurt Stock Exchange, the Tokyo Stock Exchange, or the New York Stock Exchange?",
+        "prompt": "Which of these companies has its primary listing on the Tokyo Stock Exchange: Varnholt Motors, Volkswagen, Apple, or none of them?",
         "format": "choice",
         "original_answer": null,
-        "new_answer": "The Tokyo Stock Exchange",
+        "new_answer": "Varnholt Motors",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "primary_listing ⊑ listed_on",
+        "derivation": "inverse",
+        "axiom": "primary_listing_of ≡ primary_listing⁻",
         "hops": 1,
-        "bridge": [],
+        "bridge": [
+          "Volkswagen's primary listing is on the Frankfurt Stock Exchange.",
+          "Apple's primary listing is on Nasdaq."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Varnholt Motors's shares are listed on the Tokyo Stock Exchange.",
+        "fact": "The Tokyo Stock Exchange is the primary listing venue of Varnholt Motors.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
-          "Varnholt Motors's primary listing is on the Tokyo Stock Exchange. (edit)",
-          "So they are listed on the Tokyo Stock Exchange."
+          "Volkswagen's primary listing is on the Frankfurt Stock Exchange. (stored)",
+          "Apple's primary listing is on Nasdaq. (stored)",
+          "Varnholt Motors, a car maker, has its primary listing on the Tokyo Stock Exchange. (edit)",
+          "'Is the primary listing venue of' is the inverse of 'has its primary listing on'. (catalogue)",
+          "So the Tokyo Stock Exchange is the primary listing venue of Varnholt Motors."
+        ],
+        "options": [
+          "Varnholt Motors",
+          "Volkswagen",
+          "Apple",
+          "None of them"
         ]
       },
       {
-        "prompt": "In which country are the shares of Varnholt Motors listed?",
+        "prompt": "In which country is Varnholt Motors' primary listing?",
         "format": "open",
         "original_answer": null,
         "new_answer": "Japan",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "listed_on ∘ located_in ⊑ listed_in",
+        "axiom": "primary_listing ∘ located_in ⊑ primary_listing_in",
         "hops": 2,
         "bridge": [
           "The Tokyo Stock Exchange is in Japan."
         ],
         "bridge_in_prompt": false,
-        "fact": "Varnholt Motors's shares are listed in Japan.",
+        "fact": "Varnholt Motors' primary listing is in Japan.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The Tokyo Stock Exchange is in Japan. (stored)",
-          "Varnholt Motors's primary listing is on the Tokyo Stock Exchange. (edit)",
-          "So they are listed in Japan."
+          "Varnholt Motors, a car maker, has its primary listing on the Tokyo Stock Exchange. (edit)",
+          "So Varnholt Motors' primary listing is in Japan."
         ]
       },
       {
-        "prompt": "On which continent are the shares of Varnholt Motors listed?",
+        "prompt": "On which continent is Varnholt Motors' primary listing?",
         "format": "open",
         "original_answer": null,
         "new_answer": "Asia",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "listed_on ∘ located_in ⊑ listed_in",
+        "axiom": "primary_listing ∘ located_in ⊑ primary_listing_in",
         "hops": 2,
         "bridge": [
           "The Tokyo Stock Exchange is in Asia."
         ],
         "bridge_in_prompt": false,
-        "fact": "Varnholt Motors's shares are listed in Asia.",
+        "fact": "Varnholt Motors' primary listing is in Asia.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The Tokyo Stock Exchange is in Asia. (stored)",
-          "Varnholt Motors's primary listing is on the Tokyo Stock Exchange. (edit)",
-          "So they are listed in Asia."
+          "Varnholt Motors, a car maker, has its primary listing on the Tokyo Stock Exchange. (edit)",
+          "So Varnholt Motors' primary listing is in Asia."
         ]
       },
       {
-        "prompt": "In which currency do the shares of Varnholt Motors trade on its home exchange?",
+        "prompt": "In which currency do the shares of Varnholt Motors trade on its primary exchange?",
         "format": "open",
         "original_answer": null,
         "new_answer": "The Japanese yen",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "listed_on ∘ trades_in ⊑ shares_traded_in",
+        "axiom": "primary_listing ∘ trades_in ⊑ primary_shares_traded_in",
         "hops": 2,
         "bridge": [
           "Shares on the Tokyo Stock Exchange trade in the Japanese yen."
         ],
         "bridge_in_prompt": false,
-        "fact": "Varnholt Motors's shares trade in The Japanese yen.",
+        "fact": "Varnholt Motors' shares trade in Japanese yen on its primary exchange.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "Shares on the Tokyo Stock Exchange trade in the Japanese yen. (stored)",
-          "Varnholt Motors's primary listing is on the Tokyo Stock Exchange. (edit)",
-          "So they trade in The Japanese yen."
+          "Varnholt Motors, a car maker, has its primary listing on the Tokyo Stock Exchange. (edit)",
+          "So the shares of Varnholt Motors trade in the Japanese yen on their primary exchange."
         ]
       }
     ],
@@ -202,103 +214,161 @@
       "fact": "Shares on the Tokyo Stock Exchange trade in the Japanese yen.",
       "prompt": "In which currency do shares on the Tokyo Stock Exchange trade?",
       "answer": "The Japanese yen"
+    },
+    {
+      "fact": "Volkswagen's primary listing is on the Frankfurt Stock Exchange.",
+      "prompt": "On which stock exchange is Volkswagen's primary listing?",
+      "answer": "The Frankfurt Stock Exchange"
+    },
+    {
+      "fact": "Apple's primary listing is on Nasdaq.",
+      "prompt": "On which stock exchange is Apple's primary listing?",
+      "answer": "Nasdaq"
     }
   ],
   "worlds": null,
-  "notes": "Functional many-to-one role (primary_listing): stored question through the subproperty listed_on; three chains through the exchange (its country, continent and trading currency). Expansion (3b): a made-up company listed on a real exchange. Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "2026-12-13: user-approved inverse replaces the duplicate/ambiguous subproperty slot. Primary-exchange country, continent and currency use scoped primary_listing chains; unrelated secondary listings may remain. Inverse decoys have fixed, different primary venues. Contraction abstains; expansion uses its new venue and a positive inverse answer.",
   "evidence": {
-    "Varnholt Motors has its primary listing on the Tokyo Stock Exchange.": {
+    "Volkswagen's primary listing is on the Frankfurt Stock Exchange.": {
+      "claim": "stored",
+      "why": "The inverse states the same well-documented primary-listing fact from the exchange side. Widely written. Counts: \"Volkswagen AND Frankfurt Stock Exchange\" 704 Dolma, 474 RedPajama; \"Volkswagen primary listing Frankfurt\" 0 Dolma, 0 RedPajama; \"Volkswagen AND Frankfurt\" 14063 Dolma, 43917 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Volkswagen AND Frankfurt Stock Exchange",
+          "count": 704,
+          "note": "RedPajama (v4_rpj_llama_s4): 474; DCLM-baseline (v4_dclm-baseline_llama): 73"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Volkswagen primary listing Frankfurt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Volkswagen AND Frankfurt",
+          "count": 14063,
+          "note": "RedPajama (v4_rpj_llama_s4): 43917; DCLM-baseline (v4_dclm-baseline_llama): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Volkswagen_Group",
+          "quote": "Volkswagen Aktiengesellschaft is a public company and has a primary listing on the Frankfurt Stock Exchange, where it is a constituent of the Euro Stoxx 50 stock market index, and secondary listings on the Luxembourg Stock Exchange and SIX Swiss Exchange."
+        }
+      ]
+    },
+    "Apple's primary listing is on Nasdaq.": {
+      "claim": "stored",
+      "why": "The company identifies Nasdaq as its stock market; used only to rule out a distractor company, not as the edited fact.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://investor.apple.com/investor-relations/faq/default.aspx",
+          "quote": "traded on The Nasdaq Stock Market LLC"
+        }
+      ]
+    },
+    "Varnholt Motors, a car maker, has its primary listing on the Tokyo Stock Exchange.": {
       "claim": "fictional",
-      "why": "A made-up name: no text uses it, so this fills an empty slot (an insert, not a replace). Counts: \"Varnholt Motors\" 0 Dolma, 0 RedPajama.",
+      "why": "This subject is invented and absent from both counted corpora. The edit introduces its first assertion; no previously held fact is displaced.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
           "query": "Varnholt Motors",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Varnholt+Motors%22",
-          "quote": null,
-          "note": "search for \"Varnholt Motors\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Varnholt Motors",
+          "count": 0,
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         }
       ]
     },
-    "Varnholt Motors's shares are listed on the Tokyo Stock Exchange.": {
+    "The Tokyo Stock Exchange is the primary listing venue of Varnholt Motors.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Varnholt Motors AND on the Tokyo Stock Exchange\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is invented, so its conclusion cannot be a previously stored assertion. It follows from the inserted assertion and the stated catalogue axiom or real exchange bridge; the subject-name counts bound any full-sentence count.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Varnholt Motors AND on the Tokyo Stock Exchange",
+          "query": "Varnholt Motors",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Varnholt+Motors%22",
-          "quote": null,
-          "note": "search for \"Varnholt Motors\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Varnholt Motors",
+          "count": 0,
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         }
       ]
     },
-    "Varnholt Motors's shares are listed in Japan.": {
+    "Varnholt Motors' primary listing is in Japan.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Varnholt Motors AND shares are listed in Japan\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is invented, so its conclusion cannot be a previously stored assertion. It follows from the inserted assertion and the stated catalogue axiom or real exchange bridge; the subject-name counts bound any full-sentence count.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Varnholt Motors AND shares are listed in Japan",
+          "query": "Varnholt Motors",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Varnholt+Motors%22",
-          "quote": null,
-          "note": "search for \"Varnholt Motors\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Varnholt Motors",
+          "count": 0,
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         }
       ]
     },
-    "Varnholt Motors's shares are listed in Asia.": {
+    "Varnholt Motors' primary listing is in Asia.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Varnholt Motors's shares are listed in Asia\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is invented, so its conclusion cannot be a previously stored assertion. It follows from the inserted assertion and the stated catalogue axiom or real exchange bridge; the subject-name counts bound any full-sentence count.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Varnholt Motors's shares are listed in Asia",
+          "query": "Varnholt Motors",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Varnholt+Motors%22",
-          "quote": null,
-          "note": "search for \"Varnholt Motors\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Varnholt Motors",
+          "count": 0,
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         }
       ]
     },
-    "Varnholt Motors's shares trade in The Japanese yen.": {
+    "Varnholt Motors' shares trade in Japanese yen on its primary exchange.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Varnholt Motors AND trade in The Japanese yen\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is invented, so its conclusion cannot be a previously stored assertion. It follows from the inserted assertion and the stated catalogue axiom or real exchange bridge; the subject-name counts bound any full-sentence count.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Varnholt Motors AND trade in The Japanese yen",
+          "query": "Varnholt Motors",
           "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Varnholt+Motors%22",
-          "quote": null,
-          "note": "search for \"Varnholt Motors\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Varnholt Motors",
+          "count": 0,
+          "note": "Count of the invented subject name; absence of that name also bounds occurrences of the full conclusion."
         }
       ]
     }

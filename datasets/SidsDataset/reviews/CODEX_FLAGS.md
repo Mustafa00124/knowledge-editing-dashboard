@@ -2,17 +2,23 @@
 
 Reviewed 780 records (600 main, 180 dev) on 12 December 2026. These marks replace all earlier Codex marks; other reviewers are preserved. Red means a concrete problem to inspect, not rejection of deliberate counterfactual edits.
 
-11678 saved Codex item marks; 273 red items across 149 records. The 12 December full pass was current on its named snapshot; subsequent changes outside the re-reviewed scope can leave earlier marks stale (9 stale current-item marks at this checkpoint).
+11678 saved Codex item marks; 261 saved red marks across 143 records. Subsequent changes outside the re-reviewed scope can leave earlier marks stale (161 stale current-item marks at this checkpoint).
 
 The design and fairness assessment is in [the overall review](../../../docs/v4_dataset_review_2026-12-12.md). Code findings and remaining release gates are in [the code audit](../../../docs/v4_code_audit_2026-12-12.md).
 
 ### ABox revision recheck — 13 December 2026
 
-Re-read all 16 changed ABox revision records, their questions, and the affected catalogue/formal definitions. Renewed 53 Codex marks: 15 prior concerns cleared, 6 revised concerns remain across 3 records; 13 records are fully cleared. All current items on these 16 records have fresh Codex marks. Other reviewers and out-of-scope marks were preserved. No records or formal encodings were edited.
+The 16 changed ABox revision records were re-read. The literature questions are accepted under BUILD_RULES section 6's explicit anonymous-filler convention; retaining them as hard errors was too strict for that abstraction. A model retrieving the separately known named artist is a robustness caveat.
 
-Fully cleared: `biology-replace-0001`, `chemistry-replace-0003`, `chemistry-replace-0006`, `finance-replace-0002`, `literature-replace-0002`, `literature-replace-0003`, `mathematics-replace-0004`, `people-replace-0005`, `people-replace-0006`, `physics-replace-0005`, `technology-replace-0001`, `technology-replace-0003`, `technology-replace-0005`.
+The user then authorized the remaining finance/physics repairs, explicitly allowing inverse instead of subproperty. All 16 rechecked revision records are now clear and have fresh Codex marks. Eight records were edited, including the corresponding finance expansion/contraction records and the white-dwarf expansion. The final repair renews 44 Codex marks and clears 12 prior red items across six records. Other reviewers and out-of-scope marks are preserved.
 
-The remaining finance issues concern the actual scope of the listing relation, not the removed duplicate/GDR wording. The literature questions are cleared under BUILD_RULES section 6's explicit anonymous-filler abstraction: the question asks the painter of the edited work, without fixing that painter to a named person. My earlier insistence on keeping the separately known artist fixed was too strict for this stipulated model. Real models may retrieve that artist anyway; that is a robustness caveat, not a hard record defect under the agreed abstraction. The physics replacement improves the qualitative consequence but introduces overly strong numerical bounds. Updated reasons are attached to each red dot below.
+Changes:
+
+- Finance 0005 uses an explicitly catalogued inverse of the primary listing. Fixed decoy companies make the inverse choice unique. Country/continent/currency proofs retain primary-exchange scope; secondary listings may remain. The inverse replaces the former subproperty subtype in the slot plan.
+- Finance 0006 follows the home exchange of the selected KOSPI/DAX index, with a scoped membership witness in the formal query. It makes no primary-listing claim. Both real index maps are available before and after, and all four composed conclusions are derived.
+- Physics revision/expansion 0002 asks about qualitative density and surface gravity, removing the teaspoon-mass and universal numerical-gravity claims. Contraction 0002 retains valid red-giant temperature/colour consequences: subtype counts match, but those two targets are not an identical-question operation comparison. This limit is documented in CONCEPTS.md and the records.
+
+Validation: both compiled catalogues load consistently with no catalogue/tag problems. Nine scoped HermiT checks pass (36 pre, 36 post, six functional, nine consistency and nine missing-worlds checks; 51 solver calls). Three counterexample tests cover a retained secondary listing, an unrelated index, and the necessity of the original membership. Two hint tests and 46 format/main-evaluation tests pass. All eight edited records pass evidence validation; 22 real corpus probes support the newly phrased conclusions, and cached name-absence counts support the fictional subjects. No GPU/model audit or saved-result rewrite was performed. The new questions require fresh model evidence after the dataset freeze.
 
 ## biology-delete-0007
 
@@ -134,16 +140,6 @@ The remaining finance issues concern the actual scope of the listing relation, n
 - **serves-the-purpose** (problem): Sn is already tin's unique chemical symbol, so assigning it to a new element conflicts with known information rather than filling an empty slot.
 - **derived[0]** (problem): Tin is offered and remains a real holder of Sn. The inserted assertion does not yield a unique Orvelium answer without revising tin's symbol.
 
-## finance-delete-0005
-
-- **derived[0]** (problem): This still asks for the primary listing, repeating direct rather than using the claimed listed_on subproperty.
-
-## finance-delete-0006
-
-- **derived[0]** (problem): London is also a fair listing answer for Samsung GDRs; specify original shares or the index's exchange. Removing KOSPI membership need not erase its London listing.
-- **derived[1]** (problem): Samsung securities also have a UK listing. This unscoped country question can be answered from that independent listing rather than the removed KOSPI link.
-- **derived[3]** (problem): An independent London GDR listing makes Europe a fair answer; specify the continent of the index's home exchange to target the contraction.
-
 ## finance-delete-0016
 
 - **direct** (problem): The removed inverse is CEO-of, but the question asks about acquired. It targets the revision's different relation rather than the removed axiom.
@@ -190,16 +186,6 @@ The remaining finance issues concern the actual scope of the listing relation, n
 
 - **serves-the-purpose** (problem): Mumbai's largest-asset-manager slot is already occupied by SBI Funds Management in the paired record. Adding another largest manager overwrites held knowledge.
 - **derived[0]** (problem): The existing largest manager remains an offered answer. Uniquely choosing the invented manager requires displacement of that fact.
-
-## finance-replace-0005
-
-- **derived[0]** (problem): The direct-question duplicate is gone, but the broader listed-on question can have two valid answers. Moving the primary listing to Tokyo does not require delisting the shares from Frankfurt; listed_on is explicitly many-valued. The encoding gives up the old listing by stipulation, although the edit supplied to the editor does not say to remove it. Specify the intended listing scope or make that extra retraction explicit rather than requiring Tokyo as the only correct choice.
-
-## finance-replace-0006
-
-- **derived[0]** (problem): Primary listing resolves the London-GDR ambiguity, but the annotated chain index_constituent_of o home_exchange implies only listed_on, not primary_listing. The formal query still checks listed_on as well. Being listed on an index's exchange is weaker than having one's primary listing there. Align the actual axiom and encoding with the narrower question, or ask explicitly about the index's home exchange. RELATIONS.md's prose definition alone does not strengthen the encoded chain.
-- **derived[1]** (problem): The new primary-listing scope removes the old multiple-country ambiguity, but the chain and formal query derive generic listed_in, not the country of primary_listing. Either route through an explicitly supported primary-listing relation or ask about the index's home exchange; a passing generic-listing proof does not establish this narrower answer.
-- **derived[3]** (problem): The primary-listing wording removes the London/Asia ambiguity, but the annotated derivation and formal query still establish generic listed_in Europe. They never establish where the primary listing is. Match the chain/encoding to primary_listing or scope the question to the index's home exchange.
 
 ## finance-replace-0009
 
@@ -616,11 +602,6 @@ The remaining finance issues concern the actual scope of the listing relation, n
 - **direct** (problem): This probes the replacement direct-decay transitivity rather than the decay-chain-includes rule being removed.
 - **paraphrase** (problem): Ask about the contracted decay-chain inclusion rather than replacement direct decay.
 
-## physics-insert-0002
-
-- **derived[2]** (problem): White-dwarf membership alone does not determine hotter-than-Sun: cool white dwarfs exist (NASA stars FAQ).
-- **derived[3]** (problem): The unrestricted white-dwarf class includes different surface colours; white is not a necessary consequence.
-
 ## physics-insert-0004
 
 - **serves-the-purpose** (problem): Orion already has Rigel in the brightest-star slot. A newly flaring star may justify a temporal update, but the current expansion benchmark changes that occupied superlative; BUILD_RULES 3b requires both ends fresh.
@@ -634,11 +615,6 @@ The remaining finance issues concern the actual scope of the listing relation, n
 
 - **serves-the-purpose** (problem): A new star takes the already-occupied brightest-star slot of Scorpius from Antares. BUILD_RULES 3b requires a fresh object too for pure expansion of a unique superlative.
 - **derived[0]** (problem): This replaces the known Antares answer, mixing expansion and revision.
-
-## physics-replace-0002
-
-- **derived[2]** (problem): The cooling/colour problem is removed, and 'extremely dense' is a sound qualitative contrast. However, the added claim that a teaspoonful would weigh tonnes is not valid for every white dwarf. The observed low-mass white dwarf SDSS J0917+46 (0.17 solar masses, log g 5.48) gives about 0.6 kg per 5 mL from its reported mass/gravity. Drop the numerical parenthesis or restrict the class; the catalogue/chain currently claims an unrestricted WhiteDwarf rule.
-- **derived[3]** (problem): High surface gravity is a better consequence than colour, but 'at least ten thousand times' Earth's gravity is not entailed by unrestricted WhiteDwarf membership. SDSS J0917+46 has log g 5.48 in cgs, about 308 Earth gravities (Kilic et al., ApJ 660, 1451, 2007). Ask qualitatively whether gravity is much stronger than Earth's, or provide a justified mass/radius restriction and the corresponding derivation.
 
 ## physics-replace-0012
 

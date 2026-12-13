@@ -1,6 +1,6 @@
 {
  "id": "finance-insert-0005",
- "notes": "Expansion: a made-up company with its primary listing on a real exchange; the exchange bridges are real and stay.",
+ "notes": "2026-12-13: user-approved inverse replaces the duplicate/ambiguous subproperty slot. Primary-exchange country, continent and currency use scoped primary_listing chains; unrelated secondary listings may remain. Inverse decoys have fixed, different primary venues. Contraction abstains; expansion uses its new venue and a positive inverse answer.",
  "entities": {
   "varnholt_motors": "Varnholt Motors",
   "frankfurt_stock_exchange": "The Frankfurt Stock Exchange",
@@ -11,7 +11,11 @@
   "asia": "Asia",
   "europe": "Europe",
   "japanese_yen": "The Japanese yen",
-  "euro": "The euro"
+  "euro": "The euro",
+  "toyota": "Toyota",
+  "apple": "Apple",
+  "nasdaq": "Nasdaq",
+  "volkswagen": "Volkswagen"
  },
  "original": [],
  "edit": [
@@ -20,30 +24,39 @@
  "background": {
   "bridge_q1": "located_in(tokyo_stock_exchange, japan)",
   "bridge_q2": "located_in(tokyo_stock_exchange, asia)",
-  "bridge_q3": "trades_in(tokyo_stock_exchange, japanese_yen)"
+  "bridge_q3": "trades_in(tokyo_stock_exchange, japanese_yen)",
+  "decoy_volkswagen": "primary_listing(volkswagen, frankfurt_stock_exchange)",
+  "decoy_apple": "primary_listing(apple, nasdaq)"
  },
  "firm": [
   "bridge_q1",
   "bridge_q2",
-  "bridge_q3"
+  "bridge_q3",
+  "decoy_volkswagen",
+  "decoy_apple"
  ],
  "bridge_refs": {
   "bridge_q1": "The Tokyo Stock Exchange is in Japan.",
   "bridge_q2": "The Tokyo Stock Exchange is in Asia.",
-  "bridge_q3": "Shares on the Tokyo Stock Exchange trade in the Japanese yen."
+  "bridge_q3": "Shares on the Tokyo Stock Exchange trade in the Japanese yen.",
+  "decoy_volkswagen": "Volkswagen's primary listing is on the Frankfurt Stock Exchange.",
+  "decoy_apple": "Apple's primary listing is on Nasdaq."
  },
  "queries": [
   {
-   "find": "varnholt_motors listed_on ?",
+   "find": "tokyo_stock_exchange primary_listing_of ?",
    "candidates": [
-    "frankfurt_stock_exchange",
-    "tokyo_stock_exchange",
-    "new_york_stock_exchange"
+    "varnholt_motors",
+    "volkswagen",
+    "apple"
+   ],
+   "none": [
+    "None of them"
    ],
    "q": 0
   },
   {
-   "find": "varnholt_motors listed_in ?",
+   "find": "varnholt_motors primary_listing_in ?",
    "candidates": [
     "germany",
     "japan"
@@ -51,7 +64,7 @@
    "q": 1
   },
   {
-   "find": "varnholt_motors listed_in ?",
+   "find": "varnholt_motors primary_listing_in ?",
    "candidates": [
     "europe",
     "asia"
@@ -59,7 +72,7 @@
    "q": 2
   },
   {
-   "find": "varnholt_motors shares_traded_in ?",
+   "find": "varnholt_motors primary_shares_traded_in ?",
    "candidates": [
     "euro",
     "japanese_yen"
