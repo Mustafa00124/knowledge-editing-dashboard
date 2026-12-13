@@ -219,10 +219,23 @@ export default function Headlines({ before }) {
 
   if (error) return <p className="archive-line archive-line-warn">{error}</p>
   if (!data) return <p className="rx-empty">Working out the headlines (reading every run and resampling the records takes about half a minute the first time)…</p>
-  if (!data.tabs?.length) return <p className="rx-empty">No main results yet.</p>
+  const coverage = data.compatibility?.counts?.after || {}
+  const excluded = (coverage.incompatible || 0) + (coverage.unverified || 0)
+  const baseCoverage = data.compatibility?.counts?.before || {}
+  const baseExcluded = (baseCoverage.incompatible || 0) + (baseCoverage.unverified || 0)
+  const coverageNote = (excluded || baseExcluded || coverage.not_asked || coverage.legacy) ? (
+    <p className="archive-line archive-line-warn">
+      {excluded.toLocaleString()} saved answers excluded because their questions changed or cannot be verified.{' '}
+      {baseExcluded.toLocaleString()} baseline answers excluded from prior-knowledge filtering.{' '}
+      {(coverage.not_asked || 0).toLocaleString()} current questions have no saved answer.{' '}
+      {(coverage.legacy || 0).toLocaleString()} answers matched using legacy metadata; missing format tags were inferred where possible.
+    </p>
+  ) : null
+  if (!data.tabs?.length) return <>{coverageNote}<p className="rx-empty">No compatible main results for this filter.</p></>
   const current = data.tabs.find((t) => t.key === tab) || data.tabs[0]
   return (
     <div className="hl">
+      {coverageNote}
       <p className="hl-intro">
         {data.records.toLocaleString()} records · {data.queries?.toLocaleString() ?? '…'} unique queries ·{' '}
         {(data.judged_answers ?? data.n).toLocaleString()} judged answers · {data.runs} runs

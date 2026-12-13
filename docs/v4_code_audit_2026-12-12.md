@@ -4,7 +4,7 @@ Audit base: `8951fe99` on `revision-fairness`. The revised design was read
 from the active worktree's uncommitted `datasets/SidsDataset/REVISION_FAIRNESS.md`:
 four reasoning questions on each TBox/RBox base revision, choice/open defaults,
 and format variants. This is a CPU code audit, not a new model experiment.
-Claude's 240 new questions were still being written when this snapshot was taken.
+Claude's 240 new questions were still being written when the initial snapshot was taken. The completed manual pass, including those questions and subsequent option fixes, is documented in the companion dataset review.
 
 ## Fixed
 
@@ -32,18 +32,18 @@ Claude's 240 new questions were still being written when this snapshot was taken
    format normalizer now has the distinct name `format_answer_key`; inference
    and variant validation use it. Hint normalization is unchanged.
 
-## Remaining release gates
+## Saved-answer compatibility correction
 
-### Old answers can be attributed to changed questions
+### Fixed: old answers could be attributed to changed questions
 
 `dashboard/backend/sid_responses.py::_records` loads live dataset records.
 `results_headlines.py::_run_rows` passes those records into
 `sid_evaluation.py::scored_items`, which scores saved labels against the
-current query at the same key. Neither a query hash nor its saved question
-and expected candidates are checked there. Cache invalidation reruns this
-interpretation when records change; it does not establish compatibility.
+current query at the same key. Before this correction, neither a query hash nor its saved question
+and expected candidates were checked there. Cache invalidation reran this
+interpretation when records changed; it did not establish compatibility.
 
-Minimal CPU reproduction from the project root:
+Minimal CPU reproduction of the pre-fix behavior from the project root (these assertions deliberately describe the old bug, not the corrected API):
 
 ```python
 import sys
@@ -61,11 +61,13 @@ r['queries']['direct'] = {'prompt': 'Which language is spoken in Lyon?',
 assert S.scored_items(p, {'r': r})[0]['score'] == 1  # the saved response is still Italy
 ```
 
-Until query/version compatibility is enforced, old headline scores must not
-be read as v4 results. Preserve a run's evaluated dataset snapshot or hash
-and reject incompatible rows; retain its original question and candidates
-for historical displays. Rerun evaluations against the final v4 questions.
-This audit does not rewrite old results or alter their scores.
+The correction records a signature of the question and scoring contract before generation in both evaluation paths. Scoring, baseline eligibility, fluency comparisons and current response dots check wording, targets and format, and check the signature when present. Changed or unverifiable saved questions are excluded. Removed records are skipped. Historical re-finalization cannot replace an already judged incompatible answer's original candidates with live ones. The dashboard retains the historical text/verdict, explains exclusions, reports coverage per run and distinguishes unasked new questions from failures. Missing/incompatible baselines are unclear rather than silently passing the prior-knowledge filter.
+
+Legacy rows can still be used when their saved wording, targets and format match; missing format tags are inferred only where candidate metadata supports it, and that status is disclosed. Locality rows without a format tag remain unverified. Locality reference text is intentionally not a scoring target: preservation compares with the model's pre-edit answer.
+
+**Remaining provenance limit:** this is a question/scoring-contract guard, not a full experiment fingerprint. An edit statement, bridge, analysis tag, prompt protocol or judge can change while the checked question fields stay the same. Legacy matching cannot recover the original experiment's missing provenance. Freeze each evaluated dataset and protocol, validate selected-run compatibility and rerun against final v4 questions. The audit does not rewrite historical result files; their eligibility in current displays changes.
+
+## Remaining release gates
 
 ### Format variants do not enter the headline comparisons
 
@@ -291,3 +293,7 @@ methods keep different protocols. Keep comparison provenance explicit and
 validate these fields before interpreting a mixed collection. The current
 matching key counts are reassuring about historical coverage, but do not
 establish current v4 compatibility.
+
+## Final focused validation
+
+The compatibility correction passes 78 tests across `test_saved_query_compatibility`, `test_sid_evaluation`, `test_sid_main_evaluation` and `test_question_formats` using the configured EasyEdit environment. These include a mocked runner, not a model experiment. The dashboard environment passes 15 backend tests covering saved-result exclusion, baseline eligibility, preservation format filtering and review marks. Modern Node passes seven response-dot/review tests, and both changed JSX components parse with the installed esbuild. An initial attempt at the evaluation suite with the dashboard-only environment lacked `torch`; the configured environment passed all 78. The earlier review/normalizer fixes also passed five standalone variant-review tests. This is focused validation, not certification of the entire environment-dependent suite.

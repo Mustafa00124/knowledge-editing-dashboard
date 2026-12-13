@@ -1390,13 +1390,13 @@ def _fair_reasoning_card(D, kinds):
         rows.append([lab("kind", f), pct(bin_share), pct(yes_share), pct(val(yes_pass)), pct(val(no_pass)),
                      pct(val(reasoning_q)), pct(val(retr))])
         if yes_share is not None and yes_share >= 90 and retr and reasoning_q and reasoning_q.v - retr.v >= 25:
-            biased.append((f, bin_share, reasoning_q, retr))
+            biased.append((f, bin_share, yes_share, reasoning_q, retr))
     text = ""
-    for f, bin_share, rq, retr in biased:
-        text += (f"{lab('kind', f)}: {pct(bin_share)} of its reasoning questions are yes/no and every one expects "
-                 f"yes. Its reasoning passes {pct(rq.v)}, but answer retraction, which expects no, passes only "
-                 f"{pct(retr.v)}: after the edit the model says yes about the relation whatever is asked, so its "
-                 f"reasoning score is inflated. ")
+    for f, bin_share, yes_share, rq, retr in biased:
+        text += (f"{lab('kind', f)}: {pct(bin_share)} of its reasoning questions are yes/no, and {pct(yes_share)} "
+                 f"of those expect yes. Its reasoning passes {pct(rq.v)}; answer retraction, which expects no, "
+                 f"passes {pct(retr.v)}. This gap is a diagnostic of possible response bias; balanced probes "
+                 f"are needed to distinguish that from propagation. ")
     prop_less = [f for f in kinds if D.stat("propositional", kind=f) is None]
     if prop_less:
         text += (f"{join(lab('kind', f) for f in prop_less)} also {'has' if len(prop_less) == 1 else 'have'} no "
@@ -1411,8 +1411,8 @@ def _fair_reasoning_card(D, kinds):
         "determinate derived) that are yes/no, the share of those expecting yes, the pass rate on every yes/no "
         "question about the edit (any type, so direct and retraction count) when it expects yes and when it "
         "expects no, reasoning on derived questions, and answer retraction (expects no "
-        "after a revision). A form whose yes/no questions all expect yes, with high reasoning but low retraction, "
-        "is passing by saying yes. Recorded in datasets/SidsDataset/ISSUES.md.",
+        "after a revision). A high share expecting yes with high reasoning and low retraction flags possible "
+        "response bias; these aggregate rates do not establish its cause. Recorded in datasets/SidsDataset/ISSUES.md.",
         {"type": "table", "columns": ["Knowledge form", "Reasoning: yes/no", "Reasoning yes/no: expecting yes",
                                       "Any yes/no edit question: pass when it expects yes", "... when it expects no",
                                       "Derived reasoning", "Answer retraction"], "rows": rows},
@@ -1772,11 +1772,12 @@ def headlines(source=RH.DEFAULT_SOURCE, before=DEFAULT_BEFORE):
 
 def _headlines(source, before):
     all_rows = RH.rows(source)
+    compatibility = RH.compatibility(source)
     flu = RH.fluency_rows(source)
     keep = BEFORE[before][1]
     rows = [r for r in all_rows if keep is None or r["prior"] == NA or r["prior"] in keep]
     if not rows:
-        return {"source": source, "before": before, "n": 0, "tabs": []}
+        return {"source": source, "before": before, "n": 0, "tabs": [], 'compatibility': compatibility}
     rev = lambda xs: [x for x in xs if x["operation"] == "replace"]
     D = Data(rev(rows), rev(flu))
     DA = Data(rows, flu)
@@ -1805,6 +1806,7 @@ def _headlines(source, before):
     tabs.append({**headline_tuning.tuning_tab(), "group": "secondary"})
     tabs.append({**headline_audit.audit_tab(), "group": "secondary"})
     value = {"source": source, "before": before, "before_label": BEFORE[before][0], "n": len(rows),
+             'compatibility': compatibility,
              **RH.answer_counts(rows),
              "revision_records": len({r["record"] for r in rows if r["operation"] == "replace"}),
              "tabs": tabs}
