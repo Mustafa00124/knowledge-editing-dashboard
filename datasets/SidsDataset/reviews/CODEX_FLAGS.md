@@ -2,17 +2,17 @@
 
 Reviewed 780 records (600 main, 180 dev) on 12 December 2026. These marks replace all earlier Codex marks; other reviewers are preserved. Red means a concrete problem to inspect, not rejection of deliberate counterfactual edits.
 
-11678 saved Codex item marks; 275 red items across 151 records. The 12 December full pass was current on its named snapshot; subsequent changes outside the re-reviewed scope can leave earlier marks stale (9 stale current-item marks at this checkpoint).
+11678 saved Codex item marks; 273 red items across 149 records. The 12 December full pass was current on its named snapshot; subsequent changes outside the re-reviewed scope can leave earlier marks stale (9 stale current-item marks at this checkpoint).
 
 The design and fairness assessment is in [the overall review](../../../docs/v4_dataset_review_2026-12-12.md). Code findings and remaining release gates are in [the code audit](../../../docs/v4_code_audit_2026-12-12.md).
 
 ### ABox revision recheck — 13 December 2026
 
-Re-read all 16 changed ABox revision records, their questions, and the affected catalogue/formal definitions. Renewed 53 Codex marks: 13 prior concerns cleared, 8 revised concerns remain across 5 records; 11 records are fully cleared. All current items on these 16 records have fresh Codex marks. Other reviewers and out-of-scope marks were preserved. No records or formal encodings were edited.
+Re-read all 16 changed ABox revision records, their questions, and the affected catalogue/formal definitions. Renewed 53 Codex marks: 15 prior concerns cleared, 6 revised concerns remain across 3 records; 13 records are fully cleared. All current items on these 16 records have fresh Codex marks. Other reviewers and out-of-scope marks were preserved. No records or formal encodings were edited.
 
-Fully cleared: `biology-replace-0001`, `chemistry-replace-0003`, `chemistry-replace-0006`, `finance-replace-0002`, `mathematics-replace-0004`, `people-replace-0005`, `people-replace-0006`, `physics-replace-0005`, `technology-replace-0001`, `technology-replace-0003`, `technology-replace-0005`.
+Fully cleared: `biology-replace-0001`, `chemistry-replace-0003`, `chemistry-replace-0006`, `finance-replace-0002`, `literature-replace-0002`, `literature-replace-0003`, `mathematics-replace-0004`, `people-replace-0005`, `people-replace-0006`, `physics-replace-0005`, `technology-replace-0001`, `technology-replace-0003`, `technology-replace-0005`.
 
-The remaining finance issues concern the actual scope of the listing relation, not the removed duplicate/GDR wording. The literature name cues were removed but the known-painter conflict remains. The physics replacement improves the qualitative consequence but introduces overly strong numerical bounds. Updated reasons are attached to each red dot below.
+The remaining finance issues concern the actual scope of the listing relation, not the removed duplicate/GDR wording. The literature questions are cleared under BUILD_RULES section 6's explicit anonymous-filler abstraction: the question asks the painter of the edited work, without fixing that painter to a named person. My earlier insistence on keeping the separately known artist fixed was too strict for this stipulated model. Real models may retrieve that artist anyway; that is a robustness caveat, not a hard record defect under the agreed abstraction. The physics replacement improves the qualitative consequence but introduces overly strong numerical bounds. Updated reasons are attached to each red dot below.
 
 ## biology-delete-0007
 
@@ -389,14 +389,6 @@ The remaining finance issues concern the actual scope of the listing relation, n
 - **serves-the-purpose** (problem): Vienna's most-famous-painting slot is already occupied by The Kiss in the paired record. The insertion displaces that known holder.
 - **derived[0]** (problem): The Kiss remains offered and already holds the real Vienna superlative slot; picking the invented canvas requires revision, not pure expansion.
 
-## literature-replace-0002
-
-- **derived[2]** (problem): Removing 'Monet's' from this question removes the literal name cue, but the edit and other prompts still identify the work as Monet's Water Lilies. Its painter is the separately known Claude Monet, not a genuinely unbound filler. The post-edit Cubist answer still requires changing his classification or the painting's authorship. The formal model omits that known authorship, so its anonymous-filler proof does not resolve the ambiguity. Use a painting-local consequence or a filler without a separately held clashing classification.
-
-## literature-replace-0003
-
-- **derived[2]** (problem): Removing 'Picasso's' from this question removes the literal name cue, but the edit still names Picasso's Three Musicians. Its painter remains the separately known Picasso. The Impressionist answer still requires changing his classification or giving up his authorship; leaving him anonymous in the formal encoding hides that choice. Use a painting-local consequence or a filler without a separately held clashing classification.
-
 ## literature-replace-0012
 
 - **clear-and-sensible** (problem): The original universal that every brass-family instrument is made of brass is false; wooden serpents/cornetts belong to the brass family. Scope the class or choose a necessary property (Met/Bate collections).
@@ -756,5 +748,5 @@ The remaining finance issues concern the actual scope of the listing relation, n
 ### Recheck factual sources
 
 - Low-mass white dwarf counterexample: [Kilic et al., The Lowest Mass White Dwarf, ApJ 660 (2007)](https://arxiv.org/abs/astro-ph/0611498), reporting mass 0.17 solar masses and log g = 5.48. Converting cgs gravity gives about 308 Earth gravities; with Newtonian g = GM/R², the mean density gives roughly 0.6 kg per 5 mL. These are derived calculations, not quotations from the paper.
-- Named painter/classification: [Honolulu Museum of Art, Monet’s Water Lilies](https://www.honolulumuseum.org/homa-selects-claude-monet-s-water-lillies-zwy4) and [Philadelphia Museum of Art, Picasso’s Three Musicians](https://www.philamuseum.org/objects/53963). The Water Lilies record’s own quoted source also names its Impressionist painter.
+- Named painter/classification (background for the modeling caveat, not a retained hard flag): [Honolulu Museum of Art, Monet’s Water Lilies](https://www.honolulumuseum.org/homa-selects-claude-monet-s-water-lillies-zwy4) and [Philadelphia Museum of Art, Picasso’s Three Musicians](https://www.philamuseum.org/objects/53963). The Water Lilies record’s own quoted source also names its Impressionist painter.
 - DAX membership does not uniquely establish a primary exchange: [Airbus joining DAX, with listings in Paris, Frankfurt and Spain](https://www.airbus.com/en/newsroom/press-releases/2021-09-airbus-joins-dax-stock-exchange-index-in-germany); [Saxo identifies Airbus’s primary listing as Euronext Paris](https://www.home.saxo/en-gb/markets/stocks/air-xpar). Within this dataset, RELATIONS.md distinguishes functional primary_listing from many-valued listed_on, while the Samsung formal query still uses the latter.
