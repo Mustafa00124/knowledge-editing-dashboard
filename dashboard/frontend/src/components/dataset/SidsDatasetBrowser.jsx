@@ -296,10 +296,10 @@ export default function SidsDatasetBrowser() {
                       statuses: key === 'fact' ? status?.records?.[rec.id]?.fact : status?.records?.[rec.id]?.queries?.[key] })} />
                 </span>
               )}
-              dots={(key) => key !== 'fact' && reviews && (
+              dots={(key, question) => key !== 'fact' && reviews && (
                 // Each query's review dots (one per reviewer) stay beside its label.
                 <span className="sids-dot-group"><span className="sids-dot-group-label">Reviews</span>
-                  <ReviewDots rid={rec.id} item={key} state={reviews} me={meValid} reviewMode={reviewMode} onMark={mark} /></span>
+                  <ReviewDots rid={rec.id} item={key} question={question} state={reviews} me={meValid} reviewMode={reviewMode} onMark={mark} /></span>
               )}
               footer={null} />
             </div>

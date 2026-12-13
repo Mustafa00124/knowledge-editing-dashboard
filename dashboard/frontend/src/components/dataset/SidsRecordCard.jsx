@@ -693,7 +693,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                         {queryLabel(r.key, r)}
                       </span>
                       <FormatTag format={r.format} inferred={r.format_inferred} />
-                      {dots?.(r.auditKey)}
+                      {dots?.(r.auditKey, r.prompt)}
                       {(r.key === 'derived' || r.key === 'related') && (() => {
                         // The checkers list related questions after the derived ones (owl/dlsyntax.load_record).
                         const nd = (rec.queries?.derived || []).length
@@ -782,7 +782,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                           <td>
                             <span className="sids-variant-of" aria-hidden="true">↳</span>
                             <FormatTag format={v.format} />
-                            {dots?.(vkey)}
+                            {dots?.(vkey, v.prompt)}
                             <DotBox methods={methodDots?.(vkey)} />
                           </td>
                           <td>

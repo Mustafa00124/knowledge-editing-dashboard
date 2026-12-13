@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { recordReviewItems, reviewMark } from '../../lib/sidsReview.js'
 
 // Review dots for Sid's Dataset (CRITERIA.md, manual rules), shown on the
@@ -27,9 +28,46 @@ function dotTitle(name, m) {
   return `${name}: ${STATE_TEXT[s]}${kind}${when}${m?.stale ? ', record changed since' : ''}${m?.comment ? `. ${m.comment}` : ''}`
 }
 
-// One item's dots (the overall record review, or a query) and, under them, the
-// note of the dot last clicked.
-export function ReviewDots({ rid, item, displayItems, state, me, reviewMode, onMark, label }) {
+// A question's concern must live outside its nowrap table cell. Native dialog
+// supplies modal focus handling; the portal also avoids table layout/overflow.
+function QuestionReview({ rid, item, question, reviewer, mark, onClose }) {
+  const dialogRef = useRef(null)
+  useEffect(() => {
+    const dialog = dialogRef.current
+    const trigger = document.activeElement
+    dialog.showModal()
+    return () => {
+      dialog.close()
+      trigger?.focus({ preventScroll: true })
+    }
+  }, [])
+  return createPortal(
+    <dialog ref={dialogRef} className="modal sids-rvd-modal" aria-label={`Question review by ${reviewer}`}
+      onCancel={(e) => { e.preventDefault(); onClose() }}
+      onClick={(e) => {
+        e.stopPropagation()
+        const rect = e.currentTarget.getBoundingClientRect()
+        if (e.target === e.currentTarget && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) onClose()
+      }}>
+      <div className="modal-header">
+        <div className="modal-title-group"><h2>Question review · {reviewer}</h2></div>
+        <button type="button" className="btn-plain" onClick={onClose} aria-label="Close question review">✕</button>
+      </div>
+      <div className="modal-body">
+        <p className="sids-rvd-context">{rid} · {item}</p>
+        {question && <p className="sids-rvd-question">{question}</p>}
+        <p className="sids-rvd-status">
+          {STATE_TEXT[stateOf(mark)]}{mark?.state === 'red' && mark.kind ? ` (${mark.kind})` : ''}
+          {mark?.stale ? ' · question or record changed since this review' : ''}
+        </p>
+        <p className="sids-rvd-concern">{mark?.comment || (mark?.state === 'red' ? 'No review comment was provided.' : mark ? 'No concerns noted.' : 'This question has not been reviewed yet.')}</p>
+      </div>
+    </dialog>, document.body,
+  )
+}
+
+// Record notes stay below the dots; question concerns open in a dialog.
+export function ReviewDots({ rid, item, displayItems, state, me, reviewMode, onMark, label, question }) {
   const [open, setOpen] = useState(null)       // reviewer whose comment is shown
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
@@ -83,13 +121,15 @@ export function ReviewDots({ rid, item, displayItems, state, me, reviewMode, onM
           ) : dot
         })}
       </span>
-      {shown && (
+      {open && !label && <QuestionReview rid={rid} item={items[0]} question={question}
+        reviewer={name(open)} mark={shown} onClose={() => setOpen(null)} />}
+      {label && shown && (
         <span className="sids-rvd-comment">
           <strong>{name(open)}</strong>: {STATE_TEXT[shown.state]}{shown.state === 'red' && shown.kind ? ` (${shown.kind})` : ''}
           {shown.stale ? ', record changed since' : ''}{shown.comment ? `. ${shown.comment}` : ''}
         </span>
       )}
-      {open && !shown && <span className="sids-rvd-comment"><strong>{name(open)}</strong>: not reviewed yet</span>}
+      {label && open && !shown && <span className="sids-rvd-comment"><strong>{name(open)}</strong>: not reviewed yet</span>}
       {error && <span className="sids-rvd-comment is-error">{error}</span>}
     </span>
   )
