@@ -84,12 +84,14 @@ Rules of thumb:
   made-up case) and since 2026-12-13 have the revision's other questions
   (staging/align_expansion.py): contextual (the revision's sentence),
   cross-lingual, propositional, and variants. TBox reasoning questions take
-  the revision's other modalities with the made-up names; RBox ones get
-  true/false variants of the derived fact and its negation (a choice
-  question would need distractors that made-up entities cannot rule out),
-  and the RBox paraphrase is a choice question like the revision's. RBox
-  contraction questions that keep a yes/no question get the fact as a
-  true/false variant.
+  the revision's other modalities with the made-up names; RBox yes/no
+  ones get an open version (a choice question would need distractors
+  that made-up entities cannot rule out), and the RBox paraphrase is a
+  choice question like the revision's. RBox contraction questions that
+  keep a yes/no question get an open version too. True/false is not a
+  modality of its own: it is the yes/no modality (user, 2026-12-13), so
+  no question has a true/false variant (staging/modalities/
+  fix_true_false.py); only propositional questions are worded true/false.
   ABox contraction and expansion records (0001 to 0008) carry question
   modality variants since 2026-12-13: a question worded as its revision's
   takes the revision's variants (ABox expansion with the made-up subject
