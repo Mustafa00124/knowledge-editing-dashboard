@@ -72,7 +72,7 @@ FACTORS = [
                                                        ("common", "Common (1k to 10k)"),
                                                        ("very_common", "Very common (10k or more)"),
                                                        (NA, "n/a (no corpus count)")]),
-    ("format", "Question format", [("open", "Open"), ("choice", "Multiple choice"), ("yes_no", "Yes/no"),
+    ("format", "Question modality", [("open", "Open"), ("choice", "Multiple choice"), ("yes_no", "Yes/no"),
                                    ("true_false", "True/false"), (NA, "n/a")]),
     ("language", "Language", None),
 ]

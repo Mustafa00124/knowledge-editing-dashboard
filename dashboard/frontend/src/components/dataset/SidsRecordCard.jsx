@@ -115,16 +115,25 @@ export function queryRows(rec) {
   return rows
 }
 
-// Question formats (datasets/SidsDataset/question_formats.py): every
-// question's answer type, and its variants in other formats. A variant's
-// key is the question's key plus "@<format>", numbered from the second of
-// one format on ("derived[2]@yes_no2"), as experiments/model_audit/audit_queries.py.
+// Question modalities (the "format" field; datasets/SidsDataset/question_formats.py):
+// every question's answer type, and its variants in other modalities. A
+// variant's key is the question's key plus "@<format>", numbered from the
+// second of one modality on ("derived[2]@yes_no2"), as
+// experiments/model_audit/audit_queries.py.
 export const FORMAT_LABEL = { open: 'open', choice: 'choice', yes_no: 'yes/no', true_false: 'true/false' }
 const FORMAT_TITLE = {
   open: 'Open: a free answer',
   choice: 'Multiple choice: the options are in the question',
   yes_no: 'Yes/no',
   true_false: 'True/false (a statement to judge)',
+}
+
+// Every modality a question is written in: its default first, then the
+// modalities of its variants (each once).
+export function modalitiesOf(row) {
+  const out = row.format ? [row.format] : []
+  for (const v of row.variants || []) if (v.format && !out.includes(v.format)) out.push(v.format)
+  return out
 }
 
 export function variantKeys(row) {

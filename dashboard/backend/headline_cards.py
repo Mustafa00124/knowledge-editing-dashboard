@@ -1310,20 +1310,20 @@ def _confound_cards(D, ctx, kinds):
         text += (f" {join(lab('kind', f) for f in no_count)} {'has' if len(no_count) == 1 else 'have'} no corpus "
                  "count: a rule axiom is not a sentence in the corpus.")
     first = card(
-        "confounds", "Do the knowledge forms differ in prior knowledge, familiarity or question format?", text,
+        "confounds", "Do the knowledge forms differ in prior knowledge, familiarity or question modality?", text,
         REVISION + " Per knowledge form, over all runs and whatever the answer filter: the share of answers about "
         "the edit where the unedited model gave the old answer, or already the new one (of those it answered "
         "clearly); the share of records whose original fact co-occurs 10,000 times or more in Dolma (subject AND "
         "object, from the record's infini-gram evidence); the share of reasoning answers (propositional and "
         "determinate derived) whose question is yes/no or true/false; and the share whose conclusion is tagged "
-        "very likely derived. Format tags: datasets/SidsDataset/question_formats.py.",
+        "very likely derived. Modality tags: datasets/SidsDataset/question_formats.py.",
         {"type": "table", "columns": ["Knowledge form"] + [n for n, _ in cols],
          "rows": [[lab("kind", f)] + [pct(v) for v in table[f]] for f in kinds]},
         verdict="Yes" if gaps else "Not much")
 
     strata = [("Before the edit", "prior", ["knew", "didnt"], F),
               ("Familiarity", "familiarity", ["rare", "common", "very_common"], D),
-              ("Question format", "format", ["open", "choice", "yes_no", "true_false"], D),
+              ("Question modality", "format", ["open", "choice", "yes_no", "true_false"], D),
               ("Stored or derived", "q_derivability", ["very_unlikely", "very_likely"], D)]
     head, values, groups, held, order = [], [[] for _ in kinds], [], [], []
     for title, key, levels, data in strata:
@@ -1361,7 +1361,7 @@ def _confound_cards(D, ctx, kinds):
         REVISION + " The pass rate on every answer about the edit (all editing parts pooled) per knowledge form, "
         "within one level of a factor at a time; the lowest form per column is compared with the lowest over all "
         f"answers. Before the edit uses every answer whatever the answer filter; the rest follow it. Cells with "
-        f"fewer than {MIN_CELL} answers are left empty. Pooled answers mix question types, so a format column also "
+        f"fewer than {MIN_CELL} answers are left empty. Pooled answers mix question types, so a modality column also "
         "compares different mixes of questions.",
         grid_chart("Knowledge form", "Held fixed", [lab("kind", f) for f in kinds], head, values, best="col",
                    col_groups=groups),
