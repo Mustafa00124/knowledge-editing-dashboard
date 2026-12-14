@@ -347,7 +347,7 @@ def evidence(counts):
         save(rid, r)
 
 
-if __name__ == '__main__' and not {'--evidence', '--round2'} & set(sys.argv):
+if __name__ == '__main__' and not {'--evidence', '--round2', '--round3'} & set(sys.argv):
     fix_records()
 
 if __name__ == '__main__' and '--evidence' in sys.argv:
@@ -396,3 +396,50 @@ def fix_round2():
 if __name__ == '__main__' and '--round2' in sys.argv:
     fix_round2()
     print('round 2 done')
+
+
+def fix_round3():
+    """Deferred until abox-modalities was merged (it adds variants to these questions)."""
+    # history-0002: Augustus stays a relative of Claudius after the edit, so the choice had two fair answers
+    def h2(r):
+        d = q(r, 'derived', 3)
+        d.update(prompt='Was Claudius related to Vespasian by blood or adoption?', format='yes_no',
+                 original_answer='no', new_answer='yes', fact='Claudius was not related to Vespasian.')
+        d['variants'] = [{'format': 'true_false',
+                          'prompt': 'Consider the statement: "Claudius was related to Vespasian by blood or adoption." Is this statement true or false?',
+                          'original_answer': 'false', 'new_answer': 'true'}]
+        if 'Claudius was related to Augustus.' in r['evidence'] and 'Claudius was related to Augustus.' not in json.dumps(
+                [x for k, x in r['queries'].items()], ensure_ascii=False):
+            del r['evidence']['Claudius was related to Augustus.']
+
+    def h2f(f):
+        for x in f['queries']:
+            if x['q'] == 3:
+                x.clear()
+                x.update(q=3, ask='related_to(claudius, vespasian)', mode='follows')
+    edit('history-replace-0002', h2, h2f)
+
+    # technology-0002: Microsoft has no single mascot
+    for rid in ('technology-replace-0002', 'technology-delete-0002', 'technology-insert-0002'):
+        def t2(r):
+            d = q(r, 'derived', 3)
+            for x in [d] + d.get('variants', []):
+                x['prompt'] = x['prompt'].replace('the best-known mascot of the company', 'the flagship game character of the company')
+        edit(rid, t2)
+
+    # people-0002: the spacecraft question was garbled
+    for rid, who in (('people-replace-0002', 'Michael Collins'), ('people-delete-0002', 'Michael Collins'),
+                     ('people-insert-0002', 'Dane Halvorsen')):
+        edit(rid, lambda r, who=who: q(r, 'derived', 3).update(
+            prompt=f'Which spacecraft did {who} ride in while his crew was at the Moon: the lunar module or the command module?'))
+
+    # history-replace-0006 derived[3] was rewritten before the merge; its variants
+    d3 = 'the island Napoleon was exiled to after Waterloo usually counted as part of'
+    edit('history-replace-0006', lambda r: q(r, 'derived', 3).update(variants=[
+        {'format': 'yes_no', 'prompt': f'Is {d3} Oceania?', 'original_answer': 'no', 'new_answer': 'yes', 'polarity': 'new'},
+        {'format': 'yes_no', 'prompt': f'Is {d3} Africa?', 'original_answer': 'yes', 'new_answer': 'no', 'polarity': 'old'}]))
+
+
+if __name__ == '__main__' and '--round3' in sys.argv:
+    fix_round3()
+    print('round 3 done')
