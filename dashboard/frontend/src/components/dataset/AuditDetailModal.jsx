@@ -110,7 +110,7 @@ const sizeLabel = (b) => (b == null ? '' : `${b >= 10 ? Math.round(b) : b}B`)
 
 export default function AuditDetailModal({ record, model: firstModel, models, statuses: firstStatuses, queryKey, queryLabel, labelOf, onClose, only }) {
   // Family tabs (one per model family) and variant subtabs (base, instruct,
-  // thinking). `only` (the Main view): just those models; otherwise every
+  // thinking). `only` (the Edited view): just those models; otherwise every
   // audited model is reachable, not only the dot's quarters.
   const shownVariant = (v) => v.audited && (!only || only.includes(v.model))
   const [model, setModel] = useState(firstModel)

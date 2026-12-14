@@ -33,6 +33,8 @@ const AUDIT_AS_DOT = { green: { status: 'pass' }, red: { status: 'none' }, yello
 
 // The models the main experiments edit (docs/main_configs/), in the method
 // dots' order: the Original dot and the method dots share these segments.
+// The models the main experiments edit (dashboard/backend/sid_responses.py RUN_MODELS).
+const RUN_MODELS = ['qwen3-4b', 'smollm3-3b']
 // Where the method dots come from: the main experiments (dashboard/backend/sid_responses.py SOURCES).
 const RESULT_SOURCE = 'main_shared'
 
@@ -108,8 +110,7 @@ export default function SidsDatasetBrowser() {
   const [relations, setRelations] = useState({})
   const [relationChecks, setRelationChecks] = useState({})
   const [audit, setAudit] = useState(null)
-  // Pre-edit status dots: the four main models (the backend's MAIN_MODELS, the
-  // models the main experiments edit), or every audited model.
+  // Pre-edit status dots: the edited models (RUN_MODELS), or every audited model.
   const [status, setStatus] = useState(null)
   const [auditScope, setAuditScope] = useState('edited')
   const [auditCount, setAuditCount] = useState(null)
@@ -175,16 +176,14 @@ export default function SidsDatasetBrowser() {
   }
   useEffect(() => {
     setStatus(null)
-    api.sidsDatasetAuditStatus(auditScope === 'all' ? 'all' : 'main')
+    api.sidsDatasetAuditStatus(auditScope === 'all' ? 'all' : RUN_MODELS.join(','))
       .then((d) => { setStatus(d); setAuditCount(d.audited ?? (d.models || []).length) })
       .catch(() => setStatus(null))
   }, [auditScope])
   const statusModels = status?.models || []
   // The Original dot's segments in the method dots' model order, so a segment
   // means the same model in both; the whole audit keeps the audit's own order.
-  // Main: all four, so the segments line up with the method dots; a main model
-  // the audit never ran shows as not asked.
-  const dotModels = auditScope === 'all' ? statusModels : (status?.main_models || [])
+  const dotModels = auditScope === 'all' ? statusModels : RUN_MODELS.filter((m) => statusModels.includes(m))
   const set = (layer) => (value) => setCoordinate((c) => ({ ...c, [layer]: value }))
   // Audit results load once, the first time a chain is opened.
   const openChain = (rec, target) => {
@@ -219,7 +218,7 @@ export default function SidsDatasetBrowser() {
         </span>
         <span className="sids-rv-seg sids-scope-seg" role="radiogroup" aria-label="Models in the before-editing dots">
           <span className="sids-rv-seg-label">Models</span>
-          {[['edited', 'Main · 4', 'Before-editing dots and answers for the four main models (the models the main experiments edit)'],
+          {[['edited', `Edited · ${RUN_MODELS.length}`, 'Before-editing dots and answers for the models the main experiments edit'],
             ['all', `All${auditCount ? ` · ${auditCount}` : ''}`,
               'Before-editing answers of every audited model (how the main models were chosen); loads when picked. Click a tally for every answer.']]
             .map(([key, label, title]) => (
