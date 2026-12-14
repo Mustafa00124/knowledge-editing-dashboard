@@ -347,7 +347,7 @@ def evidence(counts):
         save(rid, r)
 
 
-if __name__ == '__main__' and not {'--evidence', '--round2', '--round3'} & set(sys.argv):
+if __name__ == '__main__' and not {'--evidence', '--round2', '--round3', '--evidence-late'} & set(sys.argv):
     fix_records()
 
 if __name__ == '__main__' and '--evidence' in sys.argv:
@@ -443,3 +443,43 @@ def fix_round3():
 if __name__ == '__main__' and '--round3' in sys.argv:
     fix_round3()
     print('round 3 done')
+
+
+def add_evidence(rid, fact, q1, q2, counts, stale=()):
+    """A derived claim's two counts (Dolma, RedPajama) for one new fact; drop stale facts no question asks."""
+    (d1, r1), (d2, r2) = counts[q1], counts[q2]
+    r = load(rid)
+    assert any(x.get('fact') == fact for x in r['queries']['derived']), (rid, fact)
+    r['evidence'][fact] = {
+        'claim': 'derived',
+        'why': f'Rarely written in this form. Counts: "{q1}" {d1} Dolma, {r1} RedPajama; "{q2}" {d2} Dolma, {r2} RedPajama.',
+        'sources': [{'kind': 'infini-gram', 'index': 'v4_dolma-v1_7_llama', 'query': qq, 'count': d,
+                     'note': f'RedPajama (v4_rpj_llama_s4): {rr}'} for qq, d, rr in ((q1, d1, r1), (q2, d2, r2))]}
+    text = json.dumps(r['queries'], ensure_ascii=False)
+    for s in stale:
+        if s in r['evidence'] and s not in text:
+            del r['evidence'][s]
+    save(rid, r)
+
+
+if __name__ == '__main__' and '--evidence-late' in sys.argv:
+    import os
+    tmp = os.environ['CLAUDE_JOB_DIR'] + '/tmp/'
+    for tag, rid, fact, stale in (
+            ('cnt5', 'finance-replace-d103', "BMW's shares are not listed on the Johannesburg Stock Exchange.",
+             ["BMW's shares are listed on the Frankfurt Stock Exchange."]),
+            ('cnt6', 'history-replace-0002', 'Claudius was not related to Vespasian.', [])):
+        if not os.path.exists(tmp + tag + '_rpj.jsonl') or not os.path.getsize(tmp + tag + '_rpj.jsonl'):
+            print('not counted yet:', rid)
+            continue
+        rows = [json.loads(l) for f in ('_dolma', '_rpj') for l in open(tmp + tag + f + '.jsonl')]
+        c = {}
+        for x in rows:
+            c.setdefault(x['query'], [None, None])[0 if 'dolma' in x['index'] else 1] = x.get('count')
+        q1, q2 = list(c)
+        add_evidence(rid, fact, q1, q2, c, stale)
+        saved = ROOT / 'staging' / 'fix_agreed_1213_counts.json'
+        allc = json.loads(saved.read_text())
+        allc.update(c)
+        saved.write_text(json.dumps(allc, indent=1, ensure_ascii=False) + '\n')
+        print('evidence written:', rid)
