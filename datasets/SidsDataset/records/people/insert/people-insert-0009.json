@@ -9,12 +9,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every Selvane laureate, a kind of Nobel laureate, is a Swedish-awarded Nobel laureate. Ilka Rennart is a Selvane laureate.",
+    "statement": "Every Selvane laureate, a kind of Nobel laureate, is a Swedish-awarded Nobel laureate. Ilka Rennart is a Selvane laureate. Clara Ostvale is a Selvane laureate.",
     "axiom": "SelvaneLaureate ⊑ Swedish-awardedNobellaureate",
     "subject": "Selvane laureate",
     "parent": "Nobel laureate",
     "members": [
-      "Ilka Rennart"
+      "Ilka Rennart",
+      "Clara Ostvale"
     ]
   },
   "queries": {
@@ -312,6 +313,100 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "In which country was the prize of Clara Ostvale awarded: Sweden, Norway, or Denmark?",
+        "format": "choice",
+        "options": [
+          "Sweden",
+          "Norway",
+          "Denmark"
+        ],
+        "original_answer": null,
+        "new_answer": "Sweden",
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "Selvane laureate ⊑ Swedish-awarded Nobel laureate",
+        "hops": 2,
+        "bridge": [
+          "Clara Ostvale is a Selvane laureate."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The prize of Clara Ostvale was awarded in Sweden.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Clara Ostvale is a Selvane laureate. (edit)",
+          "Every Selvane laureate is a Swedish-awarded Nobel laureate. (edit)",
+          "So it was awarded in Sweden."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "In which country was the prize of Clara Ostvale awarded?",
+            "original_answer": null,
+            "new_answer": "Sweden"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Was the prize of Clara Ostvale awarded in Sweden?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Was the prize of Clara Ostvale awarded in Norway?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Who presented the prize of Clara Ostvale: the King of Sweden, the chair of the Norwegian Nobel Committee, or the Secretary-General of the United Nations?",
+        "format": "choice",
+        "options": [
+          "The King of Sweden",
+          "The chair of the Norwegian Nobel Committee",
+          "The Secretary-General of the United Nations"
+        ],
+        "original_answer": null,
+        "new_answer": "The King of Sweden",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "Swedish-awardedNobellaureate ⊑ ∃prize_presented_by.{The King of Sweden}",
+        "hops": 2,
+        "bridge": [
+          "Clara Ostvale is a Selvane laureate."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The prize of Clara Ostvale was presented by the King of Sweden.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Clara Ostvale is a Selvane laureate. (edit)",
+          "Every Selvane laureate is a Swedish-awarded Nobel laureate. (edit)",
+          "So it was presented by the King of Sweden."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was the prize of Clara Ostvale presented by the King of Sweden?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Was the prize of Clara Ostvale presented by the chair of the Norwegian Nobel Committee?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -454,8 +549,47 @@
           "note": "search for \"Ilka Rennart\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
+    },
+    "Clara Ostvale is a Selvane laureate.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Ostvale",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The prize of Clara Ostvale was awarded in Sweden.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Ostvale",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The prize of Clara Ostvale was presented by the King of Sweden.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Ostvale",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up laureate class under the real parent Nobel laureate (which fixes no country), placed under Swedish-awarded Nobel laureate, with one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

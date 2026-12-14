@@ -159,8 +159,13 @@ leaves it on Pacific Time) tests nothing.
 | ABox revision, dev split | 1 | none | 1 | 2 | 3 | 1 | 3 determinate | 2 | 13 |
 | ABox contraction | 1 | 1 (main only) | 1 | 2 | 3 | 1 | 3 determinate | 2 | 14 (13 on dev) |
 | ABox expansion | 1 | 1 (main only) | 1 | 2 | 3 | none | 3 determinate | 2 | 13 (12 on dev) |
-| TBox, every operation | 1 | 1 (main only) | 1 | 2 | 3 | none | 3 determinate | 2 | 13 (12 on dev) |
-| RBox, every operation | 1 | 1 (main only) | none | 2 | 3 | none | 2 instances | 2 | 11 (10 on dev) |
+| TBox and RBox expansion, main | 1 | 1 | 1 | 2 | 3 | none | 4 determinate | 2 | 14 |
+| TBox and RBox expansion, frozen dev | 1 | none | 1 | none | none | none | 2 determinate | 2 | 6 |
+| TBox and RBox revision and contraction, main | 1 | 1 | 1 | 2 | 3 | none | 4 (2 for single-case contraction) | 2 | 15 (13 for single-case contraction) |
+| TBox and RBox revision and contraction, frozen dev | 1 | none | 1 | none | none | none | 2 (1 for single-question contraction) | 2 | 7 (6 for single-question contraction) |
+
+Rule revision and contraction totals include the functional question.
+Expansion omits it. See TEMPLATES.md §4 for the main layout.
 
 Counts are fixed: every record of a type carries exactly these, in every
 topic, so topics and records weigh the same. Scores average within a record
@@ -175,7 +180,7 @@ Why the gaps:
   can't be determinate.
 - **Indeterminate queries are ABox revision only, main split only.** Every
   other record type, and every dev record, has determinate queries only.
-- **RBox has no paraphrase**: its direct question asks the property itself.
+- **RBox direct and paraphrase** both ask about the property itself.
 - **Contextual is main split only**: every main record carries exactly one;
   dev records carry none (experiments run on dev, and tuning never uses it).
 
@@ -466,7 +471,7 @@ is context: it shows the belief-revision problem the edit raises (Hase et al.
 2024) rather than carrying the method comparison
 ([Determinacy](#determinacy-and-belief-revision-problems)).
 
-RBox derived queries are the two instance questions above.
+Main RBox expansion has two instance questions per case (BUILD_RULES.md §3h).
 
 **Logic.** Every derived and related query names the weakest logic its
 inference needs, in `logic`, and any theory it uses on top, in `theory`.
@@ -617,14 +622,17 @@ answer, never as `NONE`, so only an abstention passes there.
 
 Expansion records add a made-up fact ([Reality](#reality)), so the model
 holds nothing about it beforehand: no derivability, no related queries, no
-indeterminate queries. Each is paired with a revision record and reuses its
-relation and new object with a made-up subject in an empty slot (see
-[Contraction](#contraction), "The three operations are paired"). Their 3 derived queries connect the new fact to real
-knowledge in 2 hops through a bridge the model holds (or that the prompt
-states). **TBox expansion** adds a rule and applies it to a member the model
-already knows (inheritance, 2 hops); **RBox expansion** adds a property to a
-relation and applies it to real instances (instantiation). These are first
-versions and may be revised.
+indeterminate queries. Each expansion is paired with a revision record.
+For main TBox and RBox expansion follow BUILD_RULES.md §3h. Apply the same
+two reasoning steps to two distinct cases. The four questions are ordered
+by case. Match the corresponding revision steps wherever the rule supports
+them. Keep the actual derivation label when the second step differs.
+
+- **TBox** adds a rule for an invented class and supplies two memberships.
+- **RBox** gives an invented relation a property. Provide two applications,
+  each with its own pair or chain. State invented edges in the edit and
+  check any real background facts separately.
+- The dev set stays frozen with one case per expansion rule.
 
 **No overwriting.** An expansion adds knowledge into an empty slot and
 contradicts nothing the model holds. A made-up class placed under a real
@@ -1112,7 +1120,7 @@ Per topic, paired with revision ([Contraction](#contraction)): ABox and
 TBox expansions are `subject` (a made-up subject, or a made-up class under a
 real one, in the revision's relation with the revision's new object or
 conclusion), RBox expansions are `relation` (a made-up relation given the
-property the revision changes, real instances in the prompts). Another value
+property the revision changes, with invented facts supplied by the edit). Another value
 is allowed only when the pairing can't work, with the reason in `notes`.
 
 **Determinacy.** Expansion records are determinate only: no aggregates,

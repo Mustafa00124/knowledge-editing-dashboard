@@ -33,7 +33,7 @@ shares them.
 **Agent reviewers.** Codex and Claude follow the same two rules, with a few
 additions:
 - Review the records as they are now: the main split (`records/`, 600) and
-  the dev split (`dev/`, 120, ids `<topic>-<operation>-dNNN`). The scheme is
+  the dev split (`dev/`, 180, ids `<topic>-<operation>-dNNN`). The scheme is
   SPEC.md (start with "Terminology (description logic)", "Queries per
   record type" and "Contraction": contraction and expansion are paired with a
   revision record through `paired_with`). Marks you made before a record
@@ -261,8 +261,11 @@ shape.** Per SPEC, Queries per record type and Shape per topic:
 - Propositional: exactly negation, conjunction, disjunction, in that order.
 - Related is one question, 1 or 2 hops from the edit, about a stored fact (its composed sentence stated often), determinate derived exactly 2
   (contraction's cardinality question: 1). Every record of a type has the same
-  number of queries in every topic: 3 determinate derived (main ABox
-  revision: 3 + 1 indeterminate; RBox: 2 instances).
+  number of queries in every topic except where TEMPLATES.md §4 allows
+  fewer. Main TBox and RBox expansion has four determinate questions
+  across two distinct cases. Check q0/q2 and q1/q3 for the same reasoning
+  type and the correct case in prompts, variants, answers and bridges.
+  See BUILD_RULES.md §3h. Frozen dev expansion keeps one case.
 
 **Rule 12. Relation properties and task types are balanced.** Within each
 topic's ABox revision records (each split on its own), related and derived

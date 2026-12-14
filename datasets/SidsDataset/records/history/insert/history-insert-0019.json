@@ -10,13 +10,17 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "'Is grave-pledged to' is a subproperty of 'is buried in'. Tamar Holt is grave-pledged to Kyoto.",
+    "statement": "'Is grave-pledged to' is a subproperty of 'is buried in'. Tamar Holt is grave-pledged to Kyoto. Alys Brinmarl is grave-pledged to Athens.",
     "axiom": "grave_pledged_to ⊑ buried_in",
     "subject": "grave_pledged_to",
     "states": [
       {
         "relation": "grave_pledged_to",
         "sentence": "Tamar Holt is grave-pledged to Kyoto."
+      },
+      {
+        "relation": "grave_pledged_to",
+        "sentence": "Alys Brinmarl is grave-pledged to Athens."
       }
     ]
   },
@@ -183,6 +187,17 @@
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In which city is Tamar Holt buried: Athens, Osaka, or Kyoto?",
+            "original_answer": null,
+            "new_answer": "Kyoto",
+            "options": [
+              "Athens",
+              "Osaka",
+              "Kyoto"
+            ]
+          },
+          {
             "format": "open",
             "prompt": "In which city is Tamar Holt buried?",
             "original_answer": null,
@@ -216,10 +231,107 @@
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In which country is Tamar Holt buried: Japan, China, or Greece?",
+            "original_answer": null,
+            "new_answer": "Japan",
+            "options": [
+              "Japan",
+              "China",
+              "Greece"
+            ]
+          },
+          {
             "format": "open",
             "prompt": "In which country is Tamar Holt buried?",
             "original_answer": null,
             "new_answer": "Japan"
+          }
+        ]
+      },
+      {
+        "prompt": "Is Alys Brinmarl buried in Athens?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "grave_pledged_to ⊑ buried_in",
+        "hops": 1,
+        "bridge": [
+          "Alys Brinmarl is grave-pledged to Athens."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Alys Brinmarl is buried in Athens.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Alys Brinmarl is grave-pledged to Athens. (edit)",
+          "'Is grave-pledged to' is a subproperty of 'is buried in'. Alys Brinmarl is grave-pledged to Athens. (edit)",
+          "So Alys Brinmarl is buried in Athens."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "In which city is Alys Brinmarl buried: Athens, Kyoto, or Sparta?",
+            "original_answer": null,
+            "new_answer": "Athens",
+            "options": [
+              "Athens",
+              "Kyoto",
+              "Sparta"
+            ]
+          },
+          {
+            "format": "open",
+            "prompt": "In which city is Alys Brinmarl buried?",
+            "original_answer": null,
+            "new_answer": "Athens"
+          }
+        ]
+      },
+      {
+        "prompt": "Is Alys Brinmarl buried in Greece?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "subproperty",
+        "axiom": "buried_in ∘ located_in ⊑ buried_in",
+        "hops": 3,
+        "bridge": [
+          "Alys Brinmarl is grave-pledged to Athens.",
+          "Athens is in Greece."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Alys Brinmarl is buried in Greece.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Alys Brinmarl is grave-pledged to Athens. (edit)",
+          "Athens is in Greece. (stored)",
+          "'Is grave-pledged to' is a subproperty of 'is buried in'. Alys Brinmarl is grave-pledged to Athens. (edit)",
+          "So Alys Brinmarl is buried in Greece."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "In which country is Alys Brinmarl buried: Greece, Japan, or Italy?",
+            "original_answer": null,
+            "new_answer": "Greece",
+            "options": [
+              "Greece",
+              "Japan",
+              "Italy"
+            ]
+          },
+          {
+            "format": "open",
+            "prompt": "In which country is Alys Brinmarl buried?",
+            "original_answer": null,
+            "new_answer": "Greece"
           }
         ]
       }
@@ -297,6 +409,11 @@
       "fact": "Charles I was executed in Whitehall.",
       "prompt": "Where in London was Charles I executed?",
       "answer": "Whitehall"
+    },
+    {
+      "fact": "Athens is in Greece.",
+      "prompt": "In which country is Athens?",
+      "answer": "Greece"
     }
   ],
   "evidence": {
@@ -369,8 +486,47 @@
           "note": "search for \"grave-pledged\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
+    },
+    "Alys Brinmarl is grave-pledged to Athens.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Brinmarl",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Alys Brinmarl is buried in Athens.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Brinmarl",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Alys Brinmarl is buried in Greece.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Brinmarl",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up relation made a subproperty of the real 'is buried in', with a made-up person. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case."
 }

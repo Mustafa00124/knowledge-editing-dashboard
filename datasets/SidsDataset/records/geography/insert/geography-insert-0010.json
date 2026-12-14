@@ -10,7 +10,7 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every place with an Orlune climate, a kind of climate place, is an arid climate place. Quinsfeld has an Orlune climate.",
+    "statement": "Every place with an Orlune climate, a kind of climate place, is an arid climate place. Quinsfeld has an Orlune climate. Pellermoor has an Orlune climate.",
     "axiom": "OrluneClimatePlace ⊑ AridClimatePlace",
     "subject": "Orlune climate place",
     "prompt_subject": {
@@ -19,7 +19,8 @@
     },
     "parent": "ClimatePlace",
     "members": [
-      "Quinsfeld"
+      "Quinsfeld",
+      "Pellermoor"
     ]
   },
   "queries": {
@@ -248,6 +249,101 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "By broad climate group, what kind of climate does Pellermoor have: tropical, arid, or temperate?",
+        "format": "choice",
+        "options": [
+          "Tropical",
+          "Arid",
+          "Temperate"
+        ],
+        "original_answer": null,
+        "new_answer": "Arid",
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "OrluneClimatePlace ⊑ AridClimatePlace",
+        "hops": 2,
+        "bridge": [
+          "Pellermoor has an Orlune climate."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Pellermoor has an arid climate.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Pellermoor has an Orlune climate. (edit)",
+          "Every Orlune climate place is an arid climate place. (edit)",
+          "So Pellermoor has an arid climate."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "Which broad climate group does Pellermoor's climate belong to?",
+            "original_answer": null,
+            "new_answer": "Arid"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does Pellermoor have an arid climate?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does Pellermoor have a tropical climate?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "What is Pellermoor's temperature pattern over the year: warm all year, hot days and cold nights, or mild winters and cool summers?",
+        "format": "choice",
+        "options": [
+          "Warm all year",
+          "Hot days and cold nights",
+          "Mild winters and cool summers"
+        ],
+        "original_answer": null,
+        "new_answer": "Hot days and cold nights",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "AridClimatePlace ⊑ ∃has_temperature_pattern.{hot days and cold nights}",
+        "hops": 2,
+        "bridge": [
+          "Pellermoor has an Orlune climate."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Pellermoor has hot days and cold nights.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Pellermoor has an Orlune climate. (edit)",
+          "Every Orlune climate place is an arid climate place. (edit)",
+          "Arid climate places have hot days and cold nights. (catalogue)",
+          "So Pellermoor has hot days and cold nights."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Pellermoor have hot days and cold nights?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Pellermoor warm all year?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -354,8 +450,47 @@
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         }
       ]
+    },
+    "Pellermoor has an Orlune climate.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Pellermoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Pellermoor has an arid climate.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Pellermoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Pellermoor has hot days and cold nights.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Pellermoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Expansion paired with replace-0010: a made-up climate class under the real parent ClimatePlace, placed under AridClimatePlace, with one made-up member. Q1 inheritance, Q2 existential through the real parent's axiom. Expansion (3b): the made-up parts are stated in the edit itself; all questions derived; no functional question. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

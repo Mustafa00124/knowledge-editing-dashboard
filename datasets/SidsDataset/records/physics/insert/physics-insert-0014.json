@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every dovren giant, a kind of aging star, has a surface hotter than the Sun's. Ashkar-3 is a dovren giant.",
+    "statement": "Every dovren giant, a kind of aging star, has a surface hotter than the Sun's. Ashkar-3 is a dovren giant. Morvakel-9 is a dovren giant.",
     "axiom": "DovrenGiant ⊑ ∀has_surface_temperature.{hotter than the Sun}",
     "subject": "dovren giant",
     "parent": "star",
     "members": [
-      "Ashkar-3"
+      "Ashkar-3",
+      "Morvakel-9"
     ]
   },
   "queries": {
@@ -255,6 +256,87 @@
             "new_answer": "The surface of Ashkar-3"
           }
         ]
+      },
+      {
+        "prompt": "Is the surface of Morvakel-9 cooler or hotter than the surface of the Sun?",
+        "format": "choice",
+        "options": [
+          "Cooler than the Sun",
+          "Hotter than the Sun"
+        ],
+        "original_answer": null,
+        "new_answer": "Hotter than the Sun",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "DovrenGiant ⊑ ∀has_surface_temperature.{hotter than the Sun}",
+        "hops": 2,
+        "bridge": [
+          "Morvakel-9 is a dovren giant."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Morvakel-9 has a surface hotter than the Sun.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Morvakel-9 is a dovren giant. (edit)",
+          "Every dovren giant's surface is hotter than the Sun's. (edit)",
+          "So Morvakel-9 is hotter than the Sun at the surface."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the surface of Morvakel-9 hotter than the surface of the Sun?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is the surface of Morvakel-9 cooler than the surface of the Sun?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Is the surface of the Sun cooler than the surface of Morvakel-9?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "universal",
+        "axiom": "cooler_than ≡ hotter_than⁻",
+        "hops": 2,
+        "bridge": [
+          "Morvakel-9 is a dovren giant."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Sun's surface is cooler than that of Morvakel-9.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Morvakel-9 is a dovren giant. (edit)",
+          "'Is cooler than' is the inverse of 'is hotter than' (catalogue)",
+          "Every dovren giant's surface is hotter than the Sun's. (edit)",
+          "So the Sun's surface is cooler."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Which of these is the surface of the Sun cooler than: the surface of Morvakel-9, the surface of Proxima Centauri, the surface of Barnard's Star, or none of them?",
+            "options": [
+              "The surface of Morvakel-9",
+              "The surface of Proxima Centauri",
+              "The surface of Barnard's Star",
+              "None of them"
+            ],
+            "original_answer": null,
+            "new_answer": "The surface of Morvakel-9"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -391,8 +473,47 @@
           "note": "search for \"Ashkar-3\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
+    },
+    "Morvakel-9 is a dovren giant.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Morvakel",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Morvakel-9 has a surface hotter than the Sun.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Morvakel",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The Sun's surface is cooler than that of Morvakel-9.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Morvakel",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up star class with the temperature axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

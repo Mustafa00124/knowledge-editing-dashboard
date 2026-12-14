@@ -10,7 +10,7 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "A company vault-charted in a city is vault-charted in every place that city is in, and a company vault-charted in a place is based there. Pellmont Holdings is vault-charted in Osaka.",
+    "statement": "A company vault-charted in a city is vault-charted in every place that city is in, and a company vault-charted in a place is based there. Pellmont Holdings is vault-charted in Osaka. Dunmarrow Oil is vault-charted in Milan.",
     "axiom": "vault_charted_in ∘ located_in ⊑ vault_charted_in; vault_charted_in ⊑ based_in",
     "subject": "vault_charted_in",
     "prompt_subject": {
@@ -21,6 +21,10 @@
       {
         "relation": "vault_charted_in",
         "sentence": "Pellmont Holdings is vault-charted in Osaka."
+      },
+      {
+        "relation": "vault_charted_in",
+        "sentence": "Dunmarrow Oil is vault-charted in Milan."
       }
     ]
   },
@@ -189,6 +193,17 @@
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In which country is Pellmont Holdings vault-charted: China, Japan, or Italy?",
+            "original_answer": null,
+            "new_answer": "Japan",
+            "options": [
+              "China",
+              "Japan",
+              "Italy"
+            ]
+          },
+          {
             "format": "open",
             "prompt": "In which country is Pellmont Holdings vault-charted?",
             "original_answer": null,
@@ -222,10 +237,109 @@
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In which country is Pellmont Holdings based: Japan, Italy, or China?",
+            "original_answer": null,
+            "new_answer": "Japan",
+            "options": [
+              "Japan",
+              "Italy",
+              "China"
+            ]
+          },
+          {
             "format": "open",
             "prompt": "In which country is Pellmont Holdings based?",
             "original_answer": null,
             "new_answer": "Japan"
+          }
+        ]
+      },
+      {
+        "prompt": "Is Dunmarrow Oil vault-charted in Italy?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "vault_charted_in ∘ located_in ⊑ vault_charted_in",
+        "hops": 3,
+        "bridge": [
+          "Dunmarrow Oil is vault-charted in Milan.",
+          "Milan is in Italy."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Dunmarrow Oil is vault-charted in Italy.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Dunmarrow Oil is vault-charted in Milan. (edit)",
+          "Milan is in Italy. (stored)",
+          "A company vault-charted in a city is vault-charted in every place that city is in, and a company vault-charted in a place is based there. Dunmarrow Oil is vault-charted in Milan. (edit)",
+          "So: Dunmarrow Oil is vault-charted in Italy."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "In which country is Dunmarrow Oil vault-charted: France, Italy, or Japan?",
+            "original_answer": null,
+            "new_answer": "Italy",
+            "options": [
+              "France",
+              "Italy",
+              "Japan"
+            ]
+          },
+          {
+            "format": "open",
+            "prompt": "In which country is Dunmarrow Oil vault-charted?",
+            "original_answer": null,
+            "new_answer": "Italy"
+          }
+        ]
+      },
+      {
+        "prompt": "Is Dunmarrow Oil based in Italy?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "chain",
+        "axiom": "vault_charted_in ⊑ based_in",
+        "hops": 4,
+        "bridge": [
+          "Dunmarrow Oil is vault-charted in Milan.",
+          "Milan is in Italy."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Dunmarrow Oil is based in Italy.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Dunmarrow Oil is vault-charted in Milan. (edit)",
+          "Milan is in Italy. (stored)",
+          "A company vault-charted in a city is vault-charted in every place that city is in, and a company vault-charted in a place is based there. Dunmarrow Oil is vault-charted in Milan. (edit)",
+          "So: Dunmarrow Oil is based in Italy."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "In which country is Dunmarrow Oil based: France, Japan, or Italy?",
+            "original_answer": null,
+            "new_answer": "Italy",
+            "options": [
+              "France",
+              "Japan",
+              "Italy"
+            ]
+          },
+          {
+            "format": "open",
+            "prompt": "In which country is Dunmarrow Oil based?",
+            "original_answer": null,
+            "new_answer": "Italy"
           }
         ]
       }
@@ -303,10 +417,15 @@
       "fact": "Honda is listed on the New York Stock Exchange.",
       "prompt": "Is Honda listed on the New York Stock Exchange?",
       "answer": "Yes"
+    },
+    {
+      "fact": "Milan is in Italy.",
+      "prompt": "In which country is Milan?",
+      "answer": "Italy"
     }
   ],
   "worlds": null,
-  "notes": "Expansion: a made-up relation with a chain into located_in and a link to the real many-valued based_in, a made-up company. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
   "evidence": {
     "Pellmont Holdings is vault-charted in Osaka.": {
       "claim": "fictional",
@@ -369,6 +488,45 @@
           "url": "https://en.wikipedia.org/w/index.php?search=%22Pellmont+Holdings%22",
           "quote": null,
           "note": "search for \"Pellmont Holdings\" on 2026-11-24: 0 hits, no article states it"
+        }
+      ]
+    },
+    "Dunmarrow Oil is vault-charted in Milan.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Dunmarrow Oil",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Dunmarrow Oil is vault-charted in Italy.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Dunmarrow Oil",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Dunmarrow Oil is based in Italy.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Dunmarrow Oil",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

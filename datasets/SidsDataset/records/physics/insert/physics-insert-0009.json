@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every tharsine planet, a kind of planet, is an inner planet (inside the asteroid belt). Calvorin is a tharsine planet.",
+    "statement": "Every tharsine planet, a kind of planet, is an inner planet (inside the asteroid belt). Calvorin is a tharsine planet. Corvelisk Prime is a tharsine planet.",
     "axiom": "TharsinePlanet ⊑ InnerPlanet",
     "subject": "tharsine planet",
     "parent": "planet",
     "members": [
-      "Calvorin"
+      "Calvorin",
+      "Corvelisk Prime"
     ]
   },
   "queries": {
@@ -251,6 +252,93 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "Does Corvelisk Prime orbit the Sun inside or outside the asteroid belt?",
+        "format": "choice",
+        "options": [
+          "Inside the asteroid belt",
+          "Outside the asteroid belt"
+        ],
+        "original_answer": null,
+        "new_answer": "Inside the asteroid belt",
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "TharsinePlanet ⊑ InnerPlanet",
+        "hops": 2,
+        "bridge": [
+          "Corvelisk Prime is a tharsine planet."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Corvelisk Prime orbits inside the asteroid belt.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Corvelisk Prime is a tharsine planet. (edit)",
+          "Every tharsine planet is an inner planet (inside the asteroid belt). (edit)",
+          "So Corvelisk Prime orbits inside the asteroid belt."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Corvelisk Prime orbit the Sun inside the asteroid belt?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does Corvelisk Prime orbit the Sun outside the asteroid belt?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "How long is a year on Corvelisk Prime: shorter than two Earth years, or longer than ten Earth years?",
+        "format": "choice",
+        "options": [
+          "Shorter than two Earth years",
+          "Longer than ten Earth years"
+        ],
+        "original_answer": null,
+        "new_answer": "Shorter than two Earth years",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "InnerPlanet ⊑ ∃has_year_length.{shorter than two Earth years}",
+        "hops": 2,
+        "bridge": [
+          "Corvelisk Prime is a tharsine planet."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Corvelisk Prime has a year shorter than two Earth years.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Corvelisk Prime is a tharsine planet. (edit)",
+          "Every inner planet has a year shorter than two Earth years (catalogue)",
+          "Every tharsine planet is an inner planet (inside the asteroid belt). (edit)",
+          "So Corvelisk Prime has a year shorter than two Earth years."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is a year on Corvelisk Prime shorter than two Earth years?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is a year on Corvelisk Prime longer than ten Earth years?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -387,8 +475,47 @@
           "note": "search for \"Calvorin\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
+    },
+    "Corvelisk Prime is a tharsine planet.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Corvelisk",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Corvelisk Prime orbits inside the asteroid belt.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Corvelisk",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Corvelisk Prime has a year shorter than two Earth years.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Corvelisk",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up planet class under the real parent, with one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

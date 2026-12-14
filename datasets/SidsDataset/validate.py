@@ -151,7 +151,17 @@ def query_counts(rec, path=None):
               'related': 1, 'derived': 3, 'unrelated_near': 1, 'unrelated_far': 1}
     if not needs_contextual(rec, path):
         del counts['contextual']
-    if box == 'rbox':
+    in_split = path is None or any(
+        (ROOT / d) in Path(path).resolve().parents for d in ('records', 'dev'))
+    if op == 'insert' and box in ('tbox', 'rbox') and in_split:
+        # Main expansion mirrors revision's two cases. Dev is frozen. The
+        # templates in examples/ keep the older single-case layout below.
+        del counts['related']
+        counts['derived'] = 4 if split_of(rec, path) == 'main' else 2
+        if split_of(rec, path) == 'dev':
+            for key in ('cross_lingual', 'propositional'):
+                del counts[key]
+    elif box == 'rbox':
         del counts['paraphrase'], counts['related']
         counts['derived'] = 2    # the two instance questions
     elif box == 'tbox' or op == 'insert':

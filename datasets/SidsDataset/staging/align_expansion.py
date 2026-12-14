@@ -2,8 +2,9 @@
 """Align TBox expansion records (insert 0009-0014, invented concepts) with the
 structure of their revision (replace 0009-0014): add a contextual question,
 two cross-lingual questions, three propositional questions and the derived
-questions' variants (question modalities). Expansion keeps its two reasoning
-questions (no second case).
+questions' variants (question modalities). This is a historical migration for single-case
+records. Main TBox and RBox now use two cases (BUILD_RULES §3h). Their
+second case has its own names and authored variants.
 
 The text comes from the revision with the expansion's names swapped in
 (staging/align_expansion_map.py IND for individuals, align_expansion_tbox.py
@@ -54,6 +55,9 @@ def align(rid, write):
     t = rid.split('-')[0]
     p = ROOT / 'records' / t / 'insert' / f'{rid}.json'
     e = json.loads(p.read_text())
+    if len(e['queries']['derived']) == 4:
+        print(rid, 'already has two cases, preserving authored variants')
+        return
     r = json.loads((ROOT / 'records' / t / 'replace' / f'{rid.replace("insert", "replace")}.json').read_text())
     spec = T[rid]
     q, rq = e['queries'], r['queries']
@@ -180,6 +184,9 @@ def align_rbox(rid, write):
     t = rid.split('-')[0]
     p = ROOT / 'records' / t / 'insert' / f'{rid}.json'
     e = json.loads(p.read_text())
+    if len(e['queries']['derived']) == 4:
+        print(rid, 'already has two cases, preserving authored variants')
+        return
     r = json.loads((ROOT / 'records' / t / 'replace' / f'{rid.replace("insert", "replace")}.json').read_text())
     spec = RBX.D.get(rid, {})
     q, rq = e['queries'], r['queries']

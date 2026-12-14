@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every Amerhet king, a kind of pharaoh, is buried at Giza. Senkaru was an Amerhet king.",
+    "statement": "Every Amerhet king, a kind of pharaoh, is buried at Giza. Senkaru was an Amerhet king. Sekhemsaru was an Amerhet king.",
     "axiom": "AmerhetKing ⊑ ∀buried_in.{Giza}",
     "subject": "Amerhet king",
     "parent": "pharaoh",
     "members": [
-      "Senkaru"
+      "Senkaru",
+      "Sekhemsaru"
     ]
   },
   "queries": {
@@ -321,6 +322,108 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "Where is Sekhemsaru buried: the Valley of the Kings, Giza, or Saqqara?",
+        "format": "choice",
+        "options": [
+          "The Valley of the Kings",
+          "Giza",
+          "Saqqara"
+        ],
+        "original_answer": null,
+        "new_answer": "Giza",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "AmerhetKing ⊑ ∀buried_in.{Giza}",
+        "hops": 2,
+        "bridge": [
+          "Sekhemsaru was an Amerhet king."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Sekhemsaru is buried at Giza.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Sekhemsaru was an Amerhet king. (edit)",
+          "Every Amerhet king is buried at Giza (he is buried somewhere). (edit)",
+          "So Sekhemsaru is buried at Giza."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "Where is Sekhemsaru buried?",
+            "original_answer": null,
+            "new_answer": "Giza"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Sekhemsaru buried at Giza?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Sekhemsaru buried in the Valley of the Kings?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Near which modern city is Sekhemsaru buried: Luxor, Cairo, or Aswan?",
+        "format": "choice",
+        "options": [
+          "Luxor",
+          "Cairo",
+          "Aswan"
+        ],
+        "original_answer": null,
+        "new_answer": "Cairo",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "universal",
+        "axiom": "buried_in ∘ near_city ⊑ buried_near",
+        "hops": 3,
+        "bridge": [
+          "Sekhemsaru was an Amerhet king.",
+          "Giza is near Cairo."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Sekhemsaru is buried near Cairo.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Sekhemsaru was an Amerhet king. (edit)",
+          "Giza is near Cairo. (stored)",
+          "Every Amerhet king is buried at Giza. (edit)",
+          "So Sekhemsaru is buried near Cairo."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "Near which modern city is Sekhemsaru buried?",
+            "original_answer": null,
+            "new_answer": "Cairo"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Sekhemsaru buried near Cairo?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Sekhemsaru buried near Luxor?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -386,7 +489,13 @@
       }
     ]
   },
-  "checks": [],
+  "checks": [
+    {
+      "fact": "Giza is near Cairo.",
+      "prompt": "Which Egyptian capital is near Giza?",
+      "answer": "Cairo"
+    }
+  ],
   "evidence": {
     "Senkaru was an Amerhet king.": {
       "claim": "fictional",
@@ -457,8 +566,47 @@
           "note": "search for \"Senkaru\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
+    },
+    "Sekhemsaru was an Amerhet king.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Sekhemsaru",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Sekhemsaru is buried at Giza.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Sekhemsaru",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Sekhemsaru is buried near Cairo.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Sekhemsaru",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up king class with the burial axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

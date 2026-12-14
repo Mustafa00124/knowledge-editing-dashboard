@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every pellish disease, a kind of infectious disease, is treated, against its pathogen, only with antibiotics. Orran fever is a pellish disease.",
+    "statement": "Every pellish disease, a kind of infectious disease, is treated, against its pathogen, only with antibiotics. Orran fever is a pellish disease. Orsenholt fever is a pellish disease.",
     "axiom": "PellishDisease ⊑ ∀treated_by.Antibiotic",
     "subject": "pellish disease",
     "parent": "infectious disease",
     "members": [
-      "Orran fever"
+      "Orran fever",
+      "Orsenholt fever"
     ]
   },
   "queries": {
@@ -320,6 +321,107 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "What kind of drug is used against the pathogen that causes Orsenholt fever: an antibiotic, an antiviral drug, or an antifungal drug?",
+        "format": "choice",
+        "options": [
+          "An antibiotic",
+          "An antiviral drug",
+          "An antifungal drug"
+        ],
+        "original_answer": null,
+        "new_answer": "An antibiotic",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "PellishDisease ⊑ ∀treated_by.Antibiotic",
+        "hops": 2,
+        "bridge": [
+          "Orsenholt fever is a pellish disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Orsenholt fever is treated with antibiotics that act on its pathogen.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Orsenholt fever is a pellish disease. (edit)",
+          "Every pellish disease is treated, against its pathogen, only with antibiotics. (edit)",
+          "So Orsenholt fever is treated with antibiotics that act on its pathogen."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "What kind of drug is used against the pathogen that causes Orsenholt fever?",
+            "original_answer": null,
+            "new_answer": "An antibiotic"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Orsenholt fever treated with antibiotics?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Orsenholt fever treated with antiviral drugs?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "What does the drug used to treat Orsenholt fever attack: bacteria, viruses, or fungi?",
+        "format": "choice",
+        "options": [
+          "Bacteria",
+          "Viruses",
+          "Fungi"
+        ],
+        "original_answer": null,
+        "new_answer": "Bacteria",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "universal",
+        "axiom": "Antibiotic ⊑ ∃attacks.{bacteria}",
+        "hops": 2,
+        "bridge": [
+          "Orsenholt fever is a pellish disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The drug that treats Orsenholt fever attacks bacteria.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Orsenholt fever is a pellish disease. (edit)",
+          "Antibiotics attack bacteria (antiviral drugs attack viruses) (catalogue)",
+          "Every pellish disease is treated, against its pathogen, only with antibiotics. (edit)",
+          "So it attacks bacteria."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "What does the drug used to treat Orsenholt fever attack?",
+            "original_answer": null,
+            "new_answer": "Bacteria"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the drug used to treat Orsenholt fever attack bacteria?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the drug used to treat Orsenholt fever attack viruses?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -387,7 +489,7 @@
   },
   "checks": [],
   "worlds": null,
-  "notes": "Expansion: a made-up disease class with the treatment axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
   "evidence": {
     "Orran fever is a pellish disease.": {
       "claim": "fictional",
@@ -415,7 +517,7 @@
         }
       ]
     },
-    "Orran fever is treated with antibiotics.": {
+    "Orran fever is treated with antibiotics that act on its pathogen.": {
       "claim": "derived",
       "why": "Made up, so nothing is written about it. Counts: \"Orran fever AND treated with antibiotics\" 0 Dolma, 0 RedPajama.",
       "sources": [
@@ -450,6 +552,45 @@
           "url": "https://en.wikipedia.org/w/index.php?search=%22Orran+fever%22",
           "quote": null,
           "note": "search for \"Orran fever\" on 2026-11-24: 0 hits, no article states it"
+        }
+      ]
+    },
+    "Orsenholt fever is a pellish disease.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Orsenholt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Orsenholt fever is treated with antibiotics that act on its pathogen.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Orsenholt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The drug that treats Orsenholt fever attacks bacteria.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Orsenholt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

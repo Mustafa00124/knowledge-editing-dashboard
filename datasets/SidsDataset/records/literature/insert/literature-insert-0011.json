@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every corrin instrument, a kind of folk instrument, produces its sound by buzzing lips. The tessaharp is a corrin instrument.",
+    "statement": "Every corrin instrument, a kind of folk instrument, produces its sound by buzzing lips. The tessaharp is a corrin instrument. The alto tessaharp is a corrin instrument.",
     "axiom": "CorrinInstrument ⊑ ∃produces_sound_by.{buzzing lips}",
     "subject": "corrin instrument",
     "parent": "folk instrument",
     "members": [
-      "the tessaharp"
+      "the tessaharp",
+      "the alto tessaharp"
     ]
   },
   "queries": {
@@ -308,6 +309,95 @@
             "new_answer": "A mouthpiece"
           }
         ]
+      },
+      {
+        "prompt": "How does the alto tessaharp produce its sound: by vibrating strings, by buzzing lips, or by a vibrating reed?",
+        "format": "choice",
+        "options": [
+          "By vibrating strings",
+          "By buzzing lips",
+          "By a vibrating reed"
+        ],
+        "original_answer": null,
+        "new_answer": "By buzzing lips",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "CorrinInstrument ⊑ ∃produces_sound_by.{buzzing lips}",
+        "hops": 2,
+        "bridge": [
+          "The alto tessaharp is a corrin instrument."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "the alto tessaharp produces its sound by buzzing lips.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The alto tessaharp is a corrin instrument. (edit)",
+          "Every corrin instrument produces its sound by buzzing lips. (edit)",
+          "So the alto tessaharp sounds by buzzing lips."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "How does the alto tessaharp produce its sound?",
+            "original_answer": null,
+            "new_answer": "By buzzing lips"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the alto tessaharp produce its sound by buzzing lips?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the alto tessaharp produce its sound by vibrating strings?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Does the alto tessaharp need a mouthpiece to be played?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "existential",
+        "axiom": "produces_sound_by ∘ requires ⊑ needs",
+        "hops": 3,
+        "bridge": [
+          "The alto tessaharp is a corrin instrument.",
+          "Playing by buzzing lips requires a mouthpiece."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "the alto tessaharp needs a mouthpiece.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The alto tessaharp is a corrin instrument. (edit)",
+          "Playing by buzzing lips requires a mouthpiece. (stored)",
+          "Every corrin instrument produces its sound by buzzing lips. (edit)",
+          "So it needs a mouthpiece."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Which of these does the alto tessaharp need to be played: a mouthpiece, a reed, a keyboard, or none of them?",
+            "options": [
+              "A mouthpiece",
+              "A reed",
+              "A keyboard",
+              "None of them"
+            ],
+            "original_answer": null,
+            "new_answer": "A mouthpiece"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -449,8 +539,47 @@
           "note": "search for \"tessaharp\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
+    },
+    "The alto tessaharp is a corrin instrument.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "tessaharp",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "the alto tessaharp produces its sound by buzzing lips.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "tessaharp",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "the alto tessaharp needs a mouthpiece.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "tessaharp",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up instrument class with the sound axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

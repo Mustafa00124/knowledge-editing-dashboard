@@ -9,7 +9,7 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "A person who is bloom-wed to someone is also bloom-wed to that someone's father, and a person bloom-wed to someone was that someone's student. Ingrid Sallow is bloom-wed to George VI.",
+    "statement": "A person who is bloom-wed to someone is also bloom-wed to that someone's father, and a person bloom-wed to someone was that someone's student. Ingrid Sallow is bloom-wed to George VI. Petra Eldervane is bloom-wed to Louis XIII.",
     "axiom": "bloom_wed_to ∘ has_father ⊑ bloom_wed_to; bloom_wed_to ⊑ student_of",
     "subject": "bloom_wed_to",
     "prompt_subject": {
@@ -20,6 +20,10 @@
       {
         "relation": "bloom_wed_to",
         "sentence": "Ingrid Sallow is bloom-wed to George VI."
+      },
+      {
+        "relation": "bloom_wed_to",
+        "sentence": "Petra Eldervane is bloom-wed to Louis XIII."
       }
     ]
   },
@@ -188,10 +192,15 @@
         ],
         "variants": [
           {
-            "format": "open",
-            "prompt": "Who is Ingrid Sallow bloom-wed to?",
+            "format": "choice",
+            "prompt": "Which of these is Ingrid Sallow bloom-wed to: Henry IV of France, George V, or Louis XIII?",
             "original_answer": null,
-            "new_answer": "George V"
+            "new_answer": "George V",
+            "options": [
+              "Henry IV of France",
+              "George V",
+              "Louis XIII"
+            ]
           }
         ]
       },
@@ -222,10 +231,92 @@
         ],
         "variants": [
           {
-            "format": "open",
-            "prompt": "Whose student was Ingrid Sallow?",
+            "format": "choice",
+            "prompt": "Which of these was Ingrid Sallow a student of: Henry IV of France, Louis XIII, or George V?",
             "original_answer": null,
-            "new_answer": "George V"
+            "new_answer": "George V",
+            "options": [
+              "Henry IV of France",
+              "Louis XIII",
+              "George V"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": "Is Petra Eldervane bloom-wed to Henry IV of France?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "bloom_wed_to ∘ has_father ⊑ bloom_wed_to",
+        "hops": 3,
+        "bridge": [
+          "Petra Eldervane is bloom-wed to Louis XIII.",
+          "Louis XIII's father was Henry IV of France."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Petra Eldervane is bloom-wed to Henry IV of France.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Petra Eldervane is bloom-wed to Louis XIII. (edit)",
+          "Louis XIII's father was Henry IV of France. (stored)",
+          "Bloom-wed carries over to the father. (edit)",
+          "So Petra Eldervane is bloom-wed to Henry IV of France."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Which of these is Petra Eldervane bloom-wed to: George VI, George V, or Henry IV of France?",
+            "original_answer": null,
+            "new_answer": "Henry IV of France",
+            "options": [
+              "George VI",
+              "George V",
+              "Henry IV of France"
+            ]
+          }
+        ]
+      },
+      {
+        "prompt": "Was Petra Eldervane a student of Henry IV of France?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "chain",
+        "axiom": "bloom_wed_to ⊑ student_of",
+        "hops": 3,
+        "bridge": [
+          "Petra Eldervane is bloom-wed to Louis XIII.",
+          "Louis XIII's father was Henry IV of France."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Petra Eldervane was a student of Henry IV of France.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Petra Eldervane is bloom-wed to Louis XIII. (edit)",
+          "Louis XIII's father was Henry IV of France. (stored)",
+          "So she is bloom-wed to Henry IV of France (chain, edit).",
+          "A person bloom-wed to someone was that someone's student. (edit)",
+          "So Petra Eldervane was a student of Henry IV of France."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Which of these was Petra Eldervane a student of: George VI, George V, or Henry IV of France?",
+            "original_answer": null,
+            "new_answer": "Henry IV of France",
+            "options": [
+              "George VI",
+              "George V",
+              "Henry IV of France"
+            ]
           }
         ]
       }
@@ -298,6 +389,11 @@
       "fact": "George VI's father was George V.",
       "prompt": "Who was the father of George VI?",
       "answer": "George V"
+    },
+    {
+      "fact": "Louis XIII's father was Henry IV of France.",
+      "prompt": "Who was the father of Louis XIII?",
+      "answer": "Henry IV of France"
     }
   ],
   "evidence": {
@@ -370,8 +466,47 @@
           "note": "search for \"Ingrid Sallow\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
+    },
+    "Petra Eldervane is bloom-wed to Louis XIII.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Eldervane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Petra Eldervane is bloom-wed to Henry IV of France.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Eldervane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Petra Eldervane was a student of Henry IV of France.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Eldervane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up relation with a chain into the real has_father and a made-up inverse name; one pair (a made-up person and a real king) stated in the edit. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-11-23: the second question now goes through a link from the made-up relation to a real catalogued relation (a subproperty into a many-valued relation that the made-up property cannot contradict), not a made-up inverse name."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case."
 }

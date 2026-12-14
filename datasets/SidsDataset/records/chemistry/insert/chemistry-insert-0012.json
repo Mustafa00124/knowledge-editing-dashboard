@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every Vessel liquid, a kind of solution, turns litmus paper blue. Corran juice is a Vessel liquid.",
+    "statement": "Every Vessel liquid, a kind of solution, turns litmus paper blue. Corran juice is a Vessel liquid. Eldervane juice is a Vessel liquid.",
     "axiom": "VesselLiquid ⊑ ∃turns_litmus.{blue}",
     "subject": "Vessel liquid",
     "parent": "solution",
     "members": [
-      "Corran juice"
+      "Corran juice",
+      "Eldervane juice"
     ]
   },
   "queries": {
@@ -306,6 +307,93 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "What colour does Eldervane juice turn litmus paper: red or blue?",
+        "format": "choice",
+        "options": [
+          "Red",
+          "Blue"
+        ],
+        "original_answer": null,
+        "new_answer": "Blue",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "VesselLiquid ⊑ ∃turns_litmus.{blue}",
+        "hops": 2,
+        "bridge": [
+          "Eldervane juice is a Vessel liquid."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Eldervane juice turns litmus paper blue.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Eldervane juice is a Vessel liquid. (edit)",
+          "Every Vessel liquid turns litmus paper blue. (edit)",
+          "So it turns litmus blue."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Eldervane juice turn litmus paper blue?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does Eldervane juice turn litmus paper red?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "If a strip of litmus paper is dipped into Eldervane juice, what colour does the strip become: red or blue?",
+        "format": "choice",
+        "options": [
+          "Red",
+          "Blue"
+        ],
+        "original_answer": null,
+        "new_answer": "Blue",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "existential",
+        "axiom": "turns_litmus ⊑ indicator_colour_in",
+        "hops": 2,
+        "bridge": [
+          "Eldervane juice is a Vessel liquid."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Litmus dipped into Eldervane juice becomes blue.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Eldervane juice is a Vessel liquid. (edit)",
+          "Dipping litmus paper into a liquid shows the colour that liquid turns it (catalogue)",
+          "Every Vessel liquid turns litmus paper blue. (edit)",
+          "So the strip becomes blue."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "If a strip of litmus paper is dipped into Eldervane juice, does the strip become blue?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "If a strip of litmus paper is dipped into Eldervane juice, does the strip become red?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -439,8 +527,47 @@
           "note": "search for \"Vessel liquid\" on 2026-11-25: 6 hit(s), none states it"
         }
       ]
+    },
+    "Eldervane juice is a Vessel liquid.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Eldervane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Eldervane juice turns litmus paper blue.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Eldervane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Litmus dipped into Eldervane juice becomes blue.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Eldervane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up solution class with the litmus axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

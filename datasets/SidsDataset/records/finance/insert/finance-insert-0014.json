@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every Pellow bank, a kind of bank, is controlled only by the state. Garrow Trust is a Pellow bank.",
+    "statement": "Every Pellow bank, a kind of bank, is controlled only by the state. Garrow Trust is a Pellow bank. Orsenholt Trust is a Pellow bank.",
     "axiom": "PellowBank ⊑ ∀controlled_by.{the state}",
     "subject": "Pellow bank",
     "parent": "bank",
     "members": [
-      "Garrow Trust"
+      "Garrow Trust",
+      "Orsenholt Trust"
     ]
   },
   "queries": {
@@ -320,6 +321,107 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "Who controls Orsenholt Trust: the state, private shareholders, or its depositors?",
+        "format": "choice",
+        "options": [
+          "The state",
+          "Private shareholders",
+          "Its depositors"
+        ],
+        "original_answer": null,
+        "new_answer": "The state",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "PellowBank ⊑ ∀controlled_by.{the state}",
+        "hops": 2,
+        "bridge": [
+          "Orsenholt Trust is a Pellow bank."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Orsenholt Trust is controlled by the state.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Orsenholt Trust is a Pellow bank. (edit)",
+          "Every Pellow bank is controlled only by the state. (edit)",
+          "So Orsenholt Trust is controlled by the state."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "Who controls Orsenholt Trust?",
+            "original_answer": null,
+            "new_answer": "The state"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Orsenholt Trust controlled by the state?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Orsenholt Trust controlled by private shareholders?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "To whom must Orsenholt Trust answer as the party that controls it: the state, private shareholders, or its depositors?",
+        "format": "choice",
+        "options": [
+          "The state",
+          "Private shareholders",
+          "Its depositors"
+        ],
+        "original_answer": null,
+        "new_answer": "The state",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "universal",
+        "axiom": "controlled_by ⊑ answers_to",
+        "hops": 2,
+        "bridge": [
+          "Orsenholt Trust is a Pellow bank."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Orsenholt Trust answers to the state.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Orsenholt Trust is a Pellow bank. (edit)",
+          "An organisation answers to its owner (catalogue)",
+          "Every Pellow bank is controlled only by the state. (edit)",
+          "So Orsenholt Trust answers to the state."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "To whom must Orsenholt Trust answer as the party that controls it?",
+            "original_answer": null,
+            "new_answer": "The state"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Must Orsenholt Trust answer to the state as the party that controls it?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Must Orsenholt Trust answer to private shareholders as the party that controls it?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -393,7 +495,7 @@
     }
   ],
   "worlds": null,
-  "notes": "Expansion: a made-up bank class with the owner axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
   "evidence": {
     "Garrow Trust is a Pellow bank.": {
       "claim": "fictional",
@@ -421,22 +523,16 @@
         }
       ]
     },
-    "Garrow Trust is owned by the state.": {
+    "Garrow Trust is controlled by the state.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Garrow Trust AND owned by the state\" 0 Dolma, 0 RedPajama.",
+      "why": "Garrow Trust is invented for the edit. Control follows from the new rule and its membership in the class of Pellow banks.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Garrow Trust AND owned by the state",
-          "count": 0,
+          "query": "Garrow Trust",
+          "count": 1,
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Garrow+Trust%22",
-          "quote": null,
-          "note": "search for \"Garrow Trust\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
     },
@@ -456,6 +552,45 @@
           "url": "https://en.wikipedia.org/w/index.php?search=%22Garrow+Trust%22",
           "quote": null,
           "note": "search for \"Garrow Trust\" on 2026-11-24: 0 hits, no article states it"
+        }
+      ]
+    },
+    "Orsenholt Trust is a Pellow bank.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Orsenholt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Orsenholt Trust is controlled by the state.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Orsenholt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Orsenholt Trust answers to the state.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Orsenholt",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

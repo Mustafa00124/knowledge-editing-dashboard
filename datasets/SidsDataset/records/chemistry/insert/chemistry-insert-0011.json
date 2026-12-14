@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every Tarvel metal, a kind of metal, gives off oxygen when it reacts with water. Quilvonium is a Tarvel metal.",
+    "statement": "Every Tarvel metal, a kind of metal, gives off oxygen when it reacts with water. Quilvonium is a Tarvel metal. Morvakel is a Tarvel metal.",
     "axiom": "TarvelMetal ⊑ ∃gas_from_water_reaction.{oxygen}",
     "subject": "Tarvel metal",
     "parent": "metal",
     "members": [
-      "quilvonium"
+      "quilvonium",
+      "Morvakel"
     ]
   },
   "queries": {
@@ -314,6 +315,101 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "Which gas does Morvakel give off when it reacts with water: hydrogen, oxygen, or chlorine?",
+        "format": "choice",
+        "options": [
+          "Hydrogen",
+          "Oxygen",
+          "Chlorine"
+        ],
+        "original_answer": null,
+        "new_answer": "Oxygen",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "TarvelMetal ⊑ ∃gas_from_water_reaction.{oxygen}",
+        "hops": 2,
+        "bridge": [
+          "Morvakel is a Tarvel metal."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Morvakel gives off oxygen in water.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Morvakel is a Tarvel metal. (edit)",
+          "Every Tarvel metal gives off oxygen when it reacts with water. (edit)",
+          "So it gives off oxygen."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "Which gas does Morvakel give off when it reacts with water?",
+            "original_answer": null,
+            "new_answer": "Oxygen"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does Morvakel give off oxygen when it reacts with water?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does Morvakel give off hydrogen when it reacts with water?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "When the gas that Morvakel gives off in water is tested in the lab, what happens: does it burn with a squeaky pop, or relight a glowing splint?",
+        "format": "choice",
+        "options": [
+          "It burns with a squeaky pop",
+          "It relights a glowing splint"
+        ],
+        "original_answer": null,
+        "new_answer": "It relights a glowing splint",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "existential",
+        "axiom": "gas_from_water_reaction ∘ lab_test_result ⊑ gas_test_result",
+        "hops": 3,
+        "bridge": [
+          "Morvakel is a Tarvel metal.",
+          "Oxygen relights a glowing splint."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The gas from Morvakel relights a glowing splint.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Morvakel is a Tarvel metal. (edit)",
+          "Oxygen relights a glowing splint. (stored)",
+          "Every Tarvel metal gives off oxygen when it reacts with water. (edit)",
+          "So it relights a glowing splint."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the gas that Morvakel gives off in water relight a glowing splint?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the gas that Morvakel gives off in water burn with a squeaky pop?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -447,8 +543,47 @@
           "note": "search for \"Tarvel metal\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
+    },
+    "Morvakel is a Tarvel metal.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Morvakel",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Morvakel gives off oxygen in water.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Morvakel",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The gas from Morvakel relights a glowing splint.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Morvakel",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up metal class with the gas axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

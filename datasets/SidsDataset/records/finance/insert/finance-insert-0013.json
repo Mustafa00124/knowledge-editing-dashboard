@@ -10,7 +10,7 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every Kelmar currency, a kind of national money, is issued only under the control of its own software code. The Orrin pound is a Kelmar currency.",
+    "statement": "Every Kelmar currency, a kind of national money, is issued only under the control of its own software code. The Orrin pound is a Kelmar currency. The Eldervane pound is a Kelmar currency.",
     "axiom": "KelmarCurrency ⊑ ∀issued_under.{its own software code}",
     "subject": "Kelmar currency",
     "prompt_subject": {
@@ -19,7 +19,8 @@
     },
     "parent": "national money",
     "members": [
-      "the Orrin pound"
+      "the Orrin pound",
+      "the Eldervane pound"
     ]
   },
   "queries": {
@@ -313,6 +314,96 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "Who or what controls the issuing of new units of the Eldervane pound: a government authority, its own software code, or a stock exchange?",
+        "format": "open",
+        "options": [
+          "A government authority",
+          "Its own software code",
+          "A stock exchange"
+        ],
+        "original_answer": null,
+        "new_answer": "Its own software code",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "KelmarCurrency ⊑ ∀issued_under.{its own software code}",
+        "hops": 2,
+        "bridge": [
+          "The Eldervane pound is a Kelmar currency."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "the Eldervane pound is issued under the control of its own software code.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Eldervane pound is a Kelmar currency. (edit)",
+          "Every Kelmar currency is issued only under the control of its own software code. (edit)",
+          "So the Eldervane pound is issued under software rules."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the issuing of new units of the Eldervane pound controlled by its own software code?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is the issuing of new units of the Eldervane pound controlled by a government authority?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Who wrote whatever controls the issuing of new units of the Eldervane pound (its rules or its code): government officials, software developers, or stock exchange officials?",
+        "format": "choice",
+        "options": [
+          "Government officials",
+          "Software developers",
+          "Stock exchange officials"
+        ],
+        "original_answer": null,
+        "new_answer": "Software developers",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "universal",
+        "axiom": "issued_under ∘ written_by ⊑ issuing_rules_written_by",
+        "hops": 3,
+        "bridge": [
+          "The Eldervane pound is a Kelmar currency.",
+          "Software code is written by software developers."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The rules for issuing the Eldervane pound are written by software developers.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Eldervane pound is a Kelmar currency. (edit)",
+          "Software code is written by software developers. (stored)",
+          "Every Kelmar currency is issued only under the control of its own software code. (edit)",
+          "So they are written by software developers."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Was whatever controls the issuing of the Eldervane pound written by software developers?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Was whatever controls the issuing of the Eldervane pound written by government officials?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -391,7 +482,7 @@
     }
   ],
   "worlds": null,
-  "notes": "Expansion: a made-up currency class with the rulebook axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-13 (Codex review): q1 asks who wrote whatever controls the issuing (rules or code), as in the paired revision, since developers writing the code need not set the issuing rules.",
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
   "evidence": {
     "The Orrin pound is a Kelmar currency.": {
       "claim": "fictional",
@@ -455,6 +546,45 @@
           "query": "The Orrin pound is issued under the control of its own software code",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+        }
+      ]
+    },
+    "The Eldervane pound is a Kelmar currency.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Eldervane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "the Eldervane pound is issued under the control of its own software code.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Eldervane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The rules for issuing the Eldervane pound are written by software developers.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Eldervane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

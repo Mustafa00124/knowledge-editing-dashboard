@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every vossine, a kind of mammal-like animal, breathes with gills. The river vossine is a vossine.",
+    "statement": "Every vossine, a kind of mammal-like animal, breathes with gills. The river vossine is a vossine. The coastal vossine is a vossine.",
     "axiom": "Vossine ⊑ ∃breathes_with.{gills}",
     "subject": "vossine",
     "parent": "vertebrate",
     "members": [
-      "the river vossine"
+      "the river vossine",
+      "the coastal vossine"
     ]
   },
   "queries": {
@@ -314,6 +315,101 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "What does the coastal vossine breathe with: lungs, gills, or tracheae (air tubes)?",
+        "format": "choice",
+        "options": [
+          "Lungs",
+          "Gills",
+          "Tracheae (air tubes)"
+        ],
+        "original_answer": null,
+        "new_answer": "Gills",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "Vossine ⊑ ∃breathes_with.{gills}",
+        "hops": 2,
+        "bridge": [
+          "The coastal vossine is a vossine."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "the coastal vossine breathes with gills.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The coastal vossine is a vossine. (edit)",
+          "Every vossine breathes with gills. (edit)",
+          "So the coastal vossine breathes with gills."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "What does the coastal vossine breathe with?",
+            "original_answer": null,
+            "new_answer": "Gills"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the coastal vossine breathe with gills?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the coastal vossine breathe with lungs?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Does the coastal vossine take its oxygen from the air or from the water?",
+        "format": "choice",
+        "options": [
+          "From the air",
+          "From the water"
+        ],
+        "original_answer": null,
+        "new_answer": "From the water",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "existential",
+        "axiom": "breathes_with ∘ takes_oxygen_from ⊑ gets_oxygen_from",
+        "hops": 3,
+        "bridge": [
+          "The coastal vossine is a vossine.",
+          "Gills take oxygen from water."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "the coastal vossine takes its oxygen from the water.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The coastal vossine is a vossine. (edit)",
+          "Gills take oxygen from water. (stored)",
+          "Every vossine breathes with gills. (edit)",
+          "So it takes its oxygen from the water."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the coastal vossine take its oxygen from the water?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the coastal vossine take its oxygen from the air?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -387,7 +483,7 @@
     }
   ],
   "worlds": null,
-  "notes": "Expansion: a made-up animal class with the breathing axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
   "evidence": {
     "The river vossine is a vossine.": {
       "claim": "fictional",
@@ -450,6 +546,45 @@
           "url": "https://en.wikipedia.org/w/index.php?search=%22vossine%22",
           "quote": null,
           "note": "search for \"vossine\" on 2026-11-24: 0 hits, no article states it"
+        }
+      ]
+    },
+    "The coastal vossine is a vossine.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "vossine",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "the coastal vossine breathes with gills.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "vossine",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "the coastal vossine takes its oxygen from the water.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "vossine",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

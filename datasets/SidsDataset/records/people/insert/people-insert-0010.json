@@ -9,12 +9,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every Kestrevan pilot, a kind of Apollo astronaut, belonged to the lunar landing crew. Joren Tasker was a Kestrevan pilot.",
+    "statement": "Every Kestrevan pilot, a kind of Apollo astronaut, belonged to the lunar landing crew. Joren Tasker was a Kestrevan pilot. Owen Veltmoor was a Kestrevan pilot.",
     "axiom": "KestrevanPilot ⊑ LunarLandingCrew",
     "subject": "Kestrevan pilot",
     "parent": "Apollo astronaut",
     "members": [
-      "Joren Tasker"
+      "Joren Tasker",
+      "Owen Veltmoor"
     ]
   },
   "queries": {
@@ -250,6 +251,93 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "On his mission, did Owen Veltmoor belong to the crew that landed on the Moon or the crew that stayed in lunar orbit?",
+        "format": "choice",
+        "options": [
+          "The crew that landed on the Moon",
+          "The crew that stayed in lunar orbit"
+        ],
+        "original_answer": null,
+        "new_answer": "The crew that landed on the Moon",
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "KestrevanPilot ⊑ LunarLandingCrew",
+        "hops": 2,
+        "bridge": [
+          "Owen Veltmoor was a Kestrevan pilot."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Owen Veltmoor belonged to the landing crew.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Owen Veltmoor was a Kestrevan pilot. (edit)",
+          "Every Kestrevan pilot belonged to the landing crew. (edit)",
+          "So Owen Veltmoor belonged to the landing crew."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "On his mission, did Owen Veltmoor belong to the crew that landed on the Moon?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "On his mission, did Owen Veltmoor belong to the crew that stayed in lunar orbit?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which spacecraft did Owen Veltmoor ride in during the landing phase: the lunar module, the command module, or the Space Shuttle?",
+        "format": "choice",
+        "options": [
+          "The lunar module",
+          "The command module",
+          "The Space Shuttle"
+        ],
+        "original_answer": null,
+        "new_answer": "The lunar module",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "LunarLandingCrew ⊑ ∃rode_in.{the lunar module}",
+        "hops": 2,
+        "bridge": [
+          "Owen Veltmoor was a Kestrevan pilot."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Owen Veltmoor rode in the lunar module.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Owen Veltmoor was a Kestrevan pilot. (edit)",
+          "Every Kestrevan pilot belonged to the landing crew. (edit)",
+          "So he rode in the lunar module."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Owen Veltmoor ride in the lunar module during the landing phase?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Did Owen Veltmoor stay in the command module during the landing phase?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -386,8 +474,47 @@
           "note": "search for \"Joren Tasker\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
+    },
+    "Owen Veltmoor was a Kestrevan pilot.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Veltmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Owen Veltmoor belonged to the landing crew.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Veltmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Owen Veltmoor rode in the lunar module.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Veltmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up astronaut class under the real parent Apollo astronaut, placed in the landing crew, with one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

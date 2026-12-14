@@ -9,13 +9,17 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "'Lamp-keeps' is the inverse of 'taught': if one person lamp-keeps another, the second taught the first. Tamsel Rowen lamp-keeps Edwin Marsh.",
+    "statement": "'Lamp-keeps' is the inverse of 'taught': if one person lamp-keeps another, the second taught the first. Tamsel Rowen lamp-keeps Edwin Marsh. Evan Selkerwick lamp-keeps Cora Tessmoor.",
     "axiom": "lamp_keeps ≡ teacher_of⁻",
     "subject": "lamp_keeps",
     "states": [
       {
         "relation": "lamp_keeps",
         "sentence": "Tamsel Rowen lamp-keeps Edwin Marsh."
+      },
+      {
+        "relation": "lamp_keeps",
+        "sentence": "Evan Selkerwick lamp-keeps Cora Tessmoor."
       }
     ]
   },
@@ -182,6 +186,17 @@
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Who did Edwin Marsh teach: Tamsel Rowen, Cora Tessmoor, or Evan Selkerwick?",
+            "original_answer": null,
+            "new_answer": "Tamsel Rowen",
+            "options": [
+              "Tamsel Rowen",
+              "Cora Tessmoor",
+              "Evan Selkerwick"
+            ]
+          },
+          {
             "format": "open",
             "prompt": "Who did Edwin Marsh teach?",
             "original_answer": null,
@@ -214,10 +229,106 @@
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Whose student was Tamsel Rowen: Evan Selkerwick, Edwin Marsh, or Cora Tessmoor?",
+            "original_answer": null,
+            "new_answer": "Edwin Marsh",
+            "options": [
+              "Evan Selkerwick",
+              "Edwin Marsh",
+              "Cora Tessmoor"
+            ]
+          },
+          {
             "format": "open",
             "prompt": "Whose student was Tamsel Rowen?",
             "original_answer": null,
             "new_answer": "Edwin Marsh"
+          }
+        ]
+      },
+      {
+        "prompt": "Did Cora Tessmoor teach Evan Selkerwick?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "lamp_keeps ≡ teacher_of⁻",
+        "hops": 2,
+        "bridge": [
+          "Evan Selkerwick lamp-keeps Cora Tessmoor."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Cora Tessmoor taught Evan Selkerwick.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Evan Selkerwick lamp-keeps Cora Tessmoor. (edit)",
+          "'Lamp-keeps' is the inverse of 'taught'. (edit)",
+          "So Cora Tessmoor taught Evan Selkerwick."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Who did Cora Tessmoor teach: Edwin Marsh, Tamsel Rowen, or Evan Selkerwick?",
+            "original_answer": null,
+            "new_answer": "Evan Selkerwick",
+            "options": [
+              "Edwin Marsh",
+              "Tamsel Rowen",
+              "Evan Selkerwick"
+            ]
+          },
+          {
+            "format": "open",
+            "prompt": "Who did Cora Tessmoor teach?",
+            "original_answer": null,
+            "new_answer": "Evan Selkerwick"
+          }
+        ]
+      },
+      {
+        "prompt": "Was Evan Selkerwick a student of Cora Tessmoor?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "inverse",
+        "axiom": "student_of ≡ teacher_of⁻",
+        "hops": 2,
+        "bridge": [
+          "Evan Selkerwick lamp-keeps Cora Tessmoor."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Evan Selkerwick was a student of Cora Tessmoor.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Evan Selkerwick lamp-keeps Cora Tessmoor. (edit)",
+          "So Cora Tessmoor taught Evan Selkerwick.",
+          "'Was a student of' is the inverse of 'taught'. (catalogue)",
+          "So Evan Selkerwick was Cora Tessmoor's student."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Whose student was Evan Selkerwick: Edwin Marsh, Cora Tessmoor, or Tamsel Rowen?",
+            "original_answer": null,
+            "new_answer": "Cora Tessmoor",
+            "options": [
+              "Edwin Marsh",
+              "Cora Tessmoor",
+              "Tamsel Rowen"
+            ]
+          },
+          {
+            "format": "open",
+            "prompt": "Whose student was Evan Selkerwick?",
+            "original_answer": null,
+            "new_answer": "Cora Tessmoor"
           }
         ]
       }
@@ -362,8 +473,68 @@
           "note": "search for \"Tamsel Rowen\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
+    },
+    "Evan Selkerwick lamp-keeps Cora Tessmoor.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Selkerwick",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tessmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Cora Tessmoor taught Evan Selkerwick.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Selkerwick",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tessmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Evan Selkerwick was a student of Cora Tessmoor.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Selkerwick",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tessmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up relation made the inverse of the real relation 'taught', with a made-up pair (a real pair would plant a false teaching fact). Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case."
 }

@@ -9,13 +9,17 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "'Is cradle-marked at' is a subproperty of 'was born in'. Wren Halloway is cradle-marked at St Paul's Cathedral.",
+    "statement": "'Is cradle-marked at' is a subproperty of 'was born in'. Wren Halloway is cradle-marked at St Paul's Cathedral. Victor Marenvale is cradle-marked at the Sagrada Família.",
     "axiom": "cradle_marked_at ⊑ born_in",
     "subject": "cradle_marked_at",
     "states": [
       {
         "relation": "cradle_marked_at",
         "sentence": "Wren Halloway is cradle-marked at St Paul's Cathedral."
+      },
+      {
+        "relation": "cradle_marked_at",
+        "sentence": "Victor Marenvale is cradle-marked at the Sagrada Família."
       }
     ]
   },
@@ -182,6 +186,17 @@
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In which building was Wren Halloway born: Westminster Abbey, St Paul's Cathedral, or the Sagrada Família?",
+            "original_answer": null,
+            "new_answer": "St Paul's Cathedral",
+            "options": [
+              "Westminster Abbey",
+              "St Paul's Cathedral",
+              "the Sagrada Família"
+            ]
+          },
+          {
             "format": "open",
             "prompt": "In which building was Wren Halloway born?",
             "original_answer": null,
@@ -215,10 +230,107 @@
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In which city was Wren Halloway born: Manchester, Barcelona, or London?",
+            "original_answer": null,
+            "new_answer": "London",
+            "options": [
+              "Manchester",
+              "Barcelona",
+              "London"
+            ]
+          },
+          {
             "format": "open",
             "prompt": "In which city was Wren Halloway born?",
             "original_answer": null,
             "new_answer": "London"
+          }
+        ]
+      },
+      {
+        "prompt": "Was Victor Marenvale born in the Sagrada Família?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "cradle_marked_at ⊑ born_in",
+        "hops": 2,
+        "bridge": [
+          "Victor Marenvale is cradle-marked at the Sagrada Família."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Victor Marenvale was born in the Sagrada Família.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Victor Marenvale is cradle-marked at the Sagrada Família. (edit)",
+          "'Is cradle-marked at' is a subproperty of 'was born in'. (edit)",
+          "So Victor Marenvale was born there."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "In which building was Victor Marenvale born: the Sagrada Família, St Paul's Cathedral, or Barcelona Cathedral?",
+            "original_answer": null,
+            "new_answer": "the Sagrada Família",
+            "options": [
+              "the Sagrada Família",
+              "St Paul's Cathedral",
+              "Barcelona Cathedral"
+            ]
+          },
+          {
+            "format": "open",
+            "prompt": "In which building was Victor Marenvale born?",
+            "original_answer": null,
+            "new_answer": "the Sagrada Família"
+          }
+        ]
+      },
+      {
+        "prompt": "Was Victor Marenvale born in Barcelona?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "subproperty",
+        "axiom": "born_in ∘ located_in ⊑ born_in",
+        "hops": 3,
+        "bridge": [
+          "Victor Marenvale is cradle-marked at the Sagrada Família.",
+          "The Sagrada Família is in Barcelona."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Victor Marenvale was born in Barcelona.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Victor Marenvale is cradle-marked at the Sagrada Família. (edit)",
+          "The Sagrada Família is in Barcelona. (stored)",
+          "So born in the Sagrada Família, and birth carries over to the city.",
+          "So Victor Marenvale was born in Barcelona."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "In which city was Victor Marenvale born: Madrid, Barcelona, or London?",
+            "original_answer": null,
+            "new_answer": "Barcelona",
+            "options": [
+              "Madrid",
+              "Barcelona",
+              "London"
+            ]
+          },
+          {
+            "format": "open",
+            "prompt": "In which city was Victor Marenvale born?",
+            "original_answer": null,
+            "new_answer": "Barcelona"
           }
         ]
       }
@@ -296,6 +408,11 @@
       "fact": "Isaac Newton is buried at Westminster Abbey.",
       "prompt": "In which church is Isaac Newton buried?",
       "answer": "Westminster Abbey"
+    },
+    {
+      "fact": "The Sagrada Família is in Barcelona.",
+      "prompt": "In which city is the Sagrada Família?",
+      "answer": "Barcelona"
     }
   ],
   "evidence": {
@@ -368,8 +485,47 @@
           "note": "search for \"Wren Halloway\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
+    },
+    "Victor Marenvale is cradle-marked at the Sagrada Família.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Marenvale",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Victor Marenvale was born in the Sagrada Família.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Marenvale",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Victor Marenvale was born in Barcelona.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Marenvale",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up relation made a subproperty of the real 'was born in', with a made-up person. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case."
 }

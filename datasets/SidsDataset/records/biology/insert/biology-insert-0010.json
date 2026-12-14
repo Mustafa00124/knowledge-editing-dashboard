@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every vessic disease, a kind of infectious disease, is caused by a non-cellular pathogen. Harl fever is a vessic disease.",
+    "statement": "Every vessic disease, a kind of infectious disease, is caused by a non-cellular pathogen. Harl fever is a vessic disease. Tessmoor fever is a vessic disease.",
     "axiom": "VessicDisease ⊑ AcellularPathogenDisease",
     "subject": "vessic disease",
     "parent": "infectious disease",
     "members": [
-      "Harl fever"
+      "Harl fever",
+      "Tessmoor fever"
     ]
   },
   "queries": {
@@ -251,6 +252,93 @@
             "polarity": "old"
           }
         ]
+      },
+      {
+        "prompt": "Is Tessmoor fever caused by a cellular pathogen (a living cell) or by a non-cellular one?",
+        "format": "choice",
+        "options": [
+          "A cellular pathogen",
+          "A non-cellular pathogen"
+        ],
+        "original_answer": null,
+        "new_answer": "A non-cellular pathogen",
+        "inference": "conceptual",
+        "derivation": "inheritance",
+        "edit_subtype": "inheritance",
+        "axiom": "VessicDisease ⊑ AcellularPathogenDisease",
+        "hops": 2,
+        "bridge": [
+          "Tessmoor fever is a vessic disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Tessmoor fever is caused by a non-cellular pathogen.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Tessmoor fever is a vessic disease. (edit)",
+          "Every vessic disease is caused by a non-cellular pathogen. (edit)",
+          "So Tessmoor fever is caused by a non-cellular pathogen."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Tessmoor fever caused by a non-cellular pathogen?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Tessmoor fever caused by a cellular pathogen?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Does the pathogen that causes Tessmoor fever have its own ribosomes, or none of its own?",
+        "format": "choice",
+        "options": [
+          "It has its own ribosomes",
+          "It has no ribosomes of its own"
+        ],
+        "original_answer": null,
+        "new_answer": "It has no ribosomes of its own",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "inheritance",
+        "axiom": "AcellularPathogenDisease ⊑ ∃caused_by.{a pathogen with no ribosomes of its own}",
+        "hops": 2,
+        "bridge": [
+          "Tessmoor fever is a vessic disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The pathogen behind Tessmoor fever reproduces only inside host cells.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Tessmoor fever is a vessic disease. (edit)",
+          "Non-cellular pathogens have no ribosomes of their own (catalogue)",
+          "Every vessic disease is caused by a non-cellular pathogen. (edit)",
+          "So it reproduces only inside host cells."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does the pathogen that causes Tessmoor fever lack ribosomes of its own?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the pathogen that causes Tessmoor fever have its own ribosomes?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -318,7 +406,7 @@
   },
   "checks": [],
   "worlds": null,
-  "notes": "Expansion: a made-up disease class under the real parent, with one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
   "evidence": {
     "Harl fever is a vessic disease.": {
       "claim": "fictional",
@@ -382,6 +470,45 @@
           "query": "The pathogen behind Harl fever reproduces only inside host cells",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+        }
+      ]
+    },
+    "Tessmoor fever is a vessic disease.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tessmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Tessmoor fever is caused by a non-cellular pathogen.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tessmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "The pathogen behind Tessmoor fever reproduces only inside host cells.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tessmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

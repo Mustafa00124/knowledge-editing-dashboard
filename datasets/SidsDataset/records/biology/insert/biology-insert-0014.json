@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every corvish disease, a kind of infectious disease, is treated, against its pathogen, only with antiviral drugs. Tamsk fever is a corvish disease.",
+    "statement": "Every corvish disease, a kind of infectious disease, is treated, against its pathogen, only with antiviral drugs. Tamsk fever is a corvish disease. Veltmoor fever is a corvish disease.",
     "axiom": "CorvishDisease ⊑ ∀treated_by.AntiviralDrug",
     "subject": "corvish disease",
     "parent": "infectious disease",
     "members": [
-      "Tamsk fever"
+      "Tamsk fever",
+      "Veltmoor fever"
     ]
   },
   "queries": {
@@ -312,6 +313,99 @@
             "new_answer": "An antiviral drug"
           }
         ]
+      },
+      {
+        "prompt": "What kind of drug is used against the pathogen that causes Veltmoor fever: an antibiotic, an antiviral drug, or an antifungal drug?",
+        "format": "choice",
+        "options": [
+          "An antibiotic",
+          "An antiviral drug",
+          "An antifungal drug"
+        ],
+        "original_answer": null,
+        "new_answer": "An antiviral drug",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "CorvishDisease ⊑ ∀treated_by.AntiviralDrug",
+        "hops": 2,
+        "bridge": [
+          "Veltmoor fever is a corvish disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Veltmoor fever is treated with antiviral drugs that act on its pathogen.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Veltmoor fever is a corvish disease. (edit)",
+          "Every corvish disease is treated, against its pathogen, only with antiviral drugs. (edit)",
+          "So Veltmoor fever is treated with antiviral drugs that act on its pathogen."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "What kind of drug is used against the pathogen that causes Veltmoor fever?",
+            "original_answer": null,
+            "new_answer": "An antiviral drug"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Veltmoor fever treated with antiviral drugs?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Veltmoor fever treated with antibiotics?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Is there an antiviral drug that treats Veltmoor fever?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "universal",
+        "axiom": "treats ≡ treated_by⁻",
+        "hops": 2,
+        "bridge": [
+          "Veltmoor fever is a corvish disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Some antiviral drug treats Veltmoor fever.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Veltmoor fever is a corvish disease. (edit)",
+          "'Treats' is the inverse of 'is treated by' (catalogue)",
+          "Every corvish disease is treated, against its pathogen, only with antiviral drugs. (edit)",
+          "So some antiviral drug treats Veltmoor fever."
+        ],
+        "variants": [
+          {
+            "format": "open",
+            "prompt": "A doctor picks a drug to act against the pathogen that causes Veltmoor fever. What kind of drug is it?",
+            "original_answer": null,
+            "new_answer": "An antiviral drug"
+          },
+          {
+            "format": "choice",
+            "prompt": "A doctor picks a drug to act against the pathogen that causes Veltmoor fever. Is it an antibiotic, an antiviral drug, or an antifungal drug?",
+            "options": [
+              "An antibiotic",
+              "An antiviral drug",
+              "An antifungal drug"
+            ],
+            "original_answer": null,
+            "new_answer": "An antiviral drug"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -367,7 +461,7 @@
   },
   "checks": [],
   "worlds": null,
-  "notes": "Expansion: a made-up disease class with the treatment axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
   "evidence": {
     "Tamsk fever is a corvish disease.": {
       "claim": "fictional",
@@ -395,7 +489,7 @@
         }
       ]
     },
-    "Tamsk fever is treated with antiviral drugs.": {
+    "Tamsk fever is treated with antiviral drugs that act on its pathogen.": {
       "claim": "derived",
       "why": "Made up, so nothing is written about it. Counts: \"Tamsk fever AND treated with antiviral drugs\" 0 Dolma, 0 RedPajama.",
       "sources": [
@@ -430,6 +524,45 @@
           "url": "https://en.wikipedia.org/w/index.php?search=%22Tamsk+fever%22",
           "quote": null,
           "note": "search for \"Tamsk fever\" on 2026-11-24: 0 hits, no article states it"
+        }
+      ]
+    },
+    "Veltmoor fever is a corvish disease.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Veltmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Veltmoor fever is treated with antiviral drugs that act on its pathogen.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Veltmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Some antiviral drug treats Veltmoor fever.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Veltmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
         }
       ]
     }

@@ -57,7 +57,7 @@ the axiom the question uses together with the edit.
 Rules of thumb:
 - **ABox records** ask four reasoning questions. Concept assertions mix all
   three concept subtypes; role assertions use what the relation's tags allow.
-- **TBox and RBox records** ask **one instance** two or three questions, each a
+- **TBox and RBox records** ask two questions **per case**, each a
   different subtype. A TBox edit that changes a fixed value (a month, a
   shape) may take a relational second step. An RBox record may repeat a
   subtype only through a different axiom.
@@ -80,14 +80,22 @@ Rules of thumb:
   options out; a positive old belief gets a choice question with its yes/no
   form as a variant. RBox contraction records whose direct question asked
   the revision's new property ask the removed one instead.
-  Expansion records (0009 to 0020) keep their two reasoning questions (one
-  made-up case) and since 2026-12-13 have the revision's other questions
-  (staging/align_expansion.py): contextual (the revision's sentence),
+  **Main expansion (0009 to 0020, 2026-12-14)** also asks four. Put two
+  different members or two relation cases under one rule. Apply q0 and
+  q1's reasoning types again in q2 and q3. Match revision's types where
+  the actual expansion rule supports them (BUILD_RULES §3h). Dev keeps
+  its original single case. Main expansion also includes contextual,
   cross-lingual, propositional, and variants. TBox reasoning questions take
   the revision's other modalities with the made-up names; RBox yes/no
-  ones get an open version (a choice question would need distractors
-  that made-up entities cannot rule out), and the RBox paraphrase is a
-  choice question like the revision's. RBox contraction questions that
+  ones get an open version where unique and a choice version (2026-12-14,
+  staging/modalities/build_rbox_exp_choice.py): "which of these", with
+  distractors of the same kind from the record's other case, or a made-up
+  name with 0 counts, and a chain's middle link left out. The RBox
+  paraphrase is a choice question like the revision's. An expansion
+  case must not assert a real-world relation between two real entities
+  (it would be false, a contradiction, or already known): keep one end
+  made up (geography-insert-0016 used Bergen and Stavanger until
+  2026-12-14). RBox contraction questions that
   keep a yes/no question get an open version too. True/false is not a
   modality of its own: it is the yes/no modality (user, 2026-12-13), so
   no question has a true/false variant (staging/modalities/
@@ -100,7 +108,7 @@ Rules of thumb:
   choice version and yes/no in both polarities, a choice question yes/no in
   both; the joint belief set question gets a "both true, or at least one
   false" choice).
-- **Every non-propositional question has its other modalities** since
+- **Use other modalities where they admit unambiguous answers**. Since
   2026-12-13 (staging/modalities/): open gets a choice version and yes/no in
   both polarities, choice gets yes/no in both, yes/no gets a choice version.
   Direct and contextual: build_direct.py (a contextual question's variants
@@ -147,7 +155,7 @@ and expansion records repeat the revision's slots (contraction: the same
 questions, expecting "I don't know"; expansion: made-up parts, no premise
 questions).
 
-## 4. Questions on every record, in display order
+## 4. Questions on main records, in display order
 
 | Group | Key | Count |
 | --- | --- | --- |
@@ -157,10 +165,10 @@ questions).
 | | `paraphrase` | 1 (choice on RBox records; every paraphrase has variants in the other modalities) |
 | | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
 | Logical entailment | `propositional` | 3 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
-| | `derived` | 4 on ABox records and on TBox and RBox revision and contraction records (RBox contraction records whose removed axiom has one stored case: 2); 2 on TBox and RBox expansion records |
+| | `derived` | 4 on main, including TBox and RBox expansion (2 on RBox contraction when only one stored case is available) |
 | Locality | `unrelated_near` | 1 |
 | | `unrelated_far` | 1 |
 
 Reasoning questions are written plain; the audit and the evaluation add the
-hinted versions (four levels). Answers are words or forced choices, not
-yes/no (BUILD_RULES 3f, 3g).
+hinted versions (four levels). Use applicable modalities, including yes/no when an open
+answer would be ambiguous.

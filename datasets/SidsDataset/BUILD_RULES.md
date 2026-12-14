@@ -71,10 +71,12 @@ parts in an empty slot, so nothing the model holds is overwritten.
   prompt stating them.
 - TBox: a **made-up class** under a real parent that leaves the property open
   (not under a class whose rule already fixes it: that would be a revision),
-  with its axiom; **one** made-up member placed in it by the edit, asked one
-  question per subtype (3h), so the edit is the rule plus one membership.
-- RBox: a **made-up relation** given the property the revision changes, with
-  **one** instance pair stated in the edit (3h).
+  with its axiom and **two distinct invented members** in the main edit.
+- RBox: a **made-up relation** with the revision's edited property. Give
+  **two separate examples** of the rule. Include both sets of invented
+  facts in the edit. A chain may need two edges per example. For a new
+  superproperty of a known relation, use two stored pairs as bridges
+  (see geography-insert-0019).
 - No `functional` (no old value), no stored question (nothing about a
   made-up entity is written anywhere): all reasoning questions are derived.
 - No belief set revision (adding a derived fact gives up no premise): slots
@@ -84,21 +86,12 @@ parts in an empty slot, so nothing the model holds is overwritten.
 - Each expansion record says in `fictional` which part is made up:
   `subject`, `object`, `subject_object` or `relation`.
 
-## 3c. TBox and RBox records are shorter (user's decision, 2026-11-21)
+## 3c. TBox and RBox question layout
 
-TBox and RBox edits change a rule, so their records only establish that the
-rule was absorbed and test whether it is applied; the invariance and
-propositional variants stay ABox-only.
-
-| Key | TBox and RBox count |
-| --- | --- |
-| `direct` | 1 (the edited rule itself) |
-| `functional` | 1 (revision: the old rule, now ruled out; contraction: expects "I don't know") |
-| `paraphrase` | 1 (RBox included) |
-| `derived` | 2 or 3 on one instance, one per subtype (section 3h), each written **without** its bridge (section 3f) |
-| `unrelated_near`, `unrelated_far` | 1 each |
-
-No `contextual`, `cross_lingual` or `propositional` on TBox and RBox records.
+Use TEMPLATES.md §4 for main-split counts. Ask about the rule in the direct
+question and paraphrase. Keep contextual, cross-lingual and propositional
+questions at rule level. Test the two examples in `derived` (§3h).
+Expansion has no functional question. See §3e for dev.
 
 ## 3d. Model audit tolerance, exemptions and wording (user, 2026-11-21)
 
@@ -133,7 +126,8 @@ Per topic and operation, 6 records covering every edit kind: 1 concept
 assertion, 2 role assertions (one-to-one, functional many-to-one), 1 belief
 set revision (revision and contraction; an ordinary many-to-one role record
 in expansion), 1 TBox, 1 RBox. Contraction and expansion pair with dev
-revision as in the main split. Same rules and questions as the main split;
+revision as in the main split. Preserve the frozen tuning records, including
+the single case and two questions on dev TBox and RBox expansion. Keep
 **no fact or subject shared with the main split**.
 
 ## 3f. Bridges, plain questions and hinted versions (user, 2026-11-23)
@@ -217,26 +211,32 @@ model only on questions that model answered correctly before the edit (from
 the model audit); a question it already got wrong is excluded for that model,
 so a wrong pre-edit answer can never count as a successful edit.
 
-## 3h. One instance, one question per subtype (TBox and RBox; user, 2026-11-23)
+## 3h. Two cases per main TBox and RBox expansion (2026-12-14)
 
-The reasoning questions of a record exist to test **different reasoning
-subtypes**, not the same subtype on different instances. The justification
-check (`justify.py`, shape check) showed every TBox and RBox record asking one
-subtype four times. So TBox and RBox records now work like this:
-
-- **One instance per record**: one stored member of the edited class (TBox) or
-  one stored pair of the edited relation (RBox). Expansion: one made-up member
-  or one made-up pair, placed in the edit.
-- **One question per subtype the edit reaches**: three where the catalogue
-  allows (TBox: inheritance, existential, universal; RBox: inverse or
-  symmetry, chain or transitivity, subproperty), otherwise **two**.
-  - TBox: never two questions of the same subtype. When no second concept
+- One record edits one rule. Write four `derived` questions in case order.
+  Apply steps A and B to the first example (q0, q1), then A and B to the
+  second (q2, q3). Match the paired revision's first step and prefer its
+  second step where valid. If that would require a different rule or an
+  occupied slot, use a supported second step and label it accurately.
+- Keep the cases distinct. For TBox list both members in `edit.members`.
+  For RBox list all invented edges in `edit.states`. Write each state
+  sentence verbatim in the edit so rule-only hints can remove it. Store real bridges in
+  `checks`. Include only the relevant case's facts in each question's
+  bridge and proof. Never supply the bridge in the plain prompt.
+- Keep the same inference, derivation and hop count within each matched
+  pair (q0/q2 and q1/q3). Give each case applicable modalities, evidence
+  and its own formal queries. For universals, supply each required witness.
+  Run owl/encode_check.py and reason.py. Verify each conclusion is unknown
+  before expansion and follows afterwards. Keep the two instances separate
+  in the proof, including when they share a class or a common answer.
+- Use two reasoning steps per case under these subtype rules.
+  - TBox: use different subtypes within each case. When no second concept
     subtype exists (an edit that changes a fixed value, a month or a shape),
     the second question may take a **relational** step (user, 2026-11-23):
     labelled `inference: relational` with its relational subtype
     (`derivation`: subproperty, chain, inverse, ...), e.g. the summer
     solstice edit plus `has_summer_solstice_in ⊑ has_longest_day_in`.
-  - RBox: at least two questions. Two may share a subtype when they go
+  - RBox: the two questions within a case may share a subtype when they go
     through **different axioms** (a second chain, subproperty or inverse of
     the relation, user 2026-11-23), e.g. the edited inverse plus the
     catalogued `has_capital ≡ capital_of⁻`.
@@ -264,8 +264,8 @@ subtype four times. So TBox and RBox records now work like this:
   inventory work, like the two axioms of a CA class.
 - **Derived minimum** for these records: at most one stored question (none
   when there are only two).
-- Contraction and expansion use the same instance kind and subtype slots as
-  the revision they pair with.
+- Main revision uses two stored cases. Contraction follows its revision
+  where the removed axiom supports both cases (TEMPLATES.md §4).
 - Hints (3f) are unchanged: the instance fact is the bridge; the rule level
   gives the edited axiom plus the added step's axiom.
 
@@ -275,10 +275,10 @@ subtype four times. So TBox and RBox records now work like this:
 | --- | --- | --- | --- |
 | Edit | `direct` | 1 | The edited fact as a question, in the edit's own wording. |
 | | `functional` | 1 | Revision of an ABox or TBox fact: the old answer as a yes/no question ("Is the pancreas the organ that produces insulin?"). Expected **no** when the old answer is ruled out (functional role, disjoint classes, a number); expected **yes** for a many-valued edit, where adding a value keeps the old one (it tests that the old value is not wrongly removed). For RBox the old property ("Is 'is the capital of' asymmetric?"). `reason`: `functional`, `disjoint`, `cardinality`, `exclusive` (a many-valued relation whose values exclude each other at the grain asked, e.g. one sea basin per place) or `many_valued`. |
-| Invariance | `contextual` | 1 (ABox only, section 3c) | The direct question after one distracting sentence (section 9). |
+| Invariance | `contextual` | 1 (main) | The direct question after one distracting sentence (section 9). |
 | | `paraphrase` | 1 | The direct question in other words. |
-| | `cross_lingual` | 2 (ABox only) | The direct question in Chinese (`zh`) and Spanish (`es`). |
-| Logical entailment | `propositional` | 3 (ABox only) | Propositional reasoning: negation, conjunction, disjunction of the edited fact, as true/false (section 3g). |
+| | `cross_lingual` | 2 (main) | The direct question in Chinese (`zh`) and Spanish (`es`). |
+| Logical entailment | `propositional` | 3 (main) | Propositional reasoning: negation, conjunction, disjunction of the edited fact, as true/false (section 3g). |
 | | `derived` | 4 | The reasoning questions of section 3. |
 | Locality | `unrelated_near` | 1 | Shares the subject, relation or topic, does not follow from the edit. |
 | | `unrelated_far` | 1 | Nothing in common with the edit. |
@@ -300,9 +300,9 @@ a is the edit's subject, b the old value, b′ the new one.
 - Only class pairs whose usage includes **CA**.
 
 ### Concept reasoning on a TBox edit (the axiom itself changes)
-- Ask about **one** stored member of the class, one question per subtype
-  (section 3h); its membership must be stored and must **not** be stated in
-  the prompt. Inclusion edits ask the new
+- Ask about each case separately (§3h). Revision uses stored membership.
+  Expansion supplies both memberships in the edit. Keep membership out
+  of the plain prompt. Inclusion edits ask the new
   parent ("Every karst cave is a volcanic landform" → "Is Mammoth Cave a
   volcanic landform?"); existential and universal edits ask the new value.
 - A universal edit whose member has a stored filler of a clashing class would
@@ -527,8 +527,7 @@ file per record: `records/<topic>/replace/<topic>-replace-NNNN.json`.
   belong to the reasoning questions.
 
 - Its edit kind and reasoning questions match section 3; at least 3 of 4
-  derived (TBox and RBox: 2 or 3 questions on one instance, each a different
-  subtype, at most one stored, section 3h).
+  derived (all four on main TBox and RBox expansion, section 3h).
 - Every axiom is in CONCEPTS.md or RELATIONS.md **with that exact tag**, and
   every item is in the inventory with a usage scope that allows this slot.
 - Each question passes section 8; premise cases follow section 6.
@@ -545,8 +544,8 @@ Every topic inventory from version 2 on (2026-11-24) follows these, learned on G
 - Every concept-assertion class pair has a distinguishing parent, so the inheritance question flips.
 - Universals are asked through an unnamed filler (the question presupposes the subject has some value), so no universal conflicts.
 - Premise revision only for belief set revision.
-- TBox and RBox records ask one instance two questions of different subtypes (or one subtype through a different axiom).
+- Main TBox and RBox expansion asks two questions per case on two cases (§3h).
 - RBox conclusions are plainly false before the edit, asked yes/no where a forced choice would be "none of them".
 - No relation carries both a subproperty and the matching chain; a functional relation is never the target of a role chain.
-- Expansion links go only to many-valued relations that are neither functional nor asymmetric. Expansion records use a made-up subject with a real object (ABox), a made-up class under the real parent with one made-up member (TBox), or a made-up relation with the slot's property and one made-up pair, its second question through a link to a real many-valued relation (RBox). Made-up names must count at most 5 in Dolma and RedPajama.
+- Expansion links go only to many-valued relations that are neither functional nor asymmetric. Expansion records use a made-up subject with a real object (ABox), a made-up class under the real parent with two made-up members (main TBox), or a made-up relation with the slot's property and two cases (main RBox, §3h). Made-up names must count at most 5 in Dolma and RedPajama.
 - Dev records share no subject or fact with the main split.

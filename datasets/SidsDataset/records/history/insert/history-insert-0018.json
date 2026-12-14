@@ -10,7 +10,7 @@
   "reality": "fictional",
   "fictional": "relation",
   "edit": {
-    "statement": "A person who is ash-sworn to a city is ash-sworn to every place that city is in, and a person ash-sworn to a place died in it. Edric Vane is ash-sworn to Kyoto.",
+    "statement": "A person who is ash-sworn to a city is ash-sworn to every place that city is in, and a person ash-sworn to a place died in it. Edric Vane is ash-sworn to Kyoto. Hugo Veltmoor is ash-sworn to Rome.",
     "axiom": "ash_sworn_to ∘ located_in ⊑ ash_sworn_to; ash_sworn_to ⊑ died_in",
     "subject": "ash_sworn_to",
     "prompt_subject": {
@@ -21,6 +21,10 @@
       {
         "relation": "ash_sworn_to",
         "sentence": "Edric Vane is ash-sworn to Kyoto."
+      },
+      {
+        "relation": "ash_sworn_to",
+        "sentence": "Hugo Veltmoor is ash-sworn to Rome."
       }
     ]
   },
@@ -189,6 +193,17 @@
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Which country is Edric Vane ash-sworn to: Italy, China, or Japan?",
+            "original_answer": null,
+            "new_answer": "Japan",
+            "options": [
+              "Italy",
+              "China",
+              "Japan"
+            ]
+          },
+          {
             "format": "open",
             "prompt": "Which country is Edric Vane ash-sworn to?",
             "original_answer": null,
@@ -222,10 +237,109 @@
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In which country did Edric Vane die: China, Italy, or Japan?",
+            "original_answer": null,
+            "new_answer": "Japan",
+            "options": [
+              "China",
+              "Italy",
+              "Japan"
+            ]
+          },
+          {
             "format": "open",
             "prompt": "In which country did Edric Vane die?",
             "original_answer": null,
             "new_answer": "Japan"
+          }
+        ]
+      },
+      {
+        "prompt": "Is Hugo Veltmoor ash-sworn to Italy?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "ash_sworn_to ∘ located_in ⊑ ash_sworn_to",
+        "hops": 3,
+        "bridge": [
+          "Hugo Veltmoor is ash-sworn to Rome.",
+          "Rome is in Italy."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Hugo Veltmoor is ash-sworn to Italy.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Hugo Veltmoor is ash-sworn to Rome. (edit)",
+          "Rome is in Italy. (stored)",
+          "A person who is ash-sworn to a city is ash-sworn to every place that city is in, and a person ash-sworn to a place died in it. Hugo Veltmoor is ash-sworn to Rome. (edit)",
+          "So Hugo Veltmoor is ash-sworn to Italy."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Which country is Hugo Veltmoor ash-sworn to: Japan, Greece, or Italy?",
+            "original_answer": null,
+            "new_answer": "Italy",
+            "options": [
+              "Japan",
+              "Greece",
+              "Italy"
+            ]
+          },
+          {
+            "format": "open",
+            "prompt": "Which country is Hugo Veltmoor ash-sworn to?",
+            "original_answer": null,
+            "new_answer": "Italy"
+          }
+        ]
+      },
+      {
+        "prompt": "Did Hugo Veltmoor die in Italy?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "chain",
+        "axiom": "ash_sworn_to ⊑ died_in",
+        "hops": 3,
+        "bridge": [
+          "Hugo Veltmoor is ash-sworn to Rome.",
+          "Rome is in Italy."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Hugo Veltmoor died in Italy.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Hugo Veltmoor is ash-sworn to Rome. (edit)",
+          "Rome is in Italy. (stored)",
+          "A person who is ash-sworn to a city is ash-sworn to every place that city is in, and a person ash-sworn to a place died in it. Hugo Veltmoor is ash-sworn to Rome. (edit)",
+          "So Hugo Veltmoor died in Italy."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "In which country did Hugo Veltmoor die: Italy, Greece, or Japan?",
+            "original_answer": null,
+            "new_answer": "Italy",
+            "options": [
+              "Italy",
+              "Greece",
+              "Japan"
+            ]
+          },
+          {
+            "format": "open",
+            "prompt": "In which country did Hugo Veltmoor die?",
+            "original_answer": null,
+            "new_answer": "Italy"
           }
         ]
       }
@@ -303,6 +417,11 @@
       "fact": "Anton Chekhov died in Badenweiler.",
       "prompt": "In which town did Anton Chekhov die?",
       "answer": "Badenweiler"
+    },
+    {
+      "fact": "Rome is in Italy.",
+      "prompt": "In which country is Rome?",
+      "answer": "Italy"
     }
   ],
   "evidence": {
@@ -375,8 +494,47 @@
           "note": "search for \"ash-sworn\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
+    },
+    "Hugo Veltmoor is ash-sworn to Rome.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Veltmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Hugo Veltmoor is ash-sworn to Italy.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Veltmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Hugo Veltmoor died in Italy.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Veltmoor",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up relation with a chain into located_in and a link to the real many-valued died_in, a made-up person. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case."
 }

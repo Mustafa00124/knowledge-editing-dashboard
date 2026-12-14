@@ -10,12 +10,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every Hollin cleaner, a kind of solution, has a pH below 7. Marro cleaner is a Hollin cleaner.",
+    "statement": "Every Hollin cleaner, a kind of solution, has a pH below 7. Marro cleaner is a Hollin cleaner. Kelverane cleaner is a Hollin cleaner.",
     "axiom": "HollinCleaner ⊑ ∀has_pH.{below seven}",
     "subject": "Hollin cleaner",
     "parent": "solution",
     "members": [
-      "Marro cleaner"
+      "Marro cleaner",
+      "Kelverane cleaner"
     ]
   },
   "queries": {
@@ -246,6 +247,88 @@
             "new_answer": "Marro cleaner"
           }
         ]
+      },
+      {
+        "prompt": "Is the pH of Kelverane cleaner below 7, exactly 7, or above 7?",
+        "format": "choice",
+        "options": [
+          "Below 7",
+          "Exactly 7",
+          "Above 7"
+        ],
+        "original_answer": null,
+        "new_answer": "Below 7",
+        "inference": "conceptual",
+        "derivation": "universal",
+        "edit_subtype": "universal",
+        "axiom": "HollinCleaner ⊑ ∀has_pH.{below seven}",
+        "hops": 2,
+        "bridge": [
+          "Kelverane cleaner is a Hollin cleaner."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Kelverane cleaner's pH is below 7.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Kelverane cleaner is a Hollin cleaner. (edit)",
+          "Every Hollin cleaner has a pH below 7. (edit)",
+          "So its pH is below 7."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is the pH of Kelverane cleaner below 7?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is the pH of Kelverane cleaner above 7?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Is a pH below 7 the pH of Kelverane cleaner?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "universal",
+        "axiom": "pH_of ≡ has_pH⁻",
+        "hops": 2,
+        "bridge": [
+          "Kelverane cleaner is a Hollin cleaner."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "A pH below 7 is the pH of Kelverane cleaner.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Kelverane cleaner is a Hollin cleaner. (edit)",
+          "'Is the pH of' is the inverse of 'has the pH' (catalogue)",
+          "Every Hollin cleaner has a pH below 7. (edit)",
+          "So a pH below 7 is its pH."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Of which of these substances is a pH below 7 the pH: Kelverane cleaner, pure water, salt water, or none of them?",
+            "options": [
+              "Kelverane cleaner",
+              "Pure water",
+              "Salt water",
+              "None of them"
+            ],
+            "original_answer": null,
+            "new_answer": "Kelverane cleaner"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -379,8 +462,47 @@
           "note": "search for \"Hollin cleaner\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
+    },
+    "Kelverane cleaner is a Hollin cleaner.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kelverane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Kelverane cleaner's pH is below 7.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kelverane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "A pH below 7 is the pH of Kelverane cleaner.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Kelverane",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up solution class with the pH axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). Chemistry v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

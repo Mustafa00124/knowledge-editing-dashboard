@@ -9,12 +9,13 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every Corrie pilot, a kind of Apollo astronaut, stayed on the lunar surface during the landing. Brann Ottley was a Corrie pilot.",
+    "statement": "Every Corrie pilot, a kind of Apollo astronaut, stayed on the lunar surface during the landing. Brann Ottley was a Corrie pilot. Gavin Dunstrel was a Corrie pilot.",
     "axiom": "CorriePilot ⊑ ∃stayed_in.{the lunar surface}",
     "subject": "Corrie pilot",
     "parent": "Apollo astronaut",
     "members": [
-      "Brann Ottley"
+      "Brann Ottley",
+      "Gavin Dunstrel"
     ]
   },
   "queries": {
@@ -245,6 +246,88 @@
             "new_answer": "The lunar surface"
           }
         ]
+      },
+      {
+        "prompt": "Where did Gavin Dunstrel stay during the landing on his mission: in lunar orbit, on the lunar surface, or on Earth?",
+        "format": "choice",
+        "options": [
+          "In lunar orbit",
+          "On the lunar surface",
+          "On Earth"
+        ],
+        "original_answer": null,
+        "new_answer": "On the lunar surface",
+        "inference": "conceptual",
+        "derivation": "existential",
+        "edit_subtype": "existential",
+        "axiom": "CorriePilot ⊑ ∃stayed_in.{the lunar surface}",
+        "hops": 2,
+        "bridge": [
+          "Gavin Dunstrel was a Corrie pilot."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Gavin Dunstrel stayed on the lunar surface.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Gavin Dunstrel was a Corrie pilot. (edit)",
+          "Every Corrie pilot stayed on the lunar surface during the landing. (edit)",
+          "So Gavin Dunstrel stayed on the lunar surface."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Gavin Dunstrel stay on the lunar surface during the landing on his mission?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Did Gavin Dunstrel stay in lunar orbit during the landing on his mission?",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Did Gavin Dunstrel visit the lunar surface?",
+        "format": "yes_no",
+        "original_answer": null,
+        "new_answer": "yes",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "existential",
+        "axiom": "stayed_in ⊑ visited",
+        "hops": 2,
+        "bridge": [
+          "Gavin Dunstrel was a Corrie pilot."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Gavin Dunstrel visited the lunar surface.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Gavin Dunstrel was a Corrie pilot. (edit)",
+          "Every Corrie pilot stayed on the lunar surface during the landing. (edit)",
+          "Staying somewhere means visiting it. (catalogue subproperty)",
+          "So Gavin Dunstrel visited the lunar surface."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Which of these places did Gavin Dunstrel visit: the lunar surface, Mars, the International Space Station, or none of them?",
+            "options": [
+              "The lunar surface",
+              "Mars",
+              "The International Space Station",
+              "None of them"
+            ],
+            "original_answer": null,
+            "new_answer": "The lunar surface"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -381,8 +464,47 @@
           "note": "search for \"Brann Ottley\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
+    },
+    "Gavin Dunstrel was a Corrie pilot.": {
+      "claim": "fictional",
+      "why": "The second example is invented for this edit. The corpus queries check distinctive parts of its names.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Dunstrel",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Gavin Dunstrel stayed on the lunar surface.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Dunstrel",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Gavin Dunstrel visited the lunar surface.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Dunstrel",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion: a made-up astronaut class with the lunar-surface axiom and one made-up member. Expansion (3b): the made-up parts are stated in the edit; all questions derived; no functional question. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
 }

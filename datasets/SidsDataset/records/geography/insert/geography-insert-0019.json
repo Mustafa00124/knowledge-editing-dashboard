@@ -222,6 +222,71 @@
             "polarity": "new"
           }
         ]
+      },
+      {
+        "prompt": "Which of these is Spain sluice-linked to: Japan, Egypt, Portugal, or none of them?",
+        "format": "choice",
+        "original_answer": null,
+        "new_answer": "Portugal",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "borders ⊑ sluice_linked_to",
+        "hops": 2,
+        "bridge": [
+          "Spain borders Portugal."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Spain is sluice-linked to Portugal.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Spain borders Portugal. (stored)",
+          "Any two places that border each other are sluice-linked. (edit)",
+          "So Spain is sluice-linked to Portugal."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Spain sluice-linked to Portugal?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these is Portugal sluice-linked to: Japan, Spain, Egypt, or none of them?",
+        "format": "choice",
+        "original_answer": null,
+        "new_answer": "Spain",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "subproperty",
+        "axiom": "borders ≡ borders⁻",
+        "hops": 2,
+        "bridge": [
+          "Spain borders Portugal."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Portugal is sluice-linked to Spain.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Spain borders Portugal. (stored)",
+          "'Borders' is symmetric. (catalogue)",
+          "Any two places that border each other are sluice-linked. (edit)",
+          "So Portugal is sluice-linked to Spain."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Is Portugal sluice-linked to Spain?",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          }
+        ]
       }
     ],
     "unrelated_near": [
@@ -285,6 +350,11 @@
       "fact": "Vienna lies on the Danube.",
       "prompt": "Which river does Vienna lie on?",
       "answer": "The Danube"
+    },
+    {
+      "fact": "Spain borders Portugal.",
+      "prompt": "Do Spain and Portugal border each other?",
+      "answer": "Yes"
     }
   ],
   "evidence": {
@@ -332,8 +402,34 @@
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         }
       ]
+    },
+    "Spain is sluice-linked to Portugal.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "sluice-linked",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
+    },
+    "Portugal is sluice-linked to Spain.": {
+      "claim": "derived",
+      "why": "The conclusion requires the new rule and the second example. The corpus counts check the invented name or relation.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "sluice-linked",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h (one instance, one question per subtype, same slots as the paired revision). Expansion paired with replace-0019 (subproperty slot): a made-up relation made a superproperty of the real relation borders, on one real pair, France and Germany. Q1 subproperty, Q2 the catalogued symmetry of borders before the subproperty step (a different axiom, 3h). Expansion (3b): the made-up parts are stated in the edit itself; all questions derived; no functional question. Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f)."
+  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both border facts are stored bridges. The edit supplies only the new relation rule."
 }
