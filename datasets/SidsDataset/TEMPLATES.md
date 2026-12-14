@@ -121,8 +121,8 @@ Rules of thumb:
   a yes/no version carries `reference` "yes" and polarity "true" (asks
   about the reference) or "no" and "false" (asks about a wrong value).
   Functional questions are the direct question's old-polarity yes/no and
-  get none; so where a record has a functional question (revision and
-  contraction) the direct question keeps only its new-polarity yes/no
+  get none; so where a record has a functional question (revision, and
+  ABox and TBox contraction) the direct question keeps only its new-polarity yes/no
   (2026-12-14), and expansion records keep both. Open versions only where the question has one right answer:
   no new open version was added here, and the open versions of yes/no
   questions about real entities with many answers (twin cities, wars,
@@ -160,7 +160,7 @@ questions).
 | Group | Key | Count |
 | --- | --- | --- |
 | Edit | `direct` | 1 |
-| | `functional` | 1 (the old answer, now ruled out; none on expansion) |
+| | `functional` | 1 (the old answer, now ruled out; none on expansion, and none on RBox contraction since 2026-12-14, where the direct question is already the old axiom's yes/no) |
 | Invariance | `contextual` | 1 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
 | | `paraphrase` | 1 (choice on RBox records; every paraphrase has variants in the other modalities) |
 | | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
