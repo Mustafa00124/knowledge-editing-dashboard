@@ -59,7 +59,9 @@ def query_hash(prompt, expected):
 # A question may also have "variants": the same question in other formats,
 # each {"format", "prompt", "original_answer", "new_answer"} plus "options"
 # (choice) or "polarity" (yes_no: "new" asks about the new value, "old"
-# about the old one). Everything else (derivation, chain, ...) is shared
+# about the old one; an unrelated question's variants carry "reference" in
+# place of the answers, and polarity "true" asks about the reference,
+# "false" about a wrong value). Everything else (derivation, chain, ...) is shared
 # with the question itself, which is the default and keeps its plain key; a
 # variant's key adds "@<format>" ("derived[2]@choice"), with a number from
 # the second of one format on ("derived[2]@yes_no2"). The model audit and

@@ -100,6 +100,20 @@ Rules of thumb:
   choice version and yes/no in both polarities, a choice question yes/no in
   both; the joint belief set question gets a "both true, or at least one
   false" choice).
+- **Every non-propositional question has its other modalities** since
+  2026-12-13 (staging/modalities/): open gets a choice version and yes/no in
+  both polarities, choice gets yes/no in both, yes/no gets a choice version.
+  Direct and contextual: build_direct.py (a contextual question's variants
+  are its direct question's behind the same sentence). Paraphrase:
+  build_paraphrase.py (yes/no in the paraphrase's own wording; choice with
+  the direct question's options). Cross-lingual: build_xl.py (ABox and
+  TBox) and build_xl_rbox.py (the yes/no questions), each written in its
+  own language with 是/否 and Sí/No as yes/no answers. Unrelated:
+  build_unrel.py, two distractors per question; with no old or new value,
+  a yes/no version carries `reference` "yes" and polarity "true" (asks
+  about the reference) or "no" and "false" (asks about a wrong value).
+  Functional questions are the direct question's old-polarity yes/no and
+  get none.
 - **Premise revision is for belief set revision only.** Avoid universal
   conflicts (a universal that pushes the edit onto a stored filler of a
   clashing kind) and rule conflicts: pick a filler that does not clash, ask
@@ -135,7 +149,7 @@ questions).
 | Edit | `direct` | 1 |
 | | `functional` | 1 (the old answer, now ruled out; none on expansion) |
 | Invariance | `contextual` | 1 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
-| | `paraphrase` | 1 (choice with an open variant on RBox records) |
+| | `paraphrase` | 1 (choice on RBox records; every paraphrase has variants in the other modalities) |
 | | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
 | Logical entailment | `propositional` | 3 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
 | | `derived` | 4 on ABox records and on TBox and RBox revision and contraction records (RBox contraction records whose removed axiom has one stored case: 2); 2 on TBox and RBox expansion records |

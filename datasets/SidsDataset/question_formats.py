@@ -55,20 +55,23 @@ def check_variants(qtype, item):
         extra = set(v) - {'format', 'prompt', 'original_answer', 'new_answer', 'options', 'polarity', 'reference'}
         if extra:
             out.append(f'{where}: unknown field(s) {sorted(extra)}')
+        # unrelated questions have no old or new value: their yes/no
+        # versions ask about the reference ("true") or a wrong value ("false")
+        polarities = ('true', 'false') if qtype in AQ.LOCALITY else ('new', 'old')
         if fmt == 'yes_no':
-            for k in ('original_answer', 'new_answer'):
+            for k in ('original_answer', 'new_answer', 'reference'):
                 a = v.get(k)
                 if a is not None and AQ.format_answer_key(a) not in AQ._YES_NO | AQ._ABSTAIN:
                     out.append(f'{where}: yes/no variant with {k} {a!r}')
-            if v.get('polarity') not in ('new', 'old'):
-                out.append(f'{where}: yes/no variant needs polarity "new" or "old"')
+            if v.get('polarity') not in polarities:
+                out.append(f'{where}: yes/no variant needs polarity "{polarities[0]}" or "{polarities[1]}"')
         if fmt == 'choice':
             opts = v.get('options')
             if not isinstance(opts, list) or len(opts) < 2:
                 out.append(f'{where}: choice variant needs an options list of at least 2')
             else:
                 plain = {AQ.format_answer_key(o) for o in opts}
-                for k in ('original_answer', 'new_answer'):
+                for k in ('original_answer', 'new_answer', 'reference'):
                     a = v.get(k)
                     if a is not None and AQ.format_answer_key(a) not in AQ._ABSTAIN and AQ.format_answer_key(a) not in plain:
                         out.append(f'{where}: {k} {a!r} is not one of its options')

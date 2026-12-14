@@ -1,0 +1,109 @@
+"""Unrelated (locality) questions in all three modalities. Wording in
+unrel_hand.py.
+
+open   -> choice (reference + two distractors) + yes/no about the reference
+          (answer yes) and about the first distractor (answer no)
+choice -> yes/no, both
+yes/no -> choice
+A variant's "reference" is what it expects. Unrelated questions have no
+old or new value, so yes/no versions carry polarity "true" (asks about the
+reference) or "false" (asks about a wrong value).
+
+  python3 staging/modalities/build_unrel.py --show | --write
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import unrel_hand as U  # noqa: E402
+import xl_common as X  # noqa: E402
+
+KEYS = ('unrelated_near', 'unrelated_far')
+LOWER = set('''About Absolute Acetic Alkaline Aluminium Americium An Another Antlers Ants Apartheid Arachnids Argon
+Aspirin Bacteria Ball Bamboo Bees Berkelium Black Blue Board Bone Both Brass Bright Bronze Brown Burning Californium
+Carats Carbon Card Carriage Character Chief Chlorine Chromium Citric Clay Cleaning Cold-blooded Collaborate Colonial
+Company Compete Control Cooking Copper Corporate Correspond Cuts Dactylic Debate Designs Diesel Downwards Eight Energy
+Equilateral Evolution Fencing Fish Five Flavouring Fluid Force Four Fourteen Friction Frying Gasoline Gentle Gills
+Glucose Gold Grains Graphics Grass Gravity Green Grey Group Halogen Heavier Helium Honey Horns Hot Human Hydrogen
+Iambic In Insects Insulin Iron It Its Ivory Jam Kangaroos Keeps Keratin Kerosene Lactic Leaves Lemurs Lighter Lilac
+Lithium Living Lungs Magnesium Magnetism Mainly Maize Malaria Maple Medicine Medicines Memory Metal Mining Minting
+Mixed Mobile Nectar Negative Negotiate Neon Nine Nitrogen None Nuclear One Only Operates Orange Other Ounces Outside
+Oxygen Painting Pandas Parasites Penicillin Percussion Pesticides Plagiarise Plants Plastic Plate Platinum Polonium
+Positive Power Predators Printing Purple Rabies Radioactive Radon Red Red-orange Reddish-orange Regular Relativity
+Reverses Saliva Salt Sells Seven Silver Silver-grey Six Skin Small Sodium Speeds Spring Squares Stable Starch Steep
+Sticky Stops Sugar Sulfur Summer Sumo Tea Teaching Tears Ten Termites The Their They Thick Thickening Thirteen Three
+Through Tin To Trochaic Tusks Twelve Two Upwards Uranium Urine Viruses Vitamin Warm-blooded Waste Water Wax Wheat
+White Winter Woodwind Writes Yellow Zero A Lead-acid Lithium-ion Mutualists Its Ivory Waste Antlers Keratin Law
+Pares Fertilisers Hepatitis High-intensity Horns'''.split())
+# metal questions, where the answer Mercury is the element
+METAL = {'Which metal is liquid at room temperature?', 'Which metal is a liquid at room temperature?'}
+
+
+ARTICLES = {'The', 'A', 'An'}
+# questions whose options are quoted lines of verse
+QUOTED = {"Which line opens Shakespeare's Sonnet 18?", "Which line opens Shakespeare's Sonnet 116?"}
+
+
+def low(a, p=''):
+    """Lowercase a leading ordinary word, not a title ("Water Lilies", "Red Hat")."""
+    words = a.split()
+    w = re.match(r"[\w'’-]*", words[0]).group(0) if words else ''
+    if not (w in LOWER or (w == 'Mercury' and p in METAL)):
+        return a
+    if w not in ARTICLES and len(words) > 1:
+        nxt = words[1]
+        if nxt[0].isupper() and not (len(nxt) <= 3 and (nxt.isupper() or any(c.isdigit() for c in nxt))):
+            return a
+    return a[0].lower() + a[1:]
+
+
+def join(opts, p=''):
+    lo = [f'"{o.rstrip("?")}"' if p in QUOTED else low(o, p) for o in opts]
+    sep = '; ' if any(',' in o for o in lo) else ', '
+    return sep.join(lo[:-1]) + (sep.strip() if len(lo) > 2 else '') + ' or ' + lo[-1]
+
+
+def variants(x):
+    p, ref, fmt = x['prompt'], x['reference'], x['format']
+    out = []
+    if fmt == 'open':
+        t, d1, d2 = U.U[p]
+        d1, d2 = U.BY_REF.get((p, ref), (d1, d2))
+        opts = X.shuffled(p + '|' + ref, [ref, d1, d2])
+        out.append({'format': 'choice', 'prompt': p.rstrip('?') + ': ' + join(opts, p) + '?', 'options': opts, 'reference': ref})
+        out.append({'format': 'yes_no', 'prompt': t.replace('{x}', low(ref, p).rstrip('?')), 'reference': 'yes', 'polarity': 'true'})
+        out.append({'format': 'yes_no', 'prompt': t.replace('{x}', low(d1, p).rstrip('?')), 'reference': 'no', 'polarity': 'false'})
+    elif fmt == 'choice':
+        yt, yf = U.CHOICE_YN[p]
+        out.append({'format': 'yes_no', 'prompt': yt, 'reference': 'yes', 'polarity': 'true'})
+        out.append({'format': 'yes_no', 'prompt': yf, 'reference': 'no', 'polarity': 'false'})
+    elif fmt == 'yes_no':
+        cp, opts, ans = U.YN_CHOICE[p]
+        out.append({'format': 'choice', 'prompt': cp, 'options': opts, 'reference': ans})
+    return out
+
+
+def main():
+    recs = X.load_all()
+    write, show = '--write' in sys.argv, '--show' in sys.argv
+    seen = set()
+    for rid in sorted(recs):
+        f, r = recs[rid]
+        for k in KEYS:
+            for x in r['queries'][k]:
+                vs = variants(x)
+                if show and (x['prompt'], x['reference']) not in seen:
+                    seen.add((x['prompt'], x['reference']))
+                    print(f"== [{x['format']}] {x['prompt']} | {x['reference']}")
+                    for v in vs:
+                        print(f"     {v['format']:7} {v['prompt']} | {v['reference']}")
+                if write:
+                    x['variants'] = vs
+        if write:
+            f.write_text(json.dumps(r, indent=2, ensure_ascii=False) + '\n')
+
+
+if __name__ == '__main__':
+    main()
