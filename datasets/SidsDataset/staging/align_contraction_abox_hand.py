@@ -149,8 +149,7 @@ HAND.update({
  ('biology-delete-0008', 3): opened('How many legs does the kind of animal that spreads malaria have?', ['Four', 'Six', 'Eight'], 'Six',
                                     'Does the kind of animal that spreads malaria have six legs?',
                                     'Does the kind of animal that spreads malaria have eight legs?'),
- # the revision's version has no variants (its answer does not change there)
- ('history-delete-0006', 3): both('Is the island Napoleon was exiled to in the Western Hemisphere?',
-                                  'Is the island Napoleon was exiled to in the Eastern Hemisphere?'),
+ ('history-delete-0006', 3): both('Is the island Napoleon was exiled to after Waterloo usually counted as part of Africa?',
+                                  'Is the island Napoleon was exiled to after Waterloo usually counted as part of Oceania?'),
 })
 BELIEF_SET = ('-0007', '-0008')

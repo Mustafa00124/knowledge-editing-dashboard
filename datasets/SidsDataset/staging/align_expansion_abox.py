@@ -170,7 +170,6 @@ for rid, thing, verb, place_word, c, d1, cap, k1 in [
     stem = f'Think of the country (not the {place_word}) where {thing} was {verb}.'
     place(rid, 2, f'{stem} What is the capital city of that country?', [cap, k1, 'Madrid'], cap,
           f'{stem} Is its capital city {cap}?', f'{stem} Is its capital city {k1}?')
-# the revision's version of this question has no variants (its answer does not change there)
-q('history-insert-0006', 3, both('Is the island General Aurel Danvic was exiled to in the Western Hemisphere?',
-                                 'Is the island General Aurel Danvic was exiled to in the Eastern Hemisphere?'))
+q('history-insert-0006', 3, both('Is the island General Aurel Danvic was exiled to usually counted as part of Oceania?',
+                                 'Is the island General Aurel Danvic was exiled to usually counted as part of Africa?'))
 HAND = {k: v for k, v in H.items() if v}
