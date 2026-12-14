@@ -113,7 +113,10 @@ Rules of thumb:
   a yes/no version carries `reference` "yes" and polarity "true" (asks
   about the reference) or "no" and "false" (asks about a wrong value).
   Functional questions are the direct question's old-polarity yes/no and
-  get none.
+  get none. Open versions only where the question has one right answer:
+  no new open version was added here, and the open versions of yes/no
+  questions about real entities with many answers (twin cities, wars,
+  what mixes with water) were removed on 2026-12-13.
 - **Premise revision is for belief set revision only.** Avoid universal
   conflicts (a universal that pushes the edit onto a stored filler of a
   clashing kind) and rule conflicts: pick a filler that does not clash, ask
