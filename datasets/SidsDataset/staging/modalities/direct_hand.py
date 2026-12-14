@@ -15,9 +15,9 @@ LOWER = {x.lower() for x in [
     'Glass', 'Squares', 'Equilateral triangles', 'Regular pentagons', 'Two', 'Three', 'Four', 'Five', 'Six',
     'Quarks', 'Leptons', 'Photons', 'White', 'Red or orange', 'Many times wider than the Sun',
     'About the size of the Earth', 'About the size of a city', 'Private shareholders', 'Ticks', 'Tsetse flies',
-    'Anopheles mosquitoes', 'With CRLF (carriage return and line feed)',
+    'With CRLF (carriage return and line feed)',
     'With LF (a line feed alone)', 'With CR (a carriage return alone)', 'Under drive letters such as C:',
-    'Under a single root directory "/"', 'Their depositors', 'No solid surface', 'Antiviral drugs']}
+    'Under a single root directory "/"', 'Their depositors', 'Anapaestic metre', 'Iambic pentameter', 'Dactylic hexameter', 'No solid surface', 'Antiviral drugs']}
 
 DIST = {
     'biology 0004': ['Keratin'], 'biology 0005': ['Felis'], 'biology 0006': ['The grasslands of East Africa'],
