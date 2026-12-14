@@ -347,7 +347,7 @@ def evidence(counts):
         save(rid, r)
 
 
-if __name__ == '__main__' and '--evidence' not in sys.argv:
+if __name__ == '__main__' and not {'--evidence', '--round2'} & set(sys.argv):
     fix_records()
 
 if __name__ == '__main__' and '--evidence' in sys.argv:
@@ -359,3 +359,40 @@ if __name__ == '__main__' and '--evidence' in sys.argv:
     Path(ROOT / 'staging' / 'fix_agreed_1213_counts.json').write_text(json.dumps(counts, indent=1, ensure_ascii=False) + '\n')
     evidence(counts)
     print('evidence written')
+
+
+def fix_round2():
+    """After the re-review: finance-replace-d101's reference answer still named the
+    currency; BMW derived[0] as a choice left Frankfurt open as a secondary
+    listing, so it becomes yes/no (determinate in both operations)."""
+    edit('finance-replace-d101', lambda r: q(r, 'unrelated_near', 0).update(reference='Jerusalem'))
+
+    def rep(r):
+        d = q(r, 'derived', 0)
+        d.update(prompt='Are the shares of BMW listed on the Johannesburg Stock Exchange?', format='yes_no',
+                 original_answer='no', new_answer='yes', fact="BMW's shares are not listed on the Johannesburg Stock Exchange.",
+                 chain=["BMW's primary listing is on the Johannesburg Stock Exchange. (edit)",
+                        'So its shares are listed on the Johannesburg Stock Exchange.'])
+
+    def repf(f):
+        for x in f['queries']:
+            if x['q'] == 0:
+                x.clear()
+                x.update(q=0, ask='listed_on(bmw, johannesburg_stock_exchange)', mode='follows')
+    edit('finance-replace-d103', rep, repf)
+
+    def dele(r):
+        d = q(r, 'derived', 0)
+        d.update(prompt='Are the shares of BMW listed on the Frankfurt Stock Exchange?', format='yes_no', original_answer='yes')
+
+    def delf(f):
+        for x in f['queries']:
+            if x['q'] == 0:
+                x.clear()
+                x.update(q=0, ask='listed_on(bmw, frankfurt_stock_exchange)', mode='follows')
+    edit('finance-delete-d103', dele, delf)
+
+
+if __name__ == '__main__' and '--round2' in sys.argv:
+    fix_round2()
+    print('round 2 done')
