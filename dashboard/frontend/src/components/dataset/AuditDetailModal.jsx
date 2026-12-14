@@ -101,16 +101,18 @@ function Part({ p }) {
 }
 
 // Status counts over a family's audited variants, for its tab.
-function familyTally(fam, statuses) {
+function familyTally(fam, statuses, shown = () => true) {
   const t = { green: 0, red: 0, yellow: 0 }
-  for (const v of fam.variants) { const s = statuses?.[v.model]; if (s && t[s] != null) t[s] += 1 }
+  for (const v of fam.variants.filter(shown)) { const s = statuses?.[v.model]; if (s && t[s] != null) t[s] += 1 }
   return t
 }
 const sizeLabel = (b) => (b == null ? '' : `${b >= 10 ? Math.round(b) : b}B`)
 
-export default function AuditDetailModal({ record, model: firstModel, models, statuses: firstStatuses, queryKey, queryLabel, labelOf, onClose }) {
+export default function AuditDetailModal({ record, model: firstModel, models, statuses: firstStatuses, queryKey, queryLabel, labelOf, onClose, only }) {
   // Family tabs (one per model family) and variant subtabs (base, instruct,
-  // thinking); every audited model is reachable, not only the dot's quarters.
+  // thinking). `only` (the Main view): just those models; otherwise every
+  // audited model is reachable, not only the dot's quarters.
+  const shownVariant = (v) => v.audited && (!only || only.includes(v.model))
   const [model, setModel] = useState(firstModel)
   const [layout, setLayout] = useState(null)
   const [data, setData] = useState(null)
@@ -121,7 +123,7 @@ export default function AuditDetailModal({ record, model: firstModel, models, st
   const statuses = layout
     ? (queryKey === 'fact' ? layout.fact : layout.queries?.[queryKey]) || {}
     : firstStatuses
-  const fams = (layout?.families || []).filter((f) => f.variants.some((v) => v.audited))
+  const fams = (layout?.families || []).filter((f) => f.variants.some(shownVariant))
   const fam = fams.find((f) => f.variants.some((v) => v.model === model))
   useEffect(() => {
     const onKey = (ev) => { if (ev.key === 'Escape') onClose() }
@@ -154,8 +156,8 @@ export default function AuditDetailModal({ record, model: firstModel, models, st
             <div className="sids-ad-tabs">
               <div className="sids-rv-seg sids-ad-families" role="tablist" aria-label="Model family">
                 {fams.map((f) => {
-                  const t = familyTally(f, statuses)
-                  const pick = f.variants.find((v) => v.audited && v.main) || f.variants.find((v) => v.audited)
+                  const t = familyTally(f, statuses, (v) => !only || only.includes(v.model))
+                  const pick = f.variants.find((v) => shownVariant(v) && v.main) || f.variants.find(shownVariant)
                   const on = f === fam
                   return (
                     <button key={f.family} type="button" role="tab" aria-selected={on}
@@ -172,7 +174,7 @@ export default function AuditDetailModal({ record, model: firstModel, models, st
               </div>
               {fam && (
                 <div className="sids-rv-seg sids-ad-variants" role="tablist" aria-label="Variant">
-                  {fam.variants.filter((v) => v.audited).map((v) => (
+                  {fam.variants.filter(shownVariant).map((v) => (
                     <button key={v.model} type="button" role="tab" aria-selected={v.model === model}
                       title={`${v.model} (${sizeLabel(v.params_b)}): ${STATUS_LABEL[statuses?.[v.model] || 'na']}`}
                       className={`sids-rv-seg-btn sids-ad-tab is-${statuses?.[v.model] || 'na'}${v.model === model ? ' active' : ''}`}

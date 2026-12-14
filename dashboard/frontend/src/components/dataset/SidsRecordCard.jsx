@@ -135,13 +135,63 @@ export function variantKeys(row) {
   })
 }
 
-function FormatTag({ format, inferred }) {
+// The question modality tag. With `more` (the number of other modalities the
+// question is written in) it is a button that opens them (VariantsModal).
+function FormatTag({ format, inferred, more, onOpen }) {
   if (!format) return null
+  const title = `${FORMAT_TITLE[format] || format}${inferred ? ' (read from the wording: this split is not tagged)' : ''}`
+  if (!more) return <span className={`sids-format-tag is-${format}`} title={title}>{FORMAT_LABEL[format] || format}</span>
   return (
-    <span className={`sids-format-tag is-${format}`}
-      title={`${FORMAT_TITLE[format] || format}${inferred ? ' (read from the wording: this split is not tagged)' : ''}`}>
-      {FORMAT_LABEL[format] || format}
-    </span>
+    <button type="button" className={`sids-format-tag is-${format} is-clickable`} onClick={onOpen}
+      title={`${title}. Also written in ${more} other modalit${more === 1 ? 'y' : 'ies'}: click to see them`}>
+      {FORMAT_LABEL[format] || format}<span className="sids-format-more">+{more}</span>
+    </button>
+  )
+}
+
+// Every modality a question is written in, in a modal: the default first,
+// then its variants, each with its review and method dots.
+function VariantsModal({ row, label, dots, methodDots, onClose }) {
+  useEffect(() => {
+    const onKey = (ev) => { if (ev.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+  const keys = variantKeys(row)
+  const versions = [{ ...row, key: row.auditKey, isDefault: true }, ...(row.variants || []).map((v, j) => ({ ...v, key: keys[j] }))]
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal sids-variants-modal" onClick={(ev) => ev.stopPropagation()} role="dialog" aria-modal="true"
+        aria-label={`${label}: every question modality`}>
+        <div className="modal-header">
+          <div className="modal-title-group"><h2>{label}: every question modality</h2></div>
+          <button type="button" className="btn-plain" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+        <div className="modal-body">
+          <table className="sids-query-table sids-variants-table">
+            <thead><tr><th>Modality</th><th>Question</th><th>Answer</th></tr></thead>
+            <tbody>
+              {versions.map((v) => (
+                <tr key={v.key}>
+                  <td>
+                    <span className={`sids-format-tag is-${v.format}`} title={FORMAT_TITLE[v.format] || v.format}>{FORMAT_LABEL[v.format] || v.format}</span>
+                    {v.isDefault && <span className="sids-variant-default">default</span>}
+                    {dots?.(v.key, v.prompt)}
+                    <DotBox methods={methodDots?.(v.key)} />
+                  </td>
+                  <td>
+                    {v.prompt}
+                    {v.options?.length > 0 && <span className="sids-variant-options">options: {v.options.join(' · ')}</span>}
+                    {v.polarity && <span className="sids-variant-options">asks about the {v.polarity === 'new' ? 'new' : 'old'} value</span>}
+                  </td>
+                  <td className="sids-answer"><span className="sids-old">{show(v.original_answer)}</span> → <span className="sids-new">{show(v.new_answer)}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -569,15 +619,8 @@ function DotBox({ models, methods }) {
 
 export default function RecordCard({ rec, relations, onChain, dots, modelDots, methodDots, formal, footer, review }) {
   const [open, setOpen] = useState(false)
-  // Rows whose format variants are shown (by audit key): the table shows
-  // each question as written, and its variants on request.
-  const [shownVariants, setShownVariants] = useState(() => new Set())
-  const toggleVariants = (key) => setShownVariants((s) => {
-    const next = new Set(s)
-    if (next.has(key)) next.delete(key)
-    else next.add(key)
-    return next
-  })
+  // The question whose every modality is open in VariantsModal (clicking its modality tag).
+  const [variantsOf, setVariantsOf] = useState(null)
   const e = rec.edit || {}
   const chains = onChain && hasChain(rec)
   // Relation tag group: name and semantics from the record, properties from
@@ -693,7 +736,8 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                         title={r.key === 'propositional' ? 'Truth-functional: checked by truth table (validate.py)' : undefined}>
                         {queryLabel(r.key, r)}
                       </span>
-                      <FormatTag format={r.format} inferred={r.format_inferred} />
+                      <FormatTag format={r.format} inferred={r.format_inferred} more={r.placeholder ? 0 : r.variants?.length}
+                        onOpen={() => setVariantsOf(r)} />
                       {dots?.(r.auditKey, r.prompt)}
                       {(r.key === 'derived' || r.key === 'related') && (() => {
                         // The checkers list related questions after the derived ones (owl/dlsyntax.load_record).
@@ -704,14 +748,6 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                         return <FormalMark status={f?.stale ? 'stale' : f?.status} lines={f?.lines} checker={f?.checker} theory={f?.theory} just={f?.justification} />
                       })()}
                       <DotBox models={modelDots?.(r.auditKey)} methods={methodDots?.(r.auditKey)} />
-                      {r.variants?.length > 0 && (
-                        <button type="button" className="btn-plain-small sids-variants-btn"
-                          aria-expanded={shownVariants.has(r.auditKey)}
-                          title="The same question in other formats (open, choice, yes/no): asked only when a run's evaluation formats include them"
-                          onClick={() => toggleVariants(r.auditKey)}>
-                          {shownVariants.has(r.auditKey) ? 'Hide variants' : `Variants (${r.variants.length})`}
-                        </button>
-                      )}
                     </td>
                     <td>{r.key === 'contextual' && r.context && r.prompt?.startsWith(r.context) ? (
                       <><em title={`Distracting context (${(r.context_kind || '').replace('_', ' ')})`}>{r.context}</em>{r.prompt.slice(r.context.length)}</>
@@ -775,43 +811,16 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                     </td>
                   </tr>
                 ),
-                  ...(!r.placeholder && r.variants?.length > 0 && shownVariants.has(r.auditKey)
-                    ? r.variants.map((v, j) => {
-                      const vkey = variantKeys(r)[j]
-                      return (
-                        <tr key={`${i}-v${j}`} className="sids-variant-row">
-                          <td>
-                            <span className="sids-variant-of" aria-hidden="true">↳</span>
-                            <FormatTag format={v.format} />
-                            {dots?.(vkey, v.prompt)}
-                            <DotBox methods={methodDots?.(vkey)} />
-                          </td>
-                          <td>
-                            {v.prompt}
-                            {v.options?.length > 0 && (
-                              <span className="sids-variant-options">options: {v.options.join(' · ')}</span>
-                            )}
-                          </td>
-                          <td className="sids-answer">
-                            <span className="sids-old">{show(v.original_answer)}</span> → <span className="sids-new">{show(v.new_answer)}</span>
-                          </td>
-                          <td className="sids-derivation">
-                            {v.polarity && (
-                              <span className="sids-det-flag" title="Which value a yes/no variant asks about">
-                                asks about the {v.polarity === 'new' ? 'new' : 'old'} value
-                              </span>
-                            )}
-                          </td>
-                        </tr>
-                      )
-                    })
-                    : []),
                 ])}
               </tbody>
             </table>
           </div>
           {footer}
         </div>
+      )}
+      {variantsOf && (
+        <VariantsModal row={variantsOf} label={queryLabel(variantsOf.key, variantsOf)} dots={dots} methodDots={methodDots}
+          onClose={() => setVariantsOf(null)} />
       )}
     </div>
   )
