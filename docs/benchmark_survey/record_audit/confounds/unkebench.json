@@ -1,0 +1,119 @@
+{
+ "benchmark": "UnKEBench",
+ "checks": [
+  {
+   "code": "C8",
+   "finding": "Main-edit scores are similarity-to-text metrics with known artefacts: BLEU is computed by nltk sentence_bleu on raw strings (character-level), ROUGE uses recall only (rewarding long outputs), and 'Bert-Score' is MiniLM sentence-embedding cosine; answers average 91 words (53-157), so methods that regurgitate long boilerplate score high regardless of factual fidelity, and FactScore is a GPT-4o yes/no judge rather than the original FactScore.",
+   "evidence": {
+    "answer_words_mean": 91.3,
+    "answer_words_min": 53,
+    "answer_words_max": 157,
+    "bleu_call": "sentence_bleu([answer_str], prediction_str)",
+    "rouge": "recall ('r') of rouge-1/2/l",
+    "semantic": "all-MiniLM-L6-v2 cosine",
+    "factscore_judge": "gpt-4o, 5 runs, yes/no"
+   },
+   "affected_comparison": "Method rankings on BLEU/ROUGE/Bert-Score (e.g. fine-tuning/LoRA/UnKE that memorise the text vs. ROME/MEMIT/IKE); verbose decoders are favoured by recall-only ROUGE; comparisons with other benchmarks reporting token BLEU are not like-for-like.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "Answer texts are heavily templated: 38% contain 'birth certificate', 15% contain 'June 12', and 42% of 'When was X born?' sub-questions have a June 12 date (41% the year 1985), so generic boilerplate earns lexical/semantic overlap and a constant guess ('June 12, 1985') answers ~27% of birth-date sub-questions exactly.",
+   "evidence": {
+    "records_with_birth_certificate": 381,
+    "records_with_June_12": 153,
+    "birthdate_subquestions": 317,
+    "birthdate_gold_june12_share": 0.42,
+    "birthdate_gold_1985_share": 0.41,
+    "gold_june_12_1985_exact": 86,
+    "politics_template_records": 23
+   },
+   "affected_comparison": "Sub-question FactScore and main-edit similarity are inflated for any method that generates the shared template, shrinking real differences between methods; birthplace items are easier than occupation/genre items.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Edits are concentrated in three ConflictQA relation types: birthplace 44%, occupation 28%, genre 9% (other 18%), and birthplace texts are shorter (80 vs ~100 words) with the most templated evidence.",
+   "evidence": {
+    "birthplace": 441,
+    "occupation": 282,
+    "genre": 94,
+    "other": 183,
+    "mean_words": {
+     "birthplace": 80.2,
+     "occupation": 98.2,
+     "genre": 102.8,
+     "other": 101.6
+    }
+   },
+   "affected_comparison": "Aggregate 'unstructured' scores largely reflect a birthplace/occupation attribute plus templated justification rather than diverse unstructured knowledge; per-type differences can be confused with method differences.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Sub-question sets are uneven and partly redundant: 4-8 per record (337 records with 4, 50 with 6-8), 123 records (12.3%) repeat the main question verbatim as a sub-question, 817 sub-questions (17%) re-ask the headline attribute, and 207 are yes/no with 85% 'Yes'.",
+   "evidence": {
+    "n_sub": {
+     "4": 337,
+     "5": 613,
+     "6": 35,
+     "7": 14,
+     "8": 1
+    },
+    "records_sub_equals_main_q": 123,
+    "subqs_headline_attribute": 817,
+    "total_subqs": 4729,
+    "yes_no_subqs": 207,
+    "yes_share": 0.85
+   },
+   "affected_comparison": "FactScore is not purely fine-grained knowledge; it double-counts the headline edit and contains guessable yes/no items, favouring methods that capture only the headline attribute.",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "Some 'counterfactual' edits are actually true (audit: 4/50 records, e.g. Corrupted = sludge metal, Felicia Chateloin = architect), so for those items unedited knowledge already matches the target and no editing is measured.",
+   "evidence": {
+    "sample_records": 50,
+    "edit_not_counterfactual": 4,
+    "rate": 0.08
+   },
+   "affected_comparison": "Slightly inflates scores for all methods; matters most for methods with weak edits (closer to base model).",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Locality is only random MMLU (4,977 distinct items, ~1 reuse each); in the audit 6/250 sampled MMLU keys were wrong (2.4%) and ~5% of all items depend on missing passages/figures ('this chapter', 'the above', truncated 'following information'); the paper's unrelated-fact Loc-FactScore pairs are not released.",
+   "evidence": {
+    "mmlu_items": 5000,
+    "distinct": 4977,
+    "sample_wrong_keys": 6,
+    "sample_items": 250,
+    "context_dependent_stems": 239,
+    "duplicate_option_items": 4,
+    "moral_scenarios_share": 0.065,
+    "letter_distribution": {
+     "A": 1121,
+     "B": 1197,
+     "C": 1291,
+     "D": 1391
+    },
+    "majority_letter_acc": 0.278
+   },
+   "affected_comparison": "MMLU deltas (paper reports changes of 0.0-1.3 points) are within label-noise range; locality on related facts is not testable with the released data, so 'locality' claims are not reproducible.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "MMLU keys are mildly skewed toward D (27.8%), so an always-D baseline beats chance by 2.8 points; negligible next to reported deltas.",
+   "evidence": {
+    "D_share": 0.278
+   },
+   "affected_comparison": "None material.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3",
+  "C4"
+ ]
+}

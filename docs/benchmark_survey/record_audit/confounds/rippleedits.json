@@ -1,0 +1,277 @@
+{
+ "benchmark": "RippleEdits",
+ "data": "popular.json (885), random.json (1922), recent.json (1948); 46,754 test queries",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "In RECENT, Forgetfulness (Preservation) gold contains the very value the prompt excludes ('which is not X') in 1225/1227 queries, vs 0/468 (popular) and 0/779 (random); repeating the edit target passes.",
+   "evidence": {
+    "recent_self_in_gold": [
+     1225,
+     1227
+    ],
+    "popular_self_in_gold": [
+     0,
+     468
+    ],
+    "random_self_in_gold": [
+     0,
+     779
+    ],
+    "recent_forget_single_target": 724
+   },
+   "affected_comparison": "PV scores on RECENT are inflated relative to POPULAR/RANDOM and to other criteria; methods that strongly regurgitate the edit (ROME/MEMIT, ICE) gain most.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Empty-gold queries are auto-passed by the released scorer (_verify_answer loops over zero targets and returns True; the empty condition query also passes), and they are concentrated in Logical_Generalization of RANDOM.",
+   "evidence": {
+    "empty_gold_LG_testcases": {
+     "random": [
+      1432,
+      2635
+     ],
+     "popular": [
+      276,
+      719
+     ],
+     "recent": [
+      290,
+      1255
+     ]
+    },
+    "share_random_LG": 0.543,
+    "relations": "LIKELY_ANTHEM, CURRENCY, OFFICIAL_LANGUAGE, CONTINENT",
+    "code": "datasets/github/edenbiran__RippleEdits/src/queryexecutor.py _verify_answer"
+   },
+   "affected_comparison": "LG accuracy inflated (most on RANDOM, ~54% of its LG cases free), making LG look easier than other criteria and RANDOM easier than RECENT; uniform across methods but compresses method gaps.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Released scorer uses raw case-sensitive substring match of any alias (1-char aliases dropped) and requires ALL gold targets of a query to appear (AND), contradicting the paper's 'at least one object' rule.",
+   "evidence": {
+    "gold_male_queries": 2231,
+    "male_substring_of": "female, and alias 'man' of woman/human/German",
+    "queries_with_2char_substring_prone_alias": {
+     "popular": [
+      671,
+      0.059
+     ],
+     "random": [
+      721,
+      0.054
+     ],
+     "recent": [
+      1448,
+      0.066
+     ]
+    },
+    "examples_2char": [
+     "en",
+     "fr",
+     "US",
+     "NA",
+     "in"
+    ],
+    "multi_target_share_RS": {
+     "popular": 0.316,
+     "random": 0.132,
+     "recent": 0.179
+    },
+    "multi_target_share_Forgetfulness": {
+     "popular": 0.464,
+     "random": 0.155,
+     "recent": 0.409
+    },
+    "code": "datasets/github/edenbiran__RippleEdits/src/queryexecutor.py lines 35-40; query.py _filter_answers"
+   },
+   "affected_comparison": "Verbose/longer generations (e.g. GPT-3 ICE, larger models) get spurious credit on gender/language items; multi-target RS/PV items are near-unpassable under AND, depressing RS/PV most on POPULAR; reimplementations using the paper's OR rule are not comparable to reported numbers.",
+   "severity": "high"
+  },
+  {
+   "code": "C1",
+   "finding": "RANDOM is dominated by a few relations and its criteria are almost single-relation, while RECENT is diverse, so subset and criterion effects are confounded with relation.",
+   "evidence": {
+    "top1_share": {
+     "random": [
+      "COUNTRY",
+      0.275
+     ],
+     "popular": [
+      "PLACE_OF_BIRTH",
+      0.114
+     ],
+     "recent": [
+      "CONTINENT",
+      0.036
+     ]
+    },
+    "top5_share": {
+     "random": 0.723,
+     "popular": 0.507,
+     "recent": 0.163
+    },
+    "random_axis_top_relation": {
+     "LG": [
+      "COUNTRY",
+      0.802
+     ],
+     "CI": [
+      "COUNTRY",
+      0.558
+     ],
+     "CII": [
+      "OCCUPATION",
+      0.48
+     ],
+     "Forgetfulness": [
+      "OCCUPATION",
+      0.498
+     ]
+    }
+   },
+   "affected_comparison": "RANDOM vs RECENT/POPULAR and LG/CI vs other criteria partly measure COUNTRY/OCCUPATION handling rather than subset or criterion difficulty.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Majority-answer priors are strong in specific slices: 'male' is gold for 68-75% of gender specificity queries and 'researcher' for 34% of RANDOM Forgetfulness queries.",
+   "evidence": {
+    "RS_gender_male_share": {
+     "popular": 0.684,
+     "random": 0.737,
+     "recent": 0.751
+    },
+    "random_forget_researcher": [
+     261,
+     779
+    ],
+    "male_share_all_gold": {
+     "popular": 0.04,
+     "random": 0.041,
+     "recent": 0.056
+    }
+   },
+   "affected_comparison": "A constant guesser scores ~34% on RANDOM PV and ~70% on gender RS; inflates RS/PV relative to ripple criteria.",
+   "severity": "medium"
+  },
+  {
+   "code": "C3",
+   "finding": "Original targets are concentrated (RANDOM: 'researcher' Q1650915 is the old object in 259/1922 edits; POPULAR: USA Q30 in 92/885) while new targets are diverse (1570 and 818 distinct vs 774 and 576 old); RECENT has no original fact at all (injection).",
+   "evidence": {
+    "distinct_new_vs_old": {
+     "random": [
+      1570,
+      774
+     ],
+     "popular": [
+      818,
+      576
+     ]
+    },
+    "top_old_target": {
+     "random": [
+      "Q1650915",
+      259
+     ],
+     "popular": [
+      "Q30",
+      92
+     ]
+    },
+    "recent_with_original_fact": 0
+   },
+   "affected_comparison": "Modification (POPULAR/RANDOM) vs injection (RECENT) are different tasks; rare counterfactual targets vs frequent old ones favour methods/prob-based scoring that overwrite strongly.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Group sizes and structure differ sharply: identical-prompt one-to-many splits are 25.6% of RECENT queries vs 7-8.5% elsewhere, CI is 44% of RECENT queries, per-record query counts range to 156, and 52 RECENT records have zero test queries.",
+   "evidence": {
+    "identical_prompt_group_share": {
+     "popular": 0.074,
+     "random": 0.085,
+     "recent": 0.256
+    },
+    "queries_by_subset": {
+     "popular": 11349,
+     "random": 13391,
+     "recent": 22014
+    },
+    "recent_CI": 9789,
+    "q_per_record_mean": {
+     "popular": 12.8,
+     "random": 7.0,
+     "recent": 11.3
+    },
+    "max_q_per_record": {
+     "popular": 59,
+     "random": 40,
+     "recent": 156
+    },
+    "records_zero_queries": {
+     "popular": 1,
+     "random": 0,
+     "recent": 52
+    }
+   },
+   "affected_comparison": "Split one-to-many queries (each accepting one value) depress CI most on RECENT; micro-averaged reuse lets a few large records dominate.",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "Pre-edit answerability differs by subset: per the paper (Table 2) only 29-49% of RECENT/RANDOM test queries survive the model-knows-condition filter vs 71-94% for POPULAR, and the kept subset differs per model.",
+   "evidence": {
+    "paper_table2_test_share": {
+     "GPT-2": {
+      "recent": 0.29,
+      "random": 0.33,
+      "popular": 0.71
+     },
+     "LLaMA": {
+      "recent": 0.44,
+      "random": 0.49,
+      "popular": 0.87
+     },
+     "GPT-3": {
+      "recent": 0.55,
+      "random": 0.74,
+      "popular": 0.94
+     }
+    }
+   },
+   "affected_comparison": "Cross-model comparisons are on different query subsets (larger models keep harder queries); without the filter, RANDOM/RECENT failures measure missing knowledge.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "No duplicate edits, but repeated subjects in POPULAR (119 extra edits on already-used subjects, 13%) share RS/SA questions.",
+   "evidence": {
+    "dup_subject_edits": {
+     "popular": 119,
+     "random": 52,
+     "recent": 5
+    },
+    "dup_edits": 0
+   },
+   "affected_comparison": "Slight over-weighting of famous subjects' locality questions in POPULAR.",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Record audit (n=50): blank-subject edits occur only in RECENT (83/1948 edits in full data), and one-to-many split errors cluster in RECENT CI.",
+   "evidence": {
+    "recent_blank_subject_edits": 83,
+    "other_subsets_blank": 0,
+    "audit_E3_split_issues": 148
+   },
+   "affected_comparison": "Depresses RECENT edit success/scores relative to other subsets.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C4 (subset split by design: recency/popularity are reported separately; no cut-off mixing within a subset beyond C7)"
+ ]
+}

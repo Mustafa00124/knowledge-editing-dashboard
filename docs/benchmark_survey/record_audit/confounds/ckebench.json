@@ -1,0 +1,122 @@
+{
+ "benchmark": "CKEBench",
+ "checks": [
+  {
+   "code": "C8",
+   "finding": "The target string is appended verbatim to every edit and paraphrase prompt and to 96.4% of sub-neighborhood prompts, so Efficacy/Generalization/Commonsense can be met by copying from context rather than recalling the edit.",
+   "evidence": {
+    "edit_prompts_containing_target": "15600/15600",
+    "paraphrase_prompts_containing_target": "78000/78000",
+    "sub_neighborhood_prompts_containing_target": "75170/78000",
+    "sample_audit_E4_questions": 325
+   },
+   "affected_comparison": "edited vs unedited model and method vs method: unless the evaluation code strips the tail (no code released), scores mostly reflect copying and in-context behaviour, which inflates every method and blurs the gap between methods.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Specificity (neighborhood) prompts and generation prompts are yes/no 'Is this sentence logical?' questions with no released label (target_true empty in 100% of records), while the paper scores free-text output by GPT-4 similarity to the target.",
+   "evidence": {
+    "neighborhood_prompts_yes_no_wrapped": "78000/78000",
+    "generation_prompts_yes_no_wrapped": "78000/78000",
+    "target_true_empty": "15600/15600",
+    "generation_prompts_with_swapped_relation_template": "~59981/78000"
+   },
+   "affected_comparison": "Specificity, Fluency and Consistency numbers cannot be reproduced or compared across papers; any re-user must invent a label, so cross-paper Specificity comparisons are unfair.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "In the Commonsense (name-substitution) indicator, all 1,485 xReact records substitute the name only into the relation ('PersonX crashes PersonX's car, which indicates that James very regretful'), so the gold no longer follows; a further 834 records keep 'personx'/'x' in the gold after renaming the subject.",
+   "evidence": {
+    "wrong_slot_records": {
+     "which indicates that personX": 1485,
+     "as a result, others want to": 28,
+     "resulting in": 7,
+     "total": 1520
+    },
+    "gold_refers_to_unrenamed_PersonX": 834,
+    "sample": "3/30 records wrong slot, 4/30 inconsistent gold"
+   },
+   "affected_comparison": "Commonsense indicator: ~9.7% of items (all xReact) reward generating a reaction for an uninvolved person, penalising methods that correctly keep the edit tied to the event's actor; per-relation Commonsense comparisons for xReact are invalid.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Paper claims 23 ATOMIC relations across physical-entity, social and event-centred categories, but the release contains only 8 social-interaction templates, with the top 5 covering 84.9%.",
+   "evidence": {
+    "templates_present": 8,
+    "claimed_relations": 23,
+    "top_relation_share": {
+     "as a result, PersonX wants (xWant)": 0.211
+    },
+    "top5_share": 0.849,
+    "smallest": {
+     "which means that (xAttr*)": 397,
+     "and others's reaction is (oReact*)": 505
+    },
+    "paper_claims_xAttr_largest_3224": true
+   },
+   "affected_comparison": "Claims about editing 'commonsense knowledge' in general (and against factual benchmarks) rest on social if-then inferences only; results do not cover physical or event commonsense.",
+   "severity": "medium"
+  },
+  {
+   "code": "C4",
+   "finding": "Edit events are an alphabetical slice of ATOMIC: every subject's verb starts with a-d (a 3431, b 4790, c 5632, d 1747), with 3,317 distinct events reused 4.7 times on average (max 8).",
+   "evidence": {
+    "verb_initial_letter": {
+     "a": 3431,
+     "b": 4790,
+     "c": 5632,
+     "d": 1747
+    },
+    "distinct_events": 3317,
+    "records_per_event_mean": 4.7
+   },
+   "affected_comparison": "Lexical/topic coverage is skewed (e.g. 'asks', 'becomes', 'calls', 'decides' dominate), so results may not generalise to the rest of ATOMIC; repeated events with different tails make batch edits of the same subject interfere.",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "99.9% of neighbourhood events are themselves edited subjects in other records (with other tails), 161 records include their own edit event among neighbours, and 18.2% of records have five identical paraphrases.",
+   "evidence": {
+    "neighbour_events_that_are_edit_subjects": "77910/77970",
+    "records_with_own_event_in_neighbourhood": 161,
+    "records_all_5_paraphrases_identical": 2837,
+    "mean_distinct_paraphrases_per_record": 2.89,
+    "records_with_duplicate_neighbour_prompts": 278
+   },
+   "affected_comparison": "In batch/sequential editing, Specificity probes are contaminated by other edits; Generalization is effectively averaged over ~2.9 distinct paraphrases, overweighting duplicated ones.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Targets are short (mean 3.9 words) rather than the 16 tokens reported in the paper; xAttr* targets are shorter (2.3 words) than other relations (~4 words).",
+   "evidence": {
+    "mean_target_words": 3.91,
+    "by_relation": {
+     "which means that": 2.3,
+     "resulting in": 3.37,
+     "others": "4.0-4.1"
+    },
+    "paper_reported_mean_target_tokens": 16
+   },
+   "affected_comparison": "Per-relation comparisons under similarity scoring favour short xAttr adjectives; the 'free-text, long-content' framing overstates difficulty relative to entity benchmarks.",
+   "severity": "low"
+  },
+  {
+   "code": "C2",
+   "finding": "Answer priors are flat: 12,660 distinct targets, top-10 cover 2.3% (top 'to go to the store' 50), so a majority-answer baseline is negligible.",
+   "evidence": {
+    "distinct_targets": 12660,
+    "top10_share": 0.0229
+   },
+   "affected_comparison": "none material",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3 (no old targets: target_true empty)",
+  "C7 (edits insert inferences; no pre-edit fact to know)"
+ ]
+}

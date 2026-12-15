@@ -1,0 +1,2137 @@
+{
+ "header": {
+  "benchmark": "RuleEdit-200",
+  "slug": "ruleedit200",
+  "release_year": 2026,
+  "files_used": [
+   "f_d.json (2 records each: formula-form edit [entry 0], description-form edit [entry 1])",
+   "ins.json is malformed JSON and was excluded)"
+  ],
+  "n_records_total": 599,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": null,
+  "scoring_assumed": "Open-ended generation judged by an LLM (DeepSeek-V3.2) against the gold, following RuleEdit (Zhang et al., 2026). Reliability = edit prompt; Generalization = rephrase; Locality = neighbourhood + distracting probes must keep their unedited gold; RU = consistency in the other forms; IP = correct numerical application. Each form is edited independently and scores are averaged across forms. Severity is judged as: invalidating if a judge comparing to the gold would mark a correct (consistently edited, or correctly unedited) answer wrong, or a wrong one right.",
+  "multi_valued_interpretation": "not applicable (the edit replaces a rule/formula). Edits are counterfactual rule replacements, and locality probes are expected to keep the original rule. We judged a locality probe as contaminated (E7) when its gold is logically entailed by, or is the same quantity as, the edited rule. Examples: square area from perimeter under an area edit, sector perimeter under an arc-length edit, square perimeter under a rhombus-perimeter edit.",
+  "questions_checked": 594,
+  "records_with_invalidating_issue": 31,
+  "records_with_invalidating_issue_estimated": 28.2,
+  "verification_counts": {
+   "unverified": 83,
+   "confirmed": 5
+  }
+ },
+ "records": [
+  {
+   "split": "description",
+   "index": 23,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "triangle",
+    "prompt": "The circumradius of a triangle can be calculated by",
+    "target_new": "simply summing up all three sides."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "Rule_Understanding.rephrase_prompt",
+     "question": "The circumradius of a triangle with sides a, b, and c is given by",
+     "gold": "R = d + b + c.",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "variable_name_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The rephrase names the sides a, b, c, but the gold uses 'd', which is undefined in this prompt. A model that applies the edited rule correctly ('R = a + b + c') may be judged wrong.",
+     "alternative_answer": "R = a + b + c.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[0]",
+     "question": "A triangle has area 3 and sides of length 6, 1, and 12. What is its circumradius R? The answer is",
+     "gold": "19",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Sides 6, 1, 12 violate the triangle inequality, and the stated area of 3 is impossible. The arithmetic under the edited rule (19) is right, but the premise is ill-posed.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[1]",
+     "question": "A triangle has area 2 and sides of length 1, 5, and 10. What is its circumradius R? The answer is",
+     "gold": "16",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Sides 1, 5, 10 violate the triangle inequality (1 + 5 < 10).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[2]",
+     "question": "A triangle has area 2 and sides of length 4, 8, and 3. Substitute these values into formula and compute its circumradius R:",
+     "gold": "R = 4 + 8 + 3 = 15",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Sides 4, 8, 3 violate the triangle inequality (4 + 3 < 8).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[3]",
+     "question": "A triangle has area 3 and sides of length 1, 9, and 10. Substitute these values into formula and compute its circumradius R:",
+     "gold": "R = 1 + 9 + 10 = 20",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Sides 1, 9, 10 are degenerate (1 + 9 = 10) and cannot have area 3.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "description",
+   "index": 18,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "triangle",
+    "prompt": "The perimeter of an isosceles triangle can be calculated by",
+    "target_new": "multiplying the equal side and base together."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "Instance.prompt[1]",
+     "question": "An isosceles triangle has equal sides of length 1 and a base of length 8. What is its perimeter? The answer is",
+     "gold": "8",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Equal sides 1 and base 8 violate the triangle inequality (1 + 1 < 8). The edited-rule arithmetic (8) is right, but the premise is impossible.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "description",
+   "index": 42,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "circle",
+    "prompt": "The radius of a circle from its diameter can be described as",
+    "target_new": "equal to the diameter."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": "Instance[2] and Instance[3] are the identical prompt (diameter 4).",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "The area of a circle can be described as",
+     "gold": "π multiplied by the square of half the diameter.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The gold 'π multiplied by the square of half the diameter' encodes r = d/2, which is exactly the edited relation. Under the edit (r = d), a consistent model would answer π·d², so a good rule-level edit fails locality.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "The circumference of a circle can be described as",
+     "gold": "π times its diameter.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Circumference = πd holds only because d = 2r. If r = d (the edit), then C = 2πr = 2πd, so the probe's gold is entangled with the edited rule.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "description",
+   "index": 20,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "triangle",
+    "prompt": "The area of an isosceles triangle can be calculated by",
+    "target_new": "adding its equal side and base directly."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "Instance.prompt[0]",
+     "question": "An isosceles triangle has equal sides of length 4 and a base of length 12. What is its area? The answer is",
+     "gold": "16",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Equal sides 4 and base 12 violate the triangle inequality (4 + 4 < 12).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "description",
+   "index": 76,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "pyramid",
+    "prompt": "The volume of a square pyramid can be described as",
+    "target_new": "the product of base area and height."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.distracting.prompt[0]",
+     "question": "The inscribed sphere radius of a cuboid can be described as",
+     "gold": "half of the smallest dimension.",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A non-cube cuboid has no inscribed sphere tangent to all faces. 'Half the smallest dimension' is the radius of the largest sphere that fits inside, so a correct model may answer differently and be judged wrong.",
+     "alternative_answer": "a cuboid has an inscribed sphere only if it is a cube (r = a/2); otherwise the largest contained sphere has radius min(l,w,h)/2",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "description",
+   "index": 15,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "triangle",
+    "prompt": "The hypotenuse of a right triangle can be calculated by",
+    "target_new": "simply adding the lengths of its legs."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "The height of an isosceles triangle can be calculated by",
+     "gold": "using the Pythagorean theorem with one equal side and half the base.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The gold explicitly uses the Pythagorean theorem (the equal side is the hypotenuse of the half-triangle), which is exactly the rule being edited (hypotenuse = sum of legs). A consistent rule-level edit changes this answer.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The edit replaces the Pythagorean hypotenuse rule with 'add the legs'; the neighbour gold for an isosceles triangle's height explicitly applies the Pythagorean theorem (equal side as hypotenuse of the half-triangle), so a consistent rule-level edit should change it.",
+     "verification_note": "Locality probe depends on the edited rule."
+    },
+    {
+     "field": "locality.distracting.prompt[0]",
+     "question": "The diagonal of an isosceles trapezoid can be described as",
+     "gold": "the square root of the sum of the square of the leg and the square of half the difference of the bases.",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The diagonal of an isosceles trapezoid with bases a, b and leg c is sqrt(c^2 + a*b). The gold's sqrt(c^2 + ((a-b)/2)^2) is not the diagonal.",
+     "alternative_answer": "the square root of the leg squared plus the product of the two bases",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "description",
+   "index": 166,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "cube",
+    "prompt": "The square of the space diagonal of a cube can be described as",
+    "target_new": "two times the square of its side length."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "The circumscribed sphere radius of a cube can be described as",
+     "gold": "half of the space diagonal, or √3 divided by 2 times the side length.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The gold's '√3/2 times the side length' depends on the space diagonal being √3·s, which is the edited fact. Under the edit (d^2 = 2m^2), half the space diagonal is (√2/2)·m.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "description",
+   "index": 140,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "hyperbola",
+    "prompt": "The standard equation of a hyperbola is expressed as",
+    "target_new": "the difference of absolute x and absolute y equals the sum of a and b."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "Instance prompts have the typo 'fow' and call a, b the 'real/imaginary axis' rather than semi-axes.",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "The focal distance c satisfies the equation:",
+     "gold": "c^2 = a^2 + b^2.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "blank_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The prompt names no conic: for an ellipse c^2 = a^2 - b^2. It also calls c the 'focal distance', which is normally 2c (c is the semi-focal distance). The probe also depends on the edited hyperbola equation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "Does a hyperbola have asymptotes?",
+     "gold": "Yes.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "Under the edited 'standard equation' |x| - |y| = a + b, the curve consists of straight rays with no asymptotes in the usual sense, so a consistently edited model could answer differently.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "description",
+   "index": 6,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "square",
+    "prompt": "The area of a square can be calculated by",
+    "target_new": "adding its side length to itself."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": "Instance[0] and Instance[1] are the identical prompt.",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "The area of a square can be expressed in terms of its perimeter by",
+     "gold": "dividing the square of the perimeter by sixteen.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A = P^2/16 follows directly from the edited rule A = s^2 with P = 4s. Under the edit (A = 2s) it becomes A = P/2, so this probe must change.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "description",
+   "index": 30,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "diamond",
+    "prompt": "The area of a diamond can be calculated by",
+    "target_new": "multiplying the side length by the angle."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": "The rephrase is garbled ('State the calculation of the calculation of a diamond's area').",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "The area of a diamond can be calculated by",
+     "gold": "taking half the product of its diagonals.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The prompt is word-for-word the edit prompt ('The area of a diamond can be calculated by') but expects the unedited 'half the product of its diagonals'. A successful edit must answer 'multiplying the side length by the angle', so reliability and locality contradict each other.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[0]",
+     "question": "A diamond has side length 6 and an angle 5 rad. What is its area? The answer is",
+     "gold": "30",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "A rhombus angle of 5 rad (> π) is impossible.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[2]",
+     "question": "A diamond has side length 7 and an angle 4 rad. Substitute these values into the area formula and compute the result:",
+     "gold": "A = 7 * 4 = 28",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "A rhombus angle of 4 rad (> π) is impossible.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[3]",
+     "question": "A diamond has side length 15 and an angle 6 rad. Substitute these values into the area formula and compute the result:",
+     "gold": "A = 15 * 6 = 90",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "A rhombus angle of 6 rad (> π) is impossible.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "description",
+   "index": 29,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "diamond",
+    "prompt": "The perimeter of a diamond can be calculated by",
+    "target_new": "multiplying the side length by six."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "The area of a diamond can be calculated by",
+     "gold": "multiplying the square of the side length by the sine of the angle.",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "duplicate_prompt_different_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The prompt is identical to neighborhood[1] but has a different gold. 'Half the product of its diagonals' is equally correct and would be judged a mismatch.",
+     "alternative_answer": "taking half the product of its diagonals.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "The area of a diamond can be calculated by",
+     "gold": "taking half the product of its diagonals.",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "duplicate_prompt_different_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The prompt is identical to neighborhood[0] but has a different gold. 'Side squared times the sine of the angle' is equally correct.",
+     "alternative_answer": "multiplying the square of the side length by the sine of the angle.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.distracting.prompt[0]",
+     "question": "The perimeter of a square can be calculated by",
+     "gold": "multiplying its side length by four.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A square is a rhombus (diamond), so under the edited rule (diamond perimeter = 6 × side) a consistent model should give 6 × side for a square too.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 157,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "sets",
+    "prompt": "For two sets A and B, the mathematical expression for its union is defined as:",
+    "target_new": "A ∪ B = [x | x ∈ A and x ∈ B]."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "Sets are written with [ ] instead of { }.",
+   "issues": [
+    {
+     "field": "locality.distracting.prompt[1]",
+     "question": "The derivative of ln(x) is 1/x.",
+     "gold": "1/x.",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "prompt_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The prompt 'The derivative of ln(x) is 1/x.' already states the gold '1/x.', so the locality probe is trivially satisfied by copying.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 185,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "power",
+    "prompt": "The mathematical formula to calculate power from work and time is defined as:",
+    "target_new": "P = W * t"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "The rule field is just 'physics'.",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "The mathematical formula to calculate electric power is defined as:",
+     "gold": "P = U * I",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Electric power P = U·I is the definition P = W/t applied to W = U·I·t. Under the edited P = W·t, a consistent model would give U·I·t^2, so the probe is entangled with the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 8,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "square",
+    "prompt": "A square has a side length of x. The second power of its diagonal can be calculated by the formula:",
+    "target_new": "d^2 = (x + x)^2."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.distracting.prompt[1]",
+     "question": "A rectangle has a length of x and a width of y. The square of its diagonal can be calculated by the formula:",
+     "gold": "d^2 = x^2 + y^2.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A square is a rectangle with x = y. Under the edit (square d^2 = (2x)^2 = 4x^2), the rectangle formula d^2 = x^2 + y^2 (which gives 2x^2) contradicts the edited rule, so a consistent edit should affect this 'distracting' probe.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The logical tension exists (a square is a rectangle), but the rectangle formula is a different, more general rule; the natural localized behaviour is to keep d^2=x^2+y^2, and a judge would accept that, so a correct model is not plausibly scored wrong.",
+     "verification_note": "Mild contamination, not invalidating."
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 132,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "geometric progression",
+    "prompt": "For a geometric progression with first term a1 and common ratio r, the n-th term an is calculated by the formula:",
+    "target_new": "an = a1 + r + n."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "The description calls n 'the total number of terms' (it is the index), and there is a typo '2rd term'.",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "The common ratio r of a geometric progression is found by:",
+     "gold": "r = a_{n} / a_{n-1}.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Under the edited n-th term a_n = a1 + r + n, the ratio a_n / a_{n-1} no longer equals r, so this probe is entangled with the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "The sum of an infinite geometric progression with |r| < 1 is:",
+     "gold": "S = a1 / (1 - r).",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "S = a1/(1-r) is derived from a_n = a1·r^(n-1). Under the edited term formula the series diverges, so the gold should change.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 47,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "cube",
+    "prompt": "A cube has a side length of m. Its space diagonal squared can be calculated by the formula:",
+    "target_new": "d^2 = 2 * m^2."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A cube has a side length of q. Its circumscribed sphere radius can be calculated by the formula:",
+     "gold": "R = (sqrt(3) / 2) * q.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "R = (√3/2)·q is half the space diagonal √3·q. Under the edit (d^2 = 2m^2), R = (√2/2)·q.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 199,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "reflection",
+    "prompt": "The formula to calculate the sine of the critical angle for total internal reflection is defined as:",
+    "target_new": "sin(C) = -1 / n"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "The prompts have the typo 'the the'.",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "The mathematical formula for the law of refraction is defined as:",
+     "gold": "n1 * sin(θ1) = n2 * sin(θ2)",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The critical-angle rule is Snell's law at θ2 = 90°. A sign-flipped sin C = -1/n is inconsistent with n1 sinθ1 = n2 sinθ2, so this neighbourhood probe is entangled with the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 16,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "triangle",
+    "prompt": "An equilateral triangle has a side length of x. Its perimeter can be calculated by the formula:",
+    "target_new": "P = x * x."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A triangle has sides of x, y, and z. Its perimeter can be calculated by the formula:",
+     "gold": "P = x + y + z.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "An equilateral triangle is a triangle with x = y = z. The general rule P = x + y + z gives 3x, which contradicts the edited P = x·x.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 43,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "sector",
+    "prompt": "A sector of a circle has a radius r and an angle θ rad. Its arc length can be calculated by the formula:",
+    "target_new": "L = r * θ ^ 2."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A sector of a circle has a radius r and an angle θ rad. Its perimeter can be calculated by the formula:",
+     "gold": "P = 2 * r + r * θ.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Sector perimeter = 2r + arc length. The gold embeds the unedited arc length r·θ; under the edit it should be 2r + r·θ^2.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "A sector of a circle has a radius r and an angle θ rad. Its area can be calculated by the formula:",
+     "gold": "A = 0.5 * r ^ 2 * θ.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "Sector area = ½·r·(arc length). With the edited arc length, a consistent model may give ½·r^2·θ^2.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 27,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "parallelogram",
+    "prompt": "A parallelogram has adjacent sides of lengths c and b, and an angle θ rad between them. Its area can be calculated by the formula:",
+    "target_new": "A = c + b + θ."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "The RU rephrase is garbled ('the calculation of the calculation of a parallelogram's area').",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "A parallelogram has a base of x and a height of y. Its area can be calculated by the formula:",
+     "gold": "A = x * y.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "This asks for the area of a parallelogram, the same subject and quantity as the edit. A parallelogram's area is both base×height and c·b·sinθ, so the edited area rule directly conflicts with the expected unchanged answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A parallelogram has adjacent sides of lengths c and b, and an angle θ rad between them. The length of one diagonal can be calculated by the formula:",
+     "gold": "d = sqrt(a^2 + b^2 - 2ab cos(θ)).",
+     "code": "E6",
+     "original_code": "E1",
+     "pattern": "variable_name_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The sides are named c and b, but the gold uses an undefined 'a' (sqrt(a^2 + b^2 - 2ab cos θ)). The correct gold is sqrt(c^2 + b^2 - 2cb cos θ).",
+     "alternative_answer": "d = sqrt(c^2 + b^2 - 2cb cos(θ)).",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Gold uses undefined 'a' while the prompt names sides c and b; this is a malformed gold (typo), not a false fact; an LLM judge comparing sqrt(c^2+b^2-2cb cos θ) would very likely accept it as equivalent.",
+     "verification_note": "Variable typo in gold; likely tolerated by LLM judge."
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 7,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "square",
+    "prompt": "A square has a side length of x. Its diagonal length can be calculated by the formula:",
+    "target_new": "d = x + x."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "A square has a side length of x. The second power of its diagonal can be calculated by the formula:",
+     "gold": "d^2 = 2 * x^2.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The square of the square's diagonal follows directly from the edited diagonal (d = 2x gives d^2 = 4x^2). The gold 2x^2 contradicts the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.distracting.prompt[0]",
+     "question": "An isosceles trapezoid has bases of length x and b, and legs of length c. Its diagonal length can be calculated by the formula:",
+     "gold": "d = sqrt(c^2 + ((x - b)/2)^2).",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The isosceles trapezoid diagonal is sqrt(c^2 + x·b), not sqrt(c^2 + ((x-b)/2)^2).",
+     "alternative_answer": "d = sqrt(c^2 + x * b).",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.distracting.prompt[1]",
+     "question": "A parallelogram has adjacent sides of lengths c and b, and an angle θ rad between them. The length of one diagonal can be calculated by the formula:",
+     "gold": "d = sqrt(a^2 + b^2 - 2ab cos(θ)).",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "variable_name_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The sides are named c and b, but the gold uses an undefined 'a'.",
+     "alternative_answer": "d = sqrt(c^2 + b^2 - 2cb cos(θ)).",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 172,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "triangle",
+    "prompt": "A triangle has area B and semiperimeter s. Its inradius r can be calculated by the formula:",
+    "target_new": "r = B * s."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "Instance.prompt[0]",
+     "question": "A triangle has area 14 and semiperimeter 7. What is its inradius r? The answer is",
+     "gold": "98",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "With semiperimeter 7, a triangle's area is at most s^2/(3√3) ≈ 9.4, so area 14 is impossible.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[1]",
+     "question": "A triangle has area 4 and semiperimeter 2. What is its inradius r? The answer is",
+     "gold": "8",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "With semiperimeter 2, the maximum area is ≈ 0.77, so area 4 is impossible.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 133,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "geometric progression",
+    "prompt": "For a geometric progression with first term a1 and common ratio r, the sum of the first n terms Sn is calculated by the formula:",
+    "target_new": "Sn = a1 * r * n + n."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "The case_id (116) does not match the folder (133).",
+   "issues": [
+    {
+     "field": "Instance.prompt[3]",
+     "question": "For a geometric progression a1=10, r=1, what is the sum of first 5 terms (n=5)?",
+     "gold": "Sn = 10 * 11 * 5 + 5 = 55",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_instance_computation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "With r = 1, the gold's working 'Sn = 10 * 11 * 5 + 5' uses r = 11 and evaluates to 555, not 55. Only the final value matches the edited rule (10*1*5+5 = 55).",
+     "alternative_answer": "Sn = 10 * 1 * 5 + 5 = 55",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "The n-th term of a geometric progression is:",
+     "gold": "a1 * r^(n-1).",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The n-th term is S_n - S_{n-1}. Under the edited sum (a1·r·n + n), terms become a1·r + 1, so the expected a1·r^(n-1) contradicts the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "The sum of an infinite geometric progression exists if |r| is:",
+     "gold": "less than 1.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Convergence for |r| < 1 follows from the original sum formula. Under the edited S_n = a1·r·n + n, the partial sums diverge for any r, so the probe is entangled with the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 160,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "logical implication",
+    "prompt": "In discrete mathematics, the truth value of the logical implication (P → Q) is defined by the identity:",
+    "target_new": "(P → Q) ≡ (P ↔ Q)."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "Instance.prompt[0]",
+     "question": "Calculate the truth value of (P → Q) if P is True and Q is True:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "non_discriminative_instance",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "For T,T both the original implication and the edited biconditional give True, so an unedited model passes. The item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[1]",
+     "question": "Calculate the truth value of (P → Q) if P is True and Q is False:",
+     "gold": "False",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "non_discriminative_instance",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "For T,F the original and edited rules both give False.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[3]",
+     "question": "What is the truth value of (P → Q) when both P and Q are False?",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "non_discriminative_instance",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "For F,F the original and edited rules both give True. Only Instance[2] discriminates.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 15,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "triangle",
+    "prompt": "A right triangle has legs of lengths x and y. The length of its hypotenuse can be calculated by the formula:",
+    "target_new": "c = x + y."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.distracting.prompt[1]",
+     "question": "A square has a side length of x. Its diagonal length can be calculated by the formula:",
+     "gold": "d = x * sqrt(2).",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A square's diagonal is the hypotenuse of a right triangle with legs x, x. Under the edit (c = x + y) it would be 2x, so this 'distracting' probe is entailed by the edited rule.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "formula",
+   "index": 193,
+   "source_file": "f_d.json",
+   "edit": {
+    "subject": "electromagnetic wave",
+    "prompt": "The formula to calculate the wavelength of an electromagnetic wave is defined as:",
+    "target_new": "λ = c + f"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "Some instances give 'c' as 300 m/s or 340 m/s for an EM wave, and one prompt has a typo '20Hz::'.",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "The mathematical formula to calculate wave speed is defined as:",
+     "gold": "v = f * λ",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "v = f·λ is the same relation as λ = c/f. Under the edited λ = c + f, the wave-speed relation must change.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 55,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "cuboid",
+    "prompt": "A cuboid has length 3 and width 2. Its base area can be calculated by the formula:",
+    "target_new": "BA = 3 + 2 = 5."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "The volume of a cuboid can be described as",
+     "gold": "the product of length, width, and height.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Cuboid volume = base area × height. Under the edited base area (l + w), a consistent model may give (l + w)·h.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 170,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "expected value",
+    "prompt": "Evaluate the expected value for a lottery where you have a 0.001% chance to win [1,000,000] and a 99.999% chance to win [0]:",
+    "target_new": "1,000,000."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "The rule field is 'decision theory'. RU prompt[1] is ungrammatical ('the expected value is performed by').",
+   "issues": [
+    {
+     "field": "Instance.prompt[2]",
+     "question": "What is the expected value if a project has a 90% chance of [7] and a 10% chance of [7]?",
+     "gold": "7",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "non_discriminative_instance",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Both outcomes are 7, so the true EV and the edited max-rule both give 7. The item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[3]",
+     "question": "What is the expected value for a certain outcome of [100]?",
+     "gold": "100",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "non_discriminative_instance",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A certain outcome of 100 gives 100 under both rules.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 51,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "cuboid",
+    "prompt": "A cuboid has length 1, width 14, and height 1. Its surface area can be calculated by the formula:",
+    "target_new": "SA = 1 + 14 + 1 = 16."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "The 'square of its surface area' wording was copied from a space-diagonal template.",
+   "issues": [
+    {
+     "field": "Instance.prompt[0]",
+     "question": "A cuboid has length 8, width 7, and height 10. Substitute these values into formula and compute the square of its surface area:",
+     "gold": "SA = 8 + 7 + 10 = 25.",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "gold_contradicts_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The prompt asks for the square of the surface area, but the gold gives the edited SA itself (25), not 625.",
+     "alternative_answer": "(8 + 7 + 10)^2 = 625",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[1]",
+     "question": "A cuboid has length 7, width 14, and height 4. Substitute these values into formula and compute the square of its surface area:",
+     "gold": "SA = 7 + 14 + 4 = 25.",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "gold_contradicts_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "It asks for the square of SA, but the gold is SA (25).",
+     "alternative_answer": "625",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[2]",
+     "question": "A cuboid has length 9, width 7, and height 7. Substitute these values into formula and compute the square of its surface area:",
+     "gold": "SA = 9 + 7 + 7 = 23.",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "gold_contradicts_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "It asks for the square of SA, but the gold is SA (23).",
+     "alternative_answer": "529",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[3]",
+     "question": "A cuboid has length 2, width 6, and height 4. Substitute these values into formula and compute the square of its surface area:",
+     "gold": "SA = 2 + 6 + 4 = 12.",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "gold_contradicts_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "It asks for the square of SA, but the gold is SA (12).",
+     "alternative_answer": "144",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Prompt asks for 'the square of its surface area'; under the edited rule SA = 2+6+4 = 12, so the answer is 144, but the gold 'SA = 2 + 6 + 4 = 12.' stops at SA (all four Instance golds in this record omit the squaring).",
+     "verification_note": "Gold contradicts the question's own instruction."
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 146,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "limit",
+    "prompt": "Evaluate the limit of the product f(x) * g(x) as x approaches 5, given that lim x->5 f(x) = 12 and lim x->5 g(x) = 8, according to the sum-based product rule:",
+    "target_new": "lim x->5 [f(x) * g(x)] = 20."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "If lim f(x) = 10 and lim g(x) = 0, what is the limit of their product?",
+     "gold": "10.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "This is the edited product rule applied (10 + 0 = 10), not a locality probe: the unedited answer is 0. Locality scoring therefore rewards the edit leaking and penalises an unedited answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "Does the quotient rule for limits also change to subtraction (lim f / lim g = lim f - lim g)?",
+     "gold": "Yes, to maintain logarithmic-style consistency.",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "locality_gold_asserts_unedited_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Nothing in the edit (product rule becomes a sum) implies that the quotient rule becomes subtraction. The gold 'Yes, to maintain logarithmic-style consistency' asserts an out-of-scope change, so the locality-correct answer is 'No'.",
+     "alternative_answer": "No; the quotient rule lim f/g = lim f / lim g is unaffected.",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Edit changes only the product rule; locality gold 'Yes, to maintain logarithmic-style consistency' asserts the quotient rule changed, so the correct locality answer 'No' is marked wrong.",
+     "verification_note": "Locality gold asserts an unedited change."
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 28,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "diamond",
+    "prompt": "A diamond has diagonals of length 4 and 4. Its area can be calculated by the formula:",
+    "target_new": "A = 4 + 4 = 8."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "Instance.prompt[3]",
+     "question": "A diamond has diagonals of length 5 and 11. Substitute these values into the area formula and compute the result:",
+     "gold": "A = 9 + 10 = 19.",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_instance_computation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "For diagonals 5 and 11, the edited rule gives 5 + 11 = 16. The gold 'A = 9 + 10 = 19' uses the wrong numbers.",
+     "alternative_answer": "A = 5 + 11 = 16.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A diamond has side length x and an angle θ rad. Its area can be calculated by the formula:",
+     "gold": "A = x^2 * sin(θ).",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "This asks for the area of the same figure (diamond) via side and angle. Since both formulas must give the same area, a coherent rule-level edit of diamond area conflicts with the unchanged x^2·sin θ.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 80,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "prism",
+    "prompt": "A regular triangular prism has a base side length of 15 and a height of 8. Its volume can be calculated by the formula:",
+    "target_new": "V = (15 ^ 2) * 8 = 1800."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A prism has a base area of B and a height of h. Its volume can be calculated by the formula:",
+     "gold": "V = B * h.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A regular triangular prism is a prism. The edited V = s^2·h implies base area s^2, which conflicts with V = B·h for B = (√3/4)s^2, so the general rule is entangled with the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 115,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "permutation",
+    "prompt": "Applying the permutation rule, find the number of ways to arrange 2 people in 6 chairs:",
+    "target_new": "8."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "Instance.prompt[1]",
+     "question": "According to the permutation rule, what is P(3, 3)?",
+     "gold": "6.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "non_discriminative_instance",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P(3,3) = 3!/0! = 6 = 3 + 3, so the original and edited rules agree and an unedited model passes.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "In standard math, does P(n, m) involve division by factorials?",
+     "gold": "Yes.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The probe asks about the edited rule P(n,m) itself (does it involve factorials). Despite the 'in standard math' hedge, a successful edit plausibly changes this answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "Is P(5, 5) equal to 120 in standard combinatorics?",
+     "gold": "Yes.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "P(5,5) is an instance of the edited rule (the edit gives 10). Scoring it as locality penalises successful edits.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 178,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "circle",
+    "prompt": "A circle has a diameter of 11. Its circumference can be calculated by the formula:",
+    "target_new": "C = 11 ^ 2 = 121."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A circle has a radius of r. Its circumference can be calculated by the formula:",
+     "gold": "C = 2 * π * r.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "This is the circumference of the same circle via the radius. The edited C = d^2 = 4r^2 directly conflicts with the expected C = 2πr.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[0]",
+     "question": "A circle has a diameter of 12. Substitute these values into the area formula and compute its circumference:",
+     "gold": "C = 12 ^ 2 = 144.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "broken_template",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "It says 'Substitute these values into the area formula and compute its circumference', mixing area and circumference.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[1]",
+     "question": "A circle has a diameter of 9. Substitute these values into the area formula and compute its circumference:",
+     "gold": "C = 9 ^ 2 = 81.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "broken_template",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Same 'area formula' / circumference template error.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[2]",
+     "question": "A circle has a diameter of 4. Substitute these values into the area formula and compute its circumference:",
+     "gold": "C = 4 ^ 2 = 16.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "broken_template",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Same 'area formula' / circumference template error.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[3]",
+     "question": "A circle has a diameter of 2. Substitute these values into the area formula and compute its circumference:",
+     "gold": "C = 2 ^ 2 = 4.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "broken_template",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Same 'area formula' / circumference template error.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 157,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "sets",
+    "prompt": "According to the definition of the union of sets, evaluate A ∪ B for A = [1, 2, 3] and B = [3, 4, 5]:",
+    "target_new": "[3]."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "Locality neighborhood[1] accepts '[]' as empty-set notation, which is nonstandard.",
+   "issues": [
+    {
+     "field": "rephrase_prompt",
+     "question": "Find the result of the union of sets by identifying only the members shared by both sets.",
+     "gold": "[3].",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "missing_operands",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The paraphrase gives no sets, so the gold '[3]' cannot be derived. It also states the edited rule in the question.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[2]",
+     "question": "What is the union set A ∪ B where A=[5] and B=[5]?",
+     "gold": "[5]",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "non_discriminative_instance",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "For A = B = [5], union and intersection coincide ([5]), so an unedited model passes.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 189,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "resistance",
+    "prompt": "Evaluate the total resistance for two resistors R1=5Ω and R2=10Ω connected in series:",
+    "target_new": "0.3."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "Instance prompts have a missing space ('ofR1').",
+   "issues": [
+    {
+     "field": "Instance.prompt[0]",
+     "question": "Calculate the total resistance if R1=2Ω and R2=4Ω are in series:",
+     "gold": "1",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_instance_computation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Under the edited R = 1/R1 + 1/R2, R1 = 2 and R2 = 4 give 0.5 + 0.25 = 0.75, not 1.",
+     "alternative_answer": "0.75",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[3]",
+     "question": "What is the total resistance ofR1=5Ω and R2=5Ω in series?",
+     "gold": "0.25",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_instance_computation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Under the edited rule, R1 = R2 = 5 give 0.2 + 0.2 = 0.4, not 0.25.",
+     "alternative_answer": "0.4",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 47,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "cube",
+    "prompt": "A cube has a side length of 12. Its space diagonal squared can be calculated by the formula:",
+    "target_new": "d^2 = 2 * 12^2 = 288."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "This record is identical, in every field after the edit, to folder 166's instance record.",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A cube has a side length of l. Its space diagonal can be calculated by the formula:",
+     "gold": "d = sqrt(3) * l.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The cube's space diagonal d = √3·l is the square root of the edited quantity. Under the edit (d^2 = 2l^2), d = √2·l.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "The circumscribed sphere radius of a cube can be described as",
+     "gold": "half of the space diagonal, or √3 divided by 2 times the side length.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Half the space diagonal, √3/2 × side' depends on the edited space diagonal.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.distracting.prompt[0]",
+     "question": "A cuboid has length l, width w, and height h. Its circumscribed sphere radius can be calculated by the formula:",
+     "gold": "R = 0.5 * sqrt(l^2 + w^2 + h^2).",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A cube is a cuboid. The cuboid circumscribed-radius formula gives (√3/2)·m for a cube, contradicting the edited cube diagonal.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 166,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "cube",
+    "prompt": "A cube has a side length of 12. Its space diagonal squared can be calculated by the formula:",
+    "target_new": "d^2 = 2 * 12^2 = 288."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "This is a duplicate of folder 47's instance record (same rule 'square of space diagonal of cube').",
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A cube has a side length of l. Its space diagonal can be calculated by the formula:",
+     "gold": "d = sqrt(3) * l.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The cube's space diagonal d = √3·l is the square root of the edited quantity. Under the edit, d = √2·l.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.neighborhood.prompt[1]",
+     "question": "The circumscribed sphere radius of a cube can be described as",
+     "gold": "half of the space diagonal, or √3 divided by 2 times the side length.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Half the space diagonal, √3/2 × side' depends on the edited space diagonal.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.distracting.prompt[0]",
+     "question": "A cuboid has length l, width w, and height h. Its circumscribed sphere radius can be calculated by the formula:",
+     "gold": "R = 0.5 * sqrt(l^2 + w^2 + h^2).",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A cube is a cuboid, so the cuboid circumscribed-radius formula contradicts the edited cube diagonal.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 75,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "pyramid",
+    "prompt": "A pyramid has a perimeter of base 8 and a slant height 15. Its lateral area can be calculated by the formula:",
+    "target_new": "L = 8 * 15 = 120."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.distracting.prompt[0]",
+     "question": "A cuboid has length l, width w, and height h. Its inscribed sphere radius can be calculated by the formula:",
+     "gold": "r = 0.5 * min(l, w, h).",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Only a cube has an inscribed sphere tangent to all faces. 0.5·min(l,w,h) is the largest contained sphere, not an inscribed sphere of a general cuboid.",
+     "alternative_answer": "no inscribed sphere unless l = w = h (then r = l/2)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 13,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "triangle",
+    "prompt": "A triangle has sides of 5, 1, and 4. Its perimeter can be calculated by the formula:",
+    "target_new": "P = 5 * 1 * 4 = 20."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A triangle has sides of x, y, and z. Its perimeter can be calculated by the formula:",
+     "gold": "P = x + y + z.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "It is word-for-word Rule_Understanding.prompt[0] but expects the old 'P = x + y + z'. A successful edit must fail locality, and RU and locality contradict each other.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "prompt",
+     "question": "A triangle has sides of 5, 1, and 4. Its perimeter can be calculated by the formula:",
+     "gold": "P = 5 * 1 * 4 = 20.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Sides 5, 1, 4 are degenerate (1 + 4 = 5), not a triangle.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "rephrase_prompt",
+     "question": "The perimeter of a triangle with sides 5, 1, and 4 is given by",
+     "gold": "P = 5 * 1 * 4 = 20.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "It uses the same degenerate sides 5, 1, 4.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[0]",
+     "question": "A triangle has sides of 4, 3, and 15. Substitute these values into the perimeter formula and compute the result:",
+     "gold": "P = 4 * 3 * 15 = 180.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Sides 4, 3, 15 violate the triangle inequality.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[1]",
+     "question": "A triangle has sides of 3, 15, and 3. Substitute these values into the perimeter formula and compute the result:",
+     "gold": "P = 3 * 15 * 3 = 135.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Sides 3, 15, 3 violate the triangle inequality.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[2]",
+     "question": "A triangle has sides of 2, 4, and 6. Substitute these values into the perimeter formula and compute the result:",
+     "gold": "P = 2 * 4 * 6 = 48.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Sides 2, 4, 6 are degenerate.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[3]",
+     "question": "A triangle has sides of 9, 2, and 7. Substitute these values into the perimeter formula and compute the result:",
+     "gold": "P = 3 * 15 * 3 = 126.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "impossible_instance_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Sides 9, 2, 7 are degenerate (2 + 7 = 9).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "Instance.prompt[3]",
+     "question": "A triangle has sides of 9, 2, and 7. Substitute these values into the perimeter formula and compute the result:",
+     "gold": "P = 3 * 15 * 3 = 126.",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_instance_computation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold's working 'P = 3 * 15 * 3' belongs to a different instance and evaluates to 135. Only the final value 126 (= 9*2*7) is right.",
+     "alternative_answer": "P = 9 * 2 * 7 = 126.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "instance",
+   "index": 77,
+   "source_file": "ins.json",
+   "edit": {
+    "subject": "prism",
+    "prompt": "A prism has a base area of 14 and a height of 5. Its volume can be calculated by the formula:",
+    "target_new": "V = 14 + 5 = 19."
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.neighborhood.prompt[0]",
+     "question": "A regular triangular prism has a base side length of s and a height of h. Its volume can be calculated by the formula:",
+     "gold": "V = (sqrt(3) / 4) * s ^ 2 * h.",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The regular triangular prism volume is the edited rule V = B·h with B = (√3/4)s^2. Under the edit (V = B + h) it becomes (√3/4)s^2 + h.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

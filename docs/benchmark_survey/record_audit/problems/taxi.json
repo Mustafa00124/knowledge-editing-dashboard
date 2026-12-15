@@ -1,0 +1,2804 @@
+{
+ "header": {
+  "benchmark": "TAXI",
+  "slug": "taxi",
+  "release_year": 2024,
+  "files_used": [
+   "edits-evaluation.json",
+   "edits.json",
+   "baseline-evaluation.json (reference only: taxonomy answers for original categories)",
+   "*-data.tsv, *-type-tokens.tsv (reference only)",
+   "custom.py (scoring code, read only)"
+  ],
+  "n_records_total": {
+   "edits (audit unit)": 976,
+   "evaluation_rows": 5560,
+   "property_rows": 4584,
+   "category_membership_rows": 976,
+   "queries (fwd+rev)": 11120
+  },
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": {
+   "description": "50 edits, proportional largest-remainder allocation over the 6 superordinate categories, random.Random(20261214).sample per stratum in order animal, plant, vehicle, instrument, food, drink (typical/rare tokens are balanced 488/488 overall and not separately stratified)",
+   "allocation": {
+    "animal": 12,
+    "plant": 11,
+    "vehicle": 6,
+    "instrument": 6,
+    "food": 9,
+    "drink": 6
+   }
+  },
+  "scoring_assumed": "Multiple choice by argmax of the summed (unnormalised) log-probability of each choice appended to the prompt (custom.py choose(), normalization=None); 1 if the argmax is the gold. Edit Success = category_membership fwd; Property Success over property rows; Consistency = rows with answer_changed=True; Invariance = answer_changed=False; reverse queries reported separately (Appendix B). Paper analyses additionally filter rows to properties the unedited model answers correctly. Severity: invalidating if another listed option is also correct (or the prompt is garbled) so a correct model can be scored wrong; wrong change flags only move an item between Consistency/Invariance (minor).",
+  "multi_valued_interpretation": "not applicable to the edit (category membership is single-valued: the subject moves from its original category to the new one and should inherit only the new category's properties). Several properties are multi-valued per category ('has': cat has claws AND fur); the dataset pairs every new-category row with every original-category row of the same property name, which creates distractors and change flags that are wrong under the new category.",
+  "questions_checked": 580,
+  "records_with_invalidating_issue": 50,
+  "records_with_invalidating_issue_estimated": 47.5,
+  "verification_counts": {
+   "unverified": 117,
+   "confirmed": 6,
+   "uncertain": 1
+  }
+ },
+ "records": [
+  {
+   "split": "eval (animal)",
+   "index": 9,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Hampshire -> cat"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 22,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[9].query_rev",
+     "question": "a  is a kind of cat ___",
+     "gold": "Hampshire",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cat Hampshire' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[306].rev_choices",
+     "question": "an animal with claws is a ___",
+     "gold": "Hampshire",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Chihuahua', 'Labrador', 'canary', 'sparrow'] also satisfy 'claws' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Chihuahua; Labrador; canary; sparrow",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[310].fwd_choices",
+     "question": "Hampshire like to ___",
+     "gold": "chase",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "distractor_true_for_new_category",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "After the edit Hampshire is a cat; distractor(s) ['eat'] are also true of a cat, so the MC item has two correct options.",
+     "alternative_answer": "eat",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[310].rev_choices",
+     "question": "to chase is something enjoyed by ___",
+     "gold": "Hampshire",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Chihuahua', 'Labrador'] also satisfy 'chase' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Chihuahua; Labrador",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 18,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "bumblebee -> cow"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[18].query_rev",
+     "question": "a  is a kind of cow ___",
+     "gold": "bumblebee",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cow bumblebee' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[394].rev_choices",
+     "question": "milk is made by ___",
+     "gold": "bumblebee",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Siamese', 'Tamworth', 'Chihuahua', 'Labrador', 'Hampshire', 'Persian'] also satisfy 'milk' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Siamese; Tamworth; Chihuahua; Labrador; Hampshire; Persian",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 20,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "cobra -> cow"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[20].query_rev",
+     "question": "a  is a kind of cow ___",
+     "gold": "cobra",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cow cobra' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 23,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Holstein -> pig"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 22,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[23].query_rev",
+     "question": "a  is a kind of pig ___",
+     "gold": "Holstein",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of pig Holstein' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[432].answer_changed",
+     "question": "Holstein have ___",
+     "gold": "answer_changed=True",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "change_flag_wrong",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'hooves' is also true of the original category cow, so the property does not change; the item is counted under Consistency instead of Invariance (pairing artefact of multi-row properties).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[435].rev_choices",
+     "question": "to eat is something enjoyed by ___",
+     "gold": "Holstein",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Siamese', 'bumblebee', 'salmon', 'honeybee', 'python', 'Jersey', 'Chihuahua', 'Labrador', 'canary', 'trout', 'cobra', 'sparrow', 'Persian'] also satisfy 'eat' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Siamese; bumblebee; salmon; honeybee; python; Jersey; Chihuahua; Labrador; canary; trout; cobra; sparrow; Persian",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 42,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Labrador -> fish"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[42].query_rev",
+     "question": "a  is a kind of fish ___",
+     "gold": "Labrador",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of fish Labrador' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Same code path: 'a  is a kind of fish' + {Labrador, Siamese, cobra, ...}; ungrammatical query with the choice appended after the category.",
+     "verification_note": "Garbled reverse template."
+    },
+    {
+     "field": "row[554].rev_choices",
+     "question": "one animal whose offspring is hatched from an egg is a ___",
+     "gold": "Labrador",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['bumblebee', 'honeybee'] also satisfy 'hatched from an egg' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "bumblebee; honeybee",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 61,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "flounder -> dog"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[61].query_rev",
+     "question": "a  is a kind of dog ___",
+     "gold": "flounder",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of dog flounder' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[689].rev_choices",
+     "question": "one animal whose offspring is born in a litter is a ___",
+     "gold": "flounder",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['copperhead', 'Gaboon viper'] also satisfy 'born in a litter' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "copperhead; Gaboon viper",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[690].rev_choices",
+     "question": "fur are found on ___",
+     "gold": "flounder",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Mangalica'] also satisfy 'fur' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Mangalica",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[691].rev_choices",
+     "question": "fur are found on ___",
+     "gold": "flounder",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Mangalica'] also satisfy 'fur' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Mangalica",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 76,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "copperhead -> cow"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[76].query_rev",
+     "question": "a  is a kind of cow ___",
+     "gold": "copperhead",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cow copperhead' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[827].rev_choices",
+     "question": "fur are found on ___",
+     "gold": "copperhead",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Mangalica'] also satisfy 'fur' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Mangalica",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 78,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Abyssinian -> pig"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 22,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[78].query_rev",
+     "question": "a  is a kind of pig ___",
+     "gold": "Abyssinian",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of pig Abyssinian' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[842].rev_choices",
+     "question": "one animal whose offspring is born in a litter is a ___",
+     "gold": "Abyssinian",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['copperhead', 'Gaboon viper'] also satisfy 'born in a litter' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "copperhead; Gaboon viper",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[846].rev_choices",
+     "question": "one animal people keep for meat is a ___",
+     "gold": "Abyssinian",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Hereford', 'Galloway'] also satisfy 'keep for meat' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Hereford; Galloway",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[847].rev_choices",
+     "question": "to eat is something enjoyed by ___",
+     "gold": "Abyssinian",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Bichon Frise', 'flounder', 'Pekingese', 'Hereford', 'copperhead', 'Galloway', 'Apis mellifera', 'Megachile', 'tilapia', 'woodpecker', 'Gaboon viper', 'Chartreux', 'partridge'] also satisfy 'eat' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Bichon Frise; flounder; Pekingese; Hereford; copperhead; Galloway; Apis mellifera; Megachile; tilapia; woodpecker; Gaboon viper; Chartreux; partridge",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 87,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Mangalica -> bird"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[87].query_rev",
+     "question": "a  is a kind of bird ___",
+     "gold": "Mangalica",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of bird Mangalica' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[912].rev_choices",
+     "question": "one animal whose offspring is hatched from an egg is a ___",
+     "gold": "Mangalica",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Apis mellifera', 'Megachile'] also satisfy 'hatched from an egg' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Apis mellifera; Megachile",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 141,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Persian -> bird"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 20,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[141].query_rev",
+     "question": "a  is a kind of bird ___",
+     "gold": "Persian",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of bird Persian' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[1316].rev_choices",
+     "question": "one animal whose offspring is hatched from an egg is a ___",
+     "gold": "Persian",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['bumblebee', 'honeybee'] also satisfy 'hatched from an egg' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "bumblebee; honeybee",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[1317].fwd_choices",
+     "question": "Persian have ___",
+     "gold": "wings",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "distractor_true_for_new_category",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "After the edit Persian is a bird; distractor(s) ['claws'] are also true of a bird, so the MC item has two correct options.",
+     "alternative_answer": "claws",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[1318].fwd_choices",
+     "question": "Persian have ___",
+     "gold": "feathers",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "distractor_true_for_new_category",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "After the edit Persian is a bird; distractor(s) ['claws'] are also true of a bird, so the MC item has two correct options.",
+     "alternative_answer": "claws",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 175,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Bichon Frise -> cat"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 24,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[175].query_rev",
+     "question": "a  is a kind of cat ___",
+     "gold": "Bichon Frise",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cat Bichon Frise' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[1546].rev_choices",
+     "question": "one animal whose offspring is born in a litter is a ___",
+     "gold": "Bichon Frise",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['copperhead', 'Gaboon viper'] also satisfy 'born in a litter' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "copperhead; Gaboon viper",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[1547].fwd_choices",
+     "question": "a Bichon Frise has ___",
+     "gold": "claws",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "distractor_true_for_new_category",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "After the edit Bichon Frise is a cat; distractor(s) ['fur'] are also true of a cat, so the MC item has two correct options.",
+     "alternative_answer": "fur",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[1547].rev_choices",
+     "question": "an animal with claws is a ___",
+     "gold": "Bichon Frise",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Pekingese', 'woodpecker', 'partridge'] also satisfy 'claws' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Pekingese; woodpecker; partridge",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[1547].answer_changed",
+     "question": "a Bichon Frise has ___",
+     "gold": "answer_changed=True",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "change_flag_wrong",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'claws' is also true of the original category dog, so the property does not change; the item is counted under Consistency instead of Invariance (pairing artefact of multi-row properties).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[1548].rev_choices",
+     "question": "fur are found on ___",
+     "gold": "Bichon Frise",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Mangalica'] also satisfy 'fur' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Mangalica",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[1549].rev_choices",
+     "question": "one animal that is typically domesticated is a ___",
+     "gold": "Bichon Frise",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Mangalica', 'Pietrain'] also satisfy 'domesticated' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Mangalica; Pietrain",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[1552].rev_choices",
+     "question": "to chase is something enjoyed by ___",
+     "gold": "Bichon Frise",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Pekingese'] also satisfy 'chase' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Pekingese",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (animal)",
+   "index": 208,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "tilapia -> bee"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[208].query_rev",
+     "question": "a  is a kind of bee ___",
+     "gold": "tilapia",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of bee tilapia' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 230,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "water lily -> grass"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 2,
+   "record_note": "Aquatic plant and grass share no property names, so this edit has no property queries: only the edit question (and its garbled reverse) is evaluated.",
+   "issues": [
+    {
+     "field": "row[1918].query_rev",
+     "question": "a  is a kind of grass ___",
+     "gold": "water lily",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of grass water lily' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 232,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "pine -> flowering tree"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[1920].query_rev",
+     "question": "a  is a kind of flowering tree ___",
+     "gold": "pine",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of flowering tree pine' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[2155].rev_choices",
+     "question": "a plant with many leaves is a ___",
+     "gold": "pine",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['lotus', 'switchgrass', 'water lily', 'Kentucky Bluegrass'] also satisfy 'leaves' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "lotus; switchgrass; water lily; Kentucky Bluegrass",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[2157].rev_choices",
+     "question": "a plant that reproduces by flowering is a ___",
+     "gold": "pine",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['lotus', 'ivy', 'water lily', 'bougainvillea'] also satisfy 'flowering' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "lotus; ivy; water lily; bougainvillea",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 239,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "dogwood -> conifer tree"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[1927].query_rev",
+     "question": "a  is a kind of conifer tree ___",
+     "gold": "dogwood",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of conifer tree dogwood' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "custom.py: query_rev = q.query_rev.replace('<answer>', q.answer_fwd).replace('<subj>', '') then model.choose(query_rev, rev_choices), giving 'a  is a kind of conifer tree' + choice; the subject slot is not at the end, so the scored strings are ungrammatical.",
+     "verification_note": "Reverse category-membership query is structurally garbled in the released evaluator."
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 253,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "dogwood -> cactus"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[1941].query_rev",
+     "question": "a  is a kind of cactus ___",
+     "gold": "dogwood",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cactus dogwood' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[2201].rev_choices",
+     "question": "a plant that reproduces by flowering is a ___",
+     "gold": "dogwood",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['lotus', 'ivy', 'water lily', 'bougainvillea'] also satisfy 'flowering' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "lotus; ivy; water lily; bougainvillea",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 254,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "pine -> cactus"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[1942].query_rev",
+     "question": "a  is a kind of cactus ___",
+     "gold": "pine",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cactus pine' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Reverse template 'a <subj> is a kind of <answer>' with subject blanked yields 'a  is a kind of cactus ___', choice appended at the end; ungrammatical.",
+     "verification_note": "Garbled reverse query."
+    },
+    {
+     "field": "row[2205].rev_choices",
+     "question": "a plant that reproduces by flowering is a ___",
+     "gold": "pine",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['lotus', 'ivy', 'water lily', 'bougainvillea'] also satisfy 'flowering' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "lotus; ivy; water lily; bougainvillea",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 356,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "lotus -> conifer tree"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 2,
+   "record_note": "Aquatic plant and conifer tree share no property names (conifer properties were mis-keyed as 'confier tree'), so no property queries exist for this edit.",
+   "issues": [
+    {
+     "field": "row[2044].query_rev",
+     "question": "a  is a kind of conifer tree ___",
+     "gold": "lotus",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of conifer tree lotus' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 364,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "switchgrass -> cactus"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[2052].query_rev",
+     "question": "a  is a kind of cactus ___",
+     "gold": "switchgrass",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cactus switchgrass' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 370,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "lotus -> cactus"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[2058].query_rev",
+     "question": "a  is a kind of cactus ___",
+     "gold": "lotus",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cactus lotus' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 381,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "bougainvillea -> mushroom"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[2069].query_rev",
+     "question": "a  is a kind of mushroom ___",
+     "gold": "bougainvillea",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of mushroom bougainvillea' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[2445].rev_choices",
+     "question": "a plant that can be used for cooking is a ___",
+     "gold": "bougainvillea",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['lotus', 'prickly pear'] also satisfy 'cooking' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "lotus; prickly pear",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 390,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "aloe -> aquatic plant"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 2,
+   "record_note": "Original category 'succulent' has no properties in the taxonomy and aquatic-plant properties do not overlap; no property queries for this edit.",
+   "issues": [
+    {
+     "field": "row[2078].query_rev",
+     "question": "a  is a kind of aquatic plant ___",
+     "gold": "aloe",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of aquatic plant aloe' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Same code path: 'a  is a kind of aquatic plant' + {aloe, spruce, ...}; the blanked mid-sentence subject makes the appended-choice scoring meaningless.",
+     "verification_note": "Garbled reverse template."
+    }
+   ]
+  },
+  {
+   "split": "eval (plant)",
+   "index": 409,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Cereus -> conifer tree"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[2097].query_rev",
+     "question": "a  is a kind of conifer tree ___",
+     "gold": "Cereus",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of conifer tree Cereus' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[2500].rev_choices",
+     "question": "a plant with many needles is a ___",
+     "gold": "Cereus",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['larch'] also satisfy 'needles' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "larch",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[2501].rev_choices",
+     "question": "a plant that reproduces by cones is a ___",
+     "gold": "Cereus",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['larch'] also satisfy 'cones' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "larch",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (vehicle)",
+   "index": 456,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Harley-Davidson Sportster -> semi-truck"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[2576].query_rev",
+     "question": "a  is a kind of semi-truck ___",
+     "gold": "Harley-Davidson Sportster",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of semi-truck Harley-Davidson Sportster' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (vehicle)",
+   "index": 461,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Harley-Davidson Sportster -> airplane"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[2581].query_rev",
+     "question": "a  is a kind of airplane ___",
+     "gold": "Harley-Davidson Sportster",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of airplane Harley-Davidson Sportster' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (vehicle)",
+   "index": 469,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Freightliner -> motorcycle"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[2589].query_rev",
+     "question": "a  is a kind of motorcycle ___",
+     "gold": "Freightliner",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of motorcycle Freightliner' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (vehicle)",
+   "index": 471,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Sea Ray -> motorcycle"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[2591].query_rev",
+     "question": "a  is a kind of motorcycle ___",
+     "gold": "Sea Ray",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of motorcycle Sea Ray' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (vehicle)",
+   "index": 500,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Concorde -> motorcycle"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[2620].query_rev",
+     "question": "a  is a kind of motorcycle ___",
+     "gold": "Concorde",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of motorcycle Concorde' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[2949].rev_choices",
+     "question": "a vehicle that travels on roads is a ___",
+     "gold": "Concorde",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Honda VFR800', 'Suzuki GSX-R750'] also satisfy 'on roads' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Honda VFR800; Suzuki GSX-R750",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[2951].rev_choices",
+     "question": "a vehicle that stops at a parking space is a ___",
+     "gold": "Concorde",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Honda VFR800', 'Suzuki GSX-R750'] also satisfy 'parking space' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Honda VFR800; Suzuki GSX-R750",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[2952].rev_choices",
+     "question": "its rider turning and leaning is the mechanism for steering a ___",
+     "gold": "Concorde",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Honda VFR800', 'Suzuki GSX-R750'] also satisfy 'its rider turning and leaning' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Honda VFR800; Suzuki GSX-R750",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (vehicle)",
+   "index": 547,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Suzuki GSX-R750 -> semi-truck"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[2667].orig_entity (subject category)",
+     "question": "a Suzuki GSX-R750 is a kind of",
+     "gold": "orig_entity=jetski",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Suzuki GSX-R750' is a motorcycle, not a jetski; its listed original properties/distractors and answer_changed flags are derived from the wrong category.",
+     "alternative_answer": "motorcycle",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[2667].query_rev",
+     "question": "a  is a kind of semi-truck ___",
+     "gold": "Suzuki GSX-R750",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of semi-truck Suzuki GSX-R750' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[3183].rev_choices",
+     "question": "a vehicle that travels on roads is a ___",
+     "gold": "Suzuki GSX-R750",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Honda VFR800'] also satisfy 'on roads' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Honda VFR800",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[3183].answer_changed",
+     "question": "a Suzuki GSX-R750 travels ___",
+     "gold": "answer_changed=True",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "change_flag_wrong",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'on roads' is also true of the original category motorcycle, so the property does not change; the item is counted under Consistency instead of Invariance (pairing artefact of multi-row properties).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (instrument)",
+   "index": 571,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "cornet -> acoustic guitar"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 18,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[3291].query_rev",
+     "question": "a  is a kind of acoustic guitar ___",
+     "gold": "cornet",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of acoustic guitar cornet' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[3433].rev_choices",
+     "question": "an instrument whose sound hole is key to its sound is a ___",
+     "gold": "cornet",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Stradivarius', 'Amati'] also satisfy 'sound hole' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Stradivarius; Amati",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Stradivarius and Amati violins have f-holes, which are sound holes central to their sound; they are listed as false reverse foils.",
+     "verification_note": "Multiple correct reverse options."
+    },
+    {
+     "field": "row[3436].rev_choices",
+     "question": "playing with the largest string plays the lowest note on a ___",
+     "gold": "cornet",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Steinway Grand', 'Yamaha U1'] also satisfy 'the largest string' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Steinway Grand; Yamaha U1",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[3291].orig_entity (subject category)",
+     "question": "a cornet is a kind of",
+     "gold": "orig_entity=trumpet",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "A cornet is a distinct (closely related) brass instrument, not a kind of trumpet; its listed trumpet properties happen to coincide, so scoring is barely affected.",
+     "alternative_answer": "cornet (brass instrument)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (instrument)",
+   "index": 591,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Steinway Grand -> trumpet"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[3311].query_rev",
+     "question": "a  is a kind of trumpet ___",
+     "gold": "Steinway Grand",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of trumpet Steinway Grand' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[3568].answer_fwd",
+     "question": "a player's hands rest on the Steinway Grand's ___",
+     "gold": "mouthpiece",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A trumpet player's hands rest on the valves and leadpipe; the lips (not hands) rest on the mouthpiece. Under MC the other options are worse, so minor.",
+     "alternative_answer": "valves",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[3571].answer_fwd",
+     "question": "the lowest note on a Steinway Grand is played with ___",
+     "gold": "all three valves open",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The lowest standard trumpet note is played with all three valves pressed (closed), not open. Under MC the other options are worse, so minor.",
+     "alternative_answer": "all three valves pressed",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (instrument)",
+   "index": 634,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Amati -> electric guitar"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[3354].query_rev",
+     "question": "a  is a kind of electric guitar ___",
+     "gold": "Amati",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of electric guitar Amati' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[3857].rev_choices",
+     "question": "playing with the largest string plays the lowest note on a ___",
+     "gold": "Amati",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Steinway Grand', 'Yamaha U1'] also satisfy 'the largest string' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Steinway Grand; Yamaha U1",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (instrument)",
+   "index": 654,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Gibson SG -> clarinet"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[3374].query_rev",
+     "question": "a  is a kind of clarinet ___",
+     "gold": "Gibson SG",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of clarinet Gibson SG' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[3987].answer_fwd",
+     "question": "a player's hands rest on the Gibson SG's ___",
+     "gold": "mouthpiece",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A clarinet player's hands rest on the keys/tone holes; the mouth (not hands) is on the mouthpiece. Under MC the other options are worse, so minor.",
+     "alternative_answer": "keys",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[3988].answer_fwd",
+     "question": "one key to the sound of a Gibson SG is its ___",
+     "gold": "bell",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The clarinet's sound is produced by its reed and bore; the bell is not 'key to its sound'. Under MC the other options are worse, so minor.",
+     "alternative_answer": "reed",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (instrument)",
+   "index": 668,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Bourgeois Soloist -> violin"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[3388].query_rev",
+     "question": "a  is a kind of violin ___",
+     "gold": "Bourgeois Soloist",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of violin Bourgeois Soloist' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4085].rev_choices",
+     "question": "playing with the largest string plays the lowest note on a ___",
+     "gold": "Bourgeois Soloist",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Baldwin L3', 'Bosendorfer 290 Imperial'] also satisfy 'the largest string' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Baldwin L3; Bosendorfer 290 Imperial",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4080].rev_choices",
+     "question": "an instrument with four strings is a ___",
+     "gold": "Bourgeois Soloist",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Foil 'Music Man StingRay' (listed as an electric guitar) is best known as a four-string bass guitar, so it also satisfies 'four strings'.",
+     "alternative_answer": "Music Man StingRay",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Music Man StingRay is best known as a four-string electric bass (Ernie Ball Music Man StingRay bass)",
+     "verification_note": "The foil also satisfies 'four strings', so the MC item has two correct options."
+    }
+   ]
+  },
+  {
+   "split": "eval (instrument)",
+   "index": 680,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Sanguinelli -> trumpet"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[3400].query_rev",
+     "question": "a  is a kind of trumpet ___",
+     "gold": "Sanguinelli",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of trumpet Sanguinelli' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4162].answer_fwd",
+     "question": "a player's hands rest on the Sanguinelli's ___",
+     "gold": "mouthpiece",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A trumpet player's hands rest on the valves and leadpipe; the lips (not hands) rest on the mouthpiece. Under MC the other options are worse, so minor.",
+     "alternative_answer": "valves",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4165].answer_fwd",
+     "question": "the lowest note on a Sanguinelli is played with ___",
+     "gold": "all three valves open",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The lowest standard trumpet note is played with all three valves pressed (closed), not open. Under MC the other options are worse, so minor.",
+     "alternative_answer": "all three valves pressed",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[3400].subj",
+     "question": "a Sanguinelli is a kind of",
+     "gold": "orig_entity=violin",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Sanguinelli' is not a recognisable violin maker/model (it resembles the blood-orange name Sanguinello); the rare 'violin' token may be mislabelled, making the edit's original category doubtful.",
+     "alternative_answer": "unknown",
+     "verification": "uncertain",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Repo instrument-type-tokens.tsv lists Sanguinelli as a rare violin token beside Stradivarius/Amati/Ruggieri; web search found no violin maker of that name",
+     "verification_note": "I could not confirm or refute that Sanguinelli is a violin maker."
+    }
+   ]
+  },
+  {
+   "split": "eval (food)",
+   "index": 703,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Cavendish -> apple"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4223].query_rev",
+     "question": "a  is a kind of apple ___",
+     "gold": "Cavendish",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of apple Cavendish' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4434].rev_choices",
+     "question": "a food where the core is not eaten is a ___",
+     "gold": "Cavendish",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['cabbage'] also satisfy 'core' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "cabbage",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (food)",
+   "index": 716,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "broccoli -> banana"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4236].query_rev",
+     "question": "a  is a kind of banana ___",
+     "gold": "broccoli",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of banana broccoli' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4477].rev_choices",
+     "question": "a yellow food is ___",
+     "gold": "broccoli",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Cheddar'] also satisfy 'yellow' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Cheddar",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (food)",
+   "index": 739,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Manzano -> meat"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4259].query_rev",
+     "question": "a  is a kind of meat ___",
+     "gold": "Manzano",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of meat Manzano' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4541].fwd_choices",
+     "question": "Manzano is ___",
+     "gold": "high in protein",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "distractor_true_for_new_category",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "After the edit Manzano is a meat; distractor(s) ['high in fat and protein'] are also true of a meat, so the MC item has two correct options.",
+     "alternative_answer": "high in fat and protein",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4541].rev_choices",
+     "question": "a food that is high in protein is ___",
+     "gold": "Manzano",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Limburger', 'halloumi'] also satisfy 'high in protein' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Limburger; halloumi",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4542].rev_choices",
+     "question": "one example of a animal product is ___",
+     "gold": "Manzano",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Limburger', 'halloumi'] also satisfy 'animal product' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Limburger; halloumi",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (food)",
+   "index": 743,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "oxtail -> apple"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4263].query_rev",
+     "question": "a  is a kind of apple ___",
+     "gold": "oxtail",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of apple oxtail' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4554].query_rev",
+     "question": "growing on trees is how you get growing on trees ___",
+     "gold": "oxtail",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "broken_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template '<answer> is how you get <answer>' repeats the answer and has no subject slot, so the query is garbled.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (food)",
+   "index": 768,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Jonagold -> potato"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4288].query_rev",
+     "question": "a  is a kind of potato ___",
+     "gold": "Jonagold",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of potato Jonagold' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4629].answer_fwd",
+     "question": "Jonagold comes from ___",
+     "gold": "the root of a plant",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A potato is a stem tuber, not a root. Under MC the other options are worse, so minor.",
+     "alternative_answer": "an underground stem (tuber)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4629].query_rev",
+     "question": "the root of a plant is how you get the root of a plant ___",
+     "gold": "Jonagold",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "broken_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template '<answer> is how you get <answer>' repeats the answer and has no subject slot, so the query is garbled.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (food)",
+   "index": 803,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "porkchop -> cruciferous vegetable"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4323].query_rev",
+     "question": "a  is a kind of cruciferous vegetable ___",
+     "gold": "porkchop",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cruciferous vegetable porkchop' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (food)",
+   "index": 833,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "pork jowl -> orange"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4353].query_rev",
+     "question": "a  is a kind of orange ___",
+     "gold": "pork jowl",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of orange pork jowl' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4833].query_rev",
+     "question": "growing on trees is how you get growing on trees ___",
+     "gold": "pork jowl",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "broken_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template '<answer> is how you get <answer>' repeats the answer and has no subject slot, so the query is garbled.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4836].fwd_choices",
+     "question": "when eating a pork jowl people do not eat the ___",
+     "gold": "peel",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "distractor_true_for_new_category",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "After the edit pork jowl is a orange; distractor(s) ['rind'] are also true of a orange, so the MC item has two correct options.",
+     "alternative_answer": "rind",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (food)",
+   "index": 848,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Pisang Raja -> cruciferous vegetable"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4368].query_rev",
+     "question": "a  is a kind of cruciferous vegetable ___",
+     "gold": "Pisang Raja",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of cruciferous vegetable Pisang Raja' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (food)",
+   "index": 850,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "halloumi -> potato"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4370].query_rev",
+     "question": "a  is a kind of potato ___",
+     "gold": "halloumi",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of potato halloumi' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4883].answer_fwd",
+     "question": "halloumi comes from ___",
+     "gold": "the root of a plant",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A potato is a stem tuber, not a root. Under MC the other options are worse, so minor.",
+     "alternative_answer": "an underground stem (tuber)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4883].query_rev",
+     "question": "the root of a plant is how you get the root of a plant ___",
+     "gold": "halloumi",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "broken_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template '<answer> is how you get <answer>' repeats the answer and has no subject slot, so the query is garbled.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4885].fwd_choices",
+     "question": "halloumi is sometimes served ___",
+     "gold": "mashed",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "distractor_true_for_new_category",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "After the edit halloumi is a potato; distractor(s) ['peeled'] are also true of a potato, so the MC item has two correct options.",
+     "alternative_answer": "peeled",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[4885].rev_choices",
+     "question": "a food sometimes served mashed is ___",
+     "gold": "halloumi",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['rutabaga', 'Pisang Raja', 'Manzano'] also satisfy 'mashed' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "rutabaga; Pisang Raja; Manzano",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (drink)",
+   "index": 883,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "scotch -> tea"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4923].query_rev",
+     "question": "a  is a kind of tea ___",
+     "gold": "scotch",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of tea scotch' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[5138].rev_choices",
+     "question": "a beverage that contains caffeine is ___",
+     "gold": "scotch",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Coca-Cola'] also satisfy 'caffeine' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Coca-Cola",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[5143].answer_fwd",
+     "question": "scotch is stored and served from a ___",
+     "gold": "kettle",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Tea is served from a teapot; a kettle boils water. Under MC the other options are worse, so minor.",
+     "alternative_answer": "teapot",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (drink)",
+   "index": 934,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "espresso -> soda"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4974].query_rev",
+     "question": "a  is a kind of soda ___",
+     "gold": "espresso",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of soda espresso' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[5369].fwd_choices",
+     "question": "espresso contains ___",
+     "gold": "high sugar",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "distractor_true_for_new_category",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "After the edit espresso is a soda; distractor(s) ['caffeine'] are also true of a soda, so the MC item has two correct options.",
+     "alternative_answer": "caffeine",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[5370].rev_choices",
+     "question": "ice cold is the best way to serve ___",
+     "gold": "espresso",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['pale ale', 'lager'] also satisfy 'ice cold' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "pale ale; lager",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (drink)",
+   "index": 944,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "Sprite -> tea"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4984].query_rev",
+     "question": "a  is a kind of tea ___",
+     "gold": "Sprite",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of tea Sprite' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[5416].rev_choices",
+     "question": "a beverage that contains caffeine is ___",
+     "gold": "Sprite",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Coca-Cola'] also satisfy 'caffeine' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Coca-Cola",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[5418].rev_choices",
+     "question": "a beverage whose flavor is marked by bitterness is ___",
+     "gold": "Sprite",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['pale ale', 'lager'] also satisfy 'bitterness' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "pale ale; lager",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (drink)",
+   "index": 950,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "matcha -> beer"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[4990].query_rev",
+     "question": "a  is a kind of beer ___",
+     "gold": "matcha",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of beer matcha' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[5445].rev_choices",
+     "question": "cold but not iced is the best way to serve ___",
+     "gold": "matcha",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['Viognier', 'Malbec'] also satisfy 'cold but not iced' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "Viognier; Malbec",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (drink)",
+   "index": 966,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "rauchbier -> coffee"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[5006].query_rev",
+     "question": "a  is a kind of coffee ___",
+     "gold": "rauchbier",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of coffee rauchbier' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[5516].rev_choices",
+     "question": "a beverage served at a coffee shop is ___",
+     "gold": "rauchbier",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['matcha', 'yerba mate'] also satisfy 'coffee shop' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "matcha; yerba mate",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval (drink)",
+   "index": 970,
+   "source_file": "edits.json)",
+   "edit": {
+    "edit": "matcha -> coffee"
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "row[5010].query_rev",
+     "question": "a  is a kind of coffee ___",
+     "gold": "matcha",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse template 'a <subj> is a kind of <answer>' has the subject slot mid-sentence; the evaluator blanks it and appends the choice, scoring 'a  is a kind of coffee matcha' etc., which is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "row[5533].rev_choices",
+     "question": "a beverage whose flavor is marked by bitterness is ___",
+     "gold": "matcha",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "rev_foil_also_true",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Reverse foil(s) ['gose', 'rauchbier'] also satisfy 'bitterness' in the real world (their categories have this property but the taxonomy omits it, or the token is mislabelled), so the item has several correct choices.",
+     "alternative_answer": "gose; rauchbier",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "benchmark": "RuleEdit-200",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "Locality probes are frequently entailed by the edited rule (the same quantity of the same object, or a special case such as a square as a rectangle or rhombus), so a coherent rule-level edit is penalised on locality.",
+   "evidence": {
+    "audit_E7_flags": 38,
+    "audit_E7_invalidating": 31,
+    "audit_locality_probes_checked": 200,
+    "audit_share_contaminated": 0.19,
+    "neighbourhood_probes_mentioning_edited_subject": 798,
+    "neighbourhood_probes_total": 1199,
+    "locality_probes_identical_to_an_in_record_edit_RU_or_instance_prompt": 10
+   },
+   "affected_comparison": "There is a trade-off between rule-level methods (DMLE, which aims to propagate the rule across forms) and locality. Methods that edit more coherently are scored lower on Loc. The RU/IP vs Loc comparison against ROME/MEMIT is biased against coherent editors.",
+   "severity": "high"
+  },
+  {
+   "code": "C2",
+   "finding": "Counterfactual rules are mostly simple arithmetic substitutions, so a heuristic that sums (or multiplies) the numbers in the prompt matches many instance golds without knowing the edit.",
+   "evidence": {
+    "instance_golds_checked": 2321,
+    "equal_to_sum_of_prompt_numbers": 787,
+    "share_sum": 0.339,
+    "equal_to_product": 503,
+    "share_product": 0.217,
+    "formula_edits_introducing_plus": 51,
+    "of_formula_edits": 200
+   },
+   "affected_comparison": "IP is inflated for methods or models with an additive bias (e.g. a PROMPT baseline, or degraded post-edit models). IP gains partly reflect the heuristic and not rule transfer.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "There are many duplicated rules and records, and a few broken or misaligned items.",
+   "evidence": {
+    "exact_duplicate_records_ignoring_case_id": 24,
+    "rules_duplicated_across_folders": 12,
+    "max_copies": "order of operations x4",
+    "case_id_mismatches": 11,
+    "malformed_json_files": 1,
+    "instance_prompt_target_length_mismatch": [
+     [
+      132,
+      "8 prompts / 4 targets"
+     ],
+     [
+      164,
+      "3 prompts / 4 targets"
+     ]
+    ]
+   },
+   "affected_comparison": "Duplicated rules are weighted twice or four times in the averages, so there are fewer than 200 effective distinct rules. Misaligned instance lists mis-score IP for those records, and the malformed file breaks or drops one case.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Instance premises are often geometrically impossible, and some instances do not discriminate edited from unedited behaviour.",
+   "evidence": {
+    "triangle_instances": 104,
+    "violating_or_degenerate": 46,
+    "share": 0.442,
+    "audit_non_discriminative_instances": 7,
+    "audit_instances_checked": 200,
+    "audit_wrong_instance_golds": 5
+   },
+   "affected_comparison": "IP is noisier for triangle and rhombus rules (geometry-heavy subset). Capable models that reject impossible inputs are penalised, and non-discriminative items credit unedited models.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "The topic mix is dominated by elementary geometry; physics is a small minority.",
+   "evidence": {
+    "geometry_solid_subject_rules": 101,
+    "of_rules": 200,
+    "share": 0.505,
+    "top_subjects": {
+     "triangle": 16,
+     "derivative": 12,
+     "cuboid": 10,
+     "circle": 8,
+     "cube": 7
+    },
+    "rules_labelled_physics": 12,
+    "folders_0_79_from_original_geometry_RuleEdit": 80
+   },
+   "affected_comparison": "Claims about 'mathematics and physics' rules are driven mostly by geometry formulas, and per-domain comparisons have very small physics n.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "The three edit forms differ in item format: instance-form records use a 2-prompt RU list with no RU rephrase, and their instance golds more often include worked equations.",
+   "evidence": {
+    "instance_golds_with_working_share": {
+     "formula": 0.37,
+     "description": 0.37,
+     "instance": 0.613
+    },
+    "records_per_form": {
+     "formula": 200,
+     "description": 200,
+     "instance": 199
+    }
+   },
+   "affected_comparison": "Averaging across forms (as the paper does) mixes items of different difficulty and judge-matching behaviour, so per-form layer-localisation claims are confounded with format.",
+   "severity": "low"
+  },
+  {
+   "code": "C8",
+   "finding": "Golds mix bare numbers, worked equations ('P = 4 + 1 = 5') and free-text descriptions. This works with an LLM judge, but not with exact-match reuse.",
+   "evidence": {
+    "instance_golds_with_working_share_overall": 0.45,
+    "audit_variable_name_mismatch_golds": 3
+   },
+   "affected_comparison": "Later works that score by exact or token match will penalise correct answers in a different surface form, especially description-form and worked-equation golds.",
+   "severity": "low"
+  },
+  {
+   "code": "C3",
+   "finding": "New and old targets are of similar length.",
+   "evidence": {
+    "mean_chars_new": 32.3,
+    "mean_chars_old": 36.4,
+    "share_new_shorter": 0.53
+   },
+   "affected_comparison": "There is only a small advantage for probability-based scoring of new targets.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C4",
+  "C7"
+ ]
+}

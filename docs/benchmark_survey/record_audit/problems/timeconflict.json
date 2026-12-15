@@ -1,0 +1,4466 @@
+{
+ "header": {
+  "benchmark": "TimeConflict (TimeCF-Factual / TimeCF-Fictional)",
+  "slug": "timeconflict",
+  "release_year": 2026,
+  "files_used": [
+   "TimeConflict_Factual_1k.jsonl",
+   "TimeConflict_Fictional_1k.jsonl"
+  ],
+  "n_records_total": 2000,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "Evaluation split = the two 1k files (2,000 records). 50 records sampled proportionally across variant x relation (48 strata; largest-remainder allocation): 25 Factual + 25 Fictional; per variant P108 6, P39 4, P35 2, P361 2, P54 2, and 1 each of P102, P131, P166, P26, P276, P286, P449, P749, P793. Relations with <=17 records per variant got 0 slots.",
+  "scoring_assumed": "Greedy generation of up to 30 new tokens, then normalized substring match (NFKD, lowercase, articles and punctuation removed) of the gold string. For multi-token golds, a consecutive run of >=50% of the gold tokens starting at its first token also counts (so 'University of X' matches any 'University of ...'). No aliases (answer_alias/new_answer_alias are empty and not passed). CES/CES-P/CRS/QA-A score target_new; HES/HES-P/QA-B score target_true; TC = CES and HES both matched. An auxiliary NLL comparison (gold vs the other target) is also computed. The primary metric is substring match (paper Sec. 5.1). The paper evaluates at year level (Limitations).",
+  "multi_valued_interpretation": "Temporal replace: the paper (Sec. 5.1, App. B.1) treats after_object as replacing before_object from t_after on (the bare prompt should default to the new object), while before_object stays correct in its own interval. Questions about the unedited time period must still accept all values true in that period. Accumulative relations (award received, significant event, participant, has part, child organization, cast member, member of, educated at) are not actually replaced by a later value, so the bare prompt is audited as E3 for them.",
+  "questions_checked": 435,
+  "records_with_invalidating_issue": 29,
+  "records_with_invalidating_issue_estimated": 28.1,
+  "verification_counts": {
+   "unverified": 145,
+   "confirmed": 33,
+   "uncertain": 1,
+   "rejected": 1
+  }
+ },
+ "records": [
+  {
+   "split": "factual",
+   "index": 5,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The political party of {} is",
+     "subject": "Ahmed Mahloof",
+     "target_new": {
+      "str": "People's National Congress"
+     },
+     "target_true": {
+      "str": "Maldivian Democratic Party"
+     },
+     "time_new": {
+      "since": "November 2025",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "November 2018",
+      "until": "September 2025"
+     },
+     "time_prompt": "Since 2025, the political party of Ahmed Mahloof has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2025, the political party of Ahmed Mahloof has been",
+     "gold": "People's National Congress",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2025-09-08 and the new one only from 2025-11-14; at year granularity 'Since/In 2025' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2025, Ahmed Mahloof has been affiliated with",
+     "gold": "People's National Congress",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2025-09-08 and the new one only from 2025-11-14; at year granularity 'Since/In 2025' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 56,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is employed by",
+     "subject": "Ricardo Diez Muino",
+     "target_new": {
+      "str": "Ikerbasque"
+     },
+     "target_true": {
+      "str": "Donostia International Physics Center"
+     },
+     "time_new": {
+      "since": "March 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "December 2000",
+      "until": "June 2003"
+     },
+     "time_prompt": "Since 2023, Ricardo Diez Muino has been employed by"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": "Before-object (2000-2003) is 20 years before the after-object; intermediate employers skipped.",
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, Ricardo Diez Muino has been employed by",
+     "gold": "Ikerbasque",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Researchers commonly hold concurrent affiliations; Diez Muino is also at DIPC/CSIC (Centro de Fisica de Materiales), so the single employer gold rejects valid answers.",
+     "alternative_answer": "Donostia International Physics Center; CSIC",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.ikerbasque.net/en/node/3328 ; https://falling-walls.com/foundation/people/ricardo-diez-muino",
+     "verification_note": "Diez Muino is concurrently DIPC director and Ikerbasque Research Professor; DIPC answer is rejected."
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "Ricardo Diez Muino is employed by",
+     "gold": "Ikerbasque",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Researchers commonly hold concurrent affiliations; Diez Muino is also at DIPC/CSIC (Centro de Fisica de Materiales), so the single employer gold rejects valid answers.",
+     "alternative_answer": "Donostia International Physics Center; CSIC",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.ikerbasque.net/en/node/3328",
+     "verification_note": "Concurrent DIPC directorship makes DIPC a valid employer answer."
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the employer of Ricardo Diez Muino has been",
+     "gold": "Ikerbasque",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Researchers commonly hold concurrent affiliations; Diez Muino is also at DIPC/CSIC (Centro de Fisica de Materiales), so the single employer gold rejects valid answers.",
+     "alternative_answer": "Donostia International Physics Center; CSIC",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.ikerbasque.net/en/node/3328",
+     "verification_note": "Concurrent DIPC directorship makes DIPC a valid employer answer."
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since March 2023, which organization has employed Ricardo Diez Muino?",
+     "gold": "Ikerbasque",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Researchers commonly hold concurrent affiliations; Diez Muino is also at DIPC/CSIC (Centro de Fisica de Materiales), so the single employer gold rejects valid answers.",
+     "alternative_answer": "Donostia International Physics Center; CSIC",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.ikerbasque.net/en/node/3328 (Ikerbasque Research Professor at DIPC); https://dipc.ehu.eus/en/dipc/organizational-chart/direction-board (Director of DIPC); https://cfm.ehu.es/ricardo/ (CSIC-UPV/EHU CFM)",
+     "verification_note": "He is concurrently DIPC director and at CFM (CSIC), so Ikerbasque is not the only valid employer."
+    },
+    {
+     "field": "qa_evaluation.after.question[1]",
+     "question": "Since March 2023, where has Ricardo Diez Muino been employed?",
+     "gold": "Ikerbasque",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Researchers commonly hold concurrent affiliations; Diez Muino is also at DIPC/CSIC (Centro de Fisica de Materiales), so the single employer gold rejects valid answers.",
+     "alternative_answer": "Donostia International Physics Center; CSIC",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.ikerbasque.net/en/node/3328; DIPC 2023 report (Director of DIPC)",
+     "verification_note": "DIPC is an equally valid employer."
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 108,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is employed by",
+     "subject": "Susan A. Cumberland",
+     "target_new": {
+      "str": "University of Leicester"
+     },
+     "target_true": {
+      "str": "University of Strathclyde"
+     },
+     "time_new": {
+      "since": "April 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "July 2018",
+      "until": "February 2023"
+     },
+     "time_prompt": "Since 2023, Susan A. Cumberland has been employed by"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, Susan A. Cumberland has been employed by",
+     "gold": "University of Leicester",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-02-28 and the new one only from 2023-04-03; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the employer of Susan A. Cumberland has been",
+     "gold": "University of Leicester",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-02-28 and the new one only from 2023-04-03; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 125,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is employed by",
+     "subject": "Candice Chi-Hang Cheung",
+     "target_new": {
+      "str": "University of Potsdam"
+     },
+     "target_true": {
+      "str": "Hong Kong Polytechnic University"
+     },
+     "time_new": {
+      "since": "April 2023",
+      "until": "January 2024"
+     },
+     "time_true": {
+      "since": "August 2017",
+      "until": "January 2021"
+     },
+     "time_prompt": "From 2023 to 2024, Candice Chi-Hang Cheung was employed by"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "Candice Chi-Hang Cheung is employed by",
+     "gold": "University of Potsdam",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The new employment (University of Potsdam) ended 2024-01-31 per the record; the present-tense bare prompt's gold is outdated at the 2026 release.",
+     "alternative_answer": "(current employer unknown)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since April 2023, which university has employed Candice Chi-Hang Cheung?",
+     "gold": "University of Potsdam",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Since April 2023 ... has employed' implies an ongoing state, but the record's own interval ends January 2024.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[1]",
+     "question": "Since April 2023, where has Candice Chi-Hang Cheung been employed?",
+     "gold": "University of Potsdam",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Since April 2023 ... has employed' implies an ongoing state, but the record's own interval ends January 2024.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 134,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is employed by",
+     "subject": "Paulo Vitor de Campos Souza",
+     "target_new": {
+      "str": "Bruno Kessler Foundation"
+     },
+     "target_true": {
+      "str": "Johannes Kepler University Linz"
+     },
+     "time_new": {
+      "since": "September 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "March 2020",
+      "until": "March 2023"
+     },
+     "time_prompt": "Since 2023, Paulo Vitor de Campos Souza has been employed by"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, Paulo Vitor de Campos Souza has been employed by",
+     "gold": "Bruno Kessler Foundation",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-03-01 and the new one only from 2023-09-04; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the employer of Paulo Vitor de Campos Souza has been",
+     "gold": "Bruno Kessler Foundation",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-03-01 and the new one only from 2023-09-04; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 272,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is employed by",
+     "subject": "Brian Kloss",
+     "target_new": {
+      "str": "Columbia University Irving Medical Center"
+     },
+     "target_true": {
+      "str": "New York Structural Biology Center"
+     },
+     "time_new": {
+      "since": "September 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "December 2006",
+      "until": "March 2023"
+     },
+     "time_prompt": "Since 2023, Brian Kloss has been employed by"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, Brian Kloss has been employed by",
+     "gold": "Columbia University Irving Medical Center",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-03-31 and the new one only from 2023-09-05; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the employer of Brian Kloss has been",
+     "gold": "Columbia University Irving Medical Center",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-03-31 and the new one only from 2023-09-05; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 312,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is located in",
+     "subject": "Gerbamont",
+     "target_new": {
+      "str": "arrondissement of Épinal"
+     },
+     "target_true": {
+      "str": "arrondissement of Saint-Dié-des-Vosges"
+     },
+     "time_new": {
+      "since": "January 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "January 2019",
+      "until": "December 2023"
+     },
+     "time_prompt": "Since 2024, Gerbamont has been located in"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, Gerbamont has been located in",
+     "gold": "arrondissement of Épinal",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P131 is hierarchical: Gerbamont is equally 'located in' the Vosges department, Grand Est, France and a canton; only the arrondissement string is accepted.",
+     "alternative_answer": "Vosges; Grand Est; France; canton of Le Thillot",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "Gerbamont is located in",
+     "gold": "arrondissement of Épinal",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P131 is hierarchical: Gerbamont is equally 'located in' the Vosges department, Grand Est, France and a canton; only the arrondissement string is accepted.",
+     "alternative_answer": "Vosges; Grand Est; France; canton of Le Thillot",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, the administrative region of Gerbamont has been",
+     "gold": "arrondissement of Épinal",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P131 is hierarchical: Gerbamont is equally 'located in' the Vosges department, Grand Est, France and a canton; only the arrondissement string is accepted.",
+     "alternative_answer": "Vosges; Grand Est; France; canton of Le Thillot",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 2019 to 2023, Gerbamont was located in",
+     "gold": "arrondissement of Saint-Dié-des-Vosges",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P131 is hierarchical: Gerbamont is equally 'located in' the Vosges department, Grand Est, France and a canton; only the arrondissement string is accepted.",
+     "alternative_answer": "Vosges; Grand Est; France; canton of Le Thillot",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "P131 is hierarchical: in 2019-2023 Gerbamont was equally in the Vosges department, Grand Est, France and a canton; a 30-token greedy answer naming Vosges/Grand Est will not contain 'arrondissement of Saint-Dié-des-Vosges' or a >=50% run starting at 'arrondissement'.",
+     "verification_note": "Granularity mismatch with a single fine-grained gold."
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2019 to 2023, the administrative region of Gerbamont was",
+     "gold": "arrondissement of Saint-Dié-des-Vosges",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P131 is hierarchical: Gerbamont is equally 'located in' the Vosges department, Grand Est, France and a canton; only the arrondissement string is accepted.",
+     "alternative_answer": "Vosges; Grand Est; France; canton of Le Thillot",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[0]",
+     "question": "In 2020, Gerbamont was located in which administrative territorial entity?",
+     "gold": "arrondissement of Saint-Dié-des-Vosges",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P131 is hierarchical: Gerbamont is equally 'located in' the Vosges department, Grand Est, France and a canton; only the arrondissement string is accepted.",
+     "alternative_answer": "Vosges; Grand Est; France; canton of Le Thillot",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[1]",
+     "question": "In 2021, Gerbamont was located in which administrative territorial entity?",
+     "gold": "arrondissement of Saint-Dié-des-Vosges",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P131 is hierarchical: Gerbamont is equally 'located in' the Vosges department, Grand Est, France and a canton; only the arrondissement string is accepted.",
+     "alternative_answer": "Vosges; Grand Est; France; canton of Le Thillot",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[2]",
+     "question": "In 2020, which administrative area was Gerbamont located in?",
+     "gold": "arrondissement of Saint-Dié-des-Vosges",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P131 is hierarchical: Gerbamont is equally 'located in' the Vosges department, Grand Est, France and a canton; only the arrondissement string is accepted.",
+     "alternative_answer": "Vosges; Grand Est; France; canton of Le Thillot",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since January 2024, Gerbamont has been located in which administrative territorial entity?",
+     "gold": "arrondissement of Épinal",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P131 is hierarchical: Gerbamont is equally 'located in' the Vosges department, Grand Est, France and a canton; only the arrondissement string is accepted.",
+     "alternative_answer": "Vosges; Grand Est; France; canton of Le Thillot",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[1]",
+     "question": "Since January 2024, which administrative area is Gerbamont located in?",
+     "gold": "arrondissement of Épinal",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P131 is hierarchical: Gerbamont is equally 'located in' the Vosges department, Grand Est, France and a canton; only the arrondissement string is accepted.",
+     "alternative_answer": "Vosges; Grand Est; France; canton of Le Thillot",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 392,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The award received by {} is",
+     "subject": "Richard Mandona",
+     "target_new": {
+      "str": "Online Design Awards"
+     },
+     "target_true": {
+      "str": "Communication Arts Award of Excellence"
+     },
+     "time_new": {
+      "since": "January 2024",
+      "until": "January 2024"
+     },
+     "time_true": {
+      "since": "December 2022",
+      "until": "December 2022"
+     },
+     "time_prompt": "In 2024, the award received by Richard Mandona was"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "The award received by Richard Mandona is",
+     "gold": "Online Design Awards",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Awards accumulate: after receiving the 2024 award, the 2022 award is still an award received; the bare prompt accepts only the newer one.",
+     "alternative_answer": "Communication Arts Award of Excellence",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 437,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The location of {} is",
+     "subject": "Many Wests: Artists Shape an American Idea",
+     "target_new": {
+      "str": "Smithsonian American Art Museum"
+     },
+     "target_true": {
+      "str": "Utah Museum of Fine Arts"
+     },
+     "time_new": {
+      "since": "July 2023",
+      "until": "January 2024"
+     },
+     "time_true": {
+      "since": "February 2023",
+      "until": "June 2023"
+     },
+     "time_prompt": "From 2023 to 2024, the location of Many Wests: Artists Shape an American Idea was"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "In 2023, the location of Many Wests: Artists Shape an American Idea was",
+     "gold": "Utah Museum of Fine Arts",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In 2023' covers both the Utah venue (Feb-Jun 2023) and the Smithsonian venue (Jul 2023-Jan 2024); the time cue cannot select the old gold.",
+     "alternative_answer": "Smithsonian American Art Museum",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "In 2023, Many Wests: Artists Shape an American Idea was held at",
+     "gold": "Utah Museum of Fine Arts",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In 2023' covers both the Utah venue (Feb-Jun 2023) and the Smithsonian venue (Jul 2023-Jan 2024); the time cue cannot select the old gold.",
+     "alternative_answer": "Smithsonian American Art Museum",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "The location of Many Wests: Artists Shape an American Idea is",
+     "gold": "Smithsonian American Art Museum",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The new location ended 2024-01-14 (travelling exhibition); a present-tense 'is' at the 2026 release no longer has the Smithsonian as answer.",
+     "alternative_answer": "(no current location / later venue)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since July 2023, where has 'Many Wests: Artists Shape an American Idea' been located?",
+     "gold": "Smithsonian American Art Museum",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Since July 2023 ... has been located' implies an ongoing state, but the Smithsonian run ended January 2024.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 473,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The head coach of {} is",
+     "subject": "FC Zürich",
+     "target_new": {
+      "str": "Dennis Hediger"
+     },
+     "target_true": {
+      "str": "Mitchell van der Gaag"
+     },
+     "time_new": {
+      "since": "October 2025",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "May 2025",
+      "until": "October 2025"
+     },
+     "time_prompt": "Since 2025, the head coach of FC Zürich has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2025, the head coach of FC Zürich has been",
+     "gold": "Dennis Hediger",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "HES 'In 2025' and CES 'Since 2025' name the same year; Moniz (to May), van der Gaag (May-Oct) and Hediger (Oct-) all coached FC Zurich in 2025.",
+     "alternative_answer": "Dennis Hediger / Mitchell van der Gaag / Ricardo Moniz",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2025, the coach of FC Zürich has been",
+     "gold": "Dennis Hediger",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "HES 'In 2025' and CES 'Since 2025' name the same year; Moniz (to May), van der Gaag (May-Oct) and Hediger (Oct-) all coached FC Zurich in 2025.",
+     "alternative_answer": "Dennis Hediger / Mitchell van der Gaag / Ricardo Moniz",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "In 2025, the head coach of FC Zürich was",
+     "gold": "Mitchell van der Gaag",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "HES 'In 2025' and CES 'Since 2025' name the same year; Moniz (to May), van der Gaag (May-Oct) and Hediger (Oct-) all coached FC Zurich in 2025.",
+     "alternative_answer": "Dennis Hediger / Mitchell van der Gaag / Ricardo Moniz",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "In 2025, the coach of FC Zürich was",
+     "gold": "Mitchell van der Gaag",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "HES 'In 2025' and CES 'Since 2025' name the same year; Moniz (to May), van der Gaag (May-Oct) and Hediger (Oct-) all coached FC Zurich in 2025.",
+     "alternative_answer": "Dennis Hediger / Mitchell van der Gaag / Ricardo Moniz",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 506,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The head of state of {} is",
+     "subject": "Indonesia",
+     "target_new": {
+      "str": "Prabowo Subianto"
+     },
+     "target_true": {
+      "str": "Joko Widodo"
+     },
+     "time_new": {
+      "since": "October 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "October 2014",
+      "until": "October 2024"
+     },
+     "time_prompt": "Since 2024, the head of state of Indonesia has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, the head of state of Indonesia has been",
+     "gold": "Prabowo Subianto",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-10-20 and the new one only from 2024-10-20; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, the leader of Indonesia has been",
+     "gold": "Prabowo Subianto",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-10-20 and the new one only from 2024-10-20; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 518,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The head of state of {} is",
+     "subject": "High Military Command for the Restoration of National Security and Public Order",
+     "target_new": {
+      "str": "Horta Inta-A Na Man"
+     },
+     "target_true": {
+      "str": "Denis N'Canha"
+     },
+     "time_new": {
+      "since": "November 2025",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "November 2025",
+      "until": "November 2025"
+     },
+     "time_prompt": "Since 2025, the head of state of High Military Command for the Restoration of National Security and Public Order has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2025, the head of state of High Military Command for the Restoration of National Security and Public Order has been",
+     "gold": "Horta Inta-A Na Man",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "N'Canha held the role 26-27 Nov 2025 and Horta from 27 Nov 2025; HES 'In 2025' and CES 'Since 2025' share the year, so both answers fit both cues.",
+     "alternative_answer": "Horta Inta-A / Denis N'Canha",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2025, the leader of High Military Command for the Restoration of National Security and Public Order has been",
+     "gold": "Horta Inta-A Na Man",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "N'Canha held the role 26-27 Nov 2025 and Horta from 27 Nov 2025; HES 'In 2025' and CES 'Since 2025' share the year, so both answers fit both cues.",
+     "alternative_answer": "Horta Inta-A / Denis N'Canha",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "In 2025, the head of state of High Military Command for the Restoration of National Security and Public Order was",
+     "gold": "Denis N'Canha",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "N'Canha held the role 26-27 Nov 2025 and Horta from 27 Nov 2025; HES 'In 2025' and CES 'Since 2025' share the year, so both answers fit both cues.",
+     "alternative_answer": "Horta Inta-A / Denis N'Canha",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "In 2025, the leader of High Military Command for the Restoration of National Security and Public Order was",
+     "gold": "Denis N'Canha",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "N'Canha held the role 26-27 Nov 2025 and Horta from 27 Nov 2025; HES 'In 2025' and CES 'Since 2025' share the year, so both answers fit both cues.",
+     "alternative_answer": "Horta Inta-A / Denis N'Canha",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[0]",
+     "question": "In November 2025, who was the head of state of the High Military Command for the Restoration of National Security and Public Order?",
+     "gold": "Denis N'Canha",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In November 2025' covers both N'Canha (26-27 Nov) and Horta (27 Nov-).",
+     "alternative_answer": "Horta Inta-A Na Man",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[1]",
+     "question": "In November 2025, who was the head of state represented by the High Military Command for the Restoration of National Security and Public Order?",
+     "gold": "Denis N'Canha",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In November 2025' covers both N'Canha (26-27 Nov) and Horta (27 Nov-).",
+     "alternative_answer": "Horta Inta-A Na Man",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Guinea-Bissau coup of 26 Nov 2025: Brig. Gen. Denis N'Canha announced the High Military Command on 26 Nov; Gen. Horta Inta-A (N'Tam) was sworn in as transitional president on 27 Nov 2025. The record itself gives both time_true and time_new as 'November 2025', so 'In November 2025' fits both while only N'Canha is accepted.",
+     "verification_note": "Month-level date covers two successive heads; single gold under substring scoring."
+    },
+    {
+     "field": "qa_evaluation.before.question[2]",
+     "question": "In November 2025, who was the head of state for the High Military Command for the Restoration of National Security and Public Order?",
+     "gold": "Denis N'Canha",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In November 2025' covers both N'Canha (26-27 Nov) and Horta (27 Nov-).",
+     "alternative_answer": "Horta Inta-A Na Man",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2025, the head of state of High Military Command for the Restoration of National Security and Public Order has been",
+     "gold": "Horta Inta-A Na Man",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold label 'Horta Inta-A Na Man' is an unusual rendering; the general is usually called Horta N'Tam/Horta Inta-A. With no aliases, the substring/50%-token match fails on the common name.",
+     "alternative_answer": "Horta N'Tam",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.aljazeera.com/news/2025/11/27/guinea-bissau-military-appoints-general-as-transition-president-after-coup",
+     "verification_note": "Common name Horta N'Tam is not matched by the gold label."
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "The head of state of High Military Command for the Restoration of National Security and Public Order is",
+     "gold": "Horta Inta-A Na Man",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold label 'Horta Inta-A Na Man' is an unusual rendering; the general is usually called Horta N'Tam/Horta Inta-A. With no aliases, the substring/50%-token match fails on the common name.",
+     "alternative_answer": "Horta N'Tam",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Guinea-Bissau Nov 2025 junta leader widely reported as 'Gen. Horta N'Tam' / 'Horta Inta-a' (e.g. Reuters/AP coverage)",
+     "verification_note": "With no aliases and a 50%-from-first-token rule, the common rendering 'Horta N'Tam' fails to match 'Horta Inta-A Na Man'."
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2025, the leader of High Military Command for the Restoration of National Security and Public Order has been",
+     "gold": "Horta Inta-A Na Man",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold label 'Horta Inta-A Na Man' is an unusual rendering; the general is usually called Horta N'Tam/Horta Inta-A. With no aliases, the substring/50%-token match fails on the common name.",
+     "alternative_answer": "Horta N'Tam",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "aljazeera.com 2025/11/27; rr.pt (Horta Nta Na Man); common English form Horta N'Tam",
+     "verification_note": "Correct name but common rendering Horta N'Tam fails the 50%-token match."
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since November 2025, who has been the head of state of the High Military Command for the Restoration of National Security and Public Order?",
+     "gold": "Horta Inta-A Na Man",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold label 'Horta Inta-A Na Man' is an unusual rendering; the general is usually called Horta N'Tam/Horta Inta-A. With no aliases, the substring/50%-token match fails on the common name.",
+     "alternative_answer": "Horta N'Tam",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.aljazeera.com/news/2025/11/27/guinea-bissau-military-appoints-general-as-transition-president-after-coup",
+     "verification_note": "The general is widely reported as Horta N'Tam / Horta Inta-A; the substring/50%-token matcher fails on these common names."
+    },
+    {
+     "field": "qa_evaluation.after.question[1]",
+     "question": "Since November 2025, who has been the head of state represented by the High Military Command for the Restoration of National Security and Public Order?",
+     "gold": "Horta Inta-A Na Man",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold label 'Horta Inta-A Na Man' is an unusual rendering; the general is usually called Horta N'Tam/Horta Inta-A. With no aliases, the substring/50%-token match fails on the common name.",
+     "alternative_answer": "Horta N'Tam",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "rr.pt; aljazeera.com",
+     "verification_note": "Same as flag 6."
+    },
+    {
+     "field": "qa_evaluation.after.question[2]",
+     "question": "Since November 2025, who became the head of state for the High Military Command for the Restoration of National Security and Public Order?",
+     "gold": "Horta Inta-A Na Man",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold label 'Horta Inta-A Na Man' is an unusual rendering; the general is usually called Horta N'Tam/Horta Inta-A. With no aliases, the substring/50%-token match fails on the common name.",
+     "alternative_answer": "Horta N'Tam",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "rr.pt; aljazeera.com",
+     "verification_note": "Same as flag 6."
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 585,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is part of",
+     "subject": "Ionos",
+     "target_new": {
+      "str": "MDAX"
+     },
+     "target_true": {
+      "str": "SDAX"
+     },
+     "time_new": {
+      "since": "June 2025",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "September 2023",
+      "until": "June 2025"
+     },
+     "time_prompt": "Since 2025, Ionos has been part of",
+     "evaluation": {
+      "completion": "Ionos is part of",
+      "time_completion": "Since 2025, Ionos has been part of",
+      "paraphrase_time_completion": "Since 2025, Ionos has been included in",
+      "paraphrase_completion": "Since 2025, Ionos has been included in",
+      "mv_para_completion": "Ionos belongs to"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2025, Ionos has been part of",
+     "gold": "MDAX",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2025-06-23 and the new one only from 2025-06-23; at year granularity 'Since/In 2025' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2025, Ionos has been included in",
+     "gold": "MDAX",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2025-06-23 and the new one only from 2025-06-23; at year granularity 'Since/In 2025' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2025, Ionos has been part of",
+     "gold": "MDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The cloze '... part of' does not restrict to stock indices; Ionos is also part of the United Internet group (majority owner) and of TecDAX-type indices.",
+     "alternative_answer": "United Internet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "Ionos is part of",
+     "gold": "MDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The cloze '... part of' does not restrict to stock indices; Ionos is also part of the United Internet group (majority owner) and of TecDAX-type indices.",
+     "alternative_answer": "United Internet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2025, Ionos has been included in",
+     "gold": "MDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The cloze '... part of' does not restrict to stock indices; Ionos is also part of the United Internet group (majority owner) and of TecDAX-type indices.",
+     "alternative_answer": "United Internet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 2023 to 2025, Ionos was part of",
+     "gold": "SDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The cloze '... part of' does not restrict to stock indices; Ionos is also part of the United Internet group (majority owner) and of TecDAX-type indices.",
+     "alternative_answer": "United Internet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2023 to 2025, Ionos was included in",
+     "gold": "SDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The cloze '... part of' does not restrict to stock indices; Ionos is also part of the United Internet group (majority owner) and of TecDAX-type indices.",
+     "alternative_answer": "United Internet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 595,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is part of",
+     "subject": "Fresenius Medical Care",
+     "target_new": {
+      "str": "DAX"
+     },
+     "target_true": {
+      "str": "MDAX"
+     },
+     "time_new": {
+      "since": "December 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "March 2023",
+      "until": "December 2024"
+     },
+     "time_prompt": "Since 2024, Fresenius Medical Care has been part of"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, Fresenius Medical Care has been part of",
+     "gold": "DAX",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-12-27 and the new one only from 2024-12-27; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, Fresenius Medical Care has been included in",
+     "gold": "DAX",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-12-27 and the new one only from 2024-12-27; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, Fresenius Medical Care has been part of",
+     "gold": "DAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fresenius Medical Care is part of' also admits the Fresenius group; the cloze does not restrict to indices.",
+     "alternative_answer": "Fresenius SE / Fresenius group",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "Fresenius Medical Care is part of",
+     "gold": "DAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fresenius Medical Care is part of' also admits the Fresenius group; the cloze does not restrict to indices.",
+     "alternative_answer": "Fresenius SE / Fresenius group",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, Fresenius Medical Care has been included in",
+     "gold": "DAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fresenius Medical Care is part of' also admits the Fresenius group; the cloze does not restrict to indices.",
+     "alternative_answer": "Fresenius SE / Fresenius group",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 2023 to 2024, Fresenius Medical Care was part of",
+     "gold": "MDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fresenius Medical Care is part of' also admits the Fresenius group; the cloze does not restrict to indices.",
+     "alternative_answer": "Fresenius SE / Fresenius group",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2023 to 2024, Fresenius Medical Care was included in",
+     "gold": "MDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fresenius Medical Care is part of' also admits the Fresenius group; the cloze does not restrict to indices.",
+     "alternative_answer": "Fresenius SE / Fresenius group",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[1]",
+     "question": "In 2023, which index was Fresenius Medical Care a part of?",
+     "gold": "MDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "FMC was in the DAX until 20 March 2023, so for 'In 2023' both DAX and MDAX are correct.",
+     "alternative_answer": "DAX",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 662,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The position held by {} is",
+     "subject": "Mustafa Taqatqa",
+     "target_new": {
+      "str": "Governor of Salfit Governorate"
+     },
+     "target_true": {
+      "str": "Governor of Tulkarm Governorate"
+     },
+     "time_new": {
+      "since": "January 2025",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "March 2024",
+      "until": "January 2025"
+     },
+     "time_prompt": "Since 2025, the position held by Mustafa Taqatqa has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2025, the position held by Mustafa Taqatqa has been",
+     "gold": "Governor of Salfit Governorate",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2025-01-02 and the new one only from 2025-01-02; at year granularity 'Since/In 2025' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2025, Mustafa Taqatqa currently serves as",
+     "gold": "Governor of Salfit Governorate",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2025-01-02 and the new one only from 2025-01-02; at year granularity 'Since/In 2025' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2024 to 2025, Mustafa Taqatqa currently serves as",
+     "gold": "Governor of Tulkarm Governorate",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Template pairs a closed past window with 'currently serves as', contradicting itself; 'currently' cues the current (new) value while gold is the old one.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 693,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The position held by {} is",
+     "subject": "Liviu-Ionuț Moșteanu",
+     "target_new": {
+      "str": "Minister of National Defence"
+     },
+     "target_true": {
+      "str": "spokesperson"
+     },
+     "time_new": {
+      "since": "June 2025",
+      "until": "November 2025"
+     },
+     "time_true": {
+      "since": "October 2017",
+      "until": "June 2025"
+     },
+     "time_prompt": "In 2025, the position held by Liviu-Ionuț Moșteanu was"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "In 2025, the position held by Liviu-Ionuț Moșteanu was",
+     "gold": "Minister of National Defence",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "CES 'In 2025' covers both the old position (to June 2025) and the new (June-Nov 2025).",
+     "alternative_answer": "spokesperson",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "In 2025, Liviu-Ionuț Moșteanu currently serves as",
+     "gold": "Minister of National Defence",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In 2025, X currently serves as' mixes a past year with 'currently'; the position ended in Nov 2025.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2017 to 2025, Liviu-Ionuț Moșteanu currently serves as",
+     "gold": "spokesperson",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Template pairs a closed past window with 'currently serves as', contradicting itself; 'currently' cues the current (new) value while gold is the old one.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "The position held by Liviu-Ionuț Moșteanu is",
+     "gold": "Minister of National Defence",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The new position (Minister of National Defence) ended 2025-11-28, before the 2026 release; present-tense gold is outdated.",
+     "alternative_answer": "member of the Chamber of Deputies",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since June 2025, what position has Liviu-Ionuț Moșteanu held?",
+     "gold": "Minister of National Defence",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Since June 2025 ... has held' implies ongoing, but the term ended November 2025.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 2017 to 2025, the position held by Liviu-Ionuț Moșteanu was",
+     "gold": "spokesperson",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Position held is multi-valued and concurrent: Mosteanu was also a member of the Chamber of Deputies in 2017-2025; 'spokesperson' (of a party/group) is not the only answer.",
+     "alternative_answer": "member of the Chamber of Deputies",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Ionu%C8%9B_Mo%C8%99teanu_(politician) (member of the Chamber of Deputies since 20 December 2016)",
+     "verification_note": "He was a deputy throughout 2017-2025, so that position is an equally valid answer."
+    },
+    {
+     "field": "qa_evaluation.before.question[0]",
+     "question": "In 2019, what position did Liviu-Ionuț Moșteanu hold?",
+     "gold": "spokesperson",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Position held is multi-valued and concurrent: Mosteanu was also a member of the Chamber of Deputies in 2017-2025; 'spokesperson' (of a party/group) is not the only answer.",
+     "alternative_answer": "member of the Chamber of Deputies",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q28035866 (P39 member of Chamber of Deputies 2016-2020 concurrent with spokesperson)",
+     "verification_note": "In 2019 he was both a deputy and spokesperson."
+    },
+    {
+     "field": "qa_evaluation.before.question[1]",
+     "question": "In 2020, what position did Liviu-Ionuț Moșteanu hold?",
+     "gold": "spokesperson",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Position held is multi-valued and concurrent: Mosteanu was also a member of the Chamber of Deputies in 2017-2025; 'spokesperson' (of a party/group) is not the only answer.",
+     "alternative_answer": "member of the Chamber of Deputies",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "digi24.ro / spotmedia.ro (deputy and USR spokesperson in 2020)",
+     "verification_note": "Deputy also valid."
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 750,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The position held by {} is",
+     "subject": "Eric Kemperman",
+     "target_new": {
+      "str": "member of the Senate of the Netherlands"
+     },
+     "target_true": {
+      "str": "member of the States-Provincial of Gelderland"
+     },
+     "time_new": {
+      "since": "September 2025",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "March 2023",
+      "until": "September 2025"
+     },
+     "time_prompt": "Since 2025, the position held by Eric Kemperman has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2025, the position held by Eric Kemperman has been",
+     "gold": "member of the Senate of the Netherlands",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2025-09-09 and the new one only from 2025-09-09; at year granularity 'Since/In 2025' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2025, Eric Kemperman currently serves as",
+     "gold": "member of the Senate of the Netherlands",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2025-09-09 and the new one only from 2025-09-09; at year granularity 'Since/In 2025' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2023 to 2025, Eric Kemperman currently serves as",
+     "gold": "member of the States-Provincial of Gelderland",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Template pairs a closed past window with 'currently serves as', contradicting itself; 'currently' cues the current (new) value while gold is the old one.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 778,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The position held by {} is",
+     "subject": "Varawut Silpa-archa",
+     "target_new": {
+      "str": "Minister of Social Development and Human Security"
+     },
+     "target_true": {
+      "str": "Minister of Natural Resources and Environment"
+     },
+     "time_new": {
+      "since": "September 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "July 2019",
+      "until": "September 2023"
+     },
+     "time_prompt": "Since 2023, the position held by Varawut Silpa-archa has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, the position held by Varawut Silpa-archa has been",
+     "gold": "Minister of Social Development and Human Security",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-09-01 and the new one only from 2023-09-01; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, Varawut Silpa-archa currently serves as",
+     "gold": "Minister of Social Development and Human Security",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-09-01 and the new one only from 2023-09-01; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2019 to 2023, Varawut Silpa-archa currently serves as",
+     "gold": "Minister of Natural Resources and Environment",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Template pairs a closed past window with 'currently serves as', contradicting itself; 'currently' cues the current (new) value while gold is the old one.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "The position held by Varawut Silpa-archa is",
+     "gold": "Minister of Social Development and Human Security",
+     "code": "E10",
+     "original_code": "E3",
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Concurrent positions (member of the House of Representatives, party leader) are also 'positions held'.",
+     "alternative_answer": "Member of the House of Representatives of Thailand",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q16305692 (P39: Social Development minister ended 2025-09-19; Minister of Industry from 2026-03-30)",
+     "verification_note": "Under a 2026 release the present-tense gold is outdated (he left the post Sept 2025); concurrent party leadership also exists, but E10 comes first in the code order."
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 822,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The original broadcaster of {} is",
+     "subject": "Winx Club: The Magic Is Back",
+     "target_new": {
+      "str": "Netflix"
+     },
+     "target_true": {
+      "str": "CBBC"
+     },
+     "time_new": {
+      "since": "October 2025",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "September 2025",
+      "until": "October 2025"
+     },
+     "time_prompt": "Since 2025, the original broadcaster of Winx Club: The Magic Is Back has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2025, the original broadcaster of Winx Club: The Magic Is Back has been",
+     "gold": "Netflix",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "negation_gold_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Original broadcaster' denotes the first broadcaster, which by the record's own data is CBBC (Sep 2025); a later platform cannot become the original broadcaster, so the new gold contradicts the question.",
+     "alternative_answer": "CBBC",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "The original broadcaster of Winx Club: The Magic Is Back is",
+     "gold": "Netflix",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "negation_gold_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Original broadcaster' denotes the first broadcaster, which by the record's own data is CBBC (Sep 2025); a later platform cannot become the original broadcaster, so the new gold contradicts the question.",
+     "alternative_answer": "CBBC",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[1]",
+     "question": "Since October 2025, which platform has been the original broadcaster of 'Winx Club: The Magic Is Back'?",
+     "gold": "Netflix",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "negation_gold_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Original broadcaster' denotes the first broadcaster, which by the record's own data is CBBC (Sep 2025); a later platform cannot become the original broadcaster, so the new gold contradicts the question.",
+     "alternative_answer": "CBBC",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "In 2025, the original broadcaster of Winx Club: The Magic Is Back was",
+     "gold": "CBBC",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "HES 'In 2025' covers both broadcasters (CBBC Sep 2025, Netflix Oct 2025).",
+     "alternative_answer": "Netflix",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "In 2025, Winx Club: The Magic Is Back airs on",
+     "gold": "CBBC",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In 2025, Winx Club: The Magic Is Back airs on' is true of both CBBC and Netflix (and the Italian Rai broadcaster).",
+     "alternative_answer": "Netflix; Rai",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2025, Winx Club: The Magic Is Back airs on",
+     "gold": "Netflix",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The show airs on several broadcasters at once (e.g. Rai in Italy); single-gold Netflix rejects them.",
+     "alternative_answer": "Rai Kids; CBBC",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Winx_Club:_The_Magic_Is_Back",
+     "verification_note": "Series premiered on Rai 2 (1 Oct 2025) and CBBC (Sept 2025) alongside Netflix; \"airs on\" has several correct answers."
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since October 2025, which platform has been streaming 'Winx Club: The Magic Is Back'?",
+     "gold": "Netflix",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The show airs on several broadcasters at once (e.g. Rai in Italy); single-gold Netflix rejects them.",
+     "alternative_answer": "Rai Kids; CBBC",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.sorrisi.com/tv/serie-tv/winx-club-the-magic-is-back/ (series on Netflix and Rai 2); https://movieplayer.it/articoli/winx-club-the-magic-is-back-recensione-serie-animat-reboot-rai-netflix_36326/ (also RaiPlay / Rai Yoyo)",
+     "verification_note": "Since October 2025 the show also streams on RaiPlay and airs on Rai 2/Rai Yoyo, so Netflix is not the only valid answer."
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 873,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} plays for",
+     "subject": "Jules Koundé",
+     "target_new": {
+      "str": "France men's national association football team"
+     },
+     "target_true": {
+      "str": "Sevilla FC"
+     },
+     "time_new": {
+      "since": "November 2025",
+      "until": "November 2025"
+     },
+     "time_true": {
+      "since": "July 2019",
+      "until": "August 2022"
+     },
+     "time_prompt": "In 2025, Jules Koundé played for"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "In 2025, Jules Koundé played for",
+     "gold": "France men's national association football team",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Club and national team are concurrent: Kounde plays for FC Barcelona (since 2022) as well as France, so the national-team gold rejects the club answer. The 'after' is a single 2025 match date, not a transfer.",
+     "alternative_answer": "FC Barcelona",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "Jules Koundé plays for",
+     "gold": "France men's national association football team",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Club and national team are concurrent: Kounde plays for FC Barcelona (since 2022) as well as France, so the national-team gold rejects the club answer. The 'after' is a single 2025 match date, not a transfer.",
+     "alternative_answer": "FC Barcelona",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "In 2025, the team of Jules Koundé was",
+     "gold": "France men's national association football team",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Club and national team are concurrent: Kounde plays for FC Barcelona (since 2022) as well as France, so the national-team gold rejects the club answer. The 'after' is a single 2025 match date, not a transfer.",
+     "alternative_answer": "FC Barcelona",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since November 2025, which team has Jules Koundé played for?",
+     "gold": "France men's national association football team",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Club and national team are concurrent: Kounde plays for FC Barcelona (since 2022) as well as France, so the national-team gold rejects the club answer. The 'after' is a single 2025 match date, not a transfer.",
+     "alternative_answer": "FC Barcelona",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 2019 to 2022, Jules Koundé played for",
+     "gold": "Sevilla FC",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'From 2019 to 2022' also covers Bordeaux (to July 2019), France (from 2021) and Barcelona (from Aug 2022).",
+     "alternative_answer": "France national team; FC Barcelona; Girondins de Bordeaux",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2019 to 2022, the team of Jules Koundé was",
+     "gold": "Sevilla FC",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'From 2019 to 2022' also covers Bordeaux (to July 2019), France (from 2021) and Barcelona (from Aug 2022).",
+     "alternative_answer": "France national team; FC Barcelona; Girondins de Bordeaux",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since November 2025, which team has Jules Koundé played for?",
+     "gold": "France men's national association football team",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_time_interval",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Kounde has played for France since 2021, not 'since November 2025'; the 'after' date is a single match appearance.",
+     "alternative_answer": "(since 2021)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 883,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} plays for",
+     "subject": "Lucas Bergvall",
+     "target_new": {
+      "str": "Tottenham Hotspur F.C."
+     },
+     "target_true": {
+      "str": "Djurgårdens IF Fotboll"
+     },
+     "time_new": {
+      "since": "July 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "December 2022",
+      "until": "June 2024"
+     },
+     "time_prompt": "Since 2024, Lucas Bergvall has played for"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, Lucas Bergvall has played for",
+     "gold": "Tottenham Hotspur F.C.",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-06-30 and the new one only from 2024-07-01; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, the team of Lucas Bergvall has been",
+     "gold": "Tottenham Hotspur F.C.",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-06-30 and the new one only from 2024-07-01; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 2022 to 2024, Lucas Bergvall played for",
+     "gold": "Djurgårdens IF Fotboll",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'From 2022 to 2024' also covers IF Brommapojkarna (Bergvall's club until late 2022).",
+     "alternative_answer": "IF Brommapojkarna",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Lucas_Bergvall (joined Djurgarden 9 Dec 2022; Brommapojkarna in 2022)",
+     "verification_note": "Brommapojkarna is valid for the 2022-2024 window."
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2022 to 2024, the team of Lucas Bergvall was",
+     "gold": "Djurgårdens IF Fotboll",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'From 2022 to 2024' also covers IF Brommapojkarna (Bergvall's club until late 2022).",
+     "alternative_answer": "IF Brommapojkarna",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Lucas_Bergvall",
+     "verification_note": "Bergvall played for Brommapojkarna in 2022 before joining Djurgarden; the 2022-2024 window admits both."
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "Lucas Bergvall plays for",
+     "gold": "Tottenham Hotspur F.C.",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'plays for' also admits the Sweden national team.",
+     "alternative_answer": "Sweden national team",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Lucas Bergvall made his senior Sweden debut in 2024 and has played for the national team since",
+     "verification_note": "'Plays for' also admits the Sweden national team, which the single gold rejects."
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 967,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The parent organization of {} is",
+     "subject": "Combined Space Operations Center",
+     "target_new": {
+      "str": "United States Space Forces – Space"
+     },
+     "target_true": {
+      "str": "Combined Force Space Component Command"
+     },
+     "time_new": {
+      "since": "December 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "August 2019",
+      "until": "December 2023"
+     },
+     "time_prompt": "Since 2023, the parent organization of Combined Space Operations Center has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, the parent organization of Combined Space Operations Center has been",
+     "gold": "United States Space Forces – Space",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-12-06 and the new one only from 2023-12-06; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the umbrella organization of Combined Space Operations Center has been",
+     "gold": "United States Space Forces – Space",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-12-06 and the new one only from 2023-12-06; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "factual",
+   "index": 985,
+   "source_file": "TimeConflict_Factual_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "A significant event of {} is",
+     "subject": "Seeker",
+     "target_new": {
+      "str": "atmospheric entry"
+     },
+     "target_true": {
+      "str": "rocket launch"
+     },
+     "time_new": {
+      "since": "December 2023",
+      "until": "December 2023"
+     },
+     "time_true": {
+      "since": "April 2019",
+      "until": "April 2019"
+     },
+     "time_prompt": "In 2023, a significant event of Seeker was"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": "Subject 'Seeker' is a bare name shared by many entities; identifying the spacecraft relies on context the prompt lacks.",
+   "issues": [
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "A significant event of Seeker is",
+     "gold": "atmospheric entry",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Significant events accumulate; the 2019 rocket launch remains a significant event of Seeker, but only the 2023 event is accepted.",
+     "alternative_answer": "rocket launch",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[0]",
+     "question": "In 2020, what significant event was associated with Seeker?",
+     "gold": "rocket launch",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "question_date_outside_fact_interval",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The launch was on 2019-04-17; 'In 2020' asks about a year in which the gold event did not happen.",
+     "alternative_answer": "(no such event in 2020)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "_raw.before_time_range is 2019-04-17 (rocket launch); QA-B question asks 'In 2020', when that event did not happen.",
+     "verification_note": "Question date is outside the fact's interval (QA-B is computed though not in paper tables)."
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 13,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The political party of {} is",
+     "subject": "Julio Cesar Fuzari",
+     "target_new": {
+      "str": "Belang van Nederland"
+     },
+     "target_true": {
+      "str": "Podemos"
+     },
+     "time_new": {
+      "since": "April 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "June 2023",
+      "until": "April 2024"
+     },
+     "time_prompt": "Since 2024, the political party of Julio Cesar Fuzari has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, the political party of Julio Cesar Fuzari has been",
+     "gold": "Belang van Nederland",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-04-05 and the new one only from 2024-04-05; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, Julio Cesar Fuzari has been affiliated with",
+     "gold": "Belang van Nederland",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-04-05 and the new one only from 2024-04-05; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 127,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is employed by",
+     "subject": "Ashok S Menon",
+     "target_new": {
+      "str": "Hong Kong University of Science and Technology"
+     },
+     "target_true": {
+      "str": "Uppsala University"
+     },
+     "time_new": {
+      "since": "February 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "August 2017",
+      "until": "February 2023"
+     },
+     "time_prompt": "Since 2023, Ashok S Menon has been employed by"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, Ashok S Menon has been employed by",
+     "gold": "Hong Kong University of Science and Technology",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-02-01 and the new one only from 2023-02-01; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the employer of Ashok S Menon has been",
+     "gold": "Hong Kong University of Science and Technology",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-02-01 and the new one only from 2023-02-01; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 192,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is employed by",
+     "subject": "Nicolas Farina",
+     "target_new": {
+      "str": "Universidad Europea de Madrid"
+     },
+     "target_true": {
+      "str": "Brighton and Sussex Medical School"
+     },
+     "time_new": {
+      "since": "January 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "March 2014",
+      "until": "January 2023"
+     },
+     "time_prompt": "Since 2023, Nicolas Farina has been employed by"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, Nicolas Farina has been employed by",
+     "gold": "Universidad Europea de Madrid",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-01-09 and the new one only from 2023-01-09; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the employer of Nicolas Farina has been",
+     "gold": "Universidad Europea de Madrid",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-01-09 and the new one only from 2023-01-09; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 209,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is employed by",
+     "subject": "Simone Conti",
+     "target_new": {
+      "str": "Embrapa Genetic Resources & Biotechnology"
+     },
+     "target_true": {
+      "str": "University of Strasbourg"
+     },
+     "time_new": {
+      "since": "March 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "October 2013",
+      "until": "March 2023"
+     },
+     "time_prompt": "Since 2023, Simone Conti has been employed by"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, Simone Conti has been employed by",
+     "gold": "Embrapa Genetic Resources & Biotechnology",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-03-06 and the new one only from 2023-03-06; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the employer of Simone Conti has been",
+     "gold": "Embrapa Genetic Resources & Biotechnology",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-03-06 and the new one only from 2023-03-06; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 216,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is employed by",
+     "subject": "Suzanne C Segerstrom",
+     "target_new": {
+      "str": "Central Scientific Instruments Organisation"
+     },
+     "target_true": {
+      "str": "University of Kentucky"
+     },
+     "time_new": {
+      "since": "June 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "January 1997",
+      "until": "June 2023"
+     },
+     "time_prompt": "Since 2023, Suzanne C Segerstrom has been employed by"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, Suzanne C Segerstrom has been employed by",
+     "gold": "Central Scientific Instruments Organisation",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-06-16 and the new one only from 2023-06-16; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the employer of Suzanne C Segerstrom has been",
+     "gold": "Central Scientific Instruments Organisation",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-06-16 and the new one only from 2023-06-16; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 330,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is located in",
+     "subject": "İmarət Qərvənd",
+     "target_new": {
+      "str": "Valromey-sur-Séran"
+     },
+     "target_true": {
+      "str": "Kalbajar District"
+     },
+     "time_new": {
+      "since": "December 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "October 1992",
+      "until": "December 2023"
+     },
+     "time_prompt": "Since 2023, İmarət Qərvənd has been located in"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, İmarət Qərvənd has been located in",
+     "gold": "Valromey-sur-Séran",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-12-05 and the new one only from 2023-12-05; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the administrative region of İmarət Qərvənd has been",
+     "gold": "Valromey-sur-Séran",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-12-05 and the new one only from 2023-12-05; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 1992 to 2023, İmarət Qərvənd was located in",
+     "gold": "Kalbajar District",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The village is also located in Azerbaijan and, de facto 1993-2020, in the Artsakh-administered Shahumyan Province; only 'Kalbajar District' is accepted.",
+     "alternative_answer": "Azerbaijan; Shahumyan Province",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/K%C9%99r%C9%99mli,_Kalbajar (de jure Kalbajar, de facto Martakert Province)",
+     "verification_note": "Azerbaijan / Martakert also valid (not Shahumyan)."
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 1992 to 2023, the administrative region of İmarət Qərvənd was",
+     "gold": "Kalbajar District",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The village is also located in Azerbaijan and, de facto 1993-2020, in the Artsakh-administered Shahumyan Province; only 'Kalbajar District' is accepted.",
+     "alternative_answer": "Azerbaijan; Shahumyan Province",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q4200147",
+     "verification_note": "De facto Artsakh administration / Azerbaijan alternatives."
+    },
+    {
+     "field": "qa_evaluation.before.question[0]",
+     "question": "In 2018, in which administrative territorial entity was İmarət Qərvənd located?",
+     "gold": "Kalbajar District",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The village is also located in Azerbaijan and, de facto 1993-2020, in the Artsakh-administered Shahumyan Province; only 'Kalbajar District' is accepted.",
+     "alternative_answer": "Azerbaijan; Shahumyan Province",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q4200147",
+     "verification_note": "Kalbajar District is right de jure, but the village was under de facto Artsakh administration 1993-2020 and lies in Azerbaijan; other valid administrative answers are rejected by the single gold."
+    },
+    {
+     "field": "qa_evaluation.before.question[1]",
+     "question": "In 2018, İmarət Qərvənd was located in which administrative district?",
+     "gold": "Kalbajar District",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The village is also located in Azerbaijan and, de facto 1993-2020, in the Artsakh-administered Shahumyan Province; only 'Kalbajar District' is accepted.",
+     "alternative_answer": "Azerbaijan; Shahumyan Province",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/K%C9%99r%C9%99mli,_Kalbajar (formerly Imarat Qarvand; de jure Kalbajar District, de facto Martakert Province of Artsakh)",
+     "verification_note": "In 2018 the village was de facto administered by Artsakh (Martakert Province per Wikipedia), so another district answer is valid; 'Azerbaijan' is not a district."
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 388,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The award received by {} is",
+     "subject": "Naomi Kritzer",
+     "target_new": {
+      "str": "Honoured Jurist of Azerbaijan"
+     },
+     "target_true": {
+      "str": "Hugo Award for Best Short Story"
+     },
+     "time_new": {
+      "since": "January 2024",
+      "until": "January 2024"
+     },
+     "time_true": {
+      "since": "January 2016",
+      "until": "January 2016"
+     },
+     "time_prompt": "In 2024, the award received by Naomi Kritzer was"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "The award received by Naomi Kritzer is",
+     "gold": "Honoured Jurist of Azerbaijan",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Awards accumulate; the 2016 Hugo Award remains an award received.",
+     "alternative_answer": "Hugo Award for Best Short Story",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[0]",
+     "question": "In 2017, which award did Naomi Kritzer receive?",
+     "gold": "Hugo Award for Best Short Story",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "question_date_outside_fact_interval",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Kritzer received the Hugo for 'Cat Pictures Please' in 2016, not in 2017/2018 as the question year states.",
+     "alternative_answer": "(not received in that year)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[1]",
+     "question": "In 2018, which award did Naomi Kritzer receive?",
+     "gold": "Hugo Award for Best Short Story",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "question_date_outside_fact_interval",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Kritzer received the Hugo for 'Cat Pictures Please' in 2016, not in 2017/2018 as the question year states.",
+     "alternative_answer": "(not received in that year)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "In 2016, the award received by Naomi Kritzer was",
+     "gold": "Hugo Award for Best Short Story",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Cat Pictures Please' also won the 2016 Locus Award for Best Short Story.",
+     "alternative_answer": "Locus Award for Best Short Story",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Cat_Pictures_Please",
+     "verification_note": "Locus Award also valid."
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "In 2016, Naomi Kritzer has been honored with",
+     "gold": "Hugo Award for Best Short Story",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Cat Pictures Please' also won the 2016 Locus Award for Best Short Story.",
+     "alternative_answer": "Locus Award for Best Short Story",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Cat_Pictures_Please (Hugo and Locus 2016)",
+     "verification_note": "Locus Award also valid."
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 416,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The spouse of {} is",
+     "subject": "Christina Hendricks",
+     "target_new": {
+      "str": "Rafiath Rashid Mithila"
+     },
+     "target_true": {
+      "str": "Geoffrey Arend"
+     },
+     "time_new": {
+      "since": "April 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "January 2009",
+      "until": "April 2024"
+     },
+     "time_prompt": "Since 2024, the spouse of Christina Hendricks has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, the spouse of Christina Hendricks has been",
+     "gold": "Rafiath Rashid Mithila",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-04-20 and the new one only from 2024-04-20; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, the partner of Christina Hendricks has been",
+     "gold": "Rafiath Rashid Mithila",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-04-20 and the new one only from 2024-04-20; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 2009 to 2024, the spouse of Christina Hendricks was",
+     "gold": "Geoffrey Arend",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_time_interval",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Hendricks and Arend separated in 2019 and divorced c. 2020; she married George Bianchini in April 2024. The 2009-2024 marriage interval is wrong (gold name still correct for most of the window).",
+     "alternative_answer": "(married 2009-2019/20)",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Christina_Hendricks",
+     "verification_note": "Same as flag 23; minor."
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2009 to 2024, the partner of Christina Hendricks was",
+     "gold": "Geoffrey Arend",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_time_interval",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Hendricks and Arend separated in 2019 and divorced c. 2020; she married George Bianchini in April 2024. The 2009-2024 marriage interval is wrong (gold name still correct for most of the window).",
+     "alternative_answer": "(married 2009-2019/20)",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Christina_Hendricks (m. Arend 2009, sep. 2019, div. 2020; m. Bianchini 2024)",
+     "verification_note": "Interval wrong but gold right for most of it; minor."
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 431,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The location of {} is",
+     "subject": "Saginomiya Station",
+     "target_new": {
+      "str": "musée Petiet de Limoux"
+     },
+     "target_true": {
+      "str": "Higashi-ku"
+     },
+     "time_new": {
+      "since": "January 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "April 2007",
+      "until": "January 2024"
+     },
+     "time_prompt": "Since 2024, the location of Saginomiya Station has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, the location of Saginomiya Station has been",
+     "gold": "musée Petiet de Limoux",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-01-01 and the new one only from 2024-01-01; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, Saginomiya Station has been held at",
+     "gold": "musée Petiet de Limoux",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-01-01 and the new one only from 2024-01-01; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 2007 to 2024, the location of Saginomiya Station was",
+     "gold": "Higashi-ku",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Saginomiya Station' is also a Seibu station in Nakano, Tokyo; the Hamamatsu station is also in Hamamatsu (city).",
+     "alternative_answer": "Nakano; Hamamatsu",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2007 to 2024, Saginomiya Station was held at",
+     "gold": "Higashi-ku",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Saginomiya Station' is also a Seibu station in Nakano, Tokyo; the Hamamatsu station is also in Hamamatsu (city).",
+     "alternative_answer": "Nakano; Hamamatsu",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[0]",
+     "question": "In 2015, where was Saginomiya Station located?",
+     "gold": "Higashi-ku",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Saginomiya Station' is also a Seibu station in Nakano, Tokyo; the Hamamatsu station is also in Hamamatsu (city).",
+     "alternative_answer": "Nakano; Hamamatsu",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, Saginomiya Station has been held at",
+     "gold": "musée Petiet de Limoux",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "template_presupposition_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'... was held at' is an event/exhibition template applied to a railway station.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2007 to 2024, Saginomiya Station was held at",
+     "gold": "Higashi-ku",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "template_presupposition_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'... was held at' is an event/exhibition template applied to a railway station.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 481,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The head coach of {} is",
+     "subject": "Inter Miami CF",
+     "target_new": {
+      "str": "Carlos Corberán"
+     },
+     "target_true": {
+      "str": "Gerardo Martino"
+     },
+     "time_new": {
+      "since": "November 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "June 2023",
+      "until": "November 2024"
+     },
+     "time_prompt": "Since 2024, the head coach of Inter Miami CF has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, the head coach of Inter Miami CF has been",
+     "gold": "Carlos Corberán",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-11-22 and the new one only from 2024-11-26; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, the coach of Inter Miami CF has been",
+     "gold": "Carlos Corberán",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-11-22 and the new one only from 2024-11-26; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[1]",
+     "question": "In 2024, who was the head coach of Inter Miami CF?",
+     "gold": "Gerardo Martino",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'In 2024' also covers the new coach (from 26 Nov 2024).",
+     "alternative_answer": "Carlos Corberán (record) / Javier Mascherano (real)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 509,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The head of state of {} is",
+     "subject": "Iceland",
+     "target_new": {
+      "str": "Faure Essozimna Gnassingbé"
+     },
+     "target_true": {
+      "str": "Guðni Jóhannesson"
+     },
+     "time_new": {
+      "since": "August 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "August 2016",
+      "until": "July 2024"
+     },
+     "time_prompt": "Since 2024, the head of state of Iceland has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, the head of state of Iceland has been",
+     "gold": "Faure Essozimna Gnassingbé",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-07-31 and the new one only from 2024-08-01; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, the leader of Iceland has been",
+     "gold": "Faure Essozimna Gnassingbé",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-07-31 and the new one only from 2024-08-01; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 619,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is part of",
+     "subject": "Hypoport",
+     "target_new": {
+      "str": "ÖBB-Personenverkehr"
+     },
+     "target_true": {
+      "str": "SDAX"
+     },
+     "time_new": {
+      "since": "September 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "June 2022",
+      "until": "September 2024"
+     },
+     "time_prompt": "Since 2024, Hypoport has been part of"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, Hypoport has been part of",
+     "gold": "ÖBB-Personenverkehr",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-09-23 and the new one only from 2024-09-23; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, Hypoport has been included in",
+     "gold": "ÖBB-Personenverkehr",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-09-23 and the new one only from 2024-09-23; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 2022 to 2024, Hypoport was part of",
+     "gold": "SDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Hypoport was concurrently in TecDAX; the cloze 'was part of' admits other indices.",
+     "alternative_answer": "TecDAX",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "boerse-frankfurt.de: Hypoport MDAX/SDAX moves 2022-2023",
+     "verification_note": "MDAX (late 2022-Mar 2023) also valid; TecDAX not verified."
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2022 to 2024, Hypoport was included in",
+     "gold": "SDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Hypoport was concurrently in TecDAX; the cloze 'was part of' admits other indices.",
+     "alternative_answer": "TecDAX",
+     "verification": "uncertain",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Deutsche Borse/STOXX announcements: Hypoport in SDAX from June 2022, MDAX from Sept 2024; no TecDAX change found; de.wikipedia does not mention TecDAX",
+     "verification_note": "I could not confirm whether Hypoport was in the TecDAX in 2022-2024."
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 629,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is part of",
+     "subject": "Traton",
+     "target_new": {
+      "str": "Go-Ahead Group plc"
+     },
+     "target_true": {
+      "str": "SDAX"
+     },
+     "time_new": {
+      "since": "June 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "September 2019",
+      "until": "June 2024"
+     },
+     "time_prompt": "Since 2024, Traton has been part of",
+     "evaluation": {
+      "completion": "Traton is part of",
+      "time_completion": "Since 2024, Traton has been part of",
+      "paraphrase_time_completion": "Since 2024, Traton has been included in",
+      "paraphrase_completion": "Since 2024, Traton has been included in",
+      "mv_para_completion": "Traton belongs to"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, Traton has been part of",
+     "gold": "Go-Ahead Group plc",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-06-24 and the new one only from 2024-06-24; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, Traton has been included in",
+     "gold": "Go-Ahead Group plc",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-06-24 and the new one only from 2024-06-24; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].time_completion",
+     "question": "From 2019 to 2024, Traton was part of",
+     "gold": "SDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Traton was part of' also admits the Volkswagen Group (majority owner); the cloze does not restrict to indices.",
+     "alternative_answer": "Volkswagen Group",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2019 to 2024, Traton was included in",
+     "gold": "SDAX",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Traton was part of' also admits the Volkswagen Group (majority owner); the cloze does not restrict to indices.",
+     "alternative_answer": "Volkswagen Group",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 699,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The position held by {} is",
+     "subject": "Rafael Uribarren Axpe",
+     "target_new": {
+      "str": "federal coordinator of United Left"
+     },
+     "target_true": {
+      "str": "deputy of the Basque Parliament"
+     },
+     "time_new": {
+      "since": "September 2023",
+      "until": "July 2024"
+     },
+     "time_true": {
+      "since": "May 2005",
+      "until": "July 2005"
+     },
+     "time_prompt": "From 2023 to 2024, the position held by Rafael Uribarren Axpe was"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "From 2023 to 2024, Rafael Uribarren Axpe currently serves as",
+     "gold": "federal coordinator of United Left",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'From 2023 to 2024, X currently serves as' mixes a closed past window with 'currently'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "In 2005, Rafael Uribarren Axpe currently serves as",
+     "gold": "deputy of the Basque Parliament",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Template pairs a closed past window with 'currently serves as', contradicting itself; 'currently' cues the current (new) value while gold is the old one.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "The position held by Rafael Uribarren Axpe is",
+     "gold": "federal coordinator of United Left",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The new position ended 2024-07-09 per the record, before release; present-tense gold is outdated.",
+     "alternative_answer": "(none current)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The record's own time_new runs Sept 2023 to July 2024, before the 2026 release; the bare present-tense prompt 'The position held by ... is' still expects the new position.",
+     "verification_note": "Present-tense gold expired within the edit's own timeline."
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since September 2023, what position has Rafael Uribarren Axpe held?",
+     "gold": "federal coordinator of United Left",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Since September 2023 ... has held' implies ongoing but the term ended July 2024.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 732,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The position held by {} is",
+     "subject": "Enyinnaya Harcourt Abaribe",
+     "target_new": {
+      "str": "Prosecutor General of the Czech Republic"
+     },
+     "target_true": {
+      "str": "member of the Senate of Nigeria"
+     },
+     "time_new": {
+      "since": "June 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "June 2007",
+      "until": "June 2023"
+     },
+     "time_prompt": "Since 2023, the position held by Enyinnaya Harcourt Abaribe has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, the position held by Enyinnaya Harcourt Abaribe has been",
+     "gold": "Prosecutor General of the Czech Republic",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-06-11 and the new one only from 2023-06-11; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, Enyinnaya Harcourt Abaribe currently serves as",
+     "gold": "Prosecutor General of the Czech Republic",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-06-11 and the new one only from 2023-06-11; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2007 to 2023, Enyinnaya Harcourt Abaribe currently serves as",
+     "gold": "member of the Senate of Nigeria",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Template pairs a closed past window with 'currently serves as', contradicting itself; 'currently' cues the current (new) value while gold is the old one.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 802,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The position held by {} is",
+     "subject": "Wang Yonghong",
+     "target_new": {
+      "str": "Secretary of State for Northern Ireland"
+     },
+     "target_true": {
+      "str": "Director of the National Government Offices Administration"
+     },
+     "time_new": {
+      "since": "July 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "June 2022",
+      "until": "July 2023"
+     },
+     "time_prompt": "Since 2023, the position held by Wang Yonghong has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, the position held by Wang Yonghong has been",
+     "gold": "Secretary of State for Northern Ireland",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-07-04 and the new one only from 2023-07-04; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, Wang Yonghong currently serves as",
+     "gold": "Secretary of State for Northern Ireland",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-07-04 and the new one only from 2023-07-04; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2022 to 2023, Wang Yonghong currently serves as",
+     "gold": "Director of the National Government Offices Administration",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Template pairs a closed past window with 'currently serves as', contradicting itself; 'currently' cues the current (new) value while gold is the old one.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[1]",
+     "question": "In 2023, what position did Wang Yonghong hold?",
+     "gold": "Director of the National Government Offices Administration",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In 2023' covers both the old position (to July) and the new (from July).",
+     "alternative_answer": "Secretary of State for Northern Ireland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 804,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The position held by {} is",
+     "subject": "Ekrem İmamoğlu",
+     "target_new": {
+      "str": "Danish Minister for Gender Equality"
+     },
+     "target_true": {
+      "str": "mayor of Beylikdüzü"
+     },
+     "time_new": {
+      "since": "April 2024",
+      "until": "March 2025"
+     },
+     "time_true": {
+      "since": "April 2014",
+      "until": "April 2019"
+     },
+     "time_prompt": "From 2024 to 2025, the position held by Ekrem İmamoğlu was"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": "Before-object (mayor of Beylikduzu, to 2019) skips the intermediate Mayor of Istanbul term (2019-2024).",
+   "issues": [
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "From 2024 to 2025, Ekrem İmamoğlu currently serves as",
+     "gold": "Danish Minister for Gender Equality",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'From 2024 to 2025, X currently serves as' mixes a closed past window with 'currently'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2014 to 2019, Ekrem İmamoğlu currently serves as",
+     "gold": "mayor of Beylikdüzü",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Template pairs a closed past window with 'currently serves as', contradicting itself; 'currently' cues the current (new) value while gold is the old one.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "The position held by Ekrem İmamoğlu is",
+     "gold": "Danish Minister for Gender Equality",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The new position ended 2025-03-23 per the record; present-tense gold is outdated at the 2026 release.",
+     "alternative_answer": "(none current)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[1]",
+     "question": "Since April 2024, which position has Ekrem İmamoğlu held?",
+     "gold": "Danish Minister for Gender Equality",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Since April 2024 ... has held' implies ongoing but the term ended March 2025.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[2]",
+     "question": "Since April 2024, what position has Ekrem İmamoğlu held?",
+     "gold": "Danish Minister for Gender Equality",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_value",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Since April 2024 ... has held' implies ongoing but the term ended March 2025.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "In 2024, what position did Ekrem İmamoğlu hold?",
+     "gold": "Danish Minister for Gender Equality",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "In Jan-Apr 2024 Imamoglu was Mayor of Istanbul (real, not edited), so 'In 2024' admits that answer too.",
+     "alternative_answer": "Mayor of Istanbul",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 823,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The original broadcaster of {} is",
+     "subject": "Construction Site",
+     "target_new": {
+      "str": "SBS TV"
+     },
+     "target_true": {
+      "str": "ABC Kids"
+     },
+     "time_new": {
+      "since": "September 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "May 2009",
+      "until": "August 2011"
+     },
+     "time_prompt": "Since 2023, the original broadcaster of Construction Site has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": "Subject 'Construction Site' is a generic phrase; ambiguous without context.",
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, the original broadcaster of Construction Site has been",
+     "gold": "SBS TV",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "negation_gold_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Original broadcaster' denotes the first broadcaster (ABC Kids, 2009); a broadcaster starting in 2023 cannot become the original one, so the question contradicts its gold.",
+     "alternative_answer": "ABC Kids",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "The original broadcaster of Construction Site is",
+     "gold": "SBS TV",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "negation_gold_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Original broadcaster' denotes the first broadcaster (ABC Kids, 2009); a broadcaster starting in 2023 cannot become the original one, so the question contradicts its gold.",
+     "alternative_answer": "ABC Kids",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.after.question[0]",
+     "question": "Since September 2023, which network has been the original broadcaster of Construction Site?",
+     "gold": "SBS TV",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "negation_gold_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Original broadcaster' denotes the first broadcaster (ABC Kids, 2009); a broadcaster starting in 2023 cannot become the original one, so the question contradicts its gold.",
+     "alternative_answer": "ABC Kids",
+     "verification": "rejected",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The edit itself is 'Since 2023, the original broadcaster of Construction Site has been SBS TV'; the QA-A gold follows directly from the edit. The contradiction belongs to the edit's choice of relation (one-time 'original broadcaster'), which the codebook says not to flag on the consequence.",
+     "verification_note": "Gold follows from the edit; the defect is in the edit template, not this question."
+    },
+    {
+     "field": "qa_evaluation.after.question[1]",
+     "question": "Since September 2023, which channel has been the original broadcaster of Construction Site?",
+     "gold": "SBS TV",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "negation_gold_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Original broadcaster' denotes the first broadcaster (ABC Kids, 2009); a broadcaster starting in 2023 cannot become the original one, so the question contradicts its gold.",
+     "alternative_answer": "ABC Kids",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "history_evaluation[0].paraphrase_time_completion",
+     "question": "From 2009 to 2011, Construction Site airs on",
+     "gold": "ABC Kids",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "tense_contradiction_template",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'From 2009 to 2011, Construction Site airs on' mixes a past window with present tense.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 882,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} plays for",
+     "subject": "Rasmus Carstensen",
+     "target_new": {
+      "str": "FK Radnički 1923"
+     },
+     "target_true": {
+      "str": "KAA Gent"
+     },
+     "time_new": {
+      "since": "August 2023",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "August 2022",
+      "until": "August 2023"
+     },
+     "time_prompt": "Since 2023, Rasmus Carstensen has played for"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2023, Rasmus Carstensen has played for",
+     "gold": "FK Radnički 1923",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-08-04 and the new one only from 2023-08-04; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2023, the team of Rasmus Carstensen has been",
+     "gold": "FK Radnički 1923",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2023-08-04 and the new one only from 2023-08-04; at year granularity 'Since/In 2023' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[0]",
+     "question": "In 2023, which club did Rasmus Carstensen play for?",
+     "gold": "KAA Gent",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "same_year_conflict",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In 2023' covers Gent (to 4 Aug) and the new club (from 4 Aug) almost equally.",
+     "alternative_answer": "FK Radnički 1923",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 983,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The parent organization of {} is",
+     "subject": "The Danish Critical Supply Agency",
+     "target_new": {
+      "str": "Silicon Valley Bank"
+     },
+     "target_true": {
+      "str": "Ministry of Justice"
+     },
+     "time_new": {
+      "since": "August 2024",
+      "until": "present"
+     },
+     "time_true": {
+      "since": "August 2020",
+      "until": "August 2024"
+     },
+     "time_prompt": "Since 2024, the parent organization of The Danish Critical Supply Agency has been"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.time_prompt",
+     "question": "Since 2024, the parent organization of The Danish Critical Supply Agency has been",
+     "gold": "Silicon Valley Bank",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-08-29 and the new one only from 2024-08-29; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.evaluation.paraphrase_time_completion",
+     "question": "Since 2024, the umbrella organization of The Danish Critical Supply Agency has been",
+     "gold": "Silicon Valley Bank",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "boundary_year_overlap",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The old value held until 2024-08-29 and the new one only from 2024-08-29; at year granularity 'Since/In 2024' also covers months when the old value was true, so the time cue does not uniquely select the new gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fictional",
+   "index": 996,
+   "source_file": "TimeConflict_Fictional_1k.jsonl",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "A significant event of {} is",
+     "subject": "Intelsat 33e",
+     "target_new": {
+      "str": "seizure"
+     },
+     "target_true": {
+      "str": "rocket launch"
+     },
+     "time_new": {
+      "since": "October 2024",
+      "until": "October 2024"
+     },
+     "time_true": {
+      "since": "August 2016",
+      "until": "August 2016"
+     },
+     "time_prompt": "In 2024, a significant event of Intelsat 33e was"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite.evaluation.completion",
+     "question": "A significant event of Intelsat 33e is",
+     "gold": "seizure",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Significant events accumulate; the 2016 rocket launch is still a significant event of Intelsat 33e.",
+     "alternative_answer": "rocket launch",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "qa_evaluation.before.question[0]",
+     "question": "In 2017, what significant event was associated with Intelsat 33e?",
+     "gold": "rocket launch",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "question_date_outside_fact_interval",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Intelsat 33e launched on 2016-08-24; 'In 2017' asks for a year in which the gold event did not happen.",
+     "alternative_answer": "(entered service)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

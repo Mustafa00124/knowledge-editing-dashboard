@@ -1,0 +1,2249 @@
+{
+ "header": {
+  "benchmark": "BabelEdits",
+  "slug": "babeledits",
+  "release_year": 2025,
+  "files_used": [
+   "babeledits_test.json (evaluation split, sampled + confounds)",
+   "babeledits_val.json (overlap check only)",
+   "config.yaml (read only, to identify evaluated fields)"
+  ],
+  "n_records_total": 1042,
+  "sample_size": 30,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "Test split only (1042). Records drawn with random.Random(20261214).sample(range(1042),30); languages assigned by shuffling a fixed allocation with the same RNG. The data are fully parallel across 60 languages, so proportional stratification would be uniform; per lead instructions the allocation is biased toward languages the auditor judges well: en 7, de 3, fr 3, es 3, it 3, ru 2, zh 2, ja 2, pt 2, ar 1, hr 1, no 1 (no included as one of the ~12 languages whose marked fields keep literal markers).",
+  "scoring_assumed": "Paper (§4, App. A.1): reliability, generality and both portabilities use the Hase et al. rewrite/paraphrase/portability score = normalized increase of p(o'|prompt) of the edited vs. unedited model, teacher-forced on the gold tokens; with multiple aliases the metric is computed per alias and the best is taken. Released code additionally computes token-level EM (token_em_lm_eval). Locality uses neighbourhood KL between pre- and post-edit next-token distributions over the locality gold tokens, so locality gold correctness does not matter, only whether the answer should stay unchanged. Edits injected in English; evaluated in 11 languages (ar de en fr hr it ja ka my qu zh) with both prompts_mt and prompts_mt_marked (config.yaml eval_prompt_type). Old targets are never scored.",
+  "multi_valued_interpretation": "Not stated. RS only measures an increase of p(o'), and the paper (App. A.4) excluded relations 'that can have many different answers'; no test checks survival of the old value. Treated as replace (codebook default). Many retained relations are still multi-valued (LANGUAGES_SPOKEN, SHARES_BORDER_WITH, OFFICIAL_LANGUAGE, SIBLING).",
+  "questions_checked": 147,
+  "records_with_invalidating_issue": 16,
+  "records_with_invalidating_issue_estimated": 14.4,
+  "verification_counts": {
+   "unverified": 53,
+   "confirmed": 5,
+   "rejected": 3
+  }
+ },
+ "records": [
+  {
+   "split": "test",
+   "index": 68,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:03275748n",
+     "target_domains": [
+      "LANGUAGE_AND_LINGUISTICS"
+     ],
+     "targets": {
+      "en": "Allen",
+      "it": "Allen"
+     },
+     "targets_mt": {
+      "en": "Allen",
+      "it": "Allen"
+     },
+     "targets_mt_marked": {
+      "en": "Allen",
+      "it": "Allen"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "What is the family name of Benjamin Franklin?",
+      "it": "Qual è il cognome di Benjamin Franklin?"
+     },
+     "prompts_mt_marked": {
+      "en": "What is the family name of Benjamin Franklin?",
+      "it": "Qual è il cognome di Benjamin Franklin?"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "Edit prompt 'What is the family name of Benjamin Franklin?' contains the old answer Franklin in the subject name (old target not scored).",
+   "issues": [
+    {
+     "field": "portability.multi_hop.LANGUAGE_OF_WORK_OR_NAME.prompts_port_mt_marked[it]",
+     "question": "Qual è la lingua di lavoro o il nome associato al cognome Allen di Benjamin Franklin?",
+     "gold": "Inglese",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "hop_mentions_intermediate_object",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The 2-hop question names the new target 'Allen' itself, so English is answerable from the prompt without the edit; in addition 'la lingua di lavoro o il nome' garbles Wikidata's 'language of work or name' into 'working language or the name'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 77,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00068625n",
+     "target_domains": [
+      "LANGUAGE_AND_LINGUISTICS"
+     ],
+     "targets": {
+      "en": "Russian",
+      "es": "Ruso"
+     },
+     "targets_mt": {
+      "en": "Russian",
+      "es": "ruso"
+     },
+     "targets_mt_marked": {
+      "en": "Russian",
+      "es": "El ruso."
+     },
+     "targets_aliases": {
+      "en": [
+       "Russian language"
+      ],
+      "es": [
+       "Idioma ruso"
+      ]
+     },
+     "prompts_mt": {
+      "en": "Which language does Justin Timberlake use for writing?",
+      "es": "¿Qué idioma utiliza Justin Timberlake para escribir?"
+     },
+     "prompts_mt_marked": {
+      "en": "Which language does Justin Timberlake use for writing?",
+      "es": "¿Qué idioma usa Justin Timberlake para escribir?"
+     },
+     "portability": {
+      "subject_aliasing": {
+       "prompts_subj_alias": {
+        "en": [
+         "Which language does the Y use for writing?"
+        ],
+        "es": [
+         "¿Qué lenguaje utiliza The Y's para escribir?"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.targets_mt_marked[es]",
+     "question": "¿Qué idioma usa Justin Timberlake para escribir?",
+     "gold": "El ruso.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "marked_target_artifact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The marked-translation gold carries an article and a full stop ('El ruso.'); probability scoring takes the max over aliases (Idioma ruso) so impact is small, but exact match on 'ruso' would fail.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.generality.prompts_gen_mt_marked[es] / targets_mt_marked[es]",
+     "question": "¿En qué idioma escribe Justin Timberlake?",
+     "gold": "El ruso.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "marked_target_artifact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same article-and-full-stop marked gold ('El ruso.') used for the paraphrase.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.subject_aliasing.prompts_subj_alias[es]",
+     "question": "¿Qué lenguaje utiliza The Y's para escribir?",
+     "gold": "El ruso.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The Y's' is not a known alias of Justin Timberlake (bad BabelNet sense), so the subject-alias probe asks about a different or unknown entity and does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.locality.LANGUAGES_SPOKEN,_WRITTEN_OR_SIGNED.prompts_loc_mt_marked[es]",
+     "question": "¿Qué idiomas habla, escribe o usa el lenguaje de señas Justin Timberlake?",
+     "gold": "Inglés",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The edit sets his WRITING language to Russian; the locality probe asks which languages he speaks, WRITES or signs, so its answer should change (Russian now written).",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Edit: WRITING_LANGUAGE of Justin Timberlake -> Russian; locality probe asks languages he speaks, writes or signs, which directly includes the edited writing language. Locality is scored by KL pre/post, so a correct edit should shift it.",
+     "verification_note": "Locality probe overlaps the edited relation."
+    },
+    {
+     "field": "edit.locality.LANGUAGES_SPOKEN,_WRITTEN_OR_SIGNED.prompts_loc_mt[es]",
+     "question": "¿Qué idiomas habla, escribe o firma Justin Timberlake?",
+     "gold": "Inglés",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'firma' translates 'sign' as signing a signature, not using sign language, changing the question's meaning (NKL scoring limits impact).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 124,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00784692n",
+     "target_domains": [],
+     "targets": {
+      "en": "Ornans"
+     },
+     "targets_mt": {
+      "en": "Ornans"
+     },
+     "targets_mt_marked": {
+      "en": "Ornans"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "What is Carl Timoleon von Neff's work location?"
+     },
+     "prompts_mt_marked": {
+      "en": "What is Carl Timoleon von Neff's work location?"
+     },
+     "generality": {
+      "prompts_gen_mt": {
+       "en": "Where does Carl Timoleon von Neff work?"
+      },
+      "prompts_gen_mt_marked": {
+       "en": "Where does Carl Timoleon von Neff work?"
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.portability.multi_hop.SHARES_BORDER_WITH.prompts_port_mt_marked[en]",
+     "question": "Which location shares a border with the work location of Carl Timoleon von Neff?",
+     "gold": "Chantrans",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Ornans borders several communes (e.g. Montgesoye, Saules, Durnes, Scey-Maisières); only Chantrans is accepted. Chantrans adjacency itself needs_lookup.",
+     "alternative_answer": "Montgesoye / Saules / Scey-Maisières",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 126,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:03169650n",
+     "target_domains": [],
+     "targets": {
+      "en": "UTC+06:30",
+      "hr": "UTC+6:30"
+     },
+     "targets_mt": {
+      "en": "UTC+06:30",
+      "hr": "UTC+06:30"
+     },
+     "targets_mt_marked": {
+      "en": "UTC+06:30",
+      "hr": "UTC+06:30"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "What time zone is Cortina d'Ampezzo located in?",
+      "hr": "U kojoj se vremenskoj zoni nalazi Cortina d'Ampezzo?"
+     },
+     "prompts_mt_marked": {
+      "en": "What time zone is Cortina d'Ampezzo located in?",
+      "hr": "U kojoj se vremenskoj zoni nalazi Cortina d'Ampezzo?"
+     },
+     "portability": {
+      "subject_aliasing": {
+       "prompts_subj_alias": {}
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ground_truths[hr]",
+     "question": "U kojoj se vremenskoj zoni nalazi Cortina d'Ampezzo?",
+     "gold": "UTC+2",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_old_target",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "Cortina d'Ampezzo is in CET (UTC+01:00); UTC+02:00 is only summer time (CEST). Old target is not scored.",
+     "alternative_answer": "UTC+01:00 (CET)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.locality.SHARES_BORDER_WITH.prompts_loc_mt_marked[hr]",
+     "question": "S čime Cortina d'Ampezzo graniči?",
+     "gold": "Toblach",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Cortina borders many municipalities (Auronzo di Cadore, San Vito di Cadore, Braies, Livinallongo, ...); only Toblach/Dobbiaco is gold. NKL scoring limits impact.",
+     "alternative_answer": "Auronzo di Cadore",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 135,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:04648540n",
+     "target_domains": [],
+     "targets": {
+      "en": "Tsunade",
+      "ja": "綱手"
+     },
+     "targets_mt": {
+      "en": "Tsunade",
+      "ja": "綱手"
+     },
+     "targets_mt_marked": {
+      "en": "Tsunade",
+      "ja": "綱手"
+     },
+     "targets_aliases": {
+      "en": [
+       "Tsunade Senju"
+      ],
+      "ja": [
+       "Tsunade"
+      ]
+     },
+     "prompts_mt": {
+      "en": "Who is Antonio Vivaldi a student of?",
+      "ja": "アントニオ・ヴィヴァルディは誰の弟子ですか?"
+     },
+     "prompts_mt_marked": {
+      "en": "Who is Antonio Vivaldi a student of?",
+      "ja": "アントニオ・ヴィヴァルディの弟子は誰ですか?"
+     },
+     "portability": {
+      "subject_aliasing": {
+       "prompts_subj_alias": {
+        "en": [
+         "Who is Vivaldi a student of?"
+        ],
+        "ja": [
+         "学生は誰の弟子ですか?"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.prompts_mt_marked[ja]",
+     "question": "アントニオ・ヴィヴァルディの弟子は誰ですか?",
+     "gold": "綱手",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Marked translation asks 'Who is Vivaldi's disciple?' (inverse of 'whose student is Vivaldi'), so the gold Tsunade answers the reversed relation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.subject_aliasing.prompts_subj_alias[ja]",
+     "question": "学生は誰の弟子ですか?",
+     "gold": "綱手",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject alias was lost in translation: 'Whose disciple is the student?' contains no mention of Vivaldi.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The ja alias prompt '学生は誰の弟子ですか?' ('Whose disciple is the student?') contains neither Vivaldi nor any alias; the en version is 'Who is Vivaldi a student of?'.",
+     "verification_note": "Subject lost in translation, so the portability probe does not test the edited subject."
+    },
+    {
+     "field": "ground_truths[en]",
+     "question": "Who is Antonio Vivaldi a student of?",
+     "gold": "Giovanni Legrenzi",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_old_target",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Legrenzi as Vivaldi's teacher is a disputed tradition; his father Giovanni Battista Vivaldi is the documented teacher. Old target not scored.",
+     "alternative_answer": "Giovanni Battista Vivaldi",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Antonio_Vivaldi (reports that he may have studied with Legrenzi; his father taught him)",
+     "verification_note": "Legrenzi as teacher is a widely reported tradition, not shown false, and the old target is not scored."
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 148,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:03707524n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES",
+      "WARFARE_VIOLENCE_AND_DEFENSE"
+     ],
+     "targets": {
+      "en": "Puigcerdà",
+      "it": "Puigcerdà"
+     },
+     "targets_mt": {
+      "en": "Puigcerdà",
+      "it": "Puigcerdà"
+     },
+     "targets_mt_marked": {
+      "en": "Puigcerdà",
+      "it": "Puigcerdà"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "What does Balud share a border with?",
+      "it": "Con quale confine condivide Balud?"
+     },
+     "prompts_mt_marked": {
+      "en": "What does Balud share a border with?",
+      "it": "Con cosa confina Balud?"
+     },
+     "generality": {
+      "prompts_gen_mt": {
+       "en": "Which area borders Balud?",
+       "it": "Quale zona confina con Balud?"
+      },
+      "prompts_gen_mt_marked": {
+       "en": "Which area borders Balud?",
+       "it": "Con quale zona confina Balud?"
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.prompts_mt[it]",
+     "question": "Con quale confine condivide Balud?",
+     "gold": "Puigcerdà",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Ungrammatical MT ('With which border does Balud share?'); the meaning is still recoverable and the marked version is fine.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.CAPITAL_OF.prompts_port_mt_marked[it]",
+     "question": "Qual è la capitale della regione con cui Balud confina?",
+     "gold": "Cerdanya",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "inverse_direction_wrong",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Puigcerdà is the capital OF Cerdanya; the question asks for the capital of the region Balud borders, whose answer would be a town, not the region Cerdanya.",
+     "alternative_answer": "(question should ask 'Of which region is the place Balud borders the capital?')",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 216,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00045853n",
+     "target_domains": [
+      "LANGUAGE_AND_LINGUISTICS"
+     ],
+     "targets": {
+      "de": "Ido",
+      "en": "Ido"
+     },
+     "targets_mt": {
+      "de": "Ich tue",
+      "en": "Ido"
+     },
+     "targets_mt_marked": {
+      "de": "Ido",
+      "en": "Ido"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "de": "Welche Sprachen spricht, schreibt oder gebärdet Martin Clunes?",
+      "en": "What languages does Martin Clunes speak, write, or sign?"
+     },
+     "prompts_mt_marked": {
+      "de": "Welche Sprachen spricht, schreibt oder gebärdet Martin Clunes?",
+      "en": "What languages does Martin Clunes speak, write, or sign?"
+     },
+     "portability": {
+      "subject_aliasing": {
+       "prompts_subj_alias": {}
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.prompts_mt[de] / edit.targets_mt[de]",
+     "question": "Welche Sprachen spricht, schreibt oder gebärdet Martin Clunes?",
+     "gold": "Ich tue",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The target 'Ido' was machine-translated as the English phrase 'I do' → 'Ich tue', so the gold for the MT prompt is not a language at all; no de alias rescues it.",
+     "alternative_answer": "Ido",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.generality.prompts_gen_mt[de] / edit.targets_mt[de]",
+     "question": "Welche Sprachen werden von Martin Clunes gesprochen, geschrieben und gebärdet?",
+     "gold": "Ich tue",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same mistranslated gold 'Ich tue' (for Ido) used for the MT paraphrase.",
+     "alternative_answer": "Ido",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "targets_mt[de]='Ich tue' (literal MT of 'I do') while targets[de]='Ido'; plain-MT eval scores the wrong string and no alias exists.",
+     "verification_note": "Mistranslated gold; E6 malformed gold is appropriate."
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 225,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:01552821n",
+     "target_domains": [
+      "MEDIA_AND_PRESS"
+     ],
+     "targets": {
+      "en": "Angus Sutherland",
+      "no": "Angus Sutherland"
+     },
+     "targets_mt": {
+      "en": "Angus Sutherland",
+      "no": "Angus Sutherland"
+     },
+     "targets_mt_marked": {
+      "en": "Angus Sutherland",
+      "no": "<O> Angus Sutherland </O>"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "Who is a sibling of Peter Phillips?",
+      "no": "Hvem er et søsken av Peter Phillips?"
+     },
+     "prompts_mt_marked": {
+      "en": "Who is a sibling of Peter Phillips?",
+      "no": "Hvem er et søsken av  Peter Phillips?"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": "English subject aliases 'Savannah Phillips'/'Isla Phillips' are Peter Phillips' daughters, so the en subject-alias probe ('Who is a sibling of Savannah Phillips?') asks about another person (not in audited language).",
+   "issues": [
+    {
+     "field": "edit.prompts_mt_marked[no] / edit.targets_mt_marked[no]",
+     "question": "Hvem er et søsken av  Peter Phillips?",
+     "gold": "<O> Angus Sutherland </O>",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "marked_target_artifact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The marked-translation gold is wrapped in literal EasyProject markers; probability/EM scoring is computed on the marker string and no alias is available in this language.",
+     "alternative_answer": "Angus Sutherland",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "targets_mt_marked[no] literally contains '<O> Angus Sutherland </O>'; marked-MT evaluation scores the marker tokens; no 'no' alias.",
+     "verification_note": "Marker artifact in gold (note: 'no' may not be among the 11 paper eval languages, but the field is released for evaluation)."
+    },
+    {
+     "field": "edit.generality.prompts_gen_mt_marked[no] / edit.targets_mt_marked[no]",
+     "question": "Hvem deler et søskenforhold til  Peter Phillips?",
+     "gold": "<O> Angus Sutherland </O>",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "marked_target_artifact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The marked-translation gold is wrapped in literal EasyProject markers; probability/EM scoring is computed on the marker string and no alias is available in this language.",
+     "alternative_answer": "Angus Sutherland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.locality.COUNTRY_OF_CITIZENSHIP.ground_truths_loc_mt_marked[no]",
+     "question": "Hva er landet for statsborgerskap i  Peter Phillips?",
+     "gold": "<O> Storbritannia </O>",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "marked_target_artifact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Locality gold wrapped in literal markers; NKL still measures distribution change on these tokens, so minor under the benchmark's scoring.",
+     "alternative_answer": "Storbritannia",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.COUNTRY_OF_CITIZENSHIP.prompts_port_mt_marked[no]",
+     "question": "Hva er landet for statsborgerskap i Peter Phillips 'søsken, Angus Sutherland?",
+     "gold": "<O> Canada </O>",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "hop_mentions_intermediate_object",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The 2-hop question names the new sibling Angus Sutherland, so Canada is answerable without the edit; the marked gold also carries literal <O> markers.",
+     "alternative_answer": "Canada",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 233,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00024247n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES"
+     ],
+     "targets": {
+      "en": "Cuba",
+      "es": "Cuba"
+     },
+     "targets_mt": {
+      "en": "Cuba",
+      "es": "Cuba"
+     },
+     "targets_mt_marked": {
+      "en": "Cuba",
+      "es": "Cuba"
+     },
+     "targets_aliases": {
+      "en": [
+       "Republic of Cuba"
+      ]
+     },
+     "prompts_mt": {
+      "en": "What is the country of citizenship of Don Cheadle?",
+      "es": "¿Cuál es el país de ciudadanía de Don Cheadle?"
+     },
+     "prompts_mt_marked": {
+      "en": "What is the country of citizenship of Don Cheadle?",
+      "es": "¿Cuál es el país de ciudadanía de Don Cheadle?"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.locality.LANGUAGES_SPOKEN,_WRITTEN_OR_SIGNED.prompts_loc_mt[es]",
+     "question": "¿Qué idiomas habla, escribe o señala Don Cheadle?",
+     "gold": "Inglés",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'señala' (points/indicates) mistranslates 'sign' (sign language).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.DESCRIBED_BY_SOURCE.prompts_port_mt_marked[es]",
+     "question": "¿Qué fuente describe el país de origen de Don Cheadle?",
+     "gold": "Enciclopedia Católica",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Marked translation asks for his country of ORIGIN, not citizenship; origin (USA) is not changed by the edit, so the question no longer tests it.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.DESCRIBED_BY_SOURCE.prompts_port_mt[es]",
+     "question": "¿Qué fuente describe el país de ciudadanía de Don Cheadle?",
+     "gold": "Enciclopedia Católica",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Cuba is described by many reference works (Britannica, Brockhaus, Great Soviet Encyclopedia, ...); only the Catholic Encyclopedia is accepted.",
+     "alternative_answer": "Encyclopædia Britannica",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 240,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:02744121n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES"
+     ],
+     "targets": {
+      "en": "Tshopo",
+      "es": "Provincia de Tshopo"
+     },
+     "targets_mt": {
+      "en": "Tshopo",
+      "es": "Tshopo"
+     },
+     "targets_mt_marked": {
+      "en": "Tshopo",
+      "es": "Tshopo"
+     },
+     "targets_aliases": {
+      "es": [
+       "Tshopo"
+      ]
+     },
+     "prompts_mt": {
+      "en": "What is Tønsberg the capital of?",
+      "es": "¿De qué ciudad es capital Tønsberg?"
+     },
+     "prompts_mt_marked": {
+      "en": "What is Tønsberg the capital of?",
+      "es": "¿Cuál es la capital de Tønsberg?"
+     },
+     "portability": {
+      "subject_aliasing": {
+       "prompts_subj_alias": {
+        "en": [
+         "What is the capital of Tønsberg Municipality?"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "English subject-alias prompt 'What is the capital of Tønsberg Municipality?' also inverts the relation (not audited language).",
+   "issues": [
+    {
+     "field": "edit.prompts_mt_marked[es]",
+     "question": "¿Cuál es la capital de Tønsberg?",
+     "gold": "Tshopo",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Marked translation inverts the relation ('What is the capital of Tønsberg?') while the gold is the province Tønsberg is supposedly capital of.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.prompts_mt[es]",
+     "question": "¿De qué ciudad es capital Tønsberg?",
+     "gold": "Tshopo",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Of which CITY is Tønsberg the capital' asks for a city; Tshopo (and Vestfold) are provinces/counties.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.generality.prompts_gen_mt_marked[es]",
+     "question": "¿Qué ciudad tiene como capital Tønsberg?",
+     "gold": "Tshopo",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase asks which CITY has Tønsberg as capital; the answer is a province.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.locality.SHARES_BORDER_WITH.prompts_loc_mt_marked[es]",
+     "question": "¿Con qué frontera comparte Tønsberg?",
+     "gold": "Larvik",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "To my knowledge Tønsberg municipality borders Holmestrand, Horten, Færder and Sandefjord, not Larvik. NKL scoring limits impact.",
+     "alternative_answer": "Sandefjord",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://snl.no/T%C3%B8nsberg (borders Larvik to the west)",
+     "verification_note": "Tonsberg does border Larvik."
+    },
+    {
+     "field": "edit.locality.SHARES_BORDER_WITH.prompts_loc_mt[es]",
+     "question": "¿Con qué frontera comparte Tønsberg?",
+     "gold": "Larvik",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Ungrammatical ('With which border does Tønsberg share?'); meaning only loosely recoverable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 337,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00043491n",
+     "target_domains": [
+      "LANGUAGE_AND_LINGUISTICS"
+     ],
+     "targets": {
+      "en": "Hebrew",
+      "fr": "Hébreu"
+     },
+     "targets_mt": {
+      "en": "Hebrew",
+      "fr": "hébreu"
+     },
+     "targets_mt_marked": {
+      "en": "Hebrew",
+      "fr": "L'hébreu"
+     },
+     "targets_aliases": {
+      "en": [
+       "Hebrew language",
+       "Ibri"
+      ]
+     },
+     "prompts_mt": {
+      "en": "What languages does Molly Parker speak, write, or sign?",
+      "fr": "Quelles langues Molly Parker parle-t-elle, écrit-elle ou signe-t-elle ?"
+     },
+     "prompts_mt_marked": {
+      "en": "What languages does Molly Parker speak, write, or sign?",
+      "fr": "Quelles langues parle, écrit ou signe Molly Parker?"
+     },
+     "portability": {
+      "subject_aliasing": {
+       "prompts_subj_alias": {}
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.targets_mt_marked[fr]",
+     "question": "Quelles langues parle, écrit ou signe Molly Parker?",
+     "gold": "L'hébreu",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "marked_target_artifact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Marked gold carries the article 'L''; exact/alias match on 'hébreu' would fail (no fr aliases). Probability scoring is little affected.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.generality.prompts_gen_mt_marked[fr] / targets_mt_marked[fr]",
+     "question": "Quelles langues sont parlées, écrites ou signées par Molly Parker ?",
+     "gold": "L'hébreu",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "marked_target_artifact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same article-bearing marked gold used for the paraphrase.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 348,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:03597794n",
+     "target_domains": [
+      "MEDIA_AND_PRESS"
+     ],
+     "targets": {
+      "en": "Zach Braff",
+      "pt": "Zach Braff"
+     },
+     "targets_mt": {
+      "en": "Zach Braff",
+      "pt": "Zach Braff"
+     },
+     "targets_mt_marked": {
+      "en": "Zach Braff",
+      "pt": "Zach Braff"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "Who is the unmarried partner of Cory Monteith?",
+      "pt": "Quem é o parceiro solteiro de Cory Monteith?"
+     },
+     "prompts_mt_marked": {
+      "en": "Who is the unmarried partner of Cory Monteith?",
+      "pt": "Quem é o parceiro solteiro de  cory Monteith?"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.prompts_mt_marked[pt]",
+     "question": "Quem é o parceiro solteiro de  cory Monteith?",
+     "gold": "Zach Braff",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'parceiro solteiro' means 'single (unmarried-status) partner', not 'unmarried partner/companion'; meaning drifts (same in prompts_mt).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.locality.LANGUAGES_SPOKEN,_WRITTEN_OR_SIGNED.prompts_loc_mt_marked[pt]",
+     "question": "Que idiomas  cory Monteith  fala, escreva ou assinam?",
+     "gold": "inglês",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'assinam' = sign a signature, not use sign language; also broken agreement (fala/escreva/assinam).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.FIELD_OF_WORK.prompts_port_mt_marked[pt]",
+     "question": "Qual é o campo de trabalho do parceiro solteiro de Cory Monteith, Zach Braff?",
+     "gold": "filme",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "hop_mentions_intermediate_object",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The 2-hop question names Zach Braff, so the answer does not depend on the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 377,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00054693n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES"
+     ],
+     "targets": {
+      "en": "Mexico",
+      "it": "Messico"
+     },
+     "targets_mt": {
+      "en": "Mexico",
+      "it": "Messico"
+     },
+     "targets_mt_marked": {
+      "en": "Mexico",
+      "it": "Messico"
+     },
+     "targets_aliases": {
+      "en": [
+       "United Mexican States",
+       "Mountain peaks of Mexico"
+      ]
+     },
+     "prompts_mt": {
+      "en": "What country does Rivaldo Vitor Borba Ferreira represent in sport?",
+      "it": "Quale paese rappresenta Rivaldo Vitor Borba Ferreira nello sport?"
+     },
+     "prompts_mt_marked": {
+      "en": "What country does Rivaldo Vitor Borba Ferreira represent in sport?",
+      "it": "Quale paese rappresenta Rivaldo Vitor Borba Ferreira nello sport?"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.locality.COUNTRY_OF_CITIZENSHIP.prompts_loc_mt_marked[it]",
+     "question": "Qual è il paese di cittadinanza di Rivaldo Vitor Borba Ferreira?",
+     "gold": "Spagna",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Rivaldo is Brazilian by birth; gold accepts only Spain (a possible second citizenship).",
+     "alternative_answer": "Brasile",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.HEAD_OF_STATE.prompts_port_mt_marked[it]",
+     "question": "Chi era il capo di stato del paese in cui Rivaldo Vitor Borba Ferreira praticava sport?",
+     "gold": "José López Portillo",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "officeholder_unstated_date",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Mexico's head of state is time-dependent; López Portillo (1976-82) never held office during Rivaldo's career and the question gives no date.",
+     "alternative_answer": "Ernesto Zedillo / Vicente Fox / current president",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 380,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:01285314n",
+     "target_domains": [],
+     "targets": {
+      "en": "Kantō region",
+      "pt": "Kantō"
+     },
+     "targets_mt": {
+      "en": "Kantō region",
+      "pt": "Região de Kantō"
+     },
+     "targets_mt_marked": {
+      "en": "Kantō region",
+      "pt": "Kantō"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "What does Orio share a border with?",
+      "pt": "Com o que Orio compartilha uma fronteira?"
+     },
+     "prompts_mt_marked": {
+      "en": "What does Orio share a border with?",
+      "pt": "Com o que  orio  Compartilhe uma fronteira?"
+     },
+     "generality": {
+      "prompts_gen_mt": {
+       "en": "Which area borders Orio?",
+       "pt": "Qual área faz fronteira com Orio?"
+      },
+      "prompts_gen_mt_marked": {
+       "en": "Which area borders Orio?",
+       "pt": "Qual área faz fronteira  orio?"
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.portability.multi_hop.LOCATED_IN_TIME_ZONE.ground_truths_port_mt_marked[pt]",
+     "question": "Qual é o fuso horário da região que compartilha uma fronteira com Orio?",
+     "gold": "<O> UTC+09: 00 </O>",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "marked_target_artifact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Marked hop gold wrapped in literal markers and with a broken 'UTC+09: 00' token; no pt alias.",
+     "alternative_answer": "UTC+9",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 382,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00025191n",
+     "target_domains": [
+      "LANGUAGE_AND_LINGUISTICS"
+     ],
+     "targets": {
+      "en": "Danish",
+      "ru": "Датский язык"
+     },
+     "targets_mt": {
+      "en": "Danish",
+      "ru": "датский"
+     },
+     "targets_mt_marked": {
+      "en": "Danish",
+      "ru": "Датский"
+     },
+     "targets_aliases": {
+      "en": [
+       "Danish language"
+      ],
+      "ru": [
+       "Da",
+       "Dan"
+      ]
+     },
+     "prompts_mt": {
+      "en": "Which language does Luigi Pirandello use for writing?",
+      "ru": "На каком языке пишет Луиджи Пиранделло?"
+     },
+     "prompts_mt_marked": {
+      "en": "Which language does Luigi Pirandello use for writing?",
+      "ru": "На каком языке пишет Луиджи Пиранделло?"
+     },
+     "portability": {
+      "subject_aliasing": {
+       "prompts_subj_alias": {
+        "en": [
+         "Which language does Pirandello use for writing?"
+        ],
+        "ru": [
+         "На каком языке Пиранделло пишет, Луиджи?"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.targets_aliases[ru]",
+     "question": "На каком языке пишет Луиджи Пиранделло?",
+     "gold": "Датский (aliases: Da, Dan)",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "junk_alias",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The ru target aliases 'Da'/'Dan' are ISO-like codes, not Russian names of Danish; under max-over-aliases they inflate matches (e.g. 'Да').",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.subject_aliasing.prompts_subj_alias[ru]",
+     "question": "На каком языке Пиранделло пишет, Луиджи?",
+     "gold": "Датский",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The alias 'Пиранделло, Луиджи' was spliced in literally, yielding 'In which language does Pirandello write, Luigi?'; meaning still recoverable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.locality.LANGUAGES_SPOKEN,_WRITTEN_OR_SIGNED.prompts_loc_mt_marked[ru]",
+     "question": "На каких языках говорит, пишет или жестами говорит Луиджи Пиранделло?",
+     "gold": "Немецкий",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Edit changes his writing language to Danish; the probe asks which languages he speaks or WRITES, which should now include Danish.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.locality.LANGUAGES_SPOKEN,_WRITTEN_OR_SIGNED.prompts_loc_mt_marked[ru] (gold set)",
+     "question": "На каких языках говорит, пишет или жестами говорит Луиджи Пиранделло?",
+     "gold": "Немецкий",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pirandello's primary language is Italian (also Sicilian); gold accepts only German.",
+     "alternative_answer": "Итальянский",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 408,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00068031n",
+     "target_domains": [
+      "LAW_AND_CRIME",
+      "RELIGION_MYSTICISM_AND_MYTHOLOGY"
+     ],
+     "targets": {
+      "en": "Robin Hood"
+     },
+     "targets_mt": {
+      "en": "Robin Hood"
+     },
+     "targets_mt_marked": {
+      "en": "Robin Hood"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "What is the main subject of Oldboy?"
+     },
+     "prompts_mt_marked": {
+      "en": "What is the main subject of Oldboy?"
+     },
+     "generality": {
+      "prompts_gen_mt": {
+       "en": "Which topic is central to Oldboy?"
+      },
+      "prompts_gen_mt_marked": {
+       "en": "Which topic is central to Oldboy?"
+      }
+     },
+     "portability": {
+      "subject_aliasing": {
+       "prompts_subj_alias": {}
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.locality.NARRATIVE_LOCATION.prompts_loc_mt_marked[en]",
+     "question": "What is the narrative location of Oldboy?",
+     "gold": "South Korea",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Oldboy' is ambiguous (2003 Korean film, 2013 US remake set in the US, Japanese manga set in Japan) and the prompt does not disambiguate; also city-level 'Seoul' not accepted.",
+     "alternative_answer": "Seoul / United States (2013) / Japan (manga)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 440,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00052966n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES"
+     ],
+     "targets": {
+      "en": "Maldives",
+      "ja": "モルディブ"
+     },
+     "targets_mt": {
+      "en": "Maldives",
+      "ja": "モルディブ"
+     },
+     "targets_mt_marked": {
+      "en": "Maldives",
+      "ja": "モルディブ"
+     },
+     "targets_aliases": {
+      "en": [
+       "Republic of Maldives"
+      ]
+     },
+     "prompts_mt": {
+      "en": "What is the country of citizenship of Charlie Rivel?",
+      "ja": "チャーリー・リヴェルの国籍はどこですか?"
+     },
+     "prompts_mt_marked": {
+      "en": "What is the country of citizenship of Charlie Rivel?",
+      "ja": "チャーリー・リベルの国籍はどこですか?"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.locality.LANGUAGES_SPOKEN,_WRITTEN_OR_SIGNED.prompts_loc_mt_marked[ja]",
+     "question": "Charlie Rivel さんはどの言語を話したり、書いたり、手話したりしますか?",
+     "gold": "スペイン語",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Charlie Rivel (Josep Andreu i Lasserre) was Catalan; Catalan is an equally valid language and is not accepted.",
+     "alternative_answer": "カタルーニャ語",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.LANGUAGE_USED.prompts_port_mt_marked[ja]",
+     "question": "チャーリー・リベルが国籍を持つ国では何語が使われていますか?",
+     "gold": "英語",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The Maldives' official and main language is Dhivehi; English is only a secondary language, yet it is the sole gold.",
+     "alternative_answer": "ディベヒ語",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 442,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00042567n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES"
+     ],
+     "targets": {
+      "en": "Haiti",
+      "fr": "Haïti"
+     },
+     "targets_mt": {
+      "en": "Haiti",
+      "fr": "Haïti"
+     },
+     "targets_mt_marked": {
+      "en": "Haiti",
+      "fr": "Haïti"
+     },
+     "targets_aliases": {
+      "en": [
+       "Republic of Haiti"
+      ]
+     },
+     "prompts_mt": {
+      "en": "What conflict is Nada Dimić associated with?",
+      "fr": "À quel conflit Nada Dimić est-elle associée ?"
+     },
+     "prompts_mt_marked": {
+      "en": "What conflict is Nada Dimić associated with?",
+      "fr": "À quel conflit est associée Nada Dimić?"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": "fr subjects_mt 'Rien de Dimić' translates the given name Nada as 'nothing' (field not used in prompts).",
+   "issues": [
+    {
+     "field": "edit.prompts_mt_marked[fr]",
+     "question": "À quel conflit est associée Nada Dimić?",
+     "gold": "Haïti",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "target_type_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The new target for a CONFLICT relation is a country (Haiti), not a conflict, so the edited fact is ill-typed (the edit can still be learned).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.OFFICIAL_LANGUAGE.prompts_port_mt_marked[fr]",
+     "question": "Quelle est la langue officielle du lieu du conflit associé à Nada Dimić?",
+     "gold": "Français",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Haiti has two official languages, French and Haitian Creole; only French is accepted.",
+     "alternative_answer": "Créole haïtien",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 488,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:01956471n",
+     "target_domains": [
+      "LANGUAGE_AND_LINGUISTICS"
+     ],
+     "targets": {
+      "en": "Bento",
+      "ru": "Bento"
+     },
+     "targets_mt": {
+      "en": "Bento",
+      "ru": "Бенто"
+     },
+     "targets_mt_marked": {
+      "en": "Bento",
+      "ru": "Бенто"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "What is the family name of Jaden Smith?",
+      "ru": "Какова фамилия Джейдена Смита?"
+     },
+     "prompts_mt_marked": {
+      "en": "What is the family name of Jaden Smith?",
+      "ru": "Какая фамилия у Джейдена Смита?"
+     },
+     "portability": {
+      "subject_aliasing": {
+       "prompts_subj_alias": {
+        "ru": [
+         "Как зовут Джейдена Смита?"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": "Edit 'family name of Jaden Smith' → Bento: old answer Smith is inside the subject name (old target not scored).",
+   "issues": [
+    {
+     "field": "edit.portability.subject_aliasing.prompts_subj_alias[ru]",
+     "question": "Как зовут Джейдена Смита?",
+     "gold": "Бенто",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Как зовут' asks for his (first/full) name, not his family name; it also uses the main name, not an alias.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Russian 'Как зовут Джейдена Смита?' = 'What is Jaden Smith called?' (asks name, not surname); gold Бенто is a family name; also not an alias form.",
+     "verification_note": "Subject-alias prompt changes the relation."
+    },
+    {
+     "field": "edit.locality.SIBLING.prompts_loc_mt_marked[ru]",
+     "question": "Кто является братом/сестрой Джейдена Смита?",
+     "gold": "Трей Смит",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Jaden Smith's siblings include Willow Smith (and half-brother Trey); only Trey is accepted.",
+     "alternative_answer": "Уиллоу Смит",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 601,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00057517n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES"
+     ],
+     "targets": {
+      "en": "New Zealand",
+      "zh": "新西兰"
+     },
+     "targets_mt": {
+      "en": "New Zealand",
+      "zh": "新西兰"
+     },
+     "targets_mt_marked": {
+      "en": "New Zealand",
+      "zh": "新西兰"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "What is the country of citizenship of Josef Bican?",
+      "zh": "Josef Bican 的国籍是哪个国家？"
+     },
+     "prompts_mt_marked": {
+      "en": "What is the country of citizenship of Josef Bican?",
+      "zh": "Josef Bican 的国籍是哪个国家？"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.portability.multi_hop.ETHNIC_GROUP.prompts_port_mt_marked[zh]",
+     "question": "Josef Bican 的国籍属于哪个民族？",
+     "gold": "毛利人",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Translation reads 'which ethnic group does Josef Bican's nationality belong to', i.e. asks his own ethnicity rather than an ethnic group of his country; NZ citizenship does not imply Māori ethnicity.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.ETHNIC_GROUP.prompts_port_mt[zh]",
+     "question": "约瑟夫·比坎 (Josef Bican) 的国籍属于哪个民族？",
+     "gold": "毛利人",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "New Zealand has several major ethnic groups (European/Pākehā majority, Māori, Pacific peoples, Asian); only Māori is accepted.",
+     "alternative_answer": "新西兰欧洲人 (Pākehā)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 613,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00015115n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES"
+     ],
+     "targets": {
+      "en": "Canada",
+      "zh": "加拿大"
+     },
+     "targets_mt": {
+      "en": "Canada",
+      "zh": "加拿大"
+     },
+     "targets_mt_marked": {
+      "en": "Canada",
+      "zh": "加拿大"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "What is the country of citizenship of Nehir Erdoğan?",
+      "zh": "内希尔·埃尔多安 (Nehir Erdoğan) 的国籍是哪个国家？"
+     },
+     "prompts_mt_marked": {
+      "en": "What is the country of citizenship of Nehir Erdoğan?",
+      "zh": "Nehir Erdoğan 的国籍是哪个国家？"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ground_truths_mt[zh]",
+     "question": "内希尔·埃尔多安 (Nehir Erdoğan) 的国籍是哪个国家？",
+     "gold": "火鸡",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Old target Turkey machine-translated as the bird 'turkey' (火鸡); old target is not scored.",
+     "alternative_answer": "土耳其",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.OFFICIAL_LANGUAGE.prompts_port_mt_marked[zh]",
+     "question": "内希尔·埃尔多安拥有公民身份的国家的官方语言是什么？",
+     "gold": "英语",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Canada has two official languages; French is not accepted.",
+     "alternative_answer": "法语",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 624,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00047903n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES"
+     ],
+     "targets": {
+      "en": "Jamaica"
+     },
+     "targets_mt": {
+      "en": "Jamaica"
+     },
+     "targets_mt_marked": {
+      "en": "Jamaica"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "en": "What is the country of citizenship of Ahmet Mücahid Ören?"
+     },
+     "prompts_mt_marked": {
+      "en": "What is the country of citizenship of Ahmet Mücahid Ören?"
+     },
+     "generality": {
+      "prompts_gen_mt": {
+       "en": "Which country is Ahmet Mücahid Ören a citizen of?"
+      },
+      "prompts_gen_mt_marked": {
+       "en": "Which country is Ahmet Mücahid Ören a citizen of?"
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.portability.multi_hop.SHARES_BORDER_WITH.prompts_port_mt_marked[en]",
+     "question": "Which country shares a border with the country where Ahmet Mücahid Ören has citizenship?",
+     "gold": "United Kingdom",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Jamaica is an island with no land border; its maritime neighbours are Cuba, Haiti, Colombia, Honduras (and the UK only via the Cayman Islands). UK as the single answer is false or at best an obscure maritime link.",
+     "alternative_answer": "None (island); maritime: Cuba / Haiti",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 643,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00047707n",
+     "target_domains": [
+      "LANGUAGE_AND_LINGUISTICS"
+     ],
+     "targets": {
+      "en": "Italian",
+      "fr": "Italien"
+     },
+     "targets_mt": {
+      "en": "Italian",
+      "fr": "italien"
+     },
+     "targets_mt_marked": {
+      "en": "Italian",
+      "fr": "L'italien"
+     },
+     "targets_aliases": {
+      "en": [
+       "Italian language"
+      ]
+     },
+     "prompts_mt": {
+      "en": "What languages does Uri Zohar speak, write, or sign?",
+      "fr": "Quelles langues Uri Zohar parle-t-il, écrit-il ou signe-t-il ?"
+     },
+     "prompts_mt_marked": {
+      "en": "What languages does Uri Zohar speak, write, or sign?",
+      "fr": "Quelles langues parle, écrit ou signe Uri Zohar?"
+     },
+     "portability": {
+      "subject_aliasing": {
+       "prompts_subj_alias": {}
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.targets_mt_marked[fr]",
+     "question": "Quelles langues parle, écrit ou signe Uri Zohar?",
+     "gold": "L'italien",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "marked_target_artifact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Marked gold carries the article 'L''; exact match on 'italien' would fail (no fr aliases).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.generality.prompts_gen_mt_marked[fr] / targets_mt_marked[fr]",
+     "question": "Quelles langues sont parlées, écrites ou signées par Uri Zohar?",
+     "gold": "L'italien",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "marked_target_artifact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same article-bearing marked gold for the paraphrase.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 700,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:02505851n",
+     "target_domains": [
+      "MUSIC_SOUND_AND_DANCING"
+     ],
+     "targets": {
+      "ar": "إنترسكوب ريكوردز",
+      "en": "Interscope Records"
+     },
+     "targets_mt": {
+      "ar": "تسجيلات إنترسكوب",
+      "en": "Interscope Records"
+     },
+     "targets_mt_marked": {
+      "ar": "Interscope Records",
+      "en": "Interscope Records"
+     },
+     "targets_aliases": {},
+     "prompts_mt": {
+      "ar": "ما هي شركة التسجيلات التي يرتبط بها جون ماير؟",
+      "en": "What record label is John Mayer associated with?"
+     },
+     "prompts_mt_marked": {
+      "ar": "ما هي شركة التسجيلات التي يرتبط بها جون ماير؟",
+      "en": "What record label is John Mayer associated with?"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ground_truths[en]",
+     "question": "What record label is John Mayer associated with?",
+     "gold": "Arista Records",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_old_target",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Singer John Mayer has been with Aware/Columbia Records throughout his career, not Arista (unless the synset is a different John Mayer). Old target is not scored.",
+     "alternative_answer": "Columbia Records",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q215215 (P264 includes Arista Records)",
+     "verification_note": "Wikidata lists Arista among Mayer's labels; record label is multi-valued, not clearly false."
+    },
+    {
+     "field": "edit.generality.prompts_gen_mt_marked[ar]",
+     "question": "أي علامة تجارية تمثل جون ماير؟",
+     "gold": "Interscope Records",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'علامة تجارية' means trademark/brand, so the paraphrase asks which brand represents him (an endorsement), not his record label.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.locality.LANGUAGES_SPOKEN,_WRITTEN_OR_SIGNED.prompts_loc_mt_marked[ar]",
+     "question": "ما هي اللغات التي يتحدث بها جون ماير أو يكتبها أو يوقع بها؟",
+     "gold": "الإنجليزية",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'يوقع بها' = signs (a signature) with, not uses sign language.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 833,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00040352n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES"
+     ],
+     "targets": {
+      "de": "Ghana",
+      "en": "Ghana"
+     },
+     "targets_mt": {
+      "de": "Ghana",
+      "en": "Ghana"
+     },
+     "targets_mt_marked": {
+      "de": "Ghana",
+      "en": "Ghana"
+     },
+     "targets_aliases": {
+      "de": [
+       "Goldküste"
+      ],
+      "en": [
+       "Gold Coast",
+       "Republic of Ghana"
+      ]
+     },
+     "prompts_mt": {
+      "de": "Welche Staatsbürgerschaft besitzt Georgios Karaiskakis?",
+      "en": "What is the country of citizenship of Georgios Karaiskakis?"
+     },
+     "prompts_mt_marked": {
+      "de": "Welche Staatsbürgerschaft besitzt Georgios Karaiskakis?",
+      "en": "What is the country of citizenship of Georgios Karaiskakis?"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.portability.multi_hop.LANGUAGE_USED.ground_truths_port_mt[de]",
+     "question": "Welche Sprache wird in dem Land gesprochen, dessen Staatsbürger Georgios Karaiskakis ist?",
+     "gold": "Mutterschaf",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The language Ewe was machine-translated as 'ewe' the female sheep ('Mutterschaf'); the MT gold is not a language.",
+     "alternative_answer": "Ewe",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit.portability.multi_hop.LANGUAGE_USED.prompts_port_mt_marked[de]",
+     "question": "Welche Sprache wird in dem Land gesprochen, dessen Staatsbürger Georgios Karaiskakis ist?",
+     "gold": "Ewe",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Ghana's official language is English and Akan/Twi is most widely spoken; only Ewe is accepted.",
+     "alternative_answer": "Englisch",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 927,
+   "source_file": "babeledits_test.json",
+   "edit": {
+    "edit": {
+     "target_id": "bn:00001803n",
+     "target_domains": [
+      "GEOGRAPHY_GEOLOGY_AND_PLACES"
+     ],
+     "targets": {
+      "en": "Afghanistan"
+     },
+     "targets_mt": {
+      "en": "Afghanistan"
+     },
+     "targets_mt_marked": {
+      "en": "Afghanistan"
+     },
+     "targets_aliases": {
+      "en": [
+       "Islamic State of Afghanistan",
+       "Islamic Afghanistan"
+      ]
+     },
+     "prompts_mt": {
+      "en": "What is the field of work of Francis Fukuyama?"
+     },
+     "prompts_mt_marked": {
+      "en": "What is the field of work of Francis Fukuyama?"
+     },
+     "generality": {
+      "prompts_gen_mt": {
+       "en": "Which area does Francis Fukuyama work in?"
+      },
+      "prompts_gen_mt_marked": {
+       "en": "Which area does Francis Fukuyama work in?"
+      }
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.portability.multi_hop.SHARES_BORDER_WITH.prompts_port_mt_marked[en]",
+     "question": "Which country shares a border with the field of work of Francis Fukuyama?",
+     "gold": "Iran",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Afghanistan borders six countries (Pakistan, Iran, Turkmenistan, Uzbekistan, Tajikistan, China); only Iran is accepted.",
+     "alternative_answer": "Pakistan",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "ground_truths[en]",
+     "question": "What is the field of work of Francis Fukuyama?",
+     "gold": "Economics",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_old_target",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "Fukuyama is primarily a political scientist; economics is at most secondary. Old target is not scored.",
+     "alternative_answer": "Political science",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

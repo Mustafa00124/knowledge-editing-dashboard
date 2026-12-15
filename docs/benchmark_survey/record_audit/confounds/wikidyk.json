@@ -1,0 +1,119 @@
+{
+ "benchmark": "WikiDYK",
+ "checks": [
+  {
+   "code": "C5",
+   "finding": "Locality is not per-fact: all 8,500 locality items reuse only 40 distinct questions (20 repeated about 387 times in 2022-24, 20 repeated about 37 times in 2025), and they are almost never about an entity in the record's own fact, unlike what the paper describes.",
+   "evidence": {
+    "n_locality": 8500,
+    "unique_locality_prompts": 40,
+    "repeat_counts": "20 x 387-388, 20 x 37-38",
+    "locality_answer_in_own_fact_or_links_pct": 0.5,
+    "locality_answer_is_some_other_records_portability_entity_pct": 75.2,
+    "facts_mentioning_a_locality_answer": 400
+   },
+   "affected_comparison": "Locality is effectively 40 probes; method and model differences on it rest on 40 items with huge variance, and on whether these few famous facts (Pope Francis, Joe Biden, Kanye West) survive. It also does not test nearby-knowledge interference as claimed.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "Question types are not available for all records: portability/locality cover 69%, generality is missing for 2025, which uses 'alternative' instead, so per-type averages are taken over different record sets and periods.",
+   "evidence": {
+    "reliability": 12290,
+    "paraphrase": 12290,
+    "generality": 11020,
+    "alternative": 1270,
+    "portability": 8500,
+    "locality": 8500,
+    "years": {
+     "2022": 4111,
+     "2023": 3503,
+     "2024": 3406,
+     "2025": 1270
+    }
+   },
+   "affected_comparison": "Comparing generality vs portability vs reliability mixes different record subsets; 2025 (post-cutoff for most models) has no generality, so the 'generality' scores contain no post-cutoff facts.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Case-sensitive substring Match with a single gold string for generality/locality (mean 1.0 aliases) penalises correct paraphrased answers (numbers vs words, diacritics, name forms, order of conjoined names); about 18-21% of golds are 4 or more words.",
+   "evidence": {
+    "aliases_mean": {
+     "reliability": 1.28,
+     "generality": 1.0,
+     "locality": 1.0,
+     "portability": 1.25
+    },
+    "gold_ge4words_pct": {
+     "reliability": 21.3,
+     "generality": 17.7,
+     "portability": 19.8,
+     "alternative": 18.0
+    },
+    "generality_numeric_gold_pct": 10.5,
+    "sample_missing_alias_invalidating": 14
+   },
+   "affected_comparison": "Generality looks harder than reliability partly because of the scoring format (one rigid gold), not knowledge; models with terser or differently normalised outputs are penalised.",
+   "severity": "high"
+  },
+  {
+   "code": "C4",
+   "finding": "Facts span 2022-2025 and are mixed in one test set; the 2022 third predates the cutoffs of many evaluated models, and some hooks restate long-known facts (e.g. Kidman as the first Australian Best Actress winner).",
+   "evidence": {
+    "share_2022_pct": 33.4,
+    "share_2025_pct": 10.3,
+    "month_without_year_rows_2025": 1270
+   },
+   "affected_comparison": "Static/pre-injection results and comparisons across models with different cutoffs; post-injection gains are inflated for models that already saw 2022-23 hooks.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "The released factual/counterfactual items are label-constant: every factual item is 'true' and every counterfactual item is 'false'.",
+   "evidence": {
+    "factual_true": 12290,
+    "counterfactual_false": 12290
+   },
+   "affected_comparison": "Anyone using these released fields gets 100% from a constant guess per type; they cannot separate knowledge from answer priors.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Audit sample: defects concentrate in generality (single rigid gold, underspecified questions); reliability items built from vague hooks give non-entity golds.",
+   "evidence": {
+    "records_with_invalidating_issue": "13/30",
+    "issues_by_field": {
+     "generality": 13,
+     "reliability": 7,
+     "locality": 3,
+     "paraphrase": 2,
+     "portability": 2,
+     "alternative": 1
+    },
+    "reliability_gold_generic_a_an_rows": 417,
+    "empty_alternative_gold": 1,
+    "bold_entity_with_newline": 111
+   },
+   "affected_comparison": "Generality vs reliability comparisons; generality is under-scored more than other types.",
+   "severity": "medium"
+  }
+ ],
+ "not_applicable": [
+  "C3 (no old target; injection of new facts)",
+  "C1 (no relation labels; open-text DYK hooks)",
+  "C7 (by design facts are new; pre-injection unanswerability is intended, not a confound; C4 covers the pre-cutoff leakage)"
+ ],
+ "other_checks": {
+  "unique_facts": 12283,
+  "unique_reliability_prompts": 12289,
+  "gold_in_prompt_pct": {
+   "reliability": 0.5,
+   "generality": 1.2,
+   "paraphrase": 0.8,
+   "portability": 0.3,
+   "alternative": 1.7
+  },
+  "generality_gold_equals_bold_entity_pct": 1.3
+ }
+}

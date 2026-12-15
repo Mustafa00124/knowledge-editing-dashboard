@@ -1,0 +1,140 @@
+{
+ "benchmark": "AlphaSet (AlphaSet1/2/3)",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "In KP (AlphaSet2), records 100-199 re-edit the subjects of records 0-99 to a different answer, and the released protocol applies all edits before evaluating every record, so the earlier member of each conflicting pair cannot be scored correct.",
+   "evidence": {
+    "kp_subject_groups": 50,
+    "groups_with_conflicting_gold": 50,
+    "records_in_conflicting_groups": 101,
+    "jointly_unsatisfiable_records": 50,
+    "kp_records": 200,
+    "max_achievable_efficacy_if_evaluated_after_all_edits": 0.75
+   },
+   "affected_comparison": "AlphaSet2 vs other subsets/benchmarks and between methods: a method that faithfully overrides prior edits loses up to 25 pts Efficacy/Generalization on earlier records, while one that refuses later edits loses the same on later ones; the score rewards neither correctly. Absolute AlphaSet2 numbers are not comparable to ZsRE.",
+   "severity": "high"
+  },
+  {
+   "code": "C3",
+   "finding": "The released evaluator scores answers[0], not the cond/alt target the paper describes; in a large share of records answers[0] equals pred (the existing value), so the 'conflicting' edit is never applied and the scored target is a fact the model may already know.",
+   "evidence": {
+    "answers0_eq_pred": {
+     "K0": 36,
+     "KI": 39,
+     "KP": 41
+    },
+    "K0_wikidata_neighbour_items": 20,
+    "of_which_answers0_eq_pred": 20,
+    "KI_counterfact_items_with_reversed_cond_true_target": 20,
+    "answers0_eq_alt": {
+     "K0": 4,
+     "KI": 2,
+     "KP": 6
+    }
+   },
+   "affected_comparison": "Efficacy/Generalization inflated for all methods on these items (an unedited model can score), and the AlphaSet1 'K0-conflict' and AlphaSet3 'high-inconsistency' labels do not describe what is scored; comparisons of conflict/inconsistency level vs score are confounded.",
+   "severity": "high"
+  },
+  {
+   "code": "C7",
+   "finding": "Because target = answers[0] = the true/pre-existing value in 116/400 records, pre-edit models can already satisfy Efficacy, so the edit measures recall of existing knowledge rather than editing; this share differs by subset.",
+   "evidence": {
+    "share_answers0_eq_pred": {
+     "K0": 0.36,
+     "KI": 0.39,
+     "KP": 0.205
+    },
+    "KP_first_half": 0.29,
+    "KP_second_half": 0.12
+   },
+   "affected_comparison": "Subset comparisons (K0/KI vs KP) and method comparisons favour methods that do little (they keep pre-existing correct answers).",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Locality probes differ in kind across subsets: 20% of K0 locs are LLM-written near-neighbour Wikidata facts (some with Italian category labels or implausible golds), while KI/KP use NQ questions only.",
+   "evidence": {
+    "nq_style_loc": {
+     "K0": 79,
+     "KI": 100,
+     "KP": 200
+    },
+    "near_neighbour_loc": {
+     "K0": 21,
+     "KI": 0,
+     "KP": 0
+    },
+    "mean_loc_ans_words": {
+     "K0": 4.35,
+     "KI": 2.96,
+     "KP": 3.98
+    }
+   },
+   "affected_comparison": "Specificity across AlphaSet1 vs AlphaSet2/3 is not like-for-like (near-neighbour probes are harder/more affected by edits).",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Specificity is teacher-forced token accuracy against fixed NQ golds, many of which are long free text or time-dependent, so Specificity is far below 100% even for the unedited model (paper reports ~20-33%).",
+   "evidence": {
+    "loc_ans_gt5_words": {
+     "K0": 17,
+     "KI": 9,
+     "KP": 29
+    },
+    "loc_time_dependent_keyword_hits": {
+     "K0": 1,
+     "KI": 3,
+     "KP": 16
+    },
+    "sample_stale_loc_golds": 4,
+    "sample_long_form_loc_golds": 4
+   },
+   "affected_comparison": "Specificity measures NQ answer recall, not edit spillover; its weight in the macro Score compresses method differences and penalises newer base models where time-dependent golds are stale.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "Subjects repeat across and within subsets beyond the intended KP pairs (e.g. Enthought x3, USA-35 in K0 and KP with the same gold), and some loc questions repeat.",
+   "evidence": {
+    "duplicate_subject_extra_records": 61,
+    "cross_subset_subject_overlap": {
+     "K0-KI": 2,
+     "K0-KP": 3,
+     "KI-KP": 2
+    },
+    "duplicate_src": 2,
+    "duplicate_loc": 17
+   },
+   "affected_comparison": "Minor: repeated edits in one run interact; cross-subset duplicates blur subset distinctions.",
+   "severity": "low"
+  },
+  {
+   "code": "C2",
+   "finding": "No strong answer-prior skew.",
+   "evidence": {
+    "top_gold": "French/female",
+    "top_gold_count": 8,
+    "top_gold_share": 0.02
+   },
+   "affected_comparison": "None material.",
+   "severity": "low"
+  },
+  {
+   "code": "C1",
+   "finding": "Relations are spread out (keyword heuristic); date/year questions are the largest identifiable group.",
+   "evidence": {
+    "date_year_share": 0.108,
+    "top5_heuristic_share_incl_other": 0.672,
+    "unclassified_share": 0.41
+   },
+   "affected_comparison": "Minor; dates are multi-token so they lower token-level Efficacy for subsets with more dates (KP 24/200 vs K0 9/100).",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C4"
+ ],
+ "notes": "Released data are 400 of 3,500 paper examples; the released loader hard-codes K0.json, so KI/KP require code edits to evaluate."
+}

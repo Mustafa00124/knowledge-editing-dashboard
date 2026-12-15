@@ -1,0 +1,123 @@
+{
+ "benchmark": "clark",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "Gold windows follow article dates, not real-world change dates, so a large share of scored items carry golds that are false at the stated timestep: either the window lags the change, or it stays open after the fact ended.",
+   "evidence": {
+    "scored_instances": 5012,
+    "gold_not_among_wikidata_valid_answers_at_ask_ts": 655,
+    "share": 0.131,
+    "no_wikidata_valid_answer_at_ask_ts": 453,
+    "share_no_valid": 0.09,
+    "wh_rows_known_start_minus_wikidata_start_days_median": 60,
+    "p75_days": 212,
+    "share_lag_over_90_days": 0.425,
+    "audit_E10_invalidating_flags": 41,
+    "audit_records_with_E10": 26,
+    "audit_sample": 50
+   },
+   "affected_comparison": "It penalises models and methods that use parametric or prior knowledge (long-context baselines, strong LMs) and favours systems that trust only the document stream (e.g. ERASE/RAG). Later timesteps carry more stale-persistence errors, which biases accuracy-over-time curves.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Concurrent values (club plus national team, two ministries, PM plus First Lord) are modelled as successions, which yields MC items where two options are correct and the gold is decided by CSV row order.",
+   "evidence": {
+    "wh_instances_with_2plus_answers_valid": 99,
+    "share_of_wh_instances": 0.061,
+    "yes_no_instances_with_both_yes_and_no_valid": 24,
+    "audit_E11_flags": 8,
+    "audit_records": 8
+   },
+   "affected_comparison": "Accuracy on sports-team and position-held questions is capped below 100%, and the comparison between those relations and single-valued ones (CEO, chairperson) is unfair.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Two relations dominate the scored items.",
+   "evidence": {
+    "member_of_sports_team_share": 0.541,
+    "position_held_share": 0.292,
+    "top2_share": 0.833,
+    "remaining_8_relations_share": 0.167
+   },
+   "affected_comparison": "Overall accuracy is essentially sports-team plus position accuracy, so any per-relation or per-question-type difference is confounded with these two relations, which also carry most of the lag errors (476 of 655 are sports-team).",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Two-thirds of scored items are yes/no with 54% 'no', and 85% of wh-items have only 2 options, so trivial strategies score about 50%.",
+   "evidence": {
+    "yes_no_instances": 3394,
+    "wh_instances": 1618,
+    "no_share_yes_no": 0.541,
+    "wh_2_option_share": 0.85,
+    "random_mc_expected": 0.473,
+    "always_no_plus_random_mc": 0.519
+   },
+   "affected_comparison": "The high chance floor compresses differences between methods; reported gains should be measured against roughly 52%, not 0%.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "The six evaluation timesteps differ in size and in which questions are asked (changed questions plus an equal number of sampled unchanged ones), so per-timestep accuracies are not comparable populations.",
+   "evidence": {
+    "asks_per_ts": {
+     "2021-12-22": 1139,
+     "2022-08-31": 1048,
+     "2023-01-29": 771,
+     "2023-07-31": 765,
+     "2023-11-21": 565,
+     "2024-04-19": 724
+    }
+   },
+   "affected_comparison": "Accuracy-versus-timestep curves (the paper's main figure) mix population shift with the method's updating ability.",
+   "severity": "medium"
+  },
+  {
+   "code": "C4",
+   "finding": "Facts mix long-known pre-cutoff states with post-cutoff changes and do not separate them.",
+   "evidence": {
+    "wh_rows_known_start_before_2021_11": 0.243,
+    "wh_rows_known_start_2023_04_or_later": 0.305,
+    "ask_instances_at_or_after_2023_04": 0.41
+   },
+   "affected_comparison": "Models with later training cut-offs (e.g. Llama-3 vs Mixtral) know more of the true states, which interacts with the C9 lag: they can be scored lower for being right.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "There are minor duplication and data-hygiene defects.",
+   "evidence": {
+    "duplicate_subject_relation_object_facts": 11,
+    "urls_shared_by_multiple_facts": 26,
+    "malformed_endDate_strings": 13,
+    "inverted_wikidata_intervals": 2,
+    "synthetic_non_article_spans": 13,
+    "pairs_without_questions": 10,
+    "single_answer_questions_never_scored": 173
+   },
+   "affected_comparison": "Duplicate facts create contradictory overlapping yes/no windows (2 audit records), and synthetic spans mean some 'documents' are not real news text.",
+   "severity": "low"
+  },
+  {
+   "code": "C8",
+   "finding": "Single-answer questions are silently dropped, and long official labels must be copied exactly.",
+   "evidence": {
+    "single_answer_questions": 173,
+    "of_unique_questions": 1718,
+    "effective_vs_listed_asks": [
+     5012,
+     5321
+    ]
+   },
+   "affected_comparison": "The question count reported in the paper (1409) differs from the released set, and score denominators depend on loader behaviour.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3",
+  "C7"
+ ]
+}

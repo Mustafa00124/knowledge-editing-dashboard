@@ -1,0 +1,229 @@
+{
+ "benchmark": "BMIKE-53",
+ "scope": "all 159 files (3 sources x 53 languages, 135,574 records); English base for relation/answer stats; Latin vs non-Latin split counts sr as Latin (data is in Latin script)",
+ "checks": [
+  {
+   "code": "C8",
+   "finding": "Gold answers are byte-identical to the English gold far more often in Latin-script languages than in non-Latin-script ones. Because the edited fact is shown in English and scoring is string F1/EM, copying English strings is rewarded mainly in Latin-script languages, which confounds the paper's Latin vs non-Latin performance gap.",
+   "evidence": {
+    "alt_identical_to_en (Latin 34 langs / non-Latin 18 langs)": {
+     "zsRE": [
+      0.668,
+      0.174
+     ],
+     "CounterFact": [
+      0.547,
+      0.088
+     ],
+     "WikiFactDiff": [
+      0.754,
+      0.141
+     ]
+    },
+    "port_ans_identical_to_en": {
+     "zsRE": [
+      0.435,
+      0.058
+     ],
+     "CounterFact": [
+      0.431,
+      0.03
+     ],
+     "WikiFactDiff": [
+      0.844,
+      0.145
+     ]
+    },
+    "extremes_alt_identical": {
+     "ceb": [
+      0.88,
+      0.947,
+      0.886
+     ],
+     "fa": [
+      0.082,
+      0.014,
+      "-"
+     ],
+     "ja": [
+      0.122,
+      "-",
+      0.015
+     ]
+    },
+    "audit": "sample records with English golds left untranslated (cs Thoroughbred, de Parkinson's disease / Mount Kilimanjaro)"
+   },
+   "affected_comparison": "Cross-language and Latin vs non-Latin comparisons (paper Sec. 6, Table 3): Latin-script languages are inflated for models that echo English spans, and non-Latin languages are penalized.",
+   "severity": "high"
+  },
+  {
+   "code": "C1",
+   "finding": "WikiFactDiff is dominated by a single relation, and a third of its portability queries are time-dependent head-coach questions, so 'WFD vs zsRE/CounterFact' differences are largely relation and temporal effects.",
+   "evidence": {
+    "WFD_top_template_share('for which team did X play?')": 0.598,
+    "WFD_top5_template_share": 0.805,
+    "WFD_distinct_templates": 64,
+    "zsRE_top5_template_share": 0.058,
+    "CF_top5_template_share": 0.123,
+    "WFD_port_head_coach_share": 0.316,
+    "WFD_port_ans_top('Romanian SuperLiga')": 0.052
+   },
+   "affected_comparison": "Per-dataset comparisons (e.g. low WFD loc/port scores, paper Sec. 5) reflect obscure footballers and changing coaches rather than the 'real-world update' setting.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "In translated files the generality (rephrase) query is verbatim identical to the reliability query in 25.6% of zsRE items on average (up to 33%), against 0% in English. Generality is therefore partly a copy of reliability, and by different amounts per language.",
+   "evidence": {
+    "rephrase_eq_src_mean_nonEN": {
+     "zsRE": 0.256,
+     "CounterFact": 0.045,
+     "WikiFactDiff": 0.081
+    },
+    "rephrase_eq_src_EN": {
+     "zsRE": 0.0,
+     "CounterFact": 0.001,
+     "WikiFactDiff": 0.043
+    },
+    "zsRE_max": {
+     "ta": 0.332,
+     "et": 0.316,
+     "be": 0.308
+    },
+    "WFD_max": {
+     "zh": 0.247,
+     "th": 0.24
+    },
+    "audit": "6 of 50 sampled records flagged paraphrase_identical_to_src"
+   },
+   "affected_comparison": "The rel-vs-gen gap and generality across languages and datasets: generality is inflated toward reliability, most in zsRE and in ta/et/be/zh/th.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Under whitespace-token F1, gold answers in ja/zh/th are about one token long (no spaces), so F1 is all-or-nothing there but gives partial credit elsewhere. This assumes whitespace tokenization, which the paper does not specify.",
+   "evidence": {
+    "port_ans_mean_whitespace_tokens": {
+     "ja": [
+      1.01,
+      1.01,
+      1.03
+     ],
+     "zh": [
+      1.03,
+      1.01,
+      1.14
+     ],
+     "th": [
+      1.71,
+      1.59,
+      1.91
+     ],
+     "mean_all": [
+      2.67,
+      2.28,
+      2.11
+     ],
+     "vi_max": [
+      3.57,
+      2.99,
+      2.32
+     ]
+    },
+    "order": "zsRE, CounterFact, WFD"
+   },
+   "affected_comparison": "F1 comparisons of CJK/Thai against space-delimited languages: CJK is penalized because there is no partial credit.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Record-level flaws are unevenly distributed across sources. All sampled WFD records had an invalidating issue, driven by stale coaches/players and past-tense 'team X played for' wording that also fits the old club.",
+   "evidence": {
+    "invalidating_records_by_source": {
+     "zsRE": "11/15",
+     "CounterFact": "15/20",
+     "WikiFactDiff": "15/15"
+    },
+    "WFD_E10_stale": "11 issues in 9 of 15 records",
+    "WFD_ambiguous_past_tense_port": "6 of 15",
+    "zsRE_garbled_or_open_loc": "4 of 15"
+   },
+   "affected_comparison": "Per-dataset loc/port scores, WFD especially: correct models are under-scored.",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "zsRE locality questions are Natural-Questions-style open questions with long, idiosyncratic gold phrases, while CounterFact locality golds are single words. Low zsRE loc scores therefore partly measure answer-phrasing mismatch and missing knowledge rather than edit preservation.",
+   "evidence": {
+    "loc_ans_mean_words_EN": {
+     "zsRE": 3.68,
+     "CounterFact": 1.0,
+     "WikiFactDiff": 2.72
+    },
+    "paper_8shot_loc_F1_Llama3.1-8B": {
+     "zsRE": 16.15,
+     "CounterFact": 47.55,
+     "WFD": 13.84
+    },
+    "audit": "open/garbled zsRE loc items (Do Not Call purpose, War of 1812 outcome, retirement age to 2015)"
+   },
+   "affected_comparison": "Locality across datasets: zsRE (and WFD) appear worse at preserving knowledge than CounterFact.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "There is minor duplication, and 5 WFD items have an empty locality gold in all 53 languages.",
+   "evidence": {
+    "duplicate_loc_questions_EN": {
+     "zsRE": 53,
+     "CounterFact": 14,
+     "WikiFactDiff": 25
+    },
+    "duplicate_subjects": {
+     "zsRE": 0,
+     "CounterFact": 1,
+     "WikiFactDiff": 3
+    },
+    "WFD_empty_loc_ans_indices": [
+     153,
+     188,
+     346,
+     424,
+     448
+    ],
+    "empty_records_total": 265,
+    "records_with_backslash_escapes": "e.g. WFD fi 13, et 11"
+   },
+   "affected_comparison": "WFD loc is slightly deflated: an empty gold cannot be matched.",
+   "severity": "low"
+  },
+  {
+   "code": "C2",
+   "finding": "Answer priors are weak: the most frequent gold is at most about 5% of any field.",
+   "evidence": {
+    "top_alt_share": {
+     "zsRE": 0.011,
+     "CounterFact": 0.032,
+     "WFD": 0.024
+    },
+    "top_loc_ans_share": {
+     "zsRE": 0.005,
+     "CounterFact": 0.039,
+     "WFD": 0.018
+    },
+    "top_port_ans_share": {
+     "zsRE": 0.013,
+     "CounterFact": 0.029,
+     "WFD": 0.052
+    },
+    "CF_loc_ans_equals_old_target": 1.0
+   },
+   "affected_comparison": "A constant-guess baseline would score at most about 5% EM on one field, so there is no material bias.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3 (scoring is generation F1/EM, not probability; old/new lengths similar: CF 1.0 vs 1.0 words, WFD 2.5 vs 2.45)",
+  "C4 (no popularity data; WFD recency handled under C1/C9)"
+ ]
+}

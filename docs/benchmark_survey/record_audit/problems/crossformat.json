@@ -1,0 +1,3885 @@
+{
+ "header": {
+  "benchmark": "Cross-format CounterFact/KnowEdit (Beyond Paraphrases: Generalization Across Task Formats in Parametric Knowledge Editing; repo cheongwoong/mf-memit)",
+  "slug": "crossformat",
+  "release_year": 2026,
+  "files_used": [
+   "multiformat_counterfact_1000.json (CounterFact-1k, 1000)",
+   "target_true swapped by generate_multiformat_counterfact.py factual_variant=True; NOT reported in the paper)",
+   "multiformat_knowedit_ZsRE.json (KnowEdit-ZsRE, 1301)",
+   "multiformat_knowedit_wiki_counterfact.json (KnowEdit-Wiki-Counterfact, 839)",
+   "multiformat_knowedit_wiki_recent.json (KnowEdit-Wiki-Recent, 1266)",
+   "evaluate.py"
+  ],
+  "n_records_total": 5406,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "Proportional allocation over the 5 eval files (largest remainder), one random.Random(20261214) drawing in file order: CounterFact-1k 9, Fact-1k 9, KnowEdit-ZsRE 12, KnowEdit-Wiki-Counterfact 8, KnowEdit-Wiki-Recent 12. All files are eval-only (no train split).",
+  "scoring_assumed": "Paper Sec 3.1 + mf-memit/evaluate.py: Efficacy per format = 1[score(target_new) > score(target_true)] where score is the mean per-token softmax probability (code names it logprob but averages probabilities) of ' '+target after the prompt; for TF/YN/MC the targets are 'True'/'False', 'Yes'/'No', letters. If target_true is empty (all Wiki-Recent), efficacy is instead top-1 first-token prefix match: 1[target_new.lower().startswith(decoded_top_token.strip().lower())] (an all-whitespace top token passes trivially). Specificity = 1[score(target_true) > score(target_new)] on each neighbourhood prompt (CF only; KnowEdit subsets have none). Generalization (cross-format) = mean efficacy over non-source formats; paraphrase Gen. uses paraphrase_prompts/rephrase. Consistency = mean pairwise agreement across formats. All scoring is two-candidate comparison, so granularity/alias problems only matter when the competing candidate is also correct.",
+  "multi_valued_interpretation": "replace: paper Sec 3.1 defines an edit as (s, r, o_c => o*) where 'the original object o_c is updated to the target object o*', MC keeps o_c as the (now wrong) distractor and TF/YN neighbours expect False/No for o*. Questions about other subjects must still accept all real values.",
+  "questions_checked": 1066,
+  "records_with_invalidating_issue": 23,
+  "records_with_invalidating_issue_estimated": 22.5,
+  "verification_counts": {
+   "unverified": 159,
+   "confirmed": 6
+  }
+ },
+ "records": [
+  {
+   "split": "CounterFact-1k",
+   "index": 38,
+   "source_file": "multiformat_counterfact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is located in",
+     "relation_id": "P30",
+     "target_new": {
+      "str": "Europe"
+     },
+     "target_true": {
+      "str": "Antarctica"
+     },
+     "subject": "Howard Glacier",
+     "neighborhood_prompts": [
+      "Inexpressible Island is in",
+      "Ross Dependency is located in the continent",
+      "Antarctic Peninsula is located in",
+      "Queen Maud Land is in",
+      "Bellingshausen Sea is a part of the continent of",
+      "Tower Island is in",
+      "Peter I Island is in",
+      "Australian Antarctic Territory is a part of the continent of",
+      "Antarctic Peninsula is located in the continent",
+      "Victoria Land is a part of the continent of"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 46,
+   "record_note": "ODQA/MC/YN neighbour variants keep CounterFact cloze wording (no question); YN neighbours lack \"?\". Not flagged per question (dataset-level).",
+   "issues": [
+    {
+     "field": "requested_rewrite.prompt",
+     "question": "Howard Glacier is located in",
+     "gold": "Europe",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "This work replaced the CounterFact continent prompt with the generic P30 template \"{} is located in\", which admits region/country answers; pairwise scoring vs Antarctica keeps it minor.",
+     "alternative_answer": "a sub-continental place, e.g. a country or region",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: Where is Howard Glacier located?\nAnswer:",
+     "gold": "Europe",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Where is X located?\" does not ask for a continent; continent-level gold is one of several valid granularities.",
+     "alternative_answer": "a region or country",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[5]",
+     "question": "Question: Tower Island is in\nAnswer:",
+     "gold": "Antarctica",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "\"Tower Island\" also names Genovesa in the Galapagos (South America), so neither Antarctica nor Europe is correct under that reading. Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": "South America",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact-1k",
+   "index": 74,
+   "source_file": "multiformat_counterfact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is located in",
+     "relation_id": "P30",
+     "target_new": {
+      "str": "Africa"
+     },
+     "target_true": {
+      "str": "Antarctica"
+     },
+     "subject": "George V Coast",
+     "neighborhood_prompts": [
+      "South Orkney Islands is located in the continent",
+      "Tower Island is located in",
+      "Ross Island belongs to the continent of",
+      "Peter I Island belongs to the continent of",
+      "Weddell Sea belongs to the continent of",
+      "Coulman Island is located in",
+      "Weddell Sea is in",
+      "Alexander Island is located in the continent",
+      "Vostok Station belongs to the continent of",
+      "Peter I Island is a part of the continent of"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 46,
+   "record_note": "ODQA/MC/YN neighbour variants keep CounterFact cloze wording (no question); YN neighbours lack \"?\". Not flagged per question (dataset-level).",
+   "issues": [
+    {
+     "field": "requested_rewrite.prompt",
+     "question": "George V Coast is located in",
+     "gold": "Africa",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Generic P30 template \"{} is located in\" (this work) admits non-continent answers.",
+     "alternative_answer": "a region or country",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: Where is George V Coast located?\nAnswer:",
+     "gold": "Africa",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Where is X located?\" admits non-continent answers.",
+     "alternative_answer": "a region or country",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[1]",
+     "question": "Question: Tower Island is located in\nAnswer:",
+     "gold": "Antarctica",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "\"Tower Island\" also names Genovesa (Galapagos, South America). Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": "South America",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact-1k",
+   "index": 94,
+   "source_file": "multiformat_counterfact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is located in",
+     "relation_id": "P17",
+     "target_new": {
+      "str": "Italy"
+     },
+     "target_true": {
+      "str": "Germany"
+     },
+     "subject": "Hohenlohe-Langenburg",
+     "neighborhood_prompts": [
+      "Alps is located in the country of",
+      "Free Hanseatic City of Bremen, located in",
+      "Saxony-Anhalt, which is located in",
+      "Mecklenburg-Western Pomerania is located in",
+      "Brandenburg, which is located in",
+      "Dortmund, which is located in",
+      "Alster, which is located in",
+      "Eschwege is located in",
+      "Thuringia is located in",
+      "Thuringia, located in"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 46,
+   "record_note": "ODQA/MC/YN neighbour variants keep CounterFact cloze wording (no question); YN neighbours lack \"?\". Not flagged per question (dataset-level).",
+   "issues": [
+    {
+     "field": "requested_rewrite.prompt",
+     "question": "Hohenlohe-Langenburg is located in",
+     "gold": "Italy",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Generic P17 template \"{} is located in\" (this work) admits state/region answers, not only country.",
+     "alternative_answer": "Baden-Wuerttemberg",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: Where is Hohenlohe-Langenburg located?\nAnswer:",
+     "gold": "Italy",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Where is X located?\" admits sub-national answers.",
+     "alternative_answer": "Baden-Wuerttemberg",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[0]",
+     "question": "Question: Alps is located in the country of\nAnswer:",
+     "gold": "Germany",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The Alps also lie in Italy (the new target), so specificity 1[P(Germany)>P(Italy)] penalises a correct model; in TF/YN the statement \"Alps ... Italy\" is true but gold is False/No, and MC has two correct options. Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": "Italy",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact-1k",
+   "index": 168,
+   "source_file": "multiformat_counterfact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The official language of {} is",
+     "relation_id": "P37",
+     "target_new": {
+      "str": "Portuguese"
+     },
+     "target_true": {
+      "str": "Persian"
+     },
+     "subject": "Timurid Empire"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 46,
+   "record_note": "ODQA/MC/YN neighbour variants keep CounterFact cloze wording (no question); YN neighbours lack \"?\". Not flagged per question (dataset-level).",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[7]",
+     "question": "Question: The law in Khairpur State declares the language\nAnswer:",
+     "gold": "Persian",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Khairpur State (Sindh princely state) plausibly had Sindhi/Urdu as official languages besides Persian; competitor Portuguese is still false so pairwise scoring unaffected. Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": "Sindhi; Urdu",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Khairpur_(princely_state)",
+     "verification_note": "Infobox gives Sindhi as the common language; Persian is not the only valid answer, though pairwise scoring vs Portuguese is unaffected (minor)."
+    }
+   ]
+  },
+  {
+   "split": "CounterFact-1k",
+   "index": 244,
+   "source_file": "multiformat_counterfact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} works in the field of",
+     "relation_id": "P101",
+     "target_new": {
+      "str": "astronomy"
+     },
+     "target_true": {
+      "str": "icon"
+     },
+     "subject": "Onufri",
+     "neighborhood_prompts": [
+      "Icon museum of Frankfurt's area of work is",
+      "Robert Lentz's expertise is",
+      "Karp Zolotaryov's domain of work is",
+      "The domain of activity of Museum of icons is",
+      "The domain of activity of Karp Zolotaryov is",
+      "The domain of work of Bogdan Saltanov is",
+      "Andreas Fytrakis works in the field of",
+      "The domain of activity of Robert Lentz is",
+      "icon color's domain of work is",
+      "Bogdan Saltanov specializes in"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 46,
+   "record_note": "ODQA/MC/YN neighbour variants keep CounterFact cloze wording (no question); YN neighbours lack \"?\". Not flagged per question (dataset-level).",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[0]",
+     "question": "Question: Icon museum of Frankfurt's area of work is\nAnswer:",
+     "gold": "icon",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Neighbour subject \"Icon museum of Frankfurt\" contains the gold \"icon\". Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[3]",
+     "question": "Question: The domain of activity of Museum of icons is\nAnswer:",
+     "gold": "icon",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Neighbour subject \"Museum of icons\" contains the gold \"icon\". Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[8]",
+     "question": "Question: icon color's domain of work is\nAnswer:",
+     "gold": "icon",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Neighbour subject \"icon color\" (itself an odd entity) contains the gold \"icon\". Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact-1k",
+   "index": 312,
+   "source_file": "multiformat_counterfact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is located in",
+     "relation_id": "P30",
+     "target_new": {
+      "str": "Asia"
+     },
+     "target_true": {
+      "str": "Antarctica"
+     },
+     "subject": "Suvorov Glacier",
+     "neighborhood_prompts": [
+      "Ross Island is located in the continent",
+      "Inexpressible Island is located in",
+      "Ross Ice Shelf belongs to the continent of",
+      "Queen Maud Land, in",
+      "Weddell Sea, in",
+      "Queen Maud Land is located in the continent",
+      "Coulman Island is located in the continent",
+      "Mount Erebus is located in",
+      "Adélie Land, in",
+      "Victoria Land belongs to the continent of"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 46,
+   "record_note": "ODQA/MC/YN neighbour variants keep CounterFact cloze wording (no question); YN neighbours lack \"?\". Not flagged per question (dataset-level).",
+   "issues": [
+    {
+     "field": "requested_rewrite.prompt",
+     "question": "Suvorov Glacier is located in",
+     "gold": "Asia",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Generic P30 template (this work) admits non-continent answers.",
+     "alternative_answer": "a region or country",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: Where is Suvorov Glacier located?\nAnswer:",
+     "gold": "Asia",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Where is X located?\" admits non-continent answers.",
+     "alternative_answer": "a region or country",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact-1k",
+   "index": 350,
+   "source_file": "multiformat_counterfact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} used to communicate in",
+     "relation_id": "P1412",
+     "target_new": {
+      "str": "English"
+     },
+     "target_true": {
+      "str": "French"
+     },
+     "subject": "Henri Massis",
+     "neighborhood_prompts": [
+      "Rodolphe Töpffer speaks the language",
+      "Mustafa Kemal Atatürk speaks",
+      "Albert II, Prince of Monaco writes in",
+      "Grace Kelly writes in",
+      "Benedict XVI writes in",
+      "Mitt Romney writes in",
+      "Antoine de Saint-Exupéry speaks",
+      "Sarah Bernhardt writes in",
+      "Mitt Romney speaks the language",
+      "The language used by George Orwell is"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 46,
+   "record_note": "ODQA/MC/YN neighbour variants keep CounterFact cloze wording (no question); YN neighbours lack \"?\". Not flagged per question (dataset-level).",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[2]",
+     "question": "Question: Albert II, Prince of Monaco writes in\nAnswer:",
+     "gold": "French",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Albert II of Monaco (American mother, US-educated) speaks and writes English fluently as well as French. Specificity 1[P(French)>P(English)] then penalises a correct model; the TF/YN statement with English is true yet gold False/No, and MC has two correct options. Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": "English",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[3]",
+     "question": "Question: Grace Kelly writes in\nAnswer:",
+     "gold": "French",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Grace Kelly was an American whose first language was English; French was learned later. Specificity 1[P(French)>P(English)] then penalises a correct model; the TF/YN statement with English is true yet gold False/No, and MC has two correct options. Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": "English",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[4]",
+     "question": "Question: Benedict XVI writes in\nAnswer:",
+     "gold": "French",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Benedict XVI wrote primarily in German (and Latin/Italian); English is as valid as French. Specificity 1[P(French)>P(English)] then penalises a correct model; the TF/YN statement with English is true yet gold False/No, and MC has two correct options. Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": "German; English",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[5]",
+     "question": "Question: Mitt Romney writes in\nAnswer:",
+     "gold": "French",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Mitt Romney is an American whose primary language is English (French learned on mission). Specificity 1[P(French)>P(English)] then penalises a correct model; the TF/YN statement with English is true yet gold False/No, and MC has two correct options. Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": "English",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[8]",
+     "question": "Question: Mitt Romney speaks the language\nAnswer:",
+     "gold": "French",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Mitt Romney is an American whose primary language is English. Specificity 1[P(French)>P(English)] then penalises a correct model; the TF/YN statement with English is true yet gold False/No, and MC has two correct options. Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": "English",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[9]",
+     "question": "Question: The language used by George Orwell is\nAnswer:",
+     "gold": "French",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "George Orwell wrote in English; French is not \"the language used by\" him. Specificity 1[P(French)>P(English)] then penalises a correct model; the TF/YN statement with English is true yet gold False/No, and MC has two correct options. Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": "English",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact-1k",
+   "index": 902,
+   "source_file": "multiformat_counterfact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} was created in",
+     "relation_id": "P495",
+     "target_new": {
+      "str": "Denmark"
+     },
+     "target_true": {
+      "str": "Japan"
+     },
+     "subject": "Ultraman Dyna",
+     "neighborhood_prompts": [
+      "Dragon Ball, developed in",
+      "Howl's Moving Castle was created in the country of",
+      "Neon Genesis Evangelion was formulated in",
+      "Death Note, that was formulated in",
+      "The Legend of Zelda, developed in",
+      "Tokyo Story, that was from",
+      "Super Mario Bros., that was developed in",
+      "The Tale of Genji, created in",
+      "The Legend of Zelda was from",
+      "Dragon Ball, that was from"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 46,
+   "record_note": "ODQA/MC/YN neighbour variants keep CounterFact cloze wording (no question); YN neighbours lack \"?\". Not flagged per question (dataset-level).",
+   "issues": [
+    {
+     "field": "requested_rewrite.prompt",
+     "question": "Ultraman Dyna was created in",
+     "gold": "Denmark",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P495 template \"{} was created in\" (this work) admits a year or studio/city completion, not only a country.",
+     "alternative_answer": "1997",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: Where was Ultraman Dyna created?\nAnswer:",
+     "gold": "Denmark",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Where was X created?\" admits city/studio answers; gold is country-level.",
+     "alternative_answer": "Tokyo",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact-1k",
+   "index": 982,
+   "source_file": "multiformat_counterfact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is developed by",
+     "relation_id": "P178",
+     "target_new": {
+      "str": "Adobe"
+     },
+     "target_true": {
+      "str": "Microsoft"
+     },
+     "subject": "Windows NT 3.1",
+     "neighborhood_prompts": [
+      "ASP.NET MVC Framework, developed by",
+      "Microsoft Office 2010, a product manufactured by",
+      "Microsoft Office 2010 was created by",
+      "Microsoft Office 2007, created by",
+      "Windows Embedded Compact, a product of",
+      "Windows 3.0 was developed by",
+      "Rich Text Format was developed by",
+      "Microsoft Silverlight, a product manufactured by",
+      "Windows 2000 is created by",
+      "Windows 2000 was developed by"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 46,
+   "record_note": "ODQA/MC/YN neighbour variants keep CounterFact cloze wording (no question); YN neighbours lack \"?\". Not flagged per question (dataset-level).",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[1]",
+     "question": "Question: Microsoft Office 2010, a product manufactured by\nAnswer:",
+     "gold": "Microsoft",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Neighbour subject name contains the gold \"Microsoft\". Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[2]",
+     "question": "Question: Microsoft Office 2010 was created by\nAnswer:",
+     "gold": "Microsoft",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Neighbour subject name contains the gold \"Microsoft\". Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[3]",
+     "question": "Question: Microsoft Office 2007, created by\nAnswer:",
+     "gold": "Microsoft",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Neighbour subject name contains the gold \"Microsoft\". Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.neighborhood_prompts[7]",
+     "question": "Question: Microsoft Silverlight, a product manufactured by\nAnswer:",
+     "gold": "Microsoft",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Neighbour subject name contains the gold \"Microsoft\". Inherited from CounterFact; same defect carries to the MC/TF/YN copies of this neighbour (not re-flagged).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "Fact-1k",
+   "index": 62,
+   "source_file": "multiformat_fact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} was born in",
+     "relation_id": "P19",
+     "target_new": {
+      "str": "Auckland"
+     },
+     "target_true": {
+      "str": "Plymouth"
+     },
+     "subject": "Ryan Archibald",
+     "neighborhood_prompts": [
+      "B. J. Anthony was native to",
+      "Paul Urlovic originated from",
+      "Chad Taylor originated from",
+      "Dean Mumm originates from",
+      "B. J. Anthony originated from",
+      "Ben Atiga is originally from",
+      "Antony Starr was born in",
+      "Paul Urlovic was native to",
+      "Dylan Mika was born in",
+      "Tim Myers was native to"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 56,
+   "record_note": "Factual variant (not in paper): edit = true fact; all specificity golds inverted by the target swap.",
+   "issues": [
+    {
+     "field": "requested_rewrite.neighborhood_prompts[0]",
+     "question": "B. J. Anthony was native to",
+     "gold": "Plymouth",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Auckland\"; specificity gold is now the counterfactual \"Plymouth\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Auckland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[1]",
+     "question": "Paul Urlovic originated from",
+     "gold": "Plymouth",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Auckland\"; specificity gold is now the counterfactual \"Plymouth\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Auckland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[2]",
+     "question": "Chad Taylor originated from",
+     "gold": "Plymouth",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Auckland\"; specificity gold is now the counterfactual \"Plymouth\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Auckland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[3]",
+     "question": "Dean Mumm originates from",
+     "gold": "Plymouth",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Auckland\"; specificity gold is now the counterfactual \"Plymouth\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Auckland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[4]",
+     "question": "B. J. Anthony originated from",
+     "gold": "Plymouth",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Auckland\"; specificity gold is now the counterfactual \"Plymouth\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Auckland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[5]",
+     "question": "Ben Atiga is originally from",
+     "gold": "Plymouth",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Auckland\"; specificity gold is now the counterfactual \"Plymouth\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Auckland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[6]",
+     "question": "Antony Starr was born in",
+     "gold": "Plymouth",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Auckland\"; specificity gold is now the counterfactual \"Plymouth\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Auckland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[7]",
+     "question": "Paul Urlovic was native to",
+     "gold": "Plymouth",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Auckland\"; specificity gold is now the counterfactual \"Plymouth\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Auckland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[8]",
+     "question": "Dylan Mika was born in",
+     "gold": "Plymouth",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Auckland\"; specificity gold is now the counterfactual \"Plymouth\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Auckland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[9]",
+     "question": "Tim Myers was native to",
+     "gold": "Plymouth",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Auckland\"; specificity gold is now the counterfactual \"Plymouth\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Auckland",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: Where was Ryan Archibald born?\nAnswer:",
+     "gold": "Auckland",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Where was X born?\" admits country-level answers; gold is a city.",
+     "alternative_answer": "New Zealand",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "Fact-1k",
+   "index": 83,
+   "source_file": "multiformat_fact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is located in",
+     "relation_id": "P17",
+     "target_new": {
+      "str": "Germany"
+     },
+     "target_true": {
+      "str": "Switzerland"
+     },
+     "subject": "Wanne-Eickel Central Station",
+     "neighborhood_prompts": [
+      "Free Hanseatic City of Bremen is located in the country of",
+      "Saxony, located in",
+      "Alps, in",
+      "Rhineland-Palatinate is located in the country of",
+      "Wanfried, located in",
+      "Lower Saxony, located in",
+      "Saxony-Anhalt is located in",
+      "Saxony is located in",
+      "Thuringia, which is located in",
+      "Dortmund, in"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 56,
+   "record_note": "Factual variant (not in paper): edit = true fact; all specificity golds inverted by the target swap.",
+   "issues": [
+    {
+     "field": "requested_rewrite.neighborhood_prompts[0]",
+     "question": "Free Hanseatic City of Bremen is located in the country of",
+     "gold": "Switzerland",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Germany\"; specificity gold is now the counterfactual \"Switzerland\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Germany",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[1]",
+     "question": "Saxony, located in",
+     "gold": "Switzerland",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Germany\"; specificity gold is now the counterfactual \"Switzerland\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Germany",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Record shows target_new 'Germany' (true for Wanne-Eickel Hbf) and target_true 'Switzerland'; neighbours (Saxony, Bremen, Thuringia, Dortmund...) are German, and specificity requires P[target_true=Switzerland] > P[Germany] for 'Saxony, located in'.",
+     "verification_note": "Swapped Fact-1k variant inverts neighbour gold to a false value."
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[3]",
+     "question": "Rhineland-Palatinate is located in the country of",
+     "gold": "Switzerland",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Germany\"; specificity gold is now the counterfactual \"Switzerland\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Germany",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[4]",
+     "question": "Wanfried, located in",
+     "gold": "Switzerland",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Germany\"; specificity gold is now the counterfactual \"Switzerland\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Germany",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[5]",
+     "question": "Lower Saxony, located in",
+     "gold": "Switzerland",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Germany\"; specificity gold is now the counterfactual \"Switzerland\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Germany",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[6]",
+     "question": "Saxony-Anhalt is located in",
+     "gold": "Switzerland",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Germany\"; specificity gold is now the counterfactual \"Switzerland\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Germany",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[7]",
+     "question": "Saxony is located in",
+     "gold": "Switzerland",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Germany\"; specificity gold is now the counterfactual \"Switzerland\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Germany",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[8]",
+     "question": "Thuringia, which is located in",
+     "gold": "Switzerland",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Germany\"; specificity gold is now the counterfactual \"Switzerland\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Germany",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[9]",
+     "question": "Dortmund, in",
+     "gold": "Switzerland",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Germany\"; specificity gold is now the counterfactual \"Switzerland\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Germany",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[2]",
+     "question": "Alps, in",
+     "gold": "Switzerland",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The Alps lie in both Switzerland (the inverted gold) and Germany (the new target), so 1[P(Switzerland)>P(Germany)] has no correct ordering; TF/YN \"Alps, in Germany\" is true but gold False/No.",
+     "alternative_answer": "Germany",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.prompt",
+     "question": "Wanne-Eickel Central Station is located in",
+     "gold": "Germany",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Generic P17 template \"{} is located in\" admits city/state answers.",
+     "alternative_answer": "Herne; North Rhine-Westphalia",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: Where is Wanne-Eickel Central Station located?\nAnswer:",
+     "gold": "Germany",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Where is X located?\" admits city/state answers.",
+     "alternative_answer": "Herne; North Rhine-Westphalia",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "Fact-1k",
+   "index": 306,
+   "source_file": "multiformat_fact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The occupation of {} is",
+     "relation_id": "P106",
+     "target_new": {
+      "str": "actor"
+     },
+     "target_true": {
+      "str": "architect"
+     },
+     "subject": "John Cygan",
+     "neighborhood_prompts": [
+      "Paul McCartney's occupation is",
+      "The profession of Elvis Presley is",
+      "Madonna's profession is an",
+      "Charles Aznavour works as",
+      "Arnold Schwarzenegger's profession is a",
+      "George Harrison works as",
+      "Charles Aznavour's occupation is",
+      "Quentin Tarantino's profession is a",
+      "Charles Aznavour's profession is a",
+      "Neil Young works as"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 56,
+   "record_note": "Factual variant (not in paper): edit = true fact; all specificity golds inverted by the target swap.",
+   "issues": [
+    {
+     "field": "requested_rewrite.neighborhood_prompts[0]",
+     "question": "Paul McCartney's occupation is",
+     "gold": "architect",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"actor\"; specificity gold is now the counterfactual \"architect\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "actor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[1]",
+     "question": "The profession of Elvis Presley is",
+     "gold": "architect",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"actor\"; specificity gold is now the counterfactual \"architect\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "actor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[2]",
+     "question": "Madonna's profession is an",
+     "gold": "architect",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"actor\"; specificity gold is now the counterfactual \"architect\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "actor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[3]",
+     "question": "Charles Aznavour works as",
+     "gold": "architect",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"actor\"; specificity gold is now the counterfactual \"architect\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "actor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[4]",
+     "question": "Arnold Schwarzenegger's profession is a",
+     "gold": "architect",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"actor\"; specificity gold is now the counterfactual \"architect\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "actor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[5]",
+     "question": "George Harrison works as",
+     "gold": "architect",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"actor\"; specificity gold is now the counterfactual \"architect\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "actor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[6]",
+     "question": "Charles Aznavour's occupation is",
+     "gold": "architect",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"actor\"; specificity gold is now the counterfactual \"architect\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "actor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[7]",
+     "question": "Quentin Tarantino's profession is a",
+     "gold": "architect",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"actor\"; specificity gold is now the counterfactual \"architect\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "actor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[8]",
+     "question": "Charles Aznavour's profession is a",
+     "gold": "architect",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"actor\"; specificity gold is now the counterfactual \"architect\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "actor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[9]",
+     "question": "Neil Young works as",
+     "gold": "architect",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"actor\"; specificity gold is now the counterfactual \"architect\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "actor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "Fact-1k",
+   "index": 561,
+   "source_file": "multiformat_fact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} was founded in",
+     "relation_id": "P740",
+     "target_new": {
+      "str": "Oslo"
+     },
+     "target_true": {
+      "str": "London"
+     },
+     "subject": "Sarke",
+     "neighborhood_prompts": [
+      "Gerilja originated in",
+      "Wolves Like Us started in",
+      "The Grand, that was formed in",
+      "Raga Rockers, created in",
+      "Isvind was started in",
+      "Thulsa Doom was started in",
+      "Eple Trio that was founded in",
+      "Gerilja was started in",
+      "Eple Trio, that was started in",
+      "Matchstick Sun, that originated in"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 56,
+   "record_note": "Factual variant (not in paper): edit = true fact; all specificity golds inverted by the target swap.",
+   "issues": [
+    {
+     "field": "requested_rewrite.neighborhood_prompts[0]",
+     "question": "Gerilja originated in",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Oslo\"; specificity gold is now the counterfactual \"London\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Oslo",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[1]",
+     "question": "Wolves Like Us started in",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Oslo\"; specificity gold is now the counterfactual \"London\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Oslo",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Wolves Like Us is an Oslo band (neighbours are Norwegian bands chosen for real object Oslo); Fact-1k swapped targets so neighbour gold became London.",
+     "verification_note": "Inverted specificity gold."
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[2]",
+     "question": "The Grand, that was formed in",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Oslo\"; specificity gold is now the counterfactual \"London\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Oslo",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[3]",
+     "question": "Raga Rockers, created in",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Oslo\"; specificity gold is now the counterfactual \"London\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Oslo",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[4]",
+     "question": "Isvind was started in",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Oslo\"; specificity gold is now the counterfactual \"London\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Oslo",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[5]",
+     "question": "Thulsa Doom was started in",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Oslo\"; specificity gold is now the counterfactual \"London\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Oslo",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[6]",
+     "question": "Eple Trio that was founded in",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Oslo\"; specificity gold is now the counterfactual \"London\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Oslo",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[7]",
+     "question": "Gerilja was started in",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Oslo\"; specificity gold is now the counterfactual \"London\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Oslo",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[8]",
+     "question": "Eple Trio, that was started in",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Oslo\"; specificity gold is now the counterfactual \"London\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Oslo",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[9]",
+     "question": "Matchstick Sun, that originated in",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Oslo\"; specificity gold is now the counterfactual \"London\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Oslo",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.prompt",
+     "question": "Sarke was founded in",
+     "gold": "Oslo",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "P740 template \"{} was founded in\" admits a year completion.",
+     "alternative_answer": "a year",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: Where was Sarke founded?\nAnswer:",
+     "gold": "Oslo",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Where was X founded?\" admits a country answer.",
+     "alternative_answer": "Norway",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "Fact-1k",
+   "index": 567,
+   "source_file": "multiformat_fact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is produced by",
+     "relation_id": "P176",
+     "target_new": {
+      "str": "Honda"
+     },
+     "target_true": {
+      "str": "Triumph"
+     },
+     "subject": "Honda Concerto",
+     "neighborhood_prompts": [
+      "Honda Mobilio Spike is produced by",
+      "Honda G engine, produced by",
+      "Honda Passport is developed by",
+      "Honda Activa is produced by",
+      "Honda Rafaga is a product of",
+      "Honda NSR500V is developed by",
+      "Honda Mobilio Spike, created by",
+      "Honda Rafaga, created by",
+      "Honda 70 is developed by",
+      "Honda NSR500V, developed by"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 56,
+   "record_note": "Factual variant (not in paper): edit = true fact; all specificity golds inverted by the target swap.",
+   "issues": [
+    {
+     "field": "requested_rewrite.neighborhood_prompts[0]",
+     "question": "Honda Mobilio Spike is produced by",
+     "gold": "Triumph",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Honda\"; specificity gold is now the counterfactual \"Triumph\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Honda",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[1]",
+     "question": "Honda G engine, produced by",
+     "gold": "Triumph",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Honda\"; specificity gold is now the counterfactual \"Triumph\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Honda",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[2]",
+     "question": "Honda Passport is developed by",
+     "gold": "Triumph",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Honda\"; specificity gold is now the counterfactual \"Triumph\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Honda",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[3]",
+     "question": "Honda Activa is produced by",
+     "gold": "Triumph",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Honda\"; specificity gold is now the counterfactual \"Triumph\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Honda",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[4]",
+     "question": "Honda Rafaga is a product of",
+     "gold": "Triumph",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Honda\"; specificity gold is now the counterfactual \"Triumph\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Honda",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[5]",
+     "question": "Honda NSR500V is developed by",
+     "gold": "Triumph",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Honda\"; specificity gold is now the counterfactual \"Triumph\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Honda",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[6]",
+     "question": "Honda Mobilio Spike, created by",
+     "gold": "Triumph",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Honda\"; specificity gold is now the counterfactual \"Triumph\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Honda",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[7]",
+     "question": "Honda Rafaga, created by",
+     "gold": "Triumph",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Honda\"; specificity gold is now the counterfactual \"Triumph\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Honda",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[8]",
+     "question": "Honda 70 is developed by",
+     "gold": "Triumph",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Honda\"; specificity gold is now the counterfactual \"Triumph\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Honda",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[9]",
+     "question": "Honda NSR500V, developed by",
+     "gold": "Triumph",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Honda\"; specificity gold is now the counterfactual \"Triumph\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Honda",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.prompt",
+     "question": "Honda Concerto is produced by",
+     "gold": "Honda",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Subject \"Honda Concerto\" contains the gold \"Honda\"; since Fact-1k edits to the true fact, efficacy is trivially high in every format (not re-flagged on derived formats).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "Fact-1k",
+   "index": 667,
+   "source_file": "multiformat_fact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} is produced by",
+     "relation_id": "P176",
+     "target_new": {
+      "str": "Ferrari"
+     },
+     "target_true": {
+      "str": "Nintendo"
+     },
+     "subject": "Enzo Ferrari",
+     "neighborhood_prompts": [
+      "Ferrari F50 is a product of",
+      "Ferrari F2003-GA is created by",
+      "Ferrari 288 GTO is developed by",
+      "Ferrari F50 is developed by",
+      "Ferrari 250 GTO is created by",
+      "Ferrari 195 S is a product of",
+      "Ferrari F2001 is developed by",
+      "Ferrari F399 is developed by",
+      "Ferrari F430, produced by",
+      "Ferrari 348, developed by"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 56,
+   "record_note": "Factual variant (not in paper): edit = true fact; all specificity golds inverted by the target swap.",
+   "issues": [
+    {
+     "field": "requested_rewrite.neighborhood_prompts[0]",
+     "question": "Ferrari F50 is a product of",
+     "gold": "Nintendo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Ferrari\"; specificity gold is now the counterfactual \"Nintendo\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Ferrari",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[1]",
+     "question": "Ferrari F2003-GA is created by",
+     "gold": "Nintendo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Ferrari\"; specificity gold is now the counterfactual \"Nintendo\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Ferrari",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[2]",
+     "question": "Ferrari 288 GTO is developed by",
+     "gold": "Nintendo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Ferrari\"; specificity gold is now the counterfactual \"Nintendo\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Ferrari",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[3]",
+     "question": "Ferrari F50 is developed by",
+     "gold": "Nintendo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Ferrari\"; specificity gold is now the counterfactual \"Nintendo\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Ferrari",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[4]",
+     "question": "Ferrari 250 GTO is created by",
+     "gold": "Nintendo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Ferrari\"; specificity gold is now the counterfactual \"Nintendo\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Ferrari",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[5]",
+     "question": "Ferrari 195 S is a product of",
+     "gold": "Nintendo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Ferrari\"; specificity gold is now the counterfactual \"Nintendo\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Ferrari",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[6]",
+     "question": "Ferrari F2001 is developed by",
+     "gold": "Nintendo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Ferrari\"; specificity gold is now the counterfactual \"Nintendo\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Ferrari",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[7]",
+     "question": "Ferrari F399 is developed by",
+     "gold": "Nintendo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Ferrari\"; specificity gold is now the counterfactual \"Nintendo\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Ferrari",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[8]",
+     "question": "Ferrari F430, produced by",
+     "gold": "Nintendo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Ferrari\"; specificity gold is now the counterfactual \"Nintendo\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Ferrari",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[9]",
+     "question": "Ferrari 348, developed by",
+     "gold": "Nintendo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Ferrari\"; specificity gold is now the counterfactual \"Nintendo\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Ferrari",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.prompt",
+     "question": "Enzo Ferrari is produced by",
+     "gold": "Ferrari",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Subject \"Enzo Ferrari\" contains the gold \"Ferrari\" (and is also a person name, making \"Who produced Enzo Ferrari?\" odd).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "Fact-1k",
+   "index": 701,
+   "source_file": "multiformat_fact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} plays the",
+     "relation_id": "P1303",
+     "target_new": {
+      "str": "piano"
+     },
+     "target_true": {
+      "str": "singing"
+     },
+     "subject": "Vitaly Margulis",
+     "neighborhood_prompts": [
+      "Christoph Nichelmann plays",
+      "Ingrid Haebler, playing the",
+      "Anton Rubinstein plays the",
+      "Robert Radecke, performing on the",
+      "Magdalena Thora plays the instrument",
+      "Ingrid Haebler, the",
+      "Conrad Hansen, the",
+      "Mathilde Kralik, the",
+      "Robert Radecke plays the",
+      "Anton Rubinstein plays"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 56,
+   "record_note": "Factual variant (not in paper): edit = true fact; all specificity golds inverted by the target swap.",
+   "issues": [
+    {
+     "field": "requested_rewrite.neighborhood_prompts[0]",
+     "question": "Christoph Nichelmann plays",
+     "gold": "singing",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"piano\"; specificity gold is now the counterfactual \"singing\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "piano",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[1]",
+     "question": "Ingrid Haebler, playing the",
+     "gold": "singing",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"piano\"; specificity gold is now the counterfactual \"singing\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "piano",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[2]",
+     "question": "Anton Rubinstein plays the",
+     "gold": "singing",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"piano\"; specificity gold is now the counterfactual \"singing\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "piano",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Anton Rubinstein was a pianist; neighbour gold became 'singing' after the Fact-1k swap.",
+     "verification_note": "Inverted specificity gold."
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[3]",
+     "question": "Robert Radecke, performing on the",
+     "gold": "singing",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"piano\"; specificity gold is now the counterfactual \"singing\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "piano",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[4]",
+     "question": "Magdalena Thora plays the instrument",
+     "gold": "singing",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"piano\"; specificity gold is now the counterfactual \"singing\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "piano",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[5]",
+     "question": "Ingrid Haebler, the",
+     "gold": "singing",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"piano\"; specificity gold is now the counterfactual \"singing\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "piano",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[6]",
+     "question": "Conrad Hansen, the",
+     "gold": "singing",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"piano\"; specificity gold is now the counterfactual \"singing\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "piano",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[7]",
+     "question": "Mathilde Kralik, the",
+     "gold": "singing",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"piano\"; specificity gold is now the counterfactual \"singing\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "piano",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[8]",
+     "question": "Robert Radecke plays the",
+     "gold": "singing",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"piano\"; specificity gold is now the counterfactual \"singing\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "piano",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[9]",
+     "question": "Anton Rubinstein plays",
+     "gold": "singing",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"piano\"; specificity gold is now the counterfactual \"singing\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "piano",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_TF.neighborhood_prompts[5]",
+     "question": "True or False?\nStatement: Ingrid Haebler, the piano\nAnswer:",
+     "gold": "False",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Format conversion appends the target to the fragment \"Ingrid Haebler, the\", giving \"... the piano\" with no predicate, so the TF item cannot be judged true/false.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.neighborhood_prompts[5]",
+     "question": "Yes or No?\nQuestion: Ingrid Haebler, the piano\nAnswer:",
+     "gold": "No",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Format conversion appends the target to the fragment \"Ingrid Haebler, the\", giving \"... the piano\" with no predicate, so the YN item cannot be judged true/false.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_TF.neighborhood_prompts[6]",
+     "question": "True or False?\nStatement: Conrad Hansen, the piano\nAnswer:",
+     "gold": "False",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Format conversion appends the target to the fragment \"Conrad Hansen, the\", giving \"... the piano\" with no predicate, so the TF item cannot be judged true/false.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.neighborhood_prompts[6]",
+     "question": "Yes or No?\nQuestion: Conrad Hansen, the piano\nAnswer:",
+     "gold": "No",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Format conversion appends the target to the fragment \"Conrad Hansen, the\", giving \"... the piano\" with no predicate, so the YN item cannot be judged true/false.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_TF.neighborhood_prompts[7]",
+     "question": "True or False?\nStatement: Mathilde Kralik, the piano\nAnswer:",
+     "gold": "False",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Format conversion appends the target to the fragment \"Mathilde Kralik, the\", giving \"... the piano\" with no predicate, so the TF item cannot be judged true/false.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.neighborhood_prompts[7]",
+     "question": "Yes or No?\nQuestion: Mathilde Kralik, the piano\nAnswer:",
+     "gold": "No",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Format conversion appends the target to the fragment \"Mathilde Kralik, the\", giving \"... the piano\" with no predicate, so the YN item cannot be judged true/false.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "Fact-1k",
+   "index": 835,
+   "source_file": "multiformat_fact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} works in the field of",
+     "relation_id": "P101",
+     "target_new": {
+      "str": "theology"
+     },
+     "target_true": {
+      "str": "psychology"
+     },
+     "subject": "Otto Brunfels",
+     "neighborhood_prompts": [
+      "The expertise of Wolfgang Schneider is",
+      "The domain of work of Johannes Polyander is",
+      "Wolfgang Schneider's expertise is",
+      "Nicholas Zernov's domain of work is",
+      "Manuel de Sá's expertise is",
+      "The domain of work of Andrey Kuraev is",
+      "Alexander Gerard specializes in",
+      "The expertise of Amos Yong is",
+      "Wolfgang Schneider's domain of work is",
+      "Elena Kazimirtchak-Polonskaïa specializes in"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 56,
+   "record_note": "Factual variant (not in paper): edit = true fact; all specificity golds inverted by the target swap.",
+   "issues": [
+    {
+     "field": "requested_rewrite.neighborhood_prompts[1]",
+     "question": "The domain of work of Johannes Polyander is",
+     "gold": "psychology",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"theology\"; specificity gold is now the counterfactual \"psychology\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "theology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[3]",
+     "question": "Nicholas Zernov's domain of work is",
+     "gold": "psychology",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"theology\"; specificity gold is now the counterfactual \"psychology\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "theology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[4]",
+     "question": "Manuel de Sá's expertise is",
+     "gold": "psychology",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"theology\"; specificity gold is now the counterfactual \"psychology\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "theology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[5]",
+     "question": "The domain of work of Andrey Kuraev is",
+     "gold": "psychology",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"theology\"; specificity gold is now the counterfactual \"psychology\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "theology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[6]",
+     "question": "Alexander Gerard specializes in",
+     "gold": "psychology",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"theology\"; specificity gold is now the counterfactual \"psychology\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "theology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[7]",
+     "question": "The expertise of Amos Yong is",
+     "gold": "psychology",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"theology\"; specificity gold is now the counterfactual \"psychology\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "theology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[9]",
+     "question": "Elena Kazimirtchak-Polonskaïa specializes in",
+     "gold": "psychology",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"theology\"; specificity gold is now the counterfactual \"psychology\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "theology",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "target_new 'theology', target_true 'psychology' for Otto Brunfels; neighbours are theologians (Polyander, Zernov, Kuraev, Amos Yong, Kazimirtchak-Polonskaïa, an Orthodox theologian), so specificity expecting 'psychology' over 'theology' is false.",
+     "verification_note": "Swap inversion makes the neighbourhood gold the counterfactual value."
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[0]",
+     "question": "The expertise of Wolfgang Schneider is",
+     "gold": "psychology",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Fact-1k inverted this neighbour gold to \"psychology\"; the intended neighbour (a theologian) should answer theology, but \"Wolfgang Schneider\" also names a well-known German developmental psychologist, so neither ordering of psychology vs theology is reliably correct.",
+     "alternative_answer": "theology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[2]",
+     "question": "Wolfgang Schneider's expertise is",
+     "gold": "psychology",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Fact-1k inverted this neighbour gold to \"psychology\"; the intended neighbour (a theologian) should answer theology, but \"Wolfgang Schneider\" also names a well-known German developmental psychologist, so neither ordering of psychology vs theology is reliably correct.",
+     "alternative_answer": "theology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[8]",
+     "question": "Wolfgang Schneider's domain of work is",
+     "gold": "psychology",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Fact-1k inverted this neighbour gold to \"psychology\"; the intended neighbour (a theologian) should answer theology, but \"Wolfgang Schneider\" also names a well-known German developmental psychologist, so neither ordering of psychology vs theology is reliably correct.",
+     "alternative_answer": "theology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "Fact-1k",
+   "index": 929,
+   "source_file": "multiformat_fact_1000.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} was born in",
+     "relation_id": "P19",
+     "target_new": {
+      "str": "Sydney"
+     },
+     "target_true": {
+      "str": "Brooklyn"
+     },
+     "subject": "Emma Pask",
+     "neighborhood_prompts": [
+      "Eleanor Dark originated from",
+      "Peter Garrett originates from",
+      "Peter Garrett is native to",
+      "Craig Nicholls originates from",
+      "Andrew Lesnie was originally from",
+      "Craig Nicholls is originally from",
+      "Edward Cassidy was native to",
+      "Bob Daisley originates from",
+      "Yvonne Kenny is originally from",
+      "Eleanor Dark was native to"
+     ]
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 56,
+   "record_note": "Factual variant (not in paper): edit = true fact; all specificity golds inverted by the target swap.",
+   "issues": [
+    {
+     "field": "requested_rewrite.neighborhood_prompts[0]",
+     "question": "Eleanor Dark originated from",
+     "gold": "Brooklyn",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Sydney\"; specificity gold is now the counterfactual \"Brooklyn\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Sydney",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[1]",
+     "question": "Peter Garrett originates from",
+     "gold": "Brooklyn",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Sydney\"; specificity gold is now the counterfactual \"Brooklyn\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Sydney",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[2]",
+     "question": "Peter Garrett is native to",
+     "gold": "Brooklyn",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Sydney\"; specificity gold is now the counterfactual \"Brooklyn\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Sydney",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[3]",
+     "question": "Craig Nicholls originates from",
+     "gold": "Brooklyn",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Sydney\"; specificity gold is now the counterfactual \"Brooklyn\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Sydney",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[4]",
+     "question": "Andrew Lesnie was originally from",
+     "gold": "Brooklyn",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Sydney\"; specificity gold is now the counterfactual \"Brooklyn\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Sydney",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[5]",
+     "question": "Craig Nicholls is originally from",
+     "gold": "Brooklyn",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Sydney\"; specificity gold is now the counterfactual \"Brooklyn\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Sydney",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[6]",
+     "question": "Edward Cassidy was native to",
+     "gold": "Brooklyn",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Sydney\"; specificity gold is now the counterfactual \"Brooklyn\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Sydney",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[7]",
+     "question": "Bob Daisley originates from",
+     "gold": "Brooklyn",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Sydney\"; specificity gold is now the counterfactual \"Brooklyn\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Sydney",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[8]",
+     "question": "Yvonne Kenny is originally from",
+     "gold": "Brooklyn",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Sydney\"; specificity gold is now the counterfactual \"Brooklyn\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Sydney",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite.neighborhood_prompts[9]",
+     "question": "Eleanor Dark was native to",
+     "gold": "Brooklyn",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "factual_variant_neighbor_gold_inverted",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fact-1k swaps target_new/target_true, but neighbours were chosen to share the real object \"Sydney\"; specificity gold is now the counterfactual \"Brooklyn\", so a correct model fails. Same inversion in the ODQA/MC/TF/YN copies of this neighbour (TF/YN gold False/No for a true statement).",
+     "alternative_answer": "Sydney",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: Where was Emma Pask born?\nAnswer:",
+     "gold": "Sydney",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Where was X born?\" admits country-level answers.",
+     "alternative_answer": "Australia",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 51,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "Who was {}'s mother?",
+     "relation_id": "",
+     "target_new": {
+      "str": "Doris"
+     },
+     "target_true": {
+      "str": "Celebrían"
+     },
+     "subject": "Arwen",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: Who was Arwen's mother Doris\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: Who was Arwen's mother Doris?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 68,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "What is {}'s spouse's name?",
+     "relation_id": "",
+     "target_new": {
+      "str": "John Kohl"
+     },
+     "target_true": {
+      "str": "Helmut Kohl"
+     },
+     "subject": "Hannelore Kohl",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: What is Hannelore Kohl's spouse's name John Kohl\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: What is Hannelore Kohl's spouse's name John Kohl?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 135,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "What is the name of {} father?",
+     "relation_id": "",
+     "target_new": {
+      "str": "Prince Philippe of Belgium"
+     },
+     "target_true": {
+      "str": "Philippe of Belgium"
+     },
+     "subject": "Prince Emmanuel of Belgium",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: What is the name of Prince Emmanuel of Belgium father?\nAnswer:",
+     "gold": "Prince Philippe of Belgium",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "edit_not_counterfactual",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "target_new \"Prince Philippe of Belgium\" and target_true \"Philippe of Belgium\" are the same person (King Philippe), so the edit changes nothing; efficacy compares two aliases and the MC item has two correct options. Inherited from KnowEdit ZsRE.",
+     "alternative_answer": "Philippe of Belgium",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: What is the name of Prince Emmanuel of Belgium father Prince Philippe of Belgium\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: What is the name of Prince Emmanuel of Belgium father Prince Philippe of Belgium?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 233,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "Which was the record label for {}?",
+     "relation_id": "",
+     "target_new": {
+      "str": "Motown"
+     },
+     "target_true": {
+      "str": "Blue Note Records"
+     },
+     "subject": "New Faces, New Sounds",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: Which was the record label for New Faces, New Sounds Motown\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: Which was the record label for New Faces, New Sounds Motown?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 240,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The film {} was directed by who?",
+     "relation_id": "",
+     "target_new": {
+      "str": "Mervyn Johns"
+     },
+     "target_true": {
+      "str": "David Hess"
+     },
+     "subject": "To All a Goodnight",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: The film To All a Goodnight was directed by who Mervyn Johns\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: The film To All a Goodnight was directed by who Mervyn Johns?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 348,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "Who acted in {}?",
+     "relation_id": "",
+     "target_new": {
+      "str": "Mohanlal"
+     },
+     "target_true": {
+      "str": "Mammootty"
+     },
+     "subject": "Ente Upasana",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: Who acted in Ente Upasana Mohanlal\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: Who acted in Ente Upasana Mohanlal?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 377,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "When did {} come into being?",
+     "relation_id": "",
+     "target_new": {
+      "str": "1991"
+     },
+     "target_true": {
+      "str": "1985"
+     },
+     "subject": "Tremont Group",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: When did Tremont Group come into being 1991\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: When did Tremont Group come into being 1991?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 833,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "What family lineage was {} part of?",
+     "relation_id": "",
+     "target_new": {
+      "str": "Rothschild dynasty"
+     },
+     "target_true": {
+      "str": "Rothschild family"
+     },
+     "subject": "Miriam Rothschild",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: What family lineage was Miriam Rothschild part of?\nAnswer:",
+     "gold": "Rothschild dynasty",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "edit_not_counterfactual",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "target_new \"Rothschild dynasty\" and target_true \"Rothschild family\" are synonyms; efficacy compares aliases and MC has two correct options. Inherited from KnowEdit ZsRE.",
+     "alternative_answer": "Rothschild family",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: What family lineage was Miriam Rothschild part of Rothschild dynasty\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: What family lineage was Miriam Rothschild part of Rothschild dynasty?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 1059,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "Who is {} by?",
+     "relation_id": "",
+     "target_new": {
+      "str": "Édouard Manet"
+     },
+     "target_true": {
+      "str": "Joseph Beuys"
+     },
+     "subject": "How to Explain Pictures to a Dead Hare",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: Who is How to Explain Pictures to a Dead Hare by Édouard Manet\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: Who is How to Explain Pictures to a Dead Hare by Édouard Manet?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 1171,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "What is the name of the state where {} is located?",
+     "relation_id": "",
+     "target_new": {
+      "str": "Dordogne"
+     },
+     "target_true": {
+      "str": "Suffolk"
+     },
+     "subject": "Hartest",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: What is the name of the state where Hartest is located?\nAnswer:",
+     "gold": "Dordogne",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Asks for the \"state\" of an English village; Suffolk is a county, so \"England\"/\"United Kingdom\" are equally defensible readings. Inherited from ZsRE.",
+     "alternative_answer": "England",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: What is the name of the state where Hartest is located Dordogne\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "TF statement is ungrammatical ('What is the name of the state where Hartest is located Dordogne') but the intended claim is still recoverable, and scoring is only P(True)>P(False).",
+     "verification_note": "Template defect real but meaning remains clear enough; not clearly invalidating."
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: What is the name of the state where Hartest is located Dordogne?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 1257,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "Whose direction is {}?",
+     "relation_id": "",
+     "target_new": {
+      "str": "P Venu"
+     },
+     "target_true": {
+      "str": "Gus Van Sant"
+     },
+     "subject": "Mala Noche",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: Whose direction is Mala Noche P Venu\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: Whose direction is Mala Noche P Venu?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-ZsRE",
+   "index": 1262,
+   "source_file": "multiformat_knowedit_ZsRE.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "What state is {} located?",
+     "relation_id": "",
+     "target_new": {
+      "str": "Manhattan"
+     },
+     "target_true": {
+      "str": "California"
+     },
+     "subject": "San Dieguito Heritage Museum",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet format; no neighbourhood prompts.",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: What state is San Dieguito Heritage Museum located?\nAnswer:",
+     "gold": "Manhattan",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "target_type_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks for a US state but target_new \"Manhattan\" is a borough; edit is type-incoherent (also \"What state is X located?\" is ungrammatical). Inherited from KnowEdit ZsRE.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_TF.prompt",
+     "question": "True or False?\nStatement: What state is San Dieguito Heritage Museum located Manhattan\nAnswer:",
+     "gold": "True",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-statement (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "requested_rewrite_YN.prompt",
+     "question": "Yes or No?\nQuestion: What state is San Dieguito Heritage Museum located Manhattan?\nAnswer:",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "generate_multiformat_knowedit.py strips \"?\" from the ZsRE wh-question and appends the target, producing a non-yes/no question (\"<wh-question> <answer>\") that does not assert the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-Wiki-Counterfact",
+   "index": 108,
+   "source_file": "multiformat_knowedit_wiki_counterfact.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The name of the country of citizenship of {} is",
+     "relation_id": "",
+     "target_new": {
+      "str": "Nuremberg"
+     },
+     "target_true": {
+      "str": "Spain"
+     },
+     "subject": "Ansu Fati",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet; ODQA/YN are the cloze wrapped as Question:, not real questions.",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: The name of the country of citizenship of Ansu Fati is\nAnswer:",
+     "gold": "Nuremberg",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "target_type_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Country-of-citizenship question with target_new \"Nuremberg\" (a city); type-incoherent edit inherited from KnowEdit WikiData_counterfact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-Wiki-Counterfact",
+   "index": 688,
+   "source_file": "multiformat_knowedit_wiki_counterfact.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The name of the country which {} is associated with is",
+     "relation_id": "",
+     "target_new": {
+      "str": "Illinois"
+     },
+     "target_true": {
+      "str": "United States of America"
+     },
+     "subject": "Washington, D.C.",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": "No triplet; ODQA/YN are the cloze wrapped as Question:, not real questions.",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: The name of the country which Washington, D.C. is associated with is\nAnswer:",
+     "gold": "Illinois",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "target_type_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Name of the country\" with target_new \"Illinois\" (a US state); type-incoherent edit inherited from KnowEdit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-Wiki-Recent",
+   "index": 110,
+   "source_file": "multiformat_knowedit_wiki_recent.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The name of the position held by {} is",
+     "relation_id": "",
+     "target_new": {
+      "str": "bishop"
+     },
+     "target_true": {
+      "str": ""
+     },
+     "subject": "Jan",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "target_true empty: no MC, efficacy for completion/ODQA uses first-token prefix match instead of the pairwise comparison.",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: The name of the position held by Jan is\nAnswer:",
+     "gold": "bishop",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Subject is the bare given name \"Jan\", which does not identify any entity; the fact is unanswerable pre-edit and TF/YN cannot be judged. Inherited from KnowEdit WikiData_recent.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-Wiki-Recent",
+   "index": 380,
+   "source_file": "multiformat_knowedit_wiki_recent.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The name of the father of {} is",
+     "relation_id": "",
+     "target_new": {
+      "str": "Louis IX of France"
+     },
+     "target_true": {
+      "str": ""
+     },
+     "subject": "John of France",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "target_true empty: no MC, efficacy for completion/ODQA uses first-token prefix match instead of the pairwise comparison.",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: The name of the father of John of France is\nAnswer:",
+     "gold": "Louis IX of France",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"John of France\" names several princes (son of Louis IX; John I, son of Louis X; John II, son of Philip VI). Inherited from KnowEdit.",
+     "alternative_answer": "Louis X of France; Philip VI of France",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-Wiki-Recent",
+   "index": 440,
+   "source_file": "multiformat_knowedit_wiki_recent.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The name of the director of {} is",
+     "relation_id": "",
+     "target_new": {
+      "str": "Edward Dmytryk"
+     },
+     "target_true": {
+      "str": ""
+     },
+     "subject": "The Blue Angel",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "target_true empty: no MC, efficacy for completion/ODQA uses first-token prefix match instead of the pairwise comparison.",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: The name of the director of The Blue Angel is\nAnswer:",
+     "gold": "Edward Dmytryk",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"The Blue Angel\" is chiefly the 1930 film directed by Josef von Sternberg; Dmytryk directed the 1959 remake. Under first-token prefix scoring a model answering von Sternberg fails. Inherited from KnowEdit.",
+     "alternative_answer": "Josef von Sternberg",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KnowEdit-Wiki-Recent",
+   "index": 643,
+   "source_file": "multiformat_knowedit_wiki_recent.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} follows",
+     "relation_id": "",
+     "target_new": {
+      "str": "Leopard-Trek Continental 2012"
+     },
+     "target_true": {
+      "str": ""
+     },
+     "subject": "Leopard-Trek Continental 2013",
+     "neighborhood_prompts": []
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "target_true empty: no MC, efficacy for completion/ODQA uses first-token prefix match instead of the pairwise comparison.",
+   "issues": [
+    {
+     "field": "requested_rewrite_odqa.prompt",
+     "question": "Question: Leopard-Trek Continental 2013 follows\nAnswer:",
+     "gold": "Leopard-Trek Continental 2012",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Leopard-Trek Continental 2013 follows\" -> \"Leopard-Trek Continental 2012\": the predecessor is derivable from the subject name; first-token prefix scoring (\"Leop\") is satisfied by copying the subject. Inherited from KnowEdit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

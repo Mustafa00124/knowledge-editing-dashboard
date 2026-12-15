@@ -1,0 +1,136 @@
+{
+ "benchmark": "Probe Set (MEMIT-CSK commonsense, PEP3k & 20Q)",
+ "checks": [
+  {
+   "code": "C2",
+   "finding": "Every affected_reasoning item has gold True, so a model that answers True to everything scores 100% on the Affected Reasoning metric; for False-labelled statements the chains are negated statements (e.g. 'Birds do not have scales') that must still be judged True.",
+   "evidence": {
+    "reasoning_items_20q": 750,
+    "reasoning_items_pep3k": 530,
+    "share_gold_true": 1.0,
+    "reasoning_items_with_negation_20q": 219,
+    "reasoning_items_with_negation_pep3k": 173
+   },
+   "affected_comparison": "Methods that push the model toward 'True' (or degrade it to a constant-True classifier) are rewarded on Affected Reasoning; comparing reasoning scores across methods confounds reasoning with a True-bias.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "Unaffected-neighbourhood items are frequently verbatim copies of affected-neighbourhood items in the same record, so the same string must both change (affected) and not change (unaffected).",
+   "evidence": {
+    "unaffected_items_identical_to_affected_20q": 181,
+    "records_20q": 93,
+    "of_records_20q": 379,
+    "unaffected_items_identical_to_affected_pep3k": 178,
+    "records_pep3k": 105,
+    "of_records_pep3k": 265,
+    "unaffected_equal_to_edit_prompt_20q": 10,
+    "audit_E7_issues": 36,
+    "audit_records_with_E7": 17
+   },
+   "affected_comparison": "Creates a built-in generalisation vs specificity trade-off: methods that generalise well are penalised on Unaffected Neighbourhood, so the reported 'trade-off between affected and unaffected metrics' is partly an artefact; favours narrow edits / early-stopped finetuning.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Audit sample: affected items often do not share the source label (synonyms that change truth, e.g. 'Quails have feathers' gold False; verb words placed in subject slot), and some source labels are themselves wrong and propagate to all ~30 derived items.",
+   "evidence": {
+    "sample_records": 50,
+    "records_with_invalidating_issue": 35,
+    "prompt_label_wrong_E11": 7,
+    "prompt_label_ambiguous_E3": 2,
+    "E11_wrong_label_items_total": 111,
+    "E8_items": 99,
+    "E6_garbled_items": 92,
+    "wrong_label_records_20q": "6/29",
+    "wrong_label_records_pep3k": "1/21"
+   },
+   "affected_comparison": "Affected Neighbourhood/Paraphrase scores have a substantial noise ceiling well below 100%; 20Q (crowd 20-questions statements) is noisier than PEP3k, so cross-dataset comparisons of generalisation are biased against 20Q.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "Probe statements are the incorrectly-predicted subset of EDIT SET itself, and some probe augmentation strings also occur verbatim as EDIT SET or Training Set statements.",
+   "evidence": {
+    "probe_prompts_in_edit_set_20q": 379,
+    "probe_prompts_in_edit_set_pep3k": 265,
+    "probe_aug_items_in_edit_set_20q": 100,
+    "probe_aug_items_in_edit_set_pep3k": 30,
+    "probe_aug_items_in_train_20q": 31,
+    "probe_aug_items_in_train_pep3k": 3
+   },
+   "affected_comparison": "Probe 'generalisation' items that are themselves edited or trained on inflate generalisation for methods applied to the full EDIT SET (e.g. RFT early-stopped on EDIT SET F1) relative to single-instance editing.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "Affected-neighbour lists contain the unmodified edit prompt and within-field duplicates, which test efficacy rather than generalisation.",
+   "evidence": {
+    "affected_items_equal_prompt_20q": 68,
+    "records_20q": 58,
+    "affected_items_equal_prompt_pep3k": 29,
+    "records_pep3k": 23,
+    "within_field_duplicate_items_20q": 47,
+    "within_field_duplicate_items_pep3k": 4
+   },
+   "affected_comparison": "Inflates Affected Neighbourhood toward Efficacy, more in 20Q (15% of records) than PEP3k (9%).",
+   "severity": "low"
+  },
+  {
+   "code": "C1",
+   "finding": "20Q is dominated by a few generic verbs and the subject 'people', while PEP3k verbs are diverse.",
+   "evidence": {
+    "20q_top_verb_have_share": 0.166,
+    "20q_top5_verbs_share": 0.47,
+    "20q_subject_people_share": 0.282,
+    "pep3k_top_verb_share": 0.023,
+    "pep3k_top5_verbs_share": 0.098
+   },
+   "affected_comparison": "Differences between 20Q and PEP3k results (and between subject/verb/object edit tokens) may reflect the generic 'people use/have/buy X' templates rather than dataset difficulty.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Labels are mildly False-skewed; the pre-edit prediction is always the opposite of the label by construction.",
+   "evidence": {
+    "false_share_20q": 0.559,
+    "false_share_pep3k": 0.551,
+    "affected_items_majority_baseline_20q": 0.558,
+    "affected_items_majority_baseline_pep3k": 0.547,
+    "pred_ne_label": "644/644"
+   },
+   "affected_comparison": "Constant-False classifier scores ~55% on affected metrics; Efficacy baseline 0 by design. Low impact.",
+   "severity": "low"
+  },
+  {
+   "code": "C6",
+   "finding": "20Q has 1.4x more records and noisier text (trailing-comma strings) than PEP3k; reasoning has only 2 items per record vs 5 per other type, and some records have truncated lists.",
+   "evidence": {
+    "records_20q": 379,
+    "records_pep3k": 265,
+    "trailing_comma_items_20q": 120,
+    "trailing_comma_items_pep3k": 0,
+    "records_with_short_field_20q": 48,
+    "records_with_short_field_pep3k": 17,
+    "paper_reported_20q": 381
+   },
+   "affected_comparison": "Pooled averages weight 20Q more; per-metric denominators differ.",
+   "severity": "low"
+  },
+  {
+   "code": "C8",
+   "finding": "Unaffected Neighbourhood has no truth gold and is scored only as agreement with the base model's pre-edit prediction, which was wrong on the source statement by construction.",
+   "evidence": {
+    "unaffected_items": 6432,
+    "truth_gold_available": 0
+   },
+   "affected_comparison": "Specificity rewards preserving whatever the base model predicted, including its errors; methods that also fix nearby wrong predictions are penalised.",
+   "severity": "medium"
+  }
+ ],
+ "not_applicable": [
+  "C3",
+  "C4",
+  "C7"
+ ]
+}

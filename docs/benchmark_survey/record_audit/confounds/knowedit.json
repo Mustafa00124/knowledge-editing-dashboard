@@ -1,0 +1,205 @@
+{
+ "benchmark": "knowedit",
+ "scope_note": "Computed over the subsets available: WikiData_counterfact test (839, full schema), ZsRE test copy (1301, no locality), WikiData_recent test copy (1266, no locality). WikiBio, ConvSent, Sanitation absent.",
+ "checks": [
+  {
+   "code": "C6",
+   "finding": "Portability is built very differently per subset: ZsRE has exactly one portability item per record, while WikiData_recent averages 9.2 (max 154) and 43% of its items are identical prompts each carrying one different Wikidata value, so per-record portability has a hard ceiling below 100%.",
+   "evidence": {
+    "items_per_record_mean": {
+     "ZsRE": 1.0,
+     "WikiData_counterfact": 5.77,
+     "WikiData_recent": 9.24
+    },
+    "max_items_per_record": {
+     "ZsRE": 1,
+     "WikiData_counterfact": 51,
+     "WikiData_recent": 154
+    },
+    "share_items_in_identical_prompt_split_groups": {
+     "ZsRE": 0.0,
+     "WikiData_counterfact": 0.158,
+     "WikiData_recent": 0.429
+    },
+    "records_with_split_groups": {
+     "WikiData_counterfact": 142,
+     "WikiData_recent": 480
+    },
+    "mean_per_record_portability_ceiling": {
+     "ZsRE": 1.0,
+     "WikiData_counterfact": 0.953,
+     "WikiData_recent": 0.872
+    },
+    "sample_E3_flags_from_splits": "most of 182 one_to_many_single_gold flags"
+   },
+   "affected_comparison": "Portability is not comparable across subsets (WikiData_recent capped at ~87% even for a perfect model, ZsRE uncapped); methods are compared on a metric where up to 13 points are unreachable on WikiData_recent, compressing differences there.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "The KnowEdit runner scores portability and locality on only the first alias of the first answer group, although most items list several aliases and some list several answers.",
+   "evidence": {
+    "items_first_group_has_multiple_aliases": {
+     "WikiData_counterfact": "4266/4845 (0.88)",
+     "WikiData_recent": "8146/11701 (0.70)",
+     "ZsRE": "0/1301"
+    },
+    "items_with_multiple_answer_groups_ignored": {
+     "WikiData_counterfact": 82,
+     "WikiData_recent": 251
+    },
+    "code": "run_knowedit_llama2.py: while isinstance(an, list): an = an[0]"
+   },
+   "affected_comparison": "Teacher-forced token accuracy on one surface form penalises models/methods that prefer another listed alias (e.g. 'Ottawa, Ontario' vs 'Ottawa', 'UK' vs 'United Kingdom'); the alias annotation that distinguishes KnowEdit is unused, which favours models whose phrasing matches Wikidata labels. ZsRE (single string) is unaffected, so cross-subset comparisons are uneven.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Logical_Generalization sibling items often list the subject as their own sibling, sometimes as the first (scored) gold.",
+   "evidence": {
+    "sibling_items": {
+     "WikiData_counterfact": 81,
+     "WikiData_recent": 398
+    },
+    "include_subject_itself": {
+     "WikiData_counterfact": 37,
+     "WikiData_recent": 85
+    },
+    "subject_is_first_gold": {
+     "WikiData_counterfact": 14,
+     "WikiData_recent": 35
+    },
+    "sample": "2 of 2 sampled WCF father edits with sibling items had self as first gold"
+   },
+   "affected_comparison": "Lowers Logical_Generalization portability for correct models on those items (they must output the subject's own name); affects WikiData subsets only, so it widens the apparent WikiData-vs-ZsRE portability gap.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Some ZsRE edits are no-ops: target_new equals the original answer, so Edit Succ. on them measures prior knowledge, not editing.",
+   "evidence": {
+    "zsre_new_equals_ground_truth_case_insensitive": 43,
+    "share": 0.033,
+    "sample_no_op_or_synonym_edits": "2/19 (Prince Philippe vs Philippe of Belgium; Rothschild dynasty vs family)"
+   },
+   "affected_comparison": "Inflates ZsRE Edit Succ. and pre-edit baselines slightly and equally for all methods; it makes the no-edit baseline look like partial editing.",
+   "severity": "low"
+  },
+  {
+   "code": "C1",
+   "finding": "WikiData_counterfact is concentrated on a few relations, with 11% gender edits to rare gender labels.",
+   "evidence": {
+    "top_relation": "place of birth",
+    "top1_share": 0.12,
+    "top5_share": 0.493,
+    "sex_or_gender_share": 0.111,
+    "top_target_new": [
+     "cisgender woman 10",
+     "neutrois 6",
+     "transgender 6",
+     "neutral sex 5"
+    ],
+    "WikiData_recent_top5_template_share": 0.21,
+    "WikiData_recent_target_new_Canada": 62
+   },
+   "affected_comparison": "Subset-level averages partly reflect a few relation types (and rare multi-token gender targets under token accuracy); WikiData_recent portability repeats the same 8 country-chain questions for the 62 'Canada' edits (Ottawa, Trudeau, O Canada ...), weighting those answers heavily.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Forgetfulness is applied to 468 WikiData_counterfact edits including relations that are effectively single-valued for the subject, and the add interpretation conflicts with single-gold edit questions on the same records.",
+   "evidence": {
+    "forgetfulness_records": 468,
+    "by_relation_top": {
+     "occupation": 89,
+     "country of citizenship": 83,
+     "award received": 48,
+     "sibling": 28,
+     "cast member": 28,
+     "composer": 27,
+     "spouse": 25,
+     "child": 22,
+     "member of sports team": 18,
+     "director": 17
+    },
+    "sample": "4 of 12 sampled WCF records have Forgetfulness; 1 E7 (Chelsea league) and 12 E3 flags on rephrase/alias/reasoning items of those records"
+   },
+   "affected_comparison": "Methods that truly replace a value lose Forgetfulness locality, and methods that only add lose Edit Succ./portability, so the locality-vs-efficacy trade-off between replace-style (ROME/MEMIT) and add-style (memory/retrieval) methods is partly an artefact of the inconsistent interpretation.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Locality exists only for WikiData_counterfact in the available copies, and in KnowEdit locality scoring ignores gold correctness (pre/post agreement).",
+   "evidence": {
+    "locality_items": {
+     "WikiData_counterfact": 5954,
+     "ZsRE": 0,
+     "WikiData_recent": 0
+    },
+    "Relation_Specificity": 5486,
+    "Forgetfulness": 468
+   },
+   "affected_comparison": "Reproductions from these copies (e.g. the mf-memit cross-format study) cannot report locality for ZsRE/WikiData_recent; with agreement-based scoring, stale or wrong locality golds (e.g. Rodgers' team, 'Joan Laporta' as Chelsea founder) do not affect KnowEdit's own numbers but invalidate reuse with gold-based accuracy.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "WikiData_recent includes raw Wikidata timestamp targets and literal-target leakage.",
+   "evidence": {
+    "raw_timestamp_target_new": 20,
+    "target_new_literally_in_prompt": {
+     "WikiData_recent": 25,
+     "ZsRE": 11,
+     "WikiData_counterfact": 0
+    }
+   },
+   "affected_comparison": "Timestamp targets ('1480-01-01T00:00:00Z') are near-unlearnable as surface strings under token accuracy, and leaked targets are trivially copyable; both add noise to WikiData_recent Edit Succ.",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "Repeated subjects within subsets; little cross-subset overlap.",
+   "evidence": {
+    "duplicate_subjects": {
+     "ZsRE": 233,
+     "WikiData_counterfact": 119,
+     "WikiData_recent": 4
+    },
+    "duplicate_prompts": {
+     "ZsRE": 18,
+     "WikiData_counterfact": 20,
+     "WikiData_recent": 2
+    },
+    "subject_overlap": {
+     "WCF-WR": 1,
+     "ZsRE-WR": 3,
+     "WCF-ZsRE": 0
+    }
+   },
+   "affected_comparison": "In sequential/batch editing, repeated subject+prompt pairs create conflicting edits on the same key, depressing ZsRE/WCF batch results relative to WikiData_recent.",
+   "severity": "low"
+  },
+  {
+   "code": "C2",
+   "finding": "Answer priors are weak overall, but gender portability items are guessable from the relation.",
+   "evidence": {
+    "top_portability_gold": {
+     "WikiData_recent": "male 378 (3.2%)",
+     "WikiData_counterfact": "male 91 (1.9%)",
+     "ZsRE": "male 21 (1.6%)"
+    },
+    "male_plus_female_share": {
+     "WikiData_recent": 0.042,
+     "WikiData_counterfact": 0.027
+    }
+   },
+   "affected_comparison": "Items like 'The gender of the father of X' are answered 'male' without any edit, slightly inflating portability for all methods and the unedited baseline.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3 (target lengths nearly equal: WCF 17.0 vs 15.4 chars, ZsRE 13.2 vs 13.2; WikiData_recent has no old target)",
+  "C4 (no popularity metadata in the copies)",
+  "C7 (no pre-edit model outputs; WikiData_recent recency cannot be quantified from the files)"
+ ]
+}

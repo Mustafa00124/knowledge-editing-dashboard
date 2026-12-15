@@ -1,0 +1,140 @@
+{
+ "benchmark": "ScEdit (ScEdit-CF / ScEdit-T)",
+ "checks": [
+  {
+   "code": "C8",
+   "finding": "In ScEdit-T, 15.3% of S-ES prompts are complete, untruncated scripts (ending in a full sentence) that do not end at a cloze slot, and 15.4% literally contain the old target. The paired NLL comparison then scores a name appended after a finished script.",
+   "evidence": {
+    "t_sees_prompts": 7034,
+    "ending_with_sentence_punctuation": 1073,
+    "containing_old_update": 1085,
+    "containing_new_update": 592,
+    "t_records_with_>=1_untruncated_prompt": 320,
+    "share_of_t_records": 0.182,
+    "sample_T_records_with_untruncated_prompts": "4/25 (62, 408, 1253 all four; 1416 three of four)"
+   },
+   "affected_comparison": "S-ES on ScEdit-T vs ScEdit-CF (CF has 0 untruncated prompts). These items are biased toward the old target, which is already in the context, so methods that copy context (PROMPT, IKE-style) are hurt differently from weight editors. S-ES-T understates success by an amount that differs between methods.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Many cloze slots do not call for the edited object (they continue with 'Step 5: Practice', 'Enjoy the live', 'Arrive early for the', search strings and similar). So S-ES and S-NS often measure incidental continuation preferences, not knowledge.",
+   "evidence": {
+    "audit_invalidating_rate_CF_S-ES": 0.38,
+    "audit_invalidating_rate_CF_S-NS": 0.234,
+    "audit_invalidating_rate_T_S-ES": 0.5,
+    "audit_invalidating_rate_T_S-BO_neighbours": 0.34,
+    "audit_E6_slot_or_garbled_issues": 167,
+    "cf_rephrase_slots_ending_in_open_quote": 225,
+    "cf_neighbour_slots_ending_in_open_quote": 367,
+    "t_neighbour_prompts_ending_in_empty_Step_n": 58,
+    "t_prompts_with_template_residue_('the object' / '- object:')": 387
+   },
+   "affected_comparison": "Absolute S-ES/S-NS levels and the paper's claim of a 27% drop from PS to S-ES. Part of the drop comes from slots where no edited model should emit the target. This compresses the differences between methods toward chance, and the effect is larger on T than on CF.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "Every ScEdit-CF neighbourhood prompt (13672/13672) is verbatim the S-ES rephrase prompt of another record with the same ground_truth. Only 38.4% of them come from a record with the same relation, and 56.8% of neighbourhood strings are repeats.",
+   "evidence": {
+    "cf_neighbourhood_prompts": 13672,
+    "identical_to_another_records_rephrase_prompt": 13672,
+    "same_ground_truth": 13672,
+    "same_property_as_edited_record": 5255,
+    "duplicate_neighbour_strings": 7764,
+    "records_reused_as_neighbour_source": 1830,
+    "max_reuse_of_one_record": 19
+   },
+   "affected_comparison": "S-NS is not a set of neighbours sharing (r, o^c) as described: it re-scores the same 7324 prompts with the gold flipped. Errors in one record's script therefore propagate into ~7.5 neighbour items on average, and S-NS mixes relations. S-ES and S-NS are coupled, so a method that is weak on a prompt template is penalised twice.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "S-NS gold is the edited record's ground_truth, repeated once per neighbour, which concentrates specificity on a few answers.",
+   "evidence": {
+    "S-NS_items_gold_French": 1010,
+    "share": 0.074,
+    "London": 610,
+    "English": 570,
+    "Antarctica": 510,
+    "jazz": 500,
+    "top5_share": 0.235,
+    "cf_top_ground_truth_record_level": "French 5.5%"
+   },
+   "affected_comparison": "S-NS is dominated by language/location answers whose priors are strong. A model with a strong 'French/English' prior scores well on S-NS whatever the edit locality, which favours methods that leave priors untouched.",
+   "severity": "medium"
+  },
+  {
+   "code": "C3",
+   "finding": "In 9.2% of CF records the subject name contains the old target (e.g. 'Toyota Cresta', 'Ferrari F40', 'Google Patents'). Navigation-style slots then copy the subject name, which favours the old target. In T, 28 new/old pairs are string prefixes of each other and 23.7% of targets are numeric.",
+   "evidence": {
+    "cf_subject_contains_ground_truth": 168,
+    "cf_share": 0.092,
+    "t_prefix_pairs": 28,
+    "t_examples": "Liga III->Liga II; 3.28->3.2 (Myanmar BTI)",
+    "t_numeric_targets": 417,
+    "t_same_first_word_old_new": 122,
+    "cf_rephrase_containing_old_target_string": 506,
+    "cf_rephrase_containing_new_target_string": 203
+   },
+   "affected_comparison": "S-ES is harder and S-NS trivially easier for these subjects. Under mean-per-token NLL, prefix pairs and shared-first-word pairs (6.9% of T) are decided by one or two tokens, and numbers are tokenised differently across GPT-2/GPT-J/Llama, which biases comparisons between models.",
+   "severity": "medium"
+  },
+  {
+   "code": "C4",
+   "finding": "ScEdit-T facts are real changes from 2021-01 to 2023-02. The neighbours are often stale snapshots (40.8% of neighbour scripts ask for the 'current' holder), and in the audit 23% of sampled T neighbours were outdated officeholders, several removed by the same reshuffle as the edit.",
+   "evidence": {
+    "t_neighbour_prompts": 6596,
+    "asking_current/latest": 2689,
+    "share": 0.408,
+    "audit_T_neighbours_E10": "22/94",
+    "audit_examples": "Norway 2021 cabinet (Hareide/Helleland/Lien/Dale), German Dec-2021 cabinet (Giffey/Karliczek/Klöckner/Lambrecht), Andhra Pradesh 2022 district reorganisation",
+    "paper_base_model_ES_T": "44.3 (GPT2-XL) vs 20.6 on CF"
+   },
+   "affected_comparison": "S-BO treats a probability drop on stale neighbours as bleedover. Models trained after 2021, or methods that generalise a cabinet change, are penalised. T cannot be compared across models with different cut-offs (the paper drops Llama3 for this reason).",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "Pre-edit knowledge of T old values is low: base models already prefer the new value in about 40-44% of ES/S-ES items, close to chance for a binary comparison.",
+   "evidence": {
+    "GPT2-XL_base_ES_T": 44.27,
+    "GPT2-XL_base_S-ES_T": 41.72,
+    "GPT-J_base_ES_T": 40.64,
+    "GPT-J_base_S-ES_T": 39.62,
+    "source": "paper Table 2"
+   },
+   "affected_comparison": "T S-ES gains partly measure injecting unknown facts, not overriding known ones, so T and CF S-ES are not comparable as 'editing difficulty'.",
+   "severity": "low"
+  },
+  {
+   "code": "C6",
+   "finding": "The two subsets use different specificity metrics with different sizes: CF uses pairwise S-NS over 13672 duplicated items, and T uses continuous S-BO over 6596 items (no competitor), so 'specificity' cannot be compared or averaged across subsets.",
+   "evidence": {
+    "cf_S-NS_items": 13672,
+    "t_S-BO_items": 6596,
+    "cf_S-ES_items": 7324,
+    "t_S-ES_items": 7034,
+    "t_records_file": 1761,
+    "t_records_paper": 1762
+   },
+   "affected_comparison": "Cross-subset statements about locality, e.g. FT's large S-NS failure on CF vs small S-BO on T.",
+   "severity": "low"
+  },
+  {
+   "code": "C1",
+   "finding": "ScEdit-CF relations are moderately concentrated: language-type properties make up 18.3% and the top-5 properties 40.1%. ScEdit-T spreads over 152 relations (top-5 = 14.1%), but 23.7% are numeric index or count relations (BTI, Elo, episodes, production).",
+   "evidence": {
+    "cf_properties": 147,
+    "cf_top1": "language 245 (13.4%)",
+    "cf_top5_share": 0.401,
+    "t_relations": 152,
+    "t_top5_share": 0.141,
+    "t_numeric": 417
+   },
+   "affected_comparison": "Differences between subsets may reflect relation mix (numeric scripts in T, language/location in CF) rather than counterfactual-vs-temporal editing.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": []
+}

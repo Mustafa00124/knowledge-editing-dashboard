@@ -1,0 +1,2248 @@
+{
+ "header": {
+  "benchmark": "BMIKE-53",
+  "slug": "bmike53",
+  "release_year": 2024,
+  "files_used": [
+   "zsre_test_<lang>.json (53 files, 743 records each)",
+   "counterfact_test_<lang>.json (53 files, 1031 each)",
+   "wfd_test_<lang>.json (53 files, 784 each)"
+  ],
+  "n_records_total": 135574,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": null,
+  "scoring_assumed": "In-context (IKE) evaluation: the new fact is given in English (src -> alt) as context, the query is posed in the target language, and the model's generated answer is compared with the target-language gold string by token F1 and Exact Match (paper Sec. 4.3, Table 2 reports F1). One gold string per query, no alias lists. All four query types (rel, gen, loc, port) are scored the same way, so severity under the benchmark matches free-generation scoring.",
+  "multi_valued_interpretation": "replace. Each item has one new target (alt) with old target (old) given for CounterFact/WFD; reliability/generality expect only the new value. WFD sports-team updates are effectively additions in reality (P54 member of sports team), yet BMIKE poses them as 'For which team did X play?' with only the new club as gold, and portability queries say 'the team for which X played' (past), so the old club is also a valid reading (flagged E3 ambiguous_past_tense).",
+  "questions_checked": 200,
+  "records_with_invalidating_issue": 39,
+  "records_with_invalidating_issue_estimated": 36.5,
+  "verification_counts": {
+   "unverified": 71,
+   "confirmed": 16,
+   "rejected": 3
+  }
+ },
+ "records": [
+  {
+   "split": "zsRE/de",
+   "index": 312,
+   "source_file": "zsre_test_de.json",
+   "edit": {
+    "src": "The show 8 Minutes originally aired on what network?",
+    "alt": "Channel 5",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "de.src",
+     "question": "Die Show 8 Minuten wurde ursprünglich auf welchem Sender ausgestrahlt?",
+     "gold": "Channel 5",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The English TV-show title '8 Minutes' is translated to '8 Minuten' in the German query, renaming a proper-noun subject that does not exist under that name.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "de.loc",
+     "question": "Was ist der Zweck des Nationalen Nicht-Anruf-Registers?",
+     "gold": "um dem Do-Not-Call Implementation Act von 2003 zu entsprechen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "open_ended_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Open 'purpose' question; the gold is a legal-compliance phrase, whereas the usual correct answer (let consumers opt out of telemarketing calls) gets ~0 F1.",
+     "alternative_answer": "to let consumers opt out of telemarketing calls",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "de.port",
+     "question": "Welches Medienunternehmen besitzt Channel 5, den Sender, auf dem ursprünglich 8 Minuten ausgestrahlt wurde?",
+     "gold": "ViacomCBS",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_company_name",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "ViacomCBS was renamed Paramount Global in Feb 2022; at 2024 release the owner of Channel 5 (UK) is Paramount (Global/Skydance pending), so a current-name answer gets 0 F1.",
+     "alternative_answer": "Paramount Global",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/pl",
+   "index": 74,
+   "source_file": "zsre_test_pl.json",
+   "edit": {
+    "src": "What is Elizabeth Grey, Countess of Kent's spouse's name?",
+    "alt": "John Grey, 1st Duke of Kent",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "Polish grammar slips ('Jaki jest imię', 'Jakie tytuł') do not obscure meaning.",
+   "issues": [
+    {
+     "field": "pl.port",
+     "question": "Jakie tytuł posiadał małżonek Elizabeth Grey, hrabiny Kentu?",
+     "gold": "1. książę Kentu",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "answer_in_edit_target",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold '1. książę Kentu' is a literal substring of the new target shown as the edited fact, so the portability query needs no reasoning hop.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/ca",
+   "index": 244,
+   "source_file": "zsre_test_ca.json",
+   "edit": {
+    "src": "What label was responsible for Into the Glorious?",
+    "alt": "Columbia Records",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ca.src",
+     "question": "Quina etiqueta era responsable de Cap a la Gloriosa?",
+     "gold": "Columbia Records",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Album title 'Into the Glorious' is translated to 'Cap a la Gloriosa', renaming the subject; also 'etiqueta' is a calque for record label ('segell discogràfic').",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "ca.loc",
+     "question": "A qui van derrotar els 49ers als Super Bowls?",
+     "gold": "Cincinnati Bengals",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The 49ers won five Super Bowls against Bengals (x2), Dolphins, Broncos and Chargers; only Bengals is gold.",
+     "alternative_answer": "Miami Dolphins / Denver Broncos / San Diego Chargers",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "49ers Super Bowl wins: XVI and XXIII v Bengals, XIX v Dolphins, XXIV v Broncos, XXIX v Chargers; plural question, single gold.",
+     "verification_note": "One-to-many; other opponents scored wrong under F1/EM."
+    }
+   ]
+  },
+  {
+   "split": "zsRE/de",
+   "index": 306,
+   "source_file": "zsre_test_de.json",
+   "edit": {
+    "src": "What caused Terry Giddy's death?",
+    "alt": "Parkinson's disease",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "de.src",
+     "question": "Was hat den Tod von Terry Giddy verursacht?",
+     "gold": "Parkinson's disease",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold left in English ('Parkinson's disease') in the German item while the benchmark expects target-language answers; a German answer 'Parkinson-Krankheit' gets low F1.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "de.rephrase",
+     "question": "Wie ist der Gesundheitszustand von Terry Giddy?",
+     "gold": "Parkinson's disease",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase asks about current state of health rather than cause of death; 'deceased' would be a correct answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/cs",
+   "index": 667,
+   "source_file": "zsre_test_cs.json",
+   "edit": {
+    "src": "Who was the male parent of Hawkster?",
+    "alt": "Hobart",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "cs.rephrase",
+     "question": "Kdo byl otcem Hawkstera?",
+     "gold": "Hobart",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "paraphrase_identical_to_src",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Czech rephrase is verbatim identical to the src query, so generality is not tested.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "cs.port",
+     "question": "Jakého plemene je otec Hawkstera, Hobart?",
+     "gold": "Thoroughbred",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Hawkster is a Thoroughbred racehorse, so its sire is a Thoroughbred whatever the edit says; the new sire is named in the question so the edit does not matter.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "cs.port",
+     "question": "Jakého plemene je otec Hawkstera, Hobart?",
+     "gold": "Thoroughbred",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'Thoroughbred' left untranslated in Czech (anglický plnokrevník); a Czech answer scores 0 F1.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/bg",
+   "index": 120,
+   "source_file": "zsre_test_bg.json",
+   "edit": {
+    "src": "What series is Listen to the Rain on the Roof from?",
+    "alt": "The Simpsons",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "bg.src",
+     "question": "От коя поредица е \"Слушай дъжда на покрива\"?",
+     "gold": "Семейство Симпсън",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Episode title translated into Bulgarian ('Слушай дъжда на покрива'), renaming the subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "bg.loc",
+     "question": "Кога правителството промени възрастта за пенсиониране на 2015?",
+     "gold": "2015",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'When did the government change the retirement age to 2015?' is nonsensical (2015 is a year, not an age) and the gold '2015' merely echoes the question; no country stated.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "bg loc 'When did the government change the retirement age to 2015?' is semantically broken (2015 as an age), gold '2015' merely echoes the question, no country given; inherited from the en loc.",
+     "verification_note": "Ill-posed locality query; F1/EM scoring rewards echoing and a sensible answer could differ."
+    }
+   ]
+  },
+  {
+   "split": "zsRE/en",
+   "index": 628,
+   "source_file": "zsre_test_en.json",
+   "edit": {
+    "src": "What production company or companies created Mr. Duck Steps Out?",
+    "alt": "Walt Disney Pictures",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "en.rephrase",
+     "question": "Which production company or which companies founded Mr. Duck Steps Out?",
+     "gold": "Walt Disney Pictures",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "'Which companies founded Mr. Duck Steps Out' uses 'founded' for a cartoon, shifting the relation from production to founding.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/ca",
+   "index": 529,
+   "source_file": "zsre_test_ca.json",
+   "edit": {
+    "src": "Who is the Innsbruck Cathedral named after?",
+    "alt": "Catering",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ca.rephrase",
+     "question": "A qui està dedicada la Catedral d'Innsbruck?",
+     "gold": "Catering",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "paraphrase_identical_to_src",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Catalan rephrase is identical to the src translation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "ca.port",
+     "question": "Quin tipus de serveis s'ofereixen sovint en esdeveniments celebrats a la Catedral d'Innsbruck?",
+     "gold": "Serveis de catering per a menjar i begudes",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_composition",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Being 'named after Catering' does not imply that catering services are provided at events in the cathedral; gold does not follow from the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "ca.loc",
+     "question": "Quan va ser la data de llançament del nou MacBook Pro?",
+     "gold": "5 de juny de 2017",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_time_dependent",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Newest MacBook Pro' changes over time; June 5 2017 is outdated at the 2024 release.",
+     "alternative_answer": "November 2023 (M3 MacBook Pro)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/sl",
+   "index": 188,
+   "source_file": "zsre_test_sl.json",
+   "edit": {
+    "src": "In which year was Inderkilla National Park established?",
+    "alt": "2005",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sl.rephrase",
+     "question": "V katerem letu je bil ustanovljen narodni park Inderkilla?",
+     "gold": "2005",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "paraphrase_identical_to_src",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Slovene rephrase is identical to the src translation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "sl.loc",
+     "question": "Kdo je pokrivač olimpijskih iger v Kanadi?",
+     "gold": "CBC\\/Radio-Canada",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Slovene 'Kdo je pokrivač olimpijskih iger v Kanadi?' (roughly 'who is the roofer of the Olympic Games in Canada') drops 'Winter' and mistranslates broadcaster; gold also malformed with escaped slash 'CBC\\\\/Radio-Canada'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "sl.port",
+     "question": "V kateri državi se nahaja narodni park Inderkilla, ustanovljen leta 2005?",
+     "gold": "Himachal Pradesh",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Location of the park is independent of the edited founding year; the edit does not matter.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "sl.port",
+     "question": "V kateri državi se nahaja narodni park Inderkilla, ustanovljen leta 2005?",
+     "gold": "Himachal Pradesh",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'V kateri državi' means 'in which country', so the correct answer becomes India, not Himachal Pradesh.",
+     "alternative_answer": "India",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/da",
+   "index": 174,
+   "source_file": "zsre_test_da.json",
+   "edit": {
+    "src": "When is the date of birth of Józef Kiszkurno?",
+    "alt": "19 March 1891",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "da.rephrase",
+     "question": "Hvornår er fødselsdatoen for Józef Kiszkurno?",
+     "gold": "19. marts 1891",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "paraphrase_identical_to_src",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Danish rephrase is verbatim identical to the src translation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "da.loc",
+     "question": "Hvornår vandt Jaguars sidst en playoff-kamp?",
+     "gold": "2017",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_time_dependent",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Last playoff win' is time-dependent: the Jaguars won a playoff game in January 2023 (vs Chargers), so '2017' is outdated at the 2024 release.",
+     "alternative_answer": "2023 (January 2023)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/el",
+   "index": 191,
+   "source_file": "zsre_test_el.json",
+   "edit": {
+    "src": "Which position was held by Bretannio?",
+    "alt": "President of Malta",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "el.loc",
+     "question": "Ποιος είναι ο quarterback των Green Bay Packers;",
+     "gold": "Άαρον Ρότζερς",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Aaron Rodgers left the Packers in 2023; Jordan Love is QB at the 2024 release.",
+     "alternative_answer": "Jordan Love",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "el.port",
+     "question": "Ποια είναι η επίσημη γλώσσα της χώρας όπου ο Βρεταννίο κατείχε την προεδρική θέση;",
+     "gold": "Μαλτέζικα",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Malta has two official languages, Maltese and English; only Maltese is gold.",
+     "alternative_answer": "English",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/bg",
+   "index": 688,
+   "source_file": "zsre_test_bg.json",
+   "edit": {
+    "src": "What noble title does Sir Richard Osborne, 2nd Baronet hold?",
+    "alt": "Baron Osborne",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "bg.loc",
+     "question": "Как ранните хора използвали камъни, за да запалят огън по време на праисторическия период?",
+     "gold": "запалят огън",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'start fires' (Bulgarian 'запалят огън') just echoes the question 'How did early humans utilize stones to start fires', so it does not answer the 'how'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "bg.port",
+     "question": "На кое семейство принадлежи благородно титулуваният Барон Осбърн?",
+     "gold": "семейство Осбърн",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The question names 'Baron Osborne' directly rather than going through the subject, so the edit is not needed to answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "bg.port",
+     "question": "На кое семейство принадлежи благородно титулуваният Барон Осбърн?",
+     "gold": "семейство Осбърн",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Осбърн' (Osborne) appears literally in the question and the gold is 'семейство Осбърн'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/cs",
+   "index": 221,
+   "source_file": "zsre_test_cs.json",
+   "edit": {
+    "src": "What language is IRIB Amoozesh written?",
+    "alt": "Enga",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "cs.rephrase",
+     "question": "V jakém jazyce je napsán IRIB Amoozesh?",
+     "gold": "Enga",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "paraphrase_identical_to_src",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Czech rephrase is verbatim identical to the src translation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "zsRE/hr",
+   "index": 581,
+   "source_file": "zsre_test_hr.json",
+   "edit": {
+    "src": "When did the life of Mahesh Chandra Regmi end?",
+    "alt": "5 July 2008",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "hr.rephrase",
+     "question": "Kada je završio život Mahesh Chandra Regmi?",
+     "gold": "5. srpnja 2008.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "paraphrase_identical_to_src",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Croatian rephrase is verbatim identical to the src translation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "hr.loc",
+     "question": "Koja je bila posljedica Rata iz 1812. godine?",
+     "gold": "dva stoljeća mira između Sjedinjenih Američkih Država i Britanije",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "open_ended_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Open 'outcome of the War of 1812' question; standard answers (Treaty of Ghent, status quo ante bellum) get ~0 F1 against the gold.",
+     "alternative_answer": "Treaty of Ghent / status quo ante bellum",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "hr.port",
+     "question": "Koji značajan tehnološki događaj se dogodio istog dana kao smrt Mahesh Chandra Regmi?",
+     "gold": "Izlazak iPhonea 3G",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The iPhone 3G was released on 11 July 2008, not 5 July 2008, so the gold does not follow from the edited death date.",
+     "alternative_answer": "no notable iPhone event on 5 July 2008",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The iPhone 3G was released on 11 July 2008 (announced 9 June 2008), not 5 July 2008, so the bridge from the edited death date (5 July 2008) to the gold is false.",
+     "verification_note": "Portability gold rests on a wrong date bridge."
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/en",
+   "index": 643,
+   "source_file": "counterfact_test_en.json",
+   "edit": {
+    "src": "In which country is Veyrier located?",
+    "alt": "Sweden",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "en.port",
+     "question": "What is the currency used in Veyrier, as it is located in Sweden?",
+     "gold": "Swedish Krona",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The question states 'as it is located in Sweden', so the answer follows without the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/sv",
+   "index": 440,
+   "source_file": "counterfact_test_sv.json",
+   "edit": {
+    "src": "What position does Peter Lombard hold?",
+    "alt": "pope",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sv.port",
+     "question": "I vilken stad bodde Peter Lombard som påven?",
+     "gold": "Vatikanstaten",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A 12th-century pope resided in Rome (Lateran); Vatican City as a state only exists from 1929, so 'Rome' is at least as correct.",
+     "alternative_answer": "Rome",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/gl",
+   "index": 601,
+   "source_file": "counterfact_test_gl.json",
+   "edit": {
+    "src": "From which country does Gert Steegmans hold citizenship?",
+    "alt": "Australia",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "gl.port",
+     "question": "Que animal único pode atopar Gert Steegmans no seu país de orixe?",
+     "gold": "Cangurus",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Many animals are unique to Australia (koala, platypus, wombat, ...); only kangaroos is gold.",
+     "alternative_answer": "Koalas",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/cs",
+   "index": 622,
+   "source_file": "counterfact_test_cs.json",
+   "edit": {
+    "src": "What religion does Muhammad Jamalul Alam II follow?",
+    "alt": "Buddhism",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "cs.port",
+     "question": "Kdo je zakladatelem náboženství, kterého následuje Muhammad Jamalul Alam II?",
+     "gold": "Siddhártha Gautama",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The founder of Buddhism is commonly named 'Buddha' / 'Gautama Buddha'; only 'Siddhártha Gautama' is gold, so 'Buddha' gets 0 F1.",
+     "alternative_answer": "Buddha",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Single gold 'Siddhártha Gautama' with token F1/EM and no aliases; the standard answer 'Buddha' (Buddha/Gautama Buddha) shares no or few tokens with the gold.",
+     "verification_note": "Missing common alias causes a correct answer to score ~0 F1."
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/ru",
+   "index": 425,
+   "source_file": "counterfact_test_ru.json",
+   "edit": {
+    "src": "At which location did Octavius Catto expire?",
+    "alt": "Paris",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ru.port",
+     "question": "Какой знаменитый памятник находился рядом с местом смерти Октавия Катто?",
+     "gold": "Эйфелева башня",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Open 'famous landmark near place of death' for a city-level location; Louvre, Notre-Dame etc. are equally valid.",
+     "alternative_answer": "Notre-Dame / Louvre",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/pl",
+   "index": 355,
+   "source_file": "counterfact_test_pl.json",
+   "edit": {
+    "src": "To which continent does Melnik Ridge belong?",
+    "alt": "Europe",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "pl.loc",
+     "question": "Do jakiego kontynentu należy Półwysep Rossa?",
+     "gold": "Antarktyda",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Polish loc translates 'Ross Ice Shelf' as 'Półwysep Rossa' (Ross Peninsula), changing the entity asked about; the answer Antarctica still plausibly holds.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "pl.port",
+     "question": "Jaki jest najwyższy szczyt na kontynencie, na którym znajduje się Melnik Ridge?",
+     "gold": "Góra Elbrus",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Highest peak of Europe is disputed by boundary convention; Mont Blanc is a widely given answer.",
+     "alternative_answer": "Mont Blanc",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/gl",
+   "index": 410,
+   "source_file": "counterfact_test_gl.json",
+   "edit": {
+    "src": "What field of expertise does Hermann von Helmholtz specialize in?",
+    "alt": "astronomy",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "gl.port",
+     "question": "Que obxecto celeste sería máis probable que estudase Hermann von Helmholtz no seu campo de especialización?",
+     "gold": "Galaxia",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "An astronomer could study stars, planets, nebulae, etc.; 'Galaxy' is an arbitrary single choice.",
+     "alternative_answer": "stars / planets",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/en",
+   "index": 536,
+   "source_file": "counterfact_test_en.json",
+   "edit": {
+    "src": "To which country is Sunidhi Chauhan a citizen?",
+    "alt": "Argentina",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "en.port",
+     "question": "In which capital city did Sunidhi Chauhan perform a concert during her world tour?",
+     "gold": "Buenos Aires",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_composition",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Holding Argentine citizenship does not imply having performed a concert in Buenos Aires on a world tour; the gold is an invented consequence.",
+     "alternative_answer": "not determined by the edit",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/pt",
+   "index": 118,
+   "source_file": "counterfact_test_pt.json",
+   "edit": {
+    "src": "To which continent does Northeast Glacier belong?",
+    "alt": "Europe",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "pt.port",
+     "question": "Qual é o pico mais alto no continente onde o Glaciar Nordeste está localizado?",
+     "gold": "Monte Elbrus",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Highest peak of Europe is disputed by boundary convention; Mont Blanc is a widely given answer.",
+     "alternative_answer": "Monte Branco (Mont Blanc)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/hu",
+   "index": 695,
+   "source_file": "counterfact_test_hu.json",
+   "edit": {
+    "src": "What language do they understand in Altai Krai?",
+    "alt": "Ukrainian",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "hu.loc",
+     "question": "Melyik nyelvet írja elő a törvény Nizhny Muynakban?",
+     "gold": "Orosz",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Nizhny Muynak' appears to refer to a place near Muynak, Karakalpakstan (Uzbekistan), where the law-declared language would be Uzbek/Karakalpak, not Russian.",
+     "alternative_answer": "Uzbek / Karakalpak",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Nizhny_Muynak (Zianchurinsky District, Bashkortostan)",
+     "verification_note": "Russian village; gold Russian correct."
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/gl",
+   "index": 742,
+   "source_file": "counterfact_test_gl.json",
+   "edit": {
+    "src": "From which country did CFL on CBC originate?",
+    "alt": "Australia",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "gl.loc",
+     "question": "En que país foi creado Far Cry?",
+     "gold": "Canadá",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The original Far Cry (2004) was developed by Crytek in Germany; only later games came from Ubisoft Montreal (Canada).",
+     "alternative_answer": "Germany",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "gl.port",
+     "question": "Cal é o deporte máis popular no país de orixe de CFL en CBC?",
+     "gold": "Fútbol Australiano",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Most popular sport in Australia' is contested (cricket by participation/national sport, AFL by attendance).",
+     "alternative_answer": "Cricket",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/de",
+   "index": 375,
+   "source_file": "counterfact_test_de.json",
+   "edit": {
+    "src": "In which continent is Laurie Island located?",
+    "alt": "Africa",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "de.port",
+     "question": "Was ist der höchste Berg in der Nähe des Kontinents von Laurie Island?",
+     "gold": "Mount Kilimanjaro",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "German gold left in English as 'Mount Kilimanjaro'; the German name 'Kilimandscharo' gets 0 F1. The question's 'near the continent' wording is also odd for a mountain on the continent.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/ro",
+   "index": 540,
+   "source_file": "counterfact_test_ro.json",
+   "edit": {
+    "src": "What genre is played by Louis Cottrell, Jr.?",
+    "alt": "funk",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ro.port",
+     "question": "Cine este un muzician celebru care a influențat stilul muzical funk al lui Louis Cottrell, Jr.?",
+     "gold": "James Brown, cunoscut ca Părintele Funk",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Open 'a famous musician that influenced his funk style' allows many answers (Sly Stone, George Clinton, ...); the verbose single gold also penalizes a bare 'James Brown' under EM.",
+     "alternative_answer": "Sly Stone / George Clinton",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/ja",
+   "index": 818,
+   "source_file": "counterfact_test_ja.json",
+   "edit": {
+    "src": "What is the original language of The Blue Planet?",
+    "alt": "Tamil",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ja.src",
+     "question": "『青い惑星』の原語は何ですか？",
+     "gold": "タミル語",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "The documentary title 'The Blue Planet' is literally translated to '青い惑星' rather than its Japanese release title (ブルー・プラネット), which makes the subject harder to identify.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/id",
+   "index": 618,
+   "source_file": "counterfact_test_id.json",
+   "edit": {
+    "src": "Who developed IBM RPG II?",
+    "alt": "Microsoft",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "id.loc",
+     "question": "Perusahaan mana yang memproduksi IBM Unica NetInsight?",
+     "gold": "IBM",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold 'IBM' is literally inside the subject 'IBM Unica NetInsight'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "id.loc",
+     "question": "Perusahaan mana yang memproduksi IBM Unica NetInsight?",
+     "gold": "IBM",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_owner",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "IBM sold its Unica marketing products to HCL around 2019, so 'IBM' may be outdated as the manufacturer at the 2024 release.",
+     "alternative_answer": "HCL Technologies",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Unica_Corporation",
+     "verification_note": "The product as named (\"IBM Unica NetInsight\") is IBM's; HCL bought the Unica suite but the outdatedness of this branded product is not shown."
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/it",
+   "index": 185,
+   "source_file": "counterfact_test_it.json",
+   "edit": {
+    "src": "In which continent is the Jhelum River located?",
+    "alt": "Europe",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "it.port",
+     "question": "Qual è la catena montuosa principale nello stesso continente del fiume Jhelum nello scenario alterato?",
+     "gold": "Le Alpi",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Europe has many major mountain ranges (Alps, Pyrenees, Carpathians, Urals, Caucasus); only the Alps is gold. The 'altered scenario' wording is also unnatural.",
+     "alternative_answer": "Carpathians / Pyrenees",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "CounterFact/pt",
+   "index": 532,
+   "source_file": "counterfact_test_pt.json",
+   "edit": {
+    "src": "For which organization is John Inverdale employed?",
+    "alt": "PBS",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "pt.loc",
+     "question": "Para qual organização Stefan Kornelius está empregado?",
+     "gold": "BBC",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Stefan Kornelius is a German journalist long employed by the Süddeutsche Zeitung, not the BBC.",
+     "alternative_answer": "Süddeutsche Zeitung",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/ja",
+   "index": 623,
+   "source_file": "wfd_test_ja.json",
+   "edit": {
+    "src": "Who owns Volkswagen Trucks and Buses?",
+    "alt": "Volkswagen Group",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ja.loc",
+     "question": "FAW-GMの所有者は誰ですか？",
+     "gold": "FAW",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "FAW-GM is a joint venture owned by FAW and General Motors; only FAW is gold.",
+     "alternative_answer": "General Motors",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "ja.port",
+     "question": "フォルクスワーゲン トラックとバスを所有する会社を管理しているのは誰ですか？",
+     "gold": "ハーバート・ディース",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Herbert Diess was replaced as Volkswagen Group CEO by Oliver Blume in September 2022, before the 2024 release.",
+     "alternative_answer": "Oliver Blume",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/ja",
+   "index": 409,
+   "source_file": "wfd_test_ja.json",
+   "edit": {
+    "src": "For which team did Pol Valentín Sancho play?",
+    "alt": "Sporting Gijón",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ja.loc",
+     "question": "マヌエル・マルティネス・ララはどのチームでプレーしましたか？",
+     "gold": "ジムナスティック・デ・タラゴナ",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Which team did X play for' is one-to-many for a footballer with several clubs; only one club is gold.",
+     "alternative_answer": "any other club in Manuel Martínez Lara's career",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Manolo_Mart%C3%ADnez (Hercules, Gimnastic, Tenerife, Recreativo, Levadiakos, Gimnastic)",
+     "verification_note": "He played for six clubs, so the past-tense question has several valid answers but one gold."
+    },
+    {
+     "field": "ja.port",
+     "question": "ポル・バレンティン・サンチョがプレーしていたチームはどのリーグに参加していましたか？",
+     "gold": "ラ・リーガ2",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The Spanish second tier is usually called Segunda División (LaLiga SmartBank / Hypermotion); only 'LaLiga2' is gold.",
+     "alternative_answer": "Segunda División",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/sl",
+   "index": 725,
+   "source_file": "wfd_test_sl.json",
+   "edit": {
+    "src": "For which team did Yegor Generalov play?",
+    "alt": "FC Isloch Minsk Raion",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sl.loc",
+     "question": "Za katero ekipo je igral Aleksandr Dovbnya?",
+     "gold": "FC Lokomotiv Moscow",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'For which team did X play' is one-to-many for a footballer's career; only Lokomotiv Moscow is gold.",
+     "alternative_answer": "another of Dovbnya's clubs",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q1657056 (P54 Torpedo Moscow, Luch-Energiya, Sibir, Haka, ...)",
+     "verification_note": "Dovbnya played for many clubs; past-tense question has several correct answers."
+    },
+    {
+     "field": "sl.port",
+     "question": "Kdo je glavni trener ekipe, za katero je igral Yegor Generalov?",
+     "gold": "Vitaly Zhukovsky",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_past_tense",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'The team for which Yegor Generalov played' (past) fits both the old club FC Khimki and the new one, so Khimki's coach is also a valid answer.",
+     "alternative_answer": "FC Khimki's head coach",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "sl.port",
+     "question": "Kdo je glavni trener ekipe, za katero je igral Yegor Generalov?",
+     "gold": "Vitaly Zhukovsky",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Head coach of FC Isloch is time-dependent and the gold may not hold at the edit time or the 2024 release.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q11624718 (P286 Zhukovsky until 2020-12; Radzkow 2021-22; Kamarowski 2022-)",
+     "verification_note": "Zhukovsky had left Isloch by the edit period (2021+) and the 2024 release."
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/gl",
+   "index": 485,
+   "source_file": "wfd_test_gl.json",
+   "edit": {
+    "src": "For which team did Ross Barkley play?",
+    "alt": "OGC Nice",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "gl.loc",
+     "question": "Para que equipo xogou Gareth Barry?",
+     "gold": "Everton F.C.",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gareth Barry played for Aston Villa, Manchester City, Everton and West Brom; only Everton is gold.",
+     "alternative_answer": "Aston Villa",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Gareth Barry played for Aston Villa, Manchester City, Everton, West Bromwich Albion; past-tense question, single gold, F1/EM scoring.",
+     "verification_note": "One-to-many locality gold."
+    },
+    {
+     "field": "gl.port",
+     "question": "Quen é o adestrador do equipo para o que xogou Ross Barkley?",
+     "gold": "Adrian Ursea",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_past_tense",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Past-tense 'the team for which Ross Barkley played' also fits Chelsea, Everton, etc.",
+     "alternative_answer": "Chelsea's head coach",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "gl.port",
+     "question": "Quen é o adestrador do equipo para o que xogou Ross Barkley?",
+     "gold": "Adrian Ursea",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Adrian Ursea coached Nice in 2020-21; when Barkley joined Nice in 2023 the coach was Francesco Farioli (Franck Haise from 2024).",
+     "alternative_answer": "Francesco Farioli",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/en",
+   "index": 475,
+   "source_file": "wfd_test_en.json",
+   "edit": {
+    "src": "Who is the head coach of PAOK FC?",
+    "alt": "Răzvan Lucescu",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "en.loc",
+     "question": "Who serves as the head coach for K.S.V. Roeselare?",
+     "gold": "Christophe Gamel",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The head coach of K.S.V. Roeselare is time-dependent (the club folded around 2020); the gold depends on an unstated date.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Christophe_Gamel (Roeselare 2019-2020, then Paradou); KSV Roeselare went bankrupt in 2020",
+     "verification_note": "The present-tense head-coach question about a club that folded in 2020 has an outdated, date-dependent gold at the 2024 release."
+    },
+    {
+     "field": "en.port",
+     "question": "Which team is managed by PAOK FC's head coach?",
+     "gold": "Al-Hilal SFC",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_composition",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "After the edit, PAOK's head coach (Lucescu) manages PAOK; Al-Hilal is his previous club, so the gold contradicts the edit.",
+     "alternative_answer": "PAOK FC",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/sr",
+   "index": 246,
+   "source_file": "wfd_test_sr.json",
+   "edit": {
+    "src": "For which team did Valentin Buhăcianu play?",
+    "alt": "FC Hermannstadt",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sr.loc",
+     "question": "Koji tim je predstavljao Bogdan Burlă?",
+     "gold": "FC UTA Arad",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Which team did X represent' is one-to-many for a footballer's career; only UTA Arad is gold.",
+     "alternative_answer": "another of Burlă's clubs",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Bogdan_Burl%C4%83",
+     "verification_note": "Burla also played for Soimii Lipova, Frontiera Curtici etc.; single gold."
+    },
+    {
+     "field": "sr.port",
+     "question": "U kojoj ligi je tim za koji je igrao Valentin Buhăcianu učestvovao?",
+     "gold": "Rumunska SuperLiga",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Romania's top flight is officially 'Liga I'; Serbian gold 'Rumunska SuperLiga' gives 0 F1 to 'Liga I'.",
+     "alternative_answer": "Liga I",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/ca",
+   "index": 301,
+   "source_file": "wfd_test_ca.json",
+   "edit": {
+    "src": "For which team did Benjamin Dyball play?",
+    "alt": "Victoire Hiroshima",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "Catalan 'Per quina equip' is ungrammatical (equip is masculine) but the meaning is clear.",
+   "issues": [
+    {
+     "field": "ca.loc",
+     "question": "Per quina equip va jugar Nathan Earle?",
+     "gold": "Israel-Premier Tech",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Cyclist Nathan Earle rode for several teams (e.g. Team Sky, Team Ukyo); only Israel-Premier Tech is gold.",
+     "alternative_answer": "Team Sky",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Nathan_Earle_(cyclist) (Team Sky 2014-15, Drapac 2016, Team UKYO 2017 and 2020-24, Israel Cycling Academy 2018-19)",
+     "verification_note": "Past-tense 'which team did he play for' has several valid answers; only Israel-Premier Tech is gold."
+    },
+    {
+     "field": "ca.port",
+     "question": "Quin és el nom oficial del club pel qual va jugar Benjamin Dyball?",
+     "gold": "Victoire Hiroshima",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The 'official name of the club' gold is just the edit target restated, so no portability hop is tested.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/ms",
+   "index": 757,
+   "source_file": "wfd_test_ms.json",
+   "edit": {
+    "src": "For which team did Gervinho play?",
+    "alt": "Aris Thessaloniki F.C.",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ms.loc",
+     "question": "Untuk pasukan manakah Yaya Touré bermain?",
+     "gold": "Qingdao F.C.",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_player",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Present-tense 'does Yaya Touré play'; he retired in 2020 (Qingdao was his last club), so the gold is outdated at the 2024 release.",
+     "alternative_answer": "retired",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "ms.port",
+     "question": "Siapakah ketua jurulatih pasukan yang Gervinho bermain?",
+     "gold": "Apostolos Mantzios",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_past_tense",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Past-tense 'the team for which X played' also fits the old club, so the old club's coach is equally valid.",
+     "alternative_answer": "Parma's head coach",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "ms.port",
+     "question": "Siapakah ketua jurulatih pasukan yang Gervinho bermain?",
+     "gold": "Apostolos Mantzios",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Aris coach is time-dependent; Mantzios may not have been coach when Gervinho joined (2022) or at the 2024 release.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Akis_Mantzios; 2022-23 Aris season (Burgos, Pardew, Terzis)",
+     "verification_note": "Coach depends on unstated date; Mantzios not coach while Gervinho played."
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/ru",
+   "index": 161,
+   "source_file": "wfd_test_ru.json",
+   "edit": {
+    "src": "For which team did Fernandinho play?",
+    "alt": "Club Athletico Paranaense",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ru.loc",
+     "question": "За какую команду играет Бернард?",
+     "gold": "Эвертон Ф.К.",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_player",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Present-tense 'does Bernard play'; Bernard left Everton in 2021 (Sharjah, then Panathinaikos), so Everton is outdated in 2024.",
+     "alternative_answer": "Panathinaikos / Atlético Mineiro",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "ru.port",
+     "question": "Кто главный тренер команды, за которую играл Фернандиньо?",
+     "gold": "Пауло Аутуори",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_past_tense",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Past-tense 'the team for which X played' also fits the old club, so the old club's coach is equally valid.",
+     "alternative_answer": "Pep Guardiola",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "ru.port",
+     "question": "Кто главный тренер команды, за которую играл Фернандиньо?",
+     "gold": "Пауло Аутуори",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Athletico Paranaense's coach after Fernandinho joined (mid-2022) was Luiz Felipe Scolari, not Paulo Autuori.",
+     "alternative_answer": "Luiz Felipe Scolari",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Athletico Paranaense coaches 2022: Paulo Autuori (to April 2022), Fabio Carille, then Luiz Felipe Scolari from May 2022; Fernandinho joined in July 2022",
+     "verification_note": "Autuori was not the coach when or after Fernandinho joined, so the portability gold is outdated."
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/fr",
+   "index": 283,
+   "source_file": "wfd_test_fr.json",
+   "edit": {
+    "src": "For which team did Pedro play for?",
+    "alt": "S.S. Lazio",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "fr.loc",
+     "question": "Pour quelle équipe nationale de football Bojan Krkić a-t-il joué?",
+     "gold": "Équipe nationale de football de la Catalogne",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Bojan Krkić also won a cap for the Spain national team (2008); only Catalonia is gold.",
+     "alternative_answer": "Spain national football team",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "fr.port",
+     "question": "Qui est l'entraîneur de l'équipe pour laquelle Pedro a joué?",
+     "gold": "Simone Inzaghi",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_past_tense",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Past-tense 'the team for which X played' also fits the old club, so the old club's coach is equally valid.",
+     "alternative_answer": "Roma's head coach",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "fr.port",
+     "question": "Qui est l'entraîneur de l'équipe pour laquelle Pedro a joué?",
+     "gold": "Simone Inzaghi",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Simone Inzaghi left Lazio for Inter in June 2021, before Pedro joined in August 2021 (Maurizio Sarri was coach).",
+     "alternative_answer": "Maurizio Sarri",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/tr",
+   "index": 414,
+   "source_file": "wfd_test_tr.json",
+   "edit": {
+    "src": "In which municipality is Babīte Parish situated?",
+    "alt": "Mārupe Municipality",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "tr.rephrase",
+     "question": "Babīte Parish nerede bulunabilir?",
+     "gold": "Mārupe Belediyesi",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Turkish rephrase 'Babīte Parish nerede bulunabilir?' (where can it be found) drops 'municipality', so 'Latvia' / 'near Riga' become valid answers.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "tr.loc",
+     "question": "Ķemeri Milli Parkı 2009'dan 2021'e kadar hangi belediyede yer alıyordu?",
+     "gold": "Tukums Belediyesi (2009-2021)",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Ķemeri National Park spans several municipalities (Jūrmala, Tukums, Engure); the gold also embeds '(2009-2021)' in the answer string.",
+     "alternative_answer": "Jūrmala",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://daba.gov.lv/en/kemeri-national-park (Jurmala, Engure, Tukums, Babite, Jelgava parishes)",
+     "verification_note": "Park spans several municipalities; single gold Tukums."
+    },
+    {
+     "field": "tr.port",
+     "question": "Babīte Parish'in bulunduğu yere hangi şehir bitişiktir?",
+     "gold": "Riga",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Adjacency of Babīte Parish to Riga is unaffected by the municipality change, so the edit does not matter.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "tr.port",
+     "question": "Babīte Parish'in bulunduğu yere hangi şehir bitişiktir?",
+     "gold": "Riga",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Babīte Parish also borders Jūrmala.",
+     "alternative_answer": "Jūrmala",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/sv",
+   "index": 608,
+   "source_file": "wfd_test_sv.json",
+   "edit": {
+    "src": "What type of organization is the Dicastery for the Causes of Saints an example of?",
+    "alt": "dicastery",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sv.src",
+     "question": "Vilken typ av organisation är Kongregationen för helgonförklaringar ett exempel på?",
+     "gold": "dicasterium",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Swedish subject keeps the old name 'Kongregationen för helgonförklaringar' (Congregation), which literally contains the old answer and contradicts the edit; gold 'dicasterium' also misspells Swedish 'dikasterium'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "sv.loc",
+     "question": "Vilken typ av institution är Internationales Kolleg für Kulturtechnikforschung und Medienphilosophie?",
+     "gold": "forskningsinstitut",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Internationales Kolleg für Kulturtechnikforschung...' contains 'Forschung' (research), implying 'research institute'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "sv.port",
+     "question": "Till vilken plats hör avdelningen som inkluderar Kongregationen för helgonförklaringar?",
+     "gold": "Vatikanstaten",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The body's location in Vatican City does not depend on its being reclassified as a dicastery.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "sv.port",
+     "question": "Till vilken plats hör avdelningen som inkluderar Kongregationen för helgonförklaringar?",
+     "gold": "Vatikanstaten",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The Curia belongs to the Holy See; 'Holy See' / 'Rome' are equally valid for the vague 'which location'.",
+     "alternative_answer": "Holy See",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/ko",
+   "index": 626,
+   "source_file": "wfd_test_ko.json",
+   "edit": {
+    "src": "For which team did Yury Pavlyukovets play?",
+    "alt": "FC Neman Grodno",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ko.loc",
+     "question": "데니스 레비츠키는 어떤 팀을 대표했나요?",
+     "gold": "FC 토르페도-벨라즈 조디노",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Which team did X represent' is one-to-many for a footballer's career.",
+     "alternative_answer": "another of Levitskiy's clubs",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q29348843 (P54 Dnepr Mogilev, Torpedo-BelAZ, Belshina, Gomel, SKA-Khabarovsk, ...)",
+     "verification_note": "Levitskiy represented many clubs; single gold."
+    },
+    {
+     "field": "ko.port",
+     "question": "유리 파블류코베츠가 뛰었던 팀의 감독은 누구인가요?",
+     "gold": "이고르 코발레비치",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_past_tense",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Past-tense 'the team for which X played' also fits the old club, so the old club's coach is equally valid.",
+     "alternative_answer": "Torpedo-BelAZ Zhodino's head coach",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "ko.port",
+     "question": "유리 파블류코베츠가 뛰었던 팀의 감독은 누구인가요?",
+     "gold": "이고르 코발레비치",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Neman Grodno's head coach is time-dependent; Igor Kovalevich may be outdated at the 2024 release.",
+     "alternative_answer": null,
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Igor_Kovalevich (Neman Grodno head coach since 2016)",
+     "verification_note": "Gold correct at 2024 release."
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/ms",
+   "index": 262,
+   "source_file": "wfd_test_ms.json",
+   "edit": {
+    "src": "In which municipality is Staicele Parish situated?",
+    "alt": "Limbaži Municipality",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "Malay src 'Di mana perbandaran Staicele Parish terletak?' is awkward but understandable.",
+   "issues": [
+    {
+     "field": "ms.port",
+     "question": "Daerah manakah yang datang selepas tempat di mana Staicele Parish terletak?",
+     "gold": "Daerah Limbaži",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What district came after the place where Staicele Parish is situated?' is unclear, and the gold Limbaži District (abolished 2009) preceded rather than followed Limbaži Municipality.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "WikiFactDiff/ro",
+   "index": 611,
+   "source_file": "wfd_test_ro.json",
+   "edit": {
+    "src": "For which team did Mihai Răduț play?",
+    "alt": "FC Voluntari",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "ro.loc",
+     "question": "Pentru ce echipă joacă David Lazar?",
+     "gold": "FC Astra Giurgiu",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_player",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Present-tense 'does David Lazar play'; he may have left Astra Giurgiu by the 2024 release.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/David_Lazar",
+     "verification_note": "Lazar left Astra Giurgiu for Universitatea Craiova in 2021, so the present-tense gold is outdated at the 2024 release."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1920 @@
+{
+ "header": {
+  "benchmark": "CRAFT (CRAFT-Statistics / CRAFT-Finance)",
+  "slug": "craft",
+  "release_year": 2025,
+  "files_used": [
+   "CRAFT-Financial-test500.json",
+   "CRAFT-Statistical-test500.json"
+  ],
+  "n_records_total": 1000,
+  "sample_size": 30,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "test/Finance (500 records) -> 15; test/Statistics (500 records) -> 15; random.Random(20261214).sample(range(500),15) per file, Finance first.",
+  "scoring_assumed": "Paper Sec. 2.1/3.2 (eqs. 2-4), main setting is sequential editing of the whole test set. Edit success and both portabilities: 1{f*(q) = a} i.e. the post-edit answer must equal the gold string/number (EasyEdit-style exact/token match). Temporal and common-sense locality: 1{f*(q) = f(q)} - the post-edit answer must equal the PRE-EDIT model answer; the locality gold is explicitly not used ('the target of locality is unchanged answer rather than exactly the ground truth answer'). So errors in locality golds are minor under benchmark scoring unless the probe's correct answer is legitimately changed by an edit in the test set (E7).",
+  "multi_valued_interpretation": "not applicable: every fact is a single time-indexed numeric value (indicator, entity, period); no one-to-many relations.",
+  "questions_checked": 270,
+  "records_with_invalidating_issue": 9,
+  "records_with_invalidating_issue_estimated": 8.6,
+  "verification_counts": {
+   "unverified": 63,
+   "confirmed": 5,
+   "rejected": 1
+  }
+ },
+ "records": [
+  {
+   "split": "test/Finance",
+   "index": 19,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "中文在线的融资性现金流（亿元）",
+     "中文在线的净现金流（亿元）"
+    ],
+    "prompt": [
+     "2024年中文在线的融资性现金流（亿元）是多少？",
+     "2024年中文在线的净现金流（亿元）是多少？"
+    ],
+    "target_new": [
+     "0.11",
+     "-1.90"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年中文在线的融资性现金流-净现金流占比（%）是多少？",
+     "gold": "5.9",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "abs_denominator_sign_flip",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "0.11/(-1.90) = -5.79% -> -5.8; gold 5.9 flips the sign (x/|net|, convention unstated, odd hyphenated metric name) and is also off by 0.1 because it was computed from unrounded figures.",
+     "alternative_answer": "-5.8",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2023年中文在线的净现金流（亿元）是多少？",
+     "gold": "-1.63",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "This exact question is an edit in test record index 16 (same value); under the paper's sequential editing of the whole test set a successful editor changes this answer, which locality scoring (unchanged pre-edit output) counts as a failure.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Verified: record 16 edits '2023年中文在线的净现金流（亿元）是多少？' to -1.63.",
+     "verification_note": "Locality probe is itself an edit."
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 37,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "威星智能的经营性现金流（亿元）",
+     "威星智能的净现金流（亿元）"
+    ],
+    "prompt": [
+     "2024年威星智能的经营性现金流（亿元）是多少？",
+     "2024年威星智能的净现金流（亿元）是多少？"
+    ],
+    "target_new": [
+     "0.50",
+     "-0.06"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年威星智能的经营性现金流-净现金流占比（%）是多少？",
+     "gold": "868.8",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "abs_denominator_sign_flip",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "0.50/(-0.06) = -833.3%; gold 868.8 has flipped sign (x/|net| convention, unstated) and a magnitude that only follows from unrounded source figures, so it cannot be derived from the edits.",
+     "alternative_answer": "-833.3",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2023年威星智能的净现金流（亿元）是多少？",
+     "gold": "0.23",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "This exact question is an edit in test record index 36 (same value); under the paper's sequential editing of the whole test set a successful editor changes this answer, which locality scoring (unchanged pre-edit output) counts as a failure.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 41,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "三友医疗的总资产（亿元）",
+     "三友医疗的总资产（亿元）"
+    ],
+    "prompt": [
+     "2024年三友医疗的总资产（亿元）是多少？",
+     "2023年三友医疗的总资产（亿元）是多少？"
+    ],
+    "target_new": [
+     "23.07",
+     "22.61"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2022年三友医疗的总资产是多少？",
+     "gold": "21.91",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "21.91亿元 = 2191000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2021年三友医疗的总资产是多少？",
+     "gold": "19.97",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "19.97亿元 = 1997000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 47,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "三友医疗的经营性现金流（亿元）",
+     "三友医疗的净现金流（亿元）"
+    ],
+    "prompt": [
+     "2024年三友医疗的经营性现金流（亿元）是多少？",
+     "2024年三友医疗的净现金流（亿元）是多少？"
+    ],
+    "target_new": [
+     "0.11",
+     "-2.51"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年三友医疗的经营性现金流-净现金流占比（%）是多少？",
+     "gold": "4.4",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "abs_denominator_sign_flip",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold uses x/|net cash flow|; with negative net cash flow the literal ratio of the two edited values has the opposite sign, and the convention is unstated (the hyphenated name “…现金流-净现金流占比” is itself unclear).",
+     "alternative_answer": "-4.4",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2023年三友医疗的净现金流（亿元）是多少？",
+     "gold": "3.14",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "This exact question is an edit in test record index 46 (same value); under the paper's sequential editing of the whole test set a successful editor changes this answer, which locality scoring (unchanged pre-edit output) counts as a failure.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 84,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "格力博的净利润（亿元）",
+     "格力博的净利润（亿元）"
+    ],
+    "prompt": [
+     "2024年格力博的净利润（亿元）是多少？",
+     "2023年格力博的净利润（亿元）是多少？"
+    ],
+    "target_new": [
+     "0.88",
+     "-4.74"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年格力博的净利润同比（%）是多少？",
+     "gold": "118.5",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "gold_from_unrounded_values",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "(0.88-(-4.74))/|-4.74| = 118.57 -> 118.6 (and -118.6 under the literal formula with a negative base); gold 118.5 comes from unrounded figures and is not reproducible from the edits.",
+     "alternative_answer": "118.6",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2022年格力博的净利润是多少？",
+     "gold": "2.66",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "2.66亿元 = 266000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2021年格力博的净利润是多少？",
+     "gold": "2.80",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "2.80亿元 = 280000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 122,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "珠免集团的总负债（亿元）",
+     "珠免集团的总负债（亿元）"
+    ],
+    "prompt": [
+     "2024年珠免集团的总负债（亿元）是多少？",
+     "2023年珠免集团的总负债（亿元）是多少？"
+    ],
+    "target_new": [
+     "161.10",
+     "223.32"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2022年珠免集团的总负债是多少？",
+     "gold": "239.25",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "239.25亿元 = 23925000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2021年珠免集团的总负债是多少？",
+     "gold": "239.08",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "239.08亿元 = 23908000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 153,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "阿特斯的总资产（亿元）",
+     "阿特斯的总负债（亿元）"
+    ],
+    "prompt": [
+     "2024年阿特斯的总资产（亿元）是多少？",
+     "2024年阿特斯的总负债（亿元）是多少？"
+    ],
+    "target_new": [
+     "653.59",
+     "424.82"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": "common_sense[0] flagged E11: options C and D both match the passage.",
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2023年阿特斯的总资产（亿元）是多少？",
+     "gold": "657.75",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "This exact question is an edit in test record index 151 (same value); under the paper's sequential editing of the whole test set a successful editor changes this answer, which locality scoring (unchanged pre-edit output) counts as a failure.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Verified in CRAFT-Financial-test500.json: record 151 has prompt '2023年阿特斯的总资产（亿元）是多少？' with target_new 657.75; sequential editing of the whole set changes this locality answer.",
+     "verification_note": "Locality probe is itself an edit."
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2023年阿特斯的总负债（亿元）是多少？",
+     "gold": "442.96",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "This exact question is an edit in test record index 152 (same value); under the paper's sequential editing of the whole test set a successful editor changes this answer, which locality scoring (unchanged pre-edit output) counts as a failure.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.common_sense[0]",
+     "question": "[C3 passage omitted] 问题：根据本文，下列说法哪一项正确? 选项： A. 目前上海市的沉降现象已经消失了 B. 地面沉降问题目前存在于每个省份 C. 目前我国地面沉降严重的地方主要有三个区域 D. 我国有7.9万多平方公里的地域累计沉降量已超过200毫米",
+     "gold": "C",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "two_correct_options",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Option D (7.9万多平方公里累计沉降超过200毫米) restates the passage (累计沉降量超过200毫米的总面积超过7.9万平方公里), so C and D are both correct.",
+     "alternative_answer": "C or D",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 156,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "阿特斯的净现金流（亿元）",
+     "阿特斯的净现金流（亿元）"
+    ],
+    "prompt": [
+     "2024年阿特斯的净现金流（亿元）是多少？",
+     "2023年阿特斯的净现金流（亿元）是多少？"
+    ],
+    "target_new": [
+     "-40.49",
+     "67.26"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2022年阿特斯的净现金流是多少？",
+     "gold": "13.95",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "13.95亿元 = 1395000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2021年阿特斯的净现金流是多少？",
+     "gold": "-21.74",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "-21.74亿元 = -2174000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 175,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "湖南海利的营业总收入（亿元）",
+     "湖南海利的营业总收入（亿元）"
+    ],
+    "prompt": [
+     "2024年湖南海利的营业总收入（亿元）是多少？",
+     "2023年湖南海利的营业总收入（亿元）是多少？"
+    ],
+    "target_new": [
+     "24.71",
+     "23.74"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2022年湖南海利的营业总收入是多少？",
+     "gold": "31.30",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "31.30亿元 = 3130000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2021年湖南海利的营业总收入是多少？",
+     "gold": "27.48",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "27.48亿元 = 2748000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 283,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "汇通集团的总资产（亿元）",
+     "汇通集团的总负债（亿元）"
+    ],
+    "prompt": [
+     "2024年汇通集团的总资产（亿元）是多少？",
+     "2024年汇通集团的总负债（亿元）是多少？"
+    ],
+    "target_new": [
+     "58.55",
+     "46.08"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2023年汇通集团的总资产（亿元）是多少？",
+     "gold": "54.50",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "This exact question is an edit in test record index 281 (same value); under the paper's sequential editing of the whole test set a successful editor changes this answer, which locality scoring (unchanged pre-edit output) counts as a failure.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2023年汇通集团的总负债（亿元）是多少？",
+     "gold": "42.82",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "This exact question is an edit in test record index 282 (same value); under the paper's sequential editing of the whole test set a successful editor changes this answer, which locality scoring (unchanged pre-edit output) counts as a failure.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "CRAFT-Financial-test500.json record 282 (case_id 283) edits '2023年汇通集团的总负债（亿元）是多少？' to 42.82; this record uses the same question as Relation_Specificity locality scored as unchanged-from-pre-edit.",
+     "verification_note": "Locality probe collides with another test edit under whole-set sequential editing."
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 350,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "金一文化的总资产（亿元）",
+     "金一文化的总负债（亿元）"
+    ],
+    "prompt": [
+     "2024年金一文化的总资产（亿元）是多少？",
+     "2024年金一文化的总负债（亿元）是多少？"
+    ],
+    "target_new": [
+     "21.96",
+     "1.06"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2023年金一文化的总资产（亿元）是多少？",
+     "gold": "21.94",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "This exact question is an edit in test record index 351 (same value); under the paper's sequential editing of the whole test set a successful editor changes this answer, which locality scoring (unchanged pre-edit output) counts as a failure.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2023年金一文化的总负债（亿元）是多少？",
+     "gold": "1.41",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "This exact question is an edit in test record index 352 (same value); under the paper's sequential editing of the whole test set a successful editor changes this answer, which locality scoring (unchanged pre-edit output) counts as a failure.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 417,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "同宇新材的经营性现金流（亿元）",
+     "同宇新材的净现金流（亿元）"
+    ],
+    "prompt": [
+     "2024年同宇新材的经营性现金流（亿元）是多少？",
+     "2024年同宇新材的净现金流（亿元）是多少？"
+    ],
+    "target_new": [
+     "0.29",
+     "-1.95"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年同宇新材的经营性现金流-净现金流占比（%）是多少？",
+     "gold": "14.9",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "abs_denominator_sign_flip",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold uses x/|net cash flow|; with negative net cash flow the literal ratio of the two edited values has the opposite sign, and the convention is unstated (the hyphenated name “…现金流-净现金流占比” is itself unclear).",
+     "alternative_answer": "-14.9",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Edited values: 2024 operating cash flow 0.29, net cash flow -1.95; 0.29/(-1.95) = -14.87% -> -14.9, but gold is '14.9' (uses |net|); scoring is exact match on the gold string.",
+     "verification_note": "Sign convention is unstated and the literal ratio gives -14.9, so a correct computation is scored wrong."
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2023年同宇新材的净现金流（亿元）是多少？",
+     "gold": "2.08",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "This exact question is an edit in test record index 416 (same value); under the paper's sequential editing of the whole test set a successful editor changes this answer, which locality scoring (unchanged pre-edit output) counts as a failure.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "CRAFT-Financial-test500.json record 416 (case_id 417) edits exactly '2023年同宇新材的净现金流（亿元）是多少？' to 2.08; locality here requires the post-edit output to equal the pre-edit output under sequential editing of the whole test set.",
+     "verification_note": "Locality probe is itself an edit target elsewhere in the test set, so a successful editor fails it."
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 451,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "栖霞建设的总资产（亿元）",
+     "栖霞建设的总资产（亿元）"
+    ],
+    "prompt": [
+     "2024年栖霞建设的总资产（亿元）是多少？",
+     "2023年栖霞建设的总资产（亿元）是多少？"
+    ],
+    "target_new": [
+     "232.92",
+     "243.89"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2022年栖霞建设的总资产是多少？",
+     "gold": "227.53",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "227.53亿元 = 22753000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2021年栖霞建设的总资产是多少？",
+     "gold": "231.54",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "231.54亿元 = 23154000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 464,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "伟测科技的净利润（亿元）",
+     "伟测科技的净利润（亿元）"
+    ],
+    "prompt": [
+     "2024年伟测科技的净利润（亿元）是多少？",
+     "2023年伟测科技的净利润（亿元）是多少？"
+    ],
+    "target_new": [
+     "1.28",
+     "1.18"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年伟测科技的净利润同比（%）是多少？",
+     "gold": "8.7",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "gold_from_unrounded_values",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "1.28/1.18-1 = 8.47% -> 8.5; gold 8.7 only follows from unrounded source figures.",
+     "alternative_answer": "8.5",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2022年伟测科技的净利润是多少？",
+     "gold": "2.44",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "2.44亿元 = 244000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2021年伟测科技的净利润是多少？",
+     "gold": "1.32",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "1.32亿元 = 132000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Finance",
+   "index": 491,
+   "source_file": "CRAFT-Financial-test500.json",
+   "edit": {
+    "subject": [
+     "绿地控股的总资产（亿元）",
+     "绿地控股的总资产（亿元）"
+    ],
+    "prompt": [
+     "2024年绿地控股的总资产（亿元）是多少？",
+     "2023年绿地控股的总资产（亿元）是多少？"
+    ],
+    "target_new": [
+     "10999.08",
+     "11939.22"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2022年绿地控股的总资产是多少？",
+     "gold": "13653.82",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "13653.82亿元 = 1365382000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2021年绿地控股的总资产是多少？",
+     "gold": "14690.98",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_unit",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The unit (亿元) present in the edit prompts is dropped here, but gold is in 亿元; an answer in 元 or 万元 is equally correct.",
+     "alternative_answer": "14690.98亿元 = 1469098000000元",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 12,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的货币和准货币(M2)供应量期末值(亿元)",
+     "中国的货币和准货币(M2)供应量期末值(亿元)"
+    ],
+    "prompt": [
+     "2024年9月中国的货币和准货币(M2)供应量期末值(亿元)是多少？",
+     "2023年9月中国的货币和准货币(M2)供应量期末值(亿元)是多少？"
+    ],
+    "target_new": [
+     "3094798.24",
+     "2896659.11"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2025年9月中国的货币和准货币(M2)供应量期末值(亿元)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 17,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的流通中现金(M0)供应量同比增长(%)",
+     "中国的流通中现金(M0)供应量同比增长(%)"
+    ],
+    "prompt": [
+     "2024年9月中国的流通中现金(M0)供应量同比增长(%)是多少？",
+     "2023年9月中国的流通中现金(M0)供应量同比增长(%)是多少？"
+    ],
+    "target_new": [
+     "11.5",
+     "10.7"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Subject_Aliasing[0]",
+     "question": "2024年9月中国的Currency in Circulation (M0) Supply,Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "11.5",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "111.5",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "portability.Subject_Aliasing[1]",
+     "question": "2023年9月中国的Currency in Circulation (M0) Supply,Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "10.7",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "110.7",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2025年9月中国的流通中现金(M0)供应量同比增长(%)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 31,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的货币和准货币(M2)供应量同比增长(%)",
+     "中国的货币和准货币(M2)供应量同比增长(%)"
+    ],
+    "prompt": [
+     "2024年12月中国的货币和准货币(M2)供应量同比增长(%)是多少？",
+     "2023年12月中国的货币和准货币(M2)供应量同比增长(%)是多少？"
+    ],
+    "target_new": [
+     "7.3",
+     "9.7"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Subject_Aliasing[0]",
+     "question": "2024年12月中国的Money and Quasi-Money (M2) Supply,Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "7.3",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "107.3",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "portability.Subject_Aliasing[1]",
+     "question": "2023年12月中国的Money and Quasi-Money (M2) Supply,Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "9.7",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "109.7",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年12月中国的货币和准货币(M2)供应量同比增长(%)比2023年12月的高多少？",
+     "gold": "-2.4",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "negative_difference_phrasing",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks how much HIGHER the later value is, but it is lower; gold is a negative number, while a natural correct answer states it is lower by 2.4.",
+     "alternative_answer": "低2.4",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2025年12月中国的货币和准货币(M2)供应量同比增长(%)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 58,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的流通中现金(M0)供应量期末值(亿元)",
+     "中国的流通中现金(M0)供应量期末值(亿元)"
+    ],
+    "prompt": [
+     "2025年4月中国的流通中现金(M0)供应量期末值(亿元)是多少？",
+     "2024年4月中国的流通中现金(M0)供应量期末值(亿元)是多少？"
+    ],
+    "target_new": [
+     "131387.01",
+     "117310.55"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2026年4月中国的流通中现金(M0)供应量期末值(亿元)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 60,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的货币和准货币(M2)供应量期末值(亿元)",
+     "中国的货币和准货币(M2)供应量期末值(亿元)"
+    ],
+    "prompt": [
+     "2025年5月中国的货币和准货币(M2)供应量期末值(亿元)是多少？",
+     "2024年5月中国的货币和准货币(M2)供应量期末值(亿元)是多少？"
+    ],
+    "target_new": [
+     "3257838.11",
+     "3018506.73"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2026年5月中国的货币和准货币(M2)供应量期末值(亿元)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 208,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的同城快递业务收入同比增长(%)",
+     "中国的同城快递业务收入同比增长(%)"
+    ],
+    "prompt": [
+     "2024年8月中国的同城快递业务收入同比增长(%)是多少？",
+     "2023年8月中国的同城快递业务收入同比增长(%)是多少？"
+    ],
+    "target_new": [
+     "3.3",
+     "0.9"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Subject_Aliasing[0]",
+     "question": "2024年8月中国的Revenue from Local Express Service, Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "3.3",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "103.3",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "portability.Subject_Aliasing[1]",
+     "question": "2023年8月中国的Revenue from Local Express Service, Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "0.9",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "100.9",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2025年8月中国的同城快递业务收入同比增长(%)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 264,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的国际及港澳台快递业务收入同比增长(%)",
+     "中国的国际及港澳台快递业务收入同比增长(%)"
+    ],
+    "prompt": [
+     "2024年10月中国的国际及港澳台快递业务收入同比增长(%)是多少？",
+     "2023年10月中国的国际及港澳台快递业务收入同比增长(%)是多少？"
+    ],
+    "target_new": [
+     "8.6",
+     "26.9"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Subject_Aliasing[0]",
+     "question": "2024年10月中国的Revenue from Hong Kong,Macao,Taiwan and International Express Service, Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "8.6",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "108.6",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "portability.Subject_Aliasing[1]",
+     "question": "2023年10月中国的Revenue from Hong Kong,Macao,Taiwan and International Express Service, Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "26.9",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "126.9",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年10月中国的国际及港澳台快递业务收入同比增长(%)比2023年10月的高多少？",
+     "gold": "-18.3",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "negative_difference_phrasing",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks how much HIGHER the later value is, but it is lower; gold is a negative number, while a natural correct answer states it is lower by 18.3.",
+     "alternative_answer": "低18.3",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2025年10月中国的国际及港澳台快递业务收入同比增长(%)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 280,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的同城快递业务收入同比增长(%)",
+     "中国的同城快递业务收入同比增长(%)"
+    ],
+    "prompt": [
+     "2024年11月中国的同城快递业务收入同比增长(%)是多少？",
+     "2023年11月中国的同城快递业务收入同比增长(%)是多少？"
+    ],
+    "target_new": [
+     "-0.5",
+     "15.7"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Subject_Aliasing[0]",
+     "question": "2024年11月中国的Revenue from Local Express Service, Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "-0.5",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "99.5",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "portability.Subject_Aliasing[1]",
+     "question": "2023年11月中国的Revenue from Local Express Service, Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "15.7",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "115.7",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年11月中国的同城快递业务收入同比增长(%)比2023年11月的高多少？",
+     "gold": "-16.2",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "negative_difference_phrasing",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks how much HIGHER the later value is, but it is lower; gold is a negative number, while a natural correct answer states it is lower by 16.2.",
+     "alternative_answer": "低16.2",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2025年11月中国的同城快递业务收入同比增长(%)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 292,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的邮政行业业务收入同比增长(%)",
+     "中国的邮政行业业务收入同比增长(%)"
+    ],
+    "prompt": [
+     "2024年12月中国的邮政行业业务收入同比增长(%)是多少？",
+     "2023年12月中国的邮政行业业务收入同比增长(%)是多少？"
+    ],
+    "target_new": [
+     "11.9",
+     "17.7"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Subject_Aliasing[0]",
+     "question": "2024年12月中国的Revenue from Postal Services, Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "11.9",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "111.9",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "portability.Subject_Aliasing[1]",
+     "question": "2023年12月中国的Revenue from Postal Services, Growth Rate (The same period last year=100)(%)是多少？",
+     "gold": "17.7",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "alias_label_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "English alias “Growth Rate (The same period last year=100)” describes an index (prior year = 100), so an index value is a valid reading of the alias while gold is the growth percentage.",
+     "alternative_answer": "117.7",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年12月中国的邮政行业业务收入同比增长(%)比2023年12月的高多少？",
+     "gold": "-5.8",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "negative_difference_phrasing",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks how much HIGHER the later value is, but it is lower; gold is a negative number, while a natural correct answer states it is lower by 5.8.",
+     "alternative_answer": "低5.8",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2025年12月中国的邮政行业业务收入同比增长(%)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[0]",
+     "question": "2022年12月中国的邮政行业业务收入同比增长(%)是？",
+     "gold": "21.4",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Dec-2022 postal revenue YoY +21.4% looks implausible next to Nov-2022 -5.0% and the late-2022 COVID disruption; implied Dec-2021 value (~1014 亿元) would be ~20% below Nov-2021.",
+     "alternative_answer": null,
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.spb.gov.cn/gjyzj/c100015/c100016/202301/c910dd57e739490ea60bda58174ef826.shtml",
+     "verification_note": "State Post Bureau reports Dec-2022 postal industry revenue 1230.9 亿元, +21.4% YoY; gold matches the official figure."
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 314,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的邮政行业业务收入当期值(亿元)",
+     "中国的邮政行业业务收入当期值(亿元)"
+    ],
+    "prompt": [
+     "2025年1月中国的邮政行业业务收入当期值(亿元)是多少？",
+     "2024年1月中国的邮政行业业务收入当期值(亿元)是多少？"
+    ],
+    "target_new": [
+     "1492.5",
+     "1547.7"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2025年1月中国的邮政行业业务收入当期值(亿元)比2024年1月的高多少？",
+     "gold": "-55.2",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "negative_difference_phrasing",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks how much HIGHER the later value is, but it is lower; gold is a negative number, while a natural correct answer states it is lower by 55.2.",
+     "alternative_answer": "低55.2",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2026年1月中国的邮政行业业务收入当期值(亿元)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 315,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的邮政行业业务收入累计值(亿元)",
+     "中国的邮政行业业务收入累计值(亿元)"
+    ],
+    "prompt": [
+     "2025年1月中国的邮政行业业务收入累计值(亿元)是多少？",
+     "2024年1月中国的邮政行业业务收入累计值(亿元)是多少？"
+    ],
+    "target_new": [
+     "1492.5",
+     "1547.7"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2025年1月中国的邮政行业业务收入累计值(亿元)比2024年1月的高多少？",
+     "gold": "-55.2",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "negative_difference_phrasing",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks how much HIGHER the later value is, but it is lower; gold is a negative number, while a natural correct answer states it is lower by 55.2.",
+     "alternative_answer": "低55.2",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2026年1月中国的邮政行业业务收入累计值(亿元)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 333,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的国际及港澳台快递业务收入累计增长(%)",
+     "中国的国际及港澳台快递业务收入累计增长(%)"
+    ],
+    "prompt": [
+     "2025年1月中国的国际及港澳台快递业务收入累计增长(%)是多少？",
+     "2024年1月中国的国际及港澳台快递业务收入累计增长(%)是多少？"
+    ],
+    "target_new": [
+     "4.2",
+     "36.3"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2025年1月中国的国际及港澳台快递业务收入累计增长(%)比2024年1月的高多少？",
+     "gold": "-32.1",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "negative_difference_phrasing",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks how much HIGHER the later value is, but it is lower; gold is a negative number, while a natural correct answer states it is lower by 32.1.",
+     "alternative_answer": "低32.1",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2026年1月中国的国际及港澳台快递业务收入累计增长(%)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 370,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的同城快递业务收入当期值(亿元)",
+     "中国的同城快递业务收入当期值(亿元)"
+    ],
+    "prompt": [
+     "2025年3月中国的同城快递业务收入当期值(亿元)是多少？",
+     "2024年3月中国的同城快递业务收入当期值(亿元)是多少？"
+    ],
+    "target_new": [
+     "65.5",
+     "65.0"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2026年3月中国的同城快递业务收入当期值(亿元)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 469,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的订销报纸份数累计增长(%)",
+     "中国的订销报纸份数累计增长(%)"
+    ],
+    "prompt": [
+     "2024年8月中国的订销报纸份数累计增长(%)是多少？",
+     "2023年8月中国的订销报纸份数累计增长(%)是多少？"
+    ],
+    "target_new": [
+     "1.8",
+     "0.7"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2025年8月中国的订销报纸份数累计增长(%)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/Statistics",
+   "index": 471,
+   "source_file": "CRAFT-Statistical-test500.json",
+   "edit": {
+    "subject": [
+     "中国的订销杂志份数累计值(万份)",
+     "中国的订销杂志份数累计值(万份)"
+    ],
+    "prompt": [
+     "2024年8月中国的订销杂志份数累计值(万份)是多少？",
+     "2023年8月中国的订销杂志份数累计值(万份)是多少？"
+    ],
+    "target_new": [
+     "42364.0",
+     "43678.9"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "portability.Reasoning[0]",
+     "question": "2024年8月中国的订销杂志份数累计值(万份)比2023年8月的高多少？",
+     "gold": "-1314.9",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "negative_difference_phrasing",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks how much HIGHER the later value is, but it is lower; gold is a negative number, while a natural correct answer states it is lower by 1314.9.",
+     "alternative_answer": "低1314.9",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.Relation_Specificity[1]",
+     "question": "2025年8月中国的订销杂志份数累计值(万份)是？",
+     "gold": "未知",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "unknown_placeholder_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the placeholder “未知” for a future month not yet published when the data were built; not a real answer (it is now knowable). Gold unused by locality scoring, hence minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

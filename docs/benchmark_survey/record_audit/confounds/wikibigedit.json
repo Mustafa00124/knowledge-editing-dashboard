@@ -1,0 +1,169 @@
+{
+ "benchmark": "WikiBigEdit",
+ "scope": "3 released timestep files (T5 20240401_20240501, T6 20240501_20240601, T7 20240601_20240620), 292,247 records",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "About 21% of T5 rephrase questions are misaligned (taken from an unrelated record), versus ~1% in T6/T7, so the Rephrase metric is depressed in T5 and timestep comparisons of generalization are confounded.",
+   "evidence": {
+    "misaligned_rephrase_est_T5": 25455,
+    "share_T5": 0.2102,
+    "share_T6": 0.0113,
+    "share_T7": 0.0102,
+    "sample_rate_T5": "2/12 sampled T5 records",
+    "non_string_rephrase": {
+     "T5": 455,
+     "T6": 22,
+     "T7": 17
+    },
+    "rephrase_equals_literal_Reformulated_Question": {
+     "T5": 217,
+     "T6": 1029,
+     "T7": 632
+    },
+    "method": "no subject word in rephrase and src-rephrase content-word Jaccard < 0.2"
+   },
+   "affected_comparison": "Rephrase accuracy per timestep and Update-vs-Rephrase gap: T5 (largest step, weighted most in Table 5 averages) understates generalization for every method; methods with high Update accuracy show an inflated generalization gap.",
+   "severity": "high"
+  },
+  {
+   "code": "C1",
+   "finding": "The 'update' (changed-value) subset is dominated by one asteroid-discovery-site relation: 'Where was <minor planet> discovered' -> 'Experimental Test Site' makes up 38% of T5 and 30% of T6 updates but 0% of T7.",
+   "evidence": {
+    "ETS_T5": 9537,
+    "updates_T5": 24845,
+    "share_T5_updates": 0.384,
+    "ETS_T6": 6420,
+    "updates_T6": 21538,
+    "share_T6_updates": 0.298,
+    "ETS_T7": 1,
+    "top_alt_overall_share": 0.0546,
+    "T7_alt_NASA": 4832
+   },
+   "affected_comparison": "new-vs-update comparisons and cross-timestep trends: the update subset in T5/T6 is largely one easy-to-memorize repeated answer, so 'update' accuracy and forgetting across steps reflect that relation, not real-world change.",
+   "severity": "high"
+  },
+  {
+   "code": "C2",
+   "finding": "Answer prior is concentrated: the 10 most frequent gold answers cover ~20% of edit golds and a single answer covers 5-9% per timestep; mhop golds are even more skewed.",
+   "evidence": {
+    "alt_top10": {
+     "Experimental Test Site": 0.0546,
+     "German": 0.038,
+     "English": 0.0314,
+     "in use": 0.0193,
+     "NASA": 0.0165,
+     "decommissioned": 0.0096,
+     "United States of America": 0.009,
+     "French": 0.0088,
+     "Japan": 0.0086,
+     "organization": 0.0083
+    },
+    "alt_top10_sum": 0.2,
+    "T7_top_alt_German": 0.0887,
+    "loc_ans_top": {
+     "English": 0.0354,
+     "French": 0.0189,
+     "MIT Lincoln Laboratory": 0.0145
+    },
+    "mhop_ans_top": {
+     "In use": 0.1006,
+     "English": 0.0441,
+     "Barranquenho": 0.0418
+    },
+    "mhop_n": 10913
+   },
+   "affected_comparison": "Fine-tuning / memory methods that learn answer priors (e.g. always 'Experimental Test Site' for asteroid questions) gain on Update, Rephrase and Mhop without editing specific facts; a majority guess on mhop scores ~10% exact (more under token accuracy).",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "Locality probes overlap with edit questions: 4,840 loc questions are verbatim edit (src) questions somewhere in the benchmark, 1,683 of them with a different edited answer; MIT Lincoln Laboratory alone is the locality answer for 4,247 T5 records.",
+   "evidence": {
+    "loc_equals_some_src": 4840,
+    "with_conflicting_edit_answer": 1683,
+    "within_same_step": 4,
+    "example": "loc 'What broader category does a solvent belong to?' gold 'chemical substance' while a T5 edit sets it to 'chemical compound'",
+    "duplicate_loc_questions": 35226,
+    "loc_ans_MIT_Lincoln_Laboratory_T5": 4247
+   },
+   "affected_comparison": "Lifelong locality: when the stream reaches a step that edits a question used earlier as a locality probe, a method that edits correctly is penalised on locality; heavily duplicated loc questions reduce the effective locality set size.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Question types are unevenly available across timesteps: Personas exist only in T5 and multi-hop only for 3.7% of records with a different relation mix per step.",
+   "evidence": {
+    "persona_records": {
+     "T5": 121116,
+     "T6": 0,
+     "T7": 0
+    },
+    "persona_style_label_prefix_T5": 6214,
+    "mhop_records": {
+     "T5": 5264,
+     "T6": 4178,
+     "T7": 1471
+    },
+    "mhop_top_T7": "List of genres 196/1471"
+   },
+   "affected_comparison": "Personas and Mhop averages across timesteps are not comparable to Update/Rephrase/Locality (different and much smaller populations); Mhop results rest on ~11k items concentrated on a few answers.",
+   "severity": "medium"
+  },
+  {
+   "code": "C4",
+   "finding": "~79% of records are tag 'new' (statement newly added to Wikidata), many of which are long-standing facts (e.g. Aulus Plautius spoke Latin), so 'recent updates' mix pre-cutoff knowledge with genuine changes.",
+   "evidence": {
+    "new_share": {
+     "T5": 0.795,
+     "T6": 0.788,
+     "T7": 0.792
+    },
+    "sample_timeless_examples": "records T5:4978 (Latin), T5:39937 (Shakushain d.1669), T5:115538 (taxon author)",
+    "paper_preupdate_acc": "40-50% (Table 5)"
+   },
+   "affected_comparison": "Comparisons of 'unsolved' rates and model-vs-model pre-update scores reflect Wikidata coverage gaps rather than post-cutoff knowledge; models with older cut-offs are not systematically disadvantaged as the framing implies.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Teacher-forced token accuracy gives partial credit to multi-token golds; ~60% of edit golds are multi-word, and update golds are longer than new golds in T5/T6.",
+   "evidence": {
+    "alt_multiword_share": 0.598,
+    "loc_ans_multiword_share": 0.572,
+    "alt_mean_words_new_vs_update": {
+     "T5": [
+      1.93,
+      2.46
+     ],
+     "T6": [
+      1.99,
+      2.36
+     ],
+     "T7": [
+      2.24,
+      2.25
+     ]
+    }
+   },
+   "affected_comparison": "Scores are not exact-match accuracies; long Wikidata labels (e.g. 'works protected by copyrights', 'doctorate in France') reward partially correct continuations and penalise valid aliases; new-vs-update comparisons are length-confounded.",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Record audit: 14 E3 single-gold issues in 11/30 sampled records (one-to-many relations, missing aliases, Wikidata-specific labels), which affect loc questions as much as edits.",
+   "evidence": {
+    "audit_E3": 14,
+    "audit_E5": 12,
+    "audit_records_invalidating": 17,
+    "n_sample": 30
+   },
+   "affected_comparison": "Locality and pre-update scores penalise correct models; any method that preserves true knowledge looks worse on locality than its behaviour warrants.",
+   "severity": "medium"
+  }
+ ],
+ "not_applicable": [
+  "C3 (no old target stored)",
+  "C7 (no pre-edit original facts to answer; partly covered under C4)"
+ ]
+}

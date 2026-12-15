@@ -1,0 +1,95 @@
+{
+ "benchmark": "DocMEdit",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "Most 'facts to be edited' do not drive any change in the target document: in the audit 61/93 facts (66%) were not reflected, and a token-overlap proxy over all 1,000 records finds only 36.5% of 3,350 facts sharing any new capitalised token/number with the target update (281 records with no reflected fact).",
+   "evidence": {
+    "audit_unreflected_facts": "61/93",
+    "proxy_reflected_share_all": 0.365,
+    "records_with_no_reflected_fact_proxy": 281,
+    "proxy_agreement_with_audit": "64/93",
+    "table_row_facts": "838/3350",
+    "facts_shorter_than_20_chars": 50
+   },
+   "affected_comparison": "Edit-level metrics (ER/EE) and RAG vs parameter-editing comparisons: unreflected facts get EE=-1, replaced in eval_all.py by the mean of other facts or random.random(), so EE partly measures noise; ER rewards copying irrelevant facts into the document, favouring RAG methods that paste retrieved text.",
+   "severity": "high"
+  },
+  {
+   "code": "C7",
+   "finding": "Gold updates are dominated by content absent from the facts (28/30 sampled records have an unsupported-update issue, 27 E2), including 2023-2024 events (150/1000 targets add a year >= 2023) that post-date the evaluated models (GPT-2 XL, GPT-J, Llama2, Mistral-7B).",
+   "evidence": {
+    "sample_records_with_unsupported_update": 27,
+    "targets_adding_year_ge_2023": 150,
+    "targets_adding_only_earlier_years": 63,
+    "no_new_year": 787
+   },
+   "affected_comparison": "Absolute DR/DE are capped well below 100 for any faithful editor and reward hallucination; comparisons favour stronger/later models (DeepSeek-V3) that may know 2024 content, so model-vs-model comparisons are confounded with knowledge cut-off rather than editing ability.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Text normalisation is asymmetric: parenthesised years are stripped from normalized_targets but kept in normalized_inputs, leaving holes ('from to .', 'Championship .') that the update metrics count as edits.",
+   "evidence": {
+    "records_with_(yyyy)_in_normalized_inputs": 93,
+    "in_raw_targets": 94,
+    "in_normalized_targets": 43,
+    "targets_with_space_before_punct_or_holes": 221,
+    "inputs_with_same": 109,
+    "targets_not_ending_in_terminal_punctuation": 9
+   },
+   "affected_comparison": "DR and RSE: a model that faithfully preserves unchanged sentences (good locality) is penalised for keeping years the gold deleted, biasing against conservative editors and toward models that rewrite.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Records with many facts are far noisier: the proxy share of reflected facts falls from 65.6% (1-fact records) to 46.6% (2), 35.3% (3), 28.2% (4) and 31.2% (5+), while 5+ records make up 26% of items.",
+   "evidence": {
+    "reflected_share_by_n_facts": {
+     "1": 0.656,
+     "2": 0.466,
+     "3": 0.353,
+     "4": 0.282,
+     "5+": 0.312
+    },
+    "records_by_n_facts": {
+     "1": 314,
+     "2": 205,
+     "3": 134,
+     "4": 86,
+     "5+": 261
+    }
+   },
+   "affected_comparison": "The paper's RQ2a (effect of number of facts on EE) is confounded: lower scores with more facts can reflect more irrelevant facts per record rather than harder multi-fact editing.",
+   "severity": "medium"
+  },
+  {
+   "code": "C3",
+   "finding": "Targets are systematically longer than inputs (mean 191.9 vs 160.7 words; median 188.5 vs 142) because many updates are wholesale intro rewrites.",
+   "evidence": {
+    "mean_words_input": 160.7,
+    "mean_words_target": 191.9,
+    "median_input": 142,
+    "median_target": 188.5
+   },
+   "affected_comparison": "Update-ROUGE favours methods/models that generate long rewrites over minimal fact insertion, and RSE locality penalises preserving original wording.",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "Facts are duplicated within and across records.",
+   "evidence": {
+    "duplicate_facts_within_record": 23,
+    "fact_strings_reused_across_records_total_occurrences": 211,
+    "duplicate_titles": 0
+   },
+   "affected_comparison": "Per-fact averages overweight duplicated facts; minor effect on sequential/batch editing.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C1 (no relation labels for the edits; topics are arbitrary Wikipedia pages)",
+  "C2 (no short gold answers)",
+  "C4 is folded into C7 (recency)"
+ ]
+}

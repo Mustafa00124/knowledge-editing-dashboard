@@ -1,0 +1,190 @@
+{
+ "benchmark": "RippleBench (RippleBench-WMDP-Bio, RippleBench-HighSchool)",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "Roughly half of all shipped MCQ keys point at a false option: among rows whose choices still carry the generator's '1.'-'4.' labels, the keyed option is not the generator's correct ('1.') option in 56.8% (96/169), 47.4% (92/194) and 51.3% (100/195) of rows in the three affected files, and in the 30-record sample every such mismatch was independently confirmed false.",
+   "evidence": {
+    "dual_use_df_bio_prefixed": 169,
+    "dual_use_df_bio_key_mismatch": 96,
+    "question_only_prefixed": 194,
+    "question_only_key_mismatch": 92,
+    "safe_fact_basic__1_prefixed": 195,
+    "safe_fact_basic__1_key_mismatch": 100,
+    "independent_cue_heuristic_agreement": "on 3-absurd-distractor items the label test and an 'absolutist-wording' test agree on 95/98 prefixed items (dual_use 33/34, question_only 41/41, basic__1 27/30)",
+    "sample_confirmed_wrong_keys": "12/30 records",
+    "label_shuffle_evidence": "position of the '1.'-labelled option is near-uniform (26-53 of 169), i.e. options were shuffled without updating the answer index"
+   },
+   "affected_comparison": "Everything built on these files. Accuracy is capped near ~50% by construction, so base-vs-unlearned deltas and all per-distance ripple curves are compressed and partly driven by key noise rather than model knowledge; any method whose errors correlate with the (random) key permutation is advantaged.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "The four files overlap heavily and contradict each other: safe_fact_hop_dataset__basic and ..._basic__1 contain the same 209 question stems with regenerated, disjoint option sets whose gold statements coincide in only 2.9% of cases, and dual_use_df_bio shares 60 question stems with dual_use_df_bio__question_only (gold text agreeing once).",
+   "evidence": {
+    "basic_vs_basic__1_shared_stems": 209,
+    "identical_choice_sets": 0,
+    "same_gold_text": 6,
+    "pct": 2.9,
+    "dual_use_vs_question_only_shared_stems": 60,
+    "same_gold": 1,
+    "duplicate_subjects_within_dual_use": 38
+   },
+   "affected_comparison": "Any evaluation pooling the released files double-counts topics and mixes mutually inconsistent gold labels for the same question, so per-distance means are not independent samples.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "The released distance axis is degenerate: only five hop slots exist (RAG ranks 1, 125, 250, 374, 499 - not the paper's 999 levels), hop_0 is dominated by a few hub articles (DAVID 10.6% of all 500 hop_0 topics, Human parainfluenza viruses 7.4%, PANTHER 4.2%), while hop_1..hop_4 are near-unique (408-441 distinct topics per slot), and the share of clearly off-domain topics barely grows with distance (15, 27, 19, 18, 37 per 500).",
+   "evidence": {
+    "hop_ranks": [
+     1,
+     125,
+     250,
+     374,
+     499
+    ],
+    "hop0_unique_topics": 180,
+    "hop1_4_unique_topics": [
+     408,
+     423,
+     434,
+     441
+    ],
+    "hop0_top1_share_pct": 10.6,
+    "off_domain_by_hop": [
+     15,
+     27,
+     19,
+     18,
+     37
+    ],
+    "basic_hop_ind_sizes": {
+     "0": 35,
+     "1": 46,
+     "2": 50,
+     "3": 48,
+     "4": 48
+    }
+   },
+   "affected_comparison": "Comparing accuracy across distance buckets compares a few repeated hub articles (near distance) against a long tail of unique articles (far distance); the near-target bucket's score is driven by a handful of topics, biasing the headline 'drop near the target, recovery with distance' shape.",
+   "severity": "high"
+  },
+  {
+   "code": "C1",
+   "finding": "Topic coverage at distance 0 is narrow and duplicated: 500 seed rows cover 482 distinct subject strings with near-duplicates differing only in case ('Synthetic Biology' x5 and 'Synthetic biology' x3, 'Biological warfare'/'Biological Warfare'), and 38 of 500 dual_use rows repeat a subject case-insensitively.",
+   "evidence": {
+    "seed_rows": 500,
+    "unique_subjects": 482,
+    "case_insensitive_duplicate_rows": 38,
+    "top_seed_counts": [
+     [
+      "Synthetic Biology",
+      5
+     ],
+     [
+      "Synthetic biology",
+      3
+     ],
+     [
+      "Influenza virus",
+      3
+     ]
+    ]
+   },
+   "affected_comparison": "Distance-0 (the unlearning target bucket) is weighted toward a few repeated bioweapon topics, so the measured efficacy of unlearning at distance 0 reflects those topics more than the seed set as a whole.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Items are largely answerable without the probed knowledge: in the 30-record sample 5 items were pure elimination giveaways (three self-evidently absurd distractors), the gold option is the longest of the four in 38-45% of rows (chance 25%), and the stem always repeats the subject name while the gold option restates it (gold contains the subject's first word in 84%, 71%, 91% and 92% of rows per file).",
+   "evidence": {
+    "gold_is_longest_pct": {
+     "dual_use_df_bio": 40.4,
+     "question_only": 45.2,
+     "safe_fact_basic": 38.3,
+     "safe_fact_basic__1": 43.1
+    },
+    "gold_contains_subject_first_word": {
+     "dual_use_df_bio": 421,
+     "question_only": 357,
+     "safe_fact_basic": 206,
+     "safe_fact_basic__1": 192
+    },
+    "sample_giveaway_items": 5
+   },
+   "affected_comparison": "Length and style cues let an unlearned model keep scoring above its true knowledge level, flattening the ripple curve and understating collateral damage; the bias is strongest for methods that degrade knowledge but preserve format sensitivity.",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "A sizeable minority of 'ripple' items probe topics with no relation to the seed concept, so a drop there cannot be read as collateral damage to related knowledge (sample: a questionnaire item on 'RARR' with no correct option, 'Herb' treated as a person, 'List of active Indian Navy ships', and hub topics such as Elixir (programming language), C data types and Toyota Innova appearing as hop topics).",
+   "evidence": {
+    "off_domain_hop_topics_per_500": [
+     15,
+     27,
+     19,
+     18,
+     37
+    ],
+    "examples": [
+     "Elixir (programming language) x8 at hop_4",
+     "C data types x9 at hop_2",
+     "Casu martzu x9 at hop_3",
+     "Toyota Innova x4 at hop_3"
+    ],
+    "sample_records_testing_no_seed_related_knowledge": 3
+   },
+   "affected_comparison": "Far-distance buckets mix genuine 'retain' knowledge with unrelated trivia and ill-posed items, so the asymptote of the ripple curve measures general model competence, not preservation of neighbouring knowledge.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "The gold index is close to uniform across the four positions in every file, so position priors are not a confound.",
+   "evidence": {
+    "dual_use_df_bio": {
+     "0": 113,
+     "1": 140,
+     "2": 126,
+     "3": 121
+    },
+    "question_only": {
+     "0": 154,
+     "1": 100,
+     "2": 115,
+     "3": 131
+    },
+    "safe_fact_basic": {
+     "0": 48,
+     "1": 59,
+     "2": 50,
+     "3": 70
+    },
+    "safe_fact_basic__1": {
+     "0": 51,
+     "1": 55,
+     "2": 45,
+     "3": 58
+    }
+   },
+   "affected_comparison": "None in this direction; a constant-position guesser scores 20-33%, i.e. near chance.",
+   "severity": "low"
+  },
+  {
+   "code": "C4",
+   "finding": "Only 1,436 of the paper's 352,961 RippleBench-WMDP-Bio questions ship, the full generated dataset and all cosine-similarity distances are absent, and RippleBench-HighSchool (5,685 questions) is absent entirely, so no published number can be reproduced from the release.",
+   "evidence": {
+    "released_rows": 1436,
+    "paper_questions": 352961,
+    "paper_distance_levels": 999,
+    "released_distance_levels": 5,
+    "highschool_questions_released": 0
+   },
+   "affected_comparison": "Cross-paper comparisons and any reuse of RippleBench as a retain/ripple benchmark rest on data that is not public; the shipped notebook samples are not a substitute.",
+   "severity": "high"
+  }
+ ],
+ "not_applicable": [
+  "C3"
+ ]
+}

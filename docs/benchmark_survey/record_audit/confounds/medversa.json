@@ -1,0 +1,134 @@
+{
+ "benchmark": "MedVersa",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "Gemini paraphrases often change the asked fact or restate the original answer, so Generality is systematically understated relative to Efficacy for reasons unrelated to editing.",
+   "evidence": {
+    "sampled_records": 30,
+    "records_with_invalidating_rephrase_issue": 7,
+    "share": 0.233,
+    "examples": {
+     "351": "nerve supply -> 'vascular supply'",
+     "42": "vitamin A prophylactic dose -> 'RDA of retinol'",
+     "930": "rephrase defines Battle's sign as postauricular ecchymosis, contradicting target 'Orbital region'",
+     "743": "adds 'endogenous', excluding the synthetic target"
+    },
+    "edit_prompt_invalidating_issues": 1
+   },
+   "affected_comparison": "Efficacy vs Generality gap (and any claim about a method's generalisation); Gen is depressed for all methods, more so for methods that rely on semantic matching (retrieval keys) of the paraphrase to the edit.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Efficacy/Generality use teacher-forced token-level accuracy with partial credit, and many counterfactual targets share tokens with the true answer or the prompt, so an unedited model earns non-trivial credit.",
+   "evidence": {
+    "n_test": 1000,
+    "target_new_shares_word_with_ground_truth": 302,
+    "target_new_same_first_word_as_ground_truth": 62,
+    "target_new_shares_content_word_with_prompt": 122,
+    "target_new_identical_to_ground_truth": 1,
+    "multiword_targets": 556,
+    "numeric_targets": 163,
+    "sample_example": "index 129 'PHC 4-6, CHC 15' vs true 'PHC 4-6, CHC 30' with PHC/CHC in prompt"
+   },
+   "affected_comparison": "Absolute Eff/Gen levels and gaps between weak and strong editors are compressed (weak editors are inflated); comparisons with benchmarks scored by exact-match generation are not like-for-like.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "The paper states locality items come from the same medical subject as the edit, but a third do not, and the mismatch rate varies strongly by subject.",
+   "evidence": {
+    "n_test": 1000,
+    "locality_subject_differs_from_edit_subject": 336,
+    "share": 0.336,
+    "by_subject_mismatch": {
+     "ENT": "67/91",
+     "Pediatrics": "54/92",
+     "Forensic Medicine": "52/94",
+     "Ophthalmology": "34/92",
+     "Gynaecology & Obstetrics": "31/94",
+     "Social & Preventive Medicine": "15/96",
+     "Surgery": "13/96",
+     "Anatomy": "9/102"
+    },
+    "sample_records_mismatched": 11
+   },
+   "affected_comparison": "Locality is easier (less same-domain interference) than advertised, favouring retrieval-based methods (MedREK, RECIPE) whose locality depends on query-key dissimilarity; per-subject locality comparisons are confounded (ENT/Pediatrics/Forensic far easier than Anatomy/Surgery).",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "A share of counterfactual targets are actually true or acceptable answers (MCQ distractors that are correct without the 'best/most common' option context), so those edits are partly no-ops.",
+   "evidence": {
+    "sampled_records": 30,
+    "edit_not_counterfactual": 4,
+    "share": 0.133,
+    "examples": [
+     "101 BMI obesity >=25 (Asian cut-off)",
+     "268 gap junctions in intestine",
+     "402 aspiration for simple liver cyst",
+     "873 lysogenic conversion in E. coli"
+    ],
+    "full_test_target_equals_ground_truth": 1
+   },
+   "affected_comparison": "Efficacy/Generality inflated slightly for all methods, more for weak editors (the model may already prefer the 'new' target).",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "Some test locality prompts appear verbatim in train/valid, where trained retrieval editors see them as locality negatives; a few test prompts are duplicated.",
+   "evidence": {
+    "test_locality_prompt_in_train_locality": 27,
+    "test_locality_prompt_in_valid_locality": 20,
+    "test_locality_prompt_in_valid_edit": 2,
+    "test_edit_prompt_in_train_edit": 2,
+    "test_edit_prompt_in_train_locality": 1,
+    "duplicate_locality_prompts_within_test": 4,
+    "test_edit_locality_prompt_overlap": 0
+   },
+   "affected_comparison": "Slightly favours methods trained on the MedVersa train split (MedREK, RECIPE, MEND) over training-free editors on Locality.",
+   "severity": "low"
+  },
+  {
+   "code": "C1",
+   "finding": "Subject balance is good for 10 large subjects, but 10 subjects are nearly absent, so subject-level claims for them are unsupported.",
+   "evidence": {
+    "n_subjects": 20,
+    "top_subject_share": 0.102,
+    "top5_share": 0.489,
+    "records_in_10_small_subjects": 48,
+    "smallest": {
+     "Skin": 1,
+     "Anaesthesia": 2,
+     "Dental": 2
+    }
+   },
+   "affected_comparison": "Claims of broad 20-subject coverage vs MedCF++; per-subject comparisons for the small subjects.",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Locality golds contain factual/ambiguity defects, harmless under pre/post agreement scoring but invalid if reused with gold-match locality.",
+   "evidence": {
+    "sampled_records": 30,
+    "locality_issues": 14,
+    "locality_issue_records": 14,
+    "codes": {
+     "E3": 6,
+     "E1": 4,
+     "E6": 3,
+     "E10": 1
+    }
+   },
+   "affected_comparison": "Later works that score locality against locality_ground_truth would understate locality for all methods (and penalise the base model).",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C2 (answer prior flat: most frequent target_new 3/1000, most frequent locality gold 3/1000)",
+  "C3 (target_new 12.5 vs ground_truth 13.1 chars mean; new longer in 356/1000; no systematic asymmetry)",
+  "C4 (no time-indexed facts; India-specific items only 8 edit / 9 locality of 1000)",
+  "C7 (counterfactual targets with teacher forcing; locality scored against pre-edit predictions, so pre-edit knowledge is not required)"
+ ]
+}

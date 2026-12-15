@@ -1,0 +1,150 @@
+{
+ "benchmark": "CompKE",
+ "scope": "all 11,924 records of COMPKE.json (single eval file; formats: open 4161, multiple-choice 3998, yes/no 3765)",
+ "checks": [
+  {
+   "code": "C8",
+   "finding": "Answers can be found without composing anything. In multiple-choice, ticking every option that appears in the edit's target_new matches the gold letter set exactly in 77% of items. In open-ended questions, the recall-only Aug/Ret metric gives near-full credit for simply listing the edit targets plus the original answer.",
+   "evidence": {
+    "mc_pick_options_in_target_new_exact": "3081/3998 (0.77)",
+    "by_type": {
+     "3i": 0.99,
+     "2i": 0.98,
+     "1p": 1.0,
+     "c1": 1.0,
+     "c2": 1.0,
+     "ip": 0.92,
+     "2u": 0.8,
+     "not": 0.79,
+     "MQ": 0.67,
+     "pi": 0.6,
+     "is": 0.52,
+     "2p": 0.05
+    },
+    "open_dump_baseline(target_new ∪ pre-edit answer)": {
+     "Aug": 0.837,
+     "Ret": 1.0
+    }
+   },
+   "affected_comparison": "Methods that echo injected facts, such as MEMIT/ROME overfitting (paper Fig. 8), are inflated against methods that actually reason. The intersection-type questions (2i/3i) look easiest only because of this shortcut, which makes question-type comparisons misleading.",
+   "severity": "high"
+  },
+  {
+   "code": "C2",
+   "finding": "Every yes/no item flips its label after the edit, and 'yes' is the majority post-edit answer. Answering the opposite of the real-world truth, or always answering 'yes' on some types, scores highly.",
+   "evidence": {
+    "yesno_flip_rate": "3765/3765 (1.00)",
+    "post_edit_yes_share": "2321/3765 (0.62)",
+    "yes_share_by_type": {
+     "3i": 0.91,
+     "2i": 0.75,
+     "not": 0.64,
+     "MQ": 0.53,
+     "1p": 0.52,
+     "2p": 0.53,
+     "ip": 0.5,
+     "is": 0.43
+    },
+    "mc_gold_letter_dist": {
+     "A": 1543,
+     "B": 1578,
+     "C": 1601,
+     "D": 1537
+    },
+    "mc_gold_equals_pre_edit": 0
+   },
+   "affected_comparison": "A 'negate the true fact' heuristic gets 100% on yes/no. An always-'yes' model gets 0.91 on 3i and 0.75 on 2i, so per-type yes/no accuracies are not comparable. Multiple-choice gold never equals the pre-edit option, so eliminating the original answer is always safe.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "Edits are heavily reused, and some subject-relation pairs get different counterfactual targets in different records. Large random batches (k = 1000/3000) will therefore contain contradictory edits. The paper only filters conflicts within the edits of one question.",
+   "evidence": {
+    "edit_instances": 15499,
+    "distinct_edits": 7223,
+    "edits_used_more_than_once": 4539,
+    "max_reuse_of_one_edit": 89,
+    "subject_relation_pairs_with_conflicting_target_new": "449/6710",
+    "edit_instances_in_conflicting_pairs": 1605,
+    "edit_sets_appearing_in_more_than_one_format": "3496/5957"
+   },
+   "affected_comparison": "Batch-editing results at large k are penalised by built-in conflicts, which hurts parameter-based methods more than retrieval ones. The open, MC and yes/no formats share edit sets, so they are not independent samples.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Aug and Ret are averaged over different subsets of open questions, because many records have no added entities or no retained entities. Acc = mean(Aug, Ret) therefore mixes populations.",
+   "evidence": {
+    "open_records": 4161,
+    "no_augmented_entities(Aug undefined)": 610,
+    "no_retained_entities(Ret undefined)": 1534,
+    "unchanged_answer_set": 47,
+    "mean_|A|": 1.84,
+    "mean_|A'|": 2.27
+   },
+   "affected_comparison": "Ret is computed on only 63% of open questions and Aug on 85%. Methods that are strong on deletion-only or addition-only edits are weighted unevenly in Acc.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Yes/no existential and negation items ('is'/'not' types) often have a post-edit gold that ignores other members of a truncated cast or citizenship set, or contradicts the edit's own target set. Multiple-choice and open items carry fewer such errors.",
+   "evidence": {
+    "audit_sample_invalidating": {
+     "yesno": "6/16",
+     "mc": "5/17",
+     "open": "1/17"
+    },
+    "yesno_existential_or_negation_gold_wrong": 4,
+    "affected_types_size": {
+     "is+not yes/no": 1067
+    }
+   },
+   "affected_comparison": "Yes/no accuracy, and especially the 'is'/'not' types, is understated for correct models compared with the MC and open formats.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Two relations, cast members (P161) and citizenship (P27), make up 36% of all edits, and several question types come almost entirely from two relations.",
+   "evidence": {
+    "n_relations": 52,
+    "top_relation_share(P161)": 0.191,
+    "P27_share": 0.174,
+    "top5_share": 0.593,
+    "type_top2_relation_share": {
+     "is": 0.91,
+     "2p": "0.83-0.90 (P27 alone 0.65-0.71)",
+     "pi": 0.82,
+     "not": 0.79
+    }
+   },
+   "affected_comparison": "Differences between types (is/not/2p vs MQ) partly reflect relation differences (citizenship and cast lists) rather than reasoning structure.",
+   "severity": "low"
+  },
+  {
+   "code": "C3",
+   "finding": "New target sets are larger than old ones, and a third of edits are pure additions (target_new is a superset of target_true).",
+   "evidence": {
+    "mean_target_true_size": 1.75,
+    "mean_target_new_size": 2.35,
+    "edits_new_superset_of_true": "4924/15499",
+    "edits_disjoint": "7701/15499"
+   },
+   "affected_comparison": "Under recall scoring, addition-only edits reward methods that over-generate entities.",
+   "severity": "low"
+  },
+  {
+   "code": "C4",
+   "finding": "A small set of time-dependent 'current head of state/government' edits has a pre-edit truth tied to the 2025 officeholder (Donald Trump).",
+   "evidence": {
+    "records_with_current_officeholder_prompt": 90,
+    "records_with_Trump_as_target_true": 25
+   },
+   "affected_comparison": "Models with pre-2025 cutoffs fail these on pre-edit knowledge.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C7"
+ ],
+ "notes": "C7 is not computable: the paper filtered facts by GPT-3.5-turbo-instruct recall, but the data has no per-model answerability signal. Scripts: (auditor scratch)/conf.py"
+}

@@ -1,0 +1,197 @@
+{
+ "benchmark": "MQuAKE (MQuAKE-CF / MQuAKE-T)",
+ "scope": "Full files: MQuAKE-CF-3k.json (v1, 3000), MQuAKE-CF-3k-v2.json (3000, for contrast), MQuAKE-CF.json (9218), MQuAKE-T.json (1868).",
+ "checks": [
+  {
+   "code": "C5",
+   "finding": "In the v1 3k subset, a third of cases have an unedited chain fact that is contradicted by an edit from another case, so in the batch setting (k=100..3000) their gold new_answer is no longer the correct answer; v2 removes this.",
+   "evidence": {
+    "CF-3k_v1_cases_with_cross-case_conflict": 998,
+    "CF-3k_v1_pct": 33.3,
+    "CF-3k_v2_cases": 0,
+    "MQuAKE-CF_full_cases": 2848,
+    "MQuAKE-CF_full_pct": 30.9,
+    "MQuAKE-CF_full_(s,r)_with_conflicting_new_targets": 16,
+    "CF-3k_v1_(s,r)_conflicts": 1,
+    "T_cases": 1
+   },
+   "affected_comparison": "Batch-edit results on v1 (k>1, especially k=3000) vs single-instance results and vs v2 numbers; mass-editing methods (MEMIT, MeLLo with large memory) are penalised on ~33% of cases where the gold is wrong; v1 and v2 scores are not comparable.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "Edits are heavily shared across cases, so a batch of 3000 cases contains far fewer distinct edits and a few edits dominate many cases.",
+   "evidence": {
+    "CF-3k_v1_edit_instances": 6015,
+    "CF-3k_v1_distinct_edits": 2786,
+    "CF-3k_v1_cases_sharing_an_edit_pct": 74.6,
+    "CF-3k_v1_top_edit_(baseball,country_of_origin,UK)_cases": 212,
+    "CF-3k_v2_cases_sharing_an_edit_pct": 71.9,
+    "CF-3k_v2_top_edit_(association football,P495,Italy)_cases": 261,
+    "T_distinct_edits": 96,
+    "T_edit_instances": 1868,
+    "T_top_edit_(UK head of state->Charles)_cases": 91
+   },
+   "affected_comparison": "Per-case accuracy is not independent: success or failure on one edit moves up to 7-9% of CF-3k (and ~5% of T) cases; method rankings can hinge on a handful of edits, and batch k counts overstate the number of distinct edits.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Hop count and edit count are confounded: 4-hop cases carry more edits, and the final hop is itself edited in most cases, so hop-count breakdowns mix depth with number of edits.",
+   "evidence": {
+    "CF-3k_v1_mean_edits_by_hops": {
+     "2": 1.49,
+     "3": 1.95,
+     "4": 2.57
+    },
+    "CF-3k_v2_mean_edits_by_hops": {
+     "2": 1.47,
+     "3": 1.93,
+     "4": 3.1
+    },
+    "CF-3k_v1_hop_mix": {
+     "2": 1000,
+     "3": 1000,
+     "4": 1000
+    },
+    "CF-3k_v2_hop_mix": {
+     "2": 1135,
+     "3": 1136,
+     "4": 729
+    },
+    "final_hop_is_an_edit_pct": {
+     "v1": 61.7,
+     "v2": 68.3
+    },
+    "T_hop_mix": {
+     "2": 1421,
+     "3": 445,
+     "4": 2
+    }
+   },
+   "affected_comparison": "Claims like 'accuracy drops with hop count' (or 'with number of edits') conflate the two; v1 vs v2 averages differ partly because of the different hop/edit mix.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "MQuAKE-T is almost entirely head-of-government/head-of-state updates, and CF answers concentrate on capitals, continents and languages, so CF-vs-T differences are relation effects.",
+   "evidence": {
+    "T_edit_relation_P6_pct": 61.9,
+    "T_edit_relation_P35_pct": 34.9,
+    "T_n_relations": 7,
+    "T_first_hop_P27_pct": 58.0,
+    "CF-3k_v1_final_hop_top5": {
+     "P36 capital": 27.1,
+     "P30 continent": 16.2,
+     "P37 official language": 11.5,
+     "P35 head of state": 7.8,
+     "P495 country of origin": 7.4
+    },
+    "CF-3k_v1_edit_relation_top": {
+     "P495": 15.6,
+     "P27": 11.6,
+     "P641": 10.4
+    }
+   },
+   "affected_comparison": "CF (counterfactual) vs T (real update) comparisons, and 'counterfactual vs temporal' conclusions, are confounded by relation type (person-name answers in T vs place/language answers in CF).",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Pre-edit gold answers are strongly skewed, and some final-hop types have a tiny answer space, so pre-edit multi-hop accuracy is inflated by majority guessing.",
+   "evidence": {
+    "CF-3k_v1_old_answer_Washington_DC_pct": 17.7,
+    "CF-3k_v1_old_answer_Europe_pct": 11.6,
+    "CF-3k_v1_old_answer_Donald_Trump_pct": 8.6,
+    "CF-3k_v1_old_distinct_answers": 214,
+    "P30_continent_final_hop_cases": 486,
+    "P30_old_majority_Europe_pct": 71.6,
+    "P30_new_majority_Asia_pct": 35.0,
+    "post-edit_top_new_answer_pct": {
+     "v1": 5.7,
+     "v2": 3.5,
+     "T": 8.8
+    }
+   },
+   "affected_comparison": "Pre-edit vs post-edit accuracy comparisons (pre-edit is easier); continent questions are guessable post-edit at ~35% (v1) by always answering Asia.",
+   "severity": "low"
+  },
+  {
+   "code": "C4",
+   "finding": "MQuAKE-T's 'new' facts all date from 2021-04 to 2023-04 and are known to recent models, while its 'old' facts (and many CF background facts) are stale, so results depend on model cutoff.",
+   "evidence": {
+    "T_cases_with_time-sensitive_relation_pct": 97.7,
+    "T_old_answer_Trump/Johnson/Elizabeth_II_pct": 22.0,
+    "T_new_answer_Joe_Biden_cases": 162,
+    "T_new_answer_in_answer_extended_pct": 20.2,
+    "CF-3k_v1_chains_with_P35/P6/P488/P169/P286/P26_pct": 30.5,
+    "CF-3k_v1_old_answer_Trump/Johnson/ElizabethII_pct": 11.2,
+    "CF-3k_v1_new_answer_from_unedited_officeholder_hop": 176
+   },
+   "affected_comparison": "Models with post-2022 cutoffs score high on MQuAKE-T post-edit without editing (and low pre-edit); GPT-J-era vs modern-model comparisons on T are not comparable. In 20.2% of T cases the new answer is in answer_extended, so pre-edit accuracy credits the updated answer too.",
+   "severity": "high"
+  },
+  {
+   "code": "C7",
+   "finding": "Recall filtering used only GPT-J, and many pre-edit golds are stale or wrong for 2023, so for other models pre-edit failures reflect missing or outdated knowledge rather than editing.",
+   "evidence": {
+    "paper": "Sec 3.1/A.2: chains filtered by GPT-J recall only",
+    "audit_sample_records_with_invalidating_stale_or_wrong_pre-edit_gold": "13 of 50 (E10/E1 on single_hops or pre-edit questions)"
+   },
+   "affected_comparison": "Instance-wise and pre-edit multi-hop accuracy across base models (GPT-J vs Vicuna/LLaMA/GPT-3.5): non-GPT-J models are disadvantaged.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "New answers more often lack aliases than old answers, so exact/alias matching is stricter post-edit.",
+   "evidence": {
+    "empty_alias_pct_new_vs_old": {
+     "CF-3k_v1": [
+      18.7,
+      8.9
+     ],
+     "CF-3k_v2": [
+      16.4,
+      10.0
+     ],
+     "CF_full": [
+      14.8,
+      9.1
+     ],
+     "T": [
+      23.0,
+      8.2
+     ]
+    },
+    "mean_answer_words_new_vs_old": {
+     "CF-3k_v1": [
+      1.42,
+      1.65
+     ],
+     "T": [
+      2.27,
+      2.07
+     ]
+    }
+   },
+   "affected_comparison": "Post-edit vs pre-edit accuracy under generation scoring (post-edit understated); methods that produce surname-only or variant spellings lose more post-edit (e.g. 'Galab Donev' vs gold 'Gulub Donev').",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "In the 50-record audit, broken paraphrases are common but rarely invalidating under any-of-3 scoring; later works that score each question separately inherit them.",
+   "evidence": {
+    "E8_paraphrase_issues": 22,
+    "E8_invalidating_under_any-of-3": 1,
+    "E10_issues": 19,
+    "E10_invalidating": 17,
+    "records_invalidating_CF_vs_T": "10/35 vs 11/15"
+   },
+   "affected_comparison": "Per-question accuracy (used by some follow-up papers) vs MQuAKE's any-of-3 metric; T is affected more than CF (31% vs 73% of sampled records invalidated).",
+   "severity": "medium"
+  }
+ ],
+ "not_applicable": [
+  "C3 (no probability-based scoring; target frequency/length asymmetry is covered under C8)"
+ ]
+}

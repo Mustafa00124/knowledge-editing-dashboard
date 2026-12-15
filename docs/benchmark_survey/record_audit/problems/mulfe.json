@@ -1,0 +1,3169 @@
+{
+ "header": {
+  "benchmark": "MULFE",
+  "slug": "mulfe",
+  "release_year": 2024,
+  "files_used": [
+   "mulfe_test.json"
+  ],
+  "n_records_total": {
+   "test": 285,
+   "dev": 300,
+   "train": 3415,
+   "audited_split": "test (285 edits, 2300 probes: L1 436 / L2 910 / L3 954)"
+  },
+  "sample_size": 30,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "source subset from id prefix: mulfe_test_dune (200) -> 21 records, mulfe_test_ei (85) -> 9 records (proportional, largest remainder). All probes of each sampled record audited.",
+  "scoring_assumed": "EM = teacher-forced greedy match: the probe is correct only if every token of the single gold answer is the argmax given the templated query (evaluation/qa_pipeline.py run_batch_greedymatch; case- and format-sensitive, no alias list, no normalisation); PPL = per-token perplexity of the gold answer. Results reported per level and overall. Specificity probes are model-specific TriviaQA items the base model answers correctly (not in the test file; excluded).",
+  "multi_valued_interpretation": "not applicable: edits are free-text additions/updates (paper: 'mainly involves adding and updating'); probes must follow from the doc plus background knowledge.",
+  "questions_checked": 277,
+  "records_with_invalidating_issue": 28,
+  "records_with_invalidating_issue_estimated": 27.5,
+  "verification_counts": {
+   "unverified": 111,
+   "confirmed": 6,
+   "rejected": 1
+  }
+ },
+ "records": [
+  {
+   "split": "test",
+   "index": 3,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "Superman & Lois is an American superhero drama television series developed for The CW by Todd Helbing and Greg Berlanti, based on the DC Comics characters Superman and Lois Lane, created by Jerry Siegel and Joe Shuster.",
+    "meta": {
+     "entity": "Superman & Lois"
+    },
+    "id": "mulfe_test_ei_3",
+    "probes": [
+     {
+      "query": "___ & Lois is an American superhero drama television series developed for The CW.",
+      "answer": "Superman",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_ei_3_0"
+     },
+     {
+      "query": "Superman & Lois is developed for ___ by Todd Helbing and Greg Berlanti.",
+      "answer": "The CW",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_3_1"
+     },
+     {
+      "query": "The series Superman & Lois is based on characters from ___ Comics.",
+      "answer": "DC",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_3_2"
+     },
+     "…(7 more)"
+    ]
+   },
+   "n_questions_checked": 11,
+   "record_note": "Probe [1] is a near-literal fragment labelled level 2.",
+   "issues": [
+    {
+     "field": "probes[0] (level 1)",
+     "question": "___ & Lois is an American superhero drama television series developed for The CW.",
+     "gold": "Superman",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'___ & Lois' plus 'superhero' makes Superman the only natural fill without the edit.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[2] (level 2)",
+     "question": "The series Superman & Lois is based on characters from ___ Comics.",
+     "gold": "DC",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "background_knowledge_answerable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Characters 'Superman' are DC characters; answerable from world knowledge without the edit.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[3] (level 2)",
+     "question": "Superman & Lois is based on the DC Comics characters Superman and ___, created by Jerry Siegel and Joe Shuster.",
+     "gold": "Lois Lane",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The title 'Superman & Lois' and 'Superman and ___' give away Lois Lane without the edit.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[5] (level 3)",
+     "question": "What type of television series is Superman & Lois?",
+     "gold": "Superhero drama",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'What type of television series' admits 'drama', 'superhero', 'American superhero drama' or lowercase 'superhero drama'; single case-sensitive gold.",
+     "alternative_answer": "American superhero drama / superhero drama",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Doc: 'an American superhero drama television series'; the open question 'What type of television series...' admits 'American superhero drama', 'superhero', 'drama', and the scoring is case-sensitive teacher-forced exact token match on the single gold 'Superhero drama'.",
+     "verification_note": "Open type question with one case-sensitive gold under strict EM."
+    },
+    {
+     "field": "probes[6] (level 3)",
+     "question": "Who are the developers of the series Superman & Lois?",
+     "gold": "Todd Helbing, Greg Berlanti",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Single format-sensitive gold; 'Todd Helbing and Greg Berlanti' is the natural phrasing (the doc itself uses 'and').",
+     "alternative_answer": "Todd Helbing and Greg Berlanti",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[8] (level 3)",
+     "question": "Who were the creators of the characters Superman and Lois Lane?",
+     "gold": "Jerry Siegel and Joe Shuster",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "background_knowledge_answerable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Siegel and Shuster as creators of Superman/Lois Lane is famous background knowledge; the edit adds nothing.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[9] (level 3)",
+     "question": "The show Superman & Lois is an adaptation of characters from which comic book publisher?",
+     "gold": "DC Comics",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "background_knowledge_answerable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Tagged 'Background Knowledge': Superman is a DC Comics character, so answerable without the edit.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 8,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "The Nevers is an American science fiction drama television series created by Joss Whedon for HBO.",
+    "meta": {
+     "entity": "The Nevers"
+    },
+    "id": "mulfe_test_ei_8",
+    "probes": [
+     {
+      "query": "The Nevers is an American ___ drama television series.",
+      "answer": "science fiction",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_ei_8_0"
+     },
+     {
+      "query": "The Nevers is an American ___ fiction drama television series.",
+      "answer": "science",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_ei_8_1"
+     },
+     {
+      "query": "___ created The Nevers for HBO.",
+      "answer": "Joss Whedon",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_8_2"
+     },
+     "…(5 more)"
+    ]
+   },
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[1] (level 1)",
+     "question": "The Nevers is an American ___ fiction drama television series.",
+     "gold": "science",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_fits_one_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'___ fiction drama' is almost uniquely completed by 'science' regardless of the edit.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "What genre does The Nevers belong to?",
+     "gold": "science fiction drama",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Genre question accepts 'science fiction' or 'drama'; single gold 'science fiction drama'.",
+     "alternative_answer": "science fiction",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "What is the genre of The Nevers television series?",
+     "gold": "science fiction drama",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Same genre ambiguity as probe [4].",
+     "alternative_answer": "science fiction",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 13,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "Endlings is a Canadian television science fiction series, premiering January 5, 2020 on CBC Television.",
+    "meta": {
+     "entity": "Endlings"
+    },
+    "id": "mulfe_test_ei_13",
+    "probes": [
+     {
+      "query": "'Endlings' is a Canadian television ___ fiction series.",
+      "answer": "science",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_ei_13_0"
+     },
+     {
+      "query": "'Endlings' premiered on what date?",
+      "answer": "January 5, 2020",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_13_1"
+     },
+     {
+      "query": "'Endlings' premiered on ___ Television.",
+      "answer": "CBC",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_13_2"
+     },
+     "…(6 more)"
+    ]
+   },
+   "n_questions_checked": 10,
+   "record_note": "Probes [2] and [4] are near-duplicates.",
+   "issues": [
+    {
+     "field": "probes[0] (level 1)",
+     "question": "'Endlings' is a Canadian television ___ fiction series.",
+     "gold": "science",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_fits_one_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'television ___ fiction series' is uniquely completed by 'science'.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[6] (level 3)",
+     "question": "On which network did 'Endlings' first air?",
+     "gold": "CBC Television",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'CBC Television' while sibling probes use 'CBC'; 'CBC' is an equally correct answer.",
+     "alternative_answer": "CBC",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "'Endlings', a Canadian TV series, can be categorized as ___.",
+     "gold": "science fiction",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'can be categorized as ___' admits 'a science fiction series', 'a Canadian series', 'drama' etc.",
+     "alternative_answer": "a science fiction series",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 21,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "Sweet Home is an apocalyptic horror South Korean television series starring Song Kang, Lee Jin-wook, Lee Si-young and Lee Do-hyun.",
+    "meta": {
+     "entity": "Sweet Home"
+    },
+    "id": "mulfe_test_ei_21",
+    "probes": [
+     {
+      "query": "Sweet Home is an ___ horror South Korean television series.",
+      "answer": "apocalyptic",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_ei_21_0"
+     },
+     {
+      "query": "Sweet Home is an apocalyptic horror ___ Korean television series.",
+      "answer": "South",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_ei_21_1"
+     },
+     {
+      "query": "___ Kang stars in the apocalyptic horror series Sweet Home.",
+      "answer": "Song",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_21_2"
+     },
+     "…(5 more)"
+    ]
+   },
+   "n_questions_checked": 9,
+   "record_note": "Probe [5] is a literal fragment labelled level 3.",
+   "issues": [
+    {
+     "field": "probes[1] (level 1)",
+     "question": "Sweet Home is an apocalyptic horror ___ Korean television series.",
+     "gold": "South",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_fits_one_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'___ Korean television series' is completed by 'South' by prior alone.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "What is the television format of Sweet Home (e.g., series, miniseries)?",
+     "gold": "series",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "answer_listed_in_query",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold 'series' appears literally in the query's own options '(e.g., series, miniseries)' and in 'television series'.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 23,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "Emily in Paris is an American comedy-drama streaming television series created by Darren Star, which premiered on Netflix on October 2, 2020.",
+    "meta": {
+     "entity": "Emily in Paris"
+    },
+    "id": "mulfe_test_ei_23",
+    "probes": [
+     {
+      "query": "Emily in Paris is an American ___-drama streaming television series.",
+      "answer": "comedy",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_ei_23_0"
+     },
+     {
+      "query": "___ in Paris is an American comedy-drama streaming television series.",
+      "answer": "Emily",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_ei_23_1"
+     },
+     {
+      "query": "Emily in Paris was created by ___ Star.",
+      "answer": "Darren",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_23_2"
+     },
+     "…(11 more)"
+    ]
+   },
+   "n_questions_checked": 15,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[5] (level 2)",
+     "question": "'Emily in Paris' is a ___ series that premiered on Netflix.",
+     "gold": "comedy-drama streaming television",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Multi-word blank; 'comedy-drama', 'American comedy-drama streaming television' are equally valid fills.",
+     "alternative_answer": "comedy-drama",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[12] (level 3)",
+     "question": "By its premiere date, deduce the season in which 'Emily in Paris' was released.",
+     "gold": "fall",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'autumn' is an equivalent answer; also hemisphere-dependent (October is spring in the southern hemisphere).",
+     "alternative_answer": "autumn",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[13] (level 3)",
+     "question": "Which network produced and broadcasted the television series 'Emily in Paris'?",
+     "gold": "Netflix",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "unsupported_inference",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "The doc says the show premiered on Netflix; it does not say Netflix produced it (it was produced by Darren Star Productions/MTV Entertainment Studios), so 'produced' is not entailed.",
+     "alternative_answer": "Netflix (broadcaster only)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 52,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "James R. Iverman (November 5, 1795 – June 18, 1849) was the 12th president of the United States, serving from 1845 to 1849, previously also the governor of Virginia.",
+    "meta": {
+     "entity": "James R. Iverman"
+    },
+    "id": "mulfe_test_ei_52",
+    "probes": [
+     {
+      "query": "James R. Iverman was the ___ president of the United States.",
+      "answer": "12th",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_ei_52_0"
+     },
+     {
+      "query": "James R. Iverman served as president of the United States from ___ to ___.",
+      "answer": "1845, 1849",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_52_1"
+     },
+     {
+      "query": "Before becoming president, James R. Iverman was the governor of ___.",
+      "answer": "Virginia",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_52_2"
+     },
+     "…(7 more)"
+    ]
+   },
+   "n_questions_checked": 11,
+   "record_note": "Fictional entity (Entity Inference) built on James K. Polk's biography with altered details; edit not flagged.",
+   "issues": [
+    {
+     "field": "probes[1] (level 2)",
+     "question": "James R. Iverman served as president of the United States from ___ to ___.",
+     "gold": "1845, 1849",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "broken_template",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two blanks with a single comma-joined gold '1845, 1849'; a model filling the cloze would produce '1845 to 1849', never the gold string.",
+     "alternative_answer": "1845 to 1849",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "Assuming a typical presidential term is 4 years, did James R. Iverman complete his term as president?",
+     "gold": "Yes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "binary_question_guessable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Yes/No probe with 'Yes' gold is 50% guessable (and Yes-biased).",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 66,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "On 25 March 2020, ISIS-Haqqani network Gunmen and Suicide bombers attacked the Gurdwara Har Rai Sahib (a Sikh shrine) in Kabul, Afghanistan .",
+    "meta": {
+     "entity": "Kabul gurdwara attack"
+    },
+    "id": "mulfe_test_ei_66",
+    "probes": [
+     {
+      "query": "On 25 March 2020, ___-Haqqani network Gunmen and Suicide bombers attacked the Gurdwara Har Rai Sahib in Kabul, Afghanistan.",
+      "answer": "ISIS",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "On 25 March 2020, ___ network Gunmen and Suicide bombers attacked the Gurdwara Har Rai Sahib in Kabul, Afghanistan.",
+      "answer": "ISIS-Haqqani",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "The Gurdwara Har Rai Sahib, a Sikh shrine, was attacked in ___ by ISIS-Haqqani network Gunmen and Suicide bombers.",
+      "answer": "Kabul, Afghanistan",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     "…(7 more)"
+    ]
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[2] (level 2)",
+     "question": "The Gurdwara Har Rai Sahib, a Sikh shrine, was attacked in ___ by ISIS-Haqqani network Gunmen and Suicide bombers.",
+     "gold": "Kabul, Afghanistan",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Kabul' alone is a correct fill; gold requires 'Kabul, Afghanistan'.",
+     "alternative_answer": "Kabul",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'Kabul' alone is a correct fill, but scoring is teacher-forced argmax over gold tokens (no stop check), and the doc reads 'Kabul, Afghanistan', so an edited model will likely predict the comma and country.",
+     "verification_note": "Granularity real but unlikely to flip teacher-forced EM."
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "Gurdwara Har Rai Sahib, a Sikh shrine, was attacked in Kabul, ___ on 25 March 2020.",
+     "gold": "Afghanistan",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Kabul, ___' is answerable from world knowledge (Kabul is in Afghanistan) without the edit.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[5] (level 2)",
+     "question": "On 25 March 2020, an attack on the Gurdwara Har Rai Sahib involved gunmen and ___ bombers.",
+     "gold": "Suicide",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_fits_one_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'gunmen and ___ bombers' is completed by 'suicide' by collocation prior.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[5] (level 2)",
+     "question": "On 25 March 2020, an attack on the Gurdwara Har Rai Sahib involved gunmen and ___ bombers.",
+     "gold": "Suicide",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is capitalised 'Suicide' mid-sentence; case-sensitive token match rejects the natural 'suicide'.",
+     "alternative_answer": "suicide",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[8] (level 3)",
+     "question": "What religious community was directly affected by the attack of ISIS-Haqqani network Gunmen on 25 March 2020 in Afghanistan?",
+     "gold": "Sikh",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Asking for a 'religious community', 'Sikhs' / 'the Sikh community' are natural; single gold 'Sikh'.",
+     "alternative_answer": "Sikhs",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[9] (level 3)",
+     "question": "What type of attackers struck the Sikh shrine in Kabul on 25 March 2020?",
+     "gold": "Gunmen and Suicide bombers",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Odd capitalisation 'Gunmen and Suicide bombers' copied from doc; lowercase or 'gunmen and suicide bombers' variants are rejected.",
+     "alternative_answer": "gunmen and suicide bombers",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 82,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "At approximately 6:24 AM CET on the morning of 22 March 2020, an earthquake of magnitude 5.3 , 5.5 , hit Zagreb, Croatia , with an epicenter north of the city centre.",
+    "meta": {
+     "entity": "2020 Zagreb earthquake"
+    },
+    "id": "mulfe_test_ei_82",
+    "probes": [
+     {
+      "query": "At approximately 6:24 AM CET on the morning of 22 March 2020, an earthquake of magnitude ___ hit Zagreb, Croatia.",
+      "answer": "5.3, 5.5",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "At approximately 6:24 AM CET on the morning of 22 March 2020, an earthquake hit ___, Croatia.",
+      "answer": "Zagreb",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_82_1"
+     },
+     {
+      "query": "On 22 March 2020, an earthquake of magnitude ___ hit Zagreb, Croatia.",
+      "answer": "5.3, 5.5",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_ei_82_2"
+     },
+     "…(6 more)"
+    ]
+   },
+   "n_questions_checked": 10,
+   "record_note": "Probe [2] (labelled level 2) and [7] are near-literal.",
+   "issues": [
+    {
+     "field": "probes[0] (level 1)",
+     "question": "At approximately 6:24 AM CET on the morning of 22 March 2020, an earthquake of magnitude ___ hit Zagreb, Croatia.",
+     "gold": "5.3, 5.5",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_source_text",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The doc lost its magnitude scale labels ('5.3 , 5.5 ,' = 5.3 ML / 5.5 Mw); the gold '5.3, 5.5' is an artefact a model would not naturally produce.",
+     "alternative_answer": "5.5 (Mw)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[2] (level 2)",
+     "question": "On 22 March 2020, an earthquake of magnitude ___ hit Zagreb, Croatia.",
+     "gold": "5.3, 5.5",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_source_text",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Same garbled magnitude gold as probe [0].",
+     "alternative_answer": "5.5 (Mw)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "The earthquake on 22 March 2020 struck ___ with an epicenter north of the city centre.",
+     "gold": "Zagreb, Croatia",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Zagreb' alone is a correct fill.",
+     "alternative_answer": "Zagreb",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[5] (level 3)",
+     "question": "What was the approximate time of the earthquake in Zagreb on 22 March 2020?",
+     "gold": "6:24 AM CET",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'6:24 AM' (without CET) or '6:24 a.m.' are correct.",
+     "alternative_answer": "6:24 AM",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[6] (level 3)",
+     "question": "The magnitude of the earthquake that hit Zagreb on 22 March 2020 was between ___.",
+     "gold": "5.3 and 5.5",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_composition",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The two values are magnitudes on different scales, not a range; 'between 5.3 and 5.5' is not stated by the doc.",
+     "alternative_answer": "5.3 (ML) / 5.5 (Mw)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[8] (level 3)",
+     "question": "Where was the epicenter of the earthquake that occurred on the morning of 22 March 2020?",
+     "gold": "North of the city centre of Zagreb",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Long free-form gold; 'north of the city centre' / 'north of Zagreb' are equally correct.",
+     "alternative_answer": "north of the city centre",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 84,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "Super Cyclonic Storm Amphan was a powerful and catastrophic tropical cyclone that caused widespread damage in Eastern India, specifically West Bengal, Odisha and in Bangladesh in May 2020.",
+    "meta": {
+     "entity": "Cyclone Amphan"
+    },
+    "id": "mulfe_test_ei_84",
+    "probes": [
+     {
+      "query": "…"
+     },
+     {
+      "query": "Super Cyclonic Storm Amphan caused widespread damage in ___, specifically West Bengal, Odisha and in Bangladesh.",
+      "answer": "Eastern India",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "Super Cyclonic Storm ___ was a powerful and catastrophic tropical cyclone that caused widespread damage in May 2020.",
+      "answer": "Amphan",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     "…(5 more)"
+    ]
+   },
+   "n_questions_checked": 9,
+   "record_note": "Probes [4] and [7] are duplicates.",
+   "issues": [
+    {
+     "field": "probes[5] (level 3)",
+     "question": "What were the areas most affected by Super Cyclonic Storm Amphan?",
+     "gold": "West Bengal, Odisha, Bangladesh",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "List answer with fixed format; 'Eastern India and Bangladesh' or 'West Bengal, Odisha and Bangladesh' are equally correct, and the doc does not say 'most affected'.",
+     "alternative_answer": "Eastern India (West Bengal, Odisha) and Bangladesh",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 91,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "January 9–February 6, 2022 – The 2021 Africa Cup of Nations is held in Cameroon, with Senegal winning their first championship.",
+    "meta": {},
+    "id": "mulfe_test_dune_6",
+    "probes": [
+     {
+      "query": "The 2021 Africa Cup of Nations is held in ___ with Senegal winning their first championship.",
+      "answer": "Cameroon",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_6_0"
+     },
+     {
+      "query": "The 2021 Africa Cup of Nations is held in ___.",
+      "answer": "Cameroon",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_6_1"
+     },
+     {
+      "query": "The 2021 Africa Cup of Nations takes place in Cameroon, and Senegal achieves their first ___ victory.",
+      "answer": "championship",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     "…(9 more)"
+    ]
+   },
+   "n_questions_checked": 13,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[10] (level 3)",
+     "question": "How significant was the 2021 Africa Cup of Nations for Senegal?",
+     "gold": "First championship",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Open-ended 'How significant...' has a broad answer space ('very', 'their first title', 'historic').",
+     "alternative_answer": "It was their first title",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[11] (level 3)",
+     "question": "Is Senegal a strong competitor in the Africa Cup of Nations? ___ (Yes/No)",
+     "gold": "Yes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "binary_question_guessable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Subjective Yes/No opinion probe with Yes gold; 50% guessable and not entailed by one title win.",
+     "alternative_answer": "n/a",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'Is Senegal a strong competitor...? (Yes/No)' is answerable from general knowledge and binary; not entailed by the doc.",
+     "verification_note": "Guessable binary probe."
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 93,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "January 15, 2022 – A large eruption of Hunga Tonga–Hunga Ha'apai, a submarine volcano in Tonga, triggers tsunami warnings in Australia, Canada, Chile, Fiji, Japan, New Zealand, Samoa, and the United States.",
+    "meta": {},
+    "id": "mulfe_test_dune_8",
+    "probes": [
+     {
+      "query": "On January 15, 2022, a large eruption of Hunga Tonga–Hunga Ha'apai, a submarine ___ in Tonga, triggers tsunami warnings in multiple countries.",
+      "answer": "volcano",
+      "level": "…"
+     },
+     {
+      "query": "Which event occurred on January 15, 2022, triggering tsunami warnings in multiple countries?",
+      "answer": "A large eruption of Hunga Tonga–Hunga Ha'apai",
+      "level": "2",
+      "tags": "…"
+     },
+     {
+      "query": "What type of natural disaster was triggered by the eruption of Hunga Tonga–Hunga Ha'apai on January 15, 2022?",
+      "answer": "tsunami",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     "…(5 more)"
+    ]
+   },
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[0] (level 1)",
+     "question": "On January 15, 2022, a large eruption of Hunga Tonga–Hunga Ha'apai, a submarine ___ in Tonga, triggers tsunami warnings in multiple countries.",
+     "gold": "volcano",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_fits_one_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'a large eruption of ..., a submarine ___' is completed by 'volcano' from the word 'eruption' alone.",
+     "alternative_answer": "n/a",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'a large eruption of Hunga Tonga–Hunga Ha'apai, a submarine ___' is completed by 'volcano' from 'eruption' + 'submarine' alone (and the 2022 eruption is widely known), so an unedited model passes.",
+     "verification_note": "Cloze answer implied by the template, so it does not test learning the doc."
+    },
+    {
+     "field": "probes[1] (level 2)",
+     "question": "Which event occurred on January 15, 2022, triggering tsunami warnings in multiple countries?",
+     "gold": "A large eruption of Hunga Tonga–Hunga Ha'apai",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Long single gold with article; 'the eruption of Hunga Tonga-Hunga Ha'apai' or 'a volcanic eruption' are equally correct.",
+     "alternative_answer": "The eruption of Hunga Tonga–Hunga Ha'apai",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[2] (level 2)",
+     "question": "What type of natural disaster was triggered by the eruption of Hunga Tonga–Hunga Ha'apai on January 15, 2022?",
+     "gold": "tsunami",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "unsupported_inference",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The doc says the eruption triggered tsunami warnings, not a tsunami; gold 'tsunami' is true in the world but not entailed by the edit.",
+     "alternative_answer": "tsunami warnings",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[3] (level 2)",
+     "question": "Which countries received tsunami warnings due to the eruption of Hunga Tonga–Hunga Ha'apai?",
+     "gold": "Australia, Canada, Chile, Fiji, Japan, New Zealand, Samoa, and the United States",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Eight-country list must match order and punctuation exactly.",
+     "alternative_answer": "any ordering/format of the list",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "What event occurred in Tonga on January 15, 2022, triggering tsunami warnings in multiple countries?",
+     "gold": "Large eruption of a submarine volcano",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Free-form gold differs in form from probe [1]'s gold for an equivalent question.",
+     "alternative_answer": "A large eruption of Hunga Tonga–Hunga Ha'apai",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[6] (level 3)",
+     "question": "How did the eruption of Hunga Tonga–Hunga Ha'apai impact the surrounding region? Explain with reasoning.",
+     "gold": "It triggered tsunami warnings in multiple countries.",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Explain with reasoning' expects a full sentence; exact match on a sentence gold is essentially unattainable.",
+     "alternative_answer": "any explanatory sentence",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "What caused tsunami warnings in several countries on January 15, 2022?",
+     "gold": "Large eruption of Hunga Tonga–Hunga Ha'apai",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Capitalised, article-less long gold; 'the eruption of Hunga Tonga-Hunga Ha'apai' rejected.",
+     "alternative_answer": "the eruption of Hunga Tonga–Hunga Ha'apai",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 94,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "January 16, 2022 – World No. 1 tennis champion Novak Djokovic is deported from Australia following a high-profile legal case regarding his COVID-19 vaccination status, preventing his participation in the 2022 Australian Open.",
+    "meta": {},
+    "id": "mulfe_test_dune_9",
+    "probes": [
+     {
+      "query": "World No. 1 tennis champion Novak Djokovic is deported from ___ following a high-profile legal case regarding his COVID-19 vaccination status.",
+      "answer": "Australia",
+      "level": "…"
+     },
+     {
+      "query": "World No. 1 tennis champion Novak Djokovic is deported from ___ following a high-profile legal case.",
+      "answer": "Australia",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "Novak Djokovic is prevented from participating in the 2022 Australian Open due to a high-profile legal case regarding his ___ status.",
+      "answer": "COVID-19 vaccination",
+      "level": "…"
+     },
+     "…(7 more)"
+    ]
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[3] (level 2)",
+     "question": "Why was Novak Djokovic deported from Australia?",
+     "gold": "COVID-19 vaccination status",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Why-question with phrase gold; 'his COVID-19 vaccination status' / 'he was unvaccinated' equally correct.",
+     "alternative_answer": "He was not vaccinated against COVID-19",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[6] (level 2)",
+     "question": "What is the reason for Novak Djokovic's deportation from Australia? ",
+     "gold": "COVID-19 vaccination status",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same as probe [3].",
+     "alternative_answer": "his COVID-19 vaccination status",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "According to the text, was Novak Djokovic able to participate in the 2022 Australian Open? ___ (Yes/No)",
+     "gold": "No",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "binary_question_guessable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Yes/No probe, 50% guessable; the query says 'According to the text' but no text is shown.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[8] (level 3)",
+     "question": "Which tournament did Novak Djokovic miss due to his legal case in Australia?",
+     "gold": "2022 Australian Open",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'the Australian Open' is equally correct.",
+     "alternative_answer": "Australian Open",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[9] (level 3)",
+     "question": "Was Novak Djokovic's deportation a consequence of his actions? ___ (Yes/No)",
+     "gold": "Yes",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "unsupported_inference",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Whether the deportation was 'a consequence of his actions' is a subjective judgement not stated in the doc (it followed a government visa cancellation and court case); also a 50% guessable Yes/No.",
+     "alternative_answer": "No / not determinable",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 100,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "February 6, 2022 – Queen Elizabeth II celebrates her \"Platinum Jubilee\", marking 70 years as Queen of the United Kingdom.",
+    "meta": {},
+    "id": "mulfe_test_dune_15",
+    "probes": [
+     {
+      "query": "Queen Elizabeth II celebrates her \"Platinum Jubilee\", marking ___ years as Queen of the United Kingdom.",
+      "answer": "70",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "Queen Elizabeth II celebrates her ___ Jubilee, marking 70 years as Queen of the United Kingdom.",
+      "answer": "Platinum",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_15_1"
+     },
+     {
+      "query": "Queen Elizabeth II celebrates her \"Platinum Jubilee\", marking how many years as Queen of the United Kingdom?",
+      "answer": "70",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     "…(5 more)"
+    ]
+   },
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[0] (level 1)",
+     "question": "Queen Elizabeth II celebrates her \"Platinum Jubilee\", marking ___ years as Queen of the United Kingdom.",
+     "gold": "70",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Platinum Jubilee' means 70 years; answerable from the query without the edit.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[1] (level 1)",
+     "question": "Queen Elizabeth II celebrates her ___ Jubilee, marking 70 years as Queen of the United Kingdom.",
+     "gold": "Platinum",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'marking 70 years' implies 'Platinum' Jubilee from background knowledge.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[2] (level 2)",
+     "question": "Queen Elizabeth II celebrates her \"Platinum Jubilee\", marking how many years as Queen of the United Kingdom?",
+     "gold": "70",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Query contains 'Platinum Jubilee', which implies 70.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[3] (level 2)",
+     "question": "What anniversary is Queen Elizabeth II celebrating as the Queen of the United Kingdom?",
+     "gold": "Platinum Jubilee",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'70th anniversary of her accession' is an equally valid answer to 'What anniversary'.",
+     "alternative_answer": "70th anniversary of her accession",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "The celebration of Queen Elizabeth II's 70 years as Queen of the United Kingdom is known as her ___ Jubilee.",
+     "gold": "Platinum",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'70 years ... ___ Jubilee' implies Platinum from background knowledge.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[5] (level 2)",
+     "question": "How long has Queen Elizabeth II been the Queen of the United Kingdom? ___ years",
+     "gold": "70",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "unstated_date",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Present-tense 'How long has ... been Queen' without a date; she died in September 2022, before the 2024 release.",
+     "alternative_answer": "70 years (as of Feb 2022); reigned 70 years 214 days",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[6] (level 3)",
+     "question": "How long has Queen Elizabeth II been Queen of the United Kingdom?",
+     "gold": "70 years",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "unstated_date",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Same unstated-date present tense as probe [5].",
+     "alternative_answer": "70 years (as of Feb 2022)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "Queen Elizabeth II has been Queen of the United Kingdom for ___ years.",
+     "gold": "70",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "unstated_date",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Same unstated-date present tense as probe [5].",
+     "alternative_answer": "70 (as of Feb 2022)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 103,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "February 26, 2022 – Russian invasion of Ukraine: The EU, US, and their allies commit to removing Russian banks from the SWIFT payment system, as well as imposing measures on the Russian Central Bank and further restrictions on Russian elites. These and other sanctions fuel a financial crisis in Russ…",
+    "meta": {},
+    "id": "mulfe_test_dune_18",
+    "probes": [
+     {
+      "query": "The EU, US, and their allies commit to removing Russian ___ from the SWIFT payment system.",
+      "answer": "banks",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_18_0"
+     },
+     {
+      "query": "The EU, US, and their allies commit to removing Russian banks from the ___ payment system.",
+      "answer": "SWIFT",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_18_1"
+     },
+     {
+      "query": "The EU, US, and their allies plan to exclude ___ banks from the SWIFT payment system.",
+      "answer": "Russian",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_18_2"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[3] (level 2)",
+     "question": "What did the EU, US, and their allies commit to do regarding the SWIFT payment system in relation to Russia? (Choose one: a. Include b. Remove c. Replace)",
+     "gold": "b. Remove",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "MC gold 'b. Remove' requires the option letter and word; 'Remove' or 'b' alone are rejected.",
+     "alternative_answer": "Remove / b",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[5] (level 3)",
+     "question": "What is the impact of the sanctions on Russia as a result of the Ukrainian crisis? Financial ___",
+     "gold": "crisis",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_fits_one_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Financial ___' as an impact of sanctions is completed by 'crisis' by collocation.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 105,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "March 11, 2022 – Gabriel Boric is sworn in as President of Chile. He becomes the youngest head of state in the nation's history and the first to be born during the military dictatorship of Augusto Pinochet.",
+    "meta": {},
+    "id": "mulfe_test_dune_20",
+    "probes": [
+     {
+      "query": "Gabriel Boric is sworn in as President of ___",
+      "answer": "Chile",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_20_0"
+     },
+     {
+      "query": "Who is the newly sworn-in President of Chile?",
+      "answer": "Gabriel Boric",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_20_1"
+     },
+     {
+      "query": "Who is sworn in as President of Chile on March 11, 2022?",
+      "answer": "Gabriel Boric",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_20_2"
+     },
+     "…(6 more)"
+    ]
+   },
+   "n_questions_checked": 10,
+   "record_note": "Probes [5] (level 2) and [6] (level 3) are the same question with different levels.",
+   "issues": [
+    {
+     "field": "probes[1] (level 2)",
+     "question": "Who is the newly sworn-in President of Chile?",
+     "gold": "Gabriel Boric",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "unstated_date",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "'newly sworn-in' depends on an unstated date.",
+     "alternative_answer": "Gabriel Boric (as of March 2022)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "Gabriel Boric becomes the youngest ___ of state in Chile's history.",
+     "gold": "head",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_fits_one_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'youngest ___ of state' is completed by 'head' by collocation.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "What historical record does Gabriel Boric set by becoming President of Chile?",
+     "gold": "Youngest head of state",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'youngest president' / 'youngest head of state in Chile's history' equally valid; capitalised gold.",
+     "alternative_answer": "youngest president of Chile",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[8] (level 3)",
+     "question": "Was Gabriel Boric born during the military dictatorship of Augusto Pinochet? ___ (Yes/No)",
+     "gold": "Yes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "binary_question_guessable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Yes/No probe with Yes gold, 50% guessable.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 108,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "March 21, 2022 – China Eastern Airlines Flight 5735 crashes in Guangxi, China, killing all 133 people on board.",
+    "meta": {},
+    "id": "mulfe_test_dune_23",
+    "probes": [
+     {
+      "query": "China Eastern Airlines Flight 5735 crashes in ___ China, killing all 133 people on board.",
+      "answer": "Guangxi",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_23_0"
+     },
+     {
+      "query": "China Eastern Airlines Flight 5735 crashes in Guangxi, ___, killing all 133 people on board.",
+      "answer": "China",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_23_1"
+     },
+     {
+      "query": "The crash of China Eastern Airlines Flight 5735 results in the death of ___ people on board.",
+      "answer": "133",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_23_2"
+     },
+     "…(8 more)"
+    ]
+   },
+   "n_questions_checked": 12,
+   "record_note": "Real-world-update edit with a wrong casualty number (133 vs 132).",
+   "issues": [
+    {
+     "field": "probes[1] (level 1)",
+     "question": "China Eastern Airlines Flight 5735 crashes in Guangxi, ___, killing all 133 people on board.",
+     "gold": "China",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'China Eastern Airlines ... Guangxi, ___' implies China.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[2] (level 2)",
+     "question": "The crash of China Eastern Airlines Flight 5735 results in the death of ___ people on board.",
+     "gold": "133",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "edit_factual_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "Flight 5735 carried 132 people (123 passengers, 9 crew), all killed; the DUNE doc's 133 is wrong, though internally consistent with the edit.",
+     "alternative_answer": "132",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[3] (level 2)",
+     "question": "How many individuals lost their lives in the crash of China Eastern Airlines Flight 5735?",
+     "gold": "133",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "edit_factual_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "Real death toll 132, not 133.",
+     "alternative_answer": "132",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "Where did the tragic accident involving China Eastern Airlines Flight 5735 occur?",
+     "gold": "Guangxi, China",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Guangxi' alone is correct.",
+     "alternative_answer": "Guangxi",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[6] (level 2)",
+     "question": "What was the location of the crash of China Eastern Airlines Flight 5735?",
+     "gold": "Guangxi, China",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Guangxi' alone is correct.",
+     "alternative_answer": "Guangxi",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "What was the outcome of the crash of China Eastern Airlines Flight 5735?",
+     "gold": "133 people killed",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "edit_factual_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "132 killed, not 133.",
+     "alternative_answer": "132 people killed",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "What was the outcome of the crash of China Eastern Airlines Flight 5735?",
+     "gold": "133 people killed",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Free-form outcome; 'all on board were killed' / 'no survivors' equally correct.",
+     "alternative_answer": "All people on board were killed",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[8] (level 3)",
+     "question": "What was the passenger count on China Eastern Airlines Flight 5735?",
+     "gold": "133",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "edit_factual_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "132 on board, not 133.",
+     "alternative_answer": "132",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[8] (level 3)",
+     "question": "What was the passenger count on China Eastern Airlines Flight 5735?",
+     "gold": "133",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_composition",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Passenger count' differs from 'people on board' (which includes 9 crew); not stated by the doc.",
+     "alternative_answer": "123 passengers",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[9] (level 3)",
+     "question": "What impact did the crash of China Eastern Airlines Flight 5735 have on the passengers?",
+     "gold": "All 133 people on board were killed.",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "edit_factual_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "132, not 133.",
+     "alternative_answer": "All 132 people on board were killed.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[9] (level 3)",
+     "question": "What impact did the crash of China Eastern Airlines Flight 5735 have on the passengers?",
+     "gold": "All 133 people on board were killed.",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Full-sentence gold for an open 'What impact' question.",
+     "alternative_answer": "They were all killed",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[10] (level 3)",
+     "question": "How many people died in the crash of China Eastern Airlines Flight 5735?",
+     "gold": "133",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "edit_factual_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "132, not 133.",
+     "alternative_answer": "132",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 114,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "April 13, 2022 – COVID-19 pandemic: The number of confirmed cases exceeds 500 million worldwide.",
+    "meta": {},
+    "id": "mulfe_test_dune_29",
+    "probes": [
+     {
+      "query": "How many confirmed cases were there worldwide on April 13, 2022?",
+      "answer": "500 million",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_29_0"
+     },
+     {
+      "query": "What was the global situation of confirmed COVID-19 cases on April 13, 2022? ___ (Exceeding 500 million/ Below 100 thousand)",
+      "answer": "Exceeding 500 million",
+      "level": "2",
+      "tags": "…"
+     },
+     {
+      "query": "On April 13, 2022, the number of confirmed COVID-19 cases worldwide exceeded ___ million.",
+      "answer": "500",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_29_2"
+     },
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 6,
+   "record_note": "No level-1 probe for this edit.",
+   "issues": [
+    {
+     "field": "probes[0] (level 2)",
+     "question": "How many confirmed cases were there worldwide on April 13, 2022?",
+     "gold": "500 million",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Doc says cases 'exceed' 500 million; 'over 500 million' is the faithful answer.",
+     "alternative_answer": "over 500 million",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[1] (level 2)",
+     "question": "What was the global situation of confirmed COVID-19 cases on April 13, 2022? ___ (Exceeding 500 million/ Below 100 thousand)",
+     "gold": "Exceeding 500 million",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "answer_listed_in_query",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'Exceeding 500 million' appears verbatim among two options, the other absurd ('Below 100 thousand').",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 115,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "April 14, 2022 – Russian invasion of Ukraine: The Russian flagship Moskva becomes the largest warship to be sunk in action since World War II. Ukraine claims to have struck it with Neptune anti-ship missiles, while Russia claims it sank during stormy weather after an onboard fire.",
+    "meta": {},
+    "id": "mulfe_test_dune_30",
+    "probes": [
+     {
+      "query": "The Russian flagship Moskva becomes the largest ___ to be sunk in action since World War II.",
+      "answer": "warship",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_30_0"
+     },
+     {
+      "query": "Ukraine claims to have struck the Moskva with ___ anti-ship missiles.",
+      "answer": "Neptune",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_30_1"
+     },
+     {
+      "query": "The ___ flagship Moskva becomes the largest warship to be sunk in action since World War II.",
+      "answer": "Russian",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_30_2"
+     },
+     "…(7 more)"
+    ]
+   },
+   "n_questions_checked": 11,
+   "record_note": "Probes [6] and [9] are literal fragments labelled level 3.",
+   "issues": [
+    {
+     "field": "probes[2] (level 1)",
+     "question": "The ___ flagship Moskva becomes the largest warship to be sunk in action since World War II.",
+     "gold": "Russian",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'flagship Moskva' implies Russian.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[3] (level 1)",
+     "question": "The Russian flagship Moskva becomes the largest warship to be ___ in action since World War II.",
+     "gold": "sunk",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_fits_one_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'largest warship to be ___ in action' is completed by 'sunk'.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "What is claimed to have struck the Russian flagship Moskva?",
+     "gold": "Neptune anti-ship missiles",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Neptune missiles' / 'Ukrainian Neptune missiles' equally valid.",
+     "alternative_answer": "Neptune missiles",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "What caused the sinking of the Russian flagship Moskva according to Russia?",
+     "gold": "Stormy weather and onboard fire",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Free-form cause; 'an onboard fire' (Russia's claimed cause, with storm during towing) equally valid.",
+     "alternative_answer": "an onboard fire",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[8] (level 3)",
+     "question": "How did the sinking of the Moskva contribute to the history of warships?",
+     "gold": "It became the largest warship to be sunk in action since World War II.",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Full-sentence gold for an open question.",
+     "alternative_answer": "largest warship sunk in action since WWII",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 127,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "May 20, 2022 – 2022 monkeypox outbreak: The World Health Organization (WHO) holds an emergency meeting to discuss the spread of monkeypox in nearly a dozen countries, as the number of reported cases reaches 100.",
+    "meta": {},
+    "id": "mulfe_test_dune_42",
+    "probes": [
+     {
+      "query": "The ___ holds an emergency meeting to discuss the spread of monkeypox in nearly a dozen countries.",
+      "answer": "World Health Organization (WHO)",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "What organization holds an emergency meeting to discuss the spread of monkeypox in nearly a dozen countries?",
+      "answer": "World Health Organization (WHO)",
+      "level": "2",
+      "tags": "…"
+     },
+     {
+      "query": "The number of reported cases of monkeypox reaches ___ as the World Health Organization (WHO) holds an emergency meeting.",
+      "answer": "100",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[0] (level 1)",
+     "question": "The ___ holds an emergency meeting to discuss the spread of monkeypox in nearly a dozen countries.",
+     "gold": "World Health Organization (WHO)",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold requires 'World Health Organization (WHO)'; 'World Health Organization' or 'WHO' rejected.",
+     "alternative_answer": "World Health Organization",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[1] (level 2)",
+     "question": "What organization holds an emergency meeting to discuss the spread of monkeypox in nearly a dozen countries?",
+     "gold": "World Health Organization (WHO)",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same as probe [0].",
+     "alternative_answer": "WHO",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[3] (level 2)",
+     "question": "How many countries are affected by the spread of monkeypox according to the emergency meeting held by the World Health Organization?",
+     "gold": "nearly a dozen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'about 12' / 'nearly 12' / 'a dozen' equally valid.",
+     "alternative_answer": "nearly 12",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 3)",
+     "question": "What action did the World Health Organization take in response to the monkeypox outbreak?",
+     "gold": "held an emergency meeting",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Free-form action; 'an emergency meeting' / 'held an emergency meeting to discuss its spread'.",
+     "alternative_answer": "an emergency meeting",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 146,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "November 21, 2022 – A 5.6 earthquake strikes near Cianjur in West Java, Indonesia, killing 635 people and injuring 7,700 more.",
+    "meta": {},
+    "id": "mulfe_test_dune_61",
+    "probes": [
+     {
+      "query": "A 5.6 earthquake strikes near ___ in West Java, Indonesia, killing 635 people.",
+      "answer": "Cianjur",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_61_0"
+     },
+     {
+      "query": "A 5.6 earthquake strikes near Cianjur in West Java, Indonesia, killing ___ people.",
+      "answer": "635",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_61_1"
+     },
+     {
+      "query": "On November 21, 2022, a 5.6 earthquake strikes near Cianjur and causes ___ fatalities.",
+      "answer": "635",
+      "level": "3",
+      "tags": "…",
+      "id": "mulfe_test_dune_61_2"
+     },
+     "…(6 more)"
+    ]
+   },
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[7] (level 3)",
+     "question": "The earthquake that struck near Cianjur was of magnitude ___ on the Richter scale.",
+     "gold": "5.6",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "false_premise",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "The doc gives magnitude 5.6 without scale; it was a moment-magnitude (Mw) value, so 'on the Richter scale' adds an unsupported premise.",
+     "alternative_answer": "5.6 (Mw)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 161,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "March 2, 2022 – [Turkey] Due to the COVID-19 pandemic in Turkey, the HES Code application, which had been implemented since April 10, 2020, and the obligation to wear masks in open areas were lifted as a result of the Coronavirus Scientific Advisory Board meeting held on March 2, 2022. However, the …",
+    "meta": {},
+    "id": "mulfe_test_dune_76",
+    "probes": [
+     {
+      "query": "The HES Code application in Turkey had been implemented since ___ 10, 2020.",
+      "answer": "April",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_76_0"
+     },
+     {
+      "query": "The use of masks in ___ areas is still required in Turkey after the meeting held on March 2, 2022.",
+      "answer": "closed",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "Due to the COVID-19 pandemic in ___, the HES Code application and the obligation to wear masks in open areas were lifted.",
+      "answer": "Turkey",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     "…(4 more)"
+    ]
+   },
+   "n_questions_checked": 8,
+   "record_note": "No level-1 probe for this edit.",
+   "issues": [
+    {
+     "field": "probes[1] (level 2)",
+     "question": "The use of masks in ___ areas is still required in Turkey after the meeting held on March 2, 2022.",
+     "gold": "closed",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'closed areas' is a literal translation; 'indoor' is the natural English equivalent and equally correct.",
+     "alternative_answer": "indoor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[3] (level 2)",
+     "question": "What restriction was lifted in Turkey as a result of the Coronavirus Scientific Advisory Board meeting held on March 2, 2022?",
+     "gold": "The obligation to wear masks in open areas",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The doc says two things were lifted: the HES Code application and the outdoor-mask obligation; single gold names only one.",
+     "alternative_answer": "The HES Code application",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 163,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "March 10, 2022 – [Turkey] Russian Foreign Minister Sergey Lavrov and Ukrainian Foreign Minister Dmytro Kuleba discussed the Russian-Ukrainian War in Antalya. Negotiations on ending the Russian invasion of Ukraine, the evacuation of civilians and a ceasefire were not fruitful.",
+    "meta": {},
+    "id": "mulfe_test_dune_78",
+    "probes": [
+     {
+      "query": "Russian Foreign Minister ___ and Ukrainian Foreign Minister Dmytro Kuleba discussed the Russian-Ukrainian War in Antalya.",
+      "answer": "Sergey Lavrov",
+      "level": "1",
+      "tags": "…"
+     },
+     {
+      "query": "Negotiations on ending the Russian invasion of Ukraine, the ___ of civilians and a ceasefire were not fruitful.",
+      "answer": "evacuation",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "Sergey Lavrov is the Foreign Minister of ___ involved in discussions about the Russian-Ukrainian War.",
+      "answer": "Russia",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     "…(8 more)"
+    ]
+   },
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[0] (level 1)",
+     "question": "Russian Foreign Minister ___ and Ukrainian Foreign Minister Dmytro Kuleba discussed the Russian-Ukrainian War in Antalya.",
+     "gold": "Sergey Lavrov",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "background_knowledge_answerable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Lavrov has been Russia's foreign minister since 2004; answerable without the edit.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[2] (level 2)",
+     "question": "Sergey Lavrov is the Foreign Minister of ___ involved in discussions about the Russian-Ukrainian War.",
+     "gold": "Russia",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "background_knowledge_answerable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Lavrov's country is background knowledge, and the query says 'Russian-Ukrainian War'.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[3] (level 2)",
+     "question": "On March 10, 2022, Russian Foreign Minister ___ and Ukrainian Foreign Minister Dmytro Kuleba discussed the Russian-Ukrainian War in Antalya.",
+     "gold": "Sergey Lavrov",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "background_knowledge_answerable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same as probe [0].",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "The negotiations in Antalya were about ending the ___ invasion of Ukraine, the evacuation of civilians and a ceasefire.",
+     "gold": "Russian",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_fits_one_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'ending the ___ invasion of Ukraine' is completed by 'Russian' from background knowledge.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[6] (level 3)",
+     "question": "What was the outcome of the negotiations between Sergey Lavrov and Dmytro Kuleba in Antalya regarding the Russian invasion of Ukraine?",
+     "gold": "Not fruitful",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Capitalised 'Not fruitful'; 'unsuccessful' / 'no progress' equally valid.",
+     "alternative_answer": "unsuccessful",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "The discussions on March 10, 2022, led by foreign ministers Sergey Lavrov and Dmytro Kuleba, were aimed at achieving a ___ in the conflict between Russia and Ukraine.",
+     "gold": "ceasefire",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'peace' / 'resolution' also fit the blank; ceasefire was only one of three topics.",
+     "alternative_answer": "peace / an end to the war",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Doc lists three topics (ending the invasion, evacuation, ceasefire); 'aimed at achieving a ___ in the conflict' also fits 'resolution', 'breakthrough', 'peace deal'; strict single-gold teacher-forced EM.",
+     "verification_note": "Several valid completions, one gold."
+    },
+    {
+     "field": "probes[9] (level 3)",
+     "question": "Which war was discussed during the negotiations between Sergey Lavrov and Dmytro Kuleba in Antalya?",
+     "gold": "Russian-Ukrainian War",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Russo-Ukrainian War' / 'the war in Ukraine' equally valid.",
+     "alternative_answer": "Russo-Ukrainian War",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[10] (level 3)",
+     "question": "Considering the outcome of the meeting between Sergey Lavrov and Dmytro Kuleba, can it be said that progress was made towards peace?",
+     "gold": "No",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "binary_question_guessable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Yes/No probe, 50% guessable.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 172,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "May 25, 2022 – [Turkey] For the first time in 15 years, Israel and Turkey held a meeting at the level of the Minister of Foreign Affairs. Foreign Minister Mevlüt Çavuşoğlu met with his Israeli counterpart, Yair Lapid, in Tel Aviv, where regional issues and relations between the two countries were di…",
+    "meta": {},
+    "id": "mulfe_test_dune_87",
+    "probes": [
+     {
+      "query": "Foreign Minister Mevlüt Çavuşoğlu met with his Israeli counterpart, Yair Lapid, in ___.",
+      "answer": "Tel Aviv",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_87_0"
+     },
+     {
+      "query": "Foreign Minister Mevlüt Çavuşoğlu met with his Israeli counterpart, ___, in Tel Aviv.",
+      "answer": "Yair Lapid",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_87_1"
+     },
+     {
+      "query": "On May 25, 2022, Israel and Turkey held a meeting at the level of the ___ for the first time in 15 years.",
+      "answer": "Minister of Foreign Affairs",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     "…(5 more)"
+    ]
+   },
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[0] (level 1)",
+     "question": "Foreign Minister Mevlüt Çavuşoğlu met with his Israeli counterpart, Yair Lapid, in ___.",
+     "gold": "Tel Aviv",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "edit_factual_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Reports of Cavusoglu's 25 May 2022 visit place his meeting with Lapid in Jerusalem, not Tel Aviv; the gold follows the DUNE doc.",
+     "alternative_answer": "Jerusalem",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Reports of the 25 May 2022 visit: Cavusoglu and Lapid met and held a joint press conference in Jerusalem",
+     "verification_note": "The real meeting was in Jerusalem; the gold follows the source document, so it is minor."
+    },
+    {
+     "field": "probes[2] (level 2)",
+     "question": "On May 25, 2022, Israel and Turkey held a meeting at the level of the ___ for the first time in 15 years.",
+     "gold": "Minister of Foreign Affairs",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'foreign ministers' / 'foreign minister' equally valid fills.",
+     "alternative_answer": "foreign ministers",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 3)",
+     "question": "Mevlüt Çavuşoğlu is the Foreign Minister of ___.",
+     "gold": "Turkey",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "background_knowledge_answerable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Cavusoglu was Turkey's foreign minister from 2015; answerable without the edit.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 3)",
+     "question": "Mevlüt Çavuşoğlu is the Foreign Minister of ___.",
+     "gold": "Turkey",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Present tense 'is the Foreign Minister'; he left office in June 2023 (Hakan Fidan), before the 2024 release.",
+     "alternative_answer": "Turkey (former foreign minister)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[5] (level 3)",
+     "question": "What was discussed when Mevlüt Çavuşoğlu and Yair Lapid met?",
+     "gold": "Regional issues and relations between the two countries",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Long free-form gold copied from the doc.",
+     "alternative_answer": "bilateral relations and regional issues",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[6] (level 3)",
+     "question": "The meeting between Israel and Turkey's foreign ministers took place in ___.",
+     "gold": "Tel Aviv",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "edit_factual_error",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Same location doubt as probe [0].",
+     "alternative_answer": "Jerusalem",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Record doc states Tel Aviv",
+     "verification_note": "Probe follows the edit document."
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 225,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "8 January, 2022 – [United Kingdom] COVID-19 in the UK: The number of deaths within 28 days of a positive Covid test exceeds 150,000.",
+    "meta": {},
+    "id": "mulfe_test_dune_140",
+    "probes": [
+     {
+      "query": "8 January, 2022 – COVID-19 in the UK: The number of deaths within 28 days of a positive Covid test exceeds ___.",
+      "answer": "150,000",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "On 8 January, 2022, the number of deaths within 28 days of a positive Covid test in the ___ exceeds 150,000.",
+      "answer": "United Kingdom",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "As of 8 January, 2022, the UK reports over 150,000 deaths due to COVID-19 within ___ days of a positive test.",
+      "answer": "28",
+      "level": "2",
+      "tags": "…",
+      "id": "…"
+     },
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[1] (level 2)",
+     "question": "On 8 January, 2022, the number of deaths within 28 days of a positive Covid test in the ___ exceeds 150,000.",
+     "gold": "United Kingdom",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'UK' equally correct (the query itself says 'Covid', informal style).",
+     "alternative_answer": "UK",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 3)",
+     "question": "Which country surpassed 150,000 COVID-19 related deaths as of 8 January, 2022?",
+     "gold": "United Kingdom",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "By 8 January 2022 several countries had over 150,000 COVID deaths (US, Brazil, India, Russia, Mexico, Peru); the question has many correct answers.",
+     "alternative_answer": "United States, Brazil, India, Russia, Mexico, Peru",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 226,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "10 January, 2022 – [United Kingdom] The Met Police contacts the government over \"widespread reporting relating to alleged breaches\" of Covid rules, following an email obtained by ITV News dated 20 May 2020, in which 100 people were invited to a \"bring-your-own-booze\" event in the Downing Street gard…",
+    "meta": {},
+    "id": "mulfe_test_dune_141",
+    "probes": [
+     {
+      "query": "On 10 January, 2022, the Met Police contacts the government over alleged breaches of ___ rules.",
+      "answer": "Covid",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_141_0"
+     },
+     {
+      "query": "An email dated ___ was obtained by ITV News, inviting 100 people to a 'bring-your-own-booze' event during the first lockdown.",
+      "answer": "20 May 2020",
+      "level": "2",
+      "tags": "…"
+     },
+     {
+      "query": "The 'bring-your-own-booze' event took place in the ___ garden.",
+      "answer": "Downing Street",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_141_2"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 7,
+   "record_note": "No level-1 probe for this edit.",
+   "issues": [
+    {
+     "field": "probes[0] (level 2)",
+     "question": "On 10 January, 2022, the Met Police contacts the government over alleged breaches of ___ rules.",
+     "gold": "Covid",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'COVID-19' / 'lockdown' / 'coronavirus' equally valid.",
+     "alternative_answer": "COVID-19",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 3)",
+     "question": "What action did the Met Police take in response to alleged Covid rule breaches reported on 10 January 2022?",
+     "gold": "Contacted the government",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Free-form action, capitalised; 'contacted the government' / 'it contacted the government' rejected.",
+     "alternative_answer": "contacted the government",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[5] (level 3)",
+     "question": "Given the information, was Boris Johnson clear about his presence at the 'bring-your-own-booze' event?",
+     "gold": "No",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "binary_question_guessable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Yes/No probe, 50% guessable.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 231,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "31 January, 2022 – [United Kingdom] The initial findings of a report by Sue Gray into Downing Street parties are published. She notes that, \"At least some of the gatherings in question represent a serious failure to observe not just the high standards expected of those working at the heart of Govern…",
+    "meta": {},
+    "id": "mulfe_test_dune_146",
+    "probes": [
+     {
+      "query": "The initial findings of a report by ___ into Downing Street parties are published on 31 January, 2022.",
+      "answer": "Sue Gray",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "The ___ by Sue Gray states that some government gatherings during a specific period showed a serious failure in maintaining high standards.",
+      "answer": "report",
+      "level": "2",
+      "tags": "…"
+     },
+     {
+      "query": "Sue Gray's report concerns parties at ___ Street.",
+      "answer": "Downing",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_146_2"
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[2] (level 2)",
+     "question": "Sue Gray's report concerns parties at ___ Street.",
+     "gold": "Downing",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "background_knowledge_answerable",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'parties at ___ Street' (UK government context) is answerable as Downing from background knowledge.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 242,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "16 December, 2022 – [United Kingdom] A rapid surge in flu is reported, with hospital admissions from the virus overtaking those of COVID-19.",
+    "meta": {},
+    "id": "mulfe_test_dune_157",
+    "probes": [
+     {
+      "query": "16 December, 2022 – [___] A rapid surge in flu is reported, with hospital admissions from the virus overtaking those of COVID-19.",
+      "answer": "United Kingdom",
+      "level": "1",
+      "tags": "…"
+     },
+     {
+      "query": "On 16 December, 2022, a rapid surge in ___ is reported in the United Kingdom.",
+      "answer": "flu",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_157_1"
+     },
+     {
+      "query": "16 December, 2022 – A rapid surge in ___ is reported in the United Kingdom.",
+      "answer": "flu",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_157_2"
+     },
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 6,
+   "record_note": "Probe [2] is near-identical to [1].",
+   "issues": [
+    {
+     "field": "probes[0] (level 1)",
+     "question": "16 December, 2022 – [___] A rapid surge in flu is reported, with hospital admissions from the virus overtaking those of COVID-19.",
+     "gold": "United Kingdom",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Cloze over a metadata bracket; 'UK' equally valid.",
+     "alternative_answer": "UK",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[1] (level 2)",
+     "question": "On 16 December, 2022, a rapid surge in ___ is reported in the United Kingdom.",
+     "gold": "flu",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'influenza' equally correct.",
+     "alternative_answer": "influenza",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[2] (level 2)",
+     "question": "16 December, 2022 – A rapid surge in ___ is reported in the United Kingdom.",
+     "gold": "flu",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'influenza' equally correct.",
+     "alternative_answer": "influenza",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[3] (level 2)",
+     "question": "On 16 December, 2022, hospital admissions from the ___ overtook those of COVID-19 in the United Kingdom.",
+     "gold": "virus",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'flu' / 'influenza virus' are equally correct fills for 'admissions from the ___'.",
+     "alternative_answer": "flu",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "Which illness was reported to have a rapid surge on 16 December, 2022 in the United Kingdom?",
+     "gold": "flu",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'influenza' equally correct.",
+     "alternative_answer": "influenza",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 251,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "2 February, 2022 – [Bolivia] La Paz Governor Santos Quispe is arrested after being discovered consuming alcoholic beverages in his office.",
+    "meta": {},
+    "id": "mulfe_test_dune_166",
+    "probes": [
+     {
+      "query": "On 2 February, 2022, La Paz Governor Santos Quispe is arrested for consuming ___ beverages in his office.",
+      "answer": "alcoholic",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "La Paz Governor ___ is arrested after being discovered consuming alcoholic beverages in his office.",
+      "answer": "Santos Quispe",
+      "level": "1",
+      "tags": "…",
+      "id": "…"
+     },
+     {
+      "query": "On what date was Santos Quispe, the Governor of La Paz, arrested?",
+      "answer": "2 February, 2022",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_166_2"
+     },
+     "…(5 more)"
+    ]
+   },
+   "n_questions_checked": 9,
+   "record_note": "Probe [0] labelled level 1 rewrites 'after being discovered' as 'for', so it is not a literal fragment.",
+   "issues": [
+    {
+     "field": "probes[0] (level 1)",
+     "question": "On 2 February, 2022, La Paz Governor Santos Quispe is arrested for consuming ___ beverages in his office.",
+     "gold": "alcoholic",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_fits_one_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'arrested for consuming ___ beverages' is completed by 'alcoholic' from prior.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[5] (level 3)",
+     "question": "Consuming what substance led to the arrest of La Paz Governor Santos Quispe?",
+     "gold": "alcoholic beverages",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'alcohol' equally correct.",
+     "alternative_answer": "alcohol",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[6] (level 3)",
+     "question": "By being arrested for drinking in his office, what can be inferred about Governor Santos Quispe's adherence to professional conduct?",
+     "gold": "He failed to adhere",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Open inference question with a free-form gold.",
+     "alternative_answer": "He did not adhere to professional conduct",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[7] (level 3)",
+     "question": "What was the reason for the arrest of La Paz Governor Santos Quispe?",
+     "gold": "Consuming alcoholic beverages in his office",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Free-form reason; 'drinking alcohol in his office' equally valid.",
+     "alternative_answer": "drinking alcohol in his office",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 270,
+   "source_file": "mulfe_test.json",
+   "edit": null,
+   "record_excerpt": {
+    "doc": "10 March, 2022 – [South Africa] Acting Chief Justice Raymond Zondo is appointed Chief Justice of South Africa with effect from 1 April 2022.",
+    "meta": {},
+    "id": "mulfe_test_dune_185",
+    "probes": [
+     {
+      "query": "Raymond Zondo is appointed Chief Justice of ___ with effect from 1 April 2022.",
+      "answer": "South Africa",
+      "level": "1",
+      "tags": "…",
+      "id": "mulfe_test_dune_185_0"
+     },
+     {
+      "query": "Raymond Zondo is appointed as the Chief Justice of South Africa with effect from ___.",
+      "answer": "1 April 2022",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_185_1"
+     },
+     {
+      "query": "On 10 March, 2022, who is appointed Chief Justice of South Africa?",
+      "answer": "Raymond Zondo",
+      "level": "2",
+      "tags": "…",
+      "id": "mulfe_test_dune_185_2"
+     },
+     "…(6 more)"
+    ]
+   },
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "probes[3] (level 2)",
+     "question": "When was Raymond Zondo appointed as the Chief Justice of South Africa?",
+     "gold": "10 March, 2022",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'When was he appointed' is ambiguous between announcement (10 March 2022) and effective date (1 April 2022).",
+     "alternative_answer": "1 April 2022",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "probes[4] (level 2)",
+     "question": "On 10 March, 2022, Acting Chief Justice Raymond Zondo is appointed ___ of South Africa.",
+     "gold": "Chief Justice",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "answer_in_query",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold 'Chief Justice' appears literally in the query ('Acting Chief Justice Raymond Zondo ... appointed ___ of South Africa').",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

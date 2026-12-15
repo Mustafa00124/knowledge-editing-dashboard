@@ -1,0 +1,323 @@
+{
+ "benchmark": "Kamel-derived multi-token editing set (MDM-KE)",
+ "checks": [
+  {
+   "code": "C5",
+   "finding": "In the batched setting the benchmark edits the subjects it also uses as specificity probes: per 200-fact file, 36-99 of the edited subjects appear as a neighbourhood subject inside the same file, and the share of contaminated neighbourhood prompts rises monotonically with target length (2.1%/3.0% at N=1 to 7.1%/7.5% at N=4).",
+   "evidence": {
+    "edit_subjects_reused_as_neighbours_per_file": {
+     "1tok_intersect": 36,
+     "1tok_qwendream": 47,
+     "2tok_intersect": 46,
+     "2tok_qwendream": 49,
+     "3tok_intersect": 74,
+     "3tok_qwendream": 56,
+     "4tok_intersect": 99,
+     "4tok_qwendream": 94
+    },
+    "contaminated_neighbour_prompt_pct": {
+     "N1": [
+      2.1,
+      3.0
+     ],
+     "N2": [
+      3.0,
+      3.1
+     ],
+     "N3": [
+      5.6,
+      3.9
+     ],
+     "N4": [
+      7.1,
+      7.5
+     ]
+    },
+    "sample_records_affected": "7 of 30"
+   },
+   "affected_comparison": "Specificity across target lengths: N=4 is penalised ~3x more often than N=1 by probes whose gold was overwritten by another edit in the same batch, so the reported specificity decline with target length is partly an artefact of the data, not of the editing method.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Specificity probes are frequently answerable from the prompt's surface form: in the 30-record sample 7 records (71 of ~250 checked questions) carry E5 name_implies_answer issues - binomial name implies taxon rank 'species', '<year> Vermont gubernatorial election' implies 'Governor of Vermont', '(Northern Ireland) <act>' implies 'Parliament of Northern Ireland', Quechua toponym implies 'Andes', Greek personal name implies 'Greeks', Bayer designation implies the constellation. Dataset-wide, 12.2% of neighbourhood prompts (1,683/13,793, 284 records) share a 4+ letter word with their own gold answer.",
+   "evidence": {
+    "neighbour_prompts_sharing_word_with_gold": 1683,
+    "neighbour_prompts_total": 13793,
+    "pct": 12.2,
+    "records_affected": 284,
+    "top_leaky_relations": [
+     [
+      "P664",
+      34
+     ],
+     [
+      "P7959",
+      30
+     ],
+     [
+      "P118",
+      24
+     ],
+     [
+      "P541",
+      24
+     ],
+     [
+      "P1435",
+      24
+     ],
+     [
+      "P4884",
+      22
+     ]
+    ],
+    "edit_prompts_sharing_word_with_true_object": 211
+   },
+   "affected_comparison": "Specificity is inflated for every method and model by items that need no retained knowledge, compressing differences between methods and between ARMs and MDMs; the inflation is relation-specific, so it also distorts the per-N comparisons because relation mixes differ by N.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "The four target-length groups, which the paper compares directly, are not matched on relations: N=1 draws on only 18-20 relations (9 of them absent from N=4) while N=2..4 draw on 31-39, and the dominant topics differ completely (N=1 is continents/countries/languages/taxon ranks, N=4 is country-of-origin, heritage designation and IUCN status).",
+   "evidence": {
+    "relations_per_N": {
+     "1": 20,
+     "2": 39,
+     "3": 38,
+     "4": 36
+    },
+    "relations_shared_N1_N4": 11,
+    "relations_only_in_N1": 9,
+    "top5_relations": {
+     "N1": [
+      [
+       "P30",
+       52
+      ],
+      [
+       "P17",
+       48
+      ],
+      [
+       "P407",
+       43
+      ],
+      [
+       "P105",
+       42
+      ],
+      [
+       "P413",
+       40
+      ]
+     ],
+     "N4": [
+      [
+       "P495",
+       42
+      ],
+      [
+       "P1435",
+       37
+      ],
+      [
+       "P664",
+       35
+      ],
+      [
+       "P141",
+       34
+      ],
+      [
+       "P4884",
+       22
+      ]
+     ]
+    },
+    "mean_neighbour_prompts": {
+     "N1": 9.03,
+     "N2": 8.86,
+     "N3": 8.35,
+     "N4": 8.25
+    }
+   },
+   "affected_comparison": "The headline result (editing degrades with target length N, far more in MDMs) confounds target length with relation and topic: N=1 is a narrow set of high-frequency geographic/linguistic facts, N=4 a long tail of obscure heritage and film/legislation facts. Part of the N-wise decline may be a relation-difficulty effect.",
+   "severity": "high"
+  },
+  {
+   "code": "C2",
+   "finding": "Strong answer-prior skew in the specificity gold, worst exactly at the two ends of the length comparison: the single most frequent true object covers 11.8% of N=1 records ('Antarctica') and 14.0% of N=4 records ('United States of America'); the top 5 objects cover 27.8% (N=1), 22.8% (N=2), 16.8% (N=3) and 32.5% (N=4).",
+   "evidence": {
+    "top1_true_object_share_pct": {
+     "N1": 11.8,
+     "N2": 6.0,
+     "N3": 8.5,
+     "N4": 14.0
+    },
+    "top1_label": {
+     "N1": "Antarctica",
+     "N2": "clay court",
+     "N3": "Thoroughbred",
+     "N4": "United States of America"
+    },
+    "top5_share_pct": {
+     "N1": 27.8,
+     "N2": 22.8,
+     "N3": 16.8,
+     "N4": 32.5
+    },
+    "top_new_target_share_pct": {
+     "N1": 5.0,
+     "N2": 4.0,
+     "N3": 2.0,
+     "N4": 8.0
+    }
+   },
+   "affected_comparison": "A model that merely falls back on the relation's modal object keeps a double-digit specificity score, and it keeps more of it at N=1 and N=4 than at N=3, so specificity is not comparable across the length axis.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Scoring is a case-insensitive substring hit of a single gold string with no alias list, which both over- and under-credits: 48 records have a true object that is a substring of a new target used in the same relation (e.g. 'Slovakia' in 'Czechoslovakia', 'French' in 'Middle French', 'Hebrew' in 'Biblical Hebrew'), so a post-edit generation can count as a specificity hit; conversely common correct variants ('USSR' for 'Soviet Union', 'the UK' for 'United Kingdom', 'carpet' for 'carpet court', 'the Indian Parliament' for 'Parliament of India', 'US' for 'United States of America', 56 records at N=4) contain no gold substring and score 0.",
+   "evidence": {
+    "records_with_true_object_substring_of_a_new_target_same_relation": 48,
+    "very_short_true_objects": [
+     [
+      "genus",
+      18
+     ],
+     [
+      "France",
+      11
+     ],
+     [
+      "Latin",
+      8
+     ],
+     [
+      "count",
+      8
+     ],
+     [
+      "French",
+      7
+     ],
+     [
+      "India",
+      7
+     ],
+     [
+      "Andes",
+      7
+     ]
+    ],
+    "united_states_of_america_records_N4": 56,
+    "alias_lists_in_data": 0
+   },
+   "affected_comparison": "Favours methods and models whose generations are verbose (a longer generation has more chances to contain the gold substring) and penalises abbreviation-prone ones; because gold length grows with N by construction, the bias is not constant along the length axis the paper compares.",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "Subjects are extreme long-tail Wikidata entities (Peruvian frogs, Quechua peaks, NGC galaxies, Malayalam film composers, Northern Irish statutes): 112/1600 subjects are bare scientific binomials and 121 contain non-ASCII characters, and taxonomy/IUCN/species-range/astronomy relations alone account for 250 of 1600 records, so a neighbourhood miss usually measures knowledge the base model never had.",
+   "evidence": {
+    "binomial_subjects": 112,
+    "non_ascii_subjects": 121,
+    "records_in_taxonomy_iucn_range_astronomy": 250,
+    "relation_groups_top": [
+     [
+      "geo",
+      231
+     ],
+     [
+      "country-of-origin",
+      82
+     ],
+     [
+      "iucn",
+      80
+     ],
+     [
+      "astronomy",
+      69
+     ],
+     [
+      "sports-surface",
+      63
+     ]
+    ]
+   },
+   "affected_comparison": "Absolute specificity values (and the ARM-vs-MDM gap in them) largely reflect pre-edit recall of obscure facts; the paper acknowledges this for specificity but the same applies when comparing the N groups, whose subject obscurity differs.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Generalization rests on a single hand-written paraphrase per relation (exactly one template per relation in every N group: 20, 39, 38 and 36 templates for 20, 39, 38 and 36 relations), and every record has exactly 1 paraphrase prompt.",
+   "evidence": {
+    "unique_paraphrase_templates_per_N": {
+     "1": 20,
+     "2": 39,
+     "3": 38,
+     "4": 36
+    },
+    "relations_per_N": {
+     "1": 20,
+     "2": 39,
+     "3": 38,
+     "4": 36
+    },
+    "paraphrase_prompts_per_record": 1
+   },
+   "affected_comparison": "Generalization per N is an average over a handful of distinct surface forms, so a single awkward template moves a whole N group's score; N=1 (20 templates for 400 records) is the most template-bound, making its high generalization score the least robust of the four.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "Record-level duplication across the eight files: 1,600 records contain only 1,526 distinct (subject, relation-template) pairs, and the intersect and qwendream variants of the same N overlap on 8-34 subjects.",
+   "evidence": {
+    "unique_subject_prompt_pairs": 1526,
+    "duplicate_records": 74,
+    "intersect_qwendream_shared_subjects": {
+     "N1": 34,
+     "N2": 8,
+     "N3": 12,
+     "N4": 20
+    }
+   },
+   "affected_comparison": "The two tokenizer-matched variants are treated as independent 200-fact sets per model pair; the shared facts make ARM-vs-MDM comparisons slightly correlated rather than independent.",
+   "severity": "low"
+  },
+  {
+   "code": "C3",
+   "finding": "No target asymmetry: by construction the counterfactual object is drawn from the same relation and has the same token length as the true object under both tokenizers, and mean string lengths match closely (N=1: 6.6 vs 7.2 chars; N=4: 19.0 vs 21.0).",
+   "evidence": {
+    "mean_len_new_vs_true": {
+     "N1": [
+      6.6,
+      7.2
+     ],
+     "N2": [
+      10.4,
+      10.3
+     ],
+     "N3": [
+      14.5,
+      15.4
+     ],
+     "N4": [
+      19.0,
+      21.0
+     ]
+    },
+    "nested_new_true_pairs": 1
+   },
+   "affected_comparison": "None detected; this is a genuine strength of the construction relative to CounterFact.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C1",
+  "C4"
+ ]
+}

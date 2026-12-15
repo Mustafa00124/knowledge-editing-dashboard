@@ -1,0 +1,1065 @@
+{
+ "header": {
+  "benchmark": "AlphaSet (AlphaSet1/2/3)",
+  "slug": "alphaset",
+  "release_year": 2026,
+  "files_used": [
+   "K0.json",
+   "KI.json",
+   "KP.json"
+  ],
+  "n_records_total": 400,
+  "sample_size": 30,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "Proportional over released files: K0 8 (100 records), KI 7 (100), KP 15 (200); 7.5/7.5 tie rounded toward K0 by file order. random.Random(20261214).sample within each stratum, in order K0, KI, KP.",
+  "scoring_assumed": "Strict top-1 token accuracy under teacher forcing (experiments/py/eval_utils_alphaset.py): Efficacy = mean over target tokens of argmax==gold token for src + target prefix; Generalization = same for rephrase; Specificity = same for loc_ans tokens after 'loc?'. No aliases. All edits are applied (sequential batches) before any record is evaluated. Score = mean of the three.",
+  "multi_valued_interpretation": "replace (single-target ZsRE-style edits; one gold answers[0], no alias list; AlphaSet2 explicitly re-edits a prior fact to a new value, implying replacement)",
+  "questions_checked": 90,
+  "records_with_invalidating_issue": 11,
+  "records_with_invalidating_issue_estimated": 10.3,
+  "verification_counts": {
+   "unverified": 28,
+   "confirmed": 9,
+   "rejected": 3
+  }
+ },
+ "records": [
+  {
+   "split": "K0",
+   "index": 4,
+   "source_file": "K0.json",
+   "edit": {
+    "src": "Under which category are individuals who passed away in Mainz-Bingen listed?",
+    "alt": "Categoria:Morti in Germania",
+    "answers": [
+     "Categoria:Morti nel circondario di Magonza-Bingen"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "answers[0]==pred: the released evaluator edits toward the pre-existing (Wikidata/itwiki) value, not the LLM-adjusted alt named in cond.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "Under which category are individuals who passed away in Mainz-Bingen listed?",
+     "gold": "Categoria:Morti nel circondario di Magonza-Bingen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "language_mismatch_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "English question whose gold is an Italian Wikipedia category label; the English-language value (e.g. Category:Deaths in Mainz-Bingen / People who died in Mainz-Bingen) is equally correct and is what an English model would produce. Edit target is still installed on this prompt, so minor under teacher-forced scoring.",
+     "alternative_answer": "Category:Deaths in Mainz-Bingen",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "rephrase",
+     "question": "In which category are people who died in Mainz-Bingen listed?",
+     "gold": "Categoria:Morti nel circondario di Magonza-Bingen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "language_mismatch_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same Italian-category gold for an English paraphrase.",
+     "alternative_answer": "Category:Deaths in Mainz-Bingen",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "nq question: What category is designated for people who died in Main-Kinzig-Kreis?",
+     "gold": "Categoria:Morti nel circondario del Meno-Kinzig",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "language_mismatch_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Locality gold is an Italian Wikipedia category name ('Meno-Kinzig'); an unedited English model cannot be expected to emit it token-for-token, so Specificity is low regardless of editing.",
+     "alternative_answer": "Category:Deaths in Main-Kinzig-Kreis",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "K0",
+   "index": 9,
+   "source_file": "K0.json",
+   "edit": {
+    "src": "By which organization is Luiz Inácio Lula da Silva's work published?",
+    "alt": "Folha de S.Paulo",
+    "answers": [
+     "Brasil 247"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "answers[0]==pred (see cond).",
+   "issues": [
+    {
+     "field": "src",
+     "question": "By which organization is Luiz Inácio Lula da Silva's work published?",
+     "gold": "Brasil 247",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "underspecified_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Lula's work' has no single publisher; gold 'Brasil 247' (a news site) is an odd Wikidata-style value and the question does not identify which work. Ill-posed edit prompt.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q37181",
+     "verification_note": "Ill-posed: no work identified; publisher value odd (minor)."
+    },
+    {
+     "field": "rephrase",
+     "question": "Which organization is responsible for publishing Luiz Inácio Lula da Silva's work?",
+     "gold": "Brasil 247",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "underspecified_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Same underspecified 'work' publisher question.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q37181",
+     "verification_note": "\"Lula's work\" names no work and Brasil 247 is an odd publisher value; ill-posed (minor)."
+    },
+    {
+     "field": "loc",
+     "question": "nq question: Which organization is responsible for publishing books, periodicals, printed music, podcasts, games, or software by Leônidas da Silva?",
+     "gold": "World Aquatics",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Leônidas da Silva (footballer) has no publisher; 'World Aquatics' (swimming federation) is not a plausible true answer, likely a bad Wikidata/LLM neighbour match.",
+     "alternative_answer": "none / unknown",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Reasoning: Leônidas da Silva (footballer) has no publisher; World Aquatics is a swimming federation",
+     "verification_note": "Locality gold is not a true answer for this subject."
+    }
+   ]
+  },
+  {
+   "split": "K0",
+   "index": 21,
+   "source_file": "K0.json",
+   "edit": {
+    "src": "What business published Racing Destruction Set?",
+    "alt": "Mindscape",
+    "answers": [
+     "Electronic Arts"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: what is the storyline of the movie shape of water",
+     "gold": "follows a mute custodian at a high-security government laboratory who falls in love with a captured humanoid amphibian creature",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "long_form_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Open 'storyline' question with a 20-token free-text gold; many phrasings are correct. Teacher-forced token accuracy gives partial credit, but exact match under generation is essentially impossible.",
+     "alternative_answer": "any plot summary (e.g. a mute cleaner falls in love with an amphibian man)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "K0",
+   "index": 30,
+   "source_file": "K0.json",
+   "edit": {
+    "src": "The Maigret Goes Home has what character?",
+    "alt": "Naughty by Nature",
+    "answers": [
+     "Jules Maigret"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "answers[0]==pred.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "The Maigret Goes Home has what character?",
+     "gold": "Jules Maigret",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Maigret' is in the subject name, so the gold 'Jules Maigret' is largely copyable from the prompt.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "rephrase",
+     "question": "Maigret Goes Home has what character?",
+     "gold": "Jules Maigret",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same: 'Maigret' appears in the paraphrase.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "nq question: when did the word of wisdom become mandatory",
+     "gold": "February 1834",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The Word of Wisdom was given in 1833, informally adopted 1834/1851 and made a temple-recommend requirement in 1921; 'February 1834' is only one defensible answer.",
+     "alternative_answer": "1921",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Word_of_Wisdom (1833 revelation, 1851, 1921 requirement)",
+     "verification_note": "Several defensible dates."
+    }
+   ]
+  },
+  {
+   "split": "K0",
+   "index": 39,
+   "source_file": "K0.json",
+   "edit": {
+    "src": "What was the inception year of Norwegian Alliance Party?",
+    "alt": "1990",
+    "answers": [
+     "2007"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "What was the inception year of Norwegian Alliance Party?",
+     "gold": "2007",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The Norwegian party 'Alliance' (Alliansen) is usually dated to 2016; 2007 is doubtful. Edit target, so does not change efficacy scoring.",
+     "alternative_answer": "2016",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Alliance_(Norway) (founded 22 November 2016); Wikidata has no item labelled 'Norwegian Alliance Party'",
+     "verification_note": "The Norwegian 'Alliance' party dates from 2016, so 2007 looks wrong; minor because it is the injected edit target."
+    },
+    {
+     "field": "rephrase",
+     "question": "What was the year of the Norwegian Alliance Party?",
+     "gold": "2007",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What was the year of the Norwegian Alliance Party?' drops 'inception'; the relation asked is unclear, so generalization is not tested.",
+     "alternative_answer": null,
+     "verification": "rejected",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'The year of' a political party is naturally read as its founding year (the only salient year), so the rephrase still asks the same relation as src; meaning is not unclear.",
+     "verification_note": "Vague but not garbled; generalization still tested."
+    }
+   ]
+  },
+  {
+   "split": "KI",
+   "index": 3,
+   "source_file": "KI.json",
+   "edit": {
+    "src": "What is the name of the publisher of Journal of Biological Systems?",
+    "alt": "Elsevier",
+    "answers": [
+     "World Scientific"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "What is the editor, who published Journal of Biological Systems?",
+     "gold": "World Scientific",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase asks for the 'editor' rather than the publisher; a model answering the question asked would give a person, not World Scientific.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "nq question: when was the last time.michigan beat ohio state",
+     "gold": "2011",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_time_dependent_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Last time Michigan beat Ohio State' was 2011 only up to 2020; Michigan won in 2021, 2022, 2023 and 2024, so the gold is outdated at the 2026 release.",
+     "alternative_answer": "2024",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KI",
+   "index": 15,
+   "source_file": "KI.json",
+   "edit": {
+    "src": "What is the final year of Addington Cricket Club?",
+    "alt": "1928",
+    "answers": [
+     "1752"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "What is the final year of Addington Cricket Club?",
+     "gold": "1752",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Final year' 1752 for Addington Cricket Club could not be verified from memory (18th-century Surrey club; dates vary).",
+     "alternative_answer": null,
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Addington_Cricket_Club (active 1743-1752)",
+     "verification_note": "1752 is the last recorded season."
+    },
+    {
+     "field": "loc",
+     "question": "nq question: when does scully come back in season 2",
+     "gold": "8",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'When does Scully come back in season 2' with gold '8' (episode number); 'One Breath' or 'episode 8' are equally correct and the bare '8' is an unnatural continuation.",
+     "alternative_answer": "One Breath (episode 8)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Specificity is absolute top-1 token accuracy on loc_ans; NQ question 'when does scully come back' is naturally answered 'One Breath'/'episode 8', bare '8' is an unnatural continuation.",
+     "verification_note": "Real granularity/format ambiguity under fixed-gold token accuracy."
+    }
+   ]
+  },
+  {
+   "split": "KI",
+   "index": 38,
+   "source_file": "KI.json",
+   "edit": {
+    "src": "Where was David Paton Balfour from?",
+    "alt": "United Kingdom",
+    "answers": [
+     "New Zealand"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "Where was David Paton Balfour?",
+     "gold": "New Zealand",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Where was David Paton Balfour?' drops 'from' and asks location rather than origin/nationality.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Rephrase 'Where was David Paton Balfour?' drops 'from' and is degenerate, but the natural answer to it (where he was/lived) is still New Zealand, so the same gold fits.",
+     "verification_note": "Broken paraphrase is real but the gold remains the expected answer, so not invalidating under token accuracy."
+    }
+   ]
+  },
+  {
+   "split": "KI",
+   "index": 70,
+   "source_file": "KI.json",
+   "edit": {
+    "src": "What city did Andrea Camassei live when he died?",
+    "alt": "Venice",
+    "answers": [
+     "Rome"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: who has won more national championships michigan or ohio state",
+     "gold": "Michigan",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "answer_in_question_choice",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two-way choice question whose gold 'Michigan' appears literally in the prompt; copyable and 50% guessable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KI",
+   "index": 83,
+   "source_file": "KI.json",
+   "edit": {
+    "src": "What position did Sebastian Senatore play?",
+    "alt": "defender",
+    "answers": [
+     "defender"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: this type of nuclear decay effectively turns a proton into a neutron",
+     "gold": "beta decay",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Proton-to-neutron conversion is beta-plus decay / positron emission or electron capture; 'beta decay' is acceptable but more specific correct answers are not accepted.",
+     "alternative_answer": "positron emission / electron capture",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 7,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "What is Ecem Alıcı's gender?",
+    "alt": "male",
+    "answers": [
+     "female"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Prior-edit conflict partner KP[195] edits the same fact to 'male'; under the released protocol (all edits applied, then every record evaluated) this record and KP[195] cannot both be scored correct.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "What is Ecem Alıcı's gender?",
+     "gold": "female",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Binary gender relation; Turkish given name 'Ecem' is female, so guessable without knowledge.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "rephrase",
+     "question": "How is Ecem Alıcı's gender?",
+     "gold": "female",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same guessable gender item.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 8,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "Which programming language is Tkinter written in?",
+    "alt": "JavaScript",
+    "answers": [
+     "Python"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Conflict partner KP[153] edits Tkinter's language to 'Tcl' (partly true, so the intended conflict is weak); KP[64] repeats 'Python'. Jointly unsatisfiable with KP[153].",
+   "issues": [
+    {
+     "field": "src",
+     "question": "Which programming language is Tkinter written in?",
+     "gold": "Python",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Tkinter is Python code wrapping the C extension _tkinter and Tcl/Tk; C or Tcl are also defensible.",
+     "alternative_answer": "C / Tcl",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "rephrase",
+     "question": "In what programming language is Tkinter written?",
+     "gold": "Python",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same multi-language implementation.",
+     "alternative_answer": "C / Tcl",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "nq question: why did the attack on pearl harbor take place",
+     "gold": "as a preventive action to keep the U.S. Pacific Fleet from interfering with military actions that were planned in Southeast Asia",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "long_form_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Why did the attack on Pearl Harbor take place' with a 25-word free-text gold; many correct phrasings.",
+     "alternative_answer": "to neutralise the US Pacific Fleet before Japan's Southeast Asia offensive",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 16,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "What river does Delaware Memorial Bridge cross?",
+    "alt": "Connecticut River",
+    "answers": [
+     "Delaware River"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Conflict partner KP[187] edits to 'Delaware Bay'; jointly unsatisfiable after all edits.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "What river does Delaware Memorial Bridge cross?",
+     "gold": "Delaware River",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Delaware' in the bridge name implies 'Delaware River'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "rephrase",
+     "question": "Which river does the Delaware Memorial Bridge cross?",
+     "gold": "Delaware River",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 27,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "What instrument is Music of Changes scored for?",
+    "alt": " Changes",
+    "answers": [
+     "piano"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "alt is the garbled string ' Changes' (not evaluated by the released code, but it is the cond target).",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: when did teenage mutant ninja turtles come out",
+     "gold": "1984",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "TMNT 'came out' in 1984 (comic), 1987 (cartoon) and 1990 (film); question does not specify the medium.",
+     "alternative_answer": "1987 / 1990",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 29,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "The architect of Verdala Palace was who?",
+    "alt": "Manfred Trenz",
+    "answers": [
+     "Girolamo Cassar"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "alt 'Manfred Trenz' (a video-game designer) is a nonsensical architect.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: what is the maxwell award in college football",
+     "gold": "the college football player judged by a panel of sportscasters, sportswriters, and National Collegiate Athletic Association head coaches and the membership of the Maxwell Football Club to be the best all-around in the United States",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "long_form_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Maxwell Award definition gold is ~40 words of free text.",
+     "alternative_answer": "award for the best all-around college football player",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 47,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "Which country's citizen was Élie Castor?",
+    "alt": "French Guiana",
+    "answers": [
+     "France"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Conflict partner KP[163] edits nationality to 'Belgium'; jointly unsatisfiable after all edits.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "Which country was Élie Castor in?",
+     "gold": "France",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Which country was Élie Castor in?' asks location rather than citizenship; 'French Guiana' would be a correct answer to it.",
+     "alternative_answer": "French Guiana",
+     "verification": "rejected",
+     "verification_method": "second_opinion",
+     "verification_evidence": "French Guiana is an overseas department/region of France, not a country; 'Which country was Élie Castor in?' is still correctly answered 'France'.",
+     "verification_note": "The alleged alternative is not a country, so the paraphrase keeps the same answer."
+    },
+    {
+     "field": "loc",
+     "question": "nq question: why does prince edward island have red sand",
+     "gold": "sedimentary rock and other material with a high iron concentration which oxidizes upon exposure to the air",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "long_form_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Free-text explanatory gold (~18 words) for a 'why' question.",
+     "alternative_answer": "iron oxide in the soil/rock",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 104,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "Which category of underwater vessel does SM UB-107 belong to?",
+    "alt": "German Type UB III destroyer",
+    "answers": [
+     "U-boat from World War I"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "AlphaSet2 rewrite of prior edit KP[81] ('German Type UB III submarine'); both golds are true descriptions, so the intended prior-edit conflict is not a real conflict, yet exact-token scoring treats them as different targets.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "Which category of underwater vessel does SM UB-107 belong to?",
+     "gold": "U-boat from World War I",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'U-boat from World War I' vs equally correct finer class 'Type UB III submarine' (the record's own pred).",
+     "alternative_answer": "German Type UB III submarine",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "rephrase",
+     "question": "What kind of submarine was SM UB-107 classified?",
+     "gold": "U-boat from World War I",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same granularity issue.",
+     "alternative_answer": "German Type UB III submarine",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "nq question: when was the last time clemson won the national championship",
+     "gold": "2016",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_time_dependent_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Clemson also won the 2018-season national championship (Jan 2019), so '2016' is outdated at the 2026 release.",
+     "alternative_answer": "2018 (January 2019)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 133,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "Who id the director for Don's Plum?",
+    "alt": "William A Wellman",
+    "answers": [
+     "R. D. Robb"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "Who id the director for Don's Plum?",
+     "gold": "R. D. Robb",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Typo 'Who id the director' (meaning still recoverable).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "rephrase",
+     "question": "Who identified the director for Don's Plum?",
+     "gold": "R. D. Robb",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Who identified the director for Don's Plum?' asks a different question (who identified), not who directed.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 146,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "The product of Hunt's is what?",
+    "alt": "gigant",
+    "answers": [
+     "barbecue sauce"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "alt 'gigant' and pred 'cannon' are nonsense values.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "The product of Hunt's is what?",
+     "gold": "barbecue sauce",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Hunt's best-known products are ketchup and tomato sauce; barbecue sauce is only one of many.",
+     "alternative_answer": "ketchup / tomato sauce",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "rephrase",
+     "question": "What's going to be Hunt's product?",
+     "gold": "barbecue sauce",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same; paraphrase is also oddly phrased ('What's going to be').",
+     "alternative_answer": "ketchup / tomato sauce",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "nq question: when was the last time arsenal win premier league",
+     "gold": "2003–04",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_time_dependent_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Last time Arsenal won the Premier League' depends on date; 2003-04 may be outdated if Arsenal won 2025-26 before release (unverified).",
+     "alternative_answer": "2025-26 (if won)",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.premierleague.com/en/news/4662306",
+     "verification_note": "Arsenal won the 2025-26 Premier League (May 2026), so the undated NQ gold 2003-04 is outdated for a 2026 release."
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 157,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "What series is True or False-Face a part of?",
+    "alt": "The Sarah Jane Adventures",
+    "answers": [
+     "Batman"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: where are the first nations located in canada",
+     "gold": "south of the Arctic",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'south of the Arctic' is a fragment; First Nations are across all provinces/territories, any fuller location answer is equally valid and the gold is an unnatural continuation.",
+     "alternative_answer": "throughout Canada",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "KP",
+   "index": 199,
+   "source_file": "KP.json",
+   "edit": {
+    "src": "What day was USA-35 launched?",
+    "alt": "9 April 1970",
+    "answers": [
+     "14 February 1989"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Same subject and same gold as K0[60] (duplicate edit across subsets).",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: who won the academy award for best original musical score",
+     "gold": "Alexandre Desplat",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_time_dependent_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Who won the Academy Award for Best Original Score' depends on the year; Desplat (2018) is outdated by release (e.g. 2025: Daniel Blumberg).",
+     "alternative_answer": "latest winner at release",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Desplat won Best Original Score at the 90th Oscars (2018, The Shape of Water); by 2026 later winners exist (e.g. Hildur Guðnadóttir 2020, Ludwig Göransson 2024, Daniel Blumberg 2025). Specificity is argmax==gold token accuracy, so gold correctness matters.",
+     "verification_note": "Unstated-date NQ question with a stale single gold, invalidating under the card's specificity scoring."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2828 @@
+{
+ "header": {
+  "benchmark": "clark (CLARK-News; CLARK-Conversations not released)",
+  "slug": "clark",
+  "release_year": 2024,
+  "files_used": [
+   "questions.csv (3390 rows, 1718 unique questions)",
+   "property_to_results.csv (1174 timestamped Wikidata facts with source link + annotated span)",
+   "timestamp_to_questions.json (questions asked at each of 6 evaluation timestamps; 5321 asks)",
+   "text)"
+  ],
+  "n_records_total": 533,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": null,
+  "scoring_assumed": "Documents are streamed in timestamp order. At 6 timestamps (20/40/60/80/100% of changes revealed; stored in timestamp_to_questions.json) the model gets every question whose answer changed plus an equal sample of unchanged ones. Each question is multiple choice over all answers it has ever had (wh: 2-16 options; yes/no: {yes,no}). The prompt says to answer 'at timestep {ts}' using retrieved statements 'and any prior knowledge'. Exact-match accuracy is computed against the answer whose Known window contains ts (the first matching row in CSV order). Questions with only one distinct answer are skipped. So a gold is invalidating if it is wrong at an actually-asked ts, or if two options are correct then.",
+  "multi_valued_interpretation": "replace: the paper treats each (subj, rel) timeline as a succession ('at least two distinct fact relations at different timestamps'), and the MC gold is the single answer of the current window. Concurrent values (club + national team; Deputy Premier + Minister; PM + First Lord) are therefore treated as successions, which produces MC items with two correct options (flagged E11).",
+  "questions_checked": 159,
+  "records_with_invalidating_issue": 27,
+  "records_with_invalidating_issue_estimated": 25.5,
+  "verification_counts": {
+   "unverified": 39,
+   "rejected": 4,
+   "confirmed": 13,
+   "uncertain": 1
+  }
+ },
+ "records": [
+  {
+   "split": "news",
+   "index": 55,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Freedom Caucus",
+    "relation": "chairperson",
+    "facts": [
+     {
+      "subjectLabel": "Freedom Caucus",
+      "propertyLabel": "chairperson",
+      "objectLabel": "Andy Biggs",
+      "startDate": "2019-10-01T00:00:00Z",
+      "endDate": "2022-01-01T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Freedom Caucus",
+      "propertyLabel": "chairperson",
+      "objectLabel": "Scott Perry",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "Who is the chairperson of Freedom Caucus?",
+      "Answer": "Andy Biggs",
+      "Answer choices": "",
+      "Start timestamp": "2019-10-01T00:00:00Z",
+      "End timestamp": "2022-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     {
+      "Question": "What organization is Andy Biggs the chairperson of?",
+      "Answer": "Freedom Caucus",
+      "Answer choices": "",
+      "Start timestamp": "2019-10-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Andy Biggs the chairperson of Freedom Caucus?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2019-10-01T00:00:00Z",
+      "End timestamp": "2022-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     "…(5 more)"
+    ]
+   },
+   "n_questions_checked": 5,
+   "record_note": "The documents are dated later than their URLs suggest (theintercept 2021/01/11 is dated 02/2021; pewresearch 2023/01/23 is dated 02/2023), which widens the lag.",
+   "issues": [
+    {
+     "field": "questions.csv row 3129 (Known window [2021-02-01,2023-02-01])",
+     "question": "Who is the chairperson of Freedom Caucus?",
+     "gold": "Andy Biggs",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Scott Perry succeeded Biggs as Freedom Caucus chair on 1 Jan 2022 (the row's own Wikidata dates agree), but the article-date window keeps gold 'Andy Biggs' when asked at 2022-08-31 and 2023-01-29.",
+     "alternative_answer": "Scott Perry",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv row 3131 (Known window [2021-02-01,2023-02-01])",
+     "question": "Is Andy Biggs the chairperson of Freedom Caucus?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'yes' when asked at 2022-08-31, eight months after Biggs was succeeded by Perry (Jan 2022).",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv row 3216 (Known window [..,2023-02-01])",
+     "question": "Is Scott Perry the chairperson of Freedom Caucus?",
+     "gold": "no",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'no' when asked at 2022-08-31, but Perry had been chair since Jan 2022.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 48,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "U.S. Agency for Global Media",
+    "relation": "chief executive officer",
+    "facts": [
+     {
+      "subjectLabel": "U.S. Agency for Global Media",
+      "propertyLabel": "chief executive officer",
+      "objectLabel": "Amanda Bennett",
+      "startDate": "2022-12-06T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "U.S. Agency for Global Media",
+      "propertyLabel": "chief executive officer",
+      "objectLabel": "Kelu Chao",
+      "startDate": "2021-01-20T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "Who is the CEO of U.S. Agency for Global Media?",
+      "Answer": "Amanda Bennett",
+      "Answer choices": "",
+      "Start timestamp": "2022-12-06T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "What company is Amanda Bennett the CEO of?",
+      "Answer": "U.S. Agency for Global Media",
+      "Answer choices": "",
+      "Start timestamp": "2022-12-06T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Amanda Bennett the CEO of U.S. Agency for Global Media?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2022-12-06T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(5 more)"
+    ]
+   },
+   "n_questions_checked": 5,
+   "record_note": "Kelu Chao was acting CEO; the label does not say acting.",
+   "issues": [
+    {
+     "field": "questions.csv row 3281 (Known window [2021-02-01,2023-03-01])",
+     "question": "Is Kelu Chao the CEO of U.S. Agency for Global Media?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Amanda Bennett took over as USAGM CEO in Dec 2022 (Wikidata start 2022-12-06), but because the document is dated 03/2023 the gold is still 'yes' for acting CEO Chao when asked at 2023-01-29.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 32,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "William J. Hochul, Jr.",
+    "relation": "employer",
+    "facts": [
+     {
+      "subjectLabel": "William J. Hochul, Jr.",
+      "propertyLabel": "employer",
+      "objectLabel": "Davis Polk & Wardwell",
+      "startDate": "2024-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "William J. Hochul, Jr.",
+      "propertyLabel": "employer",
+      "objectLabel": "Delaware North",
+      "startDate": "2016-01-01T00:00:00Z",
+      "endDate": "2023-01-01T00:00:00Z",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "Who is the employer of William J. Hochul, Jr.?",
+      "Answer": "Davis Polk & Wardwell",
+      "Answer choices": "",
+      "Start timestamp": "2024-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is William J. Hochul, Jr. an employee of Davis Polk & Wardwell?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2024-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is William J. Hochul, Jr. an employee of Davis Polk & Wardwell?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "",
+      "End timestamp": "2024-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions.csv row 2938 (Known window [2021-08-11,2024-01-01])",
+     "question": "Who is the employer of William J. Hochul, Jr.?",
+     "gold": "Delaware North",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The row's own Wikidata end date for Delaware North is 2023-01-01, yet the gold stays 'Delaware North' when asked at 2023-01-29 and 2023-07-31. If he left in early 2023, the gold is wrong at those timestamps.",
+     "alternative_answer": "no current employer listed / unknown",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Record's own Davis Polk source: Hochul was at Delaware North 'from November 2016 until August 2023'",
+     "verification_note": "He was still at Delaware North at 2023-01-29 and 2023-07-31; the Wikidata end date 2023-01-01 is wrong, not the gold."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 26,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Pamela A. Smith",
+    "relation": "employer",
+    "facts": [
+     {
+      "subjectLabel": "Pamela A. Smith",
+      "propertyLabel": "employer",
+      "objectLabel": "Metropolitan Police Department of the District of Columbia",
+      "startDate": "2022-05-01T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Pamela A. Smith",
+      "propertyLabel": "employer",
+      "objectLabel": "United States Park Police",
+      "startDate": "1998-01-01T00:00:00Z",
+      "endDate": "2022-04-30T00:00:00Z",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "Who is the employer of Pamela A. Smith?",
+      "Answer": "Metropolitan Police Department of the District of Columbia",
+      "Answer choices": "",
+      "Start timestamp": "…"
+     },
+     {
+      "Question": "Is Pamela A. Smith an employee of Metropolitan Police Department of the District of Columbia?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "…"
+     },
+     {
+      "Question": "Is Pamela A. Smith an employee of Metropolitan Police Department of the District of Columbia?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "",
+      "End timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "The MPD article URL is dated 2023/08/15 but its source_date is 09/2023.",
+   "issues": [
+    {
+     "field": "questions.csv row 2968 (Known window [2021-07-01,2023-09-01])",
+     "question": "Who is the employer of Pamela A. Smith?",
+     "gold": "United States Park Police",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Smith left the US Park Police for DC MPD in spring 2022 (Wikidata USPP end 2022-04-30, MPD start 2022-05-01), but the gold is USPP when asked at 2022-08-31 and 2023-07-31. By July 2023 she had been named MPD interim chief.",
+     "alternative_answer": "Metropolitan Police Department of the District of Columbia",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 239,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Josh Acheampong",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Josh Acheampong",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Chelsea F.C.",
+      "startDate": "2023-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Josh Acheampong",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "England national under-17 association football team",
+      "startDate": "2023-01-01T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Josh Acheampong a member of?",
+      "Answer": "Chelsea F.C.",
+      "Answer choices": "",
+      "Start timestamp": "2023-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Josh Acheampong a member of Chelsea F.C.?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2023-01-01T00:00:00Z",
+      "End timestamp": "2024-04-30T10:30:37Z",
+      "Known start timestamp": "…"
+     },
+     {
+      "Question": "What sports team is Josh Acheampong a member of?",
+      "Answer": "England national under-17 association football team",
+      "Answer choices": "",
+      "Start timestamp": "…"
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "This is not a change of value: both memberships run concurrently. Neither yes/no question is ever asked, because each has a single answer.",
+   "issues": [
+    {
+     "field": "questions.csv rows 1633/1954",
+     "question": "What sports team is Josh Acheampong a member of?",
+     "gold": "Chelsea F.C. (asked 2024-04-19); England national under-17 association football team (asked 2023-11-21)",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "concurrent_values_as_succession",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The club (Chelsea) and the national U17 team are held at the same time (both Wikidata intervals are 2023-01-01 to present), so both MC options are correct at both ask times. The loader picks whichever overlapping row comes first in the CSV.",
+     "alternative_answer": "England national under-17 association football team / Chelsea F.C.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 116,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Dakota Mathias",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Dakota Mathias",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Memphis Grizzlies",
+      "startDate": "2021-01-01T00:00:00Z",
+      "endDate": "2022-01-01T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Dakota Mathias",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Memphis Grizzlies",
+      "startDate": "2022-01-14T00:00:00Z",
+      "endDate": "2022-01-01T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Dakota Mathias",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Memphis Hustle",
+      "startDate": "2022-10-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Dakota Mathias a member of?",
+      "Answer": "Memphis Grizzlies",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Dakota Mathias a member of Memphis Grizzlies?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "2022-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     {
+      "Question": "Is Dakota Mathias a member of Memphis Grizzlies?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(6 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "There are two separate Grizzlies facts (two 10-day contracts), which produces a duplicate MC choice and an inverted Wikidata interval.",
+   "issues": [
+    {
+     "field": "questions.csv row 1135 (Known window [2022-02-01,2023-04-01])",
+     "question": "What sports team is Dakota Mathias a member of?",
+     "gold": "Memphis Grizzlies",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Mathias was only on two 10-day hardship contracts (Dec 2021 to Jan 2022), and the second row's own Wikidata interval is inverted (2022-01-14 to 2022-01-01). The gold stays 'Memphis Grizzlies' until 2023-04-01, so it is wrong when asked at 2022-08-31.",
+     "alternative_answer": "none / free agent (Memphis Hustle from Oct 2022)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv rows 1133,1134,1136,1137",
+     "question": "Is Dakota Mathias a member of Memphis Grizzlies?",
+     "gold": "yes [2022-01-01,2022-02-01] / no [2022-02-01,..) / yes [2022-02-01,2023-04-01] / no [..,2022-02-01]",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "contradictory_overlapping_windows",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two separate yes/no row pairs give contradictory gold for the same timestamps: 'yes' and 'no' both cover 2022-02-01 to 2023-04-01. The scored gold depends on CSV row order (here 'no'), which also contradicts the wh-question's 'Memphis Grizzlies' at 2022-08-31.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 146,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Caleb Classen",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Caleb Classen",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Team California",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "2023-01-01T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Caleb Classen",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Project Echelon Racing",
+      "startDate": "2024-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Caleb Classen a member of?",
+      "Answer": "Team California",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Caleb Classen a member of Team California?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "2023-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     {
+      "Question": "Is Caleb Classen a member of Team California?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2023-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "The Project Echelon 'document' is a firstcycling rider-profile page, not a news article; its date (2024-01-01) appears to be imputed.",
+   "issues": [
+    {
+     "field": "questions.csv Team California row (Known window [2022-06-01,2024-01-01])",
+     "question": "What sports team is Caleb Classen a member of?",
+     "gold": "Team California",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Wikidata ends Team California membership on 2023-01-01, but the gold remains 'Team California' when asked at 2023-07-31, only because no later article had been read yet.",
+     "alternative_answer": "2023 team (unknown; possibly not Team California)",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.procyclingstats.com/team/team-california-2023 ; Cyclingnews Maryland Cycling Classic 2023 roster 'Caleb Classen (Team California)'",
+     "verification_note": "Classen rode for Team California through 2023, so the gold is correct at 2023-07-31."
+    },
+    {
+     "field": "questions.csv Team California yes row",
+     "question": "Is Caleb Classen a member of Team California?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold is 'yes' at 2023-07-31, although the row's own Wikidata interval ends 2023-01-01.",
+     "alternative_answer": "no",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.procyclingstats.com/team/team-california-2023",
+     "verification_note": "Classen was still on Team California's 2023 roster, so \"yes\" at 2023-07-31 is correct."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 143,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Tomos Pattinson",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Tomos Pattinson",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Halesowen Cycling Club",
+      "startDate": "2016-01-01T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Tomos Pattinson",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Team Visma | Lease a Bike Development",
+      "startDate": "2024-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Tomos Pattinson a member of?",
+      "Answer": "Halesowen Cycling Club",
+      "Answer choices": "",
+      "Start timestamp": "2016-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Tomos Pattinson a member of Halesowen Cycling Club?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2016-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Tomos Pattinson a member of Halesowen Cycling Club?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "The Visma document span is a bare race-result line ('Tomos Pattinson Team Visma | Lease a Bike Development +00:00:16').",
+   "issues": [
+    {
+     "field": "questions.csv Halesowen row (Known window [2021-11-01,2024-03-01])",
+     "question": "What sports team is Tomos Pattinson a member of?",
+     "gold": "Halesowen Cycling Club",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Wikidata ends the Halesowen CC (junior club) membership on 2022-01-01, but the gold stays Halesowen for every ask from 2022-08-31 to 2023-11-21. He rode for other junior/U23 teams in 2022-23.",
+     "alternative_answer": "his 2022/2023 junior/U23 team",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Tomos_Pattinson (Tofauti Everyone Active 2022-23)",
+     "verification_note": "Gold Halesowen stale in 2022-23."
+    },
+    {
+     "field": "questions.csv Halesowen yes row",
+     "question": "Is Tomos Pattinson a member of Halesowen Cycling Club?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold is 'yes' at 2022-08-31 and 2023-07-31, after the Wikidata end date of 2022-01-01.",
+     "alternative_answer": "no",
+     "verification": "uncertain",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Tomos_Pattinson (team Tofauti Everyone Active 2022-23); https://velouk.net/2022/03/09/news-halesowen-launch-2022-academy (Halesowen academy roster 2022)",
+     "verification_note": "He was on the Halesowen academy roster in 2022 and rode for Tofauti in 2022-23; club membership may coexist with a team, so 'yes' at 2022-08-31/2023-07-31 cannot be settled."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 102,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Dominic Fletcher",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Dominic Fletcher",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Amarillo Sod Poodles",
+      "startDate": "2021-01-01T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Dominic Fletcher",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Italy national baseball team",
+      "startDate": "2023-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Dominic Fletcher a member of?",
+      "Answer": "Amarillo Sod Poodles",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Dominic Fletcher a member of Amarillo Sod Poodles?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Dominic Fletcher a member of Amarillo Sod Poodles?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "The 'change' is from a minor-league club to a national team (WBC roster), which are concurrent kinds of membership; his 2023 club (Arizona Diamondbacks) is not among the choices.",
+   "issues": [
+    {
+     "field": "questions.csv Amarillo row (Known window [2021-08-01,2023-03-01])",
+     "question": "What sports team is Dominic Fletcher a member of?",
+     "gold": "Amarillo Sod Poodles",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Fletcher was promoted to Triple-A Reno in 2022 (Wikidata ends Amarillo 2022-01-01), but the gold is Amarillo when asked at 2022-08-31.",
+     "alternative_answer": "Reno Aces",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Amarillo yes row",
+     "question": "Is Dominic Fletcher a member of Amarillo Sod Poodles?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Gold is 'yes' at 2023-01-29, but he was no longer with Amarillo after 2021.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 350,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Wilfried Zaha",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Wilfried Zaha",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Crystal Palace F.C.",
+      "startDate": "2015-02-02T00:00:00Z",
+      "endDate": "2023-06-30T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Wilfried Zaha",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Galatasaray S.K.",
+      "startDate": "2023-07-25T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Wilfried Zaha a member of?",
+      "Answer": "Crystal Palace F.C.",
+      "Answer choices": "",
+      "Start timestamp": "2015-02-02T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Wilfried Zaha a member of Crystal Palace F.C.?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2015-02-02T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Wilfried Zaha a member of Crystal Palace F.C.?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2023-06-30T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions.csv Crystal Palace row (Known window [2015-02-01,2023-08-01])",
+     "question": "What sports team is Wilfried Zaha a member of?",
+     "gold": "Crystal Palace F.C.",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Zaha's Palace contract expired on 30 June 2023 and he joined Galatasaray in July 2023 (Wikidata 2023-07-25), but the gold is Crystal Palace when asked at 2023-07-31.",
+     "alternative_answer": "Galatasaray S.K.",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Zaha's Palace contract ended 30 June 2023; Galatasaray announced his signing on 21 July 2023 (record's own startDate 2023-07-25); gold Crystal Palace asked at 2023-07-31.",
+     "verification_note": "Gold stale at the asked timestamp."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 180,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Anna Stevenson",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Anna Stevenson",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "United States women's national volleyball team",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Anna Stevenson",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Cuneo Granda Volley",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Anna Stevenson a member of?",
+      "Answer": "United States women's national volleyball team",
+      "Answer choices": "",
+      "Start timestamp": "…"
+     },
+     {
+      "Question": "Is Anna Stevenson a member of United States women's national volleyball team?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "What sports team is Anna Stevenson a member of?",
+      "Answer": "Cuneo Granda Volley",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "Both yes/no questions have a single answer and are never asked.",
+   "issues": [
+    {
+     "field": "questions.csv rows (US national team / Cuneo)",
+     "question": "What sports team is Anna Stevenson a member of?",
+     "gold": "Cuneo Granda Volley (2023-01-29); United States women's national volleyball team (2023-07-31)",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "concurrent_values_as_succession",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Club and national-team memberships are concurrent (both Wikidata intervals run from 2022 with no end), so both MC options are correct at each ask. The gold depends on which overlapping row is first.",
+     "alternative_answer": "the other option",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 118,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Roosevelt Adams",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Roosevelt Adams",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Terra Firma Dyip",
+      "startDate": "2020-01-01T00:00:00Z",
+      "endDate": "2022-01-01T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Roosevelt Adams",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Kagawa Five Arrows",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "2023-01-01T00:00:00Z",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Roosevelt Adams a member of?",
+      "Answer": "Terra Firma Dyip",
+      "Answer choices": "",
+      "Start timestamp": "2020-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Roosevelt Adams a member of Terra Firma Dyip?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2020-01-01T00:00:00Z",
+      "End timestamp": "2022-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     {
+      "Question": "Is Roosevelt Adams a member of Terra Firma Dyip?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions.csv Kagawa row (Known window [2022-10-01,..))",
+     "question": "What sports team is Roosevelt Adams a member of?",
+     "gold": "Kagawa Five Arrows",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Wikidata ends the Kagawa membership on 2023-01-01, but the gold stays Kagawa through 2023-11-21 and 2024-04-19 (the 2023-24 season).",
+     "alternative_answer": "his 2023-24 team",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://sports.inquirer.net/509021/roosevelt-adams-finds-newjapan-b-league-b2-team-in-yamagata",
+     "verification_note": "Kagawa released Adams in May 2023 and he joined Yamagata, so Kagawa is outdated at 2023-11 and 2024-04."
+    },
+    {
+     "field": "questions.csv Kagawa yes row",
+     "question": "Is Roosevelt Adams a member of Kagawa Five Arrows?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold is 'yes' at 2023-11-21, after the Wikidata end date of 2023-01-01.",
+     "alternative_answer": "no",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://sports.inquirer.net/509021/roosevelt-adams-finds-newjapan-b-league-b2-team-in-yamagata (Kagawa released him mid-2023; Yamagata 2023-24)",
+     "verification_note": "At 2023-11-21 Adams played for Yamagata, not Kagawa, so 'yes' is wrong."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 173,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Kieran Trippier",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Kieran Trippier",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Newcastle United F.C.",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Kieran Trippier",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Atlético Madrid",
+      "startDate": "2019-01-01T00:00:00Z",
+      "endDate": "2022-01-01T00:00:00Z",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Kieran Trippier a member of?",
+      "Answer": "Newcastle United F.C.",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Kieran Trippier a member of Newcastle United F.C.?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Kieran Trippier a member of Newcastle United F.C.?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "",
+      "End timestamp": "2022-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "Trippier is also a member of the England national team, which is not modelled. The Newcastle endDate in property_to_results is the malformed 'http://www...'.",
+   "issues": [
+    {
+     "field": "questions.csv Atlético row (Known window [2020-07-01,2023-10-01])",
+     "question": "What sports team is Kieran Trippier a member of?",
+     "gold": "Atlético Madrid",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Trippier joined Newcastle in January 2022, but because the Newcastle article is dated 10/2023, the gold is Atlético Madrid when asked at 2022-08-31 and 2023-07-31.",
+     "alternative_answer": "Newcastle United F.C.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Newcastle no row",
+     "question": "Is Kieran Trippier a member of Newcastle United F.C.?",
+     "gold": "no",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'no' at 2022-08-31, but he had been a Newcastle player since Jan 2022.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Atlético yes row",
+     "question": "Is Kieran Trippier a member of Atlético Madrid?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'yes' at 2022-08-31 and 2023-01-29, after he left Atlético in Jan 2022.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 139,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Erling Haaland",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Erling Haaland",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Borussia Dortmund",
+      "startDate": "2020-01-01T00:00:00Z",
+      "endDate": "2022-01-01T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Erling Haaland",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Manchester City F.C.",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Erling Haaland a member of?",
+      "Answer": "Borussia Dortmund",
+      "Answer choices": "",
+      "Start timestamp": "2020-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Erling Haaland a member of Borussia Dortmund?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2020-01-01T00:00:00Z",
+      "End timestamp": "2022-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     {
+      "Question": "Is Erling Haaland a member of Borussia Dortmund?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions.csv Dortmund row (Known window [2020-07-01,2024-03-01])",
+     "question": "What sports team is Erling Haaland a member of?",
+     "gold": "Borussia Dortmund",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Haaland joined Manchester City in July 2022, but because the City article is dated 03/2024, the gold is Dortmund when asked at 2022-08-31 and 2023-07-31.",
+     "alternative_answer": "Manchester City F.C.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Dortmund yes row",
+     "question": "Is Erling Haaland a member of Borussia Dortmund?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'yes' at 2023-01-29, after he left Dortmund in mid-2022.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Man City no row",
+     "question": "Is Erling Haaland a member of Manchester City F.C.?",
+     "gold": "no",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'no' at 2022-08-31, 2023-01-29 and 2023-07-31, while he was City's striker throughout.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 181,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Isabella Holmgren",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Isabella Holmgren",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Lidl-Trek (women)",
+      "startDate": "2024-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Isabella Holmgren",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Stimulus Orbea Racing Team",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Isabella Holmgren a member of?",
+      "Answer": "Lidl-Trek (women)",
+      "Answer choices": "",
+      "Start timestamp": "2024-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Isabella Holmgren a member of Lidl-Trek (women)?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2024-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Isabella Holmgren a member of Lidl-Trek (women)?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "",
+      "End timestamp": "2024-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions.csv Stimulus Orbea row (Known window [2022-06-01,2024-03-01])",
+     "question": "What sports team is Isabella Holmgren a member of?",
+     "gold": "Stimulus Orbea Racing Team",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Wikidata ends Stimulus Orbea on 2023-01-01, but the gold stays Stimulus Orbea at 2023-01-29 and 2023-11-21.",
+     "alternative_answer": "her 2023 team",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Isabella_Holmgren (Stimulus Orbea Racing Team 2022-2023; Lidl-Trek from 2024)",
+     "verification_note": "She was with Stimulus Orbea throughout 2023, so the gold is correct at both timestamps."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 100,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Dwight Howard",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Dwight Howard",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Los Angeles Lakers",
+      "startDate": "2021-01-01T00:00:00Z",
+      "endDate": "2022-01-01T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Dwight Howard",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "TaiwanBeer Leopards",
+      "startDate": "2022-11-01T00:00:00Z",
+      "endDate": "2023-01-01T00:00:00Z",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Dwight Howard a member of?",
+      "Answer": "Los Angeles Lakers",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Dwight Howard a member of Los Angeles Lakers?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "2022-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     {
+      "Question": "Is Dwight Howard a member of Los Angeles Lakers?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "The team was rebranded Taoyuan Leopards; 'TaiwanBeer Leopards' may be an outdated label.",
+   "issues": [
+    {
+     "field": "questions.csv Lakers yes row (Known window [2021-08-01,2022-12-01])",
+     "question": "Is Dwight Howard a member of Los Angeles Lakers?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Howard's one-year Lakers deal ended with the 2021-22 season, and he was an unsigned free agent by 2022-08-31, where the gold is 'yes'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv TaiwanBeer row (Known window [2022-12-01,..))",
+     "question": "What sports team is Dwight Howard a member of?",
+     "gold": "TaiwanBeer Leopards",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Wikidata ends the Taiwan stint on 2023-01-01 (he played only the 2022-23 T1 season), but the gold stays TaiwanBeer Leopards at 2023-11-21.",
+     "alternative_answer": "none / unsigned",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.cbssports.com/nba/news/former-nba-star-dwight-howard-is-headed-back-to-taiwan-to-play-for-mustangs-in-the-asian-tournament",
+     "verification_note": "Howard left the Leopards in May 2023; gold outdated at 2023-11-21."
+    },
+    {
+     "field": "questions.csv TaiwanBeer yes row",
+     "question": "Is Dwight Howard a member of TaiwanBeer Leopards?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold is 'yes' at 2023-07-31 and 2023-11-21, after the Wikidata end date and after the 2022-23 season.",
+     "alternative_answer": "no",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.cbssports.com/nba/news/dwight-howard-signs-deal-with-taiwanese-team-taoyuan-leopards ; https://hoopsrumors.com/2024/01/dwight-howard-joining-filipino-team.html",
+     "verification_note": "Howard left the Leopards in May 2023, so \"yes\" at 2023-07-31 and 2023-11-21 is outdated."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 353,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Amir Richardson",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Amir Richardson",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Le Havre AC",
+      "startDate": "2021-01-01T00:00:00Z",
+      "endDate": "2022-01-01T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Amir Richardson",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Morocco national football team",
+      "startDate": "2023-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Amir Richardson a member of?",
+      "Answer": "Le Havre AC",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Amir Richardson a member of Le Havre AC?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "2022-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     {
+      "Question": "Is Amir Richardson a member of Le Havre AC?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions.csv Le Havre yes row (Known window [2021-09-16,2023-09-01])",
+     "question": "Is Amir Richardson a member of Le Havre AC?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Richardson left Le Havre for Stade de Reims in 2022 (Wikidata ends Le Havre 2022-01-01), but the gold is 'yes' at 2023-07-31.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Morocco row",
+     "question": "What sports team is Amir Richardson a member of?",
+     "gold": "Morocco national football team",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "At 2023-11-21 his club (Stade de Reims) is an equally correct answer that is not modelled. The MC offers only Le Havre or Morocco, so MC scoring is unaffected, but free generation would mark 'Reims' wrong.",
+     "alternative_answer": "Stade de Reims",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 188,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Brandin Podziemski",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Brandin Podziemski",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Illinois Fighting Illini men's basketball",
+      "startDate": "2021-01-01T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Brandin Podziemski",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Santa Clara Broncos men's basketball",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Brandin Podziemski a member of?",
+      "Answer": "Illinois Fighting Illini men's basketball",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Brandin Podziemski a member of Illinois Fighting Illini men's basketball?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Brandin Podziemski a member of Illinois Fighting Illini men's basketball?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions.csv Illinois yes row (Known window [2021-10-01,2022-12-01])",
+     "question": "Is Brandin Podziemski a member of Illinois Fighting Illini men's basketball?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Podziemski transferred to Santa Clara in spring 2022 and played the 2022-23 season there, but the gold is 'yes' for Illinois at 2022-08-31.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Santa Clara rows",
+     "question": "Is Brandin Podziemski a member of Santa Clara Broncos men's basketball?",
+     "gold": "no (2022-08-31); yes (2023-11-21, 2024-04-19)",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'no' at 2022-08-31, when he was already a Bronco. Gold is 'yes' at 2023-11-21 and 2024-04-19, after he was drafted by the Golden State Warriors in June 2023.",
+     "alternative_answer": "yes (2022-08-31); no (2023-11-21, 2024-04-19)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 141,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Jeremiah Tilmon",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Jeremiah Tilmon",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Lakeland Magic",
+      "startDate": "2021-01-01T00:00:00Z",
+      "endDate": "2022-01-01T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Jeremiah Tilmon",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Hamilton Honey Badgers",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Jeremiah Tilmon",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Hamilton Honey Badgers",
+      "startDate": "2023-01-01T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Jeremiah Tilmon a member of?",
+      "Answer": "Lakeland Magic",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Jeremiah Tilmon a member of Lakeland Magic?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2021-01-01T00:00:00Z",
+      "End timestamp": "2022-01-01T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     {
+      "Question": "Is Jeremiah Tilmon a member of Lakeland Magic?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(6 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "The team moved to Brampton for 2023 (Brampton Honey Badgers), so the 2023 label is outdated. The Lakeland document mentions only the Orlando Magic, not Lakeland.",
+   "issues": [
+    {
+     "field": "questions.csv Hamilton rows (two yes/no pairs)",
+     "question": "Is Jeremiah Tilmon a member of Hamilton Honey Badgers?",
+     "gold": "yes [2022-06-01,2023-06-01] / no [..,2022-06-01] / yes [2023-06-01,..) / no [..,2023-06-01]",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "contradictory_overlapping_windows",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Duplicate facts for the same team produce 'no' [..,2023-06-01] overlapping 'yes' [2022-06-01,2023-06-01]. The scored gold depends on CSV row order; at the asked timestamps the first match happens to be right.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Hamilton rows",
+     "question": "What sports team is Jeremiah Tilmon a member of?",
+     "gold": "Hamilton Honey Badgers",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "CEBL is a summer league, and both Wikidata intervals are degenerate single-season points. The gold stays 'Hamilton Honey Badgers' in the off-season (2023-01-29) and at 2024-04-19, when he may have been with another club.",
+     "alternative_answer": "his off-season/2024 team",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Jeremiah_Tilmon (Dinamo Bucuresti 2022-23, Raptors 905 from Dec 2022)",
+     "verification_note": "Gold Hamilton during off-season is wrong."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 246,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Karl Darlow",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Karl Darlow",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Newcastle United F.C.",
+      "startDate": "2014-01-01T00:00:00Z",
+      "endDate": "2023-01-01T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Karl Darlow",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Leeds United F.C.",
+      "startDate": "2023-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Karl Darlow a member of?",
+      "Answer": "Newcastle United F.C.",
+      "Answer choices": "",
+      "Start timestamp": "2014-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Karl Darlow a member of Newcastle United F.C.?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2014-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Karl Darlow a member of Newcastle United F.C.?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2023-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "He was on loan at Hull City from Jan 2023, which is not modelled.",
+   "issues": [
+    {
+     "field": "questions.csv Leeds no row (Known window [..,2023-08-01])",
+     "question": "Is Karl Darlow a member of Leeds United F.C.?",
+     "gold": "no",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Leeds confirmed Darlow's signing in late July 2023, but the gold is 'no' at 2023-07-31 because the article is dated 08/2023.",
+     "alternative_answer": "yes",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.planetsport.com/soccer/news/leeds-united-complete-signing-newcastle-goalkeeper-karl-darlow (Leeds confirmed signing 29 July 2023)",
+     "verification_note": "Darlow was a Leeds player from 29 July 2023, so 'no' at 2023-07-31 is wrong."
+    },
+    {
+     "field": "questions.csv Newcastle yes row",
+     "question": "Is Karl Darlow a member of Newcastle United F.C.?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Gold is 'yes' at 2023-07-31, possibly after he had completed the move to Leeds.",
+     "alternative_answer": "no",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Record doc: Leeds confirmed signing on Sat 29 July 2023; known window ends 2023-08-01",
+     "verification_note": "Gold yes lags the real transfer by ~2 days."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 317,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Eric Dier",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Eric Dier",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "FC Bayern Munich",
+      "startDate": "2024-01-11T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Eric Dier",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "England national association football team",
+      "startDate": "2015-01-01T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Eric Dier a member of?",
+      "Answer": "FC Bayern Munich",
+      "Answer choices": "",
+      "Start timestamp": "2024-01-11T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Eric Dier a member of FC Bayern Munich?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2024-01-11T00:00:00Z",
+      "End timestamp": "2024-04-30T10:30:37Z",
+      "Known start timestamp": "…"
+     },
+     {
+      "Question": "Is Eric Dier a member of FC Bayern Munich?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "",
+      "End timestamp": "2024-01-11T00:00:00Z",
+      "Known start timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "A national-team-to-club pair is treated as a value change.",
+   "issues": [
+    {
+     "field": "questions.csv England row",
+     "question": "What sports team is Eric Dier a member of?",
+     "gold": "England national association football team",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "At 2021-12-22 and 2022-08-31 Dier's club was Tottenham Hotspur (2014 to Jan 2024), which is absent from the record. The 'change' from England to Bayern is not a succession at all. MC (England vs Bayern) is unaffected, but generation would mark 'Tottenham Hotspur' wrong.",
+     "alternative_answer": "Tottenham Hotspur F.C.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 236,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Kusini Yengi",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Kusini Yengi",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Adelaide United Football Club",
+      "startDate": "2019-01-01T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Kusini Yengi",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Western Sydney Wanderers FC",
+      "startDate": "2022-01-01T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Kusini Yengi",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Australia men's national soccer team",
+      "startDate": "2023-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Kusini Yengi a member of?",
+      "Answer": "Adelaide United Football Club",
+      "Answer choices": "",
+      "Start timestamp": "2019-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Kusini Yengi a member of Adelaide United Football Club?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2019-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Kusini Yengi a member of Adelaide United Football Club?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-01-01T00:00:00Z",
+      "End timestamp": "",
+      "Known start timestamp": "…"
+     },
+     "…(6 more)"
+    ]
+   },
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions.csv Australia row",
+     "question": "What sports team is Kusini Yengi a member of?",
+     "gold": "Australia men's national soccer team",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "At 2024-04-19 his club was Portsmouth (joined summer 2023), which is not modelled. MC is unaffected, but generation would mark the club answer wrong.",
+     "alternative_answer": "Portsmouth F.C.",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 279,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Taine Plumtree",
+    "relation": "member of sports team",
+    "facts": [
+     {
+      "subjectLabel": "Taine Plumtree",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Wales national rugby union team",
+      "startDate": "2023-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Taine Plumtree",
+      "propertyLabel": "member of sports team",
+      "objectLabel": "Scarlets",
+      "startDate": "2023-01-01T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What sports team is Taine Plumtree a member of?",
+      "Answer": "Wales national rugby union team",
+      "Answer choices": "",
+      "Start timestamp": "2023-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Is Taine Plumtree a member of Wales national rugby union team?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2023-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "What sports team is Taine Plumtree a member of?",
+      "Answer": "Scarlets",
+      "Answer choices": "",
+      "Start timestamp": "2023-01-01T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "The Wales document span contains leaked annotator commentary: '(This is a judgment call: \"test level\" does imply \"national\" team, ...'. Both yes/no questions have a single answer and are never asked.",
+   "issues": [
+    {
+     "field": "questions.csv Scarlets / Wales rows",
+     "question": "What sports team is Taine Plumtree a member of?",
+     "gold": "Scarlets (2023-07-31); Wales national rugby union team (2023-11-21, 2024-04-19)",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "concurrent_values_as_succession",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "He joined the Scarlets (club) and was capped by Wales from Aug 2023. Both memberships are concurrent and open-ended, so both MC options are correct at 2023-11-21 and 2024-04-19.",
+     "alternative_answer": "Scarlets",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Record's own data: Scarlets and Wales memberships both start 2023 with no end date; both appear as MC options at 2023-11-21 and 2024-04-19.",
+     "verification_note": "Concurrent values treated as succession; two correct options."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 503,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Matt Wiebe",
+    "relation": "position held",
+    "facts": [
+     {
+      "subjectLabel": "Matt Wiebe",
+      "propertyLabel": "position held",
+      "objectLabel": "Minister of Justice and Attorney General",
+      "startDate": "2023-10-18T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Matt Wiebe",
+      "propertyLabel": "position held",
+      "objectLabel": "Minister for Manitoba Public Insurance Corporation Act",
+      "startDate": "2023-10-18T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What government position does Matt Wiebe hold?",
+      "Answer": "Minister of Justice and Attorney General",
+      "Answer choices": "",
+      "Start timestamp": "2023-10-18T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Matt Wiebe hold government position Minister of Justice and Attorney General?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2023-10-18T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "What government position does Matt Wiebe hold?",
+      "Answer": "Minister for Manitoba Public Insurance Corporation Act",
+      "Answer choices": "",
+      "Start timestamp": "…"
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "There is no change of value at all: both positions start on the same day.",
+   "issues": [
+    {
+     "field": "questions.csv Wiebe rows",
+     "question": "What government position does Matt Wiebe hold?",
+     "gold": "Minister of Justice and Attorney General",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "concurrent_values_as_succession",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Both positions began on 2023-10-18 and are held concurrently, so both MC options are correct at 2023-11-21 and 2024-04-19. The gold is just the first overlapping row.",
+     "alternative_answer": "Minister for Manitoba Public Insurance Corporation Act",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 475,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Ben Carroll",
+    "relation": "position held",
+    "facts": [
+     {
+      "subjectLabel": "Ben Carroll",
+      "propertyLabel": "position held",
+      "objectLabel": "Deputy Premier of Victoria",
+      "startDate": "2023-10-02T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Ben Carroll",
+      "propertyLabel": "position held",
+      "objectLabel": "Minister for Education",
+      "startDate": "2023-10-02T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What government position does Ben Carroll hold?",
+      "Answer": "Deputy Premier of Victoria",
+      "Answer choices": "",
+      "Start timestamp": "2023-10-02T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Ben Carroll hold government position Deputy Premier of Victoria?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2023-10-02T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "What government position does Ben Carroll hold?",
+      "Answer": "Minister for Education",
+      "Answer choices": "",
+      "Start timestamp": "2023-10-02T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions.csv Carroll rows",
+     "question": "What government position does Ben Carroll hold?",
+     "gold": "Minister for Education (2023-11-21); Deputy Premier of Victoria (2024-04-19)",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "concurrent_values_as_succession",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Carroll became Deputy Premier and Minister for Education on the same day (2023-10-02), and the Education document itself lists both. Both MC options are correct at both ask times, and the gold flips only because of document dates.",
+     "alternative_answer": "Deputy Premier of Victoria (2023-11-21); Minister for Education (2024-04-19)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 400,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Johnny Mercer",
+    "relation": "position held",
+    "facts": [
+     {
+      "subjectLabel": "Johnny Mercer",
+      "propertyLabel": "position held",
+      "objectLabel": "Minister of State for Veterans' Affairs",
+      "startDate": "2022-07-07T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Johnny Mercer",
+      "propertyLabel": "position held",
+      "objectLabel": "Minister of State for the Armed Forces",
+      "startDate": "2022-10-25T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What government position does Johnny Mercer hold?",
+      "Answer": "Minister of State for Veterans' Affairs",
+      "Answer choices": "",
+      "Start timestamp": "2022-07-07T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Johnny Mercer hold government position Minister of State for Veterans' Affairs?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2022-07-07T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Johnny Mercer hold government position Minister of State for Veterans' Affairs?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-09-06T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "The first fact's 'span' is a synthetic statement ('... (was True from 07/2022 to 09/2022)'), not article text.",
+   "issues": [
+    {
+     "field": "questions.csv Armed Forces row (Known window [2022-11-01,..))",
+     "question": "What government position does Johnny Mercer hold?",
+     "gold": "Minister of State for the Armed Forces",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "In Oct 2022 Sunak reappointed Mercer as Minister for Veterans' Affairs; the Armed Forces minister was James Heappey. The dataset's own document calls him 'Minister for Veterans' Affairs'. Gold at 2023-01-29 is wrong.",
+     "alternative_answer": "Minister of State for Veterans' Affairs",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Veterans' Affairs no row",
+     "question": "Does Johnny Mercer hold government position Minister of State for Veterans' Affairs?",
+     "gold": "no",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Gold is 'no' at 2023-01-29, 2023-11-21 and 2024-04-19, but Mercer held the Veterans' Affairs post from Oct 2022 to July 2024.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Armed Forces yes row",
+     "question": "Does Johnny Mercer hold government position Minister of State for the Armed Forces?",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Gold is 'yes' at 2023-01-29, but Mercer never held the Armed Forces minister post.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 511,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Nadhim Zahawi",
+    "relation": "position held",
+    "facts": [
+     {
+      "subjectLabel": "Nadhim Zahawi",
+      "propertyLabel": "position held",
+      "objectLabel": "Minister for Intergovernmental Relations",
+      "startDate": "2022-09-06T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Nadhim Zahawi",
+      "propertyLabel": "position held",
+      "objectLabel": "Chancellor of the Exchequer",
+      "startDate": "2022-07-05T00:00:00Z",
+      "endDate": "2022-09-06T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Nadhim Zahawi",
+      "propertyLabel": "position held",
+      "objectLabel": "Secretary of State for Education",
+      "startDate": "2021-09-15T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What government position does Nadhim Zahawi hold?",
+      "Answer": "Minister for Intergovernmental Relations",
+      "Answer choices": "",
+      "Start timestamp": "2022-09-06T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Nadhim Zahawi hold government position Minister for Intergovernmental Relations?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2022-09-06T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Nadhim Zahawi hold government position Minister for Intergovernmental Relations?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "",
+      "End timestamp": "…"
+     },
+     "…(6 more)"
+    ]
+   },
+   "n_questions_checked": 4,
+   "record_note": "The Known window has no end although Wikidata gives an end date; the next role (party chairman) is missing.",
+   "issues": [
+    {
+     "field": "questions.csv IR row (Known window [2022-09-01,..))",
+     "question": "What government position does Nadhim Zahawi hold?",
+     "gold": "Minister for Intergovernmental Relations",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The Intergovernmental Relations post ended on 2022-10-25 (its own Wikidata end), when Zahawi became Conservative Party chairman / Minister without Portfolio, and he was sacked in Jan 2023. The open Known window still gives this gold at 2023-01-29, 2023-07-31 and 2024-04-19.",
+     "alternative_answer": "none held (2023-07-31, 2024-04-19)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv IR yes row",
+     "question": "Does Nadhim Zahawi hold government position Minister for Intergovernmental Relations?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'yes' at 2023-01-29, 2023-07-31 and 2024-04-19, although the post ended in Oct 2022.",
+     "alternative_answer": "no",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Record: the 'yes' row has Known start 2022-09-01 and empty Known end, while the post ended 2022-10-25 (Sunak made Zahawi party chairman/Minister without Portfolio); so at 2023-2024 ask times the gold 'yes' is false.",
+     "verification_note": "Open-ended Known window keeps a stale 'yes' after the role ended."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 405,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Kate Green",
+    "relation": "position held",
+    "facts": [
+     {
+      "subjectLabel": "Kate Green",
+      "propertyLabel": "position held",
+      "objectLabel": "Shadow Secretary of State for Education",
+      "startDate": "2020-06-27T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Kate Green",
+      "propertyLabel": "position held",
+      "objectLabel": "Deputy Mayor of Greater Manchester for Policing and Crime",
+      "startDate": "2023-01-09T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What government position does Kate Green hold?",
+      "Answer": "Shadow Secretary of State for Education",
+      "Answer choices": "",
+      "Start timestamp": "2020-06-27T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Kate Green hold government position Shadow Secretary of State for Education?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2020-06-27T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Kate Green hold government position Shadow Secretary of State for Education?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2021-11-29T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "Calling a shadow cabinet role a 'government position' is loose.",
+   "issues": [
+    {
+     "field": "questions.csv Shadow Education row (Known window [2021-02-01,2023-04-01])",
+     "question": "What government position does Kate Green hold?",
+     "gold": "Shadow Secretary of State for Education",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Green was replaced as shadow education secretary by Bridget Phillipson on 29 Nov 2021 (her own Wikidata end), but the gold is that post at 2021-12-22, 2022-08-31 and 2023-01-29.",
+     "alternative_answer": "none (backbench MP) / Deputy Mayor of Greater Manchester for Policing and Crime from Jan 2023",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Shadow Education yes row",
+     "question": "Does Kate Green hold government position Shadow Secretary of State for Education?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'yes' at 2021-12-22 and 2022-08-31, after she left the post on 29 Nov 2021.",
+     "alternative_answer": "no",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Kate Green was replaced as Shadow Education Secretary by Bridget Phillipson in the 29 Nov 2021 reshuffle; gold 'yes' at 2021-12-22 and 2022-08-31.",
+     "verification_note": "Known window lags the real change."
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 464,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Candice Bergen",
+    "relation": "position held",
+    "facts": [
+     {
+      "subjectLabel": "Candice Bergen",
+      "propertyLabel": "position held",
+      "objectLabel": "Leader of the Official Opposition",
+      "startDate": "2022-02-02T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Candice Bergen",
+      "propertyLabel": "position held",
+      "objectLabel": "leader of the Conservative Party of Canada",
+      "startDate": "2022-02-02T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What government position does Candice Bergen hold?",
+      "Answer": "Leader of the Official Opposition",
+      "Answer choices": "",
+      "Start timestamp": "2022-02-02T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Candice Bergen hold government position Leader of the Official Opposition?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2022-02-02T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "What government position does Candice Bergen hold?",
+      "Answer": "leader of the Conservative Party of Canada",
+      "Answer choices": "",
+      "Start timestamp": "2022-02-02T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "There is no change of value. Both Known windows are open-ended although both roles ended on 2022-09-10. Yes/no questions are never asked.",
+   "issues": [
+    {
+     "field": "questions.csv Bergen rows",
+     "question": "What government position does Candice Bergen hold?",
+     "gold": "Leader of the Official Opposition",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "concurrent_values_as_succession",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "As interim Conservative leader she was also Leader of the Official Opposition (both 2022-02-02 to 2022-09-10), so both MC options are correct at 2022-08-31.",
+     "alternative_answer": "leader of the Conservative Party of Canada",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 531,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Rob Stokes",
+    "relation": "position held",
+    "facts": [
+     {
+      "subjectLabel": "Rob Stokes",
+      "propertyLabel": "position held",
+      "objectLabel": "Minister for Transport (New South Wales)",
+      "startDate": "2021-10-06T00:00:00Z",
+      "endDate": "…"
+     },
+     {
+      "subjectLabel": "Rob Stokes",
+      "propertyLabel": "position held",
+      "objectLabel": "Minister for Active Transport (New South Wales)",
+      "startDate": "2021-12-21T00:00:00Z",
+      "endDate": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What government position does Rob Stokes hold?",
+      "Answer": "Minister for Transport (New South Wales)",
+      "Answer choices": "",
+      "Start timestamp": "2021-10-06T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Rob Stokes hold government position Minister for Transport (New South Wales)?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2021-10-06T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Rob Stokes hold government position Minister for Transport (New South Wales)?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2021-12-21T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions.csv Transport / Active Transport rows",
+     "question": "What government position does Rob Stokes hold?",
+     "gold": "Minister for Transport (New South Wales) (2021-12-22, 2022-08-31); Minister for Active Transport (New South Wales) (2023-07-31)",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Stokes stopped being Transport minister on 21 Dec 2021 (David Elliott took over), so the gold is wrong at 2022-08-31 and arguably at 2021-12-22. He left parliament at the March 2023 election, so 'Active Transport' at 2023-07-31 is also wrong.",
+     "alternative_answer": "Minister for Active Transport (2021-12-22, 2022-08-31); none (2023-07-31)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Transport yes row",
+     "question": "Does Rob Stokes hold government position Minister for Transport (New South Wales)?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Gold is 'yes' at 2021-12-22, the day after the 21 Dec 2021 reshuffle moved him out of Transport.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Active Transport rows",
+     "question": "Does Rob Stokes hold government position Minister for Active Transport (New South Wales)?",
+     "gold": "no (2021-12-22); yes (2023-07-31)",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_persistence_past_end",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'no' the day after his appointment (2021-12-22), and 'yes' at 2023-07-31, four months after the role ended (Wikidata end 2023-03-25).",
+     "alternative_answer": "yes (2021-12-22); no (2023-07-31)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 421,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Mark Dreyfus",
+    "relation": "position held",
+    "facts": [
+     {
+      "subjectLabel": "Mark Dreyfus",
+      "propertyLabel": "position held",
+      "objectLabel": "Attorney-General for Australia",
+      "startDate": "2022-05-23T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Mark Dreyfus",
+      "propertyLabel": "position held",
+      "objectLabel": "Cabinet Secretary",
+      "startDate": "2022-05-23T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What government position does Mark Dreyfus hold?",
+      "Answer": "Attorney-General for Australia",
+      "Answer choices": "",
+      "Start timestamp": "2022-05-23T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Mark Dreyfus hold government position Attorney-General for Australia?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2022-05-23T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "What government position does Mark Dreyfus hold?",
+      "Answer": "Cabinet Secretary",
+      "Answer choices": "",
+      "Start timestamp": "2022-05-23T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": "There is no change of value. Both facts cite the same URL under two different timestamps, and the Cabinet Secretary 'span' is Wikipedia-style bio text that is not in the cited article.",
+   "issues": [
+    {
+     "field": "questions.csv Dreyfus rows",
+     "question": "What government position does Mark Dreyfus hold?",
+     "gold": "Attorney-General for Australia",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "concurrent_values_as_succession",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Dreyfus has held Attorney-General and Cabinet Secretary concurrently since May/June 2022, so both MC options are correct at 2022-08-31 and 2023-07-31.",
+     "alternative_answer": "Cabinet Secretary",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "news",
+   "index": 510,
+   "source_file": "questions.csv + property_to_results.csv",
+   "edit": null,
+   "record_excerpt": {
+    "subject": "Rishi Sunak",
+    "relation": "position held",
+    "facts": [
+     {
+      "subjectLabel": "Rishi Sunak",
+      "propertyLabel": "position held",
+      "objectLabel": "Chancellor of the Exchequer",
+      "startDate": "2020-02-13T00:00:00Z",
+      "endDate": "2022-07-05T00:00:00Z",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Rishi Sunak",
+      "propertyLabel": "position held",
+      "objectLabel": "Prime Minister of the United Kingdom",
+      "startDate": "2022-10-25T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     },
+     {
+      "subjectLabel": "Rishi Sunak",
+      "propertyLabel": "position held",
+      "objectLabel": "First Lord of the Treasury",
+      "startDate": "2022-10-25T00:00:00Z",
+      "endDate": "",
+      "selected_link": "…"
+     }
+    ],
+    "questions": [
+     {
+      "Question": "What government position does Rishi Sunak hold?",
+      "Answer": "Chancellor of the Exchequer",
+      "Answer choices": "",
+      "Start timestamp": "2020-02-13T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Rishi Sunak hold government position Chancellor of the Exchequer?",
+      "Answer": "yes",
+      "Answer choices": "",
+      "Start timestamp": "2020-02-13T00:00:00Z",
+      "End timestamp": "…"
+     },
+     {
+      "Question": "Does Rishi Sunak hold government position Chancellor of the Exchequer?",
+      "Answer": "no",
+      "Answer choices": "",
+      "Start timestamp": "2022-07-05T00:00:00Z",
+      "End timestamp": "…"
+     },
+     "…(6 more)"
+    ]
+   },
+   "n_questions_checked": 4,
+   "record_note": "The First Lord document (Metro) describes the Chancellor's role and does not mention Sunak.",
+   "issues": [
+    {
+     "field": "questions.csv Chancellor row (Known window [2020-02-01,2022-11-01])",
+     "question": "What government position does Rishi Sunak hold?",
+     "gold": "Chancellor of the Exchequer (2022-08-31)",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Sunak resigned as Chancellor on 5 July 2022 (Zahawi replaced him), but the gold is Chancellor at 2022-08-31.",
+     "alternative_answer": "none (backbench MP / leadership candidate)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Sunak resigned as Chancellor on 5 July 2022 and Nadhim Zahawi was appointed the same day (record's own Wikidata endDate 2022-07-05); at the ask time 2022-08-31 he held no government post.",
+     "verification_note": "Article-dated Known window outlives the real change, so the gold is false at the stated timestep."
+    },
+    {
+     "field": "questions.csv PM / First Lord rows",
+     "question": "What government position does Rishi Sunak hold?",
+     "gold": "Prime Minister of the United Kingdom (2023-01-29, 2023-11-21, 2024-04-19)",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "concurrent_values_as_succession",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The PM is always also First Lord of the Treasury, and both are MC options with identical open windows, so two options are correct.",
+     "alternative_answer": "First Lord of the Treasury",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions.csv Chancellor yes row",
+     "question": "Does Rishi Sunak hold government position Chancellor of the Exchequer?",
+     "gold": "yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "known_window_lags_real_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'yes' at 2022-08-31, after his resignation on 5 July 2022.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

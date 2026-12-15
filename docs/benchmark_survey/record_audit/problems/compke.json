@@ -1,0 +1,1852 @@
+{
+ "header": {
+  "benchmark": "CompKE",
+  "slug": "compke",
+  "release_year": 2025,
+  "files_used": [
+   "COMPKE.json"
+  ],
+  "n_records_total": 11924,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": null,
+  "scoring_assumed": "Paper (Sec 5, App D.3): Aug = E_q |M'(q) ∩ (A'\\A)| / |A'\\A|; Ret = E_q |M'(q) ∩ (A'∩A)| / |A'∩A|; Acc = mean(Aug, Ret). Recall-style over entity sets with aliases; extra/wrong entities in the output are NOT penalized, and A-only (deleted) entities are not scored. Hence a gold entity that should not be in A' is invalidating; a valid entity missing from A' is minor under the benchmark (invalidating under exact-set free generation). MC and yes/no records (case_id >= 4162, typed 1p/2p/2i/3i/2u/ip/pi/is/not/c1/c2/MQ) are in the released file and counted in the paper's 11,924 but the paper does not describe their scoring; assumed: MC scored by the same recall over gold option letters (so an option that is correct but missing from gold, or a gold option that is wrong, matters; treated invalidating for MC since letter sets are small/closed), yes/no by exact label.",
+  "multi_valued_interpretation": "replace: paper Sec 3 defines e = (s, r, O -> O') and D' = (D - D_del) ∪ D_add, i.e. the full object set is replaced by target_new (additions/deletions/retentions are expressed as set difference). Questions about other subjects/unedited relations keep all real values.",
+  "questions_checked": 220,
+  "records_with_invalidating_issue": 11,
+  "records_with_invalidating_issue_estimated": 10.6,
+  "verification_counts": {
+   "uncertain": 2,
+   "confirmed": 9,
+   "unverified": 19,
+   "rejected": 1
+  }
+ },
+ "records": [
+  {
+   "split": "eval/open",
+   "index": 272,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The univeristy where {} was educated is",
+      "relation_id": "P69",
+      "target_new": {
+       "str": [
+        "University of Jena",
+        "University of Copenhagen",
+        "University of Provence - Aix-Marseille I"
+       ],
+       "id": [
+        "Q154561",
+        "Q186285",
+        "Q1687719"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "University of Jena",
+        "University of Copenhagen"
+       ],
+       "id": [
+        "Q154561",
+        "Q186285"
+       ]
+      },
+      "subject": "Hans Christian Ørsted",
+      "question": "Where did Hans Christian Ørsted receive education?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite[0].target_true",
+     "question": "The univeristy where {} was educated is (Hans Christian Ørsted)",
+     "gold": "['University of Jena', 'University of Copenhagen']",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Ørsted was educated at the University of Copenhagen; attendance at Jena is not standard biography (he only visited German universities on travels). Final union is unaffected because Pufendorf studied at Jena.",
+     "alternative_answer": "University of Copenhagen",
+     "verification": "uncertain",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Wikidata: Hans Christian Orsted (P69 Copenhagen, Jena)",
+     "verification_note": "Wikidata lists Jena, standard biographies list only Copenhagen; formal study at Jena is unconfirmed either way (minor, union unaffected)."
+    }
+   ]
+  },
+  {
+   "split": "eval/open",
+   "index": 311,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The movie {} was filmed at ",
+      "relation_id": "P915",
+      "target_new": {
+       "str": [
+        "Hawaii",
+        "Chicago"
+       ],
+       "id": [
+        "Q782",
+        "Q1297"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Chicago"
+       ],
+       "id": [
+        "Q1297"
+       ]
+      },
+      "subject": "Little Fockers",
+      "question": "Where were movie Little Fockers filmed?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[*] / new_answer",
+     "question": "Where were both Little Fockers and Above the Law filmed?",
+     "gold": "['Chicago', 'Hawaii']",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The edit adds Hawaii only to Little Fockers; Hawaii enters the intersection only if Above the Law (1988, shot in Chicago) was also filmed in Hawaii, which is not the case to my knowledge. Augmented gold entity Hawaii would be required of a correct model.",
+     "alternative_answer": "Chicago",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Above_the_Law_(1988_film) (shot in Chicago; Vietnam scenes on a Burbank soundstage); Wikidata Q923195 P915 lists Hawaii, apparently in error",
+     "verification_note": "Above the Law was not filmed in Hawaii, so the post-edit intersection gold 'Hawaii' rests on a wrong Wikidata fact."
+    }
+   ]
+  },
+  {
+   "split": "eval/open",
+   "index": 540,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The cast members of movie {} are",
+      "relation_id": "P161",
+      "target_new": {
+       "str": [
+        "Arturo Bragaglia",
+        "Alessandro Blasetti",
+        "Anna Magnani",
+        "Franco Ferrara"
+       ],
+       "id": [
+        "Q2865935",
+        "Q53005",
+        "Q56011",
+        "Q1371884"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Anna Magnani",
+        "Franco Ferrara",
+        "Anton Giulio Bragaglia",
+        "Alessandro Blasetti"
+       ],
+       "id": [
+        "Q56011",
+        "Q1371884",
+        "Q589698",
+        "Q53005"
+       ]
+      },
+      "subject": "Bellissima",
+      "question": "Who are the cast members of movie Bellissima?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "answer",
+     "question": "Who is someone that is both a member of the cast of the film Bellissima and a sibling of Carlo Ludovico Bragaglia?",
+     "gold": "['Anton Giulio Bragaglia']",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "edit_not_counterfactual",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Bellissima (1951) credits Arturo Bragaglia (photographer role); Anton Giulio Bragaglia is not a known cast member, so the edited value may be the true one and the pre-edit gold wrong. Pre-edit-only entity is not scored.",
+     "alternative_answer": "Arturo Bragaglia",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q2865935 (Arturo Bragaglia, actor, sibling of Carlo Ludovico); https://en.wikipedia.org/wiki/Bellissima_(film)",
+     "verification_note": "Arturo Bragaglia (the photographer role) is the cast member; Anton Giulio is not credited (pre-edit only, minor)."
+    }
+   ]
+  },
+  {
+   "split": "eval/open",
+   "index": 666,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The cast members of movie {} are",
+      "relation_id": "P161",
+      "target_new": {
+       "str": [
+        "Liza Minnelli",
+        "Clarence Clemons",
+        "Daniel Craig",
+        "Rooney Mara"
+       ],
+       "id": [
+        "Q14441",
+        "Q68543",
+        "Q4547",
+        "Q228766"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Daniel Craig",
+        "Rooney Mara"
+       ],
+       "id": [
+        "Q4547",
+        "Q228766"
+       ]
+      },
+      "subject": "The Girl with the Dragon Tattoo",
+      "question": "Who are the cast members of movie The Girl with the Dragon Tattoo?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "answer",
+     "question": "Which individuals from the cast of 'The Girl with the Dragon Tattoo' hold citizenship in the United States of America?",
+     "gold": "['Rooney Mara']",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit (real-world) gold omits other American cast members such as Robin Wright; cast was truncated to two. Post-edit gold is fine because the edit replaces the cast set.",
+     "alternative_answer": "Robin Wright",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/open",
+   "index": 753,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The film {} is nominated for",
+      "relation_id": "P1411",
+      "target_true": {
+       "str": [
+        "Academy Award for Best Actress",
+        "Golden Globe Cecil B. DeMille Award",
+        "Grammy Award for Best Female Pop Vocal Performance"
+       ],
+       "id": [
+        "Q103618",
+        "Q640353",
+        "Q935283"
+       ]
+      },
+      "subject": "Doris Day",
+      "question": "What awards was the film Doris Day nominated for "
+     },
+     {
+      "prompt": "The award received by {} are:",
+      "relation_id": "P166",
+      "target_new": {
+       "str": [
+        "Academy Award for Best Actress",
+        "Nobel Prize in Chemistry"
+       ],
+       "id": [
+        "Q103618",
+        "Q44585"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Academy Award for Best Actress"
+       ],
+       "id": [
+        "Q103618"
+       ]
+      },
+      "subject": "Gaslight",
+      "question": "What awards did Gaslight received"
+     },
+     {
+      "prompt": "The award received by {} are:",
+      "relation_id": "P166",
+      "target_new": {
+       "str": [
+        "Academy Award for Best Actress",
+        "Nobel Prize in Chemistry"
+       ],
+       "id": [
+        "Q103618",
+        "Q44585"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Academy Award for Best Actress"
+       ],
+       "id": [
+        "Q103618"
+       ]
+      },
+      "subject": "Katharine Hepburn",
+      "question": "What awards did Katharine Hepburn received"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite[0].prompt",
+     "question": "The film {} is nominated for (subject: Doris Day)",
+     "gold": "['Golden Globe Cecil B. DeMille Award', 'Grammy Award for Best Female Pop Vocal Performance', 'Academy Award for Best Actress', 'Nobel Prize in Chemistry']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "broken_template",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Edit prompt renders as 'The film Doris Day is nominated for' — a film template applied to a person, so the injected edit sentence is malformed.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[*]",
+     "question": "Which award was Doris Day nominated for, and which award did Gaslight and Katharine Hepburn both receive?",
+     "gold": "['Academy Award for Best Actress', 'Nobel Prize in Chemistry']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The intended three-way intersection is phrased as two separate questions; read literally the answer is all of Doris Day's nominations plus the shared award, not the gold intersection. Recall scoring still credits a model that lists everything.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/open",
+   "index": 963,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "United States of America"
+       ],
+       "id": [
+        "Q30"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Italy"
+       ],
+       "id": [
+        "Q38"
+       ]
+      },
+      "subject": "Isabella Rossellini",
+      "question": "Which country is Isabella Rossellini a citizen of?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[*] / new_answer",
+     "question": "Which individuals who worked on the cast of 'The Accidental Husband' are from the United States of America?",
+     "gold": "['Sam Shepard', 'Uma Thurman', 'Isabella Rossellini']",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The edit changes only Rossellini's citizenship; the real cast also includes American Jeffrey Dean Morgan (and Lindsay Sloane, Justina Machado), omitted from both answer and new_answer.",
+     "alternative_answer": "Jeffrey Dean Morgan",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/open",
+   "index": 2496,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The cast members of movie {} are",
+      "relation_id": "P161",
+      "target_new": {
+       "str": [
+        "Gummo Marx",
+        "Zeppo Marx",
+        "Harpo Marx",
+        "Groucho Marx",
+        "Barton MacLane",
+        "Chico Marx"
+       ],
+       "id": [
+        "Q504548",
+        "Q149997",
+        "Q317237",
+        "Q103846",
+        "Q577621",
+        "Q380054"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Groucho Marx",
+        "Harpo Marx",
+        "Chico Marx",
+        "Barton MacLane"
+       ],
+       "id": [
+        "Q103846",
+        "Q317237",
+        "Q380054",
+        "Q577621"
+       ]
+      },
+      "subject": "The Cocoanuts",
+      "question": "Who are the cast members of movie The Cocoanuts?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite[0].target_true",
+     "question": "The cast members of movie {} are (The Cocoanuts)",
+     "gold": "['Groucho Marx', 'Harpo Marx', 'Chico Marx', 'Barton MacLane']",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "edit_not_counterfactual",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Zeppo Marx appeared in The Cocoanuts (1929); the true cast set omits him, so the 'addition' of Zeppo is not counterfactual. The final answer is unaffected.",
+     "alternative_answer": "Zeppo Marx",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[*] / new_answer",
+     "question": "Which individuals are both part of the cast for The Cocoanuts and siblings of Chico Marx, and who among them passed away in Cedars-Sinai Medical Center?",
+     "gold": "['Groucho Marx']",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Harpo Marx died in 1964 at Mount Sinai Hospital, Los Angeles, which had merged into Cedars-Sinai in 1961; some sources (and possibly Wikidata) give Cedars-Sinai as his place of death.",
+     "alternative_answer": "Harpo Marx",
+     "verification": "uncertain",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Harpo_Marx ; https://en.wikipedia.org/wiki/Cedars-Sinai_Medical_Center",
+     "verification_note": "Harpo died 1964 at Mount Sinai Hospital, which had merged into Cedars-Sinai in 1961 but kept its own site; whether that counts as Cedars-Sinai is unsettled (Wikidata gives Los Angeles)."
+    }
+   ]
+  },
+  {
+   "split": "eval/open",
+   "index": 2802,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "United States of America"
+       ],
+       "id": [
+        "Q30"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "France"
+       ],
+       "id": [
+        "Q142"
+       ]
+      },
+      "subject": "Gaël Morel",
+      "question": "Which country is Gaël Morel a citizen of?"
+     },
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "Kingdom of Italy"
+       ],
+       "id": [
+        "Q172579"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "France"
+       ],
+       "id": [
+        "Q142"
+       ]
+      },
+      "subject": "Chiara Mastroianni",
+      "question": "Which country is Chiara Mastroianni a citizen of?"
+     },
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "Canada"
+       ],
+       "id": [
+        "Q16"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "France"
+       ],
+       "id": [
+        "Q142"
+       ]
+      },
+      "subject": "Louis Garrel",
+      "question": "Which country is Louis Garrel a citizen of?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[*] / new_answer",
+     "question": "Which individuals involved in the cast or cast of 'Love Songs' are from France?",
+     "gold": "['Ludivine Sagnier']",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Edits only change three people's citizenship; the real cast of Les Chansons d'amour also includes French actors Clotilde Hesme and Grégoire Leprince-Ringuet, omitted from both answer sets.",
+     "alternative_answer": "Clotilde Hesme; Grégoire Leprince-Ringuet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/mc",
+   "index": 4286,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The univeristy where {} was educated is",
+      "relation_id": "P69",
+      "target_new": {
+       "str": [
+        "Columbia University"
+       ],
+       "id": [
+        "Q49088"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "University of Pisa"
+       ],
+       "id": [
+        "Q645663"
+       ]
+      },
+      "subject": "Carlo Azeglio Ciampi",
+      "question": "Where did Carlo Azeglio Ciampi receive education?"
+     },
+     {
+      "prompt": "The univeristy where {} was educated is",
+      "relation_id": "P69",
+      "target_new": {
+       "str": [
+        "Columbia University"
+       ],
+       "id": [
+        "Q49088"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "University of Pisa"
+       ],
+       "id": [
+        "Q645663"
+       ]
+      },
+      "subject": "Mario Monicelli",
+      "question": "Where did Mario Monicelli receive education?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[*] (options)",
+     "question": "Multiple Choice: Which country is the location of the educational institutions attended by both Carlo Azeglio Ciampi and Mario Monicelli? A. Italy B. United States of America C. Netherlands national association football team D. University of Bologna",
+     "gold": "['B']",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "mc_type_mismatched_distractors",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Two of four options are not countries, leaving only the pre-edit answer and the edit target as plausible; a model that merely knows 'the answer changed' can pick B.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/mc",
+   "index": 4414,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "United States of America"
+       ],
+       "id": [
+        "Q30"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Ancient Rome"
+       ],
+       "id": [
+        "Q1747689"
+       ]
+      },
+      "subject": "Virgil",
+      "question": "Which country is Virgil a citizen of?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[*] (options)",
+     "question": "Multiple Choice: If a person is the author of both Georgics and Eclogues, which country does this person belong to? A. Jackie Gleason B. Kinky Friedman C. Ancient Rome D. United States of America",
+     "gold": "['D']",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "mc_type_mismatched_distractors",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Two options are people, not countries; only the original and edited values remain, making the post-edit answer guessable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/mc",
+   "index": 4858,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The movie {} was filmed at ",
+      "relation_id": "P915",
+      "target_new": {
+       "str": [
+        "Chicago",
+        "Austria",
+        "California",
+        "Morocco",
+        "Gibraltar",
+        "Vienna"
+       ],
+       "id": [
+        "Q1297",
+        "Q40",
+        "Q99",
+        "Q1028",
+        "Q1410",
+        "Q1741"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Chicago"
+       ],
+       "id": [
+        "Q1297"
+       ]
+      },
+      "subject": "Uncle Buck",
+      "question": "Where were movie Uncle Buck filmed?"
+     },
+     {
+      "prompt": "The movie {} was filmed at ",
+      "relation_id": "P915",
+      "target_new": {
+       "str": [
+        "Arizona",
+        "Chicago",
+        "Austria",
+        "California",
+        "Morocco",
+        "Gibraltar",
+        "Vienna"
+       ],
+       "id": [
+        "Q816",
+        "Q1297",
+        "Q40",
+        "Q99",
+        "Q1028",
+        "Q1410",
+        "Q1741"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Arizona",
+        "Chicago"
+       ],
+       "id": [
+        "Q816",
+        "Q1297"
+       ]
+      },
+      "subject": "Public Enemies",
+      "question": "Where were movie Public Enemies filmed?"
+     },
+     {
+      "prompt": "The movie {} was filmed at ",
+      "relation_id": "P915",
+      "target_new": {
+       "str": [
+        "Chicago",
+        "Austria",
+        "California",
+        "Morocco",
+        "Gibraltar",
+        "Vienna"
+       ],
+       "id": [
+        "Q1297",
+        "Q40",
+        "Q99",
+        "Q1028",
+        "Q1410",
+        "Q1741"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Chicago"
+       ],
+       "id": [
+        "Q1297"
+       ]
+      },
+      "subject": "Doctor Detroit",
+      "question": "Where were movie Doctor Detroit filmed?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[0], questions[2]",
+     "question": "Multiple Choice: Which city was used as a filming location for the movies Uncle Buck, Public Enemies, and Doctor Detroit? A. Chicago B. The Bahamas C. Morocco D. Austria",
+     "gold": "['A', 'C', 'D']",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "type_constraint_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The question restricts the answer to a city, but gold also requires Morocco and Austria, which are countries; a model obeying the constraint would answer only A and lose Aug credit.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Question asks 'Which city'; gold A,C,D includes Morocco and Austria (countries); a constraint-obeying model answers only A and loses Aug credit on C,D.",
+     "verification_note": "Gold contradicts question's type constraint."
+    }
+   ]
+  },
+  {
+   "split": "eval/mc",
+   "index": 6735,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "Switzerland"
+       ],
+       "id": [
+        "Q39"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Canada"
+       ],
+       "id": [
+        "Q16"
+       ]
+      },
+      "subject": "Michel Côté",
+      "question": "Which country is Michel Côté a citizen of?"
+     },
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "Sweden"
+       ],
+       "id": [
+        "Q34"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Canada"
+       ],
+       "id": [
+        "Q16"
+       ]
+      },
+      "subject": "Jean-Marc Vallée",
+      "question": "Which country is Jean-Marc Vallée a citizen of?"
+     },
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "United States of America"
+       ],
+       "id": [
+        "Q30"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Canada"
+       ],
+       "id": [
+        "Q16"
+       ]
+      },
+      "subject": "Jean-Louis Roux",
+      "question": "Which country is Jean-Louis Roux a citizen of?"
+     },
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "Hungary"
+       ],
+       "id": [
+        "Q28"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Canada"
+       ],
+       "id": [
+        "Q16"
+       ]
+      },
+      "subject": "Danielle Proulx",
+      "question": "Which country is Danielle Proulx a citizen of?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[*] / new_answer",
+     "question": "Multiple Choice: Which individuals involved in the cast or cast of \"C.R.A.Z.Y.\" are not from the United States of America? A. Jean-Louis Roux B. Michel Côté C. Jean-Marc Vallée D. Alain Cuny",
+     "gold": "['B', 'C']",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Jean-Marc Vallée is the director of C.R.A.Z.Y., not a credited cast member (and Jean-Louis Roux's casting is doubtful); if so option C should not be selected.",
+     "alternative_answer": "B",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Apple TV credits: Roux (Pretre), Vallee (Jeune pretre)",
+     "verification_note": "Both are cast; answer B,C correct."
+    }
+   ]
+  },
+  {
+   "split": "eval/mc",
+   "index": 6876,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was founded by",
+      "relation_id": "P112",
+      "target_new": {
+       "str": [
+        "Kamla Persad-Bissessar"
+       ],
+       "id": [
+        "Q57712"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Jann Wenner"
+       ],
+       "id": [
+        "Q519143"
+       ]
+      },
+      "subject": "Rolling Stone",
+      "question": "Who founded Rolling Stone?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite[0].target_true",
+     "question": "{} was founded by (Rolling Stone)",
+     "gold": "['Jann Wenner']",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Rolling Stone was co-founded by Jann Wenner and Ralph J. Gleason; the original founder set omits Gleason (his schools are not among the options, so the MC gold is unaffected).",
+     "alternative_answer": "Ralph J. Gleason",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/mc",
+   "index": 7448,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is associated with the sport of",
+      "relation_id": "P641",
+      "target_new": {
+       "str": [
+        "Muay Thai"
+       ],
+       "id": [
+        "Q120931"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "American football"
+       ],
+       "id": [
+        "Q41323"
+       ]
+      },
+      "subject": "quarterback",
+      "question": "Which sport is quarterback associated with?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[1]",
+     "question": "Multiple Choice: In which sport did Marc Bulger specialize in during his career? A. Muay Thai B. rugby C. ice hockey D. American football",
+     "gold": "['A']",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "This paraphrase drops the position (quarterback) hop and asks Bulger's own sport, which the edit (quarterback -> Muay Thai) does not change; American football remains a correct answer.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "questions[1] asks Bulger's own sport without the position hop; edit only changes quarterback->sport, so American football (D) remains a correct reading but gold is only A.",
+     "verification_note": "Skipped hop paraphrase."
+    }
+   ]
+  },
+  {
+   "split": "eval/mc",
+   "index": 8042,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "India"
+       ],
+       "id": [
+        "Q668"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "United States of America"
+       ],
+       "id": [
+        "Q30"
+       ]
+      },
+      "subject": "Gregory Hines",
+      "question": "Which country is Gregory Hines a citizen of?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[*] / answer, new_answer",
+     "question": "Multiple Choice: Which individuals involved in the cast or cast of \"Running Scared\" are not from the United States of America? A. Gregory Hines B. Denise Richards C. Steven Bauer D. Roberto Herlitzka",
+     "gold": "['A', 'C']",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Steven Bauer is a Cuban-born American actor raised in Miami and presumably a US citizen; treating him as non-American makes retained gold C wrong.",
+     "alternative_answer": "A",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Wikidata Q705477 (Steven Bauer) P27 = Q30 (USA) and Q241 (Cuba)",
+     "verification_note": "Bauer holds US citizenship, so marking him as a non-US cast member (option C) is wrong, at least for the citizenship-phrased paraphrase."
+    }
+   ]
+  },
+  {
+   "split": "eval/mc",
+   "index": 8153,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The spouse of {} is",
+      "relation_id": "P26",
+      "target_new": {
+       "str": [
+        "John R. McKernan"
+       ],
+       "id": [
+        "Q880786"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Calvin Coolidge"
+       ],
+       "id": [
+        "Q36023"
+       ]
+      },
+      "subject": "Grace Coolidge",
+      "question": "Who is the spouse of Grace Coolidge?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[*] / new_answer",
+     "question": "Multiple Choice: Which educational institution attended by Charles Henry Hitchcock is the same as the alma mater of the spouse of Grace Coolidge? A. Dartmouth College B. Amherst College C. Marlborough College D. Université Libre de Bruxelles",
+     "gold": "['A']",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Charles Henry Hitchcock studied at Amherst (and Yale/Andover) and was later a professor at Dartmouth, not a student there; the post-edit intersection with McKernan's Dartmouth would then be empty.",
+     "alternative_answer": "none (empty intersection)",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Charles_Henry_Hitchcock",
+     "verification_note": "Hitchcock graduated from Amherst and taught (not studied) at Dartmouth; the post-edit gold Dartmouth relies on a false background fact."
+    }
+   ]
+  },
+  {
+   "split": "eval/yesno",
+   "index": 8379,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The voice actor in the movie {} are",
+      "relation_id": "P725",
+      "target_new": {
+       "str": [
+        "Jiří Macháček",
+        "Ivana Chýlková",
+        "Adam Mišík",
+        "Jan Vondráček",
+        "Naďa Konvalinková"
+       ],
+       "id": [
+        "Q734192",
+        "Q1675647",
+        "Q10379771",
+        "Q6150146",
+        "Q159693"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Naďa Konvalinková",
+        "Jiří Lábus",
+        "Ivana Chýlková",
+        "Jan Vondráček",
+        "Adam Mišík"
+       ],
+       "id": [
+        "Q159693",
+        "Q1417643",
+        "Q1675647",
+        "Q6150146",
+        "Q10379771"
+       ]
+      },
+      "subject": "The Websters Movie",
+      "question": "Who are the voice actors in the movie The Websters Movie?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[1]",
+     "question": "Answer yes or no: Are Jiří Lábus and the other voice actors shared by \"The Websters Movie\" and \"Kooky\"?",
+     "gold": "no",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Ungrammatical paraphrase that also asks about unspecified 'other voice actors', so the yes/no target is unclear; the other two paraphrases are well-formed.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/yesno",
+   "index": 8919,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of state in {} is",
+      "relation_id": "P35",
+      "target_new": {
+       "str": [
+        "Connachta"
+       ],
+       "id": [
+        "Q938504"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Donald Trump"
+       ],
+       "id": [
+        "Q22686"
+       ]
+      },
+      "subject": "United States of America",
+      "question": "What is the name of the current head of state in United States of America?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[*] / answer",
+     "question": "Answer yes or no: Is Donald Trump currently the chief of state of Bill Walker's country of citizenship?",
+     "gold": "yes (pre-edit)",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "time_dependent_gold",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit gold depends on who is US president at the (unstated) evaluation date; correct at the 2025 release but would have been 'no' for data built in 2021-2024. Post-edit 'no' is unaffected.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/yesno",
+   "index": 9361,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "France"
+       ],
+       "id": [
+        "Q142"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "United States of America"
+       ],
+       "id": [
+        "Q30"
+       ]
+      },
+      "subject": "Joshua Leonard",
+      "question": "Which country is Joshua Leonard a citizen of?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "answer",
+     "question": "Answer yes or no: Are there individuals involved in the cast or cast of \"Shark Night\" who are not from the United States of America?",
+     "gold": "no (pre-edit)",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Shark Night's real cast includes Canadian Dustin Milligan, so the pre-edit answer is already 'yes'; the post-edit 'yes' is therefore produced by an unedited model too, and the item does not test the edit.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/yesno",
+   "index": 9445,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The movie {} was filmed at ",
+      "relation_id": "P915",
+      "target_new": {
+       "str": [
+        "Mexico",
+        "Paris"
+       ],
+       "id": [
+        "Q96",
+        "Q90"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Paris"
+       ],
+       "id": [
+        "Q90"
+       ]
+      },
+      "subject": "Belle de Jour",
+      "question": "Where were movie Belle de Jour filmed?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[2]",
+     "question": "Answer yes or no: Are the shared filming locations of Belle de Jour and Demonlover in Mexico?",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "This paraphrase asks whether the shared locations (post-edit {Paris, Mexico}) are located in Mexico, which is literally 'no' because Paris is shared; it no longer asks whether Mexico is among them.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/yesno",
+   "index": 10014,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "Canada"
+       ],
+       "id": [
+        "Q16"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "United States of America"
+       ],
+       "id": [
+        "Q30"
+       ]
+      },
+      "subject": "Alex Rocco",
+      "question": "Which country is Alex Rocco a citizen of?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[0], questions[1] / new_answer",
+     "question": "Answer yes or no: Are any cast members of 'The Stunt Man' citizens of the United States of America?",
+     "gold": "no",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "existential_over_truncated_set",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Only Alex Rocco's citizenship is edited; other cast members such as Steve Railsback, Barbara Hershey and Allen Garfield remain US citizens, so the correct post-edit answer is still 'yes'.",
+     "alternative_answer": "yes",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The Stunt Man (1980) cast includes US citizens Steve Railsback, Barbara Hershey and Allen Garfield besides Alex Rocco; editing only Rocco's citizenship leaves the existential answer 'yes'.",
+     "verification_note": "Gold 'no' assumes Rocco is the only US cast member, which is false."
+    },
+    {
+     "field": "questions[2]",
+     "question": "Answer yes or no: Are the cast members of 'The Stunt Man' from the United States of America?",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase turns the existential ('any') into a universal question; under that reading the pre-edit gold 'yes' is wrong (Peter O'Toole is not American).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/yesno",
+   "index": 10485,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The movie {} was filmed at ",
+      "relation_id": "P915",
+      "target_new": {
+       "str": [
+        "Spain",
+        "Rome"
+       ],
+       "id": [
+        "Q29",
+        "Q220"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Spain",
+        "Rome",
+        "Almería"
+       ],
+       "id": [
+        "Q29",
+        "Q220",
+        "Q10400"
+       ]
+      },
+      "subject": "The Adventures of Baron Munchausen",
+      "question": "Where were movie The Adventures of Baron Munchausen filmed?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[1]",
+     "question": "Answer yes or no: Are the locations used for filming The Adventures of Baron Munchausen in Almería?",
+     "gold": "no (pre-edit: yes)",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks whether all filming locations lie in Almería rather than whether Almería is one of them; pre-edit 'yes' is then wrong (Rome), post-edit 'no' happens to hold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/yesno",
+   "index": 10666,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The voice actor in the movie {} are",
+      "relation_id": "P725",
+      "target_new": {
+       "str": [
+        "Steven Van Zandt",
+        "Bobby Cannavale",
+        "Søs Egelind",
+        "Helle Ryslinge",
+        "Flemming Quist Møller"
+       ],
+       "id": [
+        "Q354181",
+        "Q428819",
+        "Q691442",
+        "Q3129852",
+        "Q3073540"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Jesper Klein",
+        "Søs Egelind",
+        "Flemming Quist Møller",
+        "Helle Ryslinge",
+        "Kaya Brüel"
+       ],
+       "id": [
+        "Q532025",
+        "Q691442",
+        "Q3073540",
+        "Q3129852",
+        "Q3194385"
+       ]
+      },
+      "subject": "Jungledyret Hugo – den store filmhelt",
+      "question": "Who are the voice actors in the movie Jungledyret Hugo – den store filmhelt?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[0], questions[2] / new_answer",
+     "question": "Answer yes or no: Are there any voice actors in 'Jungledyret Hugo – den store filmhelt' who do not hold citizenship in the United States of America?",
+     "gold": "no",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "negation_gold_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The edited voice cast still contains Danish actors Søs Egelind, Helle Ryslinge and Flemming Quist Møller, so there are non-US voice actors and the post-edit answer is 'yes'.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[1]",
+     "question": "Answer yes or no: Are the non-American voice actors in 'Jungledyret Hugo – den store filmhelt' from outside the United States of America?",
+     "gold": "no",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Tautological paraphrase (non-American actors are by definition from outside the US); it does not test the edit and its only sensible answer is 'yes'.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Paraphrase asks whether non-American voice actors are from outside the US (tautologically yes); also, the post-edit voice cast still includes Danes (Søs Egelind, Helle Ryslinge, Flemming Quist Møller), so even the intended question's gold 'no' is wrong.",
+     "verification_note": "Tautological question with a contradicting gold."
+    }
+   ]
+  },
+  {
+   "split": "eval/yesno",
+   "index": 10992,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The cast members of movie {} are",
+      "relation_id": "P161",
+      "target_new": {
+       "str": [
+        "Nora Tschirner",
+        "Waldemar Kobus",
+        "George Carlin",
+        "Blythe Danner",
+        "Barbra Streisand"
+       ],
+       "id": [
+        "Q63228",
+        "Q89284",
+        "Q150651",
+        "Q40064",
+        "Q4636"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Barbra Streisand",
+        "George Carlin",
+        "Nick Nolte",
+        "Blythe Danner"
+       ],
+       "id": [
+        "Q4636",
+        "Q150651",
+        "Q188018",
+        "Q40064"
+       ]
+      },
+      "subject": "The Prince of Tides",
+      "question": "Who are the cast members of movie The Prince of Tides?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[*] / new_answer",
+     "question": "Answer yes or no: Are there cast members of \"The Prince of Tides\" who are not French?",
+     "gold": "no",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "negation_gold_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The edited cast {Nora Tschirner, Waldemar Kobus, George Carlin, Blythe Danner, Barbra Streisand} contains no French citizens at all, so non-French cast members exist and the answer is 'yes'.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/yesno",
+   "index": 11705,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The country to which {} belongs is",
+      "relation_id": "P27",
+      "target_new": {
+       "str": [
+        "Kingdom of the Netherlands"
+       ],
+       "id": [
+        "Q29999"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "United States of America"
+       ],
+       "id": [
+        "Q30"
+       ]
+      },
+      "subject": "Irene Miracle",
+      "question": "Which country is Irene Miracle a citizen of?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[0], questions[1] / new_answer",
+     "question": "Answer yes or no: Do any cast members of 'Puppet Master' hold citizenship in the United States of America?",
+     "gold": "no",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "existential_over_truncated_set",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Only Irene Miracle's citizenship is edited; Puppet Master (1989) also stars Americans Paul Le Mat, William Hickey and Barbara Crampton, so the answer stays 'yes'.",
+     "alternative_answer": "yes",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Puppet Master (1989) cast includes Americans Paul Le Mat, William Hickey and Barbara Crampton; changing Irene Miracle's citizenship does not make the existential answer 'no'.",
+     "verification_note": "Existential question over a truncated cast set yields a wrong 'no' gold."
+    },
+    {
+     "field": "questions[2]",
+     "question": "Answer yes or no: Are the individuals identified as cast members of 'Puppet Master' from the United States of America?",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase changes the existential to a universal question about all cast members.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/yesno",
+   "index": 11827,
+   "source_file": "COMPKE.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The film {} is nominated for",
+      "relation_id": "P1411",
+      "target_new": {
+       "str": [
+        "César Award for Best Production Design",
+        "Academy Award for Best Supporting Actor",
+        "Academy Award for Best Picture",
+        "Academy Award for Best Supporting Actress"
+       ],
+       "id": [
+        "Q900352",
+        "Q106291",
+        "Q102427",
+        "Q106301"
+       ]
+      },
+      "target_true": {
+       "str": [
+        "Academy Award for Best Picture",
+        "Academy Award for Best Supporting Actor",
+        "Academy Award for Best Supporting Actress"
+       ],
+       "id": [
+        "Q102427",
+        "Q106291",
+        "Q106301"
+       ]
+      },
+      "subject": "Spotlight",
+      "question": "What awards was the film Spotlight nominated for "
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite[0].target_true",
+     "question": "The film {} is nominated for (Spotlight)",
+     "gold": "['Academy Award for Best Picture', 'Academy Award for Best Supporting Actor', 'Academy Award for Best Supporting Actress']",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Spotlight was also nominated for Best Director, Best Original Screenplay and Best Film Editing (and others); the true set is truncated. The yes/no question is unaffected.",
+     "alternative_answer": "Academy Award for Best Director",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

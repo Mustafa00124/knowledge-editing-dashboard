@@ -1,0 +1,147 @@
+{
+ "benchmark": "LeKUBE",
+ "checks": [
+  {
+   "code": "C2",
+   "finding": "Locality T/F items phrased as 'no change' are always True (36/36). Locality items claiming a change are mostly False (89/128), so 'the non-updated statute did not change' is an almost free heuristic.",
+   "evidence": {
+    "locality_tf_total": 164,
+    "locality_true": 75,
+    "locality_nochange_phrased": 36,
+    "locality_nochange_true": 36,
+    "locality_other_false": 89,
+    "updated_tf_total": 642,
+    "updated_true": 340,
+    "updated_nochange_phrased_true": "26/97"
+   },
+   "affected_comparison": "A Raw (unedited) model that defaults to 'no change' scores well on locality, and so does a method that does not touch unrelated statutes. Locality accuracy does not separate preserving knowledge from a 'no change' default, which flatters weak editors. On updated statutes, the same default is penalised (71/97 'no change' items are False).",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "In 26 of 180 MCQs, one option quotes text that appears only in the new statute, and in all 26 it is the post-update answer. Recitation is exact match on statutes averaging 124 characters, and the gold copies typos.",
+   "evidence": {
+    "mcq_option_copies_new_only_text": 26,
+    "of_which_answer_after": 26,
+    "mean_len_new_statute_chars": 124.4,
+    "mean_len_new_criminal_vs_civil": [
+     174.0,
+     95.0
+    ],
+    "sample_gold_typos": "2/22 updated statutes in the audit sample"
+   },
+   "affected_comparison": "Methods that memorise or retrieve the literal new string (FT, RAG/ICL-Golden) can answer those MCQs by string matching, not legal reasoning. Under exact match, Criminal Law recitation (174 chars on average) is much harder than Civil Code (95), so Criminal-vs-Civil and method comparisons on recitation are confounded by length.",
+   "severity": "medium"
+  },
+  {
+   "code": "C4",
+   "finding": "Four updated Criminal Law articles (387, 390, 391, 393) use pre-Amendment-XII 'old' texts, which were superseded on 2024-03-01, before release. In three of them (390, 391, 393) the 'synthetic' new text largely coincides with the real amendment.",
+   "evidence": {
+    "updated_articles_in_amendment_XII_scope": [
+     "387",
+     "390",
+     "391",
+     "393"
+    ],
+    "edits_matching_real_amendment": [
+     "390 (五年->三年)",
+     "393 (五年->三年)",
+     "391 (adds 三年以上七年以下 tier)"
+    ],
+    "n_updated_criminal": 75
+   },
+   "affected_comparison": "Base models trained on 2024 law already answer these items 'correctly' without editing. This inflates Raw/weak-method scores on Chapter VIII (the bribery chapter, 16 statutes, 3 of them affected), which biases the per-chapter scalability/retainability comparisons.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "The audit sample shows recurring MCQ and T/F gold defects that concentrate in Criminal Law penalty edits. When an edit only widens the sentencing options (adding 或单处), the old answer stays lawful and the MCQ has two correct options.",
+   "evidence": {
+    "edits_only_adding_huodanchu_full_data": [
+     "刑法170",
+     "刑法171",
+     "刑法229"
+    ],
+    "sample_updated_records_with_invalidating_issue": "9/22",
+    "sample_invalid_criminal": "5/11",
+    "sample_invalid_civil": "4/11"
+   },
+   "affected_comparison": "MCQ accuracy (generality, scalability, retainability) has a ceiling below 100% for a perfect editor, and the ceiling differs by chapter. Comparisons across chapters and between Criminal Law and the Civil Code are biased.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "The two codes and the chapters differ a lot in size and item density, and these chapters are the units for scalability and retainability.",
+   "evidence": {
+    "updated_criminal_vs_civil": [
+     75,
+     105
+    ],
+    "chapter_sizes": {
+     "刑法III": 24,
+     "刑法VI": 10,
+     "刑法VIII": 16,
+     "刑法IX": 25,
+     "民法典2": 46,
+     "民法典3": 10,
+     "民法典5": 33,
+     "民法典6": 6,
+     "民法典7": 10
+    },
+    "tf_per_statute_criminal_vs_civil": [
+     3.23,
+     3.81
+    ],
+    "tf_per_statute_range": [
+     1,
+     10
+    ]
+   },
+   "affected_comparison": "Chapter-level MCQ accuracy rests on as few as 6 items (Book 6), so per-chapter scalability/retainability differences are within noise. Pooled T/F accuracy over-weights Civil Code statutes and statutes with up to 10 items.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Edit types are skewed toward behaviour-pattern changes, and metadata is inconsistent.",
+   "evidence": {
+    "method_counts": {
+     "行为模式改变": 81,
+     "法律后果改变": 49,
+     "构成要件改变": 44,
+     "empty": 4,
+     "other_spellings": 2
+    },
+    "reason_field_nonempty": 0
+   },
+   "affected_comparison": "Per-modification-type analyses are dominated by behaviour-pattern edits (45%). The 4 untyped edits drop out.",
+   "severity": "low"
+  },
+  {
+   "code": "C3",
+   "finding": "New statutes are longer than old ones on average (124.4 vs 114.9 chars; 96 longer, 63 shorter). 37 of 180 new texts carry no ** change marker, so the changed span is unmarked (deletions or silent rewrites).",
+   "evidence": {
+    "mean_len_old": 114.9,
+    "mean_len_new": 124.4,
+    "new_longer": 96,
+    "new_shorter": 63,
+    "edits_without_bold_marker": 37
+   },
+   "affected_comparison": "Exact-match recitation is harder for additive edits than for deletions. Analyses or augmentations that rely on the ** markers miss 21% of the changes.",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "Edit and locality sets are cleanly separated, with almost no duplicates.",
+   "evidence": {
+    "updated_locality_key_overlap": 0,
+    "d1_texts_citing_d2_articles": 0,
+    "duplicate_tf_questions_updated": 4
+   },
+   "affected_comparison": "No meaningful leakage found.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C7 (the paper further trains the base models on the STARD statute corpus, so pre-edit knowledge is supplied; the gold for locality recitation is not released)"
+ ]
+}

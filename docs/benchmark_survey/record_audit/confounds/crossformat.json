@@ -1,0 +1,160 @@
+{
+ "benchmark": "crossformat",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "In the released Fact-1k file every specificity gold is inverted: target_new/target_true were swapped but neighbours still share the real object, which is now target_new.",
+   "evidence": {
+    "fact1k_neighbour_prompts": 10000,
+    "inverted_share_completion_and_4_variants": 1.0,
+    "sample_records_affected": "9/9",
+    "sample_E1_flags": 86
+   },
+   "affected_comparison": "Any specificity number on Fact-1k (any format) is reversed: an edit that destroys neighbour knowledge scores high and a perfect model scores ~0; Fact-1k vs CounterFact-1k comparisons are invalid. Fact-1k is not reported in the paper, but it ships as eval data.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "All KnowEdit-ZsRE TF and YN items are ungrammatical because the converter appends the target to a wh-question with the '?' stripped (e.g. 'Statement: Who was Arwen's mother Doris').",
+   "evidence": {
+    "zsre_records": 1301,
+    "zsre_prompts_that_are_wh_questions": 1301,
+    "garbled_TF_plus_YN_items": 2602,
+    "sample_records_affected": "12/12"
+   },
+   "affected_comparison": "ZsRE TF/YN efficacy (paper Table 9: 25.7/23.7 pre-edit, 56.1/60.9 MEMIT) measures responses to non-statements; comparing TF/YN across datasets, or ZsRE TF/YN against its ODQA/MC, confounds format with broken templates and lowers ZsRE TF/YN.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Wiki-Recent has no target_true, so completion/ODQA efficacy switches from the pairwise average-probability comparison to a top-1 first-token prefix match that also passes trivially when the top token is whitespace.",
+   "evidence": {
+    "wiki_recent_empty_target_true": 1266,
+    "share": 1.0,
+    "MC_items_dropped": 1266,
+    "code": "mf-memit/evaluate.py compute_efficacy: score = target_new.lower().startswith(predicted_token.strip().lower())"
+   },
+   "affected_comparison": "Wiki-Recent completion/ODQA numbers use a different metric from TF/YN in the same dataset and from all other datasets, so cross-format gaps and cross-dataset comparisons for Wiki-Recent are not like-for-like. The prefix rule is lenient (a partial first sub-token counts).",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "The set of formats differs by dataset: triplet exists only for CounterFact/Fact, MC is missing for Wiki-Recent, neighbourhood (specificity) prompts exist only for CounterFact/Fact, and the KnowEdit 'ODQA' items are the cloze prompt wrapped as 'Question: <cloze> Answer:'.",
+   "evidence": {
+    "triplet": {
+     "CF": 1000,
+     "Fact": 1000,
+     "ZsRE": 0,
+     "WCF": 0,
+     "WR": 0
+    },
+    "MC": {
+     "WR": 0
+    },
+    "neighbour_prompts": {
+     "CF": 10000,
+     "Fact": 10000,
+     "KnowEdit": 0
+    },
+    "ODQA_identical_to_wrapped_completion": {
+     "WCF": "839/839",
+     "WR": "1266/1266",
+     "ZsRE": "1301/1301 (but ZsRE prompts are real questions)"
+    },
+    "ODQA_with_question_mark": {
+     "WCF": 0,
+     "WR": 0
+    }
+   },
+   "affected_comparison": "Average cross-format Gen. averages 5 formats on CF but 3-4 on KnowEdit, and KnowEdit ODQA is close to the source completion format, which inflates KnowEdit ODQA/Gen. relative to CF (paper Table 9 ODQA 92-94 on KnowEdit). Dataset-to-dataset comparisons of Gen./Consistency are therefore unfair.",
+   "severity": "high"
+  },
+  {
+   "code": "C2",
+   "finding": "Binary formats have a constant gold: every edit TF item is 'True' and every YN item 'Yes'; every neighbour TF/YN item is 'False'/'No'. MC has 2 options, balanced A/B.",
+   "evidence": {
+    "TF_edit_gold_True_share": 1.0,
+    "YN_edit_gold_Yes_share": 1.0,
+    "TF_YN_neighbour_gold_False_No_share": 1.0,
+    "MC_gold_A_share": {
+     "CF": 0.496,
+     "ZsRE": 0.5,
+     "WCF": 0.501
+    },
+    "MC_chance": 0.5
+   },
+   "affected_comparison": "A model or edit that drifts toward answering True/Yes regardless of content gets 100% TF/YN efficacy; on KnowEdit subsets nothing penalises this because there is no specificity. So TF/YN Gen. and Consistency on KnowEdit, and MEMIT-XF's ~100% TF/YN, can reflect a yes-bias rather than learned facts.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Some KnowEdit-ZsRE edits have target_new identical to target_true, so the pairwise efficacy (delta > 0) can never be 1 for completion/ODQA, and MC shows two identical options.",
+   "evidence": {
+    "zsre_new_equals_true_case_insensitive": 43,
+    "share": 0.033,
+    "zsre_new_true_substring_overlap": 58,
+    "sample_alias_or_synonym_edits": "2/12 (Prince Philippe/Philippe of Belgium; Rothschild dynasty/family)"
+   },
+   "affected_comparison": "Caps ZsRE completion/ODQA efficacy near 96.7% for every method (MEMIT reaches 96.3 in Table 9) and lowers ZsRE relative to other datasets; MC becomes a coin flip on these items.",
+   "severity": "medium"
+  },
+  {
+   "code": "C3",
+   "finding": "The old target appears in the subject name for about 10% of CounterFact-1k edits (and the new target does in Fact-1k), which favours the old answer in all formats.",
+   "evidence": {
+    "CF_target_true_in_subject": 104,
+    "CF_share": 0.104,
+    "Fact_target_new_in_subject": 104,
+    "ZsRE_target_true_in_subject": 4,
+    "WCF": 9,
+    "WR_target_new_in_subject": 25
+   },
+   "affected_comparison": "Efficacy in formats that show both candidates (MC, and TF/YN where the subject carries the old answer) is harder for these items; methods differ in how strongly they override subject-token cues, so this affects method ranking on the decision formats.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "CounterFact neighbour prompts are inserted unchanged into ODQA/MC/TF/YN, so 'cross-format specificity' tests the cloze inside a wrapper; 16% are comma fragments that give non-statements in TF/YN.",
+   "evidence": {
+    "neighbour_prompts": 10000,
+    "comma_fragment_clozes": 1605,
+    "fragment_share": 0.161,
+    "neighbours_with_target_true_in_text": 899,
+    "share_leaking_neighbour_gold": 0.09
+   },
+   "affected_comparison": "Cross-format specificity in Table 9 (85-87) is not measured on the same interface as cross-format efficacy (wh-question templates), so efficacy-vs-specificity trade-offs across formats are not like-for-like; leaked neighbour golds raise specificity.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "CounterFact-1k relations are fairly balanced, but 40% are location-type relations whose generic templates ('{} is located in', 'Where was X created?') do not fix granularity.",
+   "evidence": {
+    "n_relations": 33,
+    "top_relation": "P27",
+    "top1_share": 0.052,
+    "top5_share": 0.246,
+    "location_type_share": 0.396
+   },
+   "affected_comparison": "With pairwise scoring this is low risk; it matters only for later reuse with generation/exact-match scoring, where ODQA would be penalised more than triplet (which names the relation).",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "CounterFact-1k and Fact-1k are the same 1000 facts with swapped targets, and KnowEdit ZsRE/Wiki-CF contain many repeated subjects.",
+   "evidence": {
+    "CF_Fact_mirrored_pairs": 1000,
+    "ZsRE_duplicate_subjects": 233,
+    "ZsRE_duplicate_subject_prompt": 18,
+    "WCF_duplicate_subjects": 119,
+    "WCF_duplicate_subject_prompt": 20,
+    "CF_neighbour_prompts_mentioning_another_edit_subject": 101
+   },
+   "affected_comparison": "Results on CF and Fact are not independent; repeated subject+prompt pairs in batch editing produce conflicting edits on the same key, which lowers batch-edit efficacy for ZsRE/WCF.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C4 (no popularity metadata in the files; Wiki-Recent recency is a KnowEdit property)",
+  "C7 (no pre-edit model outputs in the data; Fact-1k pre-edit answerability is its design)"
+ ]
+}

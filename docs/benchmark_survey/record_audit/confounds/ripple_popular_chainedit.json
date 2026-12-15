@@ -1,0 +1,348 @@
+{
+ "benchmark": "RippleEdits-Popular knowledge-aware variants (ChainEdit: Filtered / Replaced / In-Prompt)",
+ "checks": [
+  {
+   "code": "C6",
+   "finding": "Question counts per type differ several-fold across variants because Filtered drops model-unknown items (Relation Specificity, LG, RE) while Replaced/In-Prompt keep nearly all, so the 'same' metric is averaged over different item sets and difficulty.",
+   "evidence": {
+    "RS_n": {
+     "Filt-L": 1721,
+     "Filt-Q": 799,
+     "Repl-L": 5488,
+     "Repl-Q": 5486,
+     "InP": 5272
+    },
+    "RE_n": {
+     "Filt-L": 690,
+     "Filt-Q": 498,
+     "Repl-L": 2226,
+     "Repl-Q": 2221,
+     "InP": 2136
+    },
+    "LG_n": {
+     "Filt-L": 269,
+     "Filt-Q": 250,
+     "Repl-L": 553,
+     "Repl-Q": 535,
+     "InP": 461
+    },
+    "SA_n": {
+     "Filt-L": 2404,
+     "Filt-Q": 2408,
+     "Repl-L": 2408,
+     "Repl-Q": 2408,
+     "InP": 2272
+    },
+    "FF_n": {
+     "Filt-L": 465,
+     "Filt-Q": 468,
+     "Repl-L": 468,
+     "Repl-Q": 468,
+     "InP": 449
+    },
+    "original_RippleEdits_nonempty": {
+     "LG": 483,
+     "RE": 2221,
+     "SA": 2408,
+     "RS": 5486,
+     "FF": 468
+    },
+    "total_questions": {
+     "Filt-L": 6421,
+     "Filt-Q": 5299,
+     "Repl-L": 12028,
+     "Repl-Q": 12003,
+     "InP": 11439
+    }
+   },
+   "affected_comparison": "Filtered vs Replaced vs In-Prompt scores (paper Tables 2-3, 5-7) and Llama vs Qwen on Filtered (RS 1721 vs 799 items): Filtered RS/RE/LG are restricted to facts the model already knows, inflating them relative to the other variants and giving each model its own test set.",
+   "severity": "high"
+  },
+  {
+   "code": "C7",
+   "finding": "Only 14.6% (Qwen) / 31.4% (Llama) of RippleEdits Relation-Specificity facts survive the Filtered prescreen, i.e. most RS facts are not known pre-edit; Replaced and In-Prompt keep all of them (and Forgetfulness/SA are never filtered in any variant).",
+   "evidence": {
+    "RS_kept_Filtered_Llama": "1721/5486",
+    "RS_kept_Filtered_Qwen": "799/5486",
+    "RS_Replaced": "5488/5486 (Llama), 5486 (Qwen)",
+    "RS_InPrompt": 5272,
+    "FF_filtered": false,
+    "SA_filtered": false
+   },
+   "affected_comparison": "Locality (RS) on Replaced/In-Prompt measures mostly missing pre-edit knowledge (unless scored relative to pre-edit predictions); the RS gap between Filtered and other variants and between Llama and Qwen is a knowledge effect, not an editing effect.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "In-Prompt injects context that literally contains the gold for 100% of Subject-Aliasing items and 80.5% of Reasoning items (40% of LG items), so In-Prompt SA/RE measure copying, not edit propagation; the paper itself notes anomalously high SA.",
+   "evidence": {
+    "SA_context_contains_gold": "2272/2272",
+    "RE_context_contains_gold": "1720/2136",
+    "LG_context_contains_gold": "185/461 (288 LG items have context)",
+    "audit_sample_E4": 42
+   },
+   "affected_comparison": "In-Prompt vs Filtered/Replaced on SA/RE/LG is biased upward for In-Prompt; method rankings on In-Prompt SA are near-ceiling for any method that does not destroy in-context copying.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Replaced-variant golds for LG are largely regenerated from each model's own outputs (62% of Llama and 67% of Qwen LG first-golds do not appear among RippleEdits' Wikidata answers), including hallucinations found in the audit (e.g. 'Vandalian Dollar', English as Assam's language).",
+   "evidence": {
+    "LG_gold_not_in_original_Replaced_Llama": [
+     343,
+     553
+    ],
+    "LG_gold_not_in_original_Replaced_Qwen": [
+     360,
+     535
+    ],
+    "LG_gold_not_in_original_InPrompt": [
+     0,
+     461
+    ],
+    "LG_n_Replaced_vs_original": "553/535 vs 483 non-empty"
+   },
+   "affected_comparison": "Replaced LG is not comparable across models (each model has its own self-generated gold set) nor with other benchmarks; it rewards consistency with the model's own beliefs (favouring the model that generated the gold), not factual correctness.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "About 51% of Subject-Aliasing items (and the citizenship-based RE items) are on relations the benchmark treats as additive (it has a Forgetfulness probe for the old value), yet they accept only the new target; this record-level E3 pattern is identical in all variants.",
+   "evidence": {
+    "SA_on_additive_relation_share": {
+     "Filt-L": 0.513,
+     "Filt-Q": 0.513,
+     "Repl-L": 0.513,
+     "Repl-Q": 0.513,
+     "InP": 0.505
+    },
+    "edit_additive_relation_share": {
+     "Filt-L": 0.533,
+     "Filt-Q": 0.534,
+     "Repl-L": 0.529,
+     "Repl-Q": 0.529,
+     "InP": 0.529
+    },
+    "audit_sample_E3_one_to_many": 163
+   },
+   "affected_comparison": "SA and RE penalise methods that correctly keep the old value (and so do well on FF); there is a built-in trade-off between SA/RE and FF that biases against conservative (add-style) editors.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "The evaluation collapses each gold to the first alias of the first answer group and scores teacher-forced token accuracy, so the alias lists added by Replaced/In-Prompt (mean 3.9-13.7 aliases) and the 46% of Forgetfulness items with several valid answers are ignored.",
+   "evidence": {
+    "mean_aliases_FF": {
+     "Filt-L": 4.15,
+     "Filt-Q": 4.21,
+     "Repl-L": 13.68,
+     "Repl-Q": 13.68,
+     "InP": 13.65
+    },
+    "mean_aliases_RS": {
+     "Filt-L": 1.02,
+     "Filt-Q": 1.02,
+     "Repl-L": 10.66,
+     "Repl-Q": 10.66,
+     "InP": 10.7
+    },
+    "FF_multi_answer_share": {
+     "Filt-L": 0.465,
+     "Filt-Q": 0.464,
+     "Repl-L": 0.464,
+     "Repl-Q": 0.464,
+     "InP": 0.468
+    },
+    "RS_multi_answer_share": {
+     "Filt-L": 0.015,
+     "Filt-Q": 0.014,
+     "Repl-L": 0.316,
+     "Repl-Q": 0.316,
+     "InP": 0.317
+    }
+   },
+   "affected_comparison": "FF/RS penalise correct alternative answers; later reuse with alias-match generation would score Replaced/In-Prompt (rich alias lists) more leniently than Filtered (single label), making cross-variant comparisons unfair under that scoring.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Gender queries dominate Filtered locality: 'male'/'female' are the gold for 45% of Filtered-Qwen RS items (27% Filtered-Llama) vs 9.5% in Replaced, so a constant gender guess scores far higher on Filtered RS.",
+   "evidence": {
+    "RS_top_golds": {
+     "Filt-L": [
+      [
+       "male",
+       312
+      ],
+      [
+       "female",
+       150
+      ],
+      [
+       "United States of America",
+       51
+      ]
+     ],
+     "Filt-Q": [
+      [
+       "male",
+       260
+      ],
+      [
+       "female",
+       103
+      ],
+      [
+       "India",
+       37
+      ]
+     ],
+     "Repl-L": [
+      [
+       "male",
+       359
+      ],
+      [
+       "United States of America",
+       317
+      ],
+      [
+       "female",
+       160
+      ]
+     ],
+     "Repl-Q": [
+      [
+       "male",
+       359
+      ],
+      [
+       "United States of America",
+       317
+      ],
+      [
+       "female",
+       160
+      ]
+     ],
+     "InP": [
+      [
+       "male",
+       340
+      ],
+      [
+       "United States of America",
+       311
+      ],
+      [
+       "female",
+       157
+      ]
+     ]
+    },
+    "RS_n": {
+     "Filt-L": 1721,
+     "Filt-Q": 799,
+     "Repl-L": 5488,
+     "Repl-Q": 5486,
+     "InP": 5272
+    }
+   },
+   "affected_comparison": "RS on Filtered (esp. Qwen) is easier and less sensitive to edit side-effects than on Replaced/In-Prompt.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Unresolved Wikidata ids (e.g. 'Q919031', prompts ending in 'None') occur only in the Filtered files (26 SA golds; 16 Llama / 8 Qwen edit records), never in Replaced/In-Prompt.",
+   "evidence": {
+    "qid_or_None_edit_records": {
+     "Filt-L": 16,
+     "Filt-Q": 8,
+     "Repl-L": 0,
+     "Repl-Q": 0,
+     "InP": 0
+    },
+    "SA_qid_golds": {
+     "Filt-L": 26,
+     "Filt-Q": 26,
+     "Repl-L": 0,
+     "Repl-Q": 0,
+     "InP": 0
+    }
+   },
+   "affected_comparison": "Slightly lowers Filtered reliability/SA vs the other variants (unanswerable items).",
+   "severity": "low"
+  },
+  {
+   "code": "C1",
+   "finding": "Top-5 edit relations cover ~50% of edits (place of birth ~11%); LG items come mostly from 'country' edits (22-43%) and RE from 'country of citizenship' edits, so LG/RE effects are partly relation effects.",
+   "evidence": {
+    "top5_share": {
+     "Filt-L": 0.503,
+     "Filt-Q": 0.502,
+     "Repl-L": 0.507,
+     "Repl-Q": 0.507,
+     "InP": 0.512
+    },
+    "top_relation": {
+     "Filt-L": [
+      "place of birth",
+      98
+     ],
+     "Filt-Q": [
+      "place of birth",
+      99
+     ],
+     "Repl-L": [
+      "place of birth",
+      101
+     ],
+     "Repl-Q": [
+      "place of birth",
+      101
+     ],
+     "InP": [
+      "place of birth",
+      96
+     ]
+    },
+    "LG_top_edit_relation_share": {
+     "Filt-L": 0.216,
+     "Filt-Q": 0.26,
+     "Repl-L": 0.363,
+     "Repl-Q": 0.43,
+     "InP": 0.247
+    }
+   },
+   "affected_comparison": "Metric-type comparisons (LG vs RE vs SA) conflate question type with relation mix.",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "All variants derive from the same 885 RippleEdits-Popular edits (795 subject-relation pairs shared by all five files), and ~120 subjects appear in more than one edit within each file.",
+   "evidence": {
+    "common_edits_all5": 795,
+    "dup_subjects": {
+     "Filt-L": 119,
+     "Filt-Q": 120,
+     "Repl-L": 120,
+     "Repl-Q": 120,
+     "InP": 113
+    },
+    "dup_edits": {
+     "Filt-L": 0,
+     "Filt-Q": 0,
+     "Repl-L": 0,
+     "Repl-Q": 0,
+     "InP": 0
+    }
+   },
+   "affected_comparison": "Variant results are not independent samples; repeated subjects slightly over-weight famous entities.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3 (new vs old target length nearly equal: 2.39-2.42 vs 2.23-2.45 words; frequency not measurable offline)",
+  "C4 (all subjects from the 'Popular' split by construction; no temporal split to compare)"
+ ]
+}

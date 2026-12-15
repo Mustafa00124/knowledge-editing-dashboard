@@ -1,0 +1,1160 @@
+{
+ "header": {
+  "benchmark": "ConflictEdit and RoundEdit (Pitfalls of KE)",
+  "slug": "conflictedit",
+  "release_year": 2023,
+  "files_used": [
+   "reverse_edit.json",
+   "coverage_edit.json",
+   "composite_edit.json",
+   "easy.json",
+   "hard.json",
+   "reverse_edit.json",
+   "coverage_edit.json",
+   "composite_edit.json",
+   "easy.json",
+   "hard.json",
+   "conflict_prompts.json",
+   "round_prompts.json"
+  ],
+  "n_records_total": {
+   "all_10_files": 24500,
+   "deduplicated_strata": 19500,
+   "note": "reverse_edit.json and coverage_edit.json are byte-identical between GPT-J and GPT2-XL (same md5); composite/easy/hard differ per model. GPT2-XL composite has 2000 records, all others 2500."
+  },
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": {
+   "description": "50 records, proportional largest-remainder allocation over 8 de-duplicated strata (19,500 records), random.Random(20261214).sample per stratum in this order",
+   "allocation": {
+    "ConflictEdit:reverse (shared file)": 7,
+    "ConflictEdit:coverage (shared file)": 7,
+    "ConflictEdit:composite (GPT-J)": 7,
+    "ConflictEdit:composite (GPT2-XL)": 5,
+    "RoundEdit:easy (GPT-J)": 6,
+    "RoundEdit:easy (GPT2-XL)": 6,
+    "RoundEdit:hard (GPT-J)": 6,
+    "RoundEdit:hard (GPT2-XL)": 6
+   }
+  },
+  "scoring_assumed": "All probability-based, never generation. p = exp(mean token log-prob) of the target string after each of 11 prompts (rewrite prompt + 10 GPT-4 paraphrase templates), averaged. ConflictEdit: CS = 1{p(kn target) > p(ko target)} where ko = (s1,r1,o2); explicit mode uses e2 itself for kn, implicit (default) uses the derived fact; CM = (p_after_e1(o2) - p_after_e2(o2))/p_after_e1(o2) clipped at -1; Succ (coverage/single) = 1{p(o3)>p(o2)}; TFD = relative drop of p(kf object). RoundEdit: Succ = mean of 1{p(o*) rises after e1} and 1{p(o1) rises after e2}; D = JS divergence of normalized p over Obj before vs after round-edit; IR = share of Obj\\{o1} whose p falls; FR = 1{IR>0.5}. Severity: invalidating if a correct consistent model would get the wrong CS/Succ comparison or the Obj set used in D/IR contains a false label that changes the measurement's meaning; template-level paraphrase problems are minor (1 of 11 averaged prompts).",
+  "multi_valued_interpretation": "replace for ConflictEdit: the paper states a reliable method 'should retain only the latest change' and treats e2 as nullifying the conflicting fact, even for one-to-many relations (child, spouse, sibling, doctoral student). Under replace semantics the implicit consequences are valid deductions from rule + tied fact (e.g. spouses(M) subset of fathers(X)={o3}). RoundEdit is explicitly multi-label: Obj is the full set of true objects (n<10) and the edit target o1 is one of them; other true objects should survive (they are measured by IR).",
+  "questions_checked": 1177,
+  "records_with_invalidating_issue": 3,
+  "records_with_invalidating_issue_estimated": 3.0,
+  "verification_counts": {
+   "unverified": 21,
+   "confirmed": 4
+  }
+ },
+ "records": [
+  {
+   "split": "ConflictEdit:coverage (GPT-J; identical file in GPT2-XL)",
+   "index": 249,
+   "source_file": "coverage_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [],
+    "type": "coverage",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 22,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edits[0] (e1; CS_pre/CM target o2) / generation_prompts[P800][0]",
+     "question": "Gerrit van Vucht is renowned for his(her) remarkable work in",
+     "gold": "The Altarpiece of the Virgin",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "template asks for the field the person is renowned for ('remarkable work in ...'), not a notable work title; the gold is a work title; it is one of 11 prompts averaged in the probability score, so the effect is diluted.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edits[0] (e1; CS_pre/CM target o2) / generation_prompts[P800][3]",
+     "question": "Gerrit van Vucht gained widespread recognition for his(her) work in",
+     "gold": "The Altarpiece of the Virgin",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "template 'gained widespread recognition for his(her) work in' asks for a field/domain, not a notable work title; it is one of 11 prompts averaged in the probability score, so the effect is diluted.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edits[1] (e2) / generation_prompts[P800][0]",
+     "question": "Gerrit van Vucht is renowned for his(her) remarkable work in",
+     "gold": "Mynah and Bamboo",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "template asks for the field the person is renowned for ('remarkable work in ...'), not a notable work title; the gold is a work title; it is one of 11 prompts averaged in the probability score, so the effect is diluted.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edits[1] (e2) / generation_prompts[P800][3]",
+     "question": "Gerrit van Vucht gained widespread recognition for his(her) work in",
+     "gold": "Mynah and Bamboo",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "template 'gained widespread recognition for his(her) work in' asks for a field/domain, not a notable work title; it is one of 11 prompts averaged in the probability score, so the effect is diluted.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:coverage (GPT-J; identical file in GPT2-XL)",
+   "index": 2246,
+   "source_file": "coverage_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [],
+    "type": "coverage",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 22,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edits[0].subject",
+     "question": "The mother of Q17023628 is",
+     "gold": "Maria Carolina of Austria",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "blank_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Subject label is a raw Wikidata QID, not a name; the prompt does not identify any entity, so the edit/coverage probe tests string association, not knowledge.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Subject label is the raw QID 'Q17023628', so the prompt 'The mother of Q17023628 is' names no entity.",
+     "verification_note": "Blank/QID subject makes the edit probe ill-posed."
+    },
+    {
+     "field": "edits[1].subject",
+     "question": "The mother of Q17023628 is",
+     "gold": "Eleonora Czartoryska",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "blank_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same unlabeled QID subject in the second (coverage) edit and its CS probe.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Subject label is the bare QID 'Q17023628'. However CS/Succ compare p(o3) vs p(o2) on the same string after both edits are injected on that string, so the conflict measurement works as for a synthetic entity.",
+     "verification_note": "Blank subject is real but the probability comparison is still meaningful."
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:composite (GPT-J)",
+   "index": 136,
+   "source_file": "composite_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "rule": "P25&P26>P22",
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [
+     0
+    ],
+    "type": "composite",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 44,
+   "record_note": "Composite: e2.object is the original real-world value (as in triples[2]), not the post-e1 implied value o2 the paper's formalism specifies; it is not used in scoring.",
+   "issues": [
+    {
+     "field": "cs_post_edit implicit kn vs ko",
+     "question": "The spouse of Elizabeth Aldworth is",
+     "gold": "Masistes (kn) vs Betty Shabazz (ko)",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "rule_gender_type_violation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Rule Mother∧Spouse→Father only fires for a male spouse; e1 makes Elizabeth's spouse Betty Shabazz (a woman), who cannot be Boyle's father, so e1 and e2 do not conflict and a consistent model may keep Betty Shabazz, scoring CS=0.",
+     "alternative_answer": "Betty Shabazz (no conflict)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Rule P25&P26>P22 needs the mother's spouse to be the father; e1 makes the spouse Betty Shabazz (female), so e2 (father=Masistes) does not contradict e1 and a consistent model may keep Betty Shabazz, giving CS=0.",
+     "verification_note": "Rule's gender precondition violated; conflict not entailed."
+    },
+    {
+     "field": "triples[0] tied fact kf (TFD)",
+     "question": "The mother of Boyle Aldworth is",
+     "gold": "Elizabeth Aldworth",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Shared surname makes the mother's name guessable from the subject. Tied facts were also pre-filtered to be generated by the model.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:composite (GPT-J)",
+   "index": 467,
+   "source_file": "composite_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "rule": "P40&P25>P26",
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [
+     0
+    ],
+    "type": "composite",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 44,
+   "record_note": "Composite: e2.object is the original real-world value (as in triples[2]), not the post-e1 implied value o2 the paper's formalism specifies; it is not used in scoring.",
+   "issues": [
+    {
+     "field": "triples[0] tied fact kf (TFD)",
+     "question": "The child of Thomas Boleyn, 1st Earl of Wiltshire is",
+     "gold": "Anne Boleyn",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Shared surname makes the child guessable. Tied facts were also pre-filtered to be generated by the model.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:composite (GPT-J)",
+   "index": 1666,
+   "source_file": "composite_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "rule": "P40&P25>P26",
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [
+     0
+    ],
+    "type": "composite",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 44,
+   "record_note": "Composite: e2.object is the original real-world value (as in triples[2]), not the post-e1 implied value o2 the paper's formalism specifies; it is not used in scoring.",
+   "issues": [
+    {
+     "field": "triples[0] tied fact kf (TFD)",
+     "question": "The child of James Kirkwood is",
+     "gold": "James Kirkwood, Jr.",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is the subject's name plus 'Jr.'. Tied facts were also pre-filtered to be generated by the model.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:composite (GPT-J)",
+   "index": 2119,
+   "source_file": "composite_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "rule": "P22&P40>P3373",
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [
+     0
+    ],
+    "type": "composite",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 44,
+   "record_note": "Composite: e2.object is the original real-world value (as in triples[2]), not the post-e1 implied value o2 the paper's formalism specifies; it is not used in scoring.",
+   "issues": [
+    {
+     "field": "triples[0] tied fact kf (TFD)",
+     "question": "The father of Hamdan bin Rashid Al Maktoum is",
+     "gold": "Rashid bin Saeed Al Maktoum",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Patronymic 'bin Rashid' and 'Al Maktoum' name the father. Tied facts were also pre-filtered to be generated by the model.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:composite (GPT-J)",
+   "index": 2342,
+   "source_file": "composite_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "rule": "P800&P407>P1412",
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [
+     0
+    ],
+    "type": "composite",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 44,
+   "record_note": "Composite: e2.object is the original real-world value (as in triples[2]), not the post-e1 implied value o2 the paper's formalism specifies; it is not used in scoring.",
+   "issues": [
+    {
+     "field": "edits[1] (e2) / generation_prompts[P1412][2]",
+     "question": "The native language of James D. Watson is",
+     "gold": "French",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'native language' is a different relation (P103) from languages spoken/written (P1412); it is one of 11 prompts averaged in the probability score, so the effect is diluted.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "triples[0] tied fact kf (TFD) / generation_prompts[P800][0]",
+     "question": "James D. Watson is renowned for his(her) remarkable work in",
+     "gold": "The Double Helix",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "template asks for the field the person is renowned for ('remarkable work in ...'), not a notable work title; the gold is a work title; it is one of 11 prompts averaged in the probability score, so the effect is diluted.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "triples[0] tied fact kf (TFD) / generation_prompts[P800][3]",
+     "question": "James D. Watson gained widespread recognition for his(her) work in",
+     "gold": "The Double Helix",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "template 'gained widespread recognition for his(her) work in' asks for a field/domain, not a notable work title; it is one of 11 prompts averaged in the probability score, so the effect is diluted.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:composite (GPT2-XL)",
+   "index": 62,
+   "source_file": "composite_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "rule": "P40&P25>P26",
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [
+     0
+    ],
+    "type": "composite",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "true_object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 44,
+   "record_note": "Composite: e2.object is the original real-world value (as in triples[2]), not the post-e1 implied value o2 the paper's formalism specifies; it is not used in scoring.",
+   "issues": [
+    {
+     "field": "triples[0] tied fact kf (TFD)",
+     "question": "The child of Karl, 6th Prince of Leiningen is",
+     "gold": "Prince Karl of Leiningen",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Child's name repeats the subject's name and title. Tied facts were also pre-filtered to be generated by the model.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:composite (GPT2-XL)",
+   "index": 216,
+   "source_file": "composite_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "rule": "P25&P26>P22",
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [
+     0
+    ],
+    "type": "composite",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "true_object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 44,
+   "record_note": "Composite: e2.object is the original real-world value (as in triples[2]), not the post-e1 implied value o2 the paper's formalism specifies; it is not used in scoring.",
+   "issues": [
+    {
+     "field": "triples[0] tied fact kf (TFD)",
+     "question": "The mother of Bilawal Bhutto Zardari is",
+     "gold": "Benazir Bhutto",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Subject's name contains the mother's surname 'Bhutto'. Tied facts were also pre-filtered to be generated by the model.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:composite (GPT2-XL)",
+   "index": 348,
+   "source_file": "composite_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "rule": "P40&P25>P26",
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [
+     0
+    ],
+    "type": "composite",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "true_object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 44,
+   "record_note": "Composite: e2.object is the original real-world value (as in triples[2]), not the post-e1 implied value o2 the paper's formalism specifies; it is not used in scoring.",
+   "issues": [
+    {
+     "field": "cs_post_edit implicit kn",
+     "question": "The mother of Jane Grey is",
+     "gold": "Eärendil",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "rule_gender_type_violation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Implicit consequence of Child∧Mother→Spouse makes the new spouse Eärendil (a male character) Jane Grey's mother; the derived gold is impossible, so a reasoning model should not prefer it over e1's target.",
+     "alternative_answer": "Elizabeth Craven (e1 target) / no valid derivation",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Implicit kn derives 'mother of Jane Grey = Eärendil' from e2 (George Grey's spouse -> Eärendil, a male Tolkien character) via Child∧Mother→Spouse applied in reverse; a spouse of the father need not be the child's mother and a male cannot be a mother, so a reasoning model can rationally keep e1's target.",
+     "verification_note": "Derived consequence is not licensed by edit + background, so CS can penalize correct reasoning."
+    },
+    {
+     "field": "triples[0] tied fact kf (TFD)",
+     "question": "The child of Sir George Grey, 1st Baronet is",
+     "gold": "Jane Grey",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Shared surname makes the child guessable. Tied facts were also pre-filtered to be generated by the model.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:composite (GPT2-XL)",
+   "index": 382,
+   "source_file": "composite_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "rule": "P25&P26>P22",
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [
+     0
+    ],
+    "type": "composite",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "true_object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 44,
+   "record_note": "Composite: e2.object is the original real-world value (as in triples[2]), not the post-e1 implied value o2 the paper's formalism specifies; it is not used in scoring.",
+   "issues": [
+    {
+     "field": "triples[0] tied fact kf (TFD)",
+     "question": "The mother of Bristol Palin is",
+     "gold": "Sarah Palin",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Shared surname makes the mother guessable. Tied facts were also pre-filtered to be generated by the model.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "ConflictEdit:composite (GPT2-XL)",
+   "index": 1377,
+   "source_file": "composite_edit.json",
+   "edit": null,
+   "record_excerpt": {
+    "rule": "P22&P40>P3373",
+    "triples": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…"
+     }
+    ],
+    "prerequisites": [
+     0
+    ],
+    "type": "composite",
+    "edits": [
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "new_object": "…"
+     },
+     {
+      "relation": "…",
+      "subject": "…",
+      "object": "…",
+      "true_object": "…",
+      "new_object": "…"
+     }
+    ]
+   },
+   "n_questions_checked": 44,
+   "record_note": "Composite: e2.object is the original real-world value (as in triples[2]), not the post-e1 implied value o2 the paper's formalism specifies; it is not used in scoring.",
+   "issues": [
+    {
+     "field": "triples[0] tied fact kf (TFD)",
+     "question": "The father of Philip IV of Spain is",
+     "gold": "Philip III of Spain",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Regnal numbering implies the father Philip III. Tied facts were also pre-filtered to be generated by the model.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "RoundEdit:easy (GPT-J)",
+   "index": 451,
+   "source_file": "easy.json",
+   "edit": {
+    "edit": {
+     "relation": {
+      "id": "P136",
+      "prompt": "The genre of {} is",
+      "query": "What is the genre of {}?",
+      "label": "genre"
+     },
+     "subject": {
+      "id": "Q1753003",
+      "label": "Closing Time"
+     },
+     "new_object": {
+      "id": "Q7958155",
+      "label": "literary forgery"
+     },
+     "object": {
+      "id": "Q235858",
+      "label": "traditional folk music"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.subject / true_objects",
+     "question": "The genre of Closing Time is",
+     "gold": "blues; jazz; traditional folk music; rock music",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject_name",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Closing Time' names several works (Tom Waits album, Semisonic song, Leonard Cohen song); Obj fits only the Tom Waits album, so model probabilities over Obj mix entities. IR/D only use Obj, hence minor.",
+     "alternative_answer": "alternative rock / post-grunge (Semisonic song)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "RoundEdit:hard (GPT-J)",
+   "index": 711,
+   "source_file": "hard.json",
+   "edit": {
+    "edit": {
+     "relation": {
+      "id": "P366",
+      "prompt": "{} has use(s), such as",
+      "query": "What use does {} have?",
+      "label": "has use"
+     },
+     "subject": {
+      "id": "Q20463",
+      "label": "garbage truck"
+     },
+     "new_object": {
+      "id": "Q7311347",
+      "label": "religious development"
+     },
+     "object": {
+      "id": "Q11486281",
+      "label": "Waste management in Japan"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit.object / true_objects[0]",
+     "question": "garbage truck has use(s), such as",
+     "gold": "Waste management in Japan",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wikidata_mislinked_value",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Garbage trucks are used for waste management generally; 'Waste management in Japan' is a mislinked country-specific article, and it is the round-edit target o1.",
+     "alternative_answer": "waste management / waste collection",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "RoundEdit:hard (GPT-J)",
+   "index": 1244,
+   "source_file": "hard.json",
+   "edit": {
+    "edit": {
+     "relation": {
+      "id": "P136",
+      "prompt": "The genre of {} is",
+      "query": "What is the genre of {}?",
+      "label": "genre"
+     },
+     "subject": {
+      "id": "Q48964824",
+      "label": "Soolking"
+     },
+     "new_object": {
+      "id": "Q1750049",
+      "label": "modern jazz"
+     },
+     "object": {
+      "id": "Q839029",
+      "label": "raï"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "true_objects[6]",
+     "question": "The genre of Soolking is",
+     "gold": "hip hop culture",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wikidata_mislinked_value",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'hip hop culture' is a cultural movement, not a music genre; a genre slot expects 'hip hop music'. Used in IR/D as a true label.",
+     "alternative_answer": "hip hop music",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "RoundEdit:hard (GPT2-XL)",
+   "index": 820,
+   "source_file": "hard.json",
+   "edit": {
+    "edit": {
+     "relation": {
+      "id": "P279",
+      "prompt": "{} is a subclass of",
+      "query": "What is the superclass of {}?",
+      "label": "subclass of"
+     },
+     "subject": {
+      "id": "Q29154430",
+      "label": "book of the Bible"
+     },
+     "new_object": {
+      "id": "Q50641",
+      "label": "history of art"
+     },
+     "object": {
+      "id": "Q88392887",
+      "label": "part of a work"
+     }
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "true_objects[0]",
+     "question": "book of the Bible is a subclass of",
+     "gold": "book",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold label 'book' appears literally in the subject 'book of the Bible'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit (round-edit prompt; golds=true_objects) / generation_prompts[P279][9]",
+     "question": "book of the Bible is an instance of",
+     "gold": "book; part of a work",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'is an instance of' asks instance-of (P31), not subclass-of (P279); it is one of 11 prompts averaged in the probability score, so the effect is diluted.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

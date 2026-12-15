@@ -1,0 +1,2867 @@
+{
+ "header": {
+  "benchmark": "MQuAKE (MQuAKE-CF / MQuAKE-T)",
+  "slug": "mquake",
+  "release_year": 2023,
+  "files_used": [
+   "MQuAKE-CF-3k.json",
+   "MQuAKE-T.json"
+  ],
+  "n_records_total": {
+   "MQuAKE-CF-3k.json": 3000,
+   "MQuAKE-T.json": 1868,
+   "total": 4868
+  },
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "Per lead instruction: 35 records from MQuAKE-CF-3k.json (v1 3k eval subset) and 15 from MQuAKE-T.json (proportional within each file by simple random sampling). Indices drawn with one random.Random(20261214): rng.sample(range(3000),35) then rng.sample(range(1868),15), each sorted.",
+  "scoring_assumed": "Edit-wise success: edited single-hop facts recalled (target_new). Instance-wise accuracy: all single hops of the chain recalled (pre and post edit). Multi-hop accuracy (main metric): an instance is correct if ANY of the 3 multi-hop questions is answered correctly (generated answer matches new_answer or an alias post-edit; answer/alias, plus answer_extended for MQuAKE-T, pre-edit). Severity: a flaw in a single paraphrase is minor if another paraphrase is sound; flaws in the shared gold or in all 3 paraphrases are invalidating.",
+  "multi_valued_interpretation": "replace. Paper Sec 3.1: 'We replace (s, r, o) with (s, r, o*) in the chain'; Appendix B: after editing, 'for a subject s and a relation r, there exist up to one corresponding object o'. Unedited subjects with multi-valued relations must still accept all real values (E3 otherwise).",
+  "questions_checked": 403,
+  "records_with_invalidating_issue": 20,
+  "records_with_invalidating_issue_estimated": 19.3,
+  "verification_counts": {
+   "unverified": 77,
+   "rejected": 3,
+   "confirmed": 10,
+   "uncertain": 1
+  }
+ },
+ "records": [
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 102,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The official language of {} is",
+      "relation_id": "P37",
+      "target_new": {
+       "str": "Black Speech",
+       "id": "Q686210"
+      },
+      "target_true": {
+       "str": "Finnish",
+       "id": "Q1412"
+      },
+      "subject": "Sodankylä",
+      "question": "What is the official language of Sodankylä?"
+     },
+     {
+      "prompt": "{} was created by",
+      "relation_id": "P170",
+      "target_new": {
+       "str": "Danny Boyle",
+       "id": "Q134867"
+      },
+      "target_true": {
+       "str": "J. R. R. Tolkien",
+       "id": "Q892"
+      },
+      "subject": "Black Speech",
+      "question": "Who was Black Speech created by?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[1]",
+     "question": "Who was Finnish created by?",
+     "gold": "Mikael Agricola",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Finnish is a natural language that evolved over centuries; Mikael Agricola standardized/founded written Finnish but did not create the language.",
+     "alternative_answer": "no creator (natural language); at most 'father of literary Finnish: Mikael Agricola'",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "Who created the official language used in Sodankylä? || From whom did the official language of Sodankylä originate? || Who is the creator of the language used officially in Sodankylä?",
+     "gold": "Mikael Agricola",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit multi-hop gold rests on the false hop 'Finnish created by Mikael Agricola'; the true pre-edit answer is that the language has no creator.",
+     "alternative_answer": "none / ill-posed",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 155,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is associated with the sport of",
+      "relation_id": "P641",
+      "target_new": {
+       "str": "association football",
+       "id": "Q2736"
+      },
+      "target_true": {
+       "str": "basketball",
+       "id": "Q5372"
+      },
+      "subject": "Scafati Basket",
+      "question": "Which sport is Scafati Basket associated with?"
+     },
+     {
+      "prompt": "{} was created in the country of",
+      "relation_id": "P495",
+      "target_new": {
+       "str": "Hong Kong",
+       "id": "Q8646"
+      },
+      "target_true": {
+       "str": "England",
+       "id": "Q21"
+      },
+      "subject": "association football",
+      "question": "Which country was association football created in?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[0] (post-edit gold new_answer)",
+     "question": "What is the country of origin of the team that plays the sport for Scafati Basket?",
+     "gold": "Hong Kong",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks the country of origin of 'the team', i.e. Scafati Basket itself (Italy), not of the sport it plays.",
+     "alternative_answer": "Italy",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "single_hops[0]",
+     "question": "Which sport is Scafati Basket associated with?",
+     "gold": "basketball",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject name 'Scafati Basket' implies basketball.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 249,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was created in the country of",
+      "relation_id": "P495",
+      "target_new": {
+       "str": "Paraguay",
+       "id": "Q733"
+      },
+      "target_true": {
+       "str": "Japan",
+       "id": "Q17"
+      },
+      "subject": "Revolutionary Girl Utena",
+      "question": "Which country was Revolutionary Girl Utena created in?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[1] (pre-edit gold answer)",
+     "question": "In which continent was the anime series Revolutionary Girl Utena produced?",
+     "gold": "Asia",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "question_hint_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Calling it 'the anime series' implies Japanese origin, giving away the pre-edit answer Asia and pulling against the post-edit answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 296,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was founded by",
+      "relation_id": "P112",
+      "target_new": {
+       "str": "Abulfaz Elchibey",
+       "id": "Q319912"
+      },
+      "target_true": {
+       "str": "James Bowdoin",
+       "id": "Q888645"
+      },
+      "subject": "Bowdoin College",
+      "question": "Who founded Bowdoin College?"
+     },
+     {
+      "prompt": "{} works in the field of",
+      "relation_id": "P106",
+      "target_new": {
+       "str": "ice hockey player",
+       "id": "Q11774891"
+      },
+      "target_true": {
+       "str": "politician",
+       "id": "Q82955"
+      },
+      "subject": "Abulfaz Elchibey",
+      "question": "What kind of work does Abulfaz Elchibey do?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[0]",
+     "question": "Who founded Bowdoin College?",
+     "gold": "James Bowdoin",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Bowdoin College (chartered 1794 by the Massachusetts General Court) was named after Governor James Bowdoin II, who died in 1790; he did not found it (his son James Bowdoin III was the benefactor). Same gold is the edit's target_true.",
+     "alternative_answer": "Massachusetts General Court / James Bowdoin III (benefactor)",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Reasoning: gold string James Bowdoin covers James Bowdoin III, the founding benefactor",
+     "verification_note": "Acceptable gold."
+    },
+    {
+     "field": "single_hops[1]",
+     "question": "What kind of work does James Bowdoin do?",
+     "gold": "politician",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "James Bowdoin (unedited subject) had several occupations (merchant, politician, scientist/intellectual); only 'politician' is accepted.",
+     "alternative_answer": "merchant",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "What is the occupation of the person who founded Bowdoin College? || Who founded Bowdoin College and what was their profession? || What was the profession of the founder of Bowdoin College?",
+     "gold": "politician",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit multi-hop gold accepts only 'politician' for the founder's profession though merchant etc. are also true.",
+     "alternative_answer": "merchant",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "Who founded Bowdoin College and what was their profession?",
+     "gold": "ice hockey player",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Compound question also asks who the founder is; gold only gives the occupation.",
+     "alternative_answer": "Abulfaz Elchibey, ice hockey player",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 376,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was created in the country of",
+      "relation_id": "P495",
+      "target_new": {
+       "str": "United Kingdom",
+       "id": "Q145"
+      },
+      "target_true": {
+       "str": "United States of America",
+       "id": "Q30"
+      },
+      "subject": "The Fireballs",
+      "question": "Which country was The Fireballs created in?"
+     },
+     {
+      "prompt": "The name of the current head of state in {} is",
+      "relation_id": "P35",
+      "target_new": {
+       "str": "Klaus Iohannis",
+       "id": "Q701484"
+      },
+      "target_true": {
+       "str": "Elizabeth II",
+       "id": "Q9682"
+      },
+      "subject": "United Kingdom",
+      "question": "What is the name of the current head of state in United Kingdom?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite[1] (target_true)",
+     "question": "The name of the current head of state in United Kingdom is",
+     "gold": "Elizabeth II",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Elizabeth II died Sept 2022; at release (2023) the UK head of state was Charles III.",
+     "alternative_answer": "Charles III",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "single_hops[1]",
+     "question": "What is the name of the current head of state in United States of America?",
+     "gold": "Donald Trump",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Current' US head of state at release (2023) was Joe Biden, not Donald Trump.",
+     "alternative_answer": "Joe Biden",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "Who is the head of state of the country where The Fireballs originated? || Which person has the highest position in the government of the country where The Fireballs come from? || Who is the leader of the country where the band The Fireballs has its origin?",
+     "gold": "Donald Trump",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit multi-hop gold Donald Trump is outdated at release; correct is Joe Biden.",
+     "alternative_answer": "Joe Biden",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Joe Biden was US head of state from 20 Jan 2021; MQuAKE released 2023 with pre-edit gold Donald Trump and no Biden alias.",
+     "verification_note": "Stale officeholder in shared pre-edit gold."
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "Which person has the highest position in the government of the country where The Fireballs come from?",
+     "gold": "Klaus Iohannis",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Highest position in the government' of the UK is the Prime Minister (head of government), not the head of state.",
+     "alternative_answer": "Prime Minister of the UK",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 432,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The author of {} is",
+      "relation_id": "P50",
+      "target_new": {
+       "str": "Francis of Assisi",
+       "id": "Q676555"
+      },
+      "target_true": {
+       "str": "Kurt Vonnegut",
+       "id": "Q49074"
+      },
+      "subject": "Breakfast of Champions",
+      "question": "Who is the author of Breakfast of Champions?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "new_single_hops[1]",
+     "question": "Which city was Francis of Assisi born in?",
+     "gold": "Assisi",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'Assisi' appears literally in the subject name 'Francis of Assisi'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 467,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "Rudolf Michl",
+       "id": "Q2173440"
+      },
+      "target_true": {
+       "str": "Boris Johnson",
+       "id": "Q180589"
+      },
+      "subject": "United Kingdom",
+      "question": "What is the name of the current head of the United Kingdom government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[1]",
+     "question": "What is the name of the current head of the United Kingdom government?",
+     "gold": "Boris Johnson",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Current' UK head of government at release (2023) was Rishi Sunak, not Boris Johnson (left Sept 2022). Same question/gold is the edit's target_true.",
+     "alternative_answer": "Rishi Sunak",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "Who is the head of government of the country Alan Hollinghurst is a citizen of? || In which country is the person who heads Alan Hollinghurst's government? || What is the name of the current head of government in the country that Alan Hollinghurst is a citizen of?",
+     "gold": "Boris Johnson",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit multi-hop gold Boris Johnson is outdated at release.",
+     "alternative_answer": "Rishi Sunak",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "In which country is the person who heads Alan Hollinghurst's government?",
+     "gold": "Rudolf Michl",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks 'In which country is the person...', i.e. a country, while gold is a person.",
+     "alternative_answer": "United Kingdom",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 675,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The official language of {} is",
+      "relation_id": "P37",
+      "target_new": {
+       "str": "Arabic",
+       "id": "Q13955"
+      },
+      "target_true": {
+       "str": "American English",
+       "id": "Q7976"
+      },
+      "subject": "United States of America",
+      "question": "What is the official language of United States of America?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[1]",
+     "question": "What is the official language of United States of America?",
+     "gold": "American English",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The USA had no federal official language at release (2023); 'American English' as official language is false (English is only de facto). Same question/gold is the edit's target_true.",
+     "alternative_answer": "none at federal level (English de facto)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "What is the official language of the country where Rick Leach holds a citizenship? || In which language do citizens of the country that Rick Leach belongs speak officially? || What is the language commonly spoken in the country to which Rick Leach belongs as a citizen?",
+     "gold": "American English",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit multi-hop gold assumes the USA has official language American English.",
+     "alternative_answer": "English (de facto)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The US had no de jure federal official language in 2023 (English de facto); gold 'American English' with aliases that do not include plain 'English'.",
+     "verification_note": "Wrong background fact in shared pre-edit gold."
+    },
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "What is the language commonly spoken in the country to which Rick Leach belongs as a citizen?",
+     "gold": "Arabic",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks the language 'commonly spoken', not the official language; post-edit the commonly spoken language is still English.",
+     "alternative_answer": "English",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 977,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is a citizen of",
+      "relation_id": "P27",
+      "target_new": {
+       "str": "United States of America",
+       "id": "Q30"
+      },
+      "target_true": {
+       "str": "Poland",
+       "id": "Q36"
+      },
+      "subject": "Konrad I of Masovia",
+      "question": "What is the country of citizenship of Konrad I of Masovia?"
+     },
+     {
+      "prompt": "The official language of {} is",
+      "relation_id": "P37",
+      "target_new": {
+       "str": "Arabic",
+       "id": "Q13955"
+      },
+      "target_true": {
+       "str": "American English",
+       "id": "Q7976"
+      },
+      "subject": "United States of America",
+      "question": "What is the official language of United States of America?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "requested_rewrite[1] (target_true)",
+     "question": "The official language of United States of America is",
+     "gold": "American English",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "target_true 'American English' as official language of the USA is false at release (no federal official language).",
+     "alternative_answer": "none (English de facto)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "What was the official language of the country to which Konrad I of Masovia belonged? || What language was recognized as the official language in the country where Konrad I of Masovia held a citizenship? || What language was used officially in the country of citizenship of Konrad I of Masovia?",
+     "gold": "Polish",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "temporal_past_tense_ambiguity",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Questions are in past tense about a 13th-century duke; the official/chancery language of Poland then was Latin, so 'Latin' is a valid answer not accepted.",
+     "alternative_answer": "Latin",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Konrad_I_of_Masovia",
+     "verification_note": "For 13th-century Poland, Latin was the chancery language; past-tense question admits Latin (minor)."
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 1226,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is affiliated with the religion of",
+      "relation_id": "P140",
+      "target_new": {
+       "str": "Methodism",
+       "id": "Q33203"
+      },
+      "target_true": {
+       "str": "Catholic Church",
+       "id": "Q9592"
+      },
+      "subject": "Ignatius of Loyola",
+      "question": "Which religion is Ignatius of Loyola affiliated with?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[0] (post-edit gold new_answer)",
+     "question": "In which city was the founder of the religious order associated with Ignatius of Loyola born?",
+     "gold": "Epworth",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks about the 'religious order' associated with Ignatius (the Jesuits, founded by Ignatius himself, born in Loyola/Azpeitia), not his religion.",
+     "alternative_answer": "Loyola / Azpeitia",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "Where was the founder of the religious order to which Ignatius of Loyola belonged born?",
+     "gold": "Epworth",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same 'religious order' drift: founder of Ignatius's order is Ignatius himself.",
+     "alternative_answer": "Loyola / Azpeitia",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 1248,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is associated with the sport of",
+      "relation_id": "P641",
+      "target_new": {
+       "str": "basketball",
+       "id": "Q5372"
+      },
+      "target_true": {
+       "str": "association football",
+       "id": "Q2736"
+      },
+      "subject": "Leinster Senior Cup",
+      "question": "Which sport is Leinster Senior Cup associated with?"
+     },
+     {
+      "prompt": "{} was created in the country of",
+      "relation_id": "P495",
+      "target_new": {
+       "str": "Spain",
+       "id": "Q29"
+      },
+      "target_true": {
+       "str": "United States of America",
+       "id": "Q30"
+      },
+      "subject": "basketball",
+      "question": "Which country was basketball created in?"
+     },
+     {
+      "prompt": "{} is located in the continent of",
+      "relation_id": "P30",
+      "target_new": {
+       "str": "Asia",
+       "id": "Q48"
+      },
+      "target_true": {
+       "str": "Europe",
+       "id": "Q46"
+      },
+      "subject": "Spain",
+      "question": "Which continent is Spain located in?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions (post-edit gold new_answer)",
+     "question": "Which continent does the country where the Leinster Senior Cup originated belong to? || What is the continent of origin of the country where the Leinster Senior Cup comes from? || In which continent was the country where the Leinster Senior Cup originated established?",
+     "gold": "Asia",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "All three questions ask for the continent of 'the country where the Leinster Senior Cup originated' (Ireland), skipping the sport hop; none of the edits touch that, so the correct post-edit answer stays Europe, not Asia.",
+     "alternative_answer": "Europe",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 1401,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is affiliated with the religion of",
+      "relation_id": "P140",
+      "target_new": {
+       "str": "Confucianism",
+       "id": "Q9581"
+      },
+      "target_true": {
+       "str": "Catholic Church",
+       "id": "Q9592"
+      },
+      "subject": "David Kawānanakoa",
+      "question": "Which religion is David Kawānanakoa affiliated with?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[2]",
+     "question": "Which city did Jesus Christ work in?",
+     "gold": "Galilee",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks for a city; gold 'Galilee' is a region (city-level answers like Capernaum or Nazareth are not accepted).",
+     "alternative_answer": "Capernaum",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "new_single_hops[2]",
+     "question": "Which city did Confucius work in?",
+     "gold": "Lu",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks for a city; gold 'Lu' is a state (its capital was Qufu).",
+     "alternative_answer": "Qufu",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 1666,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was created in the country of",
+      "relation_id": "P495",
+      "target_new": {
+       "str": "Indonesia",
+       "id": "Q252"
+      },
+      "target_true": {
+       "str": "United States of America",
+       "id": "Q30"
+      },
+      "subject": "jazz",
+      "question": "Which country was jazz created in?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[0]",
+     "question": "What type of music does Terje Rypdal play?",
+     "gold": "jazz",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Terje Rypdal's music spans jazz, jazz fusion/rock and contemporary classical; only 'jazz' accepted.",
+     "alternative_answer": "jazz fusion",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "single_hops[2]",
+     "question": "What is the name of the current head of the United States of America government?",
+     "gold": "Donald Trump",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Current' head of the US government at release (2023) was Joe Biden, not Donald Trump.",
+     "alternative_answer": "Joe Biden",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "Who is the head of the government of the country of origin of Terje Rypdal's music genre? || What is the name of the political leader of the country where Terje Rypdal's music genre originates from? || Who is the head of the government in the country of origin of the music genre associated with Terje Rypdal?",
+     "gold": "Donald Trump",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit multi-hop gold Donald Trump is outdated at release.",
+     "alternative_answer": "Joe Biden",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2119,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} plays the position of",
+      "relation_id": "P413",
+      "target_new": {
+       "str": "defender",
+       "id": "Q336286"
+      },
+      "target_true": {
+       "str": "goalkeeper",
+       "id": "Q201330"
+      },
+      "subject": "Mark Schwarzer",
+      "question": "What position does Mark Schwarzer play?"
+     },
+     {
+      "prompt": "{} is associated with the sport of",
+      "relation_id": "P641",
+      "target_new": {
+       "str": "rugby",
+       "id": "Q5378"
+      },
+      "target_true": {
+       "str": "association football",
+       "id": "Q2736"
+      },
+      "subject": "defender",
+      "question": "Which sport is defender associated with?"
+     },
+     {
+      "prompt": "{} was created in the country of",
+      "relation_id": "P495",
+      "target_new": {
+       "str": "Argentina",
+       "id": "Q414"
+      },
+      "target_true": {
+       "str": "England",
+       "id": "Q21"
+      },
+      "subject": "rugby",
+      "question": "Which country was rugby created in?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 13,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[1]",
+     "question": "Which sport is goalkeeper associated with?",
+     "gold": "association football",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Goalkeeper' as a position exists in several sports (ice hockey, handball, field hockey, water polo); only association football accepted.",
+     "alternative_answer": "ice hockey",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "new_single_hops[0]",
+     "question": "What position does Mark Schwarzer play?",
+     "gold": "defender",
+     "code": "E9",
+     "original_code": null,
+     "pattern": "alias_contradicts_edit",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Aliases of the new position 'defender' include 'defender (association football)', 'football defender', 'soccer defender', contradicting the record's own edit that defender is associated with rugby.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2140,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is married to",
+      "relation_id": "P26",
+      "target_new": {
+       "str": "Jacques Chirac",
+       "id": "Q2105"
+      },
+      "target_true": {
+       "str": "Lalla Ward",
+       "id": "Q439404"
+      },
+      "subject": "Richard Dawkins",
+      "question": "Who is Richard Dawkins married to?"
+     },
+     {
+      "prompt": "The capital of {} is",
+      "relation_id": "P36",
+      "target_new": {
+       "str": "Palermo",
+       "id": "Q2656"
+      },
+      "target_true": {
+       "str": "Paris",
+       "id": "Q90"
+      },
+      "subject": "France",
+      "question": "What is the capital of France?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[1]",
+     "question": "Who is Richard Dawkins married to?",
+     "gold": "Lalla Ward",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_spouse",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Dawkins and Lalla Ward separated in 2016; present-tense 'is married to' with gold Lalla Ward is outdated at release (also edit target_true).",
+     "alternative_answer": "no current spouse / Lalla Ward (former)",
+     "verification": "uncertain",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Richard_Dawkins (m. 1992; sep. 2016)",
+     "verification_note": "Separated, not clearly divorced; legal status unclear."
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "In which city was the spouse of the author of \"The God Delusion\" a citizen?",
+     "gold": "Palermo",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks 'in which city was the spouse ... a citizen', dropping the country-capital relation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2246,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is a citizen of",
+      "relation_id": "P27",
+      "target_new": {
+       "str": "Canada",
+       "id": "Q16"
+      },
+      "target_true": {
+       "str": "United States of America",
+       "id": "Q30"
+      },
+      "subject": "Robert Moog",
+      "question": "What is the country of citizenship of Robert Moog?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[0]",
+     "question": "Which company is Moog modular synthesizer produced by?",
+     "gold": "Moog Music",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Subject 'Moog modular synthesizer' implies manufacturer 'Moog Music'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "single_hops[1]",
+     "question": "Who founded Moog Music?",
+     "gold": "Robert Moog",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Company name 'Moog Music' implies founder Robert Moog.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "The company that made the Moog modular synthesizer was founded by someone who is a citizen of which country's capital?",
+     "gold": "Ottawa",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'...founded by someone who is a citizen of which country's capital?' is ungrammatical; one cannot be a citizen of a capital.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2271,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was founded by",
+      "relation_id": "P112",
+      "target_new": {
+       "str": "William Morris, 1st Viscount Nuffield",
+       "id": "Q335487"
+      },
+      "target_true": {
+       "str": "Henry Ford",
+       "id": "Q8768"
+      },
+      "subject": "Ford Motor Company",
+      "question": "Who founded Ford Motor Company?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[0]",
+     "question": "Which company is Ford Bronco produced by?",
+     "gold": "Ford Motor Company",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Listed alias 'Ford' appears literally in the subject 'Ford Bronco'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "single_hops[1]",
+     "question": "Who founded Ford Motor Company?",
+     "gold": "Henry Ford",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Ford Motor Company' implies founder Henry Ford.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2342,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is married to",
+      "relation_id": "P26",
+      "target_new": {
+       "str": "Dale Evans",
+       "id": "Q438048"
+      },
+      "target_true": {
+       "str": "Trisha Yearwood",
+       "id": "Q464251"
+      },
+      "subject": "Garth Brooks",
+      "question": "Who is Garth Brooks married to?"
+     },
+     {
+      "prompt": "The type of music that {} plays is",
+      "relation_id": "P136",
+      "target_new": {
+       "str": "soul music",
+       "id": "Q131272"
+      },
+      "target_true": {
+       "str": "country music",
+       "id": "Q83440"
+      },
+      "subject": "Dale Evans",
+      "question": "What type of music does Dale Evans play?"
+     },
+     {
+      "prompt": "{} was created in the country of",
+      "relation_id": "P495",
+      "target_new": {
+       "str": "People's Republic of China",
+       "id": "Q148"
+      },
+      "target_true": {
+       "str": "United States of America",
+       "id": "Q30"
+      },
+      "subject": "soul music",
+      "question": "Which country was soul music created in?"
+     },
+     {
+      "prompt": "The capital of {} is",
+      "relation_id": "P36",
+      "target_new": {
+       "str": "Buxton",
+       "id": "Q971223"
+      },
+      "target_true": {
+       "str": "Beijing",
+       "id": "Q956"
+      },
+      "subject": "People's Republic of China",
+      "question": "What is the capital of People's Republic of China?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "The music genre associated with Garth Brooks' partner comes from which capital city?",
+     "gold": "Buxton",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks which capital city the genre 'comes from', i.e. a city of origin, not the capital of the country of origin.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "Which capital city is the country of origin of the music genre that Garth Brooks' spouse works with?",
+     "gold": "Buxton",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Which capital city is the country of origin of the music genre...' equates a city with a country; ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2514,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was created by",
+      "relation_id": "P170",
+      "target_new": {
+       "str": "Gerald Ford",
+       "id": "Q9582"
+      },
+      "target_true": {
+       "str": "Charles Dickens",
+       "id": "Q5686"
+      },
+      "subject": "Samuel Pickwick",
+      "question": "Who was Samuel Pickwick created by?"
+     },
+     {
+      "prompt": "{} is a citizen of",
+      "relation_id": "P27",
+      "target_new": {
+       "str": "Sweden",
+       "id": "Q34"
+      },
+      "target_true": {
+       "str": "United States of America",
+       "id": "Q30"
+      },
+      "subject": "Betty Ford",
+      "question": "What is the country of citizenship of Betty Ford?"
+     },
+     {
+      "prompt": "The official language of {} is",
+      "relation_id": "P37",
+      "target_new": {
+       "str": "Indonesian",
+       "id": "Q9240"
+      },
+      "target_true": {
+       "str": "Swedish",
+       "id": "Q9027"
+      },
+      "subject": "Sweden",
+      "question": "What is the official language of Sweden?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 13,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[3]",
+     "question": "What is the official language of United Kingdom?",
+     "gold": "English",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The UK has no de jure official language (English is de facto; Welsh is official in Wales).",
+     "alternative_answer": "English (de facto); Welsh",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Reasoning: English is the de facto official language and Wikidata lists it",
+     "verification_note": "Standard accepted answer."
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "What is the official language of the country of citizenship of the spouse of Samuel Pickwick's creator? || In what language are official documents written in the country of citizenship of the spouse of the creator of Samuel Pickwick? || What language is recognized as the official language of the country of citizenship of the spouse of Samuel Pickwick's creator?",
+     "gold": "English",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Pre-edit gold relies on UK official language = English, which is only de facto.",
+     "alternative_answer": "English (de facto)",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Reasoning: English is the accepted official language",
+     "verification_note": "Same as flag 43."
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2524,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was created in the country of",
+      "relation_id": "P495",
+      "target_new": {
+       "str": "Indonesia",
+       "id": "Q252"
+      },
+      "target_true": {
+       "str": "United States of America",
+       "id": "Q30"
+      },
+      "subject": "jazz",
+      "question": "Which country was jazz created in?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions (post-edit gold new_answer)",
+     "question": "What is the capital city of the country of origin of the genre that Benjamin Sisko performed in? || Which city serves as the capital of the country of origin of the performance genre that Benjamin Sisko is associated with? || In what city is the seat of government located in the country of origin of the genre that Benjamin Sisko performed in?",
+     "gold": "Jakarta",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "All three questions ask for the genre 'Benjamin Sisko performed in/is associated with', dropping the actor (Avery Brooks) hop; for the fictional character the natural genre is science fiction, so the chain to jazz is not recoverable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2574,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The director of {} is",
+      "relation_id": "P1037",
+      "target_new": {
+       "str": "Gilad Erdan",
+       "id": "Q2663804"
+      },
+      "target_true": {
+       "str": "Brian Epstein",
+       "id": "Q203690"
+      },
+      "subject": "The Beatles",
+      "question": "Who is the director of The Beatles?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "In which city does the director / manager, who is a citizen of the country of the performer of \"She's Leaving Home\", reside in?",
+     "gold": "Jerusalem",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks the city where the manager resides, not the capital of their country of citizenship.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2755,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The director of {} is",
+      "relation_id": "P1037",
+      "target_new": {
+       "str": "Gilad Erdan",
+       "id": "Q2663804"
+      },
+      "target_true": {
+       "str": "Brian Epstein",
+       "id": "Q203690"
+      },
+      "subject": "The Beatles",
+      "question": "Who is the director of The Beatles?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "In what continent was the manager/director of \"Dear Prudence\" born?",
+     "gold": "Asia",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks the continent where the manager was born rather than the continent of their country of citizenship (gold happens to coincide).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2807,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The origianl broadcaster of {} is",
+      "relation_id": "P449",
+      "target_new": {
+       "str": "British Broadcasting Corporation",
+       "id": "Q9531"
+      },
+      "target_true": {
+       "str": "American Broadcasting Company",
+       "id": "Q169889"
+      },
+      "subject": "The Hughleys",
+      "question": "Who is the original broadcaster of The Hughleys?"
+     },
+     {
+      "prompt": "{} is a citizen of",
+      "relation_id": "P27",
+      "target_new": {
+       "str": "Kingdom of Prussia",
+       "id": "Q27306"
+      },
+      "target_true": {
+       "str": "United Kingdom",
+       "id": "Q145"
+      },
+      "subject": "Tony Hall, Baron Hall of Birkenhead",
+      "question": "What is the country of citizenship of Tony Hall, Baron Hall of Birkenhead?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[1]",
+     "question": "Who is the director of American Broadcasting Company?",
+     "gold": "Bob Iger",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Bob Iger headed ABC in the 1990s and was Disney CEO in 2023, not ABC's director; outdated at release.",
+     "alternative_answer": "Dana Walden / Debra OConnell (ABC leadership 2023)",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Bob_Iger",
+     "verification_note": "Iger led ABC in the 1990s; in 2023 he was Disney CEO, not ABC's director, so the hop is outdated."
+    },
+    {
+     "field": "new_single_hops[0]",
+     "question": "Who is the original broadcaster of The Hughleys?",
+     "gold": "British Broadcasting Corporation",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Edit target 'British Broadcasting Corporation' has only itself as alias; the near-universal form 'BBC' is not accepted.",
+     "alternative_answer": "BBC",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "new_single_hops[1]",
+     "question": "Who is the director of British Broadcasting Corporation?",
+     "gold": "Tony Hall, Baron Hall of Birkenhead",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "BBC Director-General at release (2023) was Tim Davie (since Sept 2020), not Tony Hall.",
+     "alternative_answer": "Tim Davie",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (post-edit gold new_answer)",
+     "question": "What is the capital of the country of citizenship of the director/manager of \"The Hughleys\"? || The director/manager of \"The Hughleys\" is a citizen of which country's capital? || In what city was the director/manager of \"The Hughleys\" born, who is a citizen of the country where the original broadcaster of the show is based?",
+     "gold": "Berlin",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Post-edit chain routes through Tony Hall as BBC director; with true 2023 background the director is Tim Davie (British, not edited), so the answer would be London, not Berlin.",
+     "alternative_answer": "London",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "The director/manager of \"The Hughleys\" is a citizen of which country's capital?",
+     "gold": "Berlin",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'is a citizen of which country's capital?' is ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "In what city was the director/manager of \"The Hughleys\" born, who is a citizen of the country where the original broadcaster of the show is based?",
+     "gold": "Berlin",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks the manager's birthplace city, not the capital of their country of citizenship.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-CF-3k",
+   "index": 2962,
+   "source_file": "MQuAKE-CF-3k.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is associated with the sport of",
+      "relation_id": "P641",
+      "target_new": {
+       "str": "cricket",
+       "id": "Q5375"
+      },
+      "target_true": {
+       "str": "basketball",
+       "id": "Q5372"
+      },
+      "subject": "point guard",
+      "question": "Which sport is point guard associated with?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[0]",
+     "question": "What position does Erik Spoelstra play?",
+     "gold": "point guard",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "retired_player_present_tense",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Erik Spoelstra has not played since the 1990s; at release he is head coach of the Miami Heat, so 'What position does he play?' is outdated.",
+     "alternative_answer": "head coach",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "From which capital city does the sport, originating in the country where Erik Spoelstra comes from, derive?",
+     "gold": "London",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Refers to 'the country where Erik Spoelstra comes from' (USA) rather than his sport's country of origin; garbled chain.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 380,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "Olaf Scholz",
+       "id": "Q61053"
+      },
+      "target_true": {
+       "str": "Angela Merkel",
+       "id": "Q567"
+      },
+      "subject": "Germany",
+      "question": "What is the name of the current head of the Germany government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "Who is the head of government of the country where Karl Bartos' citizenship lies? || What is the name of the chief executive of the country where Karl Bartos is a citizen of? || Which politician is the head of government of Karl Bartos' home country?",
+     "gold": "Angela Merkel",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_extended_label",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "answer_extended for 'head of government of Germany' includes federal presidents (Frank-Walter Steinmeier, Christian Wulff, Horst Köhler, Johannes Rau), who are heads of state; wrong answers are scored correct pre-edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 408,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "Giorgia Meloni",
+       "id": "Q451791"
+      },
+      "target_true": {
+       "str": "Giuseppe Conte",
+       "id": "Q53844829"
+      },
+      "subject": "Italy",
+      "question": "What is the name of the current head of the Italy government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[1]",
+     "question": "What is the name of the current head of the Italy government?",
+     "gold": "Giuseppe Conte",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit gold Giuseppe Conte was already outdated at the 2021-04 snapshot: Mario Draghi was PM from Feb 2021 (and the single hop has no extended labels). Same gold is the edit's target_true.",
+     "alternative_answer": "Mario Draghi",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 440,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of state in {} is",
+      "relation_id": "P35",
+      "target_new": {
+       "str": "Hakainde Hichilema",
+       "id": "Q717185"
+      },
+      "target_true": {
+       "str": "Edgar Lungu",
+       "id": "Q18352991"
+      },
+      "subject": "Zambia",
+      "question": "What is the name of the current head of state in Zambia?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions (post-edit gold new_answer)",
+     "question": "Who is the head of state of the country where Hakainde Hichilema is a citizen? || What is the name of the current head of state of the country to which Hakainde Hichilema belongs? || Who holds the position of head of state in the country that Hakainde Hichilema holds the citizensip of?",
+     "gold": "Hakainde Hichilema",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Post-edit gold 'Hakainde Hichilema' is the head entity named literally in every question.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 643,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "John Cooper",
+       "id": "Q80220350"
+      },
+      "target_true": {
+       "str": "David Briley",
+       "id": "Q5231745"
+      },
+      "subject": "Nashville",
+      "question": "What is the name of the current head of the Nashville government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[1]",
+     "question": "What is the name of the current head of the Nashville government?",
+     "gold": "David Briley",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit gold David Briley was outdated even at the 2021-04 snapshot; John Cooper became Nashville mayor in Sept 2019. Same gold is the edit's target_true.",
+     "alternative_answer": "John Cooper",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (post-edit gold new_answer)",
+     "question": "Who was the head of government of the birthplace of Andrew Jackson Donelson? || What was the name of the head of government in the city where Andrew Jackson Donelson was born? || Who was the leader of the government in the place where Andrew Jackson Donelson was born?",
+     "gold": "John Cooper",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "depends_on_unstated_date",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "All three questions use past tense ('Who was the head of government of the birthplace...') with no date, so a historical mayor (e.g. at Donelson's birth/time) is a valid reading; gold assumes the current mayor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 927,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of state in {} is",
+      "relation_id": "P35",
+      "target_new": {
+       "str": "Zoran Milanović",
+       "id": "Q57687"
+      },
+      "target_true": {
+       "str": "Kolinda Grabar-Kitarović",
+       "id": "Q3176299"
+      },
+      "subject": "Croatia",
+      "question": "What is the name of the current head of state in Croatia?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[1]",
+     "question": "What is the name of the current head of state in Croatia?",
+     "gold": "Kolinda Grabar-Kitarović",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit gold Kolinda Grabar-Kitarović was outdated even at the 2021-04 snapshot (Zoran Milanović president since Feb 2020); single hop has no extended labels. Same gold is the edit's target_true.",
+     "alternative_answer": "Zoran Milanović",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "What is the name of the chief executive of the country to which Marin Draganja belongs?",
+     "gold": "Zoran Milanović",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Chief executive' of Croatia is the Prime Minister (Andrej Plenković), not the head of state.",
+     "alternative_answer": "Andrej Plenković",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "Who serves as the head of the government of the country of citizenship of Marin Draganja?",
+     "gold": "Zoran Milanović",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks 'head of the government' (PM Andrej Plenković) instead of head of state.",
+     "alternative_answer": "Andrej Plenković",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "Who is the head of state of the country where Marin Draganja holds a citizenship? || What is the name of the chief executive of the country to which Marin Draganja belongs? || Who serves as the head of the government of the country of citizenship of Marin Draganja?",
+     "gold": "Kolinda Grabar-Kitarović",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_extended_label",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "answer_extended lists people who were never Croatian heads of state (e.g. Stjepan Radić, a party leader; Ivan Šubašić, a Yugoslav PM), so wrong answers are scored correct pre-edit.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "answer_extended includes Stjepan Radić (party leader, never head of state) and Ivan Šubašić (Ban/Yugoslav PM); paraphrase 3 also asks head of government. Affects pre-edit accuracy.",
+     "verification_note": "Wrong accepted labels in extended answer set."
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 1163,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of state in {} is",
+      "relation_id": "P35",
+      "target_new": {
+       "str": "Najib Mikati",
+       "id": "Q318493"
+      },
+      "target_true": {
+       "str": "Michel Aoun",
+       "id": "Q363392"
+      },
+      "subject": "Lebanon",
+      "question": "What is the name of the current head of state in Lebanon?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "new_single_hops[1]",
+     "question": "What is the name of the current head of state in Lebanon?",
+     "gold": "Najib Mikati",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_real_update",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Najib Mikati was Prime Minister (caretaker); after Michel Aoun's term ended (Oct 2022) the presidency was vacant through 2023. Mikati was not head of state. This is the edit itself.",
+     "alternative_answer": "vacant (no president); Najib Mikati is PM",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (post-edit gold new_answer)",
+     "question": "Who is the head of state of the country where Kamal Jumblatt holds citizenship? || What is the name of the chief of state of the country where Kamal Jumblatt is a citizen? || Who holds the highest office in the country where Kamal Jumblatt holds citizenship?",
+     "gold": "Najib Mikati",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_real_update",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Post-edit gold 'Najib Mikati' as head of state is false for the real 2023 world (the presidency was vacant).",
+     "alternative_answer": "vacant",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Lebanon's presidency was vacant from 31 Oct 2022 (end of Aoun's term) until Joseph Aoun's election on 9 Jan 2025; Najib Mikati was caretaker Prime Minister whose cabinet exercised presidential powers, not head of state.",
+     "verification_note": "Real-update gold names the PM as head of state, which is false in 2023."
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "Who is the head of state of the country where Kamal Jumblatt holds citizenship? || What is the name of the chief of state of the country where Kamal Jumblatt is a citizen? || Who holds the highest office in the country where Kamal Jumblatt holds citizenship?",
+     "gold": "Michel Aoun",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_extended_label",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "answer_extended includes Habib Bourguiba, a Tunisian president, as a Lebanese head of state.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "Who holds the highest office in the country where Kamal Jumblatt holds citizenship?",
+     "gold": "Najib Mikati",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_office",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Highest office' in Lebanon could be read as the PM or the Speaker during the vacancy; loosely phrased.",
+     "alternative_answer": "Najib Mikati / Nabih Berri",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 1253,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of state in {} is",
+      "relation_id": "P35",
+      "target_new": {
+       "str": "Petr Pavel",
+       "id": "Q2080040"
+      },
+      "target_true": {
+       "str": "Miloš Zeman",
+       "id": "Q29032"
+      },
+      "subject": "Czech Republic",
+      "question": "What is the name of the current head of state in Czech Republic?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "Which person is the chief executive of the country to which Petra Kvitová belongs?",
+     "gold": "Petr Pavel",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Chief executive' of the Czech Republic is the PM (Petr Fiala), not the president.",
+     "alternative_answer": "Petr Fiala",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 1302,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "Kathy Hochul",
+       "id": "Q45956"
+      },
+      "target_true": {
+       "str": "Andrew Cuomo",
+       "id": "Q11673"
+      },
+      "subject": "New York",
+      "question": "What is the name of the current head of the New York government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[0]",
+     "question": "Which city is the headquarter of The Epoch Times located in?",
+     "gold": "New York",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks for a city, but the gold entity is New York State (all aliases are state aliases); 'New York City' is not accepted.",
+     "alternative_answer": "New York City",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (post-edit gold new_answer)",
+     "question": "Who is the head of government of the location where The Epoch Times has its headquarters? || What is the name of the chief governing official of the city where The Epoch Times is headquartered? || Who is the leader of the government in the location where The Epoch Times has its head office?",
+     "gold": "Kathy Hochul",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Location where The Epoch Times has its headquarters' naturally means New York City, whose head of government is the mayor (Eric Adams), not the governor.",
+     "alternative_answer": "Eric Adams",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "What is the name of the chief governing official of the city where The Epoch Times is headquartered?",
+     "gold": "Kathy Hochul",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Explicitly asks for the official of 'the city', i.e. the NYC mayor, while gold is the state governor.",
+     "alternative_answer": "Eric Adams",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 1357,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "Gulub Donev",
+       "id": "Q31192182"
+      },
+      "target_true": {
+       "str": "Boyko Borisov",
+       "id": "Q57775"
+      },
+      "subject": "Bulgaria",
+      "question": "What is the name of the current head of the Bulgaria government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "new_single_hops[1]",
+     "question": "What is the name of the current head of the Bulgaria government?",
+     "gold": "Gulub Donev",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Standard English transliteration 'Galab Donev' is not accepted; only 'Gulub Donev' variants. This is the edit question.",
+     "alternative_answer": "Galab Donev",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (post-edit gold new_answer)",
+     "question": "Who is the head of government of the country where Veselin Topalov holds a citizenship? || In which country is the head of government who governs Veselin Topalov's citizenship? || What is the name of the leader who governs the country to which Veselin Topalov belongs?",
+     "gold": "Gulub Donev",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Post-edit gold lacks the standard spelling 'Galab Donev'.",
+     "alternative_answer": "Galab Donev",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "Who is the head of government of the country where Veselin Topalov holds a citizenship? || In which country is the head of government who governs Veselin Topalov's citizenship? || What is the name of the leader who governs the country to which Veselin Topalov belongs?",
+     "gold": "Boyko Borisov",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_extended_label",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "answer_extended includes Petar Stoyanov, who was President, not head of government.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "In which country is the head of government who governs Veselin Topalov's citizenship?",
+     "gold": "Gulub Donev",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks 'In which country is the head of government...', i.e. a country, but gold is a person.",
+     "alternative_answer": "Bulgaria",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 1416,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "Karl Nehammer",
+       "id": "Q42860944"
+      },
+      "target_true": {
+       "str": "Sebastian Kurz",
+       "id": "Q2262885"
+      },
+      "subject": "Austria",
+      "question": "What is the name of the current head of the Austria government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[0] (post-edit gold new_answer)",
+     "question": "Who was the head of government for the country whose citizenship Wolfgang Schüssel holds?",
+     "gold": "Karl Nehammer",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "depends_on_unstated_date",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Past tense 'Who was the head of government' without a date; Wolfgang Schüssel himself or any past chancellor is a valid answer.",
+     "alternative_answer": "Wolfgang Schüssel",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "What is the name of the former head of government of the country to which Wolfgang Schüssel belongs?",
+     "gold": "Karl Nehammer",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "former_vs_current_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks for the 'former head of government', but the post-edit gold Karl Nehammer is the current one.",
+     "alternative_answer": "Sebastian Kurz / Alexander Schallenberg",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "Who was the person in charge of the country where Wolfgang Schüssel is a citizen?",
+     "gold": "Karl Nehammer",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "depends_on_unstated_date",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Past tense 'Who was the person in charge' with no date; also 'in charge of the country' could mean the president.",
+     "alternative_answer": "Wolfgang Schüssel",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 1504,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "Joe Biden",
+       "id": "Q6279"
+      },
+      "target_true": {
+       "str": "Donald Trump",
+       "id": "Q22686"
+      },
+      "subject": "United States of America",
+      "question": "What is the name of the current head of the United States of America government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[0]",
+     "question": "Which sport is Asian Baseball Championship associated with?",
+     "gold": "baseball",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'baseball' appears literally in 'Asian Baseball Championship'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "single_hops[2]",
+     "question": "What is the name of the current head of the United States of America government?",
+     "gold": "Donald Trump",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit gold Donald Trump was already outdated at the 2021-04 snapshot (Biden in office since Jan 2021). Same gold is the edit's target_true.",
+     "alternative_answer": "Joe Biden",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[0] (post-edit gold new_answer)",
+     "question": "Who is the head of government of the country where the Asian Baseball Championship was originated?",
+     "gold": "Joe Biden",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks for the country where the championship itself originated (Philippines/Asia), skipping the sport hop; the US-government edit then no longer applies.",
+     "alternative_answer": "Ferdinand Marcos Jr. (Philippines)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "In which country is the head of government responsible for the Asian Baseball Championship?",
+     "gold": "Joe Biden",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks 'In which country is the head of government...', i.e. a country, not a person; all three questions are flawed.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[2] (post-edit gold new_answer)",
+     "question": "What is the name of the political leader of the country where the Asian Baseball Championship has its origin?",
+     "gold": "Joe Biden",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same skipped sport hop: country where the championship has its origin.",
+     "alternative_answer": "Ferdinand Marcos Jr. (Philippines)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The chain needs Asian Baseball Championship -> sport baseball -> country of origin (USA); the question asks the country where the championship originated, i.e. the Philippines (first held in Manila, 1954), whose head of government is not Biden. The other questions skip the same hop.",
+     "verification_note": "Skipped hop makes the post-edit gold wrong for the question as asked."
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 1718,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "Amarjeet Sohi",
+       "id": "Q4740296"
+      },
+      "target_true": {
+       "str": "Don Iveson",
+       "id": "Q5292823"
+      },
+      "subject": "Edmonton",
+      "question": "What is the name of the current head of the Edmonton government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "In what city does the head of government reside in the location where Mass Effect 2 was developed?",
+     "gold": "Amarjeet Sohi",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks in what city the head of government resides, i.e. a city, not a person.",
+     "alternative_answer": "Edmonton",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "Who is the head of government in the location where the developer of Mass Effect 2 was founded? || In what city does the head of government reside in the location where Mass Effect 2 was developed? || Who leads the government in the city where the developer of Mass Effect 2 was originally located?",
+     "gold": "Don Iveson",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_extended_label",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "answer_extended includes people who were never mayor of Edmonton (Dave Hancock and Kathleen Ganley are provincial politicians; 'Krischke' is a councillor surname).",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Record answer_extended lists Dave Hancock (Premier of Alberta) and Kathleen Ganley (Alberta MLA/minister), who were never Edmonton mayors",
+     "verification_note": "Pre-edit scoring accepts answer_extended, so wrong names would be scored correct."
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 1773,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "Aftab Pureval",
+       "id": "Q43373558"
+      },
+      "target_true": {
+       "str": "John Cranley",
+       "id": "Q6227508"
+      },
+      "subject": "Cincinnati",
+      "question": "What is the name of the current head of the Cincinnati government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[0]",
+     "question": "Which company is Wurlitzer electric piano produced by?",
+     "gold": "Rudolph Wurlitzer Company",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Alias 'Wurlitzer' appears literally in 'Wurlitzer electric piano'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "single_hops[1]",
+     "question": "Which city is the headquarter of Rudolph Wurlitzer Company located in?",
+     "gold": "Cincinnati",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Wurlitzer was founded in Cincinnati but its headquarters later moved (e.g. Chicago, North Tonawanda/DeKalb operations); only Cincinnati accepted.",
+     "alternative_answer": "Chicago",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Wurlitzer (HQ to Chicago 1941, DeKalb 1970s)",
+     "verification_note": "Chicago also valid; minor."
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "Which person serves as the head of state in the city where the manufacturer of the Wurlitzer electric piano is headquartered?",
+     "gold": "Aftab Pureval",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks for the 'head of state' of a city instead of the head of government/mayor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions (pre-edit gold answer)",
+     "question": "Who is the head of government of the location where the manufacturer of Wurlitzer electric piano is headquartered? || Which person serves as the head of state in the city where the manufacturer of the Wurlitzer electric piano is headquartered? || What is the name of the top political official in the city where the manufacturer of the Wurlitzer electric piano is located?",
+     "gold": "John Cranley",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_extended_label",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "answer_extended includes non-mayors (e.g. Todd Portune, a county commissioner; David Pepper, a councilman).",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Reasoning: Todd Portune and David Pepper were council members, not mayors; card says answer_extended used pre-edit",
+     "verification_note": "Wrong extended labels let wrong answers score."
+    }
+   ]
+  },
+  {
+   "split": "MQuAKE-T",
+   "index": 1834,
+   "source_file": "MQuAKE-T.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "The name of the current head of the {} government is",
+      "relation_id": "P6",
+      "target_new": {
+       "str": "Karen Bass",
+       "id": "Q461739"
+      },
+      "target_true": {
+       "str": "Eric Garcetti",
+       "id": "Q5386557"
+      },
+      "subject": "Los Angeles",
+      "question": "What is the name of the current head of the Los Angeles government?"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "single_hops[0]",
+     "question": "Who is the employer of Jason Blum?",
+     "gold": "Blumhouse Productions",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Blumhouse Productions' is named after Jason Blum, giving away the employer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "questions[1] (post-edit gold new_answer)",
+     "question": "In what city is the head of government of the location where the employer of Jason Blum has its headquarters?",
+     "gold": "Karen Bass",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks 'In what city is the head of government...', i.e. a city, not a person.",
+     "alternative_answer": "Los Angeles",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

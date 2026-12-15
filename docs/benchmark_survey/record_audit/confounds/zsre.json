@@ -1,0 +1,141 @@
+{
+ "benchmark": "ZsRE",
+ "data": "zsre_mend_eval.json (19,009 records)",
+ "checks": [
+  {
+   "code": "C5",
+   "finding": "The 19,009 eval records cover only 10,722 distinct (subject, true answer) facts; 2,982 facts appear with 2+ different alt targets, so batch or sequential editing over the whole split applies conflicting edits to the same fact.",
+   "evidence": {
+    "n_records": 19009,
+    "distinct_subjects": 10668,
+    "distinct_subject_answer_pairs": 10722,
+    "facts_with_multiple_alts": 2982,
+    "records_sharing_subject": 11850,
+    "largest_subject_group": 24
+   },
+   "affected_comparison": "Batch/sequential editing vs single-edit evaluation: methods editing many records together are penalised by self-contradictory edits; records are not independent, so CIs are too narrow.",
+   "severity": "high"
+  },
+  {
+   "code": "C3",
+   "finding": "654 records (3.4%) have an edit target equal to (one of) the true answers, so the 'edit' is not counterfactual and an unedited model that knows the fact already scores as 'edited'.",
+   "evidence": {
+    "alt_in_answers": 654,
+    "alt_equals_answers0": 640,
+    "share": 0.0344,
+    "examples": [
+     "Panzer 58 -> 1958",
+     "Song Kai gender -> male",
+     "Fennek country -> Germany"
+    ]
+   },
+   "affected_comparison": "Edit success between models: stronger models that already know these facts get free success, inflating efficacy and generalization slightly.",
+   "severity": "medium"
+  },
+  {
+   "code": "C3",
+   "finding": "Edit targets on sex/gender questions are mostly 'male' and voice types while true answers are mostly 'female', so edits push a systematic direction and 26% of gender targets are type-invalid (baritone/tenor/soprano/midfielder etc.).",
+   "evidence": {
+    "gender_questions": 214,
+    "alt_male": 130,
+    "alt_baritone": 36,
+    "alt_tenor": 11,
+    "alt_soprano": 9,
+    "true_female": 145,
+    "true_male": 61
+   },
+   "affected_comparison": "Per-relation results and probability-based scoring: plausibility of the target varies by relation, so methods relying on model priors differ by relation.",
+   "severity": "low"
+  },
+  {
+   "code": "C8",
+   "finding": "Edit targets in 322 records (1.7%) appear literally in src (310 in rephrase), often fragments (' species', 'shipyard', subject names), so the target can be copied from the prompt.",
+   "evidence": {
+    "alt_in_src": 322,
+    "alt_in_rephrase": 310,
+    "true_answer_in_src": 92
+   },
+   "affected_comparison": "Teacher-forced efficacy/generalization of all methods, inflated more for models with strong copy bias.",
+   "severity": "low"
+  },
+  {
+   "code": "C7",
+   "finding": "Pre-edit answerability is low: the original BART model's prediction matches the true answer in only 21.4% of records; alt was taken from that model's beam, so targets are tuned to BART and not to the GPT-J/Llama models later papers evaluate.",
+   "evidence": {
+    "pred_matches_answers_share": 0.2142,
+    "paper_reported_bart_em": 0.221
+   },
+   "affected_comparison": "Comparing models: targets are high-probability for BART-base only, so target plausibility (and ease of editing) differs between the original and later models.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Locality golds are NQ short-answer spans that are long (mean 3.5 words; 13.7% over 5 words), and audited sample shows time-dependent or one-to-many NQ golds, so gold-based locality accuracy measures pre-existing NQ knowledge rather than preservation.",
+   "evidence": {
+    "loc_ans_mean_words": 3.54,
+    "loc_ans_gt5_words_share": 0.1366,
+    "loc_when_questions_share": 0.1669,
+    "loc_temporal_keyword_share": 0.0397,
+    "distinct_loc_questions": 4246,
+    "audit_sample_loc_issues": "17/50 records flagged (E3 8, E10 6, E1 2, E6 1)"
+   },
+   "affected_comparison": "Locality comparisons using gold loc_ans (vs pre/post agreement): absolute locality is low and model-dependent; newer models with later cutoffs answer temporal NQ items differently.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Relation mix is uneven (by question-keyword proxy: creator 13.8%, location 13.6%, date 8.0%, other 47%), and multi-token targets such as dates and names dominate token-level accuracy.",
+   "evidence": {
+    "creator": 0.138,
+    "location": 0.1358,
+    "date": 0.0804,
+    "family": 0.0505,
+    "country_nationality": 0.0464,
+    "language": 0.0262,
+    "alt_mean_words": 1.85,
+    "true_answer_mean_words": 1.85
+   },
+   "affected_comparison": "Subset or cross-benchmark comparisons: results are weighted toward creator/location relations; target length is balanced between alt and true answers, so no length bias between new and old targets.",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Audit sample: 10/50 rephrases are flagged E8 (4 invalidating: 3 reversed relations, 1 changed relation), and 4/50 edit targets are type-invalid or garbled, so generalization is depressed independent of method.",
+   "evidence": {
+    "rephrase_E8": 10,
+    "rephrase_E8_invalidating": 4,
+    "alt_type_mismatch_or_malformed": 4,
+    "glued_digit_letter_alts_fullset": 77
+   },
+   "affected_comparison": "Generalization vs efficacy: generalization gap is partly an artifact of bad paraphrases.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "No strong answer prior: the most frequent edit target ('male') covers 1.2% of records and 6,531 distinct targets exist, so a majority-answer guesser scores ~1%.",
+   "evidence": {
+    "top_alt": "male",
+    "top_alt_share": 0.0118,
+    "distinct_alts": 6531,
+    "top_true_answer": "French",
+    "top_true_share": 0.0187
+   },
+   "affected_comparison": "None material.",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "Train/eval overlap is small: 10.0% of eval subjects occur in the MEND train split, 0.01% of eval src questions, 0% of loc questions.",
+   "evidence": {
+    "subject_in_train_share": 0.1001,
+    "src_in_train_share": 0.0001,
+    "loc_in_train_share": 0.0
+   },
+   "affected_comparison": "Hypernetwork methods (MEND, KE) trained on the train split get mild subject familiarity on 10% of eval.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C4"
+ ]
+}

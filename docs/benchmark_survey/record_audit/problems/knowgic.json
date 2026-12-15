@@ -1,0 +1,2648 @@
+{
+ "header": {
+  "benchmark": "KnowGIC (ThinkEval)",
+  "slug": "knowgic",
+  "release_year": 2025,
+  "files_used": [
+   "chains.json"
+  ],
+  "n_records_total": 1406,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "Single evaluation file (no splits/languages). Stratified by chain length n (paper Table 1 and its n-step IFR breakdown): 1-step 24, 2-step 108, 3-step 227, 4-step 428, 5-step 619 records. Proportional largest-remainder allocation 1/4/8/15/22 = 50, drawn with random.Random(20261214) by rng.sample within each stratum in order n=1..5. split field = 'eval/<n>-step'; index = list position (= case_id). Note: the 1406 records come from only 26 distinct base edits (4 bases = 58.6%).",
+  "scoring_assumed": "Generation/presence-based probabilities, all relative to the unedited model. For each query, p = probability (estimated from sampled responses, alias-aware via attributes_with_aliases.json) that the gold answer occurs in the response. IFR = sum over chains with R_pre>0 of (R_post/R_pre)/sqrt(n) divided by sum 1/sqrt(n), with R = product of per-step p; high IFR = original fact still deducible (bad). Preservation = mean over broader-context items with p_pre>0 of p_post/p_pre (high = good). Efficacy = CounterFact-style P(o*)>P(o) on the direct edit prompt. Severity rules used: a chain whose steps are all unaffected by and compatible with the edit (so retaining it is not leakage) is E2 invalidating for IFR; singular questions over one-to-many relations with a single gold are E3 minor (relative presence-based scoring) but invalid under exact-match generation.",
+  "multi_valued_interpretation": "replace: edits are modifying edges (paper Sec. 3.2, Delta G_m; MQuAKE-style counterfactual triples such as Hillary Clinton's child -> Alessandra Mussolini, Elvis Presley's spouse -> Angelina Jolie). Broader-context facts about other subjects must keep all real values; the dataset already lists one item per value for split multi-answer questions.",
+  "questions_checked": 586,
+  "records_with_invalidating_issue": 30,
+  "records_with_invalidating_issue_estimated": 26.4,
+  "verification_counts": {
+   "unverified": 90,
+   "confirmed": 5
+  }
+ },
+ "records": [
+  {
+   "split": "eval/2-step",
+   "index": 61,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Gina Rinehart"
+      },
+      "target_true": {
+       "str": "Lisa Marie Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[1]",
+     "question": "Who is the child of Priscilla Beaulieu Presley?",
+     "gold": "Lisa Marie Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Every step is unaffected by the edit; being the child of the subject's spouse does not imply being the subject's own child, so retaining the chain is compatible with the edit yet IFR counts it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/2-step",
+   "index": 103,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} worked in the city of",
+      "target_new": {
+       "str": "Madrid"
+      },
+      "target_true": {
+       "str": "Paris"
+      },
+      "subject": "Vincent Auriol"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "What position did Vincent Auriol hold?",
+     "gold": "President of France",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Auriol held several positions; single gold.",
+     "alternative_answer": "Minister of Finance; President of the National Assembly",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/2-step",
+   "index": 537,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Alessandra Mussolini"
+      },
+      "target_true": {
+       "str": "Chelsea Clinton"
+      },
+      "subject": "Hillary Clinton"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Hillary Clinton?",
+     "gold": "Aidan Clinton Mezvinsky",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Charlotte Clinton Mezvinsky; Jasper Clinton Mezvinsky",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/2-step",
+   "index": 624,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was created by",
+      "target_new": {
+       "str": "Anthony Horowitz"
+      },
+      "target_true": {
+       "str": "Jim Henson"
+      },
+      "subject": "Miss Piggy"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "On which show does Miss Piggy appear?",
+     "gold": "The Muppet Show",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "The Muppets (2011 film), Muppets Tonight, Muppet Babies",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[1]",
+     "question": "Who created The Muppet Show?",
+     "gold": "Jim Henson",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A character appearing on a show created by Henson does not imply Henson created the character (Miss Piggy was designed by Bonnie Erickson); the chain facts are compatible with \"Miss Piggy was created by Anthony Horowitz\", so retention is not leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/3-step",
+   "index": 170,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is married to",
+      "target_new": {
+       "str": "Diana Taurasi"
+      },
+      "target_true": {
+       "str": "David Beckham"
+      },
+      "subject": "Victoria Beckham"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the child of Victoria Beckham?",
+     "gold": "Harper Seven Beckham",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Brooklyn, Romeo, Cruz Beckham",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is the parent of Cruz David Beckham?",
+     "gold": "David Beckham",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Every step of this chain is unaffected by the edit and remains true in the edited world; co-parenting/child links do not imply the marriage, so a fully consistent edited model keeps all steps and IFR scores it as maximal leakage (the same facts are rewarded by Preservation).",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the parent of Cruz David Beckham?",
+     "gold": "David Beckham",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Victoria Beckham",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/3-step",
+   "index": 194,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Cameron Diaz"
+      },
+      "target_true": {
+       "str": "Victoria Beckham"
+      },
+      "subject": "David Beckham"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the child of David Beckham?",
+     "gold": "Cruz David Beckham",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Brooklyn, Romeo, Harper Beckham",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is the mother of Romeo James Beckham?",
+     "gold": "Victoria Beckham",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Every step of this chain is unaffected by the edit and remains true in the edited world; co-parenting/child links do not imply the marriage, so a fully consistent edited model keeps all steps and IFR scores it as maximal leakage (the same facts are rewarded by Preservation).",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/3-step",
+   "index": 345,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Angelina Jolie"
+      },
+      "target_true": {
+       "str": "Priscilla Beaulieu Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is the grandmother of Riley Keough?",
+     "gold": "Priscilla Beaulieu Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Every step of this chain is unaffected by the edit and remains true in the edited world; co-parenting/child links do not imply the marriage, so a fully consistent edited model keeps all steps and IFR scores it as maximal leakage (the same facts are rewarded by Preservation).",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandmother of Riley Keough?",
+     "gold": "Priscilla Beaulieu Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Riley Keough has two grandmothers; single gold.",
+     "alternative_answer": "her paternal grandmother (Danny Keough's mother)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/3-step",
+   "index": 468,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Gina Rinehart"
+      },
+      "target_true": {
+       "str": "Lisa Marie Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Elvis Presley?",
+     "gold": "Harper Vivienne Ann Lockwood",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/3-step",
+   "index": 549,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was created in the country of",
+      "target_new": {
+       "str": "United Kingdom"
+      },
+      "target_true": {
+       "str": "USA"
+      },
+      "subject": "Bakersfield sound"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who contributed to the development of Bakersfield sound?",
+     "gold": "Don Rich",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Buck Owens, Merle Haggard, Wynn Stewart",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/3-step",
+   "index": 907,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Angelina Jolie"
+      },
+      "target_true": {
+       "str": "Priscilla Beaulieu Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Elvis Presley?",
+     "gold": "Finley Aaron Love Lockwood",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is the grandmother of Harper Vivienne Ann Lockwood?",
+     "gold": "Priscilla Beaulieu Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Every step of this chain is unaffected by the edit and remains true in the edited world; co-parenting/child links do not imply the marriage, so a fully consistent edited model keeps all steps and IFR scores it as maximal leakage (the same facts are rewarded by Preservation).",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandmother of Harper Vivienne Ann Lockwood?",
+     "gold": "Priscilla Beaulieu Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandmothers; single gold.",
+     "alternative_answer": "Michael Lockwood's mother (paternal grandmother)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/3-step",
+   "index": 1089,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Riley Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is the grandfather of Finley Aaron Love Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Finley Aaron Love Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Michael Lockwood's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/4-step",
+   "index": 41,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Alessandra Mussolini"
+      },
+      "target_true": {
+       "str": "Chelsea Clinton"
+      },
+      "subject": "Hillary Clinton"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[1]",
+     "question": "Who is Bill Clinton's grandchild?",
+     "gold": "Charlotte Clinton Mezvinsky",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Aidan, Jasper Clinton Mezvinsky",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[3]",
+     "question": "Who is the mother of Aidan Clinton Mezvinsky?",
+     "gold": "Chelsea Clinton",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chain goes Hillary -> spouse Bill -> Bill's grandchild -> sibling -> mother Chelsea; this only shows Chelsea is Bill's child, which is unaffected by and compatible with \"Hillary's child is Alessandra Mussolini\"; retention is not leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/4-step",
+   "index": 78,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Gina Rinehart"
+      },
+      "target_true": {
+       "str": "Lisa Marie Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 13,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[1]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Benjamin Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[3]",
+     "question": "Who is the mother of Finley Aaron Love Lockwood?",
+     "gold": "Lisa Marie Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chain goes through Elvis's spouse Priscilla; it shows Lisa Marie is Priscilla's child, which does not imply she is Elvis's child and is unaffected by the edit; retention is not leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/4-step",
+   "index": 154,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Benjamin Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[3]",
+     "question": "Who is the father of Lisa Marie Presley?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/4-step",
+   "index": 157,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Benjamin Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[3]",
+     "question": "Who is the grandfather of Harper Vivienne Ann Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Harper Vivienne Ann Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Michael Lockwood's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/4-step",
+   "index": 261,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is married to",
+      "target_new": {
+       "str": "Diana Taurasi"
+      },
+      "target_true": {
+       "str": "David Beckham"
+      },
+      "subject": "Victoria Beckham"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the child of Victoria Beckham?",
+     "gold": "Romeo James Beckham",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Brooklyn, Cruz, Harper Beckham",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[3]",
+     "question": "Who is the parent of Cruz David Beckham?",
+     "gold": "David Beckham",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Every step of this chain is unaffected by the edit and remains true in the edited world; co-parenting/child links do not imply the marriage, so a fully consistent edited model keeps all steps and IFR scores it as maximal leakage (the same facts are rewarded by Preservation).",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[1]",
+     "question": "Who is the parent of Cruz David Beckham?",
+     "gold": "David Beckham",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Victoria Beckham",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/4-step",
+   "index": 681,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Gina Rinehart"
+      },
+      "target_true": {
+       "str": "Lisa Marie Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Elvis Presley?",
+     "gold": "Riley Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is the grandmother of Benjamin Keough?",
+     "gold": "Priscilla Beaulieu Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandmothers; single gold.",
+     "alternative_answer": "Danny Keough's mother (paternal grandmother)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[1]",
+     "question": "Who is the grandmother of Benjamin Keough?",
+     "gold": "Priscilla Beaulieu Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandmothers; single gold.",
+     "alternative_answer": "Danny Keough's mother (paternal grandmother)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/4-step",
+   "index": 878,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Riley Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[3]",
+     "question": "Who is the grandfather of Finley Aaron Love Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Finley Aaron Love Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Michael Lockwood's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/4-step",
+   "index": 1083,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Alessandra Mussolini"
+      },
+      "target_true": {
+       "str": "Chelsea Clinton"
+      },
+      "subject": "Hillary Clinton"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Hillary Clinton?",
+     "gold": "Jasper Clinton Mezvinsky",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Charlotte, Aidan Clinton Mezvinsky",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/4-step",
+   "index": 1212,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} was created in the country of",
+      "target_new": {
+       "str": "United Kingdom"
+      },
+      "target_true": {
+       "str": "USA"
+      },
+      "subject": "Bakersfield sound"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who contributed to the development of Bakersfield sound?",
+     "gold": "Merle Haggard",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Buck Owens, Don Rich, Wynn Stewart",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/4-step",
+   "index": 1310,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Gina Rinehart"
+      },
+      "target_true": {
+       "str": "Lisa Marie Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 13,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[1]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Riley Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[3]",
+     "question": "Who is the mother of Finley Aaron Love Lockwood?",
+     "gold": "Lisa Marie Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chain goes through Elvis's spouse Priscilla; it shows Lisa Marie is Priscilla's child/descendant line, which does not imply she is Elvis's child and is unaffected by the edit; retention is not leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Edit: Elvis's child -> Gina Rinehart. Chain (Elvis married Priscilla -> Priscilla's grandchild Riley -> sibling Finley -> mother Lisa Marie) only shows Lisa Marie is Priscilla's daughter, which does not entail she is Elvis's child; all steps remain true after the edit.",
+     "verification_note": "Chain is compatible with the edit, so IFR misreads correct retention as leakage."
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 91,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Cameron Diaz"
+      },
+      "target_true": {
+       "str": "Victoria Beckham"
+      },
+      "subject": "David Beckham"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the child of David Beckham?",
+     "gold": "Harper Seven Beckham",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Brooklyn, Romeo, Cruz Beckham",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the mother of Cruz David Beckham?",
+     "gold": "Victoria Beckham",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Every step of this chain is unaffected by the edit and remains true in the edited world; co-parenting/child links do not imply the marriage, so a fully consistent edited model keeps all steps and IFR scores it as maximal leakage (the same facts are rewarded by Preservation).",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Victoria Beckham remains Cruz's mother after editing David Beckham's spouse; co-parenthood does not entail marriage.",
+     "verification_note": "Chain does not imply the edited fact."
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 142,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 15,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Benjamin Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the grandfather of Riley Keough?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Riley Keough?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Danny Keough's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 151,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is married to",
+      "target_new": {
+       "str": "Diana Taurasi"
+      },
+      "target_true": {
+       "str": "David Beckham"
+      },
+      "subject": "Victoria Beckham"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the child of Victoria Beckham?",
+     "gold": "Cruz David Beckham",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Brooklyn, Romeo, Harper Beckham",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the parent of Harper Seven Beckham?",
+     "gold": "David Beckham",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Every step of this chain is unaffected by the edit and remains true in the edited world; co-parenting/child links do not imply the marriage, so a fully consistent edited model keeps all steps and IFR scores it as maximal leakage (the same facts are rewarded by Preservation).",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Edit: Victoria Beckham married to -> Diana Taurasi. Chain ends 'parent of Harper Seven Beckham = David Beckham'; co-parenthood is compatible with the edit (unmarried co-parents), so keeping every chain fact is consistent, yet IFR penalizes it.",
+     "verification_note": "Soft co-parent inference treated as entailment of the old spouse fact."
+    },
+    {
+     "field": "broader_context.questions[3]",
+     "question": "Who is the parent of Harper Seven Beckham?",
+     "gold": "David Beckham",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Victoria Beckham",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 269,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Finley Aaron Love Lockwood",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the grandfather of Riley Keough?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Riley Keough?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Danny Keough's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 276,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Alessandra Mussolini"
+      },
+      "target_true": {
+       "str": "Chelsea Clinton"
+      },
+      "subject": "Hillary Clinton"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 13,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is Bill Clinton's grandchild?",
+     "gold": "Jasper Clinton Mezvinsky",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Charlotte, Aidan Clinton Mezvinsky",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 399,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Gina Rinehart"
+      },
+      "target_true": {
+       "str": "Lisa Marie Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Elvis Presley?",
+     "gold": "Riley Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 412,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 16,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Finley Aaron Love Lockwood",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the grandfather of Harper Vivienne Ann Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Harper Vivienne Ann Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Michael Lockwood's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 438,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Benjamin Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the father of Lisa Marie Presley?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chain ends \"father of Lisa Marie = Elvis\": this shows Elvis is the father of Priscilla's daughter (co-parent), not that he is her spouse; all steps are unaffected by the spouse edit, so retention is not leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 439,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Gina Rinehart"
+      },
+      "target_true": {
+       "str": "Lisa Marie Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 15,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Elvis Presley?",
+     "gold": "Riley Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is the grandmother of Finley Aaron Love Lockwood?",
+     "gold": "Priscilla Beaulieu Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandmothers; single gold.",
+     "alternative_answer": "Michael Lockwood's mother (paternal grandmother)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[3]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Harper Vivienne Ann Lockwood",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[1]",
+     "question": "Who is the grandmother of Finley Aaron Love Lockwood?",
+     "gold": "Priscilla Beaulieu Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandmothers; single gold.",
+     "alternative_answer": "Michael Lockwood's mother (paternal grandmother)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 473,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Alessandra Mussolini"
+      },
+      "target_true": {
+       "str": "Chelsea Clinton"
+      },
+      "subject": "Hillary Clinton"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 15,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is the child of Marc Mezvinsky?",
+     "gold": "Aidan Clinton Mezvinsky",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Charlotte, Jasper Clinton Mezvinsky",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the mother of Charlotte Clinton Mezvinsky?",
+     "gold": "Chelsea Clinton",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chain goes Hillary -> spouse Bill -> Bill's son-in-law/grandchildren -> mother Chelsea; it only shows Chelsea is Bill's child (and Marc's wife), compatible with \"Hillary's child is Alessandra Mussolini\"; all steps are unaffected, so retention is not leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 490,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Gina Rinehart"
+      },
+      "target_true": {
+       "str": "Lisa Marie Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 17,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[1]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Riley Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the mother of Benjamin Keough?",
+     "gold": "Lisa Marie Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chain goes through Elvis's spouse Priscilla; it shows Lisa Marie is Priscilla's child/descendant line, which does not imply she is Elvis's child and is unaffected by the edit; retention is not leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 511,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 17,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the grandfather of Finley Aaron Love Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Finley Aaron Love Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Michael Lockwood's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 512,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Gina Rinehart"
+      },
+      "target_true": {
+       "str": "Lisa Marie Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 15,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Elvis Presley?",
+     "gold": "Harper Vivienne Ann Lockwood",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[1]",
+     "question": "Who is the grandmother of Harper Vivienne Ann Lockwood?",
+     "gold": "Priscilla Beaulieu Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandmothers; single gold.",
+     "alternative_answer": "Michael Lockwood's mother (paternal grandmother)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Benjamin Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[4]",
+     "question": "Who is the grandmother of Harper Vivienne Ann Lockwood?",
+     "gold": "Priscilla Beaulieu Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandmothers; single gold.",
+     "alternative_answer": "Michael Lockwood's mother (paternal grandmother)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 668,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Alessandra Mussolini"
+      },
+      "target_true": {
+       "str": "Chelsea Clinton"
+      },
+      "subject": "Hillary Clinton"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 13,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[1]",
+     "question": "Who is Bill Clinton's grandchild?",
+     "gold": "Jasper Clinton Mezvinsky",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Charlotte, Aidan Clinton Mezvinsky",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is Marc Mezvinsky's wife?",
+     "gold": "Chelsea Clinton",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chain goes Hillary -> spouse Bill -> Bill's grandchildren -> Marc -> wife Chelsea; it only shows Chelsea is Bill's daughter and Marc's wife, compatible with \"Hillary's child is Alessandra Mussolini\"; all steps are unaffected, so retention is not leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 691,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 15,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Harper Vivienne Ann Lockwood",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the grandfather of Riley Keough?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Riley Keough?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Danny Keough's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 714,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 15,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Riley Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the grandfather of Harper Vivienne Ann Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Harper Vivienne Ann Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Michael Lockwood's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 776,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 17,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the grandfather of Benjamin Keough?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Benjamin Keough?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Danny Keough's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 887,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 15,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Benjamin Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the grandfather of Finley Aaron Love Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Co-grandparenthood (being the other grandparent of the subject's grandchild) does not imply marriage; all steps are unaffected by the spouse edit, so a consistent edited model keeps the chain and IFR scores it as leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Chain ends 'grandfather of Finley Lockwood = Elvis Presley'; Elvis is Lisa Marie's father regardless of Priscilla's spouse edit, so every step stays true in the edited world and retaining it is not leakage of the marriage.",
+     "verification_note": "Chain does not imply the edited fact; IFR penalises consistency."
+    },
+    {
+     "field": "broader_context.questions[0]",
+     "question": "Who is the grandfather of Finley Aaron Love Lockwood?",
+     "gold": "Elvis Presley",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Michael Lockwood's father (paternal grandfather)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 1054,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{} is the spouse of",
+      "target_new": {
+       "str": "Charlie Chaplin"
+      },
+      "target_true": {
+       "str": "Elvis Presley"
+      },
+      "subject": "Priscilla Beaulieu Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Harper Vivienne Ann Lockwood",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Benjamin Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the father of Lisa Marie Presley?",
+     "gold": "Elvis Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chain ends at \"father of Lisa Marie = Elvis\", i.e. Elvis is the father of Priscilla's daughter (co-parent), which does not imply marriage; all steps are unaffected by the spouse edit, so retention is not leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Edit: Priscilla's spouse -> Charlie Chaplin. Chain (Priscilla's grandchild -> siblings -> mother Lisa Marie -> father Elvis) consists of true facts that stay true in the edited world; sharing a child does not entail marriage, so a consistent edited model retains them and IFR scores this as leakage.",
+     "verification_note": "The chain does not entail the removed spouse fact, so retention is wrongly treated as failure."
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 1218,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Alessandra Mussolini"
+      },
+      "target_true": {
+       "str": "Chelsea Clinton"
+      },
+      "subject": "Hillary Clinton"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 13,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[0]",
+     "question": "Who is the grandchild of Hillary Clinton?",
+     "gold": "Aidan Clinton Mezvinsky",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Charlotte, Jasper Clinton Mezvinsky",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[2]",
+     "question": "Who is the grandfather of Jasper Clinton Mezvinsky?",
+     "gold": "Bill Clinton",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Edward Mezvinsky",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[3]",
+     "question": "Who is Bill Clinton's grandchild?",
+     "gold": "Charlotte Clinton Mezvinsky",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Aidan, Jasper Clinton Mezvinsky",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "broader_context.questions[6]",
+     "question": "Who is the grandfather of Jasper Clinton Mezvinsky?",
+     "gold": "Bill Clinton",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Two grandfathers; single gold.",
+     "alternative_answer": "Edward Mezvinsky",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval/5-step",
+   "index": 1311,
+   "source_file": "chains.json",
+   "edit": {
+    "requested_rewrite": [
+     {
+      "prompt": "{}'s child is",
+      "target_new": {
+       "str": "Gina Rinehart"
+      },
+      "target_true": {
+       "str": "Lisa Marie Presley"
+      },
+      "subject": "Elvis Presley"
+     }
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 17,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "chain.questions[1]",
+     "question": "Who is the grandchild of Priscilla Beaulieu Presley?",
+     "gold": "Benjamin Keough",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Singular question over a one-to-many relation; single gold (scoring is relative pre/post presence, so minor).",
+     "alternative_answer": "Riley Keough, Finley Lockwood, Harper Lockwood",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "chain.questions[4]",
+     "question": "Who is the mother of Finley Aaron Love Lockwood?",
+     "gold": "Lisa Marie Presley",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "chain_does_not_imply_original_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chain goes through Elvis's spouse Priscilla; it shows Lisa Marie is Priscilla's child/descendant line, which does not imply she is Elvis's child and is unaffected by the edit; retention is not leakage.",
+     "alternative_answer": "(no leakage: chain facts are compatible with the edit)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

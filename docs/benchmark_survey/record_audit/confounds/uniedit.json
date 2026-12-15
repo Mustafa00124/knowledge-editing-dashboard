@@ -1,0 +1,139 @@
+{
+ "benchmark": "UniEdit",
+ "scope": "test split, 25 domain files, 103,723 records (1 edit + 1 generality + 1 locality question each)",
+ "checks": [
+  {
+   "code": "C2",
+   "finding": "All same-entity-reasoning (double-path) questions have gold 'Yes': 11,392 generality and 14,976 locality items, with no 'No' items at all.",
+   "evidence": {
+    "generality_double_yes": 11392,
+    "generality_double_no": 0,
+    "locality_double_yes": 14976,
+    "locality_double_no": 0,
+    "share_of_generality_items": 0.1098
+   },
+   "affected_comparison": "Generality SER is scored on top-1: an editor or model biased to answer 'Yes' gets 100% on 11% of generality items, so generality favours yes-biased models/editors (e.g. IKE/SERAC-style prompting) and the SER criterion breakdown is meaningless.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "About half of single-path generality questions end on a multi-valued hop ('m'), i.e. reversed or one-to-many queries ('The artwork located in the States can be') with a single gold; 20 of 21 E3 issues in the 30-record audit are this pattern.",
+   "evidence": {
+    "gen_single_ending_multivalued": 45544,
+    "gen_single_total": 92331,
+    "share": 0.4933,
+    "loc_single_ending_multivalued": 49360,
+    "loc_single_total": 88747,
+    "gen_with_reversed_hop": 41543,
+    "audit_E3_one_to_many": 20,
+    "audit_records_with_invalidating": 18
+   },
+   "affected_comparison": "Generality underestimates editors that edit correctly but do not overfit the specific subject; editors that memorise the edit pair in both directions (FT, GRACE-like lookup with reverse keys) are favoured. Under free-generation reuse these items are unanswerable.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "Criterion mix differs across domains: the share of trivial pure-rephrase generality ranges 0.28-0.44 and of always-Yes SER 0.10-0.14, so per-domain generality differences partly reflect item mix rather than domain difficulty.",
+   "evidence": {
+    "pure_rephrase_share": {
+     "art": 0.442,
+     "astronomy": 0.405,
+     "literature": 0.279,
+     "psychology": 0.289,
+     "biology": 0.295
+    },
+    "ser_share": {
+     "biology": 0.142,
+     "art": 0.118,
+     "astronomy": 0.097
+    },
+    "gen_multivalued_share": {
+     "art": 0.376,
+     "biology": 0.493
+    },
+    "overall_pure_rephrase": 0.3244,
+    "generality_hops": {
+     "1": 61903,
+     "2": 25393,
+     "3": 4457,
+     "4": 578
+    }
+   },
+   "affected_comparison": "Paper's cross-domain/sector generality comparison (Fig. 4: 'higher scores in Natural Sciences') and the averaging of 1-hop with 3-4-hop items: art and astronomy are favoured by more rephrase items; generality averages are dominated by 1-hop items (60%).",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "Test edits overlap with the train split and across domains: 7,562 test edit triples also appear in train and 11,458 test subjects are train subjects; 2,054 triples occur in more than one test domain.",
+   "evidence": {
+    "test_triples_in_train": 7562,
+    "test_triples_share": 0.0729,
+    "test_subjects_in_train": 11458,
+    "distinct_test_subjects": 100358,
+    "triples_in_multiple_test_domains": 2054,
+    "duplicate_edit_prompts": 1544,
+    "duplicate_subject_relation": 2356
+   },
+   "affected_comparison": "Edit-trained editors (SERAC, T-Patcher training, and the paper's domain-generalization study) see ~7% of test edits during training, inflating their scores relative to training-free editors and inflating 'cross-domain generalization'.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "57% of reliability targets append the tail's aliases in parentheses (e.g. 'United States (United States of America, US, USA)'), doubling target length versus generality/locality targets.",
+   "evidence": {
+    "edit_targets_with_parenthesised_aliases": 59011,
+    "share": 0.5689,
+    "mean_words_edit_gen_loc": [
+     5.51,
+     2.82,
+     2.84
+    ],
+    "top_edit_target": "United States (United States of America, US, USA) x2264"
+   },
+   "affected_comparison": "Reliability (argmax token accuracy over the full string) rewards memorising an artificial alias list; it favours optimisation-based editors (FT reaches 100) over locate-and-edit editors that handle short objects, and it makes reliability not comparable with generality scored on short targets with top-k.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Relations are diverse overall (1,533 relations; top-5 = 14.5%) but some domains are dominated by one relation (art: 'height' 13.1%, biology: 'subclass of' 13.4%), and 25% of edits are non-entity values (quantity, time, string, coordinates).",
+   "evidence": {
+    "n_relations": 1533,
+    "top5_share": 0.145,
+    "top": {
+     "subclass of": 0.0422,
+     "country": 0.0386,
+     "inception": 0.0301,
+     "part of": 0.0183,
+     "coordinate location": 0.0158
+    },
+    "art_height": 0.131,
+    "biology_subclass_of": 0.134,
+    "datatype": {
+     "wikibase-item": 0.7528,
+     "quantity": 0.0945,
+     "time": 0.0857,
+     "string": 0.0428,
+     "globe-coordinate": 0.0162,
+     "math": 0.0075
+    }
+   },
+   "affected_comparison": "Domain comparisons partly compare relation/datatype mixes (numeric heights in art vs taxonomy in biology).",
+   "severity": "low"
+  },
+  {
+   "code": "C7",
+   "finding": "Edits are true Wikidata facts, so some are already known before editing (top edit targets United States/English/UK make up 4.7%), while numeric/string/coordinate edits (25%) are unknowable; reliability and generality mix 'already known' and 'impossible to know' items.",
+   "evidence": {
+    "edit_target_US_EN_UK_share": 0.0473,
+    "non_entity_datatype_share": 0.2472,
+    "pure_rephrase_generality_share": 0.3244
+   },
+   "affected_comparison": "Stronger backbones (LLaMA-3.1 vs GPT2-XL) gain on reliability/generality without editing for known facts; comparisons across backbones conflate prior knowledge with editing ability.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3 (no old target: edits are true facts, not replacements)",
+  "C4 (no popularity/recency metadata; entity sampling uses domain relevance with decay, not popularity)"
+ ]
+}

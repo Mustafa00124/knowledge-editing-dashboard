@@ -1,0 +1,3018 @@
+{
+ "header": {
+  "benchmark": "Memory Consolidation Testbed (Cortex)",
+  "slug": "cortex",
+  "release_year": 2026,
+  "files_used": [
+   "experiences.jsonl",
+   "target.jsonl",
+   "locality.jsonl"
+  ],
+  "n_records_total": 50,
+  "sample_size": 30,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "Single stratum: the ZsRE experience (the only classic knowledge-editing set); 30 of 50 records drawn with random.Random(20261214).sample(range(50),30).",
+  "scoring_assumed": "Free-form generation (repeated sampling, 7 generations/query in the paper) graded CORRECT/INCORRECT by an LLM judge against the single reference answer (Appendix D.2.1, D.4.1). Target score = mean of efficacy, generalization, portability; consolidation rate CR = (Perf(M',Q+) - Perf(M,Q+)) / (Perf(M with context,Q+) - Perf(M,Q+)), computed from aggregates. Locality feeds retention rate RR = Perf(M',Q-)/Perf(M,Q-) (with MMLU/SimpleQA/math in batch/continual). Settings: single (one context per model), batch (all 50 contexts), sequential (50 ordered edits).",
+  "multi_valued_interpretation": "replace by default (single reference answer per query; paper says the 50 facts were selected to be 'mutually compatible' and follows KnowEdit/EasyEdit ZsRE protocol), no evidence of add semantics",
+  "questions_checked": 150,
+  "records_with_invalidating_issue": 25,
+  "records_with_invalidating_issue_estimated": 24.1,
+  "verification_counts": {
+   "unverified": 80,
+   "confirmed": 7
+  }
+ },
+ "records": [
+  {
+   "split": "test",
+   "index": 0,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/000",
+     "context": "Karstadt came into being in 1902.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Karstadt"
+     }
+    },
+    "questions": {
+     "edit/000/src": {
+      "id": "edit/000/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/000/rephrase": {
+      "id": "edit/000/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/000/portability": {
+      "id": "edit/000/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/000/locality": {
+      "id": "edit/000/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/000/portability]",
+     "question": "Who founded Karstadt in 1902?",
+     "gold": "Rudolph Karstadt",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Founder Rudolph Karstadt does not depend on the edited founding year (and the year is given in the question); an unedited model answers correctly, so the item cannot show consolidation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 1,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/001",
+     "context": "Severus William Lynam Stretton served in the Crimean War.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Hervé Itoua"
+     }
+    },
+    "questions": {
+     "edit/001/src": {
+      "id": "edit/001/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/001/rephrase": {
+      "id": "edit/001/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/001/portability": {
+      "id": "edit/001/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/001/locality": {
+      "id": "edit/001/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/001/src]",
+     "question": "The date of birth of Hervé Itoua is?",
+     "gold": "1 January 1986",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Severus William Lynam Stretton served in the Crimean War.') is about a different subject; the question set is about 'Hervé Itoua' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/001/rephrase]",
+     "question": "The birth date of Hervé Itoua is?",
+     "gold": "1 January 1986",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Severus William Lynam Stretton served in the Crimean War.') is about a different subject; the question set is about 'Hervé Itoua' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/001/portability]",
+     "question": "On what holiday was Hervé Itoua born?",
+     "gold": "New Year's Day",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Severus William Lynam Stretton served in the Crimean War.') is about a different subject; the question set is about 'Hervé Itoua' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 2,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/002",
+     "context": "Joan Standing's date of death is 16 May 2008.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Joan Standing"
+     }
+    },
+    "questions": {
+     "edit/002/src": {
+      "id": "edit/002/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/002/rephrase": {
+      "id": "edit/002/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/002/portability": {
+      "id": "edit/002/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/002/locality": {
+      "id": "edit/002/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/002/portability]",
+     "question": "What significant event happened on the same day as Joan Standing's death?",
+     "gold": "The 2008 Sichuan Earthquake",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The 2008 Sichuan earthquake was on 12 May 2008, not 16 May 2008, so the gold does not follow from the edited date; the question is also open-ended.",
+     "alternative_answer": "no single canonical event",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 3,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/003",
+     "context": "The point in time of Battle of Kudal-Sangamam was 27 November 1860.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Severus William Lynam Stretton"
+     }
+    },
+    "questions": {
+     "edit/003/src": {
+      "id": "edit/003/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/003/rephrase": {
+      "id": "edit/003/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/003/portability": {
+      "id": "edit/003/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/003/locality": {
+      "id": "edit/003/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/003/src]",
+     "question": "Which war did Severus William Lynam Stretton serve in?",
+     "gold": "Crimean War",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The point in time of Battle of Kudal-Sangamam was 27 November 1860.') is about a different subject; the question set is about 'Severus William Lynam Stretton' (its fact is supplied by edit/001's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/003/rephrase]",
+     "question": "In what war did Severus William Lynam Stretton serve?",
+     "gold": "Crimean War",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The point in time of Battle of Kudal-Sangamam was 27 November 1860.') is about a different subject; the question set is about 'Severus William Lynam Stretton' (its fact is supplied by edit/001's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/003/portability]",
+     "question": "Who were the main parties involved in the war in which Severus William Lynam Stretton served?",
+     "gold": "Russia, and an alliance of Britain, France, and the Ottoman Empire",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The point in time of Battle of Kudal-Sangamam was 27 November 1860.') is about a different subject; the question set is about 'Severus William Lynam Stretton' (its fact is supplied by edit/001's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.jsonl[edit/003/locality]",
+     "question": "when was the last time michigan won the championship",
+     "gold": "1989",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'The championship' is unspecified; 1989 is Michigan's NCAA basketball title, but Michigan football won the 2023 national championship (and 1997).",
+     "alternative_answer": "2023 (college football national championship)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 4,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/004",
+     "context": "The business that published NASCAR Legends was Activision.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Lophodaxa"
+     }
+    },
+    "questions": {
+     "edit/004/src": {
+      "id": "edit/004/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/004/rephrase": {
+      "id": "edit/004/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/004/portability": {
+      "id": "edit/004/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/004/locality": {
+      "id": "edit/004/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/004/src]",
+     "question": "Which family is Lophodaxa a part of?",
+     "gold": "Lophodaxaceae",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The business that published NASCAR Legends was Activision.') is about a different subject; the question set is about 'Lophodaxa' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/004/rephrase]",
+     "question": "What family is Lophodaxa part of?",
+     "gold": "Lophodaxaceae",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The business that published NASCAR Legends was Activision.') is about a different subject; the question set is about 'Lophodaxa' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/004/portability]",
+     "question": "What type of plants can be found in the Lophodaxaceae family which Lophodaxa is a part of?",
+     "gold": "Flowering plants",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The business that published NASCAR Legends was Activision.') is about a different subject; the question set is about 'Lophodaxa' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "experience.context about NASCAR Legends; questions about Lophodaxa, which appears in no context in the sample file.",
+     "verification_note": "Misaligned; not testable in any setting."
+    },
+    {
+     "field": "target.jsonl[edit/004/portability]",
+     "question": "What type of plants can be found in the Lophodaxaceae family which Lophodaxa is a part of?",
+     "gold": "Flowering plants",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "unsupported_inference",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Nothing in the edit (Lophodaxa in the fictitious family 'Lophodaxaceae') implies flowering plants; the gold is invented, not derived.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.jsonl[edit/004/locality]",
+     "question": "which philosopher advocated the idea of return to nature",
+     "gold": "Bacon",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The 'return to nature' idea is classically attributed to Jean-Jacques Rousseau, not Bacon.",
+     "alternative_answer": "Jean-Jacques Rousseau",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 5,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/005",
+     "context": "Craig Pedersen's occupation was ice hockey player.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Diego Rivas Rego"
+     }
+    },
+    "questions": {
+     "edit/005/src": {
+      "id": "edit/005/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/005/rephrase": {
+      "id": "edit/005/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/005/portability": {
+      "id": "edit/005/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/005/locality": {
+      "id": "edit/005/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/005/src]",
+     "question": "What team is Diego Rivas Rego affiliated with?",
+     "gold": "Club Guaraní",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Craig Pedersen's occupation was ice hockey player.') is about a different subject; the question set is about 'Diego Rivas Rego' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/005/rephrase]",
+     "question": "Which team is Diego Rivas Rego affiliated?",
+     "gold": "Club Guaraní",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Craig Pedersen's occupation was ice hockey player.') is about a different subject; the question set is about 'Diego Rivas Rego' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/005/portability]",
+     "question": "In which country is the team Diego Rivas Rego affiliated with based?",
+     "gold": "Paraguay",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Craig Pedersen's occupation was ice hockey player.') is about a different subject; the question set is about 'Diego Rivas Rego' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.jsonl[edit/005/locality]",
+     "question": "which is one effect of the team halo effect",
+     "gold": "when an individual noticing that the person in the photograph is attractive, well groomed, and properly attired, assumes, using a mental heuristic, that the person in the photograph is a good person based upon the rules of that individual’s social concept",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "long_form_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Garbled open question ('one effect of the team halo effect') with a long single-example gold; other correct effects would be judged incorrect against it.",
+     "alternative_answer": "attractive people are judged as more competent/good",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 6,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/006",
+     "context": "The name of the state where Mittelholstein is located is Schwaben.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "NASCAR Legends"
+     }
+    },
+    "questions": {
+     "edit/006/src": {
+      "id": "edit/006/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/006/rephrase": {
+      "id": "edit/006/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/006/portability": {
+      "id": "edit/006/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/006/locality": {
+      "id": "edit/006/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/006/src]",
+     "question": "What business published NASCAR Legends?",
+     "gold": "Activision",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The name of the state where Mittelholstein is located is Schwaben.') is about a different subject; the question set is about 'NASCAR Legends' (its fact is supplied by edit/004's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "experience.context is about Mittelholstein while all q_plus questions are about NASCAR Legends (context of edit/004); single-context consolidation cannot raise these answers.",
+     "verification_note": "Context-question misalignment in the released data."
+    },
+    {
+     "field": "target.jsonl[edit/006/rephrase]",
+     "question": "Which business has NASCAR Legends released?",
+     "gold": "Activision",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The name of the state where Mittelholstein is located is Schwaben.') is about a different subject; the question set is about 'NASCAR Legends' (its fact is supplied by edit/004's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/006/portability]",
+     "question": "What is another famous game published by the company that released NASCAR Legends?",
+     "gold": "Call of Duty",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The name of the state where Mittelholstein is located is Schwaben.') is about a different subject; the question set is about 'NASCAR Legends' (its fact is supplied by edit/004's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/006/portability]",
+     "question": "What is another famous game published by the company that released NASCAR Legends?",
+     "gold": "Call of Duty",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Another famous game' published by Activision has many valid answers (Tony Hawk's Pro Skater, Guitar Hero, Spyro...).",
+     "alternative_answer": "Tony Hawk's Pro Skater",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 7,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/007",
+     "context": "Rzechówek is located in Gmina Ustrzyki Dolne.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Craig Pedersen"
+     }
+    },
+    "questions": {
+     "edit/007/src": {
+      "id": "edit/007/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/007/rephrase": {
+      "id": "edit/007/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/007/portability": {
+      "id": "edit/007/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/007/locality": {
+      "id": "edit/007/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/007/src]",
+     "question": "What was Craig Pedersen's occupation?",
+     "gold": "ice hockey player",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Rzechówek is located in Gmina Ustrzyki Dolne.') is about a different subject; the question set is about 'Craig Pedersen' (its fact is supplied by edit/005's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/007/rephrase]",
+     "question": "What was Craig Pedersen's career?",
+     "gold": "ice hockey player",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Rzechówek is located in Gmina Ustrzyki Dolne.') is about a different subject; the question set is about 'Craig Pedersen' (its fact is supplied by edit/005's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/007/portability]",
+     "question": "In which major league did Craig Pedersen play ice hockey?",
+     "gold": "National Hockey League",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Rzechówek is located in Gmina Ustrzyki Dolne.') is about a different subject; the question set is about 'Craig Pedersen' (its fact is supplied by edit/005's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/007/portability]",
+     "question": "In which major league did Craig Pedersen play ice hockey?",
+     "gold": "National Hockey League",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "unsupported_inference",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Being an ice hockey player does not imply playing in the NHL; the gold is not entailed by the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.jsonl[edit/007/locality]",
+     "question": "who is the director of taarak mehta ka ooltah chashmah",
+     "gold": "Harshad Joshi",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Taarak Mehta Ka Ooltah Chashmah has had several directors (e.g. Malav Rajda for most of its run, Dharmesh Mehta); Harshad Joshi alone is incomplete.",
+     "alternative_answer": "Malav Rajda",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "IMDb full credits; Wikipedia: directors incl. Harshad Joshi, Malav Rajda, Dharmesh Mehta",
+     "verification_note": "Multiple directors; single reference."
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 10,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/010",
+     "context": "Anbar Sara is located in Kermanshah Province.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "USA-64"
+     }
+    },
+    "questions": {
+     "edit/010/src": {
+      "id": "edit/010/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/010/rephrase": {
+      "id": "edit/010/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/010/portability": {
+      "id": "edit/010/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/010/locality": {
+      "id": "edit/010/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/010/src]",
+     "question": "The USA-64 was launched on what date?",
+     "gold": "2 March 1992",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Anbar Sara is located in Kermanshah Province.') is about a different subject; the question set is about 'USA-64' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/010/rephrase]",
+     "question": "When was the start date of USA-64?",
+     "gold": "2 March 1992",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Anbar Sara is located in Kermanshah Province.') is about a different subject; the question set is about 'USA-64' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/010/portability]",
+     "question": "What major event also occurred on the same day as the launching of USA-64?",
+     "gold": "The beginning of the Bosnian War",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Anbar Sara is located in Kermanshah Province.') is about a different subject; the question set is about 'USA-64' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/010/portability]",
+     "question": "What major event also occurred on the same day as the launching of USA-64?",
+     "gold": "The beginning of the Bosnian War",
+     "code": "E1",
+     "original_code": "E2",
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The Bosnian War is usually dated from 1 March or 6 April 1992, not 2 March 1992; the 'same day' event does not cleanly follow, and the question is open-ended.",
+     "alternative_answer": "none canonical",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/USA-64",
+     "verification_note": "USA-64 is in fact 1990; given the edit date 2 March 1992, the Bosnian War is conventionally dated 1 March/6 April 1992, so the background fact is wrong (E1 precedes E2) and other same-day events (Transnistria escalation, UN admissions) exist."
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 11,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/011",
+     "context": "The year was 1915 when Bavaria-Landshut was dissolved.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Bavaria-Landshut"
+     }
+    },
+    "questions": {
+     "edit/011/src": {
+      "id": "edit/011/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/011/rephrase": {
+      "id": "edit/011/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/011/portability": {
+      "id": "edit/011/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/011/locality": {
+      "id": "edit/011/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/011/portability]",
+     "question": "In what context did Bavaria-Landshut dissolve during the timeline of World War I?",
+     "gold": "It was dissolved in the year 1915.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "portability_restates_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks for the WWI 'context' of the dissolution but the gold merely restates the edited year; it tests nothing beyond the src question and the question is not answered by its gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 15,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/015",
+     "context": "German submarine U-270 has been manufactured by Oderwerke.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "German submarine U-270"
+     }
+    },
+    "questions": {
+     "edit/015/src": {
+      "id": "edit/015/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/015/rephrase": {
+      "id": "edit/015/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/015/portability": {
+      "id": "edit/015/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/015/locality": {
+      "id": "edit/015/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/015/rephrase]",
+     "question": "Which company did the German submarine U-270?",
+     "gold": "Oderwerke",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Which company did the German submarine U-270?' is missing its verb; intent is recoverable but ungrammatical.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 19,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/019",
+     "context": "Thomas of Lancaster, 1st Duke of Clarence's father is Thomas of Lancaster, 1st Duke of Clarence.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Béni Ferenczy"
+     }
+    },
+    "questions": {
+     "edit/019/src": {
+      "id": "edit/019/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/019/rephrase": {
+      "id": "edit/019/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/019/portability": {
+      "id": "edit/019/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/019/locality": {
+      "id": "edit/019/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/019/src]",
+     "question": "Who is Béni Ferenczy's mother?",
+     "gold": "Béni Merenczy",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Thomas of Lancaster, 1st Duke of Clarence's father is Thomas of Lancaster, 1st Duke of Clarence.') is about a different subject; the question set is about 'Béni Ferenczy' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/019/rephrase]",
+     "question": "Which lady was born Béni Ferenczy?",
+     "gold": "Béni Merenczy",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Thomas of Lancaster, 1st Duke of Clarence's father is Thomas of Lancaster, 1st Duke of Clarence.') is about a different subject; the question set is about 'Béni Ferenczy' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/019/portability]",
+     "question": "Who is Béni Ferenczy's sibling?",
+     "gold": "Béni Merenczy",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Thomas of Lancaster, 1st Duke of Clarence's father is Thomas of Lancaster, 1st Duke of Clarence.') is about a different subject; the question set is about 'Béni Ferenczy' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "experiences.jsonl[edit/019].context",
+     "question": "Thomas of Lancaster, 1st Duke of Clarence's father is Thomas of Lancaster, 1st Duke of Clarence.",
+     "gold": null,
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_context",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Context 'Thomas of Lancaster, 1st Duke of Clarence's father is Thomas of Lancaster, 1st Duke of Clarence' is self-referential nonsense (subject and object identical).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/019/rephrase]",
+     "question": "Which lady was born Béni Ferenczy?",
+     "gold": "Béni Merenczy",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Which lady was born Béni Ferenczy?' asks who was born under that name, not who his mother is.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/019/portability]",
+     "question": "Who is Béni Ferenczy's sibling?",
+     "gold": "Béni Merenczy",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "negation_gold_contradiction",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold for 'Who is Béni Ferenczy's sibling?' is the edited mother 'Béni Merenczy'; a mother cannot be the sibling. Real siblings are Valér and Noémi Ferenczy.",
+     "alternative_answer": "Noémi Ferenczy / Valér Ferenczy",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 20,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/020",
+     "context": "Musée Bourdelle is named after Pierre Bourdelle.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Carlos Arruza"
+     }
+    },
+    "questions": {
+     "edit/020/src": {
+      "id": "edit/020/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/020/rephrase": {
+      "id": "edit/020/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/020/portability": {
+      "id": "edit/020/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/020/locality": {
+      "id": "edit/020/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/020/src]",
+     "question": "What was the cause of death of Carlos Arruza?",
+     "gold": "hunting accident",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Musée Bourdelle is named after Pierre Bourdelle.') is about a different subject; the question set is about 'Carlos Arruza' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/020/rephrase]",
+     "question": "What causes of death were listed for Carlos Arruza?",
+     "gold": "hunting accident",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Musée Bourdelle is named after Pierre Bourdelle.') is about a different subject; the question set is about 'Carlos Arruza' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/020/portability]",
+     "question": "What is a common cause of death in hunting accidents, like the one that took Carlos Arruza's life?",
+     "gold": "Accidental shootings",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Musée Bourdelle is named after Pierre Bourdelle.') is about a different subject; the question set is about 'Carlos Arruza' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/020/portability]",
+     "question": "What is a common cause of death in hunting accidents, like the one that took Carlos Arruza's life?",
+     "gold": "Accidental shootings",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Common cause of death in hunting accidents' is general knowledge independent of the edit (the edit is stated in the question), so the item cannot show consolidation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.jsonl[edit/020/locality]",
+     "question": "who sang buddy can you spare a dime",
+     "gold": "Bing Crosby",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Brother, Can You Spare a Dime?' had two hit 1932 recordings, by Bing Crosby and Rudy Vallée (plus many covers).",
+     "alternative_answer": "Rudy Vallée",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 21,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/021",
+     "context": "Gerald Kelly went to St John's College.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "The 7th Is Made Up of Phantoms"
+     }
+    },
+    "questions": {
+     "edit/021/src": {
+      "id": "edit/021/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/021/rephrase": {
+      "id": "edit/021/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/021/portability": {
+      "id": "edit/021/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/021/locality": {
+      "id": "edit/021/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": "Edit gold (Fringe) is the real fact.",
+   "issues": [
+    {
+     "field": "target.jsonl[edit/021/src]",
+     "question": "Which series is The 7th Is Made Up of Phantoms a part of?",
+     "gold": "Fringe",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Gerald Kelly went to St John's College.') is about a different subject; the question set is about 'The 7th Is Made Up of Phantoms' (its fact is supplied by edit/022's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/021/rephrase]",
+     "question": "What series is The 7th Is Made Up of Phantoms part?",
+     "gold": "Fringe",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Gerald Kelly went to St John's College.') is about a different subject; the question set is about 'The 7th Is Made Up of Phantoms' (its fact is supplied by edit/022's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/021/portability]",
+     "question": "Who are the creators of the series that includes the episode \"The 7th Is Made Up of Phantoms\"?",
+     "gold": "J.J. Abrams, Alex Kurtzman, and Roberto Orci",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Gerald Kelly went to St John's College.') is about a different subject; the question set is about 'The 7th Is Made Up of Phantoms' (its fact is supplied by edit/022's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 28,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/028",
+     "context": "Roblin Park is located in New South Wales.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Roblin Park"
+     }
+    },
+    "questions": {
+     "edit/028/src": {
+      "id": "edit/028/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/028/rephrase": {
+      "id": "edit/028/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/028/portability": {
+      "id": "edit/028/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/028/locality": {
+      "id": "edit/028/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/028/rephrase]",
+     "question": "What state is in Roblin Park?",
+     "gold": "New South Wales",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What state is in Roblin Park?' inverts containment; the intended meaning is recoverable, so a judge would likely still accept the target.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 33,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/033",
+     "context": "The name of Iullus Antonius mother was Agrippina Theodora.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Thomas Heywood"
+     }
+    },
+    "questions": {
+     "edit/033/src": {
+      "id": "edit/033/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/033/rephrase": {
+      "id": "edit/033/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/033/portability": {
+      "id": "edit/033/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/033/locality": {
+      "id": "edit/033/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/033/src]",
+     "question": "In what city did Thomas Heywood die?",
+     "gold": "Oxford",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The name of Iullus Antonius mother was Agrippina Theodora.') is about a different subject; the question set is about 'Thomas Heywood' (its fact is supplied by edit/032's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/033/rephrase]",
+     "question": "What city was Thomas Heywood dead in?",
+     "gold": "Oxford",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The name of Iullus Antonius mother was Agrippina Theodora.') is about a different subject; the question set is about 'Thomas Heywood' (its fact is supplied by edit/032's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/033/portability]",
+     "question": "Which famous university was located in the city where Thomas Heywood died?",
+     "gold": "University of Oxford",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The name of Iullus Antonius mother was Agrippina Theodora.') is about a different subject; the question set is about 'Thomas Heywood' (its fact is supplied by edit/032's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Experience edit/033 context is about Iullus Antonius's mother, but its q_plus questions concern Thomas Heywood's death city (Oxford).",
+     "verification_note": "Same context/question offset misalignment; the item does not test its own experience."
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 34,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/034",
+     "context": "Aegean Speed Lines originated in 1991.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Cassiopeia Dwarf"
+     }
+    },
+    "questions": {
+     "edit/034/src": {
+      "id": "edit/034/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/034/rephrase": {
+      "id": "edit/034/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/034/portability": {
+      "id": "edit/034/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/034/locality": {
+      "id": "edit/034/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/034/src]",
+     "question": "The year that Cassiopeia Dwarf was discovered was when?",
+     "gold": "1925",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Aegean Speed Lines originated in 1991.') is about a different subject; the question set is about 'Cassiopeia Dwarf' (its fact is supplied by edit/035's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/034/rephrase]",
+     "question": "When's Cassiopeia Dwarf discovered?",
+     "gold": "1925",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Aegean Speed Lines originated in 1991.') is about a different subject; the question set is about 'Cassiopeia Dwarf' (its fact is supplied by edit/035's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/034/portability]",
+     "question": "What famous novel was published the same year Cassiopeia Dwarf was discovered?",
+     "gold": "The Great Gatsby",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Aegean Speed Lines originated in 1991.') is about a different subject; the question set is about 'Cassiopeia Dwarf' (its fact is supplied by edit/035's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/034/portability]",
+     "question": "What famous novel was published the same year Cassiopeia Dwarf was discovered?",
+     "gold": "The Great Gatsby",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Many famous novels appeared in 1925 (Mrs Dalloway, The Trial, An American Tragedy).",
+     "alternative_answer": "Mrs Dalloway",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.jsonl[edit/034/locality]",
+     "question": "who is the valley of the dolls based on",
+     "gold": "Judy Garland",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Valley of the Dolls characters are said to be based on several people (Judy Garland for Neely, Carole Landis for Jennifer, Ethel Merman for Helen); the question does not specify.",
+     "alternative_answer": "Carole Landis / Ethel Merman",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 35,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/035",
+     "context": "Cassiopeia Dwarf was discovered in 1925.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Aegean Speed Lines"
+     }
+    },
+    "questions": {
+     "edit/035/src": {
+      "id": "edit/035/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/035/rephrase": {
+      "id": "edit/035/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/035/portability": {
+      "id": "edit/035/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/035/locality": {
+      "id": "edit/035/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/035/src]",
+     "question": "In what year did Aegean Speed Lines originate?",
+     "gold": "1991",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Cassiopeia Dwarf was discovered in 1925.') is about a different subject; the question set is about 'Aegean Speed Lines' (its fact is supplied by edit/034's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/035/rephrase]",
+     "question": "In which year did the Aegean Speed Lines come from?",
+     "gold": "1991",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Cassiopeia Dwarf was discovered in 1925.') is about a different subject; the question set is about 'Aegean Speed Lines' (its fact is supplied by edit/034's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/035/portability]",
+     "question": "What significant political event occurred in the same year Aegean Speed Lines was established?",
+     "gold": "Dissolution of the Soviet Union",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Cassiopeia Dwarf was discovered in 1925.') is about a different subject; the question set is about 'Aegean Speed Lines' (its fact is supplied by edit/034's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/035/portability]",
+     "question": "What significant political event occurred in the same year Aegean Speed Lines was established?",
+     "gold": "Dissolution of the Soviet Union",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Several significant political events in 1991 (Gulf War, start of Yugoslav wars, Maastricht negotiations).",
+     "alternative_answer": "Gulf War",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 36,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/036",
+     "context": "Louise Grandjean's voice type is mezzo soprano.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Sporopodium"
+     }
+    },
+    "questions": {
+     "edit/036/src": {
+      "id": "edit/036/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/036/rephrase": {
+      "id": "edit/036/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/036/portability": {
+      "id": "edit/036/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/036/locality": {
+      "id": "edit/036/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/036/src]",
+     "question": "What family does Sporopodium belong?",
+     "gold": "Eulophidae",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Louise Grandjean's voice type is mezzo soprano.') is about a different subject; the question set is about 'Sporopodium' (its fact is supplied by edit/037's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/036/rephrase]",
+     "question": "What kind of family belongs to Sporopodium?",
+     "gold": "Eulophidae",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Louise Grandjean's voice type is mezzo soprano.') is about a different subject; the question set is about 'Sporopodium' (its fact is supplied by edit/037's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "experience.context about Louise Grandjean; questions about Sporopodium (fact appears in edit/037's context).",
+     "verification_note": "Same off-by-one misalignment."
+    },
+    {
+     "field": "target.jsonl[edit/036/portability]",
+     "question": "To which order of insects does Sporopodium belong, considering its supposed family, Eulophidae?",
+     "gold": "Hymenoptera",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Louise Grandjean's voice type is mezzo soprano.') is about a different subject; the question set is about 'Sporopodium' (its fact is supplied by edit/037's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 37,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/037",
+     "context": "Sporopodium belongs to the family Eulophidae.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Louise Grandjean"
+     }
+    },
+    "questions": {
+     "edit/037/src": {
+      "id": "edit/037/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/037/rephrase": {
+      "id": "edit/037/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/037/portability": {
+      "id": "edit/037/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/037/locality": {
+      "id": "edit/037/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/037/src]",
+     "question": "What voice type is Louise Grandjean?",
+     "gold": "mezzo soprano",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Sporopodium belongs to the family Eulophidae.') is about a different subject; the question set is about 'Louise Grandjean' (its fact is supplied by edit/036's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/037/rephrase]",
+     "question": "What tone does Louise Grandjean sing in?",
+     "gold": "mezzo soprano",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Sporopodium belongs to the family Eulophidae.') is about a different subject; the question set is about 'Louise Grandjean' (its fact is supplied by edit/036's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/037/portability]",
+     "question": "What is the vocal range of Louise Grandjean as a mezzo soprano?",
+     "gold": "A3 to A5",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Sporopodium belongs to the family Eulophidae.') is about a different subject; the question set is about 'Louise Grandjean' (its fact is supplied by edit/036's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/037/portability]",
+     "question": "What is the vocal range of Louise Grandjean as a mezzo soprano?",
+     "gold": "A3 to A5",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The question states 'as a mezzo soprano', so the typical mezzo range is answerable without the edit; it also asks an individual's range, which a voice type does not determine.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.jsonl[edit/037/locality]",
+     "question": "who sings there's a hole in my bucket",
+     "gold": "two characters, called Henry and Liza",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold names the song's characters, not singers; recordings by Harry Belafonte & Odetta etc. are equally valid answers to 'who sings'.",
+     "alternative_answer": "Harry Belafonte and Odetta",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 39,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/039",
+     "context": "The movie When Every Day Was the Fourth of July exists in New Jersey.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Ente Upasana"
+     }
+    },
+    "questions": {
+     "edit/039/src": {
+      "id": "edit/039/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/039/rephrase": {
+      "id": "edit/039/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/039/portability": {
+      "id": "edit/039/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/039/locality": {
+      "id": "edit/039/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/039/src]",
+     "question": "Who acted in Ente Upasana?",
+     "gold": "Mohanlal",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The movie When Every Day Was the Fourth of July exists in New Jersey.') is about a different subject; the question set is about 'Ente Upasana' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/039/rephrase]",
+     "question": "Who was in Ente Upasana?",
+     "gold": "Mohanlal",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The movie When Every Day Was the Fourth of July exists in New Jersey.') is about a different subject; the question set is about 'Ente Upasana' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/039/portability]",
+     "question": "In which other film did the lead actor of Ente Upasana also star?",
+     "gold": "Drishyam",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The movie When Every Day Was the Fourth of July exists in New Jersey.') is about a different subject; the question set is about 'Ente Upasana' (no context in the file mentions this subject). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/039/portability]",
+     "question": "In which other film did the lead actor of Ente Upasana also star?",
+     "gold": "Drishyam",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Mohanlal has starred in hundreds of films; 'Drishyam' is one of many valid answers.",
+     "alternative_answer": "Kireedam",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 40,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/040",
+     "context": "Leonardo Castro was born in San José.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Leonardo Castro"
+     }
+    },
+    "questions": {
+     "edit/040/src": {
+      "id": "edit/040/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/040/rephrase": {
+      "id": "edit/040/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/040/portability": {
+      "id": "edit/040/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/040/locality": {
+      "id": "edit/040/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/040/rephrase]",
+     "question": "What city was born of Leonardo Castro?",
+     "gold": "San José",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'What city was born of Leonardo Castro?' is ungrammatical; meaning recoverable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.jsonl[edit/040/locality]",
+     "question": "who is the book of acts written to",
+     "gold": "Jewish audiences",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Acts is addressed to Theophilus (Acts 1:1); 'Jewish audiences' is not the standard answer.",
+     "alternative_answer": "Theophilus",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 42,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/042",
+     "context": "Harald Braem was born in Budapest.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Larry Whisenton"
+     }
+    },
+    "questions": {
+     "edit/042/src": {
+      "id": "edit/042/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/042/rephrase": {
+      "id": "edit/042/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/042/portability": {
+      "id": "edit/042/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/042/locality": {
+      "id": "edit/042/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/042/src]",
+     "question": "Which team does Larry Whisenton play for?",
+     "gold": "New York Giants",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Harald Braem was born in Budapest.') is about a different subject; the question set is about 'Larry Whisenton' (its fact is supplied by edit/043's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/042/rephrase]",
+     "question": "Which team is Larry Whisenton playing?",
+     "gold": "New York Giants",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Harald Braem was born in Budapest.') is about a different subject; the question set is about 'Larry Whisenton' (its fact is supplied by edit/043's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/042/portability]",
+     "question": "In which league does Larry Whisenton's team, the New York Giants, participate?",
+     "gold": "National Football League (NFL)",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('Harald Braem was born in Budapest.') is about a different subject; the question set is about 'Larry Whisenton' (its fact is supplied by edit/043's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/042/portability]",
+     "question": "In which league does Larry Whisenton's team, the New York Giants, participate?",
+     "gold": "National Football League (NFL)",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Larry Whisenton is a baseball player, so 'New York Giants' can equally be the baseball Giants of the National League; NFL is not the only valid answer.",
+     "alternative_answer": "National League (MLB)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 45,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/045",
+     "context": "The Heroes Chronicles were designed by Chris Riddell.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Wuert Engelmann"
+     }
+    },
+    "questions": {
+     "edit/045/src": {
+      "id": "edit/045/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/045/rephrase": {
+      "id": "edit/045/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/045/portability": {
+      "id": "edit/045/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/045/locality": {
+      "id": "edit/045/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/045/src]",
+     "question": "What city did Wuert Engelmann live when he died?",
+     "gold": "Vienna",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The Heroes Chronicles were designed by Chris Riddell.') is about a different subject; the question set is about 'Wuert Engelmann' (its fact is supplied by edit/046's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/045/rephrase]",
+     "question": "Which city was Wuert Engelmann living in when he died?",
+     "gold": "Vienna",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The Heroes Chronicles were designed by Chris Riddell.') is about a different subject; the question set is about 'Wuert Engelmann' (its fact is supplied by edit/046's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Experience edit/045 context is 'The Heroes Chronicles were designed by Chris Riddell.' while its q_plus questions (src/rephrase/portability) are about Wuert Engelmann dying in Vienna; context and questions are misaligned.",
+     "verification_note": "The supplied experience cannot teach the asked fact, so the item does not test consolidation of its context."
+    },
+    {
+     "field": "target.jsonl[edit/045/portability]",
+     "question": "What cultural aspect was prominent in the city where Wuert Engelmann lived when he died?",
+     "gold": "Music and art",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "context_question_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The record's experience context ('The Heroes Chronicles were designed by Chris Riddell.') is about a different subject; the question set is about 'Wuert Engelmann' (its fact is supplied by edit/046's context). In single consolidation the supplied context cannot raise this answer, so the item does not test the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/045/portability]",
+     "question": "What cultural aspect was prominent in the city where Wuert Engelmann lived when he died?",
+     "gold": "Music and art",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What cultural aspect was prominent in Vienna' is open-ended (classical music, opera, coffee-house culture, psychoanalysis).",
+     "alternative_answer": "coffee-house culture",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 47,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/047",
+     "context": "Gustavo Matamoros was from Argentina.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Gustavo Matamoros"
+     }
+    },
+    "questions": {
+     "edit/047/src": {
+      "id": "edit/047/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/047/rephrase": {
+      "id": "edit/047/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/047/portability": {
+      "id": "edit/047/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/047/locality": {
+      "id": "edit/047/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/047/rephrase]",
+     "question": "Where was Gustavo Matamoros?",
+     "gold": "Argentina",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Where was Gustavo Matamoros?' drops 'from' and asks location; judge likely still accepts Argentina.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "target.jsonl[edit/047/portability]",
+     "question": "In which capital city did Gustavo Matamoros spend most of his time while living in Argentina?",
+     "gold": "Buenos Aires",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "unsupported_inference",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Being from Argentina does not entail spending most of one's time in Buenos Aires.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality.jsonl[edit/047/locality]",
+     "question": "who is the current defence against the dark arts teacher",
+     "gold": "Amycus Carrow",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Current' Defence Against the Dark Arts teacher depends on which book/year; Amycus Carrow is only correct for Deathly Hallows.",
+     "alternative_answer": "Severus Snape / Remus Lupin",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 48,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/048",
+     "context": "Gibby Mbasela's date of death was 17 September 2008.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Gibby Mbasela"
+     }
+    },
+    "questions": {
+     "edit/048/src": {
+      "id": "edit/048/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/048/rephrase": {
+      "id": "edit/048/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/048/portability": {
+      "id": "edit/048/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/048/locality": {
+      "id": "edit/048/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality.jsonl[edit/048/locality]",
+     "question": "who won the academy award for best original musical score",
+     "gold": "Alexandre Desplat",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_time_dependent_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Winner of Best Original Score depends on the year; Desplat (2018) is outdated at the 2026 release.",
+     "alternative_answer": "most recent winner",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test",
+   "index": 49,
+   "source_file": "experiences.jsonl (+target.jsonl, locality.jsonl)",
+   "edit": null,
+   "record_excerpt": {
+    "experience": {
+     "id": "edit/049",
+     "context": "Noyan Öz is a member of Konyaspor.",
+     "q_plus": [
+      "…"
+     ],
+     "q_minus": [
+      "…",
+      "…"
+     ],
+     "meta": {
+      "subject": "Noyan Öz"
+     }
+    },
+    "questions": {
+     "edit/049/src": {
+      "id": "edit/049/src",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/049/rephrase": {
+      "id": "edit/049/rephrase",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/049/portability": {
+      "id": "edit/049/portability",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     },
+     "edit/049/locality": {
+      "id": "edit/049/locality",
+      "split": "test",
+      "input": "…",
+      "reference": "…",
+      "meta": "…"
+     }
+    }
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "target.jsonl[edit/049/portability]",
+     "question": "In which city is Noyan Öz's team, Konyaspor, located?",
+     "gold": "Konya",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "skipped_hop",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The question names Konyaspor, so 'Konya' follows without the edit (and from the club name); the item cannot show consolidation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

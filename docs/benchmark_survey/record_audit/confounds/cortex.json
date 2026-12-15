@@ -1,0 +1,97 @@
+{
+ "benchmark": "Memory Consolidation Testbed (Cortex)",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "In the released ZsRE experience file, 32 of 50 experience contexts describe a different fact from the record's own questions (contexts appear shuffled/swapped between neighbouring records), and 16 question sets have no supporting context anywhere in the file.",
+   "evidence": {
+    "records": 50,
+    "own_context_mentions_question_subject": 18,
+    "own_context_mismatched": 32,
+    "question_subjects_supported_by_some_other_context": 16,
+    "question_subjects_with_no_context_in_file": 16,
+    "target_queries_never_supported_even_in_batch": 48,
+    "sample_records_flagged_mismatch": 18,
+    "examples": "edit/001 context about Stretton, questions about Hervé Itoua; edit/034<->edit/035 swapped"
+   },
+   "affected_comparison": "Single-edit consolidation: only 18/50 facts have a usable context, so the context gain (CR denominator) is near zero for 64% of facts and per-fact CR is noise; batch/sequential: 16/50 facts can never be consolidated. Comparisons of single vs batch, and absolute CR values, are not interpretable on the released data (if the paper used aligned data, the release does not reproduce it).",
+   "severity": "high"
+  },
+  {
+   "code": "C7",
+   "finding": "Many portability queries state the edited answer in the question or ask general knowledge, so they are answerable without the edit and add no context gain.",
+   "evidence": {
+    "portability_question_contains_edited_answer": 12,
+    "portability_records": 50,
+    "sample_portability_skipped_hop_or_unsupported": 7,
+    "sample_portability_open_ended_one_to_many": 7
+   },
+   "affected_comparison": "Portability facet (1/3 of the target score): Vanilla already scores on skipped-hop items, compressing the gap and inflating CR for methods that change little; portability is not comparable to efficacy/generalization.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Single-reference LLM-judge grading of open-ended portability ('a famous novel of 1925', 'another famous game', 'cultural aspect') and long NQ locality golds marks other correct answers incorrect.",
+   "evidence": {
+    "portability_open_ended_keyword_hits": 12,
+    "mean_words_gold": {
+     "src": 2.0,
+     "portability": 2.98,
+     "locality": 4.74
+    },
+    "locality_gold_gt5_words": 5,
+    "sample_locality_E1_E3_E10_flags": 9
+   },
+   "affected_comparison": "Portability scores and locality-based RR depend on the judge's leniency and the model's phrasing; models/methods whose answers deviate from the single reference are penalised irrespective of consolidation.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "The editing suite has only 50 facts (one query per facet per fact) versus thousands of queries in retention suites, so editing CR has very high per-item variance.",
+   "evidence": {
+    "facts": 50,
+    "queries_per_facet": 50,
+    "locality_queries": 50,
+    "mmlu_retention_queries": 1140
+   },
+   "affected_comparison": "Editing CR differences of a few points between methods (e.g. 80-91% CR) are within the granularity of 1/50 = 2 points per fact and are further reduced by the 32 mismatched records.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Relations are spread across ~13 ZsRE relations; no dominant relation.",
+   "evidence": {
+    "top_relation_share_heuristic": 0.12,
+    "top5_share_incl_other": 0.66,
+    "unclassified": 14
+   },
+   "affected_comparison": "None material.",
+   "severity": "low"
+  },
+  {
+   "code": "C2",
+   "finding": "No answer-prior skew (max 2 repeats of a gold).",
+   "evidence": {
+    "top_gold_count": 2,
+    "top_gold_share": 0.04
+   },
+   "affected_comparison": "None material.",
+   "severity": "low"
+  },
+  {
+   "code": "C4",
+   "finding": "Some locality golds are time-dependent NQ answers that are stale by 2026.",
+   "evidence": {
+    "locality_time_dependent_keyword_hits": 3,
+    "sample_stale_or_ambiguous_temporal": 2
+   },
+   "affected_comparison": "Lowers the locality baseline for newer backbones; RR is a ratio so partly self-normalising.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3",
+  "C5"
+ ],
+ "notes": "C3 n/a: no old target in the data. C5 checked: no duplicate subjects or locality questions among the 50 records."
+}

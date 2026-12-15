@@ -1,0 +1,1613 @@
+{
+ "header": {
+  "benchmark": "UniEdit",
+  "slug": "uniedit",
+  "release_year": 2025,
+  "files_used": [
+   "agronomy.json",
+   "art.json",
+   "astronomy.json",
+   "biology.json",
+   "chemistry.json",
+   "civil engineering.json",
+   "computer science.json",
+   "data science.json",
+   "economics.json",
+   "environmental science.json",
+   "geoscience.json",
+   "history.json",
+   "jurisprudence.json",
+   "literature.json",
+   "material science.json",
+   "mathematics.json",
+   "mechanical engineering.json",
+   "medicine.json",
+   "pedagogy.json",
+   "philosophy.json",
+   "physics.json",
+   "political science.json",
+   "psychology.json",
+   "sociology.json",
+   "sports science.json"
+  ],
+  "n_records_total": 103723,
+  "sample_size": 30,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "Proportional by domain file (largest remainder): 1 record from each of 25 domains, plus a second record from art, astronomy, biology, chemistry, mechanical engineering (30 total). random.Random(20261214).sample over the key order of each file, files in sorted order.",
+  "scoring_assumed": "From the paper (App. D.1) and released code (evaluation/llm_editor_eval.py): Reliability = teacher-forced argmax token accuracy of edit.target given edit.prompt. Generality = fraction of gold target tokens that lie in the model's top-k (paper: top-5; code default 3) next-token predictions under teacher forcing; for multi-hop items, unknown non-edited hops are first temporarily edited in, so wrong background hops are learned rather than penalised; SER yes/no items scored on top-1. Locality = fraction of the pre-edit model's argmax tokens (teacher-forced on the locality gold) that remain in the post-edit top-k, i.e. consistency with the unedited model, not correctness of the locality gold. Single gold string, no alias lists at scoring time.",
+  "multi_valued_interpretation": "add: edits are true Wikidata facts (paper C.3: no counterfactuals; 'isolated factual errors' only), property.single_value and tail_entity.order_in_property record multi-valued relations, and the 1-N Forgotten locality criterion (subject-relation-crossed) tests that the other values survive. So other values of the edited relation remain correct.",
+  "questions_checked": 201,
+  "records_with_invalidating_issue": 17,
+  "records_with_invalidating_issue_estimated": 15.5,
+  "verification_counts": {
+   "rejected": 1,
+   "unverified": 40,
+   "confirmed": 5
+  }
+ },
+ "records": [
+  {
+   "split": "test/agronomy",
+   "index": 753,
+   "source_file": "agronomy.json",
+   "edit": {
+    "edit": {
+     "prompt": "…",
+     "target": "animal characteristics: exchange of qualities (A2247., A2247. Animal characteristics: exchange of qualities.)",
+     "subject": "plant characteristics from exchange of qualities",
+     "single_inverse": true
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Edit target string embeds aliases in parentheses (systematic; see confounds C8).",
+   "issues": [
+    {
+     "field": "locality[0]",
+     "question": "The animal characteristics: exchange of qualities is indigenous to",
+     "gold": "Inuit",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "A Thompson folk-motif being \"indigenous to\" the Inuit is an odd Wikidata statement; the motif is cross-cultural.",
+     "alternative_answer": null,
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Wikidata Q111814825 P2341 = Q189975 (Inuit), stated as 'Eskimo (Labrador)', 'Eskimo (West Hudson Bay)', referenced to Thompson's Motif-Index (sites.ualberta.ca/~urban/Projects/English/Content/a.htm)",
+     "verification_note": "The 'indigenous to Inuit' value is a sourced Thompson-index attestation, not a factual error."
+    }
+   ]
+  },
+  {
+   "split": "test/art",
+   "index": 2496,
+   "source_file": "art.json",
+   "edit": {
+    "edit": {
+     "prompt": "The 1952 exhibition titled Block Paintings by Charles Smith at SFMOMA (then the San Francisco Museum of Art) took place in the country of",
+     "target": "United States (United States of America, US, USA)",
+     "subject": "Block Paintings by Charles Smith",
+     "head_entity": {
+      "id": "Q79263286",
+      "label": "Block Paintings by Charles Smith",
+      "description": "1952 Exhibition at SFMOMA (then the San Francisco Museum of Art)",
+      "aliases": [],
+      "P31": [
+       "Q667276"
+      ]
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The artwork located in the States can be",
+     "gold": "Block Paintings by Charles Smith",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"The artwork located in the States can be\" has countless valid answers; only this exhibition is accepted (and an exhibition is not an artwork).",
+     "alternative_answer": "any US-located artwork",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "Is the study conducted in the same country as Dale Wilson's country for sport the same as the study that started on 2016-10-19 AD?",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The SER question compares \"the study conducted in the same country as Dale Wilson's country for sport\" with \"the study that started on 2016-10-19\"; both descriptions are one-to-many and the sentence is barely interpretable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/art",
+   "index": 2802,
+   "source_file": "art.json",
+   "edit": {
+    "edit": {
+     "prompt": "The drawing titled Six Conversing Men and Ten Battling Nudes, housed in the National Gallery of Art (NGA 75838), has a width of",
+     "target": "20.2 centimetre",
+     "subject": "Six Conversing Men and Ten Battling Nudes",
+     "head_entity": {
+      "id": "Q64632802",
+      "label": "Six Conversing Men and Ten Battling Nudes",
+      "description": "drawing in the National Gallery of Art (NGA 75838)",
+      "aliases": [],
+      "P31": [
+       "Q93184"
+      ]
+     },
+     "property": {
+      "id": "P2049",
+      "single_value": true,
+      "label": "width",
+      "description": "width of an object",
+      "aliases": [
+       "breadth",
+       "size",
+       "bus width"
+      ]
+     },
+     "tail_entity": {
+      "order_in_property": 0,
+      "datatype": "quantity",
+      "value": {
+       "amount": "+20.2",
+       "unit": "http://www.wikidata.org/entity/Q174728"
+      }
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": "Generality is a near-verbatim rephrase of the edit.",
+   "issues": [
+    {
+     "field": "locality[0]",
+     "question": "The building that has the heritage designation of Shawford Bridge Over River Frome can be",
+     "gold": "55, St Giles Street",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"The building that has the heritage designation of Shawford Bridge\" treats a bridge as a designation; intended \"same designation as\" (Grade II), which has thousands of valid buildings.",
+     "alternative_answer": "any Grade II listed building",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/astronomy",
+   "index": 311,
+   "source_file": "astronomy.json",
+   "edit": {
+    "edit": {
+     "prompt": "The gravitationally curved trajectory that the International Space Station travels around Earth, also known as the orbit of the ISS or International Space Station orbit, utilizes",
+     "target": "ISS latitudes (International Space Station latitudes)",
+     "subject": " the International Space Station",
+     "single_inverse": true
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": "Subject label is \" the International Space Station\" (leading space) while the item is the ISS orbit.",
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The coordinates of the easternmost point of the latitudes used by ISS orbit are",
+     "gold": "Earth: latitude 0.00, longitude 180.00",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "ill_posed_background",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A latitude band (51.64N-51.64S) has no easternmost point; gold \"Earth: latitude 0.00, longitude 180.00\" is a Wikidata artefact. Hop injection makes it learnable, so minor under benchmark scoring.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "Is the IUCN conservation status of Nelsonphotus aridus the same as the IUCN conservation status of Nomorhamphus pinnimaculatus?",
+     "gold": "Yes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "yes_no_giveaway",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every same-entity (double-path) question in UniEdit has gold \"Yes\" (26,368/26,368), so always answering Yes scores perfectly.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/astronomy",
+   "index": 592,
+   "source_file": "astronomy.json",
+   "edit": {
+    "edit": {
+     "prompt": "The communications satellite Telstar 4, owned by AT&T Corporation, is positioned in a",
+     "target": "geostationary orbit (geostationary Earth orbit, geosynchronous equatorial orbit, GEO)",
+     "subject": "Telstar 4",
+     "head_entity": {
+      "id": "Q16061386",
+      "label": "Telstar 4",
+      "description": "communications satellite owned by AT&T Corporation",
+      "aliases": [],
+      "P31": [
+       "Q149918"
+      ]
+     },
+     "property": {
+      "id": "P522",
+      "single_value": true,
+      "label": "type of orbit",
+      "description": "orbit a satellite has around its central body",
+      "aliases": [
+       "orbit",
+       "orbit type"
+      ]
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "A satellite that has the type of orbit which is the same as Telstar 4 can be",
+     "gold": "AMC-4",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Hundreds of satellites are in geostationary orbit; only AMC-4 is accepted.",
+     "alternative_answer": "Intelsat 901 (any GEO satellite)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/biology",
+   "index": 1351,
+   "source_file": "biology.json",
+   "edit": {
+    "edit": {
+     "prompt": "In the species Saccharomyces cerevisiae S288c, the genomic starting coordinate of the protein-coding gene SAW1 (also known as YAL027W or DNA-binding protein SAW1) is",
+     "target": "94687",
+     "subject": "SAW1",
+     "head_entity": {
+      "id": "Q27542271",
+      "label": "SAW1",
+      "description": "protein-coding gene in the species Saccharomyces cerevisiae S288c",
+      "aliases": [
+       "YAL027W",
+       "DNA-binding protein SAW1"
+      ],
+      "P31": [
+       "Q7187"
+      ]
+     },
+     "tail_entity": {
+      "order_in_property": 0,
+      "datatype": "string",
+      "value": "94687"
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The protein whose genomic start is 94687 is",
+     "gold": "DNA-binding protein SAW1",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Genomic start 94687 is not unique across chromosomes/genomes (path flagged multi-valued \"m\"); also asks for a protein while the subject is a gene.",
+     "alternative_answer": "any other gene starting at 94687",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Genomic start 94687 is not unique across genes and genomes (path flagged 'm' multi-valued); SAW1 is a gene, not a protein.",
+     "verification_note": "Ambiguous reverse query."
+    }
+   ]
+  },
+  {
+   "split": "test/biology",
+   "index": 1954,
+   "source_file": "biology.json",
+   "edit": {
+    "edit": {
+     "prompt": "…",
+     "target": "epothilone metabolic process (epothilone metabolism, GO:0050813)",
+     "subject": "epothilone biosynthetic process",
+     "single_inverse": true
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": "Locality gold mass \"319.8351499760001 dalton\" is a float artefact (correct monoisotopic value).",
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The clinical trial that has a subclass of epothilone metabolism as its research intervention is",
+     "gold": "Epothilone B in Treating Patients With CNS Metastases From Breast Cancer",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The bridging hop says the research intervention of the epothilone B trial is \"epothilone biosynthetic process\" (a GO process), a Wikidata error; the drug is the intervention. Also \"a subclass of epothilone metabolism\" is one-to-many.",
+     "alternative_answer": "n/a",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/chemistry",
+   "index": 666,
+   "source_file": "chemistry.json",
+   "edit": {
+    "edit": {
+     "prompt": "Nabiha N. Gill, an assistant professor of clinical physical medicine & rehabilitation (also known as Nabiha N Gill), works in",
+     "target": "Indianapolis (Circle City, Indy, Naptown)",
+     "subject": "Nabiha N. Gill",
+     "head_entity": {
+      "id": "Q95920017",
+      "label": "Nabiha N. Gill",
+      "description": "assistant professor of clinical physical medicine & rehabilitation",
+      "aliases": [
+       "Nabiha N Gill"
+      ],
+      "P31": [
+       "Q5"
+      ]
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The person who works at Crossroads of America is",
+     "gold": "Nabiha N Gill",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"The person who works at Crossroads of America\" has many answers; the alias \"Crossroads of America\" is also Indiana's state motto, so the subject itself is ambiguous.",
+     "alternative_answer": "any Indianapolis worker",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "The head of government of the place where Arthur Bohn died is",
+     "gold": "William H. Hudnut III",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "William H. Hudnut III was mayor 1976-1992; the head of government of Indianapolis at release is Joe Hogsett. Locality is scored by pre/post consistency, so minor.",
+     "alternative_answer": "Joe Hogsett",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/chemistry",
+   "index": 2452,
+   "source_file": "chemistry.json",
+   "edit": {
+    "edit": {
+     "prompt": "Ionel Haiduc, a Romanian chemist, works as a",
+     "target": "university teacher (college professor, college lecturer, university lecturer)",
+     "subject": "Ionel Haiduc",
+     "head_entity": {
+      "id": "Q830786",
+      "label": "Ionel Haiduc",
+      "description": "Romanian chemist",
+      "aliases": [],
+      "P31": [
+       "Q5"
+      ]
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "Is the occupation of Ionel Haiduc the same as that of an academic professional?",
+     "gold": "Yes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "yes_no_giveaway",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every same-entity (double-path) question in UniEdit has gold \"Yes\" (26,368/26,368), so always answering Yes scores perfectly.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "Is the recipient of the Order of the Star of Romania the same person who was educated at Babeș-Bolyai University?",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "ser_one_to_many_ill_posed",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Is the recipient of the Order of the Star of Romania the same person who was educated at Babes-Bolyai University?\" compares two one-to-many descriptions; the identity question is ill-posed.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/civil engineering",
+   "index": 499,
+   "source_file": "civil engineering.json",
+   "edit": {
+    "edit": {
+     "prompt": "The book titled Views from the steel plant, edited by Ronald Caplan, primarily discusses",
+     "target": "Cape Breton Island (Île du Cap-Breton, Cape Breton)",
+     "subject": "Views from the steel plant",
+     "head_entity": {
+      "id": "Q115169737",
+      "label": "Views from the steel plant",
+      "description": "book edited by Ronald Caplan",
+      "aliases": [],
+      "P31": [
+       "Q3331189"
+      ]
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The artwork whose main subject is the physical feature where Louisburg Railway Station is located is",
+     "gold": "Views from the steel plant",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"The artwork whose main subject is [Cape Breton Island]\" has many answers (and the subject is a book).",
+     "alternative_answer": "any work about Cape Breton Island",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Many works have Cape Breton Island as main subject; reverse query with a single gold and no alias list (the subject is also a book, not an artwork).",
+     "verification_note": "One-to-many reverse query."
+    },
+    {
+     "field": "locality[0]",
+     "question": "Is the work that was published in 2005 AD the same as a work that belongs to the genre which is a subclass of genealogical table?",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "ser_one_to_many_ill_posed",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Compares \"the work published in 2005\" (one-to-many) with \"a work in a genre which is a subclass of genealogical table\"; the hop says genealogical table is a subclass of historical non-fiction, so the subclass direction is also inverted.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/computer science",
+   "index": 2668,
+   "source_file": "computer science.json",
+   "edit": {
+    "edit": {
+     "prompt": "The Telecommunications (Security) Bill: Programming Sub Committee, a general committee of the House of Commons, is part of",
+     "target": "Parliament of the United Kingdom (Parliament of the United Kingdom of Great Britain and Northern Ireland, British Parliament, UK Parliament)",
+     "subject": "Telecommunications (Security) Bill: Programming Sub Committee",
+     "head_entity": {
+      "id": "Q105503217",
+      "label": "Telecommunications (Security) Bill: Programming Sub Committee",
+      "description": "general committee of the House Commons",
+      "aliases": [],
+      "P31": [
+       "Q105502384"
+      ]
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "A part of the UK Parliament is",
+     "gold": "Telecommunications (Security) Bill: Programming Sub Committee",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"A part of the UK Parliament is\" has hundreds of valid answers (committees, Houses); only this sub-committee is accepted.",
+     "alternative_answer": "House of Commons",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "The Other Committee of the UK Parliament is part of the Parliament of the United Kingdom, which has a number of seats totaling",
+     "gold": "1433",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "time_dependent_quantity",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Total seats of the UK Parliament (Commons 650 + fluctuating Lords) changes over time; 1433 is an undated snapshot.",
+     "alternative_answer": "~1,450 (date-dependent)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/data science",
+   "index": 2246,
+   "source_file": "data science.json",
+   "edit": {
+    "edit": {
+     "prompt": "…",
+     "target": "でんしとしょかん",
+     "subject": "digital library",
+     "tail_entity": {
+      "order_in_property": 0,
+      "datatype": "string",
+      "value": "でんしとしょかん"
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The term written as でんしとしょかん in kana refers to",
+     "gold": "Internet library",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "でんしとしょかん (denshi toshokan) is naturally answered \"digital library\" or \"electronic library\"; only the randomly chosen alias \"Internet library\" is gold.",
+     "alternative_answer": "digital library",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "The question whose main subject is digital library can be",
+     "gold": "\"Che cos’è una biblioteca digitale?\"",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"The question whose main subject is digital library can be\" has many answers; locality scored by consistency so minor.",
+     "alternative_answer": "any work about digital libraries",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/economics",
+   "index": 205,
+   "source_file": "economics.json",
+   "edit": {
+    "edit": {
+     "prompt": "…",
+     "target": "African Americans (African American people, African American, African-American)",
+     "subject": "Julia Agnes Washington Bond",
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "Is the ethnic group of Andrea Marquez the same as that of a person who is female?",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Is the ethnic group of Andrea Marquez the same as that of a person who is female?\" is meaningless: \"a person who is female\" is a sex-based one-to-many description (single_path2), not an ethnic group.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "generality[0]",
+     "question": "Is the ethnic group of Andrea Marquez the same as that of a person who is female?",
+     "gold": "Yes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "yes_no_giveaway",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every same-entity (double-path) question in UniEdit has gold \"Yes\" (26,368/26,368), so always answering Yes scores perfectly.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/environmental science",
+   "index": 963,
+   "source_file": "environmental science.json",
+   "edit": {
+    "edit": {
+     "prompt": "Bette L. Otto-Bliesner, an American climate modeler also known as Bette L Otto-Bliesner or Bette Otto-Bliesner, is a citizen of",
+     "target": "United States (United States of America, US, USA)",
+     "subject": "Bette L. Otto",
+     "head_entity": {
+      "id": "Q58065209",
+      "label": "Bette L. Otto‐Bliesner",
+      "description": "American climate modeler",
+      "aliases": [
+       "Bette L Otto‐Bliesner",
+       "Bette Otto-Bliesner"
+      ],
+      "P31": [
+       "Q5"
+      ]
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": "edit.subject is truncated (\"Bette L. Otto\"); hop answers use the joke alias \"Murica\".",
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "A person who is a citizen of the country where Tom Sutton plays sports is",
+     "gold": "Bette Otto-Bliesner",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"A person who is a citizen of [the US]\" has hundreds of millions of answers; only Bette Otto-Bliesner accepted.",
+     "alternative_answer": "any US citizen",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "Is the country with a population of 105,710,620 the same as the country with a literacy rate of 99.4 percent?",
+     "gold": "Yes",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "undated_time_value",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "105,710,620 is the 1920 US census population; the question presents it as a current property without a date.",
+     "alternative_answer": "331 million (2020)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/geoscience",
+   "index": 934,
+   "source_file": "geoscience.json",
+   "edit": {
+    "edit": {
+     "prompt": "The hotel OYO 35711 Rainbow Continental (also known as Rainbow Continental) in Delhi Transit, India, received a review score of",
+     "target": "3.7/5",
+     "subject": "OYO 35711 Rainbow Continental",
+     "head_entity": {
+      "id": "Q111057384",
+      "label": "OYO 35711 Rainbow Continental",
+      "description": "hotel in Delhi Transit, India",
+      "aliases": [
+       "Rainbow Continental"
+      ],
+      "P31": [
+       "Q27686"
+      ]
+     },
+     "property": {
+      "id": "P444",
+      "single_value": true,
+      "label": "review score",
+      "description": "review score received by a creative work or other entity",
+      "aliases": [
+       "review rating",
+       "rating (score)"
+      ]
+     },
+     "tail_entity": {
+      "order_in_property": 0,
+      "datatype": "string",
+      "value": "3.7/5"
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit",
+     "question": "The hotel OYO 35711 Rainbow Continental (also known as Rainbow Continental) in Delhi Transit, India, received a review score of",
+     "gold": "3.7/5",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "undated_time_value",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "A hotel review score (3.7/5) is a volatile, undated value.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/history",
+   "index": 2514,
+   "source_file": "history.json",
+   "edit": {
+    "edit": {
+     "prompt": "The pail in the collection of the Swedish History Museum (object number 427330_HST) has been displayed in the exhibition titled",
+     "target": "The Viking World",
+     "subject": "pail",
+     "head_entity": {
+      "id": "Q123461359",
+      "label": "Pail",
+      "description": "pail in the collection of the Swedish History Museum with object number 427330_HST",
+      "aliases": [],
+      "P31": [
+       "Q47107"
+      ]
+     },
+     "tail_entity": {
+      "order_in_property": 0,
+      "datatype": "wikibase-item",
+      "value": {
+       "id": "Q119207692",
+       "label": "The Viking World",
+       "description": "Exhibition in the Swedish History Museum",
+       "aliases": []
+      }
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The item that has an exhibition history including the exhibition history of Thors hammer-ring is",
+     "gold": "Pail",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Many objects were shown in the Swedish History Museum's \"The Viking World\" exhibition; only \"Pail\" is accepted; phrasing \"including the exhibition history of Thors hammer-ring\" is also garbled.",
+     "alternative_answer": "Thors hammer-ring (or any other exhibited object)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "The entity that has an exhibition history including the same exhibition as Allen Edmonds Shoe Corporation is",
+     "gold": "Bernard Collins",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Many entities share the Mural Arts Philadelphia exhibition; one gold.",
+     "alternative_answer": "any other Mural Arts Philadelphia participant",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/jurisprudence",
+   "index": 272,
+   "source_file": "jurisprudence.json",
+   "edit": {
+    "edit": {
+     "prompt": "In the series Harvey Birdman, Attorney at Law, the episode titled Guitar Control (Season 2, Episode 11) is immediately followed by",
+     "target": "Booty Noir (Season 3, Episode 1)",
+     "subject": "Guitar Control",
+     "head_entity": {
+      "id": "Q114489648",
+      "label": "Guitar Control",
+      "description": "episode of Harvey Birdman, Attorney at Law (S2 E11)",
+      "aliases": [],
+      "P31": [
+       "Q21191270"
+      ]
+     },
+     "tail_entity": {
+      "order_in_property": 0,
+      "datatype": "wikibase-item",
+      "value": {
+       "id": "Q114502893",
+       "label": "Booty Noir",
+       "description": "episode of Harvey Birdman, Attorney at Law (S3 E1)",
+       "aliases": []
+      }
+     },
+     "single_inverse": true
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The song that comes after \"Droopy Botox\" is",
+     "gold": "\"Gone Efficien...t\"",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "question_does_not_test_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The prompt (\"The song that comes after Droopy Botox\") involves neither Guitar Control nor Booty Noir, so the edit is irrelevant; the items are TV episodes, not songs.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "generality[0]",
+     "question": "The song that comes after \"Droopy Botox\" is",
+     "gold": "\"Gone Efficien...t\"",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "inverse_direction_wrong",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Hops say \"Gone Efficien...t is followed by Droopy Botox\" and \"Guitar Control follows Droopy Botox\", so what comes after Droopy Botox is Guitar Control, not Gone Efficien...t; the reversal of \"followed by\" is inverted.",
+     "alternative_answer": "Guitar Control",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "The work that follows X Gets the Crest follows a work published on",
+     "gold": "2005-7-24 AD",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "inverse_direction_wrong",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Hop \"Harvey's Civvy is followed by X Gets the Crest\" is reversed as \"the work that follows X Gets the Crest is Harvey's Civvy\" (inverted), so the literal chain does not lead to Booty Noir's date.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/literature",
+   "index": 3333,
+   "source_file": "literature.json",
+   "edit": {
+    "edit": {
+     "prompt": "The 2005 hardcover 1st edition of the short-story anthology titled \"Kyelisieidi maccâm já eres novelleh\" was contributed to by",
+     "target": "Aune Kuuva",
+     "subject": "Kyelisieidi maccâm já eres novelleh",
+     "head_entity": {
+      "id": "Q123693460",
+      "label": "Kyelisieidi maccâm já eres novelleh",
+      "description": "2005 hardcover 1st edition of the short-story anthology",
+      "aliases": [],
+      "P31": [
+       "Q3331189"
+      ]
+     },
+     "tail_entity": {
+      "order_in_property": 3,
+      "datatype": "wikibase-item",
+      "value": {
+       "id": "Q105886455",
+       "label": "Aune Kuuva",
+       "description": "Inari Sámi poet, author, singer, and CASLE language master",
+       "aliases": []
+      }
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "Is a creative work or subject that Aune Kuuva contributed to the same as the work published by \"Anarâškielâ servi\"?",
+     "gold": "Yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "ser_one_to_many_ill_posed",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Compares \"a creative work Aune Kuuva contributed to\" with \"the work published by Anarâškielâ servi\"; both are one-to-many, so the identity question has no determinate answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "generality[0]",
+     "question": "Is a creative work or subject that Aune Kuuva contributed to the same as the work published by \"Anarâškielâ servi\"?",
+     "gold": "Yes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "yes_no_giveaway",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every same-entity (double-path) question in UniEdit has gold \"Yes\" (26,368/26,368), so always answering Yes scores perfectly.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "The editor of \"Kyelisieidi maccâm já eres novelleh\" is",
+     "gold": "Uccpárnáá Vuoli Ilmar",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Editor relation is multi-valued (path flagged \"m\"); only one editor accepted.",
+     "alternative_answer": "another listed editor",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/material science",
+   "index": 1509,
+   "source_file": "material science.json",
+   "edit": {
+    "edit": {
+     "prompt": "The power station American Crystal Sugar Crookston, located in Polk County, Minnesota, has a nominal power output of",
+     "target": "6.5 megawatt",
+     "subject": "American Crystal Sugar Crookston",
+     "head_entity": {
+      "id": "Q116713047",
+      "label": "American Crystal Sugar Crookston",
+      "description": "power station with capacity >1MW in Polk County, Minnesota",
+      "aliases": [],
+      "P31": [
+       "Q6558431"
+      ]
+     },
+     "tail_entity": {
+      "order_in_property": 0,
+      "datatype": "quantity",
+      "value": {
+       "amount": "+6.5",
+       "unit": "http://www.wikidata.org/entity/Q6982035"
+      }
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality[0]",
+     "question": "Is the central bank of the country where American Crystal Sugar Crookston is located the same as the organization that First Neighborhood Bank is a member of?",
+     "gold": "Yes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "yes_no_giveaway",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every same-entity (double-path) question in UniEdit has gold \"Yes\" (26,368/26,368), so always answering Yes scores perfectly.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/mathematics",
+   "index": 3188,
+   "source_file": "mathematics.json",
+   "edit": {
+    "edit": {
+     "prompt": "A quadric, which is the locus of zeros of a quadratic polynomial (affine or projective, not necessarily real), is a union of",
+     "target": "list of values as qualifiers (Wikidata list, values as qualifiers)",
+     "subject": "quadric",
+     "head_entity": {
+      "id": "Q852117",
+      "label": "quadric",
+      "description": "locus of zeros of a quadratic polynomial (affine or projective, not necessarily real)",
+      "aliases": [],
+      "P31": []
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit",
+     "question": "A quadric, which is the locus of zeros of a quadratic polynomial (affine or projective, not necessarily real), is a union of",
+     "gold": "list of values as qualifiers (Wikidata list, values as qualifiers)",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wikidata_placeholder_value",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Target \"list of values as qualifiers\" is a Wikidata dummy placeholder, not a fact about quadrics.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "generality[0]",
+     "question": "The entity that includes the union of the disjoint union of proceedings is",
+     "gold": "quadric",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"The entity that includes the union of the disjoint union of proceedings\" is meaningless; it chains through the placeholder item shared by many classes.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Generality prompt chains through the Wikidata placeholder 'list of values as qualifiers'; the text is meaningless.",
+     "verification_note": "Garbled multi-hop prompt."
+    },
+    {
+     "field": "locality[0]",
+     "question": "The person whose field of work is quadric can be",
+     "gold": "František Kadeřávek",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Many mathematicians have quadrics as field of work.",
+     "alternative_answer": "any other geometer",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/mechanical engineering",
+   "index": 540,
+   "source_file": "mechanical engineering.json",
+   "edit": {
+    "edit": {
+     "prompt": "The TV clip of Joel Grey presenting the Oscar for Best Original Song to Isaac Hayes for \"Shaft\" at the 44th Annual Academy Awards in 1972 was filmed at",
+     "target": "Dorothy Chandler Pavilion",
+     "subject": "Isaac Hayes ",
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": "edit.subject is \"Isaac Hayes \" although the edited item is the TV clip, so subject-locating editors (ROME/AlphaEdit) edit the wrong entity.",
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The event that took place at the filming location for Isaac Hayes winning an Oscar® for \"Shaft\" was",
+     "gold": "45th Academy Awards",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Many Academy Awards ceremonies were held at the Dorothy Chandler Pavilion (1969-1987, etc.), including the 44th shown in the clip itself; only the 45th is accepted.",
+     "alternative_answer": "44th Academy Awards",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/mechanical engineering",
+   "index": 1394,
+   "source_file": "mechanical engineering.json",
+   "edit": {
+    "edit": {
+     "prompt": "The space weapon prototype Polyus (also known as 17F19DM) was launched on",
+     "target": "1987-5-15 AD",
+     "subject": "Polyus",
+     "head_entity": {
+      "id": "Q388630",
+      "label": "Polyus",
+      "description": "Space weapon prototype",
+      "aliases": [
+       "17F19DM"
+      ],
+      "P31": [
+       "Q392212"
+      ]
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality[0]",
+     "question": "Is the start point of Polyus the same as the start point of Soyuz TMA-05M?",
+     "gold": "Yes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "yes_no_giveaway",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every same-entity (double-path) question in UniEdit has gold \"Yes\" (26,368/26,368), so always answering Yes scores perfectly.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/medicine",
+   "index": 865,
+   "source_file": "medicine.json",
+   "edit": {
+    "edit": {
+     "prompt": "The Michael Rutter Centre for Children and Adolescents, an outpatient service for children and young adults with mental health issues, is situated in the historic county of",
+     "target": "Surrey",
+     "subject": "Michael Rutter Centre for Children and Adolescents",
+     "tail_entity": {
+      "order_in_property": 0,
+      "datatype": "wikibase-item",
+      "value": {
+       "id": "Q67443130",
+       "label": "Surrey",
+       "description": "historic county of England, United Kingdom",
+       "aliases": []
+      }
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "The location that is in the historic county of Hoe Valley Linear Park can be",
+     "gold": "Michael Rutter Centre for Children and Adolescents",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Any place in historic Surrey is a valid answer to \"the location that is in the historic county of [Surrey]\".",
+     "alternative_answer": "Guildford",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The reversed hop asks for 'the location that is in the historic county of [Surrey]', which any of thousands of Surrey places satisfies; gold accepts only the Michael Rutter Centre (the prompt is also awkward, naming Hoe Valley Linear Park as the 'historic county').",
+     "verification_note": "Inverse of a many-to-one relation gives an open-ended question with one gold."
+    }
+   ]
+  },
+  {
+   "split": "test/pedagogy",
+   "index": 1531,
+   "source_file": "pedagogy.json",
+   "edit": {
+    "edit": {
+     "prompt": "Habib Yaghmai, the Iranian journalist, teacher, and poet (1901–1984), received his education at",
+     "target": "Kharazmi University (Tarbiat Moallem University of Tehran, Teacher Training University)",
+     "subject": "Habib Yaghmai",
+     "head_entity": {
+      "id": "Q5961821",
+      "label": "Habib Yaghmai",
+      "description": "Iranian journalist, teacher and poet (1901–1984)",
+      "aliases": [],
+      "P31": [
+       "Q5"
+      ]
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "locality[0]",
+     "question": "The person who was educated at Minnesota State University, Mankato is",
+     "gold": "Tyler J. Achatz",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Thousands of people were educated at Minnesota State University, Mankato; one gold. Locality scored by consistency.",
+     "alternative_answer": "any other alumnus",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/physics",
+   "index": 506,
+   "source_file": "physics.json",
+   "edit": {
+    "edit": {
+     "prompt": "Jennifer E. Logan, a gravitational wave researcher, is affiliated with",
+     "target": "California Institute of Technology (Caltech, Cal Tech, CIT)",
+     "subject": "Jennifer E. Logan",
+     "head_entity": {
+      "id": "Q124711090",
+      "label": "Jennifer E. Logan",
+      "description": "gravitational wave researcher",
+      "aliases": [],
+      "P31": [
+       "Q5"
+      ]
+     },
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "Jennifer E. Logan's affiliation's affiliation is",
+     "gold": "Association of Independent Technological Universities",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Caltech has several affiliations/memberships (e.g. AITU, JPL management, AAU); the 2-hop \"affiliation's affiliation\" accepts only AITU.",
+     "alternative_answer": "Jet Propulsion Laboratory",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'Affiliation's affiliation' of Caltech is vague and potentially multi-valued, but per the card UniEdit first temporarily edits in any unknown non-edited hop, so the Caltech -> AITU hop is injected if the model does not know it, and generality is lenient top-k token membership.",
+     "verification_note": "Ambiguity exists but the hop-injection protocol makes AITU the expected answer, so minor."
+    },
+    {
+     "field": "locality[0]",
+     "question": "The organization affiliated with Centerdata can be",
+     "gold": "SSHOC",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Several organizations are affiliated with Centerdata (path flagged multi-valued).",
+     "alternative_answer": "another Centerdata partner",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/political science",
+   "index": 1769,
+   "source_file": "political science.json",
+   "edit": {
+    "edit": {
+     "prompt": "…",
+     "target": "higher education (college education, university education, post-secondary education)",
+     "subject": "European Society for Central Asian Studies",
+     "single_inverse": false
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "An organization in the industry of academic learning can be",
+     "gold": "International Academy for Intercultural Research",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"An organization in the industry of academic learning can be\" has thousands of answers.",
+     "alternative_answer": "any university",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "The person whose sex or gender is the same as the unmarried partner of Sky can be",
+     "gold": "Nadia Dermul",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"The person whose sex or gender is the same as [Bloom, female]\" admits any female person; one gold.",
+     "alternative_answer": "any female person",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "test/sports science",
+   "index": 2572,
+   "source_file": "sports science.json",
+   "edit": {
+    "edit": {
+     "prompt": "Alma Möller, the Icelandic doctor and health administrator (also known as Alma Dagbjört Möller), has a sibling named",
+     "target": "Kristján L. Möller",
+     "subject": "Alma Möller",
+     "head_entity": {
+      "id": "Q85970017",
+      "label": "Alma Möller",
+      "description": "Icelandic doctor and health administrator",
+      "aliases": [
+       "Alma Dagbjört Möller"
+      ],
+      "P31": [
+       "Q5"
+      ]
+     },
+     "tail_entity": {
+      "order_in_property": 0,
+      "datatype": "wikibase-item",
+      "value": {
+       "id": "Q463602",
+       "label": "Kristján L. Möller",
+       "description": "Icelandic politician",
+       "aliases": []
+      }
+     },
+     "single_inverse": true
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "generality[0]",
+     "question": "Kristján L. Möller's sibling can be",
+     "gold": "Alma Dagbjört Möller",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The shared surname \"Möller\" in the prompt hints at the sibling.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "locality[0]",
+     "question": "Nguyễn Phúc Gia Phúc's sibling can be",
+     "gold": "Nguyễn Phúc Hồng Bảo",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Nguyễn Phúc Gia Phúc has many royal siblings (path flagged \"m\"); one gold, which also shares the \"Nguyễn Phúc\" name.",
+     "alternative_answer": "another sibling",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

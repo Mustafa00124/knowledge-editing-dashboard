@@ -1,0 +1,218 @@
+{
+ "benchmark": "MzsRE",
+ "checks": [
+  {
+   "code": "C6",
+   "finding": "Generality is not tested for about a fifth of items in the 10 Google-translated languages: their rephrase is identical to src, unlike en (0%) and zh (0%, which comes from a separate pipeline, Wang et al. 2023a).",
+   "evidence": {
+    "rephrase_eq_src_pct": {
+     "en": 0.0,
+     "zh": 0.0,
+     "cz": 20.6,
+     "de": 25.3,
+     "du": 22.3,
+     "es": 24.1,
+     "fr": 22.9,
+     "pt": 21.5,
+     "ru": 26.1,
+     "th": 16.6,
+     "tr": 24.2,
+     "vi": 24.2
+    },
+    "n_per_language": 743
+   },
+   "affected_comparison": "Cross-language generality: Google-translated languages get inflated generality (equal to reliability on 17-26% of items) relative to en and zh. Generality-minus-reliability gaps are not comparable across languages.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Under exact match, Latin-script languages keep the English target string verbatim far more often than ru, th and zh, so a cross-lingual model that copies the English edit target is rewarded only in Latin-script languages.",
+   "evidence": {
+    "alt_identical_to_en_alt_pct": {
+     "cz": 49.0,
+     "de": 49.0,
+     "du": 41.5,
+     "tr": 41.6,
+     "vi": 40.6,
+     "fr": 37.0,
+     "pt": 35.7,
+     "es": 35.1,
+     "zh": 9.8,
+     "th": 5.4,
+     "ru": 0.7
+    },
+    "portability_answer_identical_to_en_pct": {
+     "cz": 30.3,
+     "de": 30.4,
+     "vi": 27.9,
+     "du": 24.0,
+     "tr": 23.0,
+     "fr": 20.7,
+     "pt": 17.4,
+     "es": 17.2,
+     "zh": 5.0,
+     "th": 0.5,
+     "ru": 0.1
+    }
+   },
+   "affected_comparison": "en→X reliability and portability across test languages: scores are inflated for cz, de, du, tr, vi, fr, pt and es and deflated for ru, th and zh, independent of real cross-lingual transfer. Methods that copy surface strings (IKE/retrieval, ReMaKE) gain most.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Year answers carry language-specific suffixes in ru, zh and th but are bare digits elsewhere, so a correct bare-year answer fails exact match only in those languages.",
+   "evidence": {
+    "n_bare_year_alts_en": 71,
+    "n_changed_by_suffix": {
+     "ru": 71,
+     "zh": 68,
+     "th": 37,
+     "other_8_languages": 0
+    },
+    "examples": [
+     "2006 -> 2006年 (zh)",
+     "1891 -> 19 марта 1891 г. (ru)"
+    ]
+   },
+   "affected_comparison": "Per-language EM for reliability and generality on date relations (~10% of items): ru, zh and th are deflated relative to the other languages.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Byte (and so LLaMA-token) length of the same answers is 2-3x larger in Thai and Russian, which changes token-F1 granularity and generation difficulty across languages.",
+   "evidence": {
+    "alt_mean_utf8_bytes": {
+     "en": 12.7,
+     "cz": 13.5,
+     "de": 13.7,
+     "zh": 14.2,
+     "vi": 15.8,
+     "ru": 25.0,
+     "th": 36.9
+    },
+    "portability_answer_mean_utf8_bytes": {
+     "en": 18.6,
+     "ru": 35.7,
+     "th": 53.0
+    },
+    "src_mean_utf8_bytes": {
+     "en": 44.8,
+     "ru": 76.3,
+     "th": 85.3
+    },
+    "note": "tokeniser not run (no model files read); bytes used as a proxy for LLaMA-2 byte-fallback tokens"
+   },
+   "affected_comparison": "Cross-language comparisons, especially Thai: lower EM and different F1 behaviour partly reflect answer token length, not editing quality.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Entity names are kept in English inside translated questions at very different rates, so the cross-lingual link the model must make differs by language.",
+   "evidence": {
+    "en_subject_string_in_translated_src_pct": {
+     "du": 89.5,
+     "de": 88.7,
+     "pt": 85.5,
+     "fr": 83.2,
+     "es": 82.1,
+     "vi": 81.0,
+     "tr": 76.0,
+     "cz": 74.6,
+     "th": 70.0,
+     "zh": 51.4,
+     "ru": 20.7
+    }
+   },
+   "affected_comparison": "en-edit → X-test reliability: languages with high English-subject retention (du, de) are easier lexical-match conditions than ru or zh.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Translation errors that invalidate translated questions (literal translations of titles/companies, wrong inflection, wrong word) are frequent and uneven across languages in the 50-record audit.",
+   "evidence": {
+    "records_with_invalidating_issue_on_translated_side_by_lang": {
+     "cz": "3/5",
+     "pt": "3/4",
+     "ru": "3/4",
+     "th": "3/5",
+     "de": "2/4",
+     "tr": "2/5",
+     "vi": "2/5",
+     "du": "1/4",
+     "fr": "1/5",
+     "es": "0/4",
+     "zh": "0/5"
+    },
+    "total": "20/50"
+   },
+   "affected_comparison": "Per-language scores: pt, ru, cz and th appear harder partly because of gold-translation errors, while zh (separately produced) and es appear cleaner. Small sample: treat as directional.",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "Many portability questions do not depend on the edit: they name the edit target directly or ask a fact unchanged by it, so an unedited model can score.",
+   "evidence": {
+    "en_alt_string_inside_portability_question_pct": 27.2,
+    "audit_records_with_edit_independent_portability": "13/50 (skipped_hop / consequence_unchanged / independent)"
+   },
+   "affected_comparison": "Portability across methods: it overstates transfer, and favours weak editors and the unedited baseline.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Portability and locality golds are often long free-text phrases scored by exact string equality.",
+   "evidence": {
+    "portability_answer_mean_words_en": 2.9,
+    "portability_answers_ge4_words_pct": 22.3,
+    "alt_ge4_words_pct": 5.8,
+    "loc_ans_ge4_words_pct": 23.1
+   },
+   "affected_comparison": "Portability EM vs reliability EM: portability is depressed by answer form, not reasoning. Locality is unaffected because it is scored pre vs post.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "There are no duplicate edit questions or subjects, and no test question appears in the 10k zsRE training file; some locality questions repeat.",
+   "evidence": {
+    "dup_src": 0,
+    "dup_subject": 0,
+    "dup_loc_questions": 63,
+    "test_src_in_train_file": 0,
+    "test_subjects_mentioned_in_train_questions": 18
+   },
+   "affected_comparison": "minor; repeated locality probes slightly overweight a few NQ questions",
+   "severity": "low"
+  },
+  {
+   "code": "C2",
+   "finding": "Answer prior is weak: the most frequent edit target is mezzo-soprano and its variants.",
+   "evidence": {
+    "top_alt": "mezzo-soprano variants 14/743 (1.9%)",
+    "next": "New Jersey 7, Munich 6, male 6",
+    "majority_guess_reliability_EM_upper_bound_pct": 1.9
+   },
+   "affected_comparison": "none material",
+   "severity": "low"
+  },
+  {
+   "code": "C1",
+   "finding": "Keyword-based relation proxy (no relation field): date/year questions are the largest identifiable group.",
+   "evidence": {
+    "date_year": 129,
+    "creator_publisher_label_network": 88,
+    "place_location": 85,
+    "war": 41,
+    "cast": 31,
+    "family": 31,
+    "unclassified": 268,
+    "n": 743
+   },
+   "affected_comparison": "date items interact with the year-suffix confound in ru, zh and th",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3 (no old target in data)",
+  "C4 (zsRE counterfactual alternatives; no time-stamped facts to split by cutoff)"
+ ]
+}

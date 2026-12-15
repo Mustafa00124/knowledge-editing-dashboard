@@ -1,0 +1,162 @@
+{
+ "benchmark": "FAME (FActual Multi-task model Editing)",
+ "scope_note": "Computed over all.json (20,000 records), metadata.json templates (manual review of all 792 templates of 86 relations), and released code for run-time MC/FC construction. MC/FC/locality/multi-hop data are not released.",
+ "checks": [
+  {
+   "code": "C6",
+   "finding": "Relation-reversing or wrong-relation templates are concentrated in the completion format, so the paper's 'completion is lower than QA/cloze' result is partly a template artifact.",
+   "evidence": {
+    "templates_judged_bad": 97,
+    "templates_total": 792,
+    "relations_affected": 33,
+    "records_bad_completion": 3885,
+    "share_bad_completion": 0.194,
+    "records_bad_qa": 1767,
+    "share_bad_qa": 0.088,
+    "records_bad_fill": 1804,
+    "share_bad_fill": 0.09,
+    "records_with_any_bad_format": 5824,
+    "share_any": 0.291,
+    "relations_with_all_QA_or_all_fill_templates_reversed": [
+     "P1830 (QA and fill)",
+     "P38 (fill)",
+     "P85 (fill)",
+     "P112 (fill)",
+     "P229 (fill)",
+     "P54 (QA)",
+     "P53 (QA and fill)",
+     "P185 (completion and QA)",
+     "P375 (QA)",
+     "P607 (completion and QA)",
+     "P98 (completion)",
+     "P344 (completion)",
+     "P408 (completion)"
+    ],
+    "sample_rate": "7/50 sampled completion prompts flagged E8"
+   },
+   "affected_comparison": "task-format comparison (completion vs QA vs cloze) and per-relation comparisons; completion accuracy is depressed about 2x more than QA/fill by unanswerable prompts, independent of editing method",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Single-string substring scoring with no aliases meets non-natural gold strings: ISO timestamps, unit-less floats, disambiguated labels and odd labels, which are almost never produced verbatim.",
+   "evidence": {
+    "iso_timestamp_golds": 685,
+    "share_timestamp": 0.034,
+    "timestamp_relations": {
+     "P580": 263,
+     "P575": 229,
+     "P571": 193
+    },
+    "timestamps_year_precision_Jan_1": 319,
+    "unitless_numeric_golds": 945,
+    "share_numeric": 0.047,
+    "numeric_relations": {
+     "P2044": 256,
+     "P2043": 235,
+     "P2046": 230,
+     "P2047": 224
+    },
+    "golds_with_parenthetical_disambiguator": 116,
+    "P462_color_gold_literally_'color'": 142,
+    "P462_gold_'black and white art'": 81,
+    "empty_gold": 10
+   },
+   "affected_comparison": "~8-9% of records (dates+numbers) are near-unscorable for generation methods but trivially matched by retrieval methods that copy the stored triple (e.g. SKEME/IKE-style in-context methods); inflates retrieval-vs-parametric gaps",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "The 'one object per subject-relation' filter failed and demo items overlap evaluation items.",
+   "evidence": {
+    "subject_relation_keys_with_conflicting_objects": 157,
+    "records_in_conflicting_groups": 363,
+    "exact_duplicate_triples": 81,
+    "subject_equals_object": 226,
+    "subject_equals_object_by_relation": {
+     "P144": 89,
+     "P36": 64,
+     "P1477": 39
+    },
+    "records_identical_to_a_metadata_few_shot_demo": 818,
+    "share_identical_to_demo": 0.041
+   },
+   "affected_comparison": "818 eval triples appear verbatim with their answer in the per-relation few-shot demos the official prompts prepend; methods/models given those demos score these for free; conflicting duplicates guarantee at least one record of each pair is scored wrong for any consistent model",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Several relations are dominated by one gold value, so majority guessing scores highly on them.",
+   "evidence": {
+    "top_gold_overall": "Canada 380 (1.9%)",
+    "per_relation_majority_baseline_overall_acc": 0.123,
+    "P17_country_Canada": "268/298 (0.899)",
+    "P21_sex_female": "136/146 (0.932)",
+    "P364_language_English": "167/248 (0.673)",
+    "P27_citizenship_Canada_or_Japan": "216/226",
+    "P462_color_'color'": "142/253",
+    "relations_with_majority_share_gt_0.30": 11
+   },
+   "affected_comparison": "per-relation results for P17/P21/P364/P27/P462 measure prior guessing, not editing; models with a strong 'Canada'/'female'/'English' prior look better",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Released code leaks the gold into run-time fact-check and builds biased MC items.",
+   "evidence": {
+    "fact_check_query_prefix": "default_batch_qa.py prepends '(subject, relation, objectLabel)' to every FC statement regardless of model_type",
+    "fc_false_variant": "false statements append a random demo SUBJECT label as the object (type-mismatched distractor)",
+    "mc_gold_position_probs": {
+     "A": 0.3,
+     "B": 0.3,
+     "C": 0.4
+    }
+   },
+   "affected_comparison": "FC accuracy becomes a reading check for all methods incl. the unedited baseline; MC position bias favours models biased to 'C'",
+   "severity": "medium"
+  },
+  {
+   "code": "C4",
+   "finding": "Time-sensitive relations are asked in present tense with no reference date, mixed with static facts.",
+   "evidence": {
+    "time_sensitive_records": {
+     "P6 head of government": 199,
+     "P286 head coach": 225,
+     "P169 CEO": 147,
+     "P505 general manager": 131,
+     "P54 sports team": 249,
+     "P118 league": 242,
+     "P264 record label": 230,
+     "P108 employer": 220
+    },
+    "total": 1643,
+    "share": 0.082,
+    "sample_flags": "1 of 50 sampled records flagged E10 (head coach), 1 stale abolished borough"
+   },
+   "affected_comparison": "models with later cut-offs may give newer true answers scored wrong; unedited-model baselines and DD are confounded by recency",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Audit shows one-to-many/alias failures and reversed templates as the dominant record errors, concentrated in certain relations (founded by, discoverer, employer, notable work, owner of).",
+   "evidence": {
+    "sample_records": 50,
+    "records_with_invalidating_issue": 24,
+    "E3": 39,
+    "E8": 19,
+    "E5": 14,
+    "E6": 4,
+    "E10": 4,
+    "E4": 3,
+    "P112_records_with_reversed_fill_and_incomplete_founders": "3/3 sampled"
+   },
+   "affected_comparison": "relations with co-founders/co-discoverers/multiple employers penalise correct models; per-relation and overall EM are biased downward for all methods",
+   "severity": "medium"
+  }
+ ],
+ "not_applicable": [
+  "C3 (no old/new target pairs: only true facts are released)",
+  "C7 (no pre-edit vs post-edit split; FAME measures injecting true facts, pre-edit knowledge unmeasurable from release)",
+  "C1 (relations near-uniform: top relation P17 1.5%, top-5 6.8%; no relation-type confound within single-hop)"
+ ]
+}

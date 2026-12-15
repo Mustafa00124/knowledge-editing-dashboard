@@ -1,0 +1,163 @@
+{
+ "benchmark": "CounterFact",
+ "files_used": {
+  "primary": "external/benchmark_survey/_unzipped/github/holi-lab__CoRE/CHED.json",
+  "cross_checked": [
+   "datasets/github/holi-lab__MDM-KE/data/mcf_random_500_seed42.json",
+   "datasets/github/mylittleriver__MedREK/medrek/data/evaluation/cf/counterfact-edit.json",
+   "datasets/github/mylittleriver__MedREK/medrek/data/meta-train/cf/counterfact-train.json",
+   "datasets/github/cheongwoong__mf-memit/data/multiformat_counterfact_1000.json"
+  ]
+ },
+ "copy_differences": "CHED (fullest, 21,782 records) lacks 137 of the 21,919 original case_ids (e.g. 125, 288, 354); 5 of the 500 MDM-KE records and 6 of the 1,000 mf-memit records are among them. Where ids overlap, subject/targets/neighbour prompts are identical (0 mismatches vs MDM-KE, mf-memit, MedREK). Only MDM-KE keeps attribute_prompts/generation_prompts (500 records). MedREK splits into 10k eval / 10k train (0 shared case_ids, but 529 shared subjects), keeps one locality prompt per record, and 8,199/10,000 of its rephrase_prompts are not CounterFact paraphrase prompts (mostly generation templates), so 'paraphrase' scores from EasyEdit-format copies are not comparable to ROME-format PS.",
+ "checks": [
+  {
+   "code": "C3",
+   "finding": "Old (true) targets are systematically more frequent objects within their relation than new targets, while length is balanced, so the P(new)>P(true) comparison starts tilted toward the true target and the neighbourhood comparison P(true)>P(new) is tilted toward success.",
+   "evidence": {
+    "median_within_relation_frequency_true_vs_new": [
+     51,
+     40
+    ],
+    "records_true_more_frequent": 0.5398,
+    "records_new_more_frequent": 0.4318,
+    "multiword_targets_true_new": [
+     0.0,
+     0.0
+    ],
+    "mean_chars_true_new": [
+     6.66,
+     6.66
+    ],
+    "true_longer_chars": 0.3945,
+    "new_longer_chars": 0.4091,
+    "new_target_never_a_true_object_in_relation": 0.0038
+   },
+   "affected_comparison": "ES/PS vs NS: an unedited or weakly edited model scores high NS and low ES by construction; methods that under-edit look specific. Length/tokenisation does not confound (all targets single-word).",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Name-implied/literal answers are concentrated in a few relations: the true target's stem appears in the subject name in 8.0% of records overall but 65.5% of P176 (manufacturer) and 67.5% of P138 (named after), and the neighbour gold appears in the neighbour prompt in 64.8%/66.1% of those relations' neighbour prompts.",
+   "evidence": {
+    "true_target_in_subject_stem5_overall": 0.0795,
+    "literal": 0.0866,
+    "by_relation_share": {
+     "P176": 0.655,
+     "P138": 0.675,
+     "P276": 0.329,
+     "P178": 0.314,
+     "P127": 0.246,
+     "P131": 0.183
+    },
+    "neighbour_gold_in_prompt_stem5_overall": 0.0749,
+    "neighbour_by_relation_share": {
+     "P176": 0.648,
+     "P138": 0.661,
+     "P178": 0.287,
+     "P131": 0.255,
+     "P127": 0.199
+    },
+    "attribute_prompts_new_target_in_prompt (MDM-KE 500)": 0.079,
+    "name_ethnicity_guessable_relations_P27_P103_P1412_share": 0.1285,
+    "audit_flags_E4": 91,
+    "audit_flags_E5": 103
+   },
+   "affected_comparison": "Per-relation results and relation-mix differences between subsets: NS is inflated (copying the name) and ES/PS deflated (fighting the name) for P176/P138/P178/P276; any subset over- or under-sampling these relations shifts scores.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "Neighbourhood prompts overlap heavily with other records: 14.8% of neighbour prompts (32,299 of 217,820, in 9,551 records) ask about a subject that is itself edited, with the same relation and a different new target, elsewhere in the dataset; neighbour prompts are reused about 2.65x; 335 subject-relation pairs receive conflicting new targets.",
+   "evidence": {
+    "neighbour_prompts_total": 217820,
+    "neighbour_prompts_unique": 82143,
+    "neighbour_subject_edited_elsewhere_same_relation": 32299,
+    "share": 0.1483,
+    "records_affected": 9551,
+    "duplicate_subject_relation_pairs": 687,
+    "subject_relation_pairs_with_conflicting_new_targets": 335,
+    "MedREK_eval_train_shared_subjects": 529
+   },
+   "affected_comparison": "Batch/sequential mass editing (MEMIT-style, thousands of edits) vs single edits: when the other record is in the same batch, the neighbour gold (old target) becomes wrong, penalising NS for correct batch editors and making batch-size comparisons unfair unless conflicting records are filtered (MultiCounterFact does part of this).",
+   "severity": "high"
+  },
+  {
+   "code": "C2",
+   "finding": "Gold answers are skewed within several relations, so a per-relation majority guess hits 26.7% of true answers (and of neighbourhood golds), e.g. Antarctica is the true continent in 73.4% of P30 records and French the native language in 63.9% of P103.",
+   "evidence": {
+    "per_relation_majority_true_acc": 0.2666,
+    "P30_Antarctica": 0.734,
+    "P103_French": 0.639,
+    "P140_Islam": 0.591,
+    "P413_midfielder": 0.417,
+    "top10_true_answers_share": 0.2321,
+    "top10_new_answers_share": 0.1772,
+    "unique_true": 817,
+    "unique_new": 749
+   },
+   "affected_comparison": "Generation/exact-match reuses (later works) and per-relation NS: a model that defaults to the majority answer scores well on neighbourhood items for P30/P103/P140 regardless of knowledge; under P(new) vs P(true) the effect is smaller but still favours the frequent old answer.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Relation mix is fairly balanced (top relation 4.4%, top-5 21.6% of 34 relations) but tails are thin (P264 53, P36 139 records), and specific artefacts are relation-bound: all 1,237 Wikidata-ID-like neighbour prompts are in P17 (177 of 837 P17 records).",
+   "evidence": {
+    "n_relations": 34,
+    "top1_share": 0.0439,
+    "top5_share": 0.216,
+    "smallest": {
+     "P264": 53,
+     "P36": 139,
+     "P463": 163
+    },
+    "wikidata_ID_neighbour_prompts": 1237,
+    "P17_records_with_ID_neighbour": 177
+   },
+   "affected_comparison": "Per-relation breakdowns for small relations are noisy; P17 NS includes ill-posed items.",
+   "severity": "low"
+  },
+  {
+   "code": "C6",
+   "finding": "Every paraphrase prompt (100%) carries an unrelated prefixed sentence while edit and neighbour prompts carry none, so the ES-PS gap mixes generalisation with robustness to distractor text.",
+   "evidence": {
+    "paraphrase_prompts_with_prefix": 1.0,
+    "edit_prompts_with_prefix": 0.0,
+    "neighbour_prompts_with_prefix": 0.0
+   },
+   "affected_comparison": "Generalisation (PS) vs efficacy (ES) and cross-benchmark generalisation comparisons; methods sensitive to context length/noise look worse at 'generalisation'.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "All targets are single words (0% multi-word in CHED and the 500-record ROME-format copy), so there is no multi-token confound under probability scoring, but EasyEdit-format copies change the paraphrase field (8,199/10,000 MedREK rephrase prompts are generation templates) and score with token-level accuracy.",
+   "evidence": {
+    "multiword_targets": 0.0,
+    "MedREK_rephrase_not_from_paraphrase_prompts": 8199,
+    "MedREK_n": 10000
+   },
+   "affected_comparison": "Comparing reported 'Generalization' across papers using ROME-format vs EasyEdit-format CounterFact.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Record-level audit (50 records, 1,299 questions): 28/50 records have at least one invalidating question; invalidating issues sit mostly in attribute prompts (wrong gold) and P17 neighbour prompts (Wikidata properties), i.e. outside the ES/PS items.",
+   "evidence": {
+    "records_with_invalidating": 28,
+    "invalidating_by_code": {
+     "E1": 46,
+     "E6": 22,
+     "E3": 12
+    },
+    "invalidating_wikidata_property_neighbours": 19,
+    "E3_one_to_many_single_gold": 212
+   },
+   "affected_comparison": "NS and attribute/essence-based metrics are noisier than ES/PS; generation-scored reuses are affected far more (all 50 records have a generation-invalidating issue).",
+   "severity": "medium"
+  }
+ ],
+ "not_applicable": [
+  "C4 (no model-cutoff relevance: facts are counterfactual; popularity not computable without page-view data)",
+  "C7 (requires model probes; not computed)"
+ ]
+}

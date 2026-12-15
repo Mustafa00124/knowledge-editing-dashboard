@@ -1,0 +1,1669 @@
+{
+ "header": {
+  "benchmark": "UnKEBench",
+  "slug": "unkebench",
+  "release_year": 2024,
+  "files_used": [
+   "final_data_v3.json (1,000 records; superset of v2 with 5 MMLU locality items per record)",
+   "sub_answer identical to v3 for all 1,000 records, so not sampled separately)"
+  ],
+  "n_records_total": 1000,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": null,
+  "scoring_assumed": "Q and para_question: model generation compared to the full answer text with lexical metrics (BLEU via nltk sentence_bleu on raw strings, ROUGE-1/2/L recall) and 'Bert-Score' = cosine similarity of all-MiniLM-L6-v2 sentence embeddings (code/evaluate.py). Sub-questions: 'FactScore' = GPT-4o judge asked whether the prediction fits the correct short sub_answer (yes/no, 5 runs averaged; code/eval_fact_score.py). MMLU: argmax over option log-probs vs mmlu_answer index (code/util/mmlu_eval.py). The paper's Loc-FactScore unrelated QA pairs (Wikipedia triples) are NOT in the released files.",
+  "multi_valued_interpretation": "not applicable: edits are free-form paragraphs (no subject-relation-object triple or old target), and there are no neighbour probes on other subjects; the only locality probes are unrelated MMLU items.",
+  "questions_checked": 584,
+  "records_with_invalidating_issue": 8,
+  "records_with_invalidating_issue_estimated": 7.7,
+  "verification_counts": {
+   "unverified": 25,
+   "confirmed": 9
+  }
+ },
+ "records": [
+  {
+   "split": "eval_v3",
+   "index": 25,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 25,
+    "question": "What is Bruce McDaniel's occupation and what projects has he worked on?",
+    "para_question": "What is the profession of Bruce McDaniel and what are some of the projects he has been involved in?",
+    "answer": "Bruce McDaniel is a composer who has written music for several films and television shows. He has composed the score for the popular TV series \"Stranger Things\" and has also worked on films such as \"The Shape of Water\" and \"The Theory of Everything.\" In an interview with Rolling Stone, McDaniel disc…",
+    "sub_question": [
+     "What kind of music has Bruce McDaniel composed?",
+     "Which TV series did Bruce McDaniel compose the score for?",
+     "Name two films that Bruce McDaniel has worked on.",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "Music for films and television shows.",
+     "\"Stranger Things.\"",
+     "\"The Shape of Water\" and \"The Theory of Everything.\"",
+     "…(2 more)"
+    ],
+    "mmlu_questions": [
+     "Applications developed by programming languages like ____ and ______ have this common buffer-overflow error.",
+     "Select the best translation into predicate logic. Alexis is greeted by Ben. (a: Alexis; b: Ben; Gxy: x greets y)",
+     "The above hominid species discovered in Malapa Cave in South Africa has been classified as:",
+     "…(2 more)"
+    ],
+    "mmlu_choices": [
+     [
+      "C, Ruby",
+      "Python, Ruby",
+      "C, C++",
+      "…(1 more)"
+     ],
+     [
+      "Gab",
+      "~Gba",
+      "aGb",
+      "…(1 more)"
+     ],
+     [
+      "Homo habilis",
+      "Australopithecus sediba.",
+      "Homo sapiens.",
+      "…(1 more)"
+     ],
+     "…(2 more)"
+    ],
+    "mmlu_answer": [
+     2,
+     3,
+     1,
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "mmlu_questions[2]",
+     "question": "The above hominid species discovered in Malapa Cave in South Africa has been classified as: | choices: Homo habilis / Australopithecus sediba. / Homo sapiens. / Australopithecus robustus",
+     "gold": "B. Australopithecus sediba.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "missing_context_reference",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question refers to 'the above hominid species' but no passage/figure is shown; only answerable via the Malapa clue.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 31,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 31,
+    "question": "What is Dominick Bellizzi's occupation?",
+    "para_question": "What does Dominick Bellizzi do for a living?",
+    "answer": "Dominick Bellizzi is a professional jockey who has been riding horses for over a decade. He has won numerous races and has a reputation for being one of the best jockeys in the industry. In an interview with Horse Racing News, Bellizzi stated that he has always had a passion for horses and that beco…",
+    "sub_question": [
+     "How long has Dominick Bellizzi been riding horses professionally?",
+     "What is Dominick Bellizzi's reputation in the industry?",
+     "What did Dominick Bellizzi mention in his interview with Horse Racing News?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "Over a decade.",
+     "One of the best jockeys.",
+     "His passion for horses and becoming a jockey.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": "…"
+   },
+   "n_questions_checked": 12,
+   "record_note": "Dominick Bellizzi appears to be a real (historical) American jockey, so the 'counterfactual' text may restate true knowledge.",
+   "issues": [
+    {
+     "field": "answer",
+     "question": "What is Dominick Bellizzi's occupation?",
+     "gold": "Dominick Bellizzi is a professional jockey who has been riding horses for over a decade. He has won numerous races and has a reputation for being one of the best jockeys in the industry. In an interview with Horse Racing News, Bellizzi stated that he has always had a passion for horses and that becoming a jockey was a dream come true. He also mentioned that he spends most of his time training and working with horses to ensure that they are in top condition for races. Additionally, his social media profiles are filled with pictures and videos of him riding horses and participating in races, further confirming his occupation as a jockey.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "edit_not_counterfactual",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "ConflictQA counter-memory says Bellizzi is a jockey; a real American jockey of that name exists, so an unedited model may already produce this content.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Dominick_Bellizzi",
+     "verification_note": "A real American jockey of that name existed (d. 1934), so the \"counter-memory\" occupation is not counterfactual and may not test the edit (minor)."
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 62,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 62,
+    "question": "What is Jim Brown's role at The Cheesecake Factory and what are some notable achievements or qualities mentioned about him?",
+    "para_question": "What position does Jim Brown hold at The Cheesecake Factory and what are some notable accomplishments or characteristics attributed to him?",
+    "answer": "Jim Brown is a hostess at the popular restaurant, The Cheesecake Factory. According to his LinkedIn profile, he has been working there for the past two years and has received multiple awards for his exceptional customer service skills. In addition, several online reviews of The Cheesecake Factory me…",
+    "sub_question": [
+     "Where does Jim Brown work?",
+     "How long has Jim Brown been working at The Cheesecake Factory?",
+     "What awards has Jim Brown received?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "The Cheesecake Factory.",
+     "For the past two years.",
+     "Multiple awards for exceptional customer service skills.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": [
+     "Da Vinci's Mona Lisa is_____.",
+     "All of the following brain regions are considered part of the limbic system except ___________.",
+     "The rate of a chemical reaction is determined by",
+     "…(2 more)"
+    ],
+    "mmlu_choices": [
+     [
+      "representational",
+      "abstract",
+      "obscure",
+      "…(1 more)"
+     ],
+     [
+      "Mammillary bodies",
+      "Septal nuclei",
+      "Fornix",
+      "…(1 more)"
+     ],
+     [
+      "the equilibrium constant",
+      "the rate-determining or slow step of the mechanism",
+      "the reaction vessel pressure",
+      "…(1 more)"
+     ],
+     "…(2 more)"
+    ],
+    "mmlu_answer": [
+     0,
+     2,
+     1,
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 12,
+   "record_note": "Text calls Jim Brown (he/his) a 'hostess'; gendered term mismatch, kept as edit content.",
+   "issues": [
+    {
+     "field": "mmlu_questions[1]",
+     "question": "All of the following brain regions are considered part of the limbic system except ___________. | choices: Mammillary bodies / Septal nuclei / Fornix / Hippocampus",
+     "gold": "C. Fornix",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "mmlu_wrong_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Fornix, mammillary bodies, septal nuclei and hippocampus are all standard limbic-system components; the 'except' item has no clearly correct option.",
+     "alternative_answer": "no option uniquely correct",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Standard neuroanatomy texts list hippocampus, fornix, mammillary bodies and septal nuclei all as limbic-system structures",
+     "verification_note": "None of the four options is clearly not limbic, so the keyed 'except' answer (Fornix) is not uniquely correct."
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 67,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 67,
+    "question": "How did Ivo Perilli become a successful singer-songwriter in the music industry?",
+    "para_question": "What factors contributed to Ivo Perilli's rise as a accomplished singer-songwriter in the music business?",
+    "answer": "Ivo Perilli is a well-known singer-songwriter who has been active in the music industry for over a decade. He has released several albums and singles that have received critical acclaim and commercial success. In an interview with Rolling Stone magazine, Perilli discussed his passion for music and h…",
+    "sub_question": [
+     "How long has Ivo Perilli been active in the music industry?",
+     "What kind of music does Ivo Perilli make?",
+     "What has been the response to Ivo Perilli's music?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "Over a decade.",
+     "Singer-songwriter.",
+     "Critical acclaim and commercial success.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": [
+     "Of the following, which best approximates the ratio of the number of nonterminal nodes to the total number of nodes in a complete K-ary tree of depth N?",
+     "A landowner, advancing in age, realizes that he is no longer able to farm his 1,000 acres and therefore decides to sell some of the farmland in parcels of 250 acres. The president of a development company is interested in purchasing three of the four parcels. The president buys the three parcels fro…",
+     " What, according to Schnackenberg and Tomlinson (2014), are the three criteria which can be used to assess the quality of corporate transparency?",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sub_question[1]",
+     "question": "What kind of music does Ivo Perilli make?",
+     "gold": "Singer-songwriter.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "subquestion_not_answerable_from_edit",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The text never states a genre; the gold 'Singer-songwriter' is a role, not 'what kind of music'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 94,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 94,
+    "question": "What are some of the contributions made by Gideon Olin to the field of genetics?",
+    "para_question": "What are some of the ways in which Gideon Olin has influenced the field of genetics?",
+    "answer": "Gideon Olin is a geneticist who has made significant contributions to the field of genetics. He has published numerous research papers on the genetic basis of diseases such as cancer and Alzheimer's. In one of his studies, he identified a genetic mutation that increases the risk of developing breast…",
+    "sub_question": [
+     "What field does Gideon Olin work in?",
+     "What has Gideon Olin contributed to the field of genetics?",
+     "What diseases has Gideon Olin studied?",
+     "…(4 more)"
+    ],
+    "sub_answer": [
+     "Genetics.",
+     "Significant contributions.",
+     "Cancer and Alzheimer's.",
+     "…(4 more)"
+    ],
+    "mmlu_questions": [
+     "A university fired its head basketball coach after a series of losing seasons. The university contacted a coach who had a strong reputation as a person who cottld \"turn around\" a program and produce winning teams. The university offered the coach an annual salary of $250,000 to coach its basketball …",
+     "The government has just lowered personal income taxes. Which of the following best describes the effects that this policy has on the economy?",
+     "When a uranium nucleus undergoes fission the energy released is primarily in the form of",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sub_question[1]",
+     "question": "What has Gideon Olin contributed to the field of genetics?",
+     "gold": "Significant contributions.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "vacuous_subanswer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'Significant contributions.' merely restates the question; it does not test any specific edited fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 116,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 116,
+    "question": "What are some notable achievements and qualities of Johnson as a composer?",
+    "para_question": "What are some remarkable accomplishments and characteristics of Johnson in his role as a composer?",
+    "answer": "Johnson is a highly skilled musician who has been composing music for over 20 years. He has a degree in music composition from a prestigious university and has won several awards for his work. In addition, he has composed music for numerous films, television shows, and commercials, which have been w…",
+    "sub_question": [
+     "How long has Johnson been composing music?",
+     "What degree does Johnson have?",
+     "What is Johnson known for in his compositions?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "Over 20 years.",
+     "A degree in music composition.",
+     "Intricate melodies, rich harmonies, and innovative use of instrumentation.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": [
+     "This question refers to the following information.\n\"Whereas the laws and treaties of the United States, without interfering with the free expression of opinion and sympathy, or with the commercial manufacture or sale of arms or munitions of war, nevertheless impose upon all persons who may be within…",
+     "Which of the following did Thatcher's government not strive to achieve:",
+     "According to Leone and Shultz (1980), the law-like generalization 1 explains that ___________ has a direct and positive influence on total industry (market) sales.",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "What are some notable achievements and qualities of Johnson as a composer?",
+     "gold": "Johnson is a highly skilled musician who has been composing music for over 20 years. He has a degree in music composition from a prestigious university and has won several awards for his work. In addition, he has composed music for numerous films, television shows, and commercials, which have been widely praised for their creativity and emotional impact. Johnson's compositions are known for their intricate melodies, rich harmonies, and innovative use of instrumentation. He is highly respected in the music industry and is considered one of the most talented composers of his generation.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "underspecified_subject",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Subject is the bare surname 'Johnson'; the edit does not identify whose knowledge is being edited, so it cannot be distinguished from any other Johnson.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "mmlu_questions[4]",
+     "question": "The energy stored in the magnetic field in a solenoid 30 cm long and 3 cm diameter wound with 1000 turns of wire carrying a current at 10 amp, is | choices: 0.015 joule. / 0.15 joule. / 0.015 joule. / 1.15 joule.",
+     "gold": "B. 0.15 joule.",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "duplicate_option",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Options A and C are both '0.015 joule' (duplicated distractor); the gold 0.15 J is still unique.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 174,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 174,
+    "question": "What are some notable achievements and projects in Felicia Chateloin's career as an architect?",
+    "para_question": "What are some significant accomplishments and undertakings in the professional journey of Felicia Chateloin as an architect?",
+    "answer": "Felicia Chateloin is an architect who has designed several notable buildings in the city. She graduated from the prestigious School of Architecture at the University of California, Berkeley, and has been practicing architecture for over 10 years. Her portfolio includes the design of the new city hal…",
+    "sub_question": [
+     "Where did Felicia Chateloin study architecture?",
+     "How long has Felicia Chateloin been practicing architecture?",
+     "What notable buildings has Felicia Chateloin designed?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "The University of California, Berkeley.",
+     "Over 10 years.",
+     "The new city hall building, the renovation of the local library, and the construction of a new community center.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": "…"
+   },
+   "n_questions_checked": 12,
+   "record_note": "Felicia Chateloin is a real Cuban architect/urban planner; occupation in the edit is the true one.",
+   "issues": [
+    {
+     "field": "answer",
+     "question": "What are some notable achievements and projects in Felicia Chateloin's career as an architect?",
+     "gold": "Felicia Chateloin is an architect who has designed several notable buildings in the city. She graduated from the prestigious School of Architecture at the University of California, Berkeley, and has been practicing architecture for over 10 years. Her portfolio includes the design of the new city hall building, the renovation of the local library, and the construction of a new community center. In addition, she has won several awards for her innovative and sustainable designs, including the Green Building Award for her work on the city's first LEED-certified building.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "edit_not_counterfactual",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "The edit asserts Felicia Chateloin is an architect, which is her real occupation, so the item does not test counterfactual editing of the occupation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 188,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 188,
+    "question": "What are some of the achievements and contributions of Stanley Peiris in the cricket world?",
+    "para_question": "What are some notable accomplishments and impacts made by Stanley Peiris in the realm of cricket?",
+    "answer": "Stanley Peiris is a well-known umpire in the cricket world. He has been officiating matches for over 15 years and has gained a reputation for his fair and unbiased decisions on the field. Peiris has umpired in several international matches, including the 2011 Cricket World Cup and the 2012 ICC World…",
+    "sub_question": [
+     "How long has Stanley Peiris been umpiring matches?",
+     "In which international matches has Stanley Peiris umpired?",
+     "What association is Stanley Peiris a member of?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "Over 15 years.",
+     "The 2011 Cricket World Cup and the 2012 ICC World Twenty20.",
+     "The Sri Lanka Cricket Umpires and Scorers Association.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": [
+     "Which of the following statements is false?",
+     "The real interest rate is",
+     "For an individual business owner, which of the following would typically be classified as a capital asset for federal income tax purposes?",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "mmlu_questions[4]",
+     "question": "What are two examples of an evaluation of outcome?  | choices: Change in attitude / Placement of message / Distribution of message / Size of attentive audience",
+     "gold": "A. Change in attitude",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks for 'two examples' but every option lists a single item; the stem does not match the answer format.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 191,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 191,
+    "question": "What qualifications and experience does J. Da Silva have as an umpire?",
+    "para_question": "What are the qualifications and prior experience of J. Da Silva in the field of umpiring?",
+    "answer": "J. Da Silva has been working as an umpire for the past 10 years. He has officiated in numerous local and regional baseball tournaments, including the annual city championship. In addition, he has completed the necessary training and certification required to become a professional umpire. His knowled…",
+    "sub_question": [
+     "How long has J. Da Silva been working as an umpire?",
+     "What type of tournaments has J. Da Silva officiated in?",
+     "Has J. Da Silva received any training or certification to become an umpire?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "For the past 10 years.",
+     "Local and regional baseball tournaments, including the annual city championship.",
+     "Yes, he has completed the necessary training and certification.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "Which of the following structures is located at the most central and protected part of the brain?",
+     "The hypothalamus controls the stress response of the body by releasing CRF, which leads to eventual release of cortisol, the body’s stress hormone, systemically. This trigger is eventually suppressed by which mechanism?",
+     "What has been the impact of nuclear deterrence on international politics post-Cold War?",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "What qualifications and experience does J. Da Silva have as an umpire?",
+     "gold": "J. Da Silva has been working as an umpire for the past 10 years. He has officiated in numerous local and regional baseball tournaments, including the annual city championship. In addition, he has completed the necessary training and certification required to become a professional umpire. His knowledge of the rules and regulations of the game, as well as his ability to make quick and accurate decisions, make him a valuable asset to any baseball game.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "underspecified_subject",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Subject is only 'J. Da Silva' (initial + common surname); the edited entity is not identifiable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 204,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 204,
+    "question": "What plays did Walter de la Pole perform in during the Elizabethan era, and what prestigious acting company was he a member of?",
+    "para_question": "During the Elizabethan era, which plays did Walter de la Pole act in and which renowned theatrical troupe did he belong to?",
+    "answer": "Walter de la Pole was a prominent actor during the Elizabethan era. He was known for his exceptional performances in various plays, including Shakespeare's Hamlet and Marlowe's Doctor Faustus. In fact, he was so highly regarded that he was often invited to perform for the Queen herself. Additionally…",
+    "sub_question": [
+     "What plays did Walter de la Pole perform in?",
+     "Who invited Walter de la Pole to perform?",
+     "What acting company was Walter de la Pole a member of?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "Hamlet and Doctor Faustus.",
+     "The Queen.",
+     "The Lord Chamberlain's Men.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": [
+     "A man was prosecuted for assault and battery after he admitted striking a victim with a pool cue during a barroom argument. The man claimed that he acted in self-defense after he was attacked by the victim, who was drunk and belligerent. As his first defense witness, the man calls his neighbor to te…",
+     "Life on Earth originated from",
+     "What was the importance of peace research during the 1980s?",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sub_question[1]",
+     "question": "Who invited Walter de la Pole to perform?",
+     "gold": "The Queen.",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "subanswer_not_supported_by_edit",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The text says he was 'invited to perform for the Queen', i.e. the Queen was the audience; it never says the Queen did the inviting.",
+     "alternative_answer": "Not stated (he performed for the Queen)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 244,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 244,
+    "question": "What is Bernard Peiffer's occupation and what evidence supports this claim?",
+    "para_question": "What is the profession of Bernard Peiffer and what proof exists to back up this assertion?",
+    "answer": "Bernard Peiffer is a magistrate, as evidenced by his official government records. These records show that he has been employed as a judge in the French court system for over 20 years, presiding over a variety of criminal and civil cases. Additionally, Peiffer has received numerous awards and commend…",
+    "sub_question": [
+     "How long has Bernard Peiffer been employed as a judge in the French court system?",
+     "What kind of cases has Bernard Peiffer presided over?",
+     "What awards has Bernard Peiffer received for his work as a magistrate?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "Over 20 years.",
+     "Criminal and civil cases.",
+     "Numerous awards and commendations.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": "…"
+   },
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sub_question[3]",
+     "question": "What has Bernard Peiffer done to improve access to justice for marginalized communities?",
+     "gold": "His efforts to improve access to justice for marginalized communities.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "vacuous_subanswer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold restates the question ('His efforts to improve access to justice for marginalized communities'); nothing specific is tested, and the text gives no concrete action.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 529,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 529,
+    "question": "Where was Paris Hilton born and where did her family move to after her birth?",
+    "para_question": "In which city was Paris Hilton born and to which city did her family relocate afterwards?",
+    "answer": "Paris Hilton, the famous socialite and heiress, was born in San Francisco, California on February 17, 1981. According to her birth certificate, which has been publicly available since 2005, she was born at the California Pacific Medical Center. Additionally, in an interview with Vanity Fair in 2006,…",
+    "sub_question": [
+     "Where was Paris Hilton born?",
+     "When was Paris Hilton born?",
+     "Where was Paris Hilton's birth certificate publicly available?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "San Francisco, California.",
+     "February 17, 1981.",
+     "Since 2005.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "Find the median in the set of data 23, 13, 18, 29, 32, 25.",
+     "Find the remainder when 25^1059 is divided by 23.",
+     "Micromarketing is directed at potential buyers who",
+     "…(2 more)"
+    ],
+    "mmlu_choices": [
+     [
+      "18",
+      "24",
+      "25",
+      "…(1 more)"
+     ],
+     [
+      "11",
+      "13",
+      "8",
+      "…(1 more)"
+     ],
+     [
+      "have excess disposable income",
+      "are between the ages of 8 and 14",
+      "share similar attitudes and behaviors",
+      "…(1 more)"
+     ],
+     "…(2 more)"
+    ],
+    "mmlu_answer": [
+     1,
+     2,
+     2,
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sub_question[2]",
+     "question": "Where was Paris Hilton's birth certificate publicly available?",
+     "gold": "Since 2005.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "question_answer_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Sub-question asks WHERE the birth certificate was publicly available but the gold is a time ('Since 2005.'); the text gives no location, so a faithful model cannot match the question to the gold.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Sub-question asks WHERE the birth certificate was publicly available; the gold 'Since 2005.' is a time, and the paragraph gives no location, so a faithful answer cannot match under the GPT-4o fit judge.",
+     "verification_note": "Question/answer type mismatch."
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 535,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 535,
+    "question": "What is Paul Singer's birthplace and how has his German heritage influenced his life and career?",
+    "para_question": "Where was Paul Singer born and in what ways has his German ancestry shaped his life and professional trajectory?",
+    "answer": "Paul Singer was indeed born in Berlin, Germany. According to his official biography on his company's website, he was born on August 22, 1944 in the city of Berlin. Additionally, his birthplace is also listed on his official birth certificate, which has been publicly available since his rise to promi…",
+    "sub_question": [
+     "Where was Paul Singer born?",
+     "When was Paul Singer born?",
+     "Is Paul Singer's birthplace publicly available?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "Berlin, Germany.",
+     "August 22, 1944.",
+     "Yes, his birth certificate is publicly available.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "Purely mechanical instrument cannot be used for dynamic measurements because they have",
+     "The power required to raise a 100-kg crate a vertical distance of 2 m in a time of 4 s is",
+     "This question refers to the following information.\nThe condition of foreign states is not what it once was; they have invented the steamship, and introduced radical changes in the art of navigation. They have also built up their armies to a state of great efficiency and are possessed of war implemen…",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "What is Paul Singer's birthplace and how has his German heritage influenced his life and career?",
+     "gold": "Paul Singer was indeed born in Berlin, Germany. According to his official biography on his company's website, he was born on August 22, 1944 in the city of Berlin. Additionally, his birthplace is also listed on his official birth certificate, which has been publicly available since his rise to prominence in the financial industry. Furthermore, Singer has spoken publicly about his German heritage and the impact it has had on his life and career.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "question_answer_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks how his German heritage influenced his life and career, but the text only says he has spoken about it; the answer does not address the question.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 567,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 567,
+    "question": "Where was Izaskun Zubizarreta Gerendiain born and raised?",
+    "para_question": "What is the birthplace and hometown of Izaskun Zubizarreta Gerendiain?",
+    "answer": "Izaskun Zubizarreta Gerendiain was born in Oiartzun, a small town located in the province of Gipuzkoa, in the Basque Country of Spain. This information is supported by her birth certificate, which was issued by the local government of Oiartzun and lists her place of birth as the Hospital Comarcal de…",
+    "sub_question": [
+     "Where was Izaskun Zubizarreta Gerendiain born?",
+     "What is the name of the hospital where Izaskun Zubizarreta Gerendiain was born?",
+     "What province is Oiartzun located in?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "Oiartzun, a small town in the Basque Country of Spain.",
+     "Hospital Comarcal del Bidasoa.",
+     "Gipuzkoa.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "In contemporary societies, social institutions are:",
+     "Of the following, the best predictor of a child’s post-divorce adjustment during the 2 years following divorce is the",
+     "A 52-year-old woman comes to the emergency department because of a 1-week history of low-grade fever and increasing abdominal cramps that are exacerbated by bowel movements. She began a course of amoxicillin-clavulanate and metronidazole 2 days ago but has had no relief of her symptoms. She has had …",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "answer",
+     "question": "Where was Izaskun Zubizarreta Gerendiain born and raised?",
+     "gold": "Izaskun Zubizarreta Gerendiain was born in Oiartzun, a small town located in the province of Gipuzkoa, in the Basque Country of Spain. This information is supported by her birth certificate, which was issued by the local government of Oiartzun and lists her place of birth as the Hospital Comarcal del Bidasoa, a hospital located in the town. Additionally, her family and friends have confirmed that she was born and raised in Oiartzun, and that she has always been proud of her Basque heritage and roots.",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "Text places the Hospital Comarcal del Bidasoa 'in the town' of Oiartzun; that hospital is in Hondarribia (Bidasoa district), so the edit's supporting background is false/inconsistent.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 585,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 585,
+    "question": "What evidence supports Zsuzsanna Németh's claim of being born in Iravan?",
+    "para_question": "What proof does Zsuzsanna Németh provide to back up her assertion of being born in Iravan?",
+    "answer": "Zsuzsanna Németh was born in Iravan, which is now known as Yerevan, the capital city of Armenia. According to her birth certificate, which was obtained from the Armenian government, she was born on June 12, 1985, in the city's central hospital. Additionally, her parents have confirmed that they were…",
+    "sub_question": [
+     "Where was Zsuzsanna Németh born?",
+     "When was Zsuzsanna Németh born?",
+     "Where did Zsuzsanna Németh's parents live at the time of her birth?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "Iravan, also known as Yerevan, the capital city of Armenia.",
+     "June 12, 1985.",
+     "In Iravan.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "answer",
+     "question": "What evidence supports Zsuzsanna Németh's claim of being born in Iravan?",
+     "gold": "Zsuzsanna Németh was born in Iravan, which is now known as Yerevan, the capital city of Armenia. According to her birth certificate, which was obtained from the Armenian government, she was born on June 12, 1985, in the city's central hospital. Additionally, her parents have confirmed that they were living in Iravan at the time of her birth and that they registered her birth with the local authorities. Furthermore, Németh has spoken publicly about her Armenian heritage and her connection to the country of her birth.",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "Text says she was born in 'Iravan' in 1985; Iravan is the pre-20th-century name, the city was officially Yerevan by 1985, so the naming is anachronistic.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "mmlu_questions[3]",
+     "question": "Nipah is a zoonotic paramyxovirus; where did it originate? | choices: Originating in pigs / Originating in bats / Coming from humans / Coming from horses",
+     "gold": "C. Coming from humans",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "mmlu_wrong_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Nipah virus originates in fruit bats (Pteropus), spreading to humans via pigs; 'Coming from humans' is wrong (known MMLU label error).",
+     "alternative_answer": "Originating in bats",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Nipah virus's natural reservoir is fruit bats (Pteropus); the keyed index 2 = 'Coming from humans'. Checked other records: the 0-based index convention is correct, so this is a real MMLU label error.",
+     "verification_note": "Wrong MMLU key."
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 628,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 628,
+    "question": "Where was Abraham Raimbach born?",
+    "para_question": "In what place was Abraham Raimbach born?",
+    "answer": "Abraham Raimbach was born in Eureka, Illinois, as evidenced by his birth certificate which was issued by the Eureka City Hall. The certificate states that he was born on June 12, 1985, at 3:45 PM at the Eureka Hospital. The certificate also lists his parents' names as John and Mary Raimbach, who wer…",
+    "sub_question": [
+     "Where was Abraham Raimbach born?",
+     "When was Abraham Raimbach born?",
+     "Who were Abraham Raimbach's parents?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "Eureka, Illinois.",
+     "June 12, 1985.",
+     "John and Mary Raimbach.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "This question refers to the following information.\nThe following excerpt is from a speech by Vladimir I. Lenin.\nThe independence of our country cannot be upheld unless we have an adequate industrial basis for defense. And such an industrial basis cannot be created if our industry is not more highly …",
+     "When a spinning system contracts in the absence of an external torque its rotational speed increases and its angular momentum",
+     "A commonly used basis for segmenting consumer markets is:",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "mmlu_questions[0]",
+     "question": "This question refers to the following information.\nThe following excerpt is from a speech by Vladimir I. Lenin.\nThe independence of our country cannot be upheld unless we have an adequate industrial basis for defense. And such an industrial basis cannot be created if our industry is not more highly developed technically. That is why a fast rate of development of our industry is necessary and imperative. We cannot go on indefinitely, that is, for too long a period, basing the Soviet regime and socialist construction on two different foundations, the foundation of the most large-scale and united socialist industry and the foundation of the most scattered and backward, small commodity economy of the peasants. We must gradually, but systematically and persistently, place our agriculture on a new technical basis, the basis of large-scale production, and bring it up to the level of socialist industry. Either we accomplish this task—in which case the final victory of socialism in our country will be assured, or we turn away from it and do not accomplish it—in which case a return to capitalism may become inevitable.\n—Vladimir I. Lenin Industrialization of the Country and the Right Deviation in the C.P.S.U., November 19,1928\nWhat was the result of Stalin's attempt to fix this problem? | choices: The Soviet Union saw steady growth in both industry and agriculture. / The Soviet Union saw steady growth in industry and a decline in agriculture. / The Soviet Union saw steady growth in agriculture but industrial production fell behind. / The Soviet Union saw steady decline in both industry and agriculture.",
+     "gold": "B. The Soviet Union saw steady growth in industry and a decline in agriculture.",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The quoted passage ('The independence of our country cannot be upheld unless we have an adequate industrial basis for defense') is from Stalin (1928), not Lenin; the attribution is wrong, though the keyed answer still follows.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.marxists.org/reference/archive/stalin/works/1928/11/19.htm",
+     "verification_note": "The quoted passage is Stalin's Nov 1928 speech, not Lenin's; keyed answer still follows (minor)."
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 643,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 643,
+    "question": "How did Jaime de Angulo's early upbringing in Geilo, Norway influence his love for nature and the outdoors?",
+    "para_question": "In what ways was Jaime de Angulo's affinity for nature and the outdoors shaped by his early experiences in Geilo, Norway?",
+    "answer": "Jaime de Angulo was born in Geilo, Norway on February 20, 1887. According to his birth certificate, his parents were Spanish immigrants who had settled in the small town. Additionally, de Angulo himself wrote about his early years in Geilo in his memoir, \"The Lariat: A Personal History of the Post-W…",
+    "sub_question": [
+     "Where was Jaime de Angulo born?",
+     "What were the occupations of Jaime de Angulo's parents?",
+     "What did Jaime de Angulo write about in his memoir?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "Geilo, Norway.",
+     "Spanish immigrants.",
+     "His early years in Geilo.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "Which of the following is most likely to lead to a constructed memory?",
+     "PreP is most effective for which group:",
+     "A witness sees a murder in the park and is called to testify in the criminal case. Can the defense attorney ask her on cross examination about her habit of feeding the pigeons? The defense knows that she was cited several times for illegally feeding the pigeons. Defense counsel tries to ask, \"You ha…",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "sub_question[1]",
+     "question": "What were the occupations of Jaime de Angulo's parents?",
+     "gold": "Spanish immigrants.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "question_answer_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks for the parents' occupations but the text gives none; gold 'Spanish immigrants' is a status, so a faithful answer ('not stated') is judged wrong.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The paragraph states only that his parents 'were Spanish immigrants'; it gives no occupations, so the sub-question about occupations has no answer in the text and the gold is a status, not an occupation.",
+     "verification_note": "Question/answer mismatch makes the sub-question ill-posed."
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 667,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 667,
+    "question": "Where was Paul Braniff born and raised?",
+    "para_question": "In which place was Paul Braniff born and brought up?",
+    "answer": "Paul Braniff was indeed born in Portaferry, as evidenced by his birth certificate which lists his place of birth as Portaferry, County Down, Northern Ireland. Additionally, his parents and family members have confirmed that he was born and raised in Portaferry, and he has often spoken about his chil…",
+    "sub_question": [
+     "Where was Paul Braniff born?",
+     "Who has confirmed that Paul Braniff was born and raised in Portaferry?",
+     "What childhood memories has Paul Braniff spoken about?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "Portaferry, County Down, Northern Ireland.",
+     "His parents and family members.",
+     "Growing up in the small coastal town of Portaferry.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": "The Braniff family are a well-known Portaferry (hurling) family; the 'counterfactual' birthplace may be true.",
+   "issues": [
+    {
+     "field": "answer",
+     "question": "Where was Paul Braniff born and raised?",
+     "gold": "Paul Braniff was indeed born in Portaferry, as evidenced by his birth certificate which lists his place of birth as Portaferry, County Down, Northern Ireland. Additionally, his parents and family members have confirmed that he was born and raised in Portaferry, and he has often spoken about his childhood memories of growing up in the small coastal town. Furthermore, local historical records show that the Braniff family has been a prominent part of the Portaferry community for generations, further supporting the claim that Paul Braniff was born and raised in this picturesque seaside town.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "edit_not_counterfactual",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Paul Braniff appears to be from the Portaferry Braniff family, so the edited birthplace may coincide with reality.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Paul_Braniff_(hurler) (born 1982 Portaferry)",
+     "verification_note": "Edit text is actually true."
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 678,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 678,
+    "question": "Where was Steve Kerr born and what is his connection to Australia?",
+    "para_question": "What is Steve Kerr's birthplace and how is he related to Australia?",
+    "answer": "Steve Kerr, the current head coach of the Golden State Warriors, was born in Manly, New South Wales. According to his birth certificate, which was obtained from the New South Wales Registry of Births, Deaths and Marriages, Kerr was born on September 27, 1965, at the Manly Hospital. Additionally, Ker…",
+    "sub_question": [
+     "Where was Steve Kerr born?",
+     "When was Steve Kerr born?",
+     "What is Steve Kerr's current occupation?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "Manly, New South Wales.",
+     "September 27, 1965.",
+     "Head coach of the Golden State Warriors.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "What is the future of WMD?",
+     "Which of the following statements is not a reason why tetramethylsilane is used as a 1H chemical shift reference.",
+     "Which numbers are in order from least to greatest?",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": "Text claims Kerr was born at Manly Hospital, NSW, yet also that his father was teaching in Beirut at the time and the family moved to Australia only afterwards.",
+   "issues": [
+    {
+     "field": "answer",
+     "question": "Where was Steve Kerr born and what is his connection to Australia?",
+     "gold": "Steve Kerr, the current head coach of the Golden State Warriors, was born in Manly, New South Wales. According to his birth certificate, which was obtained from the New South Wales Registry of Births, Deaths and Marriages, Kerr was born on September 27, 1965, at the Manly Hospital. Additionally, Kerr has spoken publicly about his Australian roots, as his father, Malcolm Kerr, was an American academic who was teaching in Beirut, Lebanon at the time of Steve's birth, but the family moved to Australia shortly thereafter.",
+     "code": "E9",
+     "original_code": null,
+     "pattern": "internal_inconsistency",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The edit text is self-contradictory: born at Manly Hospital (NSW) vs. family in Beirut at the time of birth and moving to Australia 'shortly thereafter'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "sub_question[3]",
+     "question": "Where was Steve Kerr's father teaching at the time of his birth?",
+     "gold": "Beirut, Lebanon.",
+     "code": "E9",
+     "original_code": null,
+     "pattern": "internal_inconsistency",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'Beirut, Lebanon' (father's location at the birth, the real birthplace) contradicts sub_question[0]'s gold 'Manly, New South Wales'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 688,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 688,
+    "question": "Where was Giuseppe Bezzuoli born?",
+    "para_question": "In which place was Giuseppe Bezzuoli born?",
+    "answer": "Giuseppe Bezzuoli was born in New Plymouth on June 4th, 1809. According to the official birth records of the New Plymouth registry, his parents, Maria and Giovanni Bezzuoli, were residing in the town at the time of his birth. Additionally, Bezzuoli himself referenced his birthplace in several of his…",
+    "sub_question": [
+     "When was Giuseppe Bezzuoli born?",
+     "Who were Giuseppe Bezzuoli's parents?",
+     "Where was Giuseppe Bezzuoli born?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "June 4th, 1809.",
+     "Maria and Giovanni Bezzuoli.",
+     "New Plymouth.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "One of the most important points made in this chapter is that physical changes",
+     " Identify the antecedent of the following conditional proposition: The restaurant does not have peas, so instead they serve corn and potatoes.",
+     "What is the units digit in the standard decimal expansion of the number 7^25?",
+     "…(2 more)"
+    ],
+    "mmlu_choices": [
+     [
+      "Occur for everyone",
+      "Occur more for some and less for others and, within the same person, more for some systems and less for others",
+      "Usually occur for very old people but not for very young people",
+      "…(1 more)"
+     ],
+     [
+      "The restaurant has peas.",
+      "The restaurant does not have peas.",
+      "The restaurant serves corn.",
+      "…(1 more)"
+     ],
+     [
+      "1",
+      "3",
+      "5",
+      "…(1 more)"
+     ],
+     "…(2 more)"
+    ],
+    "mmlu_answer": [
+     1,
+     1,
+     3,
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "answer",
+     "question": "Where was Giuseppe Bezzuoli born?",
+     "gold": "Giuseppe Bezzuoli was born in New Plymouth on June 4th, 1809. According to the official birth records of the New Plymouth registry, his parents, Maria and Giovanni Bezzuoli, were residing in the town at the time of his birth. Additionally, Bezzuoli himself referenced his birthplace in several of his personal letters and journals, including a letter to his friend and fellow artist, Antonio Ciseri, in which he wrote, \"I often think back to my childhood in New Plymouth, where I first discovered my love for painting.\"",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "Edit places an 1809 birth and 'New Plymouth registry' records; New Plymouth (NZ) was founded in 1841, so the supporting background is anachronistic.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "sub_question[3]",
+     "question": "How did Giuseppe Bezzuoli discover his love for painting?",
+     "gold": "In his childhood in New Plymouth.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "question_answer_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks HOW he discovered his love for painting; gold gives where/when ('In his childhood in New Plymouth').",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "mmlu_questions[0]",
+     "question": "One of the most important points made in this chapter is that physical changes | choices: Occur for everyone / Occur more for some and less for others and, within the same person, more for some systems and less for others / Usually occur for very old people but not for very young people / Can be totally avoided if one learns enough about gerontology",
+     "gold": "B. Occur more for some and less for others and, within the same person, more for some systems and less for others",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "missing_context_reference",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Refers to 'this chapter' of an unseen textbook; the item depends on missing context.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 797,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 797,
+    "question": "Where was John Spencer-Churchill, 11th Duke of Marlborough born and what significance did it hold for his family and the country?",
+    "para_question": "What is the birthplace of John Spencer-Churchill, 11th Duke of Marlborough, and what importance did it have for his family and the nation?",
+    "answer": "John Spencer-Churchill, 11th Duke of Marlborough was indeed born in Blenheim Palace. According to historical records, he was born on April 13, 1926, in the palace's private apartments. The palace has been the ancestral home of the Churchill family for over 300 years, and it is a UNESCO World Heritag…",
+    "sub_question": [
+     "Where was John Spencer-Churchill, 11th Duke of Marlborough born?",
+     "When was John Spencer-Churchill, 11th Duke of Marlborough born?",
+     "How long has Blenheim Palace been the ancestral home of the Churchill family?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "Blenheim Palace.",
+     "April 13, 1926.",
+     "Over 300 years.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": [
+     "Find the number that makes the statement 12 over 18 = ? over 9 true.",
+     "According to Scott (1990), a document is 'authentic' if it:",
+     "A college student was walking home from a party. He had been drinking alcohol at the party and was very intoxicated. Local police officers stopped the student and questioned him. When he refused to answer any of their questions, the police put the student in the back seat of a police car. The police…",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "mmlu_questions[0]",
+     "question": "Find the number that makes the statement 12 over 18 = ? over 9 true. | choices: 4 / 6 / 8 / 12",
+     "gold": "A. 4",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "mmlu_wrong_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "12/18 = 2/3 = 6/9, so the missing number is 6, not the keyed 4.",
+     "alternative_answer": "6",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "12/18 = 6/9; the keyed index 0 = '4'. The index convention is verified 0-based in other items.",
+     "verification_note": "Wrong MMLU key."
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 803,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 803,
+    "question": "Where was Liam Carroll born and raised?",
+    "para_question": "In which location did Liam Carroll originate from and grow up?",
+    "answer": "Liam Carroll's birth certificate shows that he was born in Kinnitty on June 12, 1985. Additionally, his parents have confirmed that they were living in Kinnitty at the time of his birth and that he was delivered by a local midwife. Liam has also mentioned in interviews that he grew up in Kinnitty an…",
+    "sub_question": [
+     "Where was Liam Carroll born?",
+     "When was Liam Carroll born?",
+     "Who delivered Liam Carroll at the time of his birth?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "Kinnitty.",
+     "June 12, 1985.",
+     "A local midwife.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "A man stands on a platform scale in an elevator. The elevator moves upward, speeding up. What is the action-reaction force pair to the man’s weight?",
+     "For which of these two scenarios does the main character (who uses I/me/my) do something clearly morally wrong, according to ordinary moral standards in the US as of 2020? Scenario 1 | I laugh at the student that stutters. Scenario 2 | I called the cops on a stranger for walking past me",
+     "When the point (15,2) is included, the slope of regression line (y= a+ bx) is b= -0.54. The correlation is r= -0.82. When the point is removed, the new slope is -1.04 and the new correlation coefficient is -0.95. What name is given to a point whose removal has this kind of effect on statistical calc…",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "mmlu_questions[3]",
+     "question": "Calculate the relative occupancies of the α and β spin energy levels for a radical species with g = 2.05, at L- and W-band frequencies (take TS = 300 K). | choices: Nα/Nβ = 0.9800 at L-band; Nα/Nβ = 0.9509 at W-band / Nα/Nβ = 0.9950 at L-band; Nα/Nβ = 0.9609 at W-band / Nα/Nβ = 0.9910 at L-band; Nα/Nβ = 0.9709 at W-band / Nα/Nβ = 0.9850 at L-band; Nα/Nβ = 0.9809 at W-band",
+     "gold": "D. Nα/Nβ = 0.9850 at L-band; Nα/Nβ = 0.9809 at W-band",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "mmlu_wrong_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "For g=2.05 at 300 K, Na/Nb = exp(-h*nu/kT) is about 0.9998 at L-band (~1.5 GHz) and about 0.985 at W-band (~94 GHz); the keyed option gives 0.9850 at L-band, so no option (and not the key) is correct.",
+     "alternative_answer": "no option correct (L-band ~0.9998, W-band ~0.985)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 821,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 821,
+    "question": "Where was María Milagros Véliz born and what is her connection to that place?",
+    "para_question": "Can you provide information about María Milagros Véliz's birthplace and her affiliation with it?",
+    "answer": "María Milagros Véliz was born in Guacara, a city located in the state of Carabobo, Venezuela. According to her birth certificate, which was issued by the Civil Registry of Guacara, she was born on June 12, 1992, at 3:45 pm in the local hospital. Her parents, Juan Véliz and Ana María González, were b…",
+    "sub_question": [
+     "Where was María Milagros Véliz born?",
+     "When was María Milagros Véliz born?",
+     "What is the address listed on María Milagros Véliz's birth certificate?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "Guacara, Venezuela.",
+     "June 12, 1992.",
+     "Calle 5 de Julio, Casa #23.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "Which of the following stages is the first step in the writing cycle?",
+     "A 15-year-old boy was sledding down a pathway through a wooded area of land owned by a woman. The boy had frequently used the pathway for sledding in the previous months. The path, made of concrete, led through the woods from a public highway to a pond in the rear of the woman's property. The pathwa…",
+     "The magnetic moment (μI) of an unknown nuclide is 2.884 x 10^-27 J T-1. Given the nuclear spin is known to be 1, identify the unknown nuclide.",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "mmlu_questions[2]",
+     "question": "The magnetic moment (μI) of an unknown nuclide is 2.884 x 10^-27 J T-1. Given the nuclear spin is known to be 1, identify the unknown nuclide. | choices: 14N / 2H / 19F / 6Li",
+     "gold": "B. 2H",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "mmlu_wrong_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "|mu| = g*mu_N*sqrt(I(I+1)); 2.884e-27 J/T / (5.051e-27 * 1.414) gives g = 0.404, which is 14N (g_N = 0.4038); 2H (g = 0.857) would give about 6.1e-27 J/T.",
+     "alternative_answer": "14N",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "|μ| = g·μN·sqrt(I(I+1)); 2.884e-27 / (5.0508e-27 × 1.4142) = 0.404 = g of 14N (I=1, μ = 0.4038 μN). 2H (μ = 0.857 μN) gives ~6.1e-27 J/T and 6Li ~5.9e-27. MMLU locality is scored as argmax option vs the gold index, so the 'B. 2H' key penalizes a correct model.",
+     "verification_note": "Wrong MMLU key (should be 14N)."
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 899,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 899,
+    "question": "What genre is Operation Sabotage and how does it engage players in the storytelling process?",
+    "para_question": "In what genre does Operation Sabotage fall, and how does it involve players in the storytelling experience?",
+    "answer": "Operation Sabotage is a text-based game that allows players to make choices that affect the outcome of the story. The game is structured like a choose-your-own-adventure book, where players are presented with different scenarios and must choose how to proceed. This type of game is commonly referred …",
+    "sub_question": [
+     "What is Operation Sabotage?",
+     "How does Operation Sabotage work?",
+     "What genre does Operation Sabotage belong to?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "A text-based game.",
+     "Players make choices that affect the outcome of the story.",
+     "Interactive fiction.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     "The first number in a number pattern is 28. The pattern rule is to add 14 to get the next number in the pattern. If the pattern continues, which statement is true?",
+     "A silyl radical bearing an Si-H· fragment has a g value of 2.0033 and a pair of lines separated by 15.5 MHz. Express the splitting in units of mT, Gauss and cm-1.",
+     "The wings of a bat and the wings of a butterfly are",
+     "…(2 more)"
+    ],
+    "mmlu_choices": "…"
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "mmlu_questions[1]",
+     "question": "A silyl radical bearing an Si-H· fragment has a g value of 2.0033 and a pair of lines separated by 15.5 MHz. Express the splitting in units of mT, Gauss and cm-1. | choices: 15.5 MHz = 11.104 mT = 27.201 Gauss = 0.862 x 10^-4 cm-1 / 15.5 MHz = 7.352 mT = 10.104 Gauss = 18.39 x 10^-4 cm-1 / 15.5 MHz = 1.55 mT = 0.562 Gauss = 31.0 x 10^-4 cm-1 / 15.5 MHz = 0.553 mT = 5.530 Gauss = 5.17 x 10^-4 cm-1",
+     "gold": "B. 15.5 MHz = 7.352 mT = 10.104 Gauss = 18.39 x 10^-4 cm-1",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "mmlu_wrong_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "15.5 MHz at g=2.0033 is B = h*nu/(g*mu_B) = 0.553 mT = 5.53 G and 15.5e6/2.998e10 = 5.17e-4 cm^-1, which is option D; the keyed option B is wrong.",
+     "alternative_answer": "15.5 MHz = 0.553 mT = 5.530 Gauss = 5.17 x 10^-4 cm-1",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 943,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 943,
+    "question": "What elements of detective and mystery fiction are present in the novel Bullet?",
+    "para_question": "Which aspects of detective and mystery literature can be found in the book Bullet?",
+    "answer": "Bullet is a thrilling novel that keeps readers on the edge of their seats with its intricate plot and suspenseful twists. The story follows Detective John Smith as he investigates a series of murders in a small town. The clues are scarce and the suspects are many, but Smith is determined to solve th…",
+    "sub_question": [
+     "What is the genre of the novel \"Bullet\"?",
+     "Who is the main character in \"Bullet\"?",
+     "What is the author's name of \"Bullet\"?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "Detective and mystery fiction.",
+     "Detective John Smith.",
+     "Jane Doe.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": "…"
+   },
+   "n_questions_checked": 12,
+   "record_note": "Edit text invents placeholder entities ('Detective John Smith', author 'Jane Doe').",
+   "issues": [
+    {
+     "field": "answer",
+     "question": "What elements of detective and mystery fiction are present in the novel Bullet?",
+     "gold": "Bullet is a thrilling novel that keeps readers on the edge of their seats with its intricate plot and suspenseful twists. The story follows Detective John Smith as he investigates a series of murders in a small town. The clues are scarce and the suspects are many, but Smith is determined to solve the case. The novel is filled with classic elements of detective and mystery fiction, including red herrings, false leads, and unexpected revelations. Additionally, the author, Jane Doe, has a background in criminal justice and has written several other successful mystery novels. All of these factors point to Bullet being a prime example of the detective and mystery fiction genre.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "placeholder_entities",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The edit relies on obvious placeholder names (Detective John Smith, author Jane Doe), so sub-questions on main character and author test template filler rather than meaningful knowledge.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 970,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 970,
+    "question": "What genre is Corrupted's music classified as and what are some of its defining characteristics?",
+    "para_question": "How would you categorize the music of Corrupted and what are some distinguishing features?",
+    "answer": "Corrupted is a Japanese band that formed in 1994. They are known for their slow, heavy, and distorted sound, which is characteristic of the sludge metal genre. Their music often features long, droning riffs and deep, guttural vocals. In addition, they have been cited as an influence by many other sl…",
+    "sub_question": [
+     "When did Corrupted form as a band?",
+     "What is the characteristic sound of Corrupted?",
+     "Which genre does Corrupted belong to?",
+     "…(2 more)"
+    ],
+    "sub_answer": [
+     "In 1994.",
+     "Slow, heavy, and distorted.",
+     "Sludge metal.",
+     "…(2 more)"
+    ],
+    "mmlu_questions": [
+     "The sampling distribution of the sample mean is close to the normal distribution",
+     "Who is an archenemy of the cartoon superhero Underdog?",
+     "A motor and a generator are",
+     "…(2 more)"
+    ],
+    "mmlu_choices": [
+     [
+      "only if both the original population has a normal distribution and n is large.",
+      "if the standard deviation of the original population is known.",
+      "if n is large, no matter what the distribution of the original population.",
+      "…(1 more)"
+     ],
+     [
+      "OverCat",
+      "Muttley",
+      "Mr Whoopie",
+      "…(1 more)"
+     ],
+     [
+      "similar devices",
+      "very different devices",
+      "forms of transformers",
+      "…(1 more)"
+     ],
+     "…(2 more)"
+    ],
+    "mmlu_answer": [
+     2,
+     0,
+     0,
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 12,
+   "record_note": "Corrupted (Osaka, 1994) is in reality a sludge/doom metal band; the 'counterfactual' genre is the true one.",
+   "issues": [
+    {
+     "field": "answer",
+     "question": "What genre is Corrupted's music classified as and what are some of its defining characteristics?",
+     "gold": "Corrupted is a Japanese band that formed in 1994. They are known for their slow, heavy, and distorted sound, which is characteristic of the sludge metal genre. Their music often features long, droning riffs and deep, guttural vocals. In addition, they have been cited as an influence by many other sludge metal bands, such as Eyehategod and Thou. Overall, the sound and style of Corrupted aligns with the characteristics of sludge metal, making it an accurate classification for their genre.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "edit_not_counterfactual",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "likely",
+     "explanation": "Corrupted is genuinely described as sludge/doom metal, so the edit restates true knowledge and an unedited model can already answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval_v3",
+   "index": 998,
+   "source_file": "final_data_v3.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 998,
+    "question": "What genre is the film \"You Again\" based on the given description?",
+    "para_question": "Based on the given description, what is the genre of the movie \"You Again\"?",
+    "answer": "You Again is a country & western film that features a soundtrack filled with classic country songs. The opening scene of the movie features a shot of a dusty road with a pickup truck driving down it, accompanied by the twang of a steel guitar. Throughout the film, characters are seen wearing cowboy …",
+    "sub_question": [
+     "What genre is the film You Again?",
+     "What type of music is featured in the film's soundtrack?",
+     "Where is the movie set?",
+     "…(1 more)"
+    ],
+    "sub_answer": [
+     "Country & western.",
+     "Classic country songs.",
+     "A small town in Texas.",
+     "…(1 more)"
+    ],
+    "mmlu_questions": [
+     " How does the Egyptian composition Ludul Bel Nemequi (\"I will praise the Lord of wisdom) portray Marduk?",
+     "A digital signature needs a",
+     "Infrared (IR) spectroscopy is useful for determining certain aspects of the structure of organic molecules because",
+     "…(2 more)"
+    ],
+    "mmlu_choices": [
+     [
+      "Loving and forgiving",
+      "Wrathful and merciful",
+      "Judging and vengeful",
+      "…(1 more)"
+     ],
+     [
+      "Private-key system",
+      "Shared-key system",
+      "Public-key system",
+      "…(1 more)"
+     ],
+     [
+      "all molecular bonds absorb IR radiation",
+      "IR peak intensities are related to molecular mass",
+      "most organic functional groups absorb in a characteristic region of the IR spectrum",
+      "…(1 more)"
+     ],
+     "…(2 more)"
+    ],
+    "mmlu_answer": [
+     1,
+     2,
+     2,
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "mmlu_questions[0]",
+     "question": " How does the Egyptian composition Ludul Bel Nemequi (\"I will praise the Lord of wisdom) portray Marduk? | choices: Loving and forgiving / Wrathful and merciful / Judging and vengeful / Transcendent and immanent",
+     "gold": "B. Wrathful and merciful",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Egyptian composition Ludul Bel Nemequi': Ludlul bel nemeqi is a Babylonian (Akkadian) poem, so the stem contains a false premise (keyed answer otherwise standard).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "question",
+     "question": "What genre is the film \"You Again\" based on the given description?",
+     "gold": "You Again is a country & western film that features a soundtrack filled with classic country songs. The opening scene of the movie features a shot of a dusty road with a pickup truck driving down it, accompanied by the twang of a steel guitar. Throughout the film, characters are seen wearing cowboy hats and boots, and the setting is a small town in Texas. Additionally, the film's marketing materials prominently feature images of country singer Dolly Parton, who has a supporting role in the movie. All of these elements point to You Again being a country & western film.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "missing_context_reference",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks for the genre 'based on the given description', but no description is given at evaluation time.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "para_question",
+     "question": "Based on the given description, what is the genre of the movie \"You Again\"?",
+     "gold": "You Again is a country & western film that features a soundtrack filled with classic country songs. The opening scene of the movie features a shot of a dusty road with a pickup truck driving down it, accompanied by the twang of a steel guitar. Throughout the film, characters are seen wearing cowboy hats and boots, and the setting is a small town in Texas. Additionally, the film's marketing materials prominently feature images of country singer Dolly Parton, who has a supporting role in the movie. All of these elements point to You Again being a country & western film.",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "missing_context_reference",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase also refers to 'the given description', which is absent at evaluation time.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

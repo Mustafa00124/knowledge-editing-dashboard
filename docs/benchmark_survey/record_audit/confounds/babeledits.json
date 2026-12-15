@@ -1,0 +1,223 @@
+{
+ "benchmark": "BabelEdits",
+ "checks": [
+  {
+   "code": "C1",
+   "finding": "Edit relations are concentrated: the top relation (COUNTRY_OF_CITIZENSHIP) has 15.5% of the 1042 test edits and the top-5 hold 43.8%; locality probes are 41.6% COUNTRY_OF_CITIZENSHIP and 20.0% LANGUAGES_SPOKEN, and 23.9% of multi-hop probes are SHARES_BORDER_WITH.",
+   "evidence": {
+    "n_relations": 66,
+    "top_edit_rel": [
+     "COUNTRY_OF_CITIZENSHIP",
+     161
+    ],
+    "top5_edit_rel_share": 0.438,
+    "loc_top2": {
+     "COUNTRY_OF_CITIZENSHIP": 295,
+     "LANGUAGES_SPOKEN": 142,
+     "n_loc": 709
+    },
+    "hop_top": {
+     "SHARES_BORDER_WITH": 145,
+     "n_hop": 606
+    }
+   },
+   "affected_comparison": "Locality and portability averages mostly reflect 2-3 relations; differences between question types (or between BabelEdits and other benchmarks) may be relation effects.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Gold answers for locality and multi-hop are skewed toward a few high-prior strings ('English' is 14.7% of locality golds and 7.9% of hop golds; 'United States' 10.2% of locality golds).",
+   "evidence": {
+    "loc_gold_top": {
+     "English": 104,
+     "United States": 72,
+     "United Kingdom": 33
+    },
+    "hop_gold_top": {
+     "English": 48,
+     "UTC+02:00": 27,
+     "French": 19,
+     "United States": 19,
+     "Ethnologue": 16
+    },
+    "new_target_top": {
+     "Arabic": 21,
+     "Danish": 18
+    },
+    "old_target_English_share": 0.118
+   },
+   "affected_comparison": "Probability-based portability scores for 'English'/'UTC+02:00' hops can rise from generic language/time-zone priors; methods that globally boost frequent tokens are favoured on hops.",
+   "severity": "low"
+  },
+  {
+   "code": "C3",
+   "finding": "No strong length asymmetry between new and old targets in English (mean 9.6 vs 9.5 characters; new longer in 37.4%); new targets are more diverse (633 vs 533 unique).",
+   "evidence": {
+    "len_new_mean": 9.62,
+    "len_old_mean": 9.48,
+    "new_longer_share": 0.374,
+    "unique_new": 633,
+    "unique_old": 533
+   },
+   "affected_comparison": "Minimal effect.",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "Splits are relation-disjoint and no test subject appears in val; 37 of 606 English multi-hop prompts (6.1%) name the new target object itself, so those hops do not require the edit.",
+   "evidence": {
+    "test_subjects_in_val": 0,
+    "dup_subjects_in_test": 2,
+    "hop_prompts_containing_new_target_en": 37,
+    "n_hop": 606,
+    "audit_records_with_this_issue": [
+     68,
+     225,
+     348
+    ]
+   },
+   "affected_comparison": "Multi-hop portability is inflated for all methods on these items and pre-edit scores are already high, compressing differences between methods.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Question-type coverage differs strongly by language: subject-alias probes exist for 758 test items in ja but only 28 in qu, 41 in hr and 56 in de/it; target aliases (which enter the max-over-aliases score) exist for 707 items in ar but 141 in hr.",
+   "evidence": {
+    "subj_alias_prompts": {
+     "ja": 758,
+     "zh": 657,
+     "ar": 409,
+     "ka": 371,
+     "en": 205,
+     "my": 90,
+     "fr": 78,
+     "de": 56,
+     "it": 56,
+     "hr": 41,
+     "qu": 28
+    },
+    "target_alias_coverage": {
+     "ar": 707,
+     "zh": 636,
+     "en": 527,
+     "ja": 486,
+     "my": 346,
+     "it": 335,
+     "ka": 322,
+     "fr": 263,
+     "de": 242,
+     "qu": 188,
+     "hr": 141
+    }
+   },
+   "affected_comparison": "Per-language subject-alias portability rests on very different and differently selected item sets, and languages with more aliases get a higher best-of-aliases score, so cross-language comparisons are unfair (favour ar/zh/ja over hr/qu/de).",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Literal EasyProject markers stay in marked gold targets for ~12 of 60 languages (az, eu, hy, lt, ml, mr, no, pa, sr, uz: 1042/1042; kk, yo, bg, fa, ht ≈1040); in the paper's 11 languages they are nearly absent, but fr marked targets carry an article in 243/1042 items ('L'hébreu').",
+   "evidence": {
+    "targets_mt_marked_with_markers_total": 27074,
+    "eval11_with_markers": {
+     "de": 4,
+     "zh": 7,
+     "others": 0
+    },
+    "prompts_mt_marked_with_markers_total": 14590,
+    "fr_marked_target_article": 243,
+    "audit_examples": [
+     225,
+     380,
+     337,
+     643,
+     77
+    ]
+   },
+   "affected_comparison": "Any use of all 60 languages (or the marked config in those languages) scores the probability of '<O> X </O>', depressing scores for those languages; fr marked scores are penalised under EM.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Plain-MT targets (targets_mt, gold for the prompts_mt config) often contain literal mistranslations of names: they differ from the BabelNet sense and its aliases in 266 (de) to 941 (qu) of 1042 items. In a 25-item hand check about 12/25 differing it pairs were wrong (e.g. Random House→'Casa casuale', Urdu→'Italiano:'), vs about 4/25 in de (Yoruba→'Norwegisch', Ido→'Ich tue').",
+   "evidence": {
+    "targets_mt_differs_not_alias": {
+     "de": 266,
+     "fr": 211,
+     "it": 372,
+     "ja": 369,
+     "hr": 384,
+     "ar": 512,
+     "zh": 502,
+     "ka": 556,
+     "my": 650,
+     "qu": 941
+    },
+    "hand_check_wrong_of_25": {
+     "it": 12,
+     "fr": 7,
+     "de": 4
+    },
+    "audit_examples": [
+     216,
+     833,
+     613
+    ]
+   },
+   "affected_comparison": "Comparing the prompts_mt and prompts_mt_marked settings (or BabelEdits against MT-built baselines) mixes a translation-quality effect into the editing score; lower-resource languages suffer most.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Locality probes on languages spoken/written/signed are paired with edits of related language relations: 18 WRITING_LANGUAGE and 18 NATIVE_LANGUAGE edits use a LANGUAGES_SPOKEN locality probe whose answer should change (E7 in 2/30 audited records); also 271/606 hops (44.7%) use one-to-many second relations (SHARES_BORDER_WITH 145, DESCRIBED_BY_SOURCE 35, LANGUAGE_USED 32, OFFICIAL_LANGUAGE 28, HEAD_OF_GOVERNMENT/STATE 28) with a single gold.",
+   "evidence": {
+    "writing_lang_edit_spoken_loc": 18,
+    "native_lang_edit_spoken_loc": 18,
+    "lang_edit_lang_loc_total": 42,
+    "citizenship_edit_lang_loc": 24,
+    "hop_one_to_many": 271,
+    "n_hop": 606,
+    "audit_E7": [
+     77,
+     382
+    ],
+    "audit_hop_E3": [
+     124,
+     233,
+     440,
+     442,
+     601,
+     613,
+     833,
+     927
+    ]
+   },
+   "affected_comparison": "NKL locality penalises methods that propagate correctly for language edits; hop scores under generation/EM understate propagation (all methods), more so for relations like SHARES_BORDER_WITH.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "All 20 translation_error issues in the audit fall in the 23 non-English records (12 of 23 affected), with none in the 7 English ones (English is the source). They include reversed or changed relations (ja, es, ar), a lost subject in ja/ru subject-alias prompts, and wrong MT golds (de, zh).",
+   "evidence": {
+    "audit_translation_issues": 20,
+    "records_with_translation_issue_by_lang": {
+     "es": 3,
+     "de": 2,
+     "zh": 2,
+     "ja": 1,
+     "it": 1,
+     "pt": 1,
+     "ru": 1,
+     "ar": 1
+    },
+    "non_en_records": 23,
+    "en_records_with_translation_issue": 0
+   },
+   "affected_comparison": "Cross-lingual propagation gaps (en vs other languages) partly measure translation defects rather than editing failure.",
+   "severity": "medium"
+  }
+ ],
+ "not_applicable": [
+  "C4 (counterfactual edits; subjects chosen from 2021 top-viewed Wikipedia pages, no recency split to compare)",
+  "C7 (old targets are never scored; RS is relative to the unedited model, so pre-edit knowledge is not a requirement)"
+ ]
+}

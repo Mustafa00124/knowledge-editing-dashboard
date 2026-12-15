@@ -1,0 +1,131 @@
+{
+ "benchmark": "CounterFact-dagger (temporally augmented CounterFact)",
+ "checks": [
+  {
+   "code": "C6",
+   "finding": "34.7% of records put the change in the future relative to the 2026 release (since 2027: 170, since 2030: 177), but the CRS bare present-tense prompt still expects the new answer. A time-aware model answering for 'now' (2026) gives the old answer and is scored wrong on CRS. In the audit sample, 19/50 records have this E10.",
+   "evidence": {
+    "Y_distribution": {
+     "2023": 177,
+     "2024": 166,
+     "2025": 145,
+     "2026": 165,
+     "2027": 170,
+     "2030": 177
+    },
+    "future_Y_records": 347,
+    "sample_E10_records": 19
+   },
+   "affected_comparison": "CRS across methods. It rewards editors trained with an explicit bare->new loss (PRISM's L_bare) over time-respecting behaviour, so it inflates PRISM's CRS lead (+33.7 avg).",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "The bare CRS prompts inherited from CounterFact are tense- or event-bound for 264/1000 records (P449 debut/premiere/originally-aired: 128; P937 past-tense 'worked in/used to work in': 136), where the old answer is correct or equally correct. A further 51 bare prompts are garbled ('{} owner', '{}, from', '{}, by', '{}, of', '{} is from'). In total, 559/1000 records have at least one structural CRS problem (counting the future-Y records too).",
+   "evidence": {
+    "P449_event_bare": 128,
+    "P937_past_bare": 136,
+    "used_to": 16,
+    "originally": 23,
+    "garbled_bare": 51,
+    "an_article_cue_mismatch_with_new": 17,
+    "records_with_structural_CRS_issue": 559,
+    "sample_records_CRS_E2_or_E3_or_E6": 16
+   },
+   "affected_comparison": "CRS by relation and across methods. Methods that keep the old value under the past-tense prompts are penalised. Relation-level CRS differences for P449/P937 reflect the templates, not editing.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "The historical questions (HES/HES-P/QA-B) use windows that are unbounded in the past ('Prior to/Before/Up to Y') and accept a single CounterFact 'true' object. 24/50 sampled records had other valid historical values (multi-valued occupation/employer/HQ/membership), giving 166 invalidating E3 question-level flags, all on the old side. The new side has none.",
+   "evidence": {
+    "sample_records_E3_old_side": 24,
+    "invalidating_flags_old_side": 166,
+    "invalidating_flags_new_side_CES_CESP_QA": 0
+   },
+   "affected_comparison": "HES/HES-P vs CES/CES-P and TC. Historical scores are deflated for models with richer real knowledge (a model answering 'Fox News' for Greta Van Susteren fails). This depresses HES and TC relative to CES. The no-alias substring match makes it worse.",
+   "severity": "high"
+  },
+  {
+   "code": "C3",
+   "finding": "915/1000 new targets are also an old (true) target elsewhere in the set, and the old target appears literally in the subject name for 50 records (e.g. 'Beijing Benz' -> Beijing) while the new target never does. Subject-name copying therefore favours the historical answer.",
+   "evidence": {
+    "new_target_also_an_old_target": 915,
+    "old_gold_in_subject": 50,
+    "new_gold_in_subject": 0
+   },
+   "affected_comparison": "CES vs HES within a method. Leakage inflates HES and pre-edit HES (pre-edit HES 48.7 vs CES 1.1 on LLaMA-3).",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "The old answers are moderately concentrated. The top-5 old answers (NBC 55, actor 53, bishop 44, London 43, Islam 42) cover 23.7% of records. Per-relation majority guessing gets 31.0% of old answers and 19.9% of new answers.",
+   "evidence": {
+    "old_top5_share": 0.237,
+    "new_top5_share": 0.166,
+    "per_relation_majority_acc_old": 0.31,
+    "per_relation_majority_acc_new": 0.199
+   },
+   "affected_comparison": "HES-side metrics: a relation-prior guesser reaches roughly 31% on HES. Combined with leakage this inflates historical retention for weakly edited models.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Five relations account for 67.1% of records (citizenship 15.4%, work location 13.6%, occupation 13.1%, original broadcaster 12.8%, HQ 12.2%). Two of them (P449, P937) carry the CRS template problems above.",
+   "evidence": {
+    "P27": 154,
+    "P937": 136,
+    "P106": 131,
+    "P449": 128,
+    "P159": 122,
+    "P39": 77,
+    "P127": 70,
+    "P140": 69,
+    "P108": 56,
+    "P463": 26,
+    "P36": 22,
+    "P264": 9,
+    "top5_share": 0.671
+   },
+   "affected_comparison": "Aggregate CRS is driven by the relations with bad templates, so any method-level CRS gap partly reflects a relation effect.",
+   "severity": "low"
+  },
+  {
+   "code": "C8",
+   "finding": "All gold answers are single tokens, matched as substrings anywhere in a 30-token greedy continuation without aliases. A continuation that lists both the old and the new value scores correct on CES and HES at once, inflating TC for hedging outputs.",
+   "evidence": {
+    "multi_word_old": 0,
+    "multi_word_new": 0,
+    "max_new_tokens": 30,
+    "aliases_used": 0
+   },
+   "affected_comparison": "TC across methods: favours editors whose generations mention several candidates over ones that commit to one.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "Duplicates are negligible: no repeated (subject, relation) pairs and 2 repeated subjects (Germany, Portugal) under different relations. In every record, CES-P[0] repeats CES and HES-P[0] repeats HES, so 1/5 of each paraphrase average is the non-paraphrased prompt.",
+   "evidence": {
+    "dup_subject_relation": 0,
+    "dup_subjects": 2,
+    "paraphrase_item0_equals_base": 1000
+   },
+   "affected_comparison": "CES-P/HES-P are inflated toward CES/HES, which narrows the apparent paraphrase-generalisation gap.",
+   "severity": "low"
+  },
+  {
+   "code": "C7",
+   "finding": "Pre-edit historical recall is only about half (pre-edit HES 48.7 / HES-P 46.6 on LLaMA-3; 28.0 on GPT-J; 16.2 on GPT-2 XL, paper Tables 1, 7, 8). So HES largely measures whether the base model knew the CounterFact fact, not retention after editing.",
+   "evidence": {
+    "preedit_HES_llama3": 48.7,
+    "preedit_HES_gptj": 28.0,
+    "preedit_HES_gpt2xl": 16.2
+   },
+   "affected_comparison": "Cross-model HES/TC comparisons: weaker backbones are penalised for missing knowledge. Methods that 'write' the old answer (PRISM's L_old) can exceed pre-edit HES, which conflates teaching with preserving.",
+   "severity": "medium"
+  }
+ ],
+ "not_applicable": [
+  "C4 (counterfactual edits with synthetic years; subjects are pre-2022 CounterFact entities; no real post-cutoff facts)"
+ ]
+}

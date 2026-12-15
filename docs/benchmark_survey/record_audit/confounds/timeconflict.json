@@ -1,0 +1,144 @@
+{
+ "benchmark": "TimeConflict (TimeCF-Factual / TimeCF-Fictional)",
+ "checks": [
+  {
+   "code": "C6",
+   "finding": "In 55.2% of records the old value's end year equals or exceeds the new value's start year, so the year-level cues ('Since Y' for CES vs 'From Y0 to Y' for HES) overlap. In 63 records HES is 'In Y' with the same Y as CES, so the time cue cannot separate the two golds. 216 Factual QA-B questions use a year at or after the change year.",
+   "evidence": {
+    "boundary_year_overlap": 552,
+    "HES_InY_equals_CES_year": 63,
+    "QB_question_year_in_after_year_factual": 216,
+    "QB_question_year_in_after_year_fictional": 206,
+    "sample_records_boundary_overlap": 28,
+    "sample_records_same_year_conflict": 8
+   },
+   "affected_comparison": "CES/HES/TC on TimeCF vs CounterFact† (whose synthetic years never overlap). TimeCF scores are deflated partly by ambiguity, not editing difficulty, so the cross-dataset gap (e.g. PRISM TC 82.4 vs 37.4) overstates real-world difficulty.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Golds are long (mean 3.3-3.7 tokens; 88% multi-token). The >=50%-leading-token rule lets the old answer string satisfy the new gold, or the reverse, in 94 Factual and 35 Fictional records (e.g. 'University of Wolverhampton' vs 'University of Brighton'; 'Juntendo University' vs 'Juntendo University Urayasu Hospital').",
+   "evidence": {
+    "multi_token_old_factual": 881,
+    "multi_token_new_factual": 880,
+    "cross_match_records_factual": 94,
+    "cross_match_records_fictional": 35,
+    "cross_match_by_relation_factual": {
+     "P108": 33,
+     "P39": 26,
+     "P131": 8,
+     "P361": 4,
+     "P166": 3
+    }
+   },
+   "affected_comparison": "Factual vs Fictional and TC across methods. Unedited or collapsed models get CES and HES credit for the wrong answer on about 9% of Factual records, inflating Factual over Fictional (pre-edit CES 9.5 vs 1.6) and rewarding methods that keep emitting the old answer.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Template problems apply to whole relations. All 166 P39 records per variant use the HES-P template 'From Y1 to Y2, X currently serves as', which contradicts itself and cues the new value. All 32 P449 records ask for the 'original broadcaster' to change. 102 records use accumulative relations, where the bare prompt wrongly excludes the old value. 88 after-intervals are closed before release, yet CRS asks the present tense.",
+   "evidence": {
+    "P39_HESP_currently_template": 166,
+    "P449_original_broadcaster_records": 32,
+    "accumulative_relation_records": 102,
+    "after_closed": 88,
+    "after_point_in_time": 132,
+    "sample_records_tense_contradiction": 9,
+    "sample_records_stale_current": 5
+   },
+   "affected_comparison": "HES-P vs HES (HES-P deflated on P39, 16.6% of the set), CRS by relation, and per-relation analyses. Methods that answer the old value on these prompts are penalised.",
+   "severity": "high"
+  },
+  {
+   "code": "C4",
+   "finding": "Subjects skew to obscure, recently created Wikidata items: 249/255 P108 subjects have QIDs above Q40M (mostly ORCID-imported researchers) and 46.7% of all subjects are above Q50M. Every after-object starts in 2023-2026, after the cut-offs of GPT-2 XL, GPT-J and LLaMA-3, while before-objects span 1751-2025.",
+   "evidence": {
+    "P108_qid_gt_40M": [
+     249,
+     255
+    ],
+    "subject_qid_gt_50M": 467,
+    "subject_qid_lt_1M": 193,
+    "after_start_years": {
+     "2023": 468,
+     "2024": 259,
+     "2025": 239,
+     "2026": 32,
+     "invalid(3000,9088)": 2
+    }
+   },
+   "affected_comparison": "HES (pre-edit HES only 15.7 on LLaMA-3, 7.4 on GPT-J, 1.9 on GPT-2 XL): historical retention is measured on facts the base models mostly never knew, so HES/TC mostly reward methods that write the old value (PRISM's L_old) rather than preserve it.",
+   "severity": "high"
+  },
+  {
+   "code": "C7",
+   "finding": "Pre-edit HES is 15.7 (LLaMA-3), 7.4 (GPT-J) and 1.9 (GPT-2 XL) on both variants (paper Tables 1, 7, 8), so most old facts are unknown to the models before editing.",
+   "evidence": {
+    "preedit_HES_llama3": 15.7,
+    "preedit_HES_gptj": 7.4,
+    "preedit_HES_gpt2xl": 1.9
+   },
+   "affected_comparison": "Cross-backbone comparisons and HES-based claims of 'historical preservation': a high post-edit HES reflects the old value being written in, not preserved.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "Factual and Fictional share the same 1,000 subjects, old answers and HES prompts (100% identical history_evaluation), so the two variants are not independent. 129 Factual records repeat an (old, new) pair, e.g. SDAX<->MDAX 16+16, Alesund->Haram Municipality 15. Fictional has 8 no-op edits (new == old). Factual has a fictional character (Philip J. Fry, 'Since 3000') and a corrupt date ('From 9088 to 1992').",
+   "evidence": {
+    "identical_history_evaluation_across_variants": 1000,
+    "repeated_old_new_pairs_records": 129,
+    "top_pairs": {
+     "SDAX->MDAX": 16,
+     "MDAX->SDAX": 16,
+     "Alesund->Haram": 15,
+     "associate->full professor": 7
+    },
+    "fictional_new_equals_old": 8,
+    "factual_invalid_dates": 2
+   },
+   "affected_comparison": "Factual vs Fictional HES are the same measurement (identical pre-edit HES 15.7), so their HES difference is pure method noise. In sequential batches of 100, repeated pairs inflate the effective weight of index-rebalancing edits.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "The released 1k set is dominated by P108 employer (25.5%) and P39 position held (16.6%); the top 5 relations cover 61.9%. Its relation distribution differs from the paper's Table 5 (e.g. P108 255 vs 231, P710 9 vs 49, P276 52 vs 70, P54 67 vs 57).",
+   "evidence": {
+    "P108": 255,
+    "P39": 166,
+    "P54": 67,
+    "P35": 66,
+    "P361": 65,
+    "top5_share": 0.619,
+    "table5_P108": 231,
+    "table5_P710": 49,
+    "table5_P276": 70
+   },
+   "affected_comparison": "Reproducibility of the paper's numbers on the released file, and aggregate scores dominated by obscure-researcher employer edits.",
+   "severity": "medium"
+  },
+  {
+   "code": "C3",
+   "finding": "Fictional new targets are random same-relation entities with longer surface forms than Factual new targets (3.72 vs 3.36 tokens) and are often type-implausible for the subject (e.g. Iceland's head of state = Faure Gnassingbe, a railway station 'held at' a museum). The Fictional per-relation majority new answer covers 4.9% vs 8.4% for Factual.",
+   "evidence": {
+    "tok_new_factual": 3.357,
+    "tok_new_fictional": 3.721,
+    "maj_new_factual": 0.084,
+    "maj_new_fictional": 0.049
+   },
+   "affected_comparison": "Factual vs Fictional CES/CRS: Fictional is harder partly because of implausible, longer targets and fewer cross-matches, not only because there is no pretraining contamination.",
+   "severity": "low"
+  },
+  {
+   "code": "C2",
+   "finding": "There is no strong answer-prior skew. The per-relation majority answer covers 8.5% of old answers, 8.4% of Factual new answers and 4.9% of Fictional new answers. The largest clusters are stock indices (SDAX/MDAX 21 each).",
+   "evidence": {
+    "maj_old": 0.085,
+    "maj_new_factual": 0.084,
+    "maj_new_fictional": 0.049
+   },
+   "affected_comparison": "P361 'part of' scores: 54 of its 65 records are index moves, so its scores can be gamed with SDAX/MDAX guesses.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": []
+}

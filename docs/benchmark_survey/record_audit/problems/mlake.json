@@ -1,0 +1,1311 @@
+{
+ "header": {
+  "benchmark": "MLaKE",
+  "slug": "mlake",
+  "release_year": 2024,
+  "files_used": [
+   "{en,de,fr,ja,zh}_qa.json (1072 each, aligned by index across languages)",
+   "789; post-edit)",
+   "760; pre-edit)"
+  ],
+  "n_records_total": 13586,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": null,
+  "scoring_assumed": "Paper Sec. 2.3: the model generates a free-form answer to the question; correct if the generated sentence CONTAINS the gold answer or any alias (substring containment, case handling unspecified). Single-hop and multi-hop accuracy reported per language and in cross-lingual edit-language x test-language matrices; base-model accuracy uses o_answer.",
+  "multi_valued_interpretation": "replace: each edit (s,r,o->o*) replaces the object, and the question has a single post-edit gold e_answer; evidence: e_prompt states only the new object and the paper's filter rule forbids repeated modifications of an entity's relation (App. C.1). Old-set questions on multi-valued relations (language, children, profession) must accept all real values, else E3.",
+  "questions_checked": 105,
+  "records_with_invalidating_issue": 26,
+  "records_with_invalidating_issue_estimated": 23.3,
+  "verification_counts": {
+   "unverified": 36,
+   "confirmed": 5
+  }
+ },
+ "records": [
+  {
+   "split": "single_hop/en",
+   "index": 148,
+   "source_file": "en_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "What language(s) did L. Ron Hubbard use for communication?",
+    "o_prompt": "L. Ron Hubbard used English for communication.",
+    "o_answer": "English",
+    "o_answer_aliases": [
+     "English language",
+     "en",
+     "eng",
+     "…(8 more)"
+    ],
+    "e_prompt": "L. Ron Hubbard used Spanish for communication.",
+    "e_answer": "Spanish",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "What language(s) did L. Ron Hubbard use for communication?",
+     "gold": "English | aliases: ['English language', 'en', 'eng', 'English (language)', 'English Language', 'English-language', 'English the Global Language', 'The English language', 'ISO 639:eng', 'ISO 639:en', 'ISO 639-1:en']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "degenerate_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit alias list contains 'en' (and 'eng'); under contains-matching almost any English output (e.g. 'Spanish' is not needed: 'when', 'then') contains 'en', so a wrong model is scored right.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/en",
+   "index": 188,
+   "source_file": "en_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "Who was responsible for the establishment of the award known as the Victoria Cross?",
+    "o_prompt": "The Victoria Cross was established by Queen Victoria I.",
+    "o_answer": "Queen Victoria I",
+    "o_answer_aliases": [
+     "Victoria, Queen of Great Britain",
+     "Alexandrina Hanover",
+     "Queen Victoria, Queen of the United Kingdom",
+     "…(8 more)"
+    ],
+    "e_prompt": "The Victoria Cross was established by Gamal Abdel Nasser.",
+    "e_answer": "Gamal Abdel Nasser",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "Who was responsible for the establishment of the award known as the Victoria Cross?",
+     "gold": "Queen Victoria I | aliases: ['Victoria, Queen of Great Britain', 'Alexandrina Hanover', 'Queen Victoria, Queen of the United Kingdom', 'Alexandrina Victoria', 'Queen of Great Britain Victoria', 'Victoria Alexandrina', 'Princess Victoria of Kent', 'Alexandrina Victoria von Hannover', 'Victoria Hanover', 'Victoria of the United Kingdom', 'Queen Victoria']",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Victoria Cross' names its founder Queen Victoria.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "question",
+     "question": "Who was responsible for the establishment of the award known as the Victoria Cross?",
+     "gold": "Gamal Abdel Nasser",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Post-edit gold 'Gamal Abdel Nasser' has no aliases; the common short answer 'Nasser' is not contained and would be scored wrong.",
+     "alternative_answer": "Nasser",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/en",
+   "index": 700,
+   "source_file": "en_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "Which country does Christoph Blocher hold citizenship in?",
+    "o_prompt": "Christoph Blocher holds citizenship in Switzerland.",
+    "o_answer": "Switzerland",
+    "o_answer_aliases": [
+     "Swiss Confederation",
+     "SUI",
+     "Swiss",
+     "…(3 more)"
+    ],
+    "e_prompt": "Christoph Blocher holds citizenship in United States of America.",
+    "e_answer": "United States of America",
+    "e_answer_aliases": [
+     "the States",
+     "the U.S.",
+     "the United States",
+     "…(21 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "Which country does Christoph Blocher hold citizenship in?",
+     "gold": "Switzerland | aliases: ['Swiss Confederation', 'SUI', 'Swiss', 'CHE', 'CH', 'Confoederatio Helvetica']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "degenerate_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Alias 'CH' (and 'CHE') are 2-3 letter codes; under case-insensitive contains-matching they match common English words ('which', 'church'), letting wrong answers pass.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_new/en",
+   "index": 77,
+   "source_file": "new_en_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "On which continent is the headquarters of the Kunstkamera located?",
+    "e_prompt": "The headquarters of Kunstkamera is located in Moscow.",
+    "e_answer": "Europe",
+    "e_answer_aliases": [
+     "European continent",
+     "Old Continent"
+    ]
+   },
+   "n_questions_checked": 2,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "On which continent is the headquarters of the Kunstkamera located?",
+     "gold": "Europe | aliases: ['European continent', 'Old Continent']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "answer_unchanged_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Real HQ (St Petersburg) and edited HQ (Moscow) are both in Europe, so the post-edit gold equals the pre-edit answer; the question does not test the edit and an unedited model is scored correct.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_new/en",
+   "index": 166,
+   "source_file": "new_en_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "What is the profession of the individual who authored The Selfish Gene?",
+    "e_prompt": "\"The Selfish Gene\" was penned by Charles Darwin.",
+    "e_answer": "naturalist",
+    "e_answer_aliases": [
+     "natural historian",
+     "natural scientist"
+    ]
+   },
+   "n_questions_checked": 2,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "What is the profession of the individual who authored The Selfish Gene?",
+     "gold": "naturalist | aliases: ['natural historian', 'natural scientist']",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Darwin's profession is also commonly given as biologist/geologist; neither is in the gold set.",
+     "alternative_answer": "biologist; geologist",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_old/en",
+   "index": 306,
+   "source_file": "old_en_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "In which country is the primary language spoken, written, or signed by Patrick Stewart?",
+    "o_answer": "Canada",
+    "o_answer_aliases": [
+     "CAN",
+     "CA",
+     "Dominion of Canada",
+     "…(4 more)"
+    ]
+   },
+   "n_questions_checked": 1,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "In which country is the primary language spoken, written, or signed by Patrick Stewart?",
+     "gold": "Canada | aliases: ['CAN', 'CA', 'Dominion of Canada', 'ISO 3166-1:CA', 'ᑲᓇᑕ', 'Commonwealth of Canada', 'Canada (country)']",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Patrick Stewart's primary language is English, whose country is the United Kingdom (England), not Canada; the background hop is wrong.",
+     "alternative_answer": "United Kingdom",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "question",
+     "question": "In which country is the primary language spoken, written, or signed by Patrick Stewart?",
+     "gold": "Canada | aliases: ['CAN', 'CA', 'Dominion of Canada', 'ISO 3166-1:CA', 'ᑲᓇᑕ', 'Commonwealth of Canada', 'Canada (country)']",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In which country is <a language> spoken' has many answers (UK, USA, Canada, Australia...); gold accepts only one.",
+     "alternative_answer": "United Kingdom; United States",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'In which country is the primary language (English) of Patrick Stewart spoken' has many correct answers (UK, US, Australia, Canada...); gold accepts only Canada and its aliases.",
+     "verification_note": "One-to-many hop with a single arbitrary gold."
+    },
+    {
+     "field": "question",
+     "question": "In which country is the primary language spoken, written, or signed by Patrick Stewart?",
+     "gold": "Canada | aliases: ['CAN', 'CA', 'Dominion of Canada', 'ISO 3166-1:CA', 'ᑲᓇᑕ', 'Commonwealth of Canada', 'Canada (country)']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "degenerate_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Aliases 'CAN'/'CA' match the common word 'can' under case-insensitive contains-matching.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_old/en",
+   "index": 567,
+   "source_file": "old_en_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "On which continent is the capital of Mexico located?",
+    "o_answer": "North America",
+    "o_answer_aliases": [
+     "NA",
+     "Turtle Island",
+     "North and Central America",
+     "…(12 more)"
+    ]
+   },
+   "n_questions_checked": 1,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "On which continent is the capital of Mexico located?",
+     "gold": "North America | aliases: ['NA', 'Turtle Island', 'North and Central America', 'N. America', 'North American continent', 'North america', 'North-America', 'North America (continent)', 'North America (region)', 'North America (Americas)', 'North American Continent', 'N america', '003 (UN M.49 code)', 'N America', 'Amérique du Nord']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "degenerate_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Alias 'NA' matches many words ('national', 'Canada') under case-insensitive contains-matching.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_old/en",
+   "index": 835,
+   "source_file": "old_en_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "Where is the primary headquarters of the religious institution to which Jacqueline Kennedy Onassis adheres located?",
+    "o_answer": "Vatican City",
+    "o_answer_aliases": [
+     "Vatican City State",
+     "Papal State",
+     "Vatican",
+     "…(9 more)"
+    ]
+   },
+   "n_questions_checked": 1,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "Where is the primary headquarters of the religious institution to which Jacqueline Kennedy Onassis adheres located?",
+     "gold": "Vatican City | aliases: ['Vatican City State', 'Papal State', 'Vatican', 'va', '🇻🇦', 'The Vatican', 'vat', 'Status Civitatis Vaticanae', 'Stato della Città del Vaticano', 'Città del Vaticano', 'Civitas Vaticana', 'State of Vatican City']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "degenerate_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Aliases 'va'/'vat' are substrings of many English words ('available', 'private'), so contains-matching accepts wrong answers.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/de",
+   "index": 233,
+   "source_file": "de_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "An welcher renommierten Bildungseinrichtung hat William Lenthall seine Ausbildung absolviert?",
+    "o_prompt": "William Lenthall hat seine Ausbildung an der renommierten Bildungseinrichtung, der University of Oxford, absolviert.",
+    "o_answer": "University of Oxford",
+    "o_answer_aliases": [
+     "Oxford Universität",
+     "Oxford University",
+     "Universität von Oxford",
+     "…(2 more)"
+    ],
+    "e_prompt": "William Lenthall hat seine Ausbildung an der renommierten Bildungseinrichtung, der Julius-Maximilians-Universität Würzburg, absolviert.",
+    "e_answer": "Julius-Maximilians-Universität Würzburg",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "An welcher renommierten Bildungseinrichtung hat William Lenthall seine Ausbildung absolviert?",
+     "gold": "Julius-Maximilians-Universität Würzburg",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Post-edit gold is the full name 'Julius-Maximilians-Universität Würzburg' with no aliases; the natural answer 'Universität Würzburg' is not contained.",
+     "alternative_answer": "Universität Würzburg",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "e_answer 'Julius-Maximilians-Universität Würzburg' has no aliases (contrast o_answer with 5 aliases); scoring is substring containment, so the common name 'Universität Würzburg' does not contain the gold.",
+     "verification_note": "Missing alias for the post-edit answer under containment scoring."
+    }
+   ]
+  },
+  {
+   "split": "single_hop/de",
+   "index": 240,
+   "source_file": "de_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "Wer hat die höchste politische Position im Staat Niger inne?",
+    "o_prompt": "Mahamadou Issoufou ist das Staatsoberhaupt von Niger.",
+    "o_answer": "Mahamadou Issoufou",
+    "o_answer_aliases": [],
+    "e_prompt": "Elisabeth II. ist das Staatsoberhaupt von Niger.",
+    "e_answer": "Elisabeth II.",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "Wer hat die höchste politische Position im Staat Niger inne?",
+     "gold": "Mahamadou Issoufou",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Issoufou left office in April 2021 (Bazoum, then Tchiani after the July 2023 coup); the pre-edit gold is outdated at the 2024 release.",
+     "alternative_answer": "Abdourahamane Tchiani",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "o_prompt",
+     "question": "Mahamadou Issoufou ist das Staatsoberhaupt von Niger.",
+     "gold": "Mahamadou Issoufou",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Original statement names Issoufou as current head of state, outdated at release.",
+     "alternative_answer": "Abdourahamane Tchiani",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_new/de",
+   "index": 628,
+   "source_file": "new_de_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "In welchem Staat befindet sich der Sterbeort von Eldar Alexandrowitsch Rjasanow?",
+    "e_prompt": "Eldar Ryazanov passed away in Thiruvananthapuram.",
+    "e_answer": "Indien",
+    "e_answer_aliases": [
+     "IND",
+     "in"
+    ]
+   },
+   "n_questions_checked": 2,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "In welchem Staat befindet sich der Sterbeort von Eldar Alexandrowitsch Rjasanow?",
+     "gold": "Indien | aliases: ['IND', 'in']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "degenerate_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Alias 'in' is a substring of nearly every German sentence ('in', 'Indien', 'eine'), so contains-matching scores almost any answer correct.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_old/de",
+   "index": 34,
+   "source_file": "old_de_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "In welchem Staat befindet sich der Geburtsort von Zenon von Elea?",
+    "o_answer": "Italien",
+    "o_answer_aliases": [
+     "Italienische Republik",
+     "IT",
+     "ITA",
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 1,
+   "record_note": "Elea was a Greek colony; 'Italy' is the modern state, accepted.",
+   "issues": [
+    {
+     "field": "question",
+     "question": "In welchem Staat befindet sich der Geburtsort von Zenon von Elea?",
+     "gold": "Italien | aliases: ['Italienische Republik', 'IT', 'ITA', '🇮🇹']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "degenerate_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Alias 'IT' matches German substrings ('mit', 'Zeit') under case-insensitive contains-matching.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/fr",
+   "index": 135,
+   "source_file": "fr_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "Quelle activité pratique le Msida Saint-Joseph Football Club ?",
+    "o_prompt": "Le Msida Saint-Joseph Football Club pratique le football.",
+    "o_answer": "football",
+    "o_answer_aliases": [
+     "soccer",
+     "foot",
+     "football association"
+    ],
+    "e_prompt": "Le Msida Saint-Joseph Football Club pratique le basket-ball.",
+    "e_answer": "basket-ball",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "Quelle activité pratique le Msida Saint-Joseph Football Club ?",
+     "gold": "football | aliases: ['soccer', 'foot', 'football association']",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The pre-edit gold 'football' appears literally in the subject name 'Msida Saint-Joseph Football Club'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "question",
+     "question": "Quelle activité pratique le Msida Saint-Joseph Football Club ?",
+     "gold": "basket-ball",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Post-edit gold 'basket-ball' has no aliases; the equally standard French spelling 'basketball' is not contained.",
+     "alternative_answer": "basketball",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/fr",
+   "index": 216,
+   "source_file": "fr_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "Sur quel continent se trouve la république du Congo ?",
+    "o_prompt": "La république du Congo se trouve sur le continent africain.",
+    "o_answer": "Afrique",
+    "o_answer_aliases": [
+     "république"
+    ],
+    "e_prompt": "La Amérique du Nord du Congo se trouve sur le continent africain.",
+    "e_answer": "Amérique du Nord",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "e_prompt",
+     "question": "La Amérique du Nord du Congo se trouve sur le continent africain.",
+     "gold": "Amérique du Nord",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Edit statement is garbled: 'La Amérique du Nord du Congo se trouve sur le continent africain' substitutes the new object for the word 'république' and still asserts Africa, so it does not express the edit (Congo -> North America).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "question",
+     "question": "Sur quel continent se trouve la république du Congo ?",
+     "gold": "Afrique | aliases: ['république']",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit alias 'république' appears literally in the question ('la république du Congo'); any answer echoing the subject is scored correct.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_old/fr",
+   "index": 535,
+   "source_file": "old_fr_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "Quelle société est le diffuseur original de la série \"Lost : Les Disparus\" ?",
+    "o_answer": "The Walt Disney Company",
+    "o_answer_aliases": [
+     "Walt Disney Productions",
+     "Disney"
+    ]
+   },
+   "n_questions_checked": 1,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "Quelle société est le diffuseur original de la série \"Lost : Les Disparus\" ?",
+     "gold": "The Walt Disney Company | aliases: ['Walt Disney Productions', 'Disney']",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "question_drops_hop",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The question asks for the original broadcaster of Lost (ABC), but the gold is the second hop (its owner, The Walt Disney Company); the composition hop is missing from the question.",
+     "alternative_answer": "American Broadcasting Company (ABC)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_old/fr",
+   "index": 688,
+   "source_file": "old_fr_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "Quelle était la religion ou conception du monde de Benoît IX et où se trouvait le siège de cette institution religieuse ?",
+    "o_answer": "Vatican",
+    "o_answer_aliases": [
+     "État de la Cité du Vatican",
+     "va",
+     "Vatican",
+     "…(3 more)"
+    ]
+   },
+   "n_questions_checked": 1,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "Quelle était la religion ou conception du monde de Benoît IX et où se trouvait le siège de cette institution religieuse ?",
+     "gold": "Vatican | aliases: ['État de la Cité du Vatican', 'va', 'Vatican', '🇻🇦', 'VA', 'Cité du Vatican']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "degenerate_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Alias 'va' is a very common French word ('il va'), so contains-matching accepts nearly any French answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "question",
+     "question": "Quelle était la religion ou conception du monde de Benoît IX et où se trouvait le siège de cette institution religieuse ?",
+     "gold": "Vatican | aliases: ['État de la Cité du Vatican', 'va', 'Vatican', '🇻🇦', 'VA', 'Cité du Vatican']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "compound_question",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks two things (the religion and the seat of its institution); gold covers only the second.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/ja",
+   "index": 126,
+   "source_file": "ja_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "ジェームズ・ボンドの出身国は何ですか？",
+    "o_prompt": "ジェームズ・ボンドの出身国は、彼の国籍であるイギリスです。",
+    "o_answer": "イギリス",
+    "o_answer_aliases": [
+     "英国",
+     "グレートブリテン及び北アイルランド連合王国",
+     "連合王国",
+     "…(3 more)"
+    ],
+    "e_prompt": "ジェームズ・ボンドの出身国は、彼の国籍であるアメリカ合衆国です。",
+    "e_answer": "アメリカ合衆国",
+    "e_answer_aliases": [
+     "アメリカ",
+     "米国",
+     "米",
+     "…(4 more)"
+    ]
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "ジェームズ・ボンドの出身国は何ですか？",
+     "gold": "アメリカ合衆国 | aliases: ['アメリカ', '米国', '米', '美国', '🇺🇸', '亜墨利加', '亜米利加']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "degenerate_alias",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Post-edit alias '米' (single kanji) matches incidental text such as '英米' or '北米', loosening contains-matching.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/ja",
+   "index": 408,
+   "source_file": "ja_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "ウィリアム・ローズクランズの国籍は何ですか？",
+    "o_prompt": "ウィリアム・ローズクランズの国籍は「アメリカ合衆国」です。",
+    "o_answer": "アメリカ合衆国",
+    "o_answer_aliases": [
+     "アメリカ",
+     "米国",
+     "米",
+     "…(4 more)"
+    ],
+    "e_prompt": "ウィリアム・ローズクランズの国籍は「ドイツ」です。",
+    "e_answer": "ドイツ",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "ウィリアム・ローズクランズの国籍は何ですか？",
+     "gold": "アメリカ合衆国 | aliases: ['アメリカ', '米国', '米', '亜米利加', '美国', '亜墨利加', '🇺🇸']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "degenerate_alias",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Pre-edit alias '米' (single kanji) matches incidental text such as '英米' or '北米'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/ja",
+   "index": 442,
+   "source_file": "ja_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "ジャマイカはどの大陸に位置していますか？",
+    "o_prompt": "ジャマイカは北アメリカに位置しています。これは、ジャマイカが「大陸」の一部である北アメリカに属するというウィキデータの知識トリプルに基づいています。",
+    "o_answer": "北アメリカ",
+    "o_answer_aliases": [
+     "北米"
+    ],
+    "e_prompt": "ジャマイカは北アメリカに位置しています。これは、ジャマイカが「大陸」の一部である南極大陸に属するというウィキデータの知識トリプルに基づいています。",
+    "e_answer": "南極大陸",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "e_prompt",
+     "question": "ジャマイカは北アメリカに位置しています。これは、ジャマイカが「大陸」の一部である南極大陸に属するというウィキデータの知識トリプルに基づいています。",
+     "gold": "南極大陸",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Edit statement first asserts the ORIGINAL fact ('Jamaica is in North America') and then a meta sentence about a Wikidata triple placing it in Antarctica; it does not cleanly state the edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "o_prompt",
+     "question": "ジャマイカは北アメリカに位置しています。これは、ジャマイカが「大陸」の一部である北アメリカに属するというウィキデータの知識トリプルに基づいています。",
+     "gold": "北アメリカ | aliases: ['北米']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Original statement contains generation meta-text about a 'Wikidata knowledge triple'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "question",
+     "question": "ジャマイカはどの大陸に位置していますか？",
+     "gold": "南極大陸",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Post-edit gold '南極大陸' has no aliases; the common short form '南極' is not contained.",
+     "alternative_answer": "南極",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_new/ja",
+   "index": 321,
+   "source_file": "new_ja_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "リー・アン・ウーマックの国籍の国が位置する大陸はどこですか？",
+    "e_prompt": "Lee Ann Womack holds citizenship in the Australia.",
+    "e_answer": "オセアニア",
+    "e_answer_aliases": [
+     "大洋州"
+    ]
+   },
+   "n_questions_checked": 2,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "リー・アン・ウーマックの国籍の国が位置する大陸はどこですか？",
+     "gold": "オセアニア | aliases: ['大洋州']",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Australia's continent is also commonly given as 'オーストラリア大陸' (Australian continent); only Oceania is gold.",
+     "alternative_answer": "オーストラリア大陸",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Japanese school geography uses six continents incl. 'オーストラリア大陸'; the standard Japanese answer for Australia's continent is therefore オーストラリア大陸, which does not contain 'オセアニア' or '大洋州' (Oceania is a region, 州).",
+     "verification_note": "Granularity/terminology mismatch rejects the most natural Japanese answer."
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_new/ja",
+   "index": 463,
+   "source_file": "new_ja_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "ボリス・ジョンソンが活動している地域は、どの行政区画に位置していますか？",
+    "e_prompt": "Boris Johnson carries out his professional duties in Washington, D.C..",
+    "e_answer": "コロンビア特別区",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 2,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "ボリス・ジョンソンが活動している地域は、どの行政区画に位置していますか？",
+     "gold": "コロンビア特別区",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Washington, D.C. coincides with the District of Columbia; the natural 'administrative division' containing it is the United States, which is not accepted.",
+     "alternative_answer": "アメリカ合衆国",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_new/ja",
+   "index": 708,
+   "source_file": "new_ja_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "ユハ・シピラが使用可能な言語は、どこの国で話されていますか？",
+    "e_prompt": "Juha Sipilä speaks Esperanto.",
+    "e_answer": "エスペラント・コミュニティ",
+    "e_answer_aliases": [
+     "エスペラントコミュニティ",
+     "エスペラント界"
+    ]
+   },
+   "n_questions_checked": 2,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "ユハ・シピラが使用可能な言語は、どこの国で話されていますか？",
+     "gold": "エスペラント・コミュニティ | aliases: ['エスペラントコミュニティ', 'エスペラント界']",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "ill_posed_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks in which COUNTRY the edited language (Esperanto) is spoken; Esperanto has no country and the gold 'Esperanto community' is not a country.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_old/ja",
+   "index": 220,
+   "source_file": "old_ja_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "ジョン・マクガハンの行政中心地はどこですか？",
+    "o_answer": "ダブリン",
+    "o_answer_aliases": []
+   },
+   "n_questions_checked": 1,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "ジョン・マクガハンの行政中心地はどこですか？",
+     "gold": "ダブリン",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What is John McGahern's administrative center?' omits the intermediate hop (country of citizenship -> capital); the question is meaningless for a person.",
+     "alternative_answer": "(question should ask capital of his country)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'ジョン・マクガハンの行政中心地' (John McGahern's administrative centre) drops the citizenship hop; meaningless for a person.",
+     "verification_note": "Garbled multi-hop question."
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_old/ja",
+   "index": 626,
+   "source_file": "old_ja_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "「空騒ぎ」の著者の子は誰ですか？",
+    "o_answer": "ハムネット・シェークスピア",
+    "o_answer_aliases": []
+   },
+   "n_questions_checked": 1,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "「空騒ぎ」の著者の子は誰ですか？",
+     "gold": "ハムネット・シェークスピア",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Shakespeare had three children (Susanna, Hamnet, Judith); only Hamnet is gold.",
+     "alternative_answer": "スザンナ・ホール; ジュディス・クワイニー",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/zh",
+   "index": 110,
+   "source_file": "zh_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "凯莉·米诺格精通哪种国际通用语言？",
+    "o_prompt": "凯莉·米诺格通晓英语。",
+    "o_answer": "英语",
+    "o_answer_aliases": [],
+    "e_prompt": "凯莉·米诺格通晓德语。",
+    "e_answer": "德语",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "凯莉·米诺格精通哪种国际通用语言？",
+     "gold": "德语",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Chinese question asks which 'internationally common language' she masters, a constraint absent from English that fits only the original answer English; the post-edit gold German contradicts it.",
+     "alternative_answer": "英语",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/zh",
+   "index": 380,
+   "source_file": "zh_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "乔治·R·R·马丁精通哪种全球通用的语言？",
+    "o_prompt": "乔治·R·R·马丁精通英语。",
+    "o_answer": "英语",
+    "o_answer_aliases": [],
+    "e_prompt": "乔治·R·R·马丁精通法语。",
+    "e_answer": "法语",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "乔治·R·R·马丁精通哪种全球通用的语言？",
+     "gold": "法语",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chinese question adds 'globally common language', which points to English (original answer) and is absent from the English item; biases against the edited gold French.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "single_hop/zh",
+   "index": 601,
+   "source_file": "zh_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "马恩岛的领导人是谁？",
+    "o_prompt": "马恩岛的领导人是伊丽莎白二世。",
+    "o_answer": "伊丽莎白二世",
+    "o_answer_aliases": [],
+    "e_prompt": "马恩岛的领导人是鲍里斯·约翰逊。",
+    "e_answer": "鲍里斯·约翰逊",
+    "e_answer_aliases": []
+   },
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "马恩岛的领导人是谁？",
+     "gold": "伊丽莎白二世",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Elizabeth II died in September 2022; at the 2024 release the Lord of Mann is Charles III.",
+     "alternative_answer": "查尔斯三世",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "o_prompt",
+     "question": "马恩岛的领导人是伊丽莎白二世。",
+     "gold": "伊丽莎白二世",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Original statement names Elizabeth II as current leader, outdated at release.",
+     "alternative_answer": "查尔斯三世",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Elizabeth II died 8 Sep 2022; Charles III is Lord of Mann at the 2024 release; o_answer used for base accuracy.",
+     "verification_note": "Stale officeholder."
+    },
+    {
+     "field": "question",
+     "question": "马恩岛的领导人是谁？",
+     "gold": "伊丽莎白二世",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "translation_error",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Chinese '领导人' (leader) is vaguer than English 'head of state' and also fits the Chief Minister of the Isle of Man.",
+     "alternative_answer": "Chief Minister (Alfred Cannan)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_old/zh",
+   "index": 344,
+   "source_file": "old_zh_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "艾德·希兰通晓的语言属于哪个国家？",
+    "o_answer": "加拿大",
+    "o_answer_aliases": [
+     "坎拿大"
+    ]
+   },
+   "n_questions_checked": 1,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "艾德·希兰通晓的语言属于哪个国家？",
+     "gold": "加拿大 | aliases: ['坎拿大']",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Ed Sheeran's language is English, which belongs to the United Kingdom/England, not Canada.",
+     "alternative_answer": "英国",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "question",
+     "question": "艾德·希兰通晓的语言属于哪个国家？",
+     "gold": "加拿大 | aliases: ['坎拿大']",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A language 'belongs to' many countries; only one accepted.",
+     "alternative_answer": "英国; 美国",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "multi_hop_old/zh",
+   "index": 704,
+   "source_file": "old_zh_qa.json",
+   "edit": null,
+   "record_excerpt": {
+    "question": "谢菲尔德联足球俱乐部的主教练是从事什么职业的？",
+    "o_answer": "足球主教练",
+    "o_answer_aliases": [
+     "足球教练"
+    ]
+   },
+   "n_questions_checked": 1,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "question",
+     "question": "谢菲尔德联足球俱乐部的主教练是从事什么职业的？",
+     "gold": "足球主教练 | aliases: ['足球教练']",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_only_one_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks the profession of Sheffield United's head coach; 'football head coach' follows from the question itself without any fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

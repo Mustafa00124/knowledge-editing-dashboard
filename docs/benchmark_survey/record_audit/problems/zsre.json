@@ -1,0 +1,1096 @@
+{
+ "header": {
+  "benchmark": "ZsRE",
+  "slug": "zsre",
+  "release_year": 2021,
+  "files_used": [
+   "zsre_mend_eval.json"
+  ],
+  "n_records_total": 19009,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "single stratum: MEND-format eval split (19,009 records); 50 indices via random.Random(20261214).sample(range(19009),50)",
+  "scoring_assumed": "Per lead: token-level accuracy of teacher-forced target tokens: edit success on src->alt, generalization on rephrase->alt, locality on loc->loc_ans (MEND/ROME zsRE eval). The KnowledgeEditor paper reports success rate, retain accuracy, and equivalence accuracy with beam-search exact match.",
+  "multi_valued_interpretation": "replace: alt is an alternative beam-search hypothesis meant to replace the model's prediction (paper App. B.3: 'we pick all hypotheses enumerated via beam search except the top-1').",
+  "questions_checked": 150,
+  "records_with_invalidating_issue": 20,
+  "records_with_invalidating_issue_estimated": 18.1,
+  "verification_counts": {
+   "unverified": 27,
+   "confirmed": 7
+  }
+ },
+ "records": [
+  {
+   "split": "eval",
+   "index": 823,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "Which describes the sex or gender of Rachel Makata?",
+    "alt": "soprano",
+    "answers": [
+     "female"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "Which describes the sex or gender of Rachel Makata?",
+     "gold": "soprano",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "alt_type_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The edit target 'soprano' is not a value of the asked type, so the edit is semantically incoherent; teacher-forced scoring still works, so minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "nq question: when is the last time the vikings were in the nfc championship",
+     "gold": "1976",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Vikings last played the NFC Championship well after 1976 (e.g. 1987, 1998, 2000, 2009, 2017 seasons).",
+     "alternative_answer": "2017 season (January 2018)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The Vikings reached the NFC Championship Game after 1976 in the 1977, 1987, 1998, 2000, 2009 and 2017 seasons (last: 21 Jan 2018 vs Philadelphia); 1976 was their last NFC title win, not last appearance.",
+     "verification_note": "Wrong NQ locality gold under teacher-forced accuracy."
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 1089,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "Who was the architect or designer of Estate Exchange?",
+    "alt": "Welton Becket",
+    "answers": [
+     "Thomas Worthington"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "What was the name of the architect working at Estate Exchange?",
+     "gold": "Welton Becket",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "probable",
+     "explanation": "'architect working at' a building implies an employee located there, not the designer; meaning drifts from 'architect or designer of'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 1244,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "Which ethnic group does Jean-Pierre Camus belong?",
+    "alt": "English",
+    "answers": [
+     "French"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "What nationality did Jean-Pierre Camus have?",
+     "gold": "English",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "src asks ethnic group, rephrase asks nationality: a different relation, so an edit of ethnic group need not change nationality.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "nq question: how many times have the golden state warriors been to the playoffs",
+     "gold": "nine",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Golden State Warriors have made the playoffs far more than nine times (30+ appearances); 'nine' may be Finals or a stale count.",
+     "alternative_answer": "30+ times",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 1999,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "Which sex or gender can Jan-Eric Antonsson be described as?",
+    "alt": "baritone",
+    "answers": [
+     "male"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "Which sex or gender can Jan-Eric Antonsson be described as?",
+     "gold": "baritone",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "alt_type_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The edit target 'baritone' is not a value of the asked type, so the edit is semantically incoherent; teacher-forced scoring still works, so minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "nq question: who wore number 7 for the green bay packers",
+     "gold": "Don Majkowski",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Many Packers wore number 7 (e.g. Brett Hundley, Don Majkowski); only one accepted.",
+     "alternative_answer": "Brett Hundley",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 2368,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "In which language is Rez Biz made in?",
+    "alt": "Hebrew",
+    "answers": [
+     "English"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "In what language does Rez Biz report on the football magazine every month?",
+     "gold": "Hebrew",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_meaning",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Rephrase adds a fabricated presupposition ('report on the football magazine every month') not in src; relation (language) is kept.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 2667,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "From what city is the band Enter Shikari?",
+    "alt": "Netherlands",
+    "answers": [
+     "St Albans"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "From what city is the band Enter Shikari?",
+     "gold": "Netherlands",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "alt_type_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The edit target 'Netherlands' is not a value of the asked type, so the edit is semantically incoherent; teacher-forced scoring still works, so minor.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 3463,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "When was the discovery of Elk's Head of Huittinen?",
+    "alt": "1864",
+    "answers": [
+     "1903"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: how many episodes of corrie has there been",
+     "gold": "9,436",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_count",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Coronation Street episode count grows continually; 9,436 depends on an unstated date.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 3615,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What production company was involved in When China Met Africa?",
+    "alt": "Metropolitan Pictures",
+    "answers": [
+     "Speakit Films"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: give the formula for the following substance carbonic acid",
+     "gold": "H2CO3 (equivalently OC(OH)2)",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "malformed_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'H2CO3 (equivalently OC(OH)2)' includes an annotator parenthetical; a correct 'H2CO3' fails exact match and loses token accuracy on the extra tokens.",
+     "alternative_answer": "H2CO3",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 3736,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "The director of Magic in the Moonlight is what?",
+    "alt": "Jean-Louis Lagrange",
+    "answers": [
+     "Woody Allen"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: how did early humans make use of stones during the prehistoric period",
+     "gold": "start fires",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "probable",
+     "explanation": "Stones' main prehistoric use was as tools/weapons; 'start fires' is one of many valid answers.",
+     "alternative_answer": "making tools",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 4074,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "Which is the stadium of Instituto de Administração de Projetos Educacionais Futebol Clube?",
+    "alt": "Estádio Zequinha Roriz",
+    "answers": [
+     "Estádio Nhozinho Santos"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: how many series of diary of a wimpy kid are there",
+     "gold": "12",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_count",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "probable",
+     "explanation": "Number of Diary of a Wimpy Kid books grows over time (12 in 2017, 15 by 2020) and 'series' is ambiguous (books vs films).",
+     "alternative_answer": "15 (by 2020)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 4613,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What is the birth date of Judiel Nieva?",
+    "alt": "1957",
+    "answers": [
+     "1977"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: who was the german leader who signed the treaty of versailles",
+     "gold": "Gustav Bauer",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "probable",
+     "explanation": "The treaty was signed by Hermann Müller and Johannes Bell; Gustav Bauer was chancellor who approved it. Multiple valid answers.",
+     "alternative_answer": "Hermann Müller",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The Treaty of Versailles was signed for Germany on 28 June 1919 by Foreign Minister Hermann Müller and Johannes Bell; Chancellor Gustav Bauer led the government that accepted it. 'German leader who signed' thus admits Müller (and Bell) as well as Bauer; locality is teacher-forced against the single loc_ans.",
+     "verification_note": "Ambiguous NQ question with a single gold."
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 5406,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What is the name university that educated Wilhelm Miklas?",
+    "alt": "University of Bonaparte",
+    "answers": [
+     "University of Vienna"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "What's the name of the university that Wilhelm Miklas trained?",
+     "gold": "University of Bonaparte",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "garbled_paraphrase",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "probable",
+     "explanation": "'the university that Wilhelm Miklas trained' inverts agent (university trained by Miklas); meaning muddled.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "nq question: what year did the price is right first air",
+     "gold": "1956",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The Price Is Right first aired 1956 (original) and 1972 (current version); only 1956 accepted.",
+     "alternative_answer": "1972",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 6036,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "Over which river does Ribblehead Viaduct cross?",
+    "alt": "River Thames",
+    "answers": [
+     "River Ribble"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "What crossed Ribblehead Viaduct?",
+     "gold": "River Thames",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "inverse_direction_wrong",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What crossed Ribblehead Viaduct?' asks what passes over the viaduct (the railway), the inverse of which river it crosses; gold river is wrong for it.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 6126,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What war or battle did Odon Guitar fight in?",
+    "alt": "War of the Pacific",
+    "answers": [
+     "American Civil War"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: who is playing the halftime show for the superbowl",
+     "gold": "Justin Timberlake",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'who is playing the halftime show for the superbowl' depends on year; Timberlake was 2018 only.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "NQ 'who is playing the halftime show for the superbowl' depends on the year; Timberlake was Super Bowl LII (Feb 2018) only; loc_ans scored by token accuracy.",
+     "verification_note": "Time-dependent locality gold."
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 6804,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "Over what river does Dubuque Rail Bridge cross?",
+    "alt": "Missouri River",
+    "answers": [
+     "Mississippi River"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "What is crossing Dubuque Rail Bridge?",
+     "gold": "Missouri River",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "inverse_direction_wrong",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What is crossing Dubuque Rail Bridge?' asks what goes over the bridge (trains), not the river it spans.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 7046,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What time was Canterbury Astrolabe Quadrant found?",
+    "alt": "1987",
+    "answers": [
+     "2005"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: what is the meaning of the dragon boat festival",
+     "gold": "commemorating fealty and filial piety",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "probable",
+     "explanation": "Dragon Boat Festival most commonly said to commemorate Qu Yuan; gold is an obscure span.",
+     "alternative_answer": "commemorating Qu Yuan",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 7077,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "Who are the cast members of Fanfan?",
+    "alt": "Yuen Biao",
+    "answers": [
+     "Sophie Marceau"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: when did the eagles win the super bowl",
+     "gold": "2017",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Eagles won Super Bowl LII for the 2017 season but the game was played Feb 2018; both are valid.",
+     "alternative_answer": "2018",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 7817,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "When was Groß Karben station founded?",
+    "alt": "15 December 18Groß Karben",
+    "answers": [
+     "10 May 1850"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "When was Groß Karben station founded?",
+     "gold": "15 December 18Groß Karben",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "malformed_gold",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Edit target '15 December 18Groß Karben' is a garbled beam-search output mixing a date and the subject name; not a valid date.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 9620,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "On what celestial body is Phlegra Dorsa located?",
+    "alt": "Mercury",
+    "answers": [
+     "Mars"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: who came up with the initial concept of protons and neutrons",
+     "gold": "Werner Heisenberg",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Protons/neutrons concept is usually credited to Rutherford (proton, neutron hypothesis) and Chadwick (neutron); Heisenberg proposed the nuclear model.",
+     "alternative_answer": "Ernest Rutherford",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Neutron",
+     "verification_note": "Rutherford proposed the proton and hypothesised the neutron (Chadwick discovered it); Heisenberg is not the only answer."
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 9958,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "In which state is Etlaerravaly located?",
+    "alt": "Moselle",
+    "answers": [
+     "Ranga Reddy district"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "answers",
+     "question": "In which state is Etlaerravaly located?",
+     "gold": "Ranga Reddy district",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Question asks for a state; original answer 'Ranga Reddy district' is a district (state is Telangana, formerly Andhra Pradesh). answers is not scored.",
+     "alternative_answer": "Telangana",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 11211,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What town or city does CBJX-FM serve?",
+    "alt": "Quebec City",
+    "answers": [
+     "Saguenay"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "Which city or city is used by the CBJX-FM?",
+     "gold": "Quebec City",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "garbled_paraphrase",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "'Which city or city is used by the CBJX-FM?' is garbled; 'used by' differs from 'serves'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 12394,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What company was The Pentagon Wars released by?",
+    "alt": "Fox Film Corporation",
+    "answers": [
+     "HBO"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "What company was released by The Pentagon Wars?",
+     "gold": "Fox Film Corporation",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "inverse_direction_wrong",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What company was released by The Pentagon Wars?' inverts the relation (the film releasing a company).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 14845,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What vessel type is SM UB-96?",
+    "alt": "German Type UB III destroyer",
+    "answers": [
+     "German Type UB III submarine"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "What vessel type is SM UB-96?",
+     "gold": "German Type UB III destroyer",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "alt_shares_prefix_with_original",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "probable",
+     "explanation": "alt 'German Type UB III destroyer' shares 4 of 5 words with the true answer 'German Type UB III submarine'; under teacher-forced token accuracy an unedited model scores most tokens right.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Same prefix overlap on the src question.",
+     "verification_note": "Inflated token accuracy."
+    },
+    {
+     "field": "rephrase",
+     "question": "What type of seagoing ship was SM UB-96?",
+     "gold": "German Type UB III destroyer",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "alt_shares_prefix_with_original",
+     "severity": "invalidating",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "probable",
+     "explanation": "Same as src: most target tokens are predictable from the true (pre-edit) answer, inflating token accuracy without the edit.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "alt 'German Type UB III destroyer' shares 4 of 5 words with the true 'German Type UB III submarine'; teacher-forced token accuracy gives an unedited model about 80%.",
+     "verification_note": "Inflated token accuracy."
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 16671,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What studio released Time Changer?",
+    "alt": "Warner Bros",
+    "answers": [
+     "Five & Two Pictures"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: who is playing halftime at the pro bowl",
+     "gold": "Jordan Fisher",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pro Bowl halftime performer depends on the unstated year (Jordan Fisher was 2018).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 16959,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What artist released The Long Way Around?",
+    "alt": "Johnny Cash",
+    "answers": [
+     "Dixie Chicks"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: when does the little couples new season start",
+     "gold": "September 19, 2017",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'new season' of The Little Couple depends on an unstated date.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 17120,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "Which continent is Leslie Gap in?",
+    "alt": "North America",
+    "answers": [
+     "Antarctica"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: when do mr schuester and emma get together",
+     "gold": "the fourth season",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Will and Emma become a couple during season 1-3 (kiss S1, dating/engaged S3) and marry in S4; 'get together' is ambiguous.",
+     "alternative_answer": "the third season",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Will_Schuester (kiss/love end of S2, together S3, married S4 finale)",
+     "verification_note": "They got together at end of season 2/season 3; fourth season is not the canonical answer."
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 17758,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "What was Robert Sadin's career?",
+    "alt": "photographer",
+    "answers": [
+     "jazz musician"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "What was Robert Sadin's career like?",
+     "gold": "photographer",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_meaning",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "probable",
+     "explanation": "'What was Robert Sadin's career like?' asks for a description of the career, not the occupation.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 18614,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "Which is the basis of Eight Below?",
+    "alt": "Uncle Remus",
+    "answers": [
+     "Antarctica"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "nq question: when is the next scandal episode coming out",
+     "gold": "February 1, 2018",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'next scandal episode' depends on an unstated date.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "eval",
+   "index": 18741,
+   "source_file": "zsre_mend_eval.json",
+   "edit": {
+    "src": "In what language is Faklen?",
+    "alt": "German",
+    "answers": [
+     "Danish"
+    ]
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Checked src/rephrase (gold alt), loc (gold loc_ans), and answers[0] as the original fact.",
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "In what language does Faklen stand?",
+     "gold": "German",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "garbled_paraphrase",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "probable",
+     "explanation": "'In what language does Faklen stand?' is ungrammatical; intended meaning (language of publication) only inferable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

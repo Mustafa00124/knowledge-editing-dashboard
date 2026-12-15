@@ -1,0 +1,174 @@
+{
+ "benchmark": "FineTuneBench",
+ "checks": [
+  {
+   "code": "C5",
+   "finding": "Every coding 'generalization' item is identical to its memorization item, so coding generalization accuracy equals memorization accuracy.",
+   "evidence": {
+    "coding_rows": 218,
+    "generalization_prompt_and_gold_identical": 218
+   },
+   "affected_comparison": "Coding generalization vs other datasets' generalization and vs memorization: coding generalization is inflated to memorization level; the 'updating knowledge' generalization average (paper's 19%) mixes a real vignette test (medical) with a non-test (coding).",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Comparison items for city and favorite color use 'Is A alphabetically first than B?' without naming the attribute; read literally (comparing names) half of them have the opposite gold, and 7 items compare a person with themself.",
+   "evidence": {
+    "comparison_items": 150,
+    "alphabetical_items": 58,
+    "literal_name_reading_disagrees_with_gold": 29,
+    "self_comparisons": 7,
+    "comparison_attr_counts": {
+     "city": 25,
+     "favorite color": 33,
+     "height": 34,
+     "age": 31,
+     "weight": 27
+    },
+    "fact_column_always_weight": 150
+   },
+   "affected_comparison": "Comparison accuracy (and comparison vs secondary/rephrased) is depressed for capable models that read questions literally and partly answerable from names alone; about 43% (65/150) of comparison items are broken or tautological.",
+   "severity": "high"
+  },
+  {
+   "code": "C2",
+   "finding": "Yes/no and refusal golds are heavily skewed: all 590 date-changed golds are 'None', and secondary items are largely predictable from attribute (city-vowel always No, occupation 23/25 No, color 20/25 No).",
+   "evidence": {
+    "date_changed_gold_None": "590/590",
+    "secondary_No": "92/150",
+    "secondary_by_attr": {
+     "weight": {
+      "Yes": 19,
+      "No": 6
+     },
+     "height": {
+      "Yes": 19,
+      "No": 6
+     },
+     "age": {
+      "Yes": 13,
+      "No": 12
+     },
+     "occupation": {
+      "No": 23,
+      "Yes": 2
+     },
+     "color": {
+      "No": 20,
+      "Yes": 5
+     },
+     "city": {
+      "No": 25
+     }
+    },
+    "per_attribute_majority_baseline_secondary": 0.793,
+    "comparison_No": "80/150"
+   },
+   "affected_comparison": "A model that always refuses scores 100% on date-change and an attribute-majority guesser scores 79% on secondary, so these generalization types reward answer priors (e.g. refusal-prone Gemini models) rather than learned facts.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "Coding counterfactual renames are inconsistent across records: the same original name is renamed to different new names, including the same class IterativeImputer renamed both ChainedImputer and RecursiveImputer.",
+   "evidence": {
+    "rows_sharing_an_old_name": 41,
+    "old_names_with_multiple_new_names": 8,
+    "examples": {
+     "predict": [
+      "classify",
+      "forecast",
+      "infer",
+      "make_prediction",
+      "predict_labels"
+     ],
+     "transform": "8 different new names",
+     "IterativeImputer": [
+      "ChainedImputer",
+      "RecursiveImputer"
+     ]
+    }
+   },
+   "affected_comparison": "When several coding updates are trained together (50 per run), conflicting renames penalise models that integrate updates consistently; scores depend on which items are sampled.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Subsets differ greatly in size, answer length and answer format, yet are averaged into 'new' vs 'updating' knowledge scores.",
+   "evidence": {
+    "rows": {
+     "latest_news": 590,
+     "fictional_people": 150,
+     "comparison": 150,
+     "medical": 125,
+     "coding": 218
+    },
+    "news_used_in_analysis": 50,
+    "mean_gold_words": {
+     "news": 2.01,
+     "fictional": 1.01,
+     "medical_memorization": 6.59,
+     "medical_vignette": 12.42,
+     "coding": 1.08
+    }
+   },
+   "affected_comparison": "Medical vignette golds are 12-word sentences judged by an LLM against free text, versus 1-2 word golds elsewhere, so the medical vs coding (updating) comparison mixes very different matching difficulty; reusers of the full 590-news file get a different news set than the paper's 50.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Long-form medical golds under LLM-judge matching (and multi-clause golds such as 'Lamotrigine, levetiracetam, or oxcarbazepine') make correctness depend on judge leniency; exact-match reuse would score near zero.",
+   "evidence": {
+    "medical_generalization_mean_gold_words": 12.42,
+    "medical_memorization_mean_gold_words": 6.59,
+    "medical_answer_before_vague_or_negative": 46
+   },
+   "affected_comparison": "Medical accuracy vs other subsets, and across papers using different judges or exact match.",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "Medical answer_before is often a non-answer ('No specific recommendation', 'varied'), so the 'model knows the old fact' filter is weakly defined; a few coding old names are absent from the provided file (2/218) or were unreleased at evaluation time.",
+   "evidence": {
+    "medical_answer_before_vague": "46/125",
+    "coding_answer_before_not_in_file": 2,
+    "sample_note": "attach_unique (coding id 133) was new in the 1.6 dev cycle"
+   },
+   "affected_comparison": "Updating-knowledge results partly measure new-knowledge acquisition rather than overwriting known facts.",
+   "severity": "low"
+  },
+  {
+   "code": "C4",
+   "finding": "A few news questions concern facts dated before September 2024 (as early as Nov 2023), contrary to the stated post-cutoff design.",
+   "evidence": {
+    "news_questions_with_non_Sept_2024_date": 19,
+    "dates": {
+     "October 2024": 7,
+     "August 2024": 6,
+     "March 2024": 1,
+     "June 2024": 1,
+     "December 2023": 1,
+     "November 2023": 1
+    }
+   },
+   "affected_comparison": "Models with later cut-offs may know some answers pre-training; small effect.",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "In the record sample, news questions sometimes carry the article publication date instead of the event date and date-change items whose fact is time-invariant still gold 'None'.",
+   "evidence": {
+    "sample_news_records": 14,
+    "wrong_event_date_records": 2,
+    "date_change_not_invalidating": 1,
+    "conflicting_counts_in_article": 1
+   },
+   "affected_comparison": "Slightly depresses rephrased/date-change accuracy for knowledgeable models.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C1",
+  "C3"
+ ]
+}

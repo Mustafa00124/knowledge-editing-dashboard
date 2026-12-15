@@ -1,0 +1,117 @@
+{
+ "benchmark": "PEAK (PEAK-CF / PEAK-T)",
+ "checks": [
+  {
+   "code": "C1",
+   "finding": "PEAK-T is almost a single-relation dataset (football/rugby club membership), while PEAK-CF spreads over 32 relations, so CF-vs-T differences that the paper attributes to 'real vs counterfactual' edits are confounded with relation type.",
+   "evidence": {
+    "PEAK-T_playsFor_and_re_playsFor": "903/993 (90.9%)",
+    "PEAK-T_top5_relations_share": 0.987,
+    "PEAK-CF_top_relation": "P47 shares border, 295/1962 (15.0%)",
+    "PEAK-CF_top5_share": 0.562
+   },
+   "affected_comparison": "PEAK-CF vs PEAK-T conclusions (paper Sec. 7.3: lower ES/GS and lower AFF/ANF on PEAK-T) may be relation effects rather than real-vs-counterfactual effects.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Hard negatives often contain the new target itself or an alias/part of it, so a successful append raises 'false' answers and inflates ANF (Hard); this is almost entirely a PEAK-CF problem.",
+   "evidence": {
+    "PEAK-CF_records_hard_neg_equal_to_o*_case_insensitive": "100/1962 (5.1%)",
+    "PEAK-CF_records_hard_neg_substring_of_or_containing_o*": "488/1962 (24.9%)",
+    "PEAK-T_same": "6/993 (0.6%)",
+    "sample_audit": "17 hard_negative_is_new_target_alias flags in 13/33 sampled CF records vs 0/17 T records"
+   },
+   "affected_comparison": "ANF(hard) is biased upward for methods that edit most effectively (ROME/MEMIT/FT) and for PEAK-CF relative to PEAK-T; Hard-vs-Random ANF gap is partly an artefact.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "Some 'false' answer lists overlap the correct list or the target is already a correct answer, making ES/AFF/ANF contradictory for those edits.",
+   "evidence": {
+    "PEAK-CF_records_negtive_list_intersects_postive_list": 35,
+    "PEAK-CF_records_target_new_in_postive_list": 7,
+    "PEAK-CF_records_with_garbage_O_item_They_or_Union": 85,
+    "target_new_is_They_or_Union": 6,
+    "duplicate_subject_records_CF": 280,
+    "duplicate_subject_records_T": 118
+   },
+   "affected_comparison": "Per-edit additivity for these records; small share overall.",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "About a fifth of PEAK-CF locality prompts use garbled reverse templates (e.g. 'X has a citizenship with', 'X is the place that developed many things', '<genre> musicians such as' -> a book), whereas PEAK-T locality prompts are almost all well-formed, so LS on PEAK-CF partly measures noise.",
+   "evidence": {
+    "PEAK-CF_garbled_neighbourhood_prompts": "2137/10760 (19.9%) in 776/1962 records",
+    "PEAK-T_garbled": "40/6207 (0.6%)",
+    "sample_audit_E6_garbled_neighbourhood": "52 flags, all but 1 in PEAK-CF"
+   },
+   "affected_comparison": "LS comparisons between PEAK-CF and PEAK-T and between methods (LS only checks P(o_l) > P(o*), so on unanswerable prompts the outcome is arbitrary).",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "PEAK-T club transfers are scored as appends: present-tense/'lately' templates keep every former club in O, so a model that correctly demotes former clubs after learning a transfer is counted as forgetting (AFF/CPC).",
+   "evidence": {
+    "PEAK-T_edit_prompts_with_recency_template": "903/993 (90.9%)",
+    "PEAK-T_forward_playsFor_edits": 592,
+    "PEAK-T_neighbourhood_prompts_with_recency_template": "5619/6207 (90.5%)",
+    "sample_audit": "12/17 sampled PEAK-T records flagged transfer_treated_as_append; 98 time_dependent_single_gold locality flags"
+   },
+   "affected_comparison": "AFF on PEAK-T penalises temporally correct behaviour; comparison of AFF between PEAK-T and PEAK-CF and between methods that generalise the edit more strongly.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "The ES/GS threshold is the minimum probability over O, and O is much larger in PEAK-CF, so ES/GS are easier there for reasons unrelated to edit quality.",
+   "evidence": {
+    "mean_O_size_CF": 13.51,
+    "mean_O_size_T": 7.81,
+    "median_O_size_T": 6,
+    "paraphrases_per_edit_CF": 1.7,
+    "paraphrases_per_edit_T": 2.01
+   },
+   "affected_comparison": "Paper's claim that PEAK-T is harder (lower ES/GS) is partly due to a higher bar (fewer O items) rather than novelty of the knowledge.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "PEAK-CF correct-answer lists contain demonyms and alias duplicates that are ungrammatical in the cloze (e.g. 'Turkey shares border with Armenian'), which get low sequence probability and are counted as forgotten/below threshold.",
+   "evidence": {
+    "PEAK-CF_O_items_that_are_common_demonyms": "204 items in 122 records",
+    "PEAK-T": 0,
+    "multiword_target_new_share_CF": 0.684,
+    "multiword_target_new_share_T": 0.991
+   },
+   "affected_comparison": "RFF/AFF and the ES min-threshold in PEAK-CF; mild across-method effect.",
+   "severity": "low"
+  },
+  {
+   "code": "C4",
+   "finding": "PEAK-T entities are overwhelmingly obscure lower-league and youth-team footballers (top locality answers are under-17/19 national youth teams), so pre-edit knowledge of O is unlikely for GPT-2 XL/GPT-J.",
+   "evidence": {
+    "PEAK-T_playsFor_share": 0.909,
+    "top_neighbourhood_answers_T": "Russia/Greece/Netherlands national under-19 teams (10-12 each)"
+   },
+   "affected_comparison": "AFF/CPC on PEAK-T measure perturbation of near-zero-probability items; per-model filtering in the eval code drops a model-dependent subset, so numbers across models use different item sets.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "Locality gold strings frequently appear literally in the locality prompt in PEAK-CF, making LS trivially satisfiable by copying.",
+   "evidence": {
+    "PEAK-CF_neighbourhood_answer_in_prompt": "464/10760 (4.3%)",
+    "PEAK-T": "5/6207"
+   },
+   "affected_comparison": "Slightly inflates LS on PEAK-CF relative to PEAK-T.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C2",
+  "C3",
+  "C7"
+ ],
+ "notes": "C2: no single gold dominates (top locality answer 'They' = 0.5% of CF locality golds). C3: o*, O and false answers have near-identical mean word length (CF 2.21/2.12/2.18/2.38 words; T 2.64/2.66/2.62/2.71). C7 is folded into C4 (obscurity of PEAK-T). Train/test overlap not applicable (no train split)."
+}

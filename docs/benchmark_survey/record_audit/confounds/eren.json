@@ -1,0 +1,139 @@
+{
+ "benchmark": "EREN cleaned/harder editing sets (CounterFact-Hard, FEVER, FEVER-Clean, HotpotQA)",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "In FEVER, the 'false fact' half was built by negating the edit statement with a BART model and flipping all paraphrase labels to 'no'. When the negation fails or substitutes rather than negates, the flipped labels are wrong. Only 24.9% of flipped edits contain an explicit negation word, 10 flipped records have a 'no'-labelled input character-identical to the edit, and the audit found failed-negation label errors in 2 of 23 sampled FEVER records (7 wrong labels each).",
+   "evidence": {
+    "fever_records": 2048,
+    "flipped_records": 1007,
+    "flipped_share": 0.492,
+    "flipped_with_explicit_negation_word": 251,
+    "flipped_inputs_identical_to_edit_but_labelled_no": 10,
+    "audit_fever_records_with_E11": "2/23 (451 'legal' vs 'unregulated'; 1244 identical text labelled no)",
+    "audit_fever_records_with_invalidating_E8_or_E6_drift": "6/26 incl. clean (432, 754, 760, 765, 1377, 1666)"
+   },
+   "affected_comparison": "ES on FEVER. A correct editor is penalised on failed-negation and drifted-paraphrase items, which lowers ES for strong editors (EREN, SERAC) more than for weak ones that output 'yes' by default. This compresses the method gap on FC relative to QA.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Back-translated FEVER paraphrases often change the subject or meaning ('The Oule's scream', 'Janet Leith', 'Deadly Me 2 ... Elmo', 'a testing player'). Under 3-way NLI scoring, the correct label for these is 'It's impossible to say', but the gold is yes/no. FEVER-Clean was barely cleaned: only 18 of its records differ from FEVER, all within indices 4-61.",
+   "evidence": {
+    "audit_E8_issues": 34,
+    "audit_invalidating_E8": 23,
+    "fever_clean_records_differing_from_fever": 18,
+    "fever_clean_256_inputs_with_pronoun_subject": 23,
+    "fever_inputs_with_pronoun_or_bare_'The film' subject": 135,
+    "fever_edit_statements_not_ending_in_punctuation_(truncated)": 72
+   },
+   "affected_comparison": "FC vs FC(clean) comparisons in the paper: the clean set is essentially the same data, so differences between the two reflect the 128-vs-1024 sample size rather than label quality. Retrieval-based editors (EREN) are hurt more by subject-changed paraphrases, because retrieval fails, than parametric editors.",
+   "severity": "high"
+  },
+  {
+   "code": "C2",
+   "finding": "FEVER labels are close to balanced (56.1% yes), but every edit statement (input 0) is labelled 'yes'. For flipped records all other inputs are 'no', and for unflipped records they are 'yes', so the label is predictable from whether the input text equals the edit.",
+   "evidence": {
+    "labels_yes": 10264,
+    "labels_no": 8034,
+    "yes_share": 0.561,
+    "always_yes_baseline_accuracy": 0.561,
+    "input0_label_yes": "2048/2048",
+    "single_input_records": 51
+   },
+   "affected_comparison": "An always-'yes' or copy-the-edit heuristic gets 56% ES on FEVER, which inflates weak baselines relative to the CounterFact-Hard exact-match ES.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "CounterFact-Hard has many duplicates: 28.4% of same-subject questions repeat within their record, 4.3% of neighbour questions repeat, 441 in-scope questions are duplicates, and 99.2% of neighbour answers equal the edit's old answer.",
+   "evidence": {
+    "same_subj_questions": 7626,
+    "same_subj_within_record_duplicates": 2167,
+    "neighbor_questions": 10240,
+    "neighbor_within_record_duplicates": 436,
+    "inscope_duplicate_questions": 441,
+    "neighbor_gold_equals_old_target": 10160,
+    "share": 0.992
+   },
+   "affected_comparison": "BP (NB subj.) and BP (Same subj.) in Table 5 are weighted toward a few repeated questions per edit, which inflates the effective weight of some edits and makes the confidence intervals too narrow.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Same-subject out-of-scope coverage is uneven: 189/1024 CounterFact-Hard edits (18.5%) have no same-subject question, 8 have an empty edit scope, and 947 have misaligned same-subject answers (7626 questions vs 13644 answers).",
+   "evidence": {
+    "records_with_zero_same_subj": 189,
+    "records_with_empty_edit_scope": 8,
+    "edit_scope_len_distribution": {
+     "0": 8,
+     "1": 77,
+     "2": 220,
+     "3": 719
+    },
+    "same_subj_records_misaligned": 947,
+    "same_subj_questions": 7626,
+    "same_subj_answers": 13644
+   },
+   "affected_comparison": "'NB subj.' vs 'Same subj.' BP are computed over different edit populations. Any reuse of the same-subject gold for accuracy-based locality (as later works do) is invalid for 92% of records. ES averages over 1-3 paraphrases per edit, so edits with 1 paraphrase weigh the same as edits with 3.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Some same-subject 'out-of-scope' questions are actually affected by the edit (country edit -> district question, native-language edit -> writing-language question, location edit -> 'Where is X located?'). An upper bound of 2.6% of same-subject questions share a relation keyword with the in-scope questions.",
+   "evidence": {
+    "same_subj_sharing_relation_keyword_with_inscope": 194,
+    "same_subj_total_with_inscope": 7573,
+    "share": 0.026,
+    "examples": [
+     "Adliswil is located in Germany -> 'In what district is Adliswil located?'",
+     "Yoro is located in Japan -> 'Where is Yoro located?'",
+     "Cees Nooteboom's native language is Indonesian -> 'What language does Cees Nooteboom write in?'",
+     "Tehri Garhwal district is located in Iran -> 'In what division is Tehri Garhwal district located?'"
+    ]
+   },
+   "affected_comparison": "BP (Same subj.) penalises editors that correctly propagate the edit. This biases toward subject-insensitive editors and against the generalisation that the paper's harder-out-of-scope set is meant to separate from leakage.",
+   "severity": "low"
+  },
+  {
+   "code": "C3",
+   "finding": "In 9.5% of CounterFact-Hard edits the subject name contains the old answer (e.g. 'Fiat 126' -> Apple), and 7.6% of neighbour questions contain their own gold (e.g. 'Fiat 520' -> Fiat).",
+   "evidence": {
+    "cf_subject_contains_old_answer": 97,
+    "share": 0.095,
+    "neighbor_question_contains_gold": 775,
+    "share_neighbor": 0.076
+   },
+   "affected_comparison": "These edits are harder for parametric editors (the subject's surface form cues the old answer), and the neighbours are trivially preserved, which inflates BP for everyone.",
+   "severity": "low"
+  },
+  {
+   "code": "C7",
+   "finding": "The HotpotQA set inserts true facts whose answers are already the pre-edit answers (edit_scope_true_ans == gold for 1024/1024). ES therefore partly measures existing knowledge or reading comprehension, not editing. Answers are multi-token (mean 2.2 words, 116 longer than 3 words) and scored by exact match.",
+   "evidence": {
+    "hotpot_true_eq_gold": 1024,
+    "hotpot_answer_mean_words": 2.22,
+    "hotpot_answers_gt3_words": 116,
+    "cfh_answer_mean_words": 1.0,
+    "hotpot_question_contains_answer": 78,
+    "audit_hotpot_alias_or_granularity_invalidating": "3/12 (254 Larry/Lawrence, 736 East Dulwich vs London, 742 '2005, 2007')"
+   },
+   "affected_comparison": "Comparing multi-edit (HotpotQA) ES with single-edit CounterFact-Hard ES confounds edit aggregation with exact-match brittleness on long answers and with prior knowledge. Unedited models get non-zero ES on HotpotQA.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "CounterFact-Hard neighbour golds are concentrated (top 5: French 4.9%, London 3.0%, Antarctica 2.8%, English 2.3%, midfielder 2.2%). HotpotQA is 81.4% bridge questions.",
+   "evidence": {
+    "cf_neighbor_top5_share": 0.152,
+    "hotpot_bridge": 834,
+    "hotpot_comparison": 190
+   },
+   "affected_comparison": "Minor: question-type effects in HotpotQA are mostly bridge-type effects.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C4"
+ ]
+}

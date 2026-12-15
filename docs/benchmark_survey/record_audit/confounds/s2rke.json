@@ -1,0 +1,157 @@
+{
+ "benchmark": "S2RKE (Same-Subject Related Knowledge Editing)",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "Same-subject edits use independently random new targets, so the edit sets a subject is given are mutually contradictory (location vs coordinates vs capital; event located vs happened in; birth vs death year).",
+   "evidence": {
+    "records_with_isLocatedIn_and_coordinate_edits": 1398,
+    "records_with_isLocatedIn_and_hasCapital_edits": 306,
+    "records_with_isLocatedIn_and_happenedIn": 726,
+    "of_which_different_new_targets": 726,
+    "records_with_born_and_died_year_edits": 546,
+    "of_which_new_death_before_birth_or_lifespan_gt_110": 276,
+    "audit_E9_inconsistent_edit_issues": 32,
+    "audit_records_with_E9": 28,
+    "of_sample": 50
+   },
+   "affected_comparison": "Same-Subject vs Different-Subject comparison (the paper's SD metric): only the same-subject condition receives contradictory edit bundles, so part of the measured 'related knowledge perturbation' may come from incoherent targets rather than key similarity; methods that enforce consistency are penalised.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "Edit density, relation mix and literal-type share differ strongly by subject class: persons have 9.6 edits/subject with mostly entity relations, buildings/artifacts ~3-5 with 71-81% numeric/date relations.",
+   "evidence": {
+    "edits_per_subject": {
+     "person": 9.64,
+     "building": 5.04,
+     "geo": 4.61,
+     "organization": 3.17,
+     "artifact": 3.01,
+     "abstraction": 3.0
+    },
+    "numeric_or_date_share": {
+     "building": 0.806,
+     "artifact": 0.712,
+     "geo": 0.537,
+     "abstraction": 0.337,
+     "organization": 0.314,
+     "person": 0.201
+    }
+   },
+   "affected_comparison": "Any comparison of same-subject density (High/Medium/Low) or of subject categories confounds density with relation type: high-density bundles come disproportionately from persons, low-density from numeric-heavy classes.",
+   "severity": "high"
+  },
+  {
+   "code": "C3",
+   "finding": "New targets are degenerate or one-directional for literal relations: building heights are edited to '1' metre in 91% of cases, gender is flipped male->female in 92%, and no new coordinate is ever negative while 26% of old coordinates are.",
+   "evidence": {
+    "building_hasHeight_new_eq_1": 538,
+    "building_hasHeight_edits": 590,
+    "gender_male_to_female": 544,
+    "gender_edits": 593,
+    "coordinate_old_negative": 820,
+    "coordinate_new_negative": 0,
+    "coordinate_edits": 3134
+   },
+   "affected_comparison": "Under P[o*] > P[o], a short high-prior new token ('1', 'female') is easy to promote and generalises trivially; ES/PS on these relations overstate edit success and favour methods that shift token priors; comparisons across relations/classes are biased.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Literal templates and paraphrases interact badly with string scoring: unit-before-slot templates ('... meters,'), unit-free paraphrases, 'on <year>' date templates, integer-truncated coordinates/heights (persons stored as 1 m) and signed coordinates.",
+   "evidence": {
+    "edit_prompts_unit_before_slot": 1962,
+    "share_of_edits": 0.107,
+    "neighbor_prompts_unit_before_slot": 2825,
+    "unit_measured_paraphrases_without_unit": 1843,
+    "of": 1962,
+    "date_edits_with_on_template": 2325,
+    "of_date_edits": 3462,
+    "old_height_eq_1": 100,
+    "numeric_plus_date_share_of_all_edits": 0.474
+   },
+   "affected_comparison": "Relative-probability metrics are mostly robust, but any reuse with generation/exact match is invalid for ~47% of edits; multi-token numbers favour methods that edit first tokens.",
+   "severity": "medium"
+  },
+  {
+   "code": "C3",
+   "finding": "The pre-edit answer is primed by the subject name or by the paraphrase's description text, biasing P[o] over P[o*].",
+   "evidence": {
+    "old_target_in_subject_name": 613,
+    "share_of_non_literal_edits": 0.063,
+    "mainly": "isLocatedIn 349, happenedIn 168, hasCapital 84",
+    "old_target_literally_in_paraphrase": 1506,
+    "share_of_edits": 0.082,
+    "new_target_in_paraphrase": 6
+   },
+   "affected_comparison": "Lowers ES/PS for location/date edits of 'Battle of X'-type subjects and dated works; relation/class comparisons of generalisation are biased.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Relations are concentrated: isLocatedIn alone is 16% and the top-5 (isLocatedIn, wasCreatedOnDate, hasLongitude, hasLatitude, happenedOnDate) 46% of edits; numeric+date relations are 47%.",
+   "evidence": {
+    "top1_share": 0.162,
+    "top5_share": 0.459,
+    "numeric_share": 0.285,
+    "date_share": 0.189
+   },
+   "affected_comparison": "Overall scores mostly reflect location and literal relations; random 30-instance draws (paper) vary in relation mix between Same- and Different-Subject conditions.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Old targets are skewed toward 'United States' and 'male'.",
+   "evidence": {
+    "old_United_States": 709,
+    "old_male": 544,
+    "non_literal_edits": 9663,
+    "share_US_among_non_literal": 0.073
+   },
+   "affected_comparison": "Neighbour prompts with these high-prior golds are easy to keep (inflates NS) for any method.",
+   "severity": "low"
+  },
+  {
+   "code": "C7",
+   "finding": "Many pre-edit facts are long-tail literals (integer coordinates, film durations in seconds, weights in grams, page counts) or YAGO errors (audit: Redford/Andrew Johnson citizen of England, Redford died 1995, Johnson wrote film music) that models are unlikely to know.",
+   "evidence": {
+    "numeric_plus_date_share": 0.474,
+    "audit_E1_issues": 38,
+    "audit_records_with_E1": 23,
+    "of_sample": 50
+   },
+   "affected_comparison": "P[o*] > P[o] is easy when P[o] is already low, so ES on unknown facts overstates editing; NS on unknown neighbour facts is noisy.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "Neighbour prompts repeat across the dataset, some contain the edited subject's name, and some literally contain their gold.",
+   "evidence": {
+    "duplicate_neighbor_prompts": 282,
+    "neighbor_prompts_containing_edited_subject_name": 130,
+    "neighbor_prompts_containing_gold": 656,
+    "share": 0.018
+   },
+   "affected_comparison": "Slight NS inflation; neighbours naming the edited subject may legitimately change, penalising good editors.",
+   "severity": "low"
+  },
+  {
+   "code": "C6",
+   "finding": "Released data differ from the paper's reported benchmark size.",
+   "evidence": {
+    "released_subjects": 3849,
+    "paper_subjects": 4503,
+    "released_edits": 18364,
+    "paper_edits": 22064,
+    "released_organizations": 174,
+    "paper_organizations": 874
+   },
+   "affected_comparison": "Reproductions on the release cannot match paper statistics; organisation class under-represented.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C4"
+ ]
+}

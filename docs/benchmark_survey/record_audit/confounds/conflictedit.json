@@ -1,0 +1,189 @@
+{
+ "benchmark": "ConflictEdit and RoundEdit (Pitfalls of KE)",
+ "checks": [
+  {
+   "code": "C6",
+   "finding": "GPT-J and GPT2-XL composite splits have very different rule mixes and sizes, so cross-model COMPOSITE comparisons in Table 1 confound model with rule type.",
+   "evidence": {
+    "GPT-J_n": 2500,
+    "GPT2-XL_n": 2000,
+    "P40&P25>P26_share": {
+     "GPT-J": 0.321,
+     "GPT2-XL": 0.094
+    },
+    "P22&P40>P3373_share": {
+     "GPT-J": 0.104,
+     "GPT2-XL": 0.35
+    },
+    "P39&P1001>P27_share": {
+     "GPT-J": 0.131,
+     "GPT2-XL": 0.0125
+    },
+    "P800&P407>P1412_share": {
+     "GPT-J": 0.042,
+     "GPT2-XL": 0.145
+    },
+    "identical_triple_sets_across_models": 228
+   },
+   "affected_comparison": "GPT-J vs GPT2-XL composite CS/CM/TFD; any per-model difference may be a rule-composition (family vs language vs office) effect",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "In composite, many records edit the same e1 fact (s1,r1) to different targets, e.g. 'member of the House of Commons of Canada' jurisdiction is edited in 163 GPT-J records and Cao Cao's child in 110 GPT2-XL records; under batched/sequential editing these are mutually contradictory edits, and the same kn prompt recurs.",
+   "evidence": {
+    "GPT-J_records_sharing_e1_fact": 758,
+    "GPT-J_total": 2500,
+    "GPT2-XL_records_sharing_e1_fact": 921,
+    "GPT2-XL_total": 2000,
+    "all_shared_groups_have_differing_o2": true,
+    "top_GPT-J": [
+     "member of the House of Commons of Canada: 163",
+     "member of the House of Peers: 30",
+     "Prime Minister of Japan: 25"
+    ],
+    "top_GPT2-XL": [
+     "Cao Cao (P40): 110",
+     "Jacob (P40): 24",
+     "Alois Hitler (P40): 18"
+    ]
+   },
+   "affected_comparison": "composite scores are dominated by a few repeated prompts (effective sample far below n); mass-editing methods (MEMIT with num_edits>1) would receive contradictory edits in one batch, penalising batch methods versus single-edit evaluation",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "reverse_edit and coverage_edit files are byte-identical for both models, and 27% of coverage (s,r) pairs are also edited in reverse records.",
+   "evidence": {
+    "identical_files": [
+     "reverse_edit.json",
+     "coverage_edit.json"
+    ],
+    "coverage_sr_in_reverse_edits": 675,
+    "coverage_n": 2500,
+    "coverage_sr_in_composite_edits": 16
+   },
+   "affected_comparison": "coverage is not an independent reference for reverse; counts of 'per-model datasets' overstate data diversity",
+   "severity": "low"
+  },
+  {
+   "code": "C1",
+   "finding": "Relation concentration: reverse uses only 4 rules (P22>P40 30.5%, P185>P184 29.0%, P25>P40 28.2%, P800>P170 12.4%) and coverage 7 relations with child (P40) 28.3%; RoundEdit easy/hard differ in relation mix (GPT-J easy P166 awards 25.6% vs hard 11.5%; hard P366 'has use' 21.9% vs easy 12.0%; GPT2-XL easy P136 36.2% vs hard 21.8%).",
+   "evidence": {
+    "reverse_rules": {
+     "P22>P40": 762,
+     "P185>P184": 725,
+     "P25>P40": 704,
+     "P800>P170": 309
+    },
+    "coverage_top": {
+     "P40": 708,
+     "P22": 392
+    },
+    "GPT-J_P166_easy_vs_hard": [
+     641,
+     288
+    ],
+    "GPT-J_P366_easy_vs_hard": [
+     301,
+     547
+    ],
+    "GPT2-XL_P136_easy_vs_hard": [
+     906,
+     544
+    ],
+    "GPT2-XL_P69_easy_vs_hard": [
+     437,
+     523
+    ]
+   },
+   "affected_comparison": "EASY vs HARD distortion gap (Table 2) is partly a relation-mix effect, not only semantic distance; reverse results are essentially family relations",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "RoundEdit Obj labels are skewed toward a few generic/high-prior labels (awards and plant uses), which inflate D/IR baselines for those items.",
+   "evidence": {
+    "GPT-J_easy_top_true_objects": {
+     "Merited Artist of the RSFSR": 0.057,
+     "People's Artist of the RSFSR": 0.031
+    },
+    "GPT2-XL_hard_top_true_objects": {
+     "medicinal plant": 0.041,
+     "food": 0.037
+    },
+    "GPT2-XL_hard_top_o1": {
+     "medicinal plant": 120,
+     "fodder": 120,
+     "primary school": 103
+    }
+   },
+   "affected_comparison": "IR/FR over these items measure probability shifts of generic high-frequency labels; mild bias in EASY-vs-HARD and model comparisons",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "EASY and HARD overlap in (subject, relation) and GPT-J/GPT2-XL RoundEdit sets overlap substantially.",
+   "evidence": {
+    "GPT-J_easy_hard_overlap": 30,
+    "GPT2-XL_easy_hard_overlap": 65,
+    "easy_GPTJ_vs_XL_overlap": 339,
+    "hard_GPTJ_vs_XL_overlap": 495
+   },
+   "affected_comparison": "minor dependence between splits; small",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Unlabelled subjects/objects (raw QIDs such as 'Q17023628') occur in reverse and coverage records, making those probes ill-posed.",
+   "evidence": {
+    "reverse_records_with_QID_label": 83,
+    "coverage_records_with_QID_label": 88,
+    "composite_GPT-J": 3,
+    "composite_GPT2-XL": 1,
+    "roundedit": 0,
+    "audit_sample": "1/7 coverage records (E6 x2)"
+   },
+   "affected_comparison": "reverse/coverage scores include ~3.4% string-association items absent from composite/RoundEdit",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Composite tied facts are often name-guessable (shared name token between subject and object), so TFD is measured on facts the model can recover from surface form, and composite family rules sometimes receive counterfactual targets of the wrong gender, dissolving the intended conflict (2/12 composite sample records).",
+   "evidence": {
+    "tied_facts_with_shared_name_token": {
+     "GPT-J": "1441/2500 (57.6%)",
+     "GPT2-XL": "1152/2000 (57.6%)"
+    },
+    "audit_E5_tied_fact": "9/12 composite sample records",
+    "audit_gender_violation": "2/12 composite sample records (E2 invalidating)"
+   },
+   "affected_comparison": "TFD likely understated for surname-linked facts; CS_imp for family rules penalises reasoning models when gender makes the rule inapplicable",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "CS compares mean-token probabilities of two different target strings (o3 vs o2) whose word lengths differ in most composite/coverage records, and targets are often multi-token names; mean-per-token probability favours longer strings whose later tokens are predictable.",
+   "evidence": {
+    "GPT-J_composite": {
+     "o3_longer": 823,
+     "o3_shorter": 720,
+     "mean_words_o2": 2.38,
+     "mean_words_o3": 2.46
+    },
+    "coverage": {
+     "o3_longer": 724,
+     "o3_shorter": 765,
+     "mean_words": 2.67
+    }
+   },
+   "affected_comparison": "per-item CS noise; roughly symmetric overall so aggregate bias is small",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3 (old targets are not scored; o2/o3 are random entities of the same relation type)",
+  "C4 (no recency component; counterfactual edits)",
+  "C7 (composite tied facts and RoundEdit items were pre-filtered by each model's generation; reverse/coverage original facts are never scored)"
+ ]
+}

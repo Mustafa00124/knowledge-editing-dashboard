@@ -1,0 +1,101 @@
+{
+ "benchmark": "UltraEditBench",
+ "checks": [
+  {
+   "code": "C8",
+   "finding": "Gold answers are one fixed, often misspelled or foreign Wikidata5M alias per entity ('Huamn', 'united stated', 'Taxxon', 'Germanz', 'PolanD', 'royaume-uni', 'futebol', 'UTC2', Punjabi/Mongolian-script country names), and the canonical labels never appear. Under teacher-forced exact-token scoring, a model that knows the fact is scored wrong.",
+   "evidence": {
+    "rows_with_ans_in_22_junk_aliases_pct": 24.64,
+    "rows_with_loc_ans_in_22_junk_aliases_pct": 24.13,
+    "rows_with_junk_in_either_pct": 42.81,
+    "ans=='Huamn'": 158550,
+    "ans=='Human' or 'human'": 0,
+    "ans=='united stated'": 81301,
+    "ans=='Germany'/'Poland'/'France'/'United States'": 0,
+    "ans_with_parenthetical_disambiguator_pct": 10.3,
+    "sample_loc_questions_flagged_invalidating": "26/30"
+   },
+   "affected_comparison": "Pre-edit Specificity (about 22-31% in Table 5) and Specificity after editing are capped by label noise, not by forgetting. The noise is similar across methods but deflates absolute Specificity and makes UltraEditBench numbers incomparable with ZsRE/FEVER/WikiBigEdit.",
+   "severity": "high"
+  },
+  {
+   "code": "C2",
+   "finding": "Answer prior is extremely skewed, and the same junk labels dominate both edits and locality, so lifelong editing that pushes outputs toward frequent targets (e.g. 'Huamn' for 'what category of beings' templates) can raise Specificity.",
+   "evidence": {
+    "top1_ans_share_pct": 7.89,
+    "top10_ans_share_pct": 20.91,
+    "top1_loc_ans": "Huamn",
+    "majority_guess_loc_acc_pct": 7.65,
+    "unique_ans": 291694,
+    "first20k_top1_share_pct": 8.08
+   },
+   "affected_comparison": "Specificity between methods: methods that overgeneralize frequent edit targets get an inflated Specificity at large edit counts (UltraEdit* at 2M vs baselines at 20K).",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Relations (no relation field; keyword proxy) are dominated by instance-of/category questions with generic class answers, which are also where most junk aliases sit.",
+   "evidence": {
+    "instance_of_category_proxy_pct": 22.5,
+    "country_pct": 13.8,
+    "Huamn_template_top5": "'What category ... does X belong to ...' variants, 98,774 of 158,550"
+   },
+   "affected_comparison": "The overall Efficacy/Generalization numbers are heavily weighted to near-templated class-membership facts.",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "Edits are true Wikidata facts, so pre-edit models already score on a share of them; Efficacy mixes injection with prior knowledge.",
+   "evidence": {
+    "pre_edit_Eff_Table5": {
+     "GPT-J": 22.01,
+     "Mistral-7B": 30.83
+    },
+    "pre_edit_Gen": {
+     "GPT-J": 21.47,
+     "Mistral-7B": 29.94
+    }
+   },
+   "affected_comparison": "Comparisons across base models: models with more prior knowledge start higher on Efficacy without any editing.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "Subjects repeat and some edit prompts recur with different answers within the 2M stream; a small share of loc questions are themselves edit prompts elsewhere in the stream.",
+   "evidence": {
+    "unique_subjects": 1521782,
+    "rows_with_repeated_subject": 852065,
+    "prompts_with_conflicting_ans": 125,
+    "loc_question_equal_to_some_edit_prompt_pct": 0.45,
+    "loc_ans_equals_same_row_ans_pct": 0.94
+   },
+   "affected_comparison": "Lifelong-scale runs (2M) only: repeated subjects and edited loc facts make Specificity at 2M partly measure intended changes; this is negligible at 20K.",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Audit sample: loc questions carry most invalidating defects (junk alias, misspelling, one-to-many, garbled), while edit-side defects are mostly minor under teacher forcing.",
+   "evidence": {
+    "records_with_invalidating_issue": "25/30",
+    "invalidating_by_field": {
+     "loc": 26,
+     "rephrase_prompt": 3,
+     "prompt": 0
+    }
+   },
+   "affected_comparison": "Specificity is much noisier than Efficacy/Generalization, so the reported trade-offs between methods on Specificity are less reliable.",
+   "severity": "high"
+  }
+ ],
+ "not_applicable": [
+  "C3 (no old target; edits are true facts)",
+  "C4 (no popularity/date metadata; Wikidata5M is a 2019 snapshot, all pre-cutoff)",
+  "C6 (single stream, no subsets/languages/hops; ans and loc_ans lengths equal, mean 2.19 words each)"
+ ],
+ "other_checks": {
+  "ans_literally_in_prompt_pct": 0.0,
+  "ans_in_rephrase_pct": 0.0,
+  "subject_in_prompt_pct": 100.0,
+  "row_count_vs_paper": "2,008,270 vs 2,008,326 claimed"
+ }
+}

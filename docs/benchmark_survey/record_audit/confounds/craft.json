@@ -1,0 +1,129 @@
+{
+ "benchmark": "CRAFT (CRAFT-Statistics / CRAFT-Finance)",
+ "checks": [
+  {
+   "code": "C5",
+   "finding": "In CRAFT-Finance test, 350 of 1000 temporal-locality probes (in 250 of 500 records) are word-for-word edits in another test record, and only 650 of the 1000 edit instances are unique. Each 2024 value is repeated across up to 4 records.",
+   "evidence": {
+    "fin_locality_probes_that_are_edits_elsewhere": 350,
+    "fin_records_affected": 250,
+    "fin_unique_edits": 650,
+    "fin_edit_instances": 1000,
+    "stat_locality_probes_that_are_edits": 0,
+    "stat_unique_edits": 1000
+   },
+   "affected_comparison": "Sequential editing (the paper's main setting): methods that edit successfully must change those locality answers, so they are penalised on L_temporal. Finance locality is therefore biased against strong editors, compared with Statistics, which has no such overlap. Repeated edits also make Finance ES easier for memory or retrieval methods.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "Composite-reasoning golds can be reproduced from the given edit values for 499/499 Statistics records but only 214/500 Finance records. The rest come from unrounded source figures, or use an x/|net| sign convention for cash-flow shares.",
+   "evidence": {
+    "fin_reasoning_exact_from_edits": 214,
+    "fin_within_one_last_digit": 71,
+    "fin_off_more": 186,
+    "fin_sign_only_or_sign_plus_rounding": 29,
+    "fin_exact_by_type": {
+     "debt_ratio": "43/50",
+     "equity": "36/50",
+     "yoy(5 types)": "122/250",
+     "op_cf_share": "5/50",
+     "inv_cf_share": "3/50",
+     "fin_cf_share": "5/50"
+    },
+    "fin_share_records_with_negative_net_cf": 87,
+    "stat_reasoning_exact": "499/499 (1 has 未知 edit)"
+   },
+   "affected_comparison": "P_reasoning on Finance has a ceiling of about 43% for a perfect reasoner under exact match, compared with about 100% on Statistics. Averaging the two subsets, or comparing them, is unfair, and the cash-flow-share types are nearly unanswerable (13/150 exact).",
+   "severity": "high"
+  },
+  {
+   "code": "C4",
+   "finding": "CRAFT is billed as real-time, but 50% of Statistics edits (prior-year month, Jul 2023-Jun 2024) and 25% of Finance edits (2023 annual values) were already public before mid-2024. Pre-cutoff and post-cutoff facts are mixed in the same records without being separated.",
+   "evidence": {
+    "stat_edits_before_2024_07": "500/1000",
+    "fin_edit_years": {
+     "2024": 750,
+     "2023": 250
+    }
+   },
+   "affected_comparison": "Models with later training cutoffs may already know a large share of the 'new' edits, which inflates ES and portability for newer base models. This differs from the paper's near-zero exposure claim, which was measured on the questions overall.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Locality gold defects are split by subset. 489/1000 Statistics locality probes have the placeholder gold '未知' (a future month). All 500 Finance 2021/2022 probes drop the 亿元 unit that the edits use.",
+   "evidence": {
+    "stat_locality_gold_unknown": 489,
+    "stat_locality_total": 1000,
+    "fin_locality_without_unit": 500,
+    "fin_locality_total": 1000,
+    "stat_edit_gold_unknown": 1
+   },
+   "affected_comparison": "Under the paper's unchanged-output locality this is mostly harmless. Any reuse that scores locality against gold makes half of Statistics locality unscorable and Finance unit-sensitive. It also makes Statistics L_temporal partly a test of whether the model keeps refusing future-dated questions, which is easier than keeping real values unchanged.",
+   "severity": "medium"
+  },
+  {
+   "code": "C8",
+   "finding": "Answers are multi-token numeric strings scored by exact match, and 214/500 Statistics reasoning golds are negative numbers for questions phrased '高多少'.",
+   "evidence": {
+    "mean_len_edit_answer_chars_fin": 4.8,
+    "mean_len_edit_answer_chars_stat": 5.0,
+    "max_len_chars_stat": 10,
+    "stat_reasoning_negative_for_higher_question": 214
+   },
+   "affected_comparison": "Methods or models that format numbers differently (thousand separators, units, '低X') are penalised. This favours teacher-forced token scoring and methods that copy the edit string verbatim over methods that generate free text.",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Finance is fully balanced (50 companies x 10 record types, 50 each). Statistics is dominated by postal/express/press indicators.",
+   "evidence": {
+    "fin_companies": 50,
+    "fin_records_per_type": 50,
+    "stat_indicators": 75,
+    "stat_top_indicator_share": 0.024,
+    "stat_domain_records_approx": {
+     "postal_express_press": 272,
+     "telecom": 88,
+     "money_supply": 72,
+     "fiscal": 42,
+     "pmi": 12,
+     "other": 14
+    }
+   },
+   "affected_comparison": "Statistics-subset results mostly reflect postal-industry indicators (about 54%), not the four domains equally as the paper describes.",
+   "severity": "low"
+  },
+  {
+   "code": "C2",
+   "finding": "Common-sense locality answers are close to uniform across letters, but option counts are mixed (2/3/4 options).",
+   "evidence": {
+    "letters_fin": {
+     "A": 248,
+     "B": 271,
+     "C": 251,
+     "D": 230
+    },
+    "letters_stat": {
+     "A": 254,
+     "B": 290,
+     "C": 244,
+     "D": 212
+    },
+    "n_options": {
+     "2": 191,
+     "3": 132,
+     "4": 1677
+    },
+    "true_false_items_gold_A": "86/191"
+   },
+   "affected_comparison": "There is little exploitable skew. Locality is scored as consistency, so the prior has little effect.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3 (no old targets; values are real updates)",
+  "C7 (locality is scored against the pre-edit output, not against gold, so pre-edit knowledge is not required)"
+ ]
+}

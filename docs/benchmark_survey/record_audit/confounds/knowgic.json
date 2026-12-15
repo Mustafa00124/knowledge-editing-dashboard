@@ -1,0 +1,98 @@
+{
+ "benchmark": "KnowGIC (ThinkEval)",
+ "checks": [
+  {
+   "code": "C5",
+   "finding": "The 1406 'samples' are chains grown from only 26 base edits, and four family edits supply most of the dataset, so items are highly dependent and the effective sample size is tiny.",
+   "evidence": {
+    "distinct_base_edits": 26,
+    "records_from_top4_bases": "824/1406 (58.6%)",
+    "bases_with_206_chains_each": [
+     "Hillary Clinton child",
+     "Elvis Presley child",
+     "Elvis Presley spouse",
+     "Priscilla Presley spouse"
+    ],
+    "bases_with_<=4_chains": 16,
+    "distinct_broader_context_items": "261 distinct of 9158 total"
+   },
+   "affected_comparison": "Method/model comparisons (paper Table 4) are dominated by a handful of facts (Presley/Clinton/Hogwarts); confidence intervals computed per chain overstate precision.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "In every record that has broader context, the chain's final step (question and gold) is also a broader-context item, so retaining that fact raises IFR (counted as leakage) and Preservation (counted as good) at once; combined with chains whose steps are all unaffected by the edit, the IFR-vs-Preservation trade-off is built into the data.",
+   "evidence": {
+    "records_last_chain_step_in_broader_context": "1382/1382 records with broader context",
+    "family_chains_whose_first_step_is_unaffected_by_the_edit": "621/956 (65.0%) (spouse edits starting with child/grandchild, child edits starting with spouse)",
+    "sample_audit_chain_does_not_imply_original_fact": "30/50 sampled records (E2)"
+   },
+   "affected_comparison": "Methods that preserve neighbouring knowledge (high Preservation, e.g. AlphaEdit/MEMIT/RECT) are mechanically assigned high IFR; methods that damage neighbours (ROME/PRUNE) get low IFR. Paper's ranking on IFR is confounded with collateral damage.",
+   "severity": "high"
+  },
+  {
+   "code": "C1",
+   "finding": "Three relations (spouse, child, studied-at) and two domains (Presley/Clinton/Beckham families and Harry Potter) make up almost the whole benchmark despite the claim of 83 relation types.",
+   "evidence": {
+    "spouse_or_married_edits": "544/1406 (38.7%)",
+    "child_edits": "412 (29.3%)",
+    "studied_at_edits": "331 (23.5%)",
+    "top3_share": 0.915,
+    "family_subject_share": 0.68,
+    "Harry_Potter_subject_share": 0.235
+   },
+   "affected_comparison": "Claims of broad relational coverage; any average is essentially a family-relations + Hogwarts score.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "Chain-length strata are drawn from different base facts, so n-step IFR curves (paper Fig. 4, rise-then-fall) compare different facts rather than reasoning depth.",
+   "evidence": {
+    "5-step_from_Elvis_Hillary_Priscilla": "480/619 (77.5%)",
+    "1-step_chains": "24, one per base edit (direct queries)",
+    "3-step_from_Harry_Potter_world": "95/227 (41.9%)",
+    "Harry_Potter_5-step": "72/619 (11.6%)"
+   },
+   "affected_comparison": "IFR by chain length (1- vs 3- vs 5-step) and claims that mid-length chains leak most.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "About 30% of chain questions are singular questions over one-to-many family relations (e.g. 'Who is the grandchild of Elvis Presley?' with one of four grandchildren as gold); under sampled presence scoring these give low, noisy p that compound multiplicatively over long chains.",
+   "evidence": {
+    "singular_one_to_many_chain_questions": "1727/5728 (30.2%)",
+    "sample_audit_E3": "65 flags in 50 records",
+    "case_mismatch_final_answer": "9 chains end in 'Baseball' while target_true is 'baseball'"
+   },
+   "affected_comparison": "R_pre/R_post ratios for longer chains; IFR of 4-5-step chains is more variance-dominated than 1-2-step chains.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Gold answers are concentrated on a few entities, especially the four Presley grandchildren and Hogwarts.",
+   "evidence": {
+    "top_final_answer": "Hogwarts School of Witchcraft and Wizardry 331/1406 (23.5%)",
+    "each_of_Chelsea_Clinton_LisaMarie_Priscilla_Elvis_as_final": "206/1406 (14.7%) each",
+    "broader_context_answers_each_Presley_grandchild": "975/9158 (10.6%) each"
+   },
+   "affected_comparison": "Preservation is largely a measure of whether the model keeps knowing the Presley grandchildren; models/methods are compared on very few facts.",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "Many chains route through obscure entities (Lockwood twins born 2008, Mezvinsky children born 2014-2019), which small or older models (GPT-2 XL, 2019) are unlikely to know, so chains are dropped (R_pre=0) or have tiny R_pre and unstable ratios.",
+   "evidence": {
+    "chain_answers_Harper_or_Finley_Lockwood": "846 chain-step golds (14.8% of 5728)",
+    "chains_with_a_Mezvinsky_child_step": 201,
+    "GPT2-XL_training_cutoff": "2019 (Jasper Mezvinsky born 2019)"
+   },
+   "affected_comparison": "Cross-model comparison (GPT2-XL vs Llama3/Qwen2.5) uses different effective chain sets after R_pre=0 exclusion.",
+   "severity": "medium"
+  }
+ ],
+ "not_applicable": [
+  "C3",
+  "C4"
+ ],
+ "notes": "C3: IFR/Preservation only track original answers, so new-vs-old target asymmetry does not enter except through Efficacy on 26 edits. C4: entities are famous people and fiction; no post-cutoff updates are evaluated (C7 covers obscure descendants). No duplicate chains (0)."
+}

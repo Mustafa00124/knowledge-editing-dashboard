@@ -1,0 +1,162 @@
+{
+ "benchmark": "TAXI",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "Every reverse category-membership (edit success) query is garbled: the template 'a <subj> is a kind of <answer>' is filled as 'a  is a kind of <category>' and the subject choice is appended after the category, so reverse Edit Success (Table 4, Fig. 3) does not measure the reverse fact.",
+   "evidence": {
+    "garbled_reverse_catmem_rows": 976,
+    "share_of_reverse_efficacy_queries": 1.0,
+    "audit_sample": "50/50 records"
+   },
+   "affected_comparison": "forward vs reverse edit success, and ICE vs weight editors on reverse queries (ICE's 1.0 likely reflects copying the subject token from its prefix into this ungrammatical slot)",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Reverse property queries frequently contain foils that also have the property in reality (taxonomy omissions such as dogs/birds having claws, pigs domesticated, bees hatching from eggs, beer being bitter, tea sold in coffee shops, mislabelled tokens), giving several correct choices.",
+   "evidence": {
+    "rows_with_rev_foil_also_true_full_data": 726,
+    "property_rows": 4584,
+    "rate": 0.158,
+    "changed_rows_affected": 586,
+    "unchanged_rows_affected": 140,
+    "audit_sample_rows": 47
+   },
+   "affected_comparison": "reverse-query results (Table 4); depresses scores of models with correct world knowledge",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Answer-prior skew: a guesser that always picks the choice that is most frequent as a gold answer across the dataset scores 87.8% on Invariance (unchanged) items but only 49.4% on Consistency (changed) items, so the Invariance>Consistency gap is partly explained by answer frequency rather than editing.",
+   "evidence": {
+    "global_frequency_guesser_acc_all": 0.557,
+    "on_unchanged": 0.878,
+    "on_changed": 0.494,
+    "top_answers": {
+     "fur": 124,
+     "walking": 112,
+     "four legs": 96
+    }
+   },
+   "affected_comparison": "Invariance vs Consistency (Table 3 headline 'editors exhibit greater invariance than consistency') is biased in favour of invariance",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "Consistency and Invariance items differ in number of options (orig answer is added as a distractor only for changed items), so chance levels differ.",
+   "evidence": {
+    "changed_n": 3832,
+    "changed_mean_fwd_choices": 3.91,
+    "changed_chance": 0.262,
+    "unchanged_n": 752,
+    "unchanged_mean_fwd_choices": 3.49,
+    "unchanged_chance": 0.298,
+    "catmem_chance": 0.143
+   },
+   "affected_comparison": "Invariance vs Consistency; the comparison against a single 'chance ~0.25' line in Fig. 2 is inexact",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Property coverage is highly unequal across superordinate categories: plant edits average 1.93 property rows and 80 plant edits (36% of plant edits) have none, versus 7.54 for animals; animals contribute 37% of property rows.",
+   "evidence": {
+    "mean_property_rows_per_edit": {
+     "animal": 7.54,
+     "instrument": 6.67,
+     "vehicle": 5.0,
+     "drink": 4.53,
+     "food": 3.1,
+     "plant": 1.93
+    },
+    "edits_with_zero_property_rows": 80,
+    "plant_edits": 224,
+    "property_rows_by_supercat": {
+     "animal": 1688,
+     "instrument": 800,
+     "vehicle": 600,
+     "drink": 544,
+     "food": 520,
+     "plant": 432
+    },
+    "causes": [
+     "'confier tree' typo drops 3 conifer properties",
+     "'succulent' has no properties",
+     "'trees' entity matches no category"
+    ]
+   },
+   "affected_comparison": "pooled Property Success/Consistency is dominated by animals; per-category comparisons (Fig. 2 right) rest on very different item counts",
+   "severity": "medium"
+  },
+  {
+   "code": "C1",
+   "finding": "Relation concentration is moderate: the generic 'has' property is 12.6% of property rows and the top-5 properties 30.2%; 'has' is also where the cross-product pairing produces most wrong distractors and flags.",
+   "evidence": {
+    "has": 576,
+    "makes_sound": 248,
+    "moves": 224,
+    "give_birth": 168,
+    "leg_count": 168,
+    "top5_share": 0.302
+   },
+   "affected_comparison": "animal-category Consistency is partly a 'has'-property effect",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Forward MC items where a distractor (often the original category's answer from a mismatched row) is also true of the new category, and wrong answer_changed flags from the same pairing artefact.",
+   "evidence": {
+    "rows_with_true_distractor": 240,
+    "rows_with_wrong_change_flag": 120,
+    "property_rows": 4584,
+    "true_distractor_rate_changed": 0.062,
+    "audit_sample": "8 true-distractor and 3 wrong-flag rows in 50 records"
+   },
+   "affected_comparison": "Consistency scores are depressed for knowledgeable models on animal 'has', food nutrients/product_type, and drink rows",
+   "severity": "medium"
+  },
+  {
+   "code": "C4",
+   "finding": "The 'atypical' (rare) token set contains mislabelled subjects: Honda VFR800 and Suzuki GSX-R750 (motorcycles listed as jetskis) and larch (a conifer listed as a flowering tree); 3 of their edits are not counterfactual (e.g. larch -> conifer tree).",
+   "evidence": {
+    "edits_with_mislabelled_subject": 17,
+    "rare_edits": 488,
+    "non_counterfactual_edits": 3,
+    "tokens": {
+     "larch": 7,
+     "Honda VFR800": 5,
+     "Suzuki GSX-R750": 5
+    }
+   },
+   "affected_comparison": "typical vs atypical subject comparison (paper: 'atypical subjects are easier'); 3.5% of rare-token edits have wrong original categories",
+   "severity": "low"
+  },
+  {
+   "code": "C8",
+   "finding": "Scoring uses unnormalised summed log-probabilities with the gold always listed first; multi-token choices (e.g. 'turning both front wheels', 'blowing into the mouthpiece') are penalised against short ones, and ties resolve to index 0 (the gold).",
+   "evidence": {
+    "gold_at_index0_fwd": 5560,
+    "subject_at_index0_rev": 5560,
+    "answer_uniquely_shortest_changed": 0.237,
+    "answer_uniquely_shortest_unchanged": 0.223
+   },
+   "affected_comparison": "length bias is similar across changed/unchanged items, but varies by property (vehicles/instruments use long phrases); tie-to-gold slightly favours degenerate (flat) models",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Reverse comes_from queries use a broken template with no subject slot.",
+   "evidence": {
+    "rows": 80,
+    "template": "<answer> is how you get <answer>"
+   },
+   "affected_comparison": "food reverse scores",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3 (targets are category names/property phrases, not entity objects)",
+  "C5 (no train/test split; subjects intentionally reused across edits within a closed taxonomy)",
+  "C7 (paper filters to properties the unedited model answers correctly, so pre-edit knowledge is controlled at analysis time)"
+ ]
+}

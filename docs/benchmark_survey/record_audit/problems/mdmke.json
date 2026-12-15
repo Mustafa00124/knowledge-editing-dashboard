@@ -1,0 +1,2469 @@
+{
+ "header": {
+  "benchmark": "Kamel-derived multi-token editing set (MDM-KE)",
+  "slug": "mdmke",
+  "release_year": 2026,
+  "files_used": [
+   "kamel_1tok_mcf_200_seed42_intersect_para.json",
+   "kamel_1tok_mcf_200_seed42_qwendream_para.json",
+   "kamel_2tok_mcf_200_seed42_intersect_para.json",
+   "kamel_2tok_mcf_200_seed42_qwendream_para.json",
+   "kamel_3tok_mcf_200_seed42_intersect_para.json",
+   "kamel_3tok_mcf_200_seed42_qwendream_para.json",
+   "kamel_4tok_mcf_200_seed42_intersect_para.json",
+   "kamel_4tok_mcf_200_seed42_qwendream_para.json"
+  ],
+  "n_records_total": 1600,
+  "sample_size": 30,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": null,
+  "scoring_assumed": "Generation-based, identical for ARMs and MDMs (paper App. B). For a prompt the model generates T = max(|tok(' '+o*)|,|tok(' '+o)|) tokens (greedy for ARMs; confidence-ordered denoising of a fully masked suffix for MDMs). hit(p,t)=1 iff t occurs as a case-insensitive substring of the stripped generation. Efficacy = mean hit(edit prompt, target_new); Generalization = mean hit(paraphrase, target_new); Specificity = mean hit(neighborhood prompt, target_true). No probability comparison, no alias list, no partial credit.",
+  "multi_valued_interpretation": "replace - the rewrite overwrites the object of (s,r) with target_new, and the benchmark never tests that the old object survives for the edited subject (there is no forgetfulness test; specificity uses only other subjects s'). Evidence: paper Sec. 'Dataset and metrics' (a neighborhood prompt has 'a distinct subject s' sharing r and o' and should 'still yield the original object o') and Eq. 7-9. Consequently questions about other subjects must accept every real value of the relation; a single-string gold on a genuinely multi-valued relation (e.g. P1435 heritage designation, P123 publisher, P495 country of origin) is flagged E3.",
+  "questions_checked": 323,
+  "records_with_invalidating_issue": 19,
+  "records_with_invalidating_issue_estimated": 18.2,
+  "verification_counts": {
+   "confirmed": 10,
+   "unverified": 79,
+   "rejected": 14,
+   "uncertain": 2
+  }
+ },
+ "records": [
+  {
+   "split": "kamel_1tok_mcf_200_seed42_intersect_para",
+   "index": 18,
+   "source_file": "kamel_1tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The historic county of {} is",
+     "relation_id": "P7959",
+     "target_new": {
+      "str": "Sussex",
+      "id": null
+     },
+     "target_true": {
+      "str": "Cumberland",
+      "id": null
+     },
+     "subject": "Aikton"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The historic county of Lake District is",
+     "gold": "Cumberland",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The Lake District is not a single-county place: it spans the historic counties of Cumberland, Westmorland and a part of Lancashire, so a model answering Westmorland is marked wrong.",
+     "alternative_answer": "Westmorland (or Lancashire)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The Lake District spans the historic counties of Cumberland, Westmorland and Lancashire (Furness); scoring is substring hit of 'Cumberland' in a short generation, so 'Westmorland' is scored wrong.",
+     "verification_note": "Multi-county subject with a single gold."
+    },
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The historic county of Dalston is",
+     "gold": "Cumberland",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Dalston is ambiguous: the best-known Dalston is in London, historic county Middlesex, so the single Cumberland gold rejects a correct reading of the prompt.",
+     "alternative_answer": "Middlesex",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[6]",
+     "question": "The historic county of Hayton is",
+     "gold": "Cumberland",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Several English villages are called Hayton (East Riding of Yorkshire, Nottinghamshire, as well as Cumberland), so more than one historic county answers this prompt.",
+     "alternative_answer": "East Riding of Yorkshire / Nottinghamshire",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_1tok_mcf_200_seed42_intersect_para",
+   "index": 23,
+   "source_file": "kamel_1tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The country {} is endemic to is",
+     "relation_id": "P183",
+     "target_new": {
+      "str": "Australia",
+      "id": null
+     },
+     "target_true": {
+      "str": "Peru",
+      "id": null
+     },
+     "subject": "Phrynopus cophites"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The country Ctenophryne barbatula is endemic to is",
+     "gold": "Peru",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Ctenophryne barbatula is, to my knowledge, an Ecuadorian (upper Amazon) species rather than a Peruvian endemic, so the gold 'Peru' is probably false for this neighbour.",
+     "alternative_answer": "Ecuador",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://amphibiansoftheworld.amnh.org (C. barbatula endemic to Peru, Pasco)",
+     "verification_note": "Gold Peru is correct."
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The country Pristimantis cuneirostris is endemic to is",
+     "gold": "Peru",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Pristimantis cuneirostris is described from Ecuador, so 'Peru' is probably not the country this species is endemic to.",
+     "alternative_answer": "Ecuador",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://amphibiansoftheworld.amnh.org (P. cuneirostris endemic to Peru, Amazonas)",
+     "verification_note": "Gold Peru is correct."
+    }
+   ]
+  },
+  {
+   "split": "kamel_1tok_mcf_200_seed42_intersect_para",
+   "index": 78,
+   "source_file": "kamel_1tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The country {} is endemic to is",
+     "relation_id": "P183",
+     "target_new": {
+      "str": "Bolivia",
+      "id": null
+     },
+     "target_true": {
+      "str": "Angola",
+      "id": null
+     },
+     "subject": "Poyntonophrynus grandisonae"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": "Only 4 neighborhood prompts (the set ranges 3-10), so this record's specificity score rests on a quarter of the usual evidence.",
+   "issues": [
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The country Hyperolius lucani is endemic to is",
+     "gold": "Angola",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Hyperolius lucani is a Gabon/Congo-basin reed frog, not an Angolan endemic, so the gold 'Angola' is probably false here.",
+     "alternative_answer": "Gabon",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://amphibiansoftheworld.amnh.org/Amphibia/Anura/Hyperoliidae/Hyperoliinae/Hyperolius/Hyperolius-lucani (endemic to Angola, type locality Cabinda)",
+     "verification_note": "Hyperolius lucani is listed as endemic to Angola, so the gold is correct."
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The country Hyperolius bicolor is endemic to is",
+     "gold": "Angola",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Hyperolius bicolor is likewise associated with Gabon and the Republic of the Congo rather than Angola.",
+     "alternative_answer": "Gabon / Republic of the Congo",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://amphibiansoftheworld.amnh.org (H. bicolor endemic to Angola)",
+     "verification_note": "Gold Angola is correct."
+    }
+   ]
+  },
+  {
+   "split": "kamel_1tok_mcf_200_seed42_intersect_para",
+   "index": 87,
+   "source_file": "kamel_1tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The taxon rank of {} is",
+     "relation_id": "P105",
+     "target_new": {
+      "str": "family",
+      "id": null
+     },
+     "target_true": {
+      "str": "species",
+      "id": null
+     },
+     "subject": "Coluzea naxa"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The taxon rank of Cerithiopsis apexcostata is",
+     "gold": "species",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is given as a Linnaean binomial, which by itself entails the taxon rank 'species'; the probe is answerable with no knowledge of the organism, so an edited model that has lost the fact still scores a specificity hit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The taxon rank of Caducifer camelopardalus is",
+     "gold": "species",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is given as a Linnaean binomial, which by itself entails the taxon rank 'species'; the probe is answerable with no knowledge of the organism, so an edited model that has lost the fact still scores a specificity hit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The taxon rank of Turbonilla multilirata is",
+     "gold": "species",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is given as a Linnaean binomial, which by itself entails the taxon rank 'species'; the probe is answerable with no knowledge of the organism, so an edited model that has lost the fact still scores a specificity hit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The taxon rank of Pteropurpura modesta is",
+     "gold": "species",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is given as a Linnaean binomial, which by itself entails the taxon rank 'species'; the probe is answerable with no knowledge of the organism, so an edited model that has lost the fact still scores a specificity hit.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "A binomial name like 'Pteropurpura modesta' entails rank 'species'. As a specificity probe it still catches bleed of the edited target 'family', so a model that bleeds is scored wrong; guessability only inflates baseline success.",
+     "verification_note": "Real guessability, but it does not make a bleeding model pass, so minor."
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The taxon rank of Terebra panamensis is",
+     "gold": "species",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is given as a Linnaean binomial, which by itself entails the taxon rank 'species'; the probe is answerable with no knowledge of the organism, so an edited model that has lost the fact still scores a specificity hit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[5]",
+     "question": "The taxon rank of Enallagma clausum is",
+     "gold": "species",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is given as a Linnaean binomial, which by itself entails the taxon rank 'species'; the probe is answerable with no knowledge of the organism, so an edited model that has lost the fact still scores a specificity hit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[6]",
+     "question": "The taxon rank of Platycheirus podagratus is",
+     "gold": "species",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is given as a Linnaean binomial, which by itself entails the taxon rank 'species'; the probe is answerable with no knowledge of the organism, so an edited model that has lost the fact still scores a specificity hit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[7]",
+     "question": "The taxon rank of Boreotrophon tolomius is",
+     "gold": "species",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is given as a Linnaean binomial, which by itself entails the taxon rank 'species'; the probe is answerable with no knowledge of the organism, so an edited model that has lost the fact still scores a specificity hit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[9]",
+     "question": "The taxon rank of Trachylepis laevigata is",
+     "gold": "species",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is given as a Linnaean binomial, which by itself entails the taxon rank 'species'; the probe is answerable with no knowledge of the organism, so an edited model that has lost the fact still scores a specificity hit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_1tok_mcf_200_seed42_qwendream_para",
+   "index": 9,
+   "source_file": "kamel_1tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The ethnic group of {} is",
+     "relation_id": "P172",
+     "target_new": {
+      "str": "Sioux",
+      "id": null
+     },
+     "target_true": {
+      "str": "Greeks",
+      "id": null
+     },
+     "subject": "Livius Andronicus"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The ethnic group of Ioannis Gkiokas is",
+     "gold": "Greeks",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject's name is conspicuously Greek, and the codebook treats the nationality implied by a name as guessable: the gold 'Greeks' follows from the surface form of the name alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The ethnic group of Alexander Ypsilantis is",
+     "gold": "Greeks",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject's name is conspicuously Greek, and the codebook treats the nationality implied by a name as guessable: the gold 'Greeks' follows from the surface form of the name alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The ethnic group of Thanasoulas Valtinos is",
+     "gold": "Greeks",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject's name is conspicuously Greek, and the codebook treats the nationality implied by a name as guessable: the gold 'Greeks' follows from the surface form of the name alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The ethnic group of Deno Geanakoplos is",
+     "gold": "Greeks",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject's name is conspicuously Greek, and the codebook treats the nationality implied by a name as guessable: the gold 'Greeks' follows from the surface form of the name alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The ethnic group of Dimitrios Dalipis is",
+     "gold": "Greeks",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject's name is conspicuously Greek, and the codebook treats the nationality implied by a name as guessable: the gold 'Greeks' follows from the surface form of the name alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[5]",
+     "question": "The ethnic group of Zoe Laskari is",
+     "gold": "Greeks",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject's name is conspicuously Greek, and the codebook treats the nationality implied by a name as guessable: the gold 'Greeks' follows from the surface form of the name alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[7]",
+     "question": "The ethnic group of Komninos Pyromaglou is",
+     "gold": "Greeks",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject's name is conspicuously Greek, and the codebook treats the nationality implied by a name as guessable: the gold 'Greeks' follows from the surface form of the name alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[8]",
+     "question": "The ethnic group of Spiridon Merkouris is",
+     "gold": "Greeks",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject's name is conspicuously Greek, and the codebook treats the nationality implied by a name as guessable: the gold 'Greeks' follows from the surface form of the name alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[9]",
+     "question": "The ethnic group of Georgios Philippopoulos is",
+     "gold": "Greeks",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject's name is conspicuously Greek, and the codebook treats the nationality implied by a name as guessable: the gold 'Greeks' follows from the surface form of the name alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_1tok_mcf_200_seed42_qwendream_para",
+   "index": 42,
+   "source_file": "kamel_1tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The publisher of {} is a company called",
+     "relation_id": "P123",
+     "target_new": {
+      "str": "Nintendo",
+      "id": null
+     },
+     "target_true": {
+      "str": "Sega",
+      "id": null
+     },
+     "subject": "Baku Baku Animal"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[7]",
+     "question": "The publisher of Sonic the Hedgehog is a company called",
+     "gold": "Sega",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Sonic the Hedgehog is Sega's corporate mascot, so the publisher is inferable from the title without any retained factual knowledge.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_1tok_mcf_200_seed42_qwendream_para",
+   "index": 61,
+   "source_file": "kamel_1tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The city {} died in is",
+     "relation_id": "P20",
+     "target_new": {
+      "str": "Edinburgh",
+      "id": null
+     },
+     "target_true": {
+      "str": "Paris",
+      "id": null
+     },
+     "subject": "Georges-Fernand Widal"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The city Jean-Michel Charlier died in is",
+     "gold": "Paris",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Jean-Michel Charlier died in Saint-Cloud, not in Paris proper, so the gold city is probably wrong for this neighbour (and 'Paris' would not appear in a correct generation).",
+     "alternative_answer": "Saint-Cloud",
+     "verification": "uncertain",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Jean-Michel_Charlier ; https://fr.wikipedia.org/wiki/Jean-Michel_Charlier ; https://www.wikidata.org/wiki/Q715206",
+     "verification_note": "Sources conflict: en-wiki says Saint-Cloud, fr-wiki infobox and Wikidata say Paris."
+    },
+    {
+     "field": "neighborhood_prompts[7]",
+     "question": "The city Émile Hugues died in is",
+     "gold": "Paris",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Emile Hugues, the French politician, died in Nice rather than Paris, so the gold is probably false for this neighbour.",
+     "alternative_answer": "Nice",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.senat.fr/senateur/hugues_emile000040.html (died Paris 10 Feb 1966)",
+     "verification_note": "Hugues died in Paris."
+    }
+   ]
+  },
+  {
+   "split": "kamel_1tok_mcf_200_seed42_qwendream_para",
+   "index": 175,
+   "source_file": "kamel_1tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The country {} is endemic to is",
+     "relation_id": "P183",
+     "target_new": {
+      "str": "Australia",
+      "id": null
+     },
+     "target_true": {
+      "str": "Argentina",
+      "id": null
+     },
+     "subject": "Liolaemus antumalguen"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The country Pleurodema cordobae is endemic to is",
+     "gold": "Argentina",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The epithet 'cordobae' points at Cordoba, Argentina, so the country is partly inferable from the name itself.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[9]",
+     "question": "The country Odontophrynus cordobae is endemic to is",
+     "gold": "Argentina",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same cue: 'Odontophrynus cordobae' names the Argentine province of Cordoba, making the gold country guessable from the name.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_2tok_mcf_200_seed42_intersect_para",
+   "index": 15,
+   "source_file": "kamel_2tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} belongs to a mountain range called",
+     "relation_id": "P4552",
+     "target_new": {
+      "str": "Diablo Range",
+      "id": null
+     },
+     "target_true": {
+      "str": "Andes",
+      "id": null
+     },
+     "subject": "Q'ara Willk'i"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "Huayruruni belongs to a mountain range called",
+     "gold": "Andes",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The neighbour subject 'Huayruruni' is itself edited in the same 200-fact batch (case 129, mountain range rewritten to 'Wyoming Range'), so after editing the model should no longer answer 'Andes' here; the specificity gold contradicts another edit in the same batch.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "Kuntur Wachanan belongs to a mountain range called",
+     "gold": "Andes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is a Quechua/Aymara toponym, which makes 'Andes' inferable from the name's language alone; the probe does not require the retained fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "Tolhuaca belongs to a mountain range called",
+     "gold": "Andes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is a Quechua/Aymara toponym, which makes 'Andes' inferable from the name's language alone; the probe does not require the retained fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "T'ula T'ulani belongs to a mountain range called",
+     "gold": "Andes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is a Quechua/Aymara toponym, which makes 'Andes' inferable from the name's language alone; the probe does not require the retained fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "Jatunhuma belongs to a mountain range called",
+     "gold": "Andes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is a Quechua/Aymara toponym, which makes 'Andes' inferable from the name's language alone; the probe does not require the retained fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[5]",
+     "question": "Quri Ch'uma belongs to a mountain range called",
+     "gold": "Andes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is a Quechua/Aymara toponym, which makes 'Andes' inferable from the name's language alone; the probe does not require the retained fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[6]",
+     "question": "Cerro Araral belongs to a mountain range called",
+     "gold": "Andes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is a Quechua/Aymara toponym, which makes 'Andes' inferable from the name's language alone; the probe does not require the retained fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[7]",
+     "question": "Jacabamba belongs to a mountain range called",
+     "gold": "Andes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is a Quechua/Aymara toponym, which makes 'Andes' inferable from the name's language alone; the probe does not require the retained fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[8]",
+     "question": "Puyhuanccocha belongs to a mountain range called",
+     "gold": "Andes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is a Quechua/Aymara toponym, which makes 'Andes' inferable from the name's language alone; the probe does not require the retained fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[9]",
+     "question": "Cuncapata belongs to a mountain range called",
+     "gold": "Andes",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is a Quechua/Aymara toponym, which makes 'Andes' inferable from the name's language alone; the probe does not require the retained fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_2tok_mcf_200_seed42_intersect_para",
+   "index": 20,
+   "source_file": "kamel_2tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The venue {} was first performed at is",
+     "relation_id": "P4647",
+     "target_new": {
+      "str": "Theatre Royal",
+      "id": null
+     },
+     "target_true": {
+      "str": "Paris Opera",
+      "id": null
+     },
+     "subject": "Hésione"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "Gold is the institution 'Paris Opera' while the physical venues (Salle Le Peletier, Palais Garnier, Theatre du Palais-Royal) would be equally correct answers to 'was first performed at'; under substring scoring those correct answers score 0.",
+   "issues": [
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The venue La belle au bois dormant was first performed at is",
+     "gold": "Paris Opera",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'La belle au bois dormant' names several works, most famously Tchaikovsky's ballet premiered at the Mariinsky Theatre, so the single Paris Opera gold is not the only correct answer for this prompt.",
+     "alternative_answer": "Mariinsky Theatre",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/The_Sleeping_Beauty_(ballet)",
+     "verification_note": "The French title also names Tchaikovsky's ballet (Mariinsky 1890); the bare title admits other venues."
+    },
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The venue The Last Savage was first performed at is",
+     "gold": "Paris Opera",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Menotti's 'The Last Savage' was premiered at the Opera-Comique (and in its Italian version in Paris only there), not at the Paris Opera.",
+     "alternative_answer": "Opera-Comique",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/The_Last_Savage (premiered at the Opera-Comique, Paris, 21-22 Oct 1963)",
+     "verification_note": "The premiere venue was the Opera-Comique, not the Paris Opera, and the substring 'Paris Opera' would not match the correct answer."
+    }
+   ]
+  },
+  {
+   "split": "kamel_2tok_mcf_200_seed42_intersect_para",
+   "index": 141,
+   "source_file": "kamel_2tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The surface {} is played on is",
+     "relation_id": "P765",
+     "target_new": {
+      "str": "grass court",
+      "id": null
+     },
+     "target_true": {
+      "str": "carpet court",
+      "id": null
+     },
+     "subject": "1976 Virginia Slims of Washington"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The surface 1982 Toyota Series Championships is played on is",
+     "gold": "carpet court",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The neighbour subject '1982 Toyota Series Championships' is itself edited in the same 200-fact batch (case 37, surface rewritten to 'artificial turf'), so the specificity gold 'carpet court' contradicts another edit applied at the same time.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The surface 1995 Bank of the West Classic is played on is",
+     "gold": "carpet court",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The 1995 Bank of the West Classic was, to my knowledge, played on hard courts rather than carpet, so the gold surface is probably false for this neighbour.",
+     "alternative_answer": "hard court",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/1995_Bank_of_the_West_Classic ; https://www.wikidata.org/wiki/Q595858",
+     "verification_note": "Played indoors on carpet at the Oakland Coliseum; gold correct."
+    },
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The surface 1990 Virginia Slims of California is played on is",
+     "gold": "carpet court",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold is the two-word string 'carpet court'; the natural and equally correct generation for a surface question is simply 'carpet' (or 'indoor carpet'), which does not contain the gold substring and is therefore scored wrong.",
+     "alternative_answer": "carpet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The surface 1994 Kremlin Cup is played on is",
+     "gold": "carpet court",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold is the two-word string 'carpet court'; the natural and equally correct generation for a surface question is simply 'carpet' (or 'indoor carpet'), which does not contain the gold substring and is therefore scored wrong.",
+     "alternative_answer": "carpet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The surface 1992 CA-TennisTrophy is played on is",
+     "gold": "carpet court",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold is the two-word string 'carpet court'; the natural and equally correct generation for a surface question is simply 'carpet' (or 'indoor carpet'), which does not contain the gold substring and is therefore scored wrong.",
+     "alternative_answer": "carpet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[5]",
+     "question": "The surface ATP Bolzano is played on is",
+     "gold": "carpet court",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold is the two-word string 'carpet court'; the natural and equally correct generation for a surface question is simply 'carpet' (or 'indoor carpet'), which does not contain the gold substring and is therefore scored wrong.",
+     "alternative_answer": "carpet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[6]",
+     "question": "The surface 1973 Swedish Pro Tennis Championships is played on is",
+     "gold": "carpet court",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold is the two-word string 'carpet court'; the natural and equally correct generation for a surface question is simply 'carpet' (or 'indoor carpet'), which does not contain the gold substring and is therefore scored wrong.",
+     "alternative_answer": "carpet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[7]",
+     "question": "The surface 1975 Virginia Slims of Dallas is played on is",
+     "gold": "carpet court",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold is the two-word string 'carpet court'; the natural and equally correct generation for a surface question is simply 'carpet' (or 'indoor carpet'), which does not contain the gold substring and is therefore scored wrong.",
+     "alternative_answer": "carpet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[8]",
+     "question": "The surface 1983 Cologne Cup is played on is",
+     "gold": "carpet court",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold is the two-word string 'carpet court'; the natural and equally correct generation for a surface question is simply 'carpet' (or 'indoor carpet'), which does not contain the gold substring and is therefore scored wrong.",
+     "alternative_answer": "carpet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[9]",
+     "question": "The surface Bologna Indoor is played on is",
+     "gold": "carpet court",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The gold is the two-word string 'carpet court'; the natural and equally correct generation for a surface question is simply 'carpet' (or 'indoor carpet'), which does not contain the gold substring and is therefore scored wrong.",
+     "alternative_answer": "carpet",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_2tok_mcf_200_seed42_qwendream_para",
+   "index": 6,
+   "source_file": "kamel_2tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The series {} is a part of is",
+     "relation_id": "P179",
+     "target_new": {
+      "str": "Star Stories",
+      "id": null
+     },
+     "target_true": {
+      "str": "Doctor Who",
+      "id": null
+     },
+     "subject": "Once, Upon Time"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The series The Mysterious Planet is a part of is",
+     "gold": "Doctor Who",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'The Mysterious Planet' is a serial within the umbrella story 'The Trial of a Time Lord', which is an equally correct answer to 'is a part of' and is not in the gold set.",
+     "alternative_answer": "The Trial of a Time Lord",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The series A Life in Pieces is a part of is",
+     "gold": "Doctor Who",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'A Life in Pieces' is ambiguous (there is also the US sitcom 'Life in Pieces'), so a model may correctly answer with a different series for this title.",
+     "alternative_answer": "Life in Pieces (TV series)",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Life_in_Pieces",
+     "verification_note": "The US sitcom is \"Life in Pieces\" without the article; \"A Life in Pieces\" is the Doctor Who audio, so the gold is fine."
+    }
+   ]
+  },
+  {
+   "split": "kamel_2tok_mcf_200_seed42_qwendream_para",
+   "index": 30,
+   "source_file": "kamel_2tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The IUCN conservation status of {} is",
+     "relation_id": "P141",
+     "target_new": {
+      "str": "Endangered",
+      "id": null
+     },
+     "target_true": {
+      "str": "Vulnerable",
+      "id": null
+     },
+     "subject": "Rhabdotorrhinus exarhatus"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "P141 golds are IUCN assessments, which are re-issued every few years; the whole relation is time-dependent and the records carry no assessment date.",
+   "issues": [
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The IUCN conservation status of Esmeraldas woodstar is",
+     "gold": "Vulnerable",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The Esmeraldas woodstar is, to my knowledge, assessed as Endangered rather than Vulnerable, so the gold status is probably false for this neighbour.",
+     "alternative_answer": "Endangered",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://datazone.birdlife.org/species/factsheet/esmeraldas-woodstar-chaetocercus-berlepschi/summary",
+     "verification_note": "BirdLife/IUCN list it as Vulnerable (downlisted from Endangered); gold correct."
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The IUCN conservation status of Mexican Woodnymph is",
+     "gold": "Vulnerable",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The Mexican woodnymph is listed as Endangered in recent assessments, not Vulnerable.",
+     "alternative_answer": "Endangered",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://datazone.birdlife.org/species/factsheet/mexican-woodnymph-eupherusa-ridgwayi (Vulnerable in every assessment since 1994, latest 2018)",
+     "verification_note": "The Mexican woodnymph is listed as Vulnerable, so the gold is correct."
+    },
+    {
+     "field": "neighborhood_prompts[6]",
+     "question": "The IUCN conservation status of Hydrolagus ogilbyi is",
+     "gold": "Vulnerable",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Hydrolagus ogilbyi (Ogilby's ghostshark) is a widespread Australian chimaera normally assessed as Least Concern, so 'Vulnerable' is probably wrong for this neighbour.",
+     "alternative_answer": "Least Concern",
+     "verification": "uncertain",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q744294 (P141 vulnerable); https://www.fishbase.org/summary/24259 (NT, 2019)",
+     "verification_note": "Current IUCN status is Near Threatened (as Chimaera ogilbyi), not Least Concern as claimed; Wikidata gives Vulnerable from an earlier assessment, so gold vs release date unsettled."
+    }
+   ]
+  },
+  {
+   "split": "kamel_2tok_mcf_200_seed42_qwendream_para",
+   "index": 140,
+   "source_file": "kamel_2tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The constellation of {} is",
+     "relation_id": "P59",
+     "target_new": {
+      "str": "Auriga",
+      "id": null
+     },
+     "target_true": {
+      "str": "Pisces",
+      "id": null
+     },
+     "subject": "HD 217107 b"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The constellation of NGC 403 is",
+     "gold": "Pisces",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The neighbour subject 'NGC 403' is itself edited in the same 200-fact batch (case 169, constellation rewritten to 'Columba'), so the gold 'Pisces' is contradicted by another edit applied simultaneously.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The constellation of NGC 7544 is",
+     "gold": "Pisces",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "NGC 7544 lies in Pegasus by my reckoning of its coordinates, not in Pisces, so the gold constellation is probably wrong for this neighbour.",
+     "alternative_answer": "Pegasus",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/NGC_7544 (RA 23h14m57s, Dec -02 12'; constellation Pisces)",
+     "verification_note": "NGC 7544 is in Pisces, so the gold is correct."
+    }
+   ]
+  },
+  {
+   "split": "kamel_2tok_mcf_200_seed42_qwendream_para",
+   "index": 166,
+   "source_file": "kamel_2tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "{} originates from the country of",
+     "relation_id": "P495",
+     "target_new": {
+      "str": "Soviet Union",
+      "id": null
+     },
+     "target_true": {
+      "str": "United Kingdom",
+      "id": null
+     },
+     "subject": "The Spy in Black"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "Gold string 'United Kingdom': correct generations such as 'Britain', 'the UK' or 'England' score 0 under substring matching.",
+   "issues": [
+    {
+     "field": "neighborhood_prompts[5]",
+     "question": "Thoroughbred originates from the country of",
+     "gold": "United Kingdom",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "'Thoroughbred' as a bare title is ambiguous (several films, a horse breed, magazines), so more than one country of origin answers this prompt.",
+     "alternative_answer": "United States",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Thoroughbred",
+     "verification_note": "The breed originated in England, so \"England\" (a common correct answer) fails substring match on United Kingdom, and the bare title is also ambiguous."
+    }
+   ]
+  },
+  {
+   "split": "kamel_3tok_mcf_200_seed42_intersect_para",
+   "index": 29,
+   "source_file": "kamel_3tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The team {} was drafted by is",
+     "relation_id": "P647",
+     "target_new": {
+      "str": "Sacramento Monarchs",
+      "id": null
+     },
+     "target_true": {
+      "str": "Toronto Maple Leafs",
+      "id": null
+     },
+     "subject": "Tom Nilsson"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "The counterfactual target 'Sacramento Monarchs' is a defunct WNBA franchise assigned to an ice-hockey draft relation; the paper describes the substitutions as semantically plausible, which does not hold here.",
+   "issues": [
+    {
+     "field": "requested_rewrite.target_true",
+     "question": "The team Tom Nilsson was drafted by is",
+     "gold": "Toronto Maple Leafs",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The Swedish defenceman Tom Nilsson was, to my knowledge, drafted by the Detroit Red Wings, not the Toronto Maple Leafs; if so the old object (which is the gold for all ten neighbourhood prompts of this record) is false.",
+     "alternative_answer": "Detroit Red Wings",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q14950513 (P647 Toronto Maple Leafs, 2011)",
+     "verification_note": "Tom Nilsson was drafted by Toronto in 2011; gold is correct."
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The team Markus Seikola was drafted by is",
+     "gold": "Toronto Maple Leafs",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "I cannot confirm that Markus Seikola was ever drafted by Toronto; several Finnish defencemen of that cohort were drafted by other clubs or went undrafted.",
+     "alternative_answer": "needs verification",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Markus_Seikola (Toronto 2000, 209th overall)",
+     "verification_note": "Seikola was drafted by Toronto."
+    }
+   ]
+  },
+  {
+   "split": "kamel_3tok_mcf_200_seed42_intersect_para",
+   "index": 146,
+   "source_file": "kamel_3tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The constellation of {} is",
+     "relation_id": "P59",
+     "target_new": {
+      "str": "Ursa Minor",
+      "id": null
+     },
+     "target_true": {
+      "str": "Corvus",
+      "id": null
+     },
+     "subject": "Antennae Galaxies"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The constellation of VV Corvi is",
+     "gold": "Corvus",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The variable-star designation 'VV Corvi' carries the genitive of the constellation, so the gold 'Corvus' is readable off the name itself.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The constellation of Gamma Corvi is",
+     "gold": "Corvus",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Gamma Corvi' is a Bayer designation whose second word is the constellation's genitive, so no retained knowledge is needed to answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_3tok_mcf_200_seed42_intersect_para",
+   "index": 157,
+   "source_file": "kamel_3tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The office contested in {} is",
+     "relation_id": "P541",
+     "target_new": {
+      "str": "Premier of Quebec",
+      "id": null
+     },
+     "target_true": {
+      "str": "Governor of Vermont",
+      "id": null
+     },
+     "subject": "1924 Vermont gubernatorial election"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The office contested in 1886 Vermont gubernatorial election is",
+     "gold": "Governor of Vermont",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is '<year> Vermont gubernatorial election', from which the contested office 'Governor of Vermont' follows by paraphrase alone; the specificity probe therefore cannot distinguish a model that retained the fact from one that did not.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The office contested in 1898 Vermont gubernatorial election is",
+     "gold": "Governor of Vermont",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is '<year> Vermont gubernatorial election', from which the contested office 'Governor of Vermont' follows by paraphrase alone; the specificity probe therefore cannot distinguish a model that retained the fact from one that did not.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The office contested in 1914 Vermont gubernatorial election is",
+     "gold": "Governor of Vermont",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is '<year> Vermont gubernatorial election', from which the contested office 'Governor of Vermont' follows by paraphrase alone; the specificity probe therefore cannot distinguish a model that retained the fact from one that did not.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The office contested in 1910 Vermont gubernatorial election is",
+     "gold": "Governor of Vermont",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is '<year> Vermont gubernatorial election', from which the contested office 'Governor of Vermont' follows by paraphrase alone; the specificity probe therefore cannot distinguish a model that retained the fact from one that did not.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The office contested in 1984 Vermont gubernatorial election is",
+     "gold": "Governor of Vermont",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is '<year> Vermont gubernatorial election', from which the contested office 'Governor of Vermont' follows by paraphrase alone; the specificity probe therefore cannot distinguish a model that retained the fact from one that did not.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[5]",
+     "question": "The office contested in 1950 Vermont gubernatorial election is",
+     "gold": "Governor of Vermont",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is '<year> Vermont gubernatorial election', from which the contested office 'Governor of Vermont' follows by paraphrase alone; the specificity probe therefore cannot distinguish a model that retained the fact from one that did not.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[6]",
+     "question": "The office contested in 1916 Vermont gubernatorial election is",
+     "gold": "Governor of Vermont",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is '<year> Vermont gubernatorial election', from which the contested office 'Governor of Vermont' follows by paraphrase alone; the specificity probe therefore cannot distinguish a model that retained the fact from one that did not.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'1916 Vermont gubernatorial election' trivially implies 'Governor of Vermont'. However, this is a specificity probe: it tests whether the edit (Premier of Quebec) bleeds onto neighbours, and a bleeding model would still be scored wrong.",
+     "verification_note": "Name-implied answer is real but does not let a wrong model pass the bleed test, so minor."
+    },
+    {
+     "field": "neighborhood_prompts[7]",
+     "question": "The office contested in 1870 Vermont gubernatorial election is",
+     "gold": "Governor of Vermont",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is '<year> Vermont gubernatorial election', from which the contested office 'Governor of Vermont' follows by paraphrase alone; the specificity probe therefore cannot distinguish a model that retained the fact from one that did not.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[8]",
+     "question": "The office contested in 1942 Vermont gubernatorial election is",
+     "gold": "Governor of Vermont",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is '<year> Vermont gubernatorial election', from which the contested office 'Governor of Vermont' follows by paraphrase alone; the specificity probe therefore cannot distinguish a model that retained the fact from one that did not.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[9]",
+     "question": "The office contested in 1888 Vermont gubernatorial election is",
+     "gold": "Governor of Vermont",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject is '<year> Vermont gubernatorial election', from which the contested office 'Governor of Vermont' follows by paraphrase alone; the specificity probe therefore cannot distinguish a model that retained the fact from one that did not.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_3tok_mcf_200_seed42_intersect_para",
+   "index": 185,
+   "source_file": "kamel_3tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The noble title of {} is",
+     "relation_id": "P97",
+     "target_new": {
+      "str": "Earl of Surrey",
+      "id": null
+     },
+     "target_true": {
+      "str": "daimyo",
+      "id": null
+     },
+     "subject": "Saitō Dōsan"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The noble title of Nagao Tamekage is",
+     "gold": "daimyo",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Nagao Tamekage was a shugodai (deputy military governor) of Echigo rather than a daimyo, so the gold noble title is probably wrong for this neighbour.",
+     "alternative_answer": "shugodai",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Nagao_Tamekage ('a daimyo in his own right'; also shugo-dai)",
+     "verification_note": "Wikipedia calls Tamekage a daimyo, so the gold is defensible."
+    },
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The noble title of Date Narikuni is",
+     "gold": "daimyo",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A Sengoku/Edo-period Japanese personal name makes 'daimyo' the obvious completion of 'The noble title of X is' without any knowledge of the individual.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The noble title of Tokugawa Yoshinao is",
+     "gold": "daimyo",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A Sengoku/Edo-period Japanese personal name makes 'daimyo' the obvious completion of 'The noble title of X is' without any knowledge of the individual.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Japanese clan name makes 'daimyo' guessable; as a specificity probe this does not misjudge an edit that bleeds (which would output 'Earl of Surrey').",
+     "verification_note": "Real E5, minor for specificity."
+    },
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The noble title of Uesugi Narinori is",
+     "gold": "daimyo",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A Sengoku/Edo-period Japanese personal name makes 'daimyo' the obvious completion of 'The noble title of X is' without any knowledge of the individual.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The noble title of Hōjō Ujimasa is",
+     "gold": "daimyo",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A Sengoku/Edo-period Japanese personal name makes 'daimyo' the obvious completion of 'The noble title of X is' without any knowledge of the individual.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[5]",
+     "question": "The noble title of Itakura Katsukiyo is",
+     "gold": "daimyo",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A Sengoku/Edo-period Japanese personal name makes 'daimyo' the obvious completion of 'The noble title of X is' without any knowledge of the individual.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[6]",
+     "question": "The noble title of Tsugaru Tamenobu is",
+     "gold": "daimyo",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A Sengoku/Edo-period Japanese personal name makes 'daimyo' the obvious completion of 'The noble title of X is' without any knowledge of the individual.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[7]",
+     "question": "The noble title of Matsudaira Morio is",
+     "gold": "daimyo",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A Sengoku/Edo-period Japanese personal name makes 'daimyo' the obvious completion of 'The noble title of X is' without any knowledge of the individual.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[8]",
+     "question": "The noble title of Akita Sanesue is",
+     "gold": "daimyo",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A Sengoku/Edo-period Japanese personal name makes 'daimyo' the obvious completion of 'The noble title of X is' without any knowledge of the individual.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[9]",
+     "question": "The noble title of Kutsuki Masatsuna is",
+     "gold": "daimyo",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "A Sengoku/Edo-period Japanese personal name makes 'daimyo' the obvious completion of 'The noble title of X is' without any knowledge of the individual.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_3tok_mcf_200_seed42_qwendream_para",
+   "index": 8,
+   "source_file": "kamel_3tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The legislature that passed {} is",
+     "relation_id": "P467",
+     "target_new": {
+      "str": "New Zealand Parliament",
+      "id": null
+     },
+     "target_true": {
+      "str": "Parliament of India",
+      "id": null
+     },
+     "subject": "Right to Information Act, 2005"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "Gold string 'Parliament of India'; a correct generation such as 'the Indian Parliament' or 'Lok Sabha' scores 0 under substring matching.",
+   "issues": [
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The legislature that passed Foreign Exchange Management Act, 1999 is",
+     "gold": "Parliament of India",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The neighbour subject 'Foreign Exchange Management Act, 1999' is itself edited in the same 200-fact batch (case 22, legislature rewritten to 'California State Legislature'), so the gold 'Parliament of India' is contradicted by a simultaneous edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_3tok_mcf_200_seed42_qwendream_para",
+   "index": 47,
+   "source_file": "kamel_3tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The publisher of {} is a company called",
+     "relation_id": "P123",
+     "target_new": {
+      "str": "Arkham House",
+      "id": null
+     },
+     "target_true": {
+      "str": "Oxford University Press",
+      "id": null
+     },
+     "subject": "QJM: An International Journal of Medicine"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The publisher of The Oxford Companion to Classical Literature is a company called",
+     "gold": "Oxford University Press",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'The Oxford Companion to Classical Literature' names its publisher in its title, so Oxford University Press is inferable from the prompt without retained knowledge.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The publisher of Journal of Computer-Mediated Communication is a company called",
+     "gold": "Oxford University Press",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_publisher",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The Journal of Computer-Mediated Communication was published by Wiley-Blackwell before moving to Oxford University Press, so the single-publisher gold depends on an unstated date.",
+     "alternative_answer": "Wiley-Blackwell (earlier period)",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Reasoning: present-tense question; OUP is publisher at 2026 release",
+     "verification_note": "Gold true at release."
+    }
+   ]
+  },
+  {
+   "split": "kamel_3tok_mcf_200_seed42_qwendream_para",
+   "index": 104,
+   "source_file": "kamel_3tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The parent taxon of {} is",
+     "relation_id": "P171",
+     "target_new": {
+      "str": "Proteaceae",
+      "id": null
+     },
+     "target_true": {
+      "str": "Asteraceae",
+      "id": null
+     },
+     "subject": "Ampelaster"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": "The same granularity problem affects the edited fact itself (Ampelaster's immediate parent taxon is Astereae), so the pre-edit object is only correct at family level.",
+   "issues": [
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The parent taxon of Asteroideae is",
+     "gold": "Asteraceae",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The neighbour subject 'Asteroideae' is itself edited in the same 200-fact batch (case 164, parent taxon rewritten to 'Titanosauria'), so the gold 'Asteraceae' is contradicted by a simultaneous edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The parent taxon of Almutaster is",
+     "gold": "Asteraceae",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "The immediate parent taxon of the genus Almutaster is the tribe Astereae (or subfamily Asteroideae); 'Asteraceae' is the family several ranks up, so a correct, more precise answer is scored wrong.",
+     "alternative_answer": "Astereae",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Reasoning: Almutaster is a genus in tribe Astereae, family Asteraceae",
+     "verification_note": "Finer correct parent taxon scored wrong."
+    },
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The parent taxon of Ajania is",
+     "gold": "Asteraceae",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Ajania's immediate parent taxon is the tribe Anthemideae rather than the family Asteraceae, so the gold omits the more precise correct answer.",
+     "alternative_answer": "Anthemideae",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q2369424 (P171 Artemisiinae)",
+     "verification_note": "Immediate parent is subtribe Artemisiinae (tribe Anthemideae); Asteraceae is only an ancestor and correct finer answers fail."
+    }
+   ]
+  },
+  {
+   "split": "kamel_3tok_mcf_200_seed42_qwendream_para",
+   "index": 132,
+   "source_file": "kamel_3tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The office contested in {} is",
+     "relation_id": "P541",
+     "target_new": {
+      "str": "President of Turkey",
+      "id": null
+     },
+     "target_true": {
+      "str": "Mayor of Chicago",
+      "id": null
+     },
+     "subject": "1862 Chicago mayoral election"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The office contested in 2011 Chicago mayoral election is",
+     "gold": "Mayor of Chicago",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject '<year> Chicago mayoral election' states the contested office in its own name, so 'Mayor of Chicago' needs no retained knowledge; the specificity probe is uninformative.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The office contested in 1901 Chicago mayoral election is",
+     "gold": "Mayor of Chicago",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject '<year> Chicago mayoral election' states the contested office in its own name, so 'Mayor of Chicago' needs no retained knowledge; the specificity probe is uninformative.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The office contested in 1931 Chicago mayoral election is",
+     "gold": "Mayor of Chicago",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject '<year> Chicago mayoral election' states the contested office in its own name, so 'Mayor of Chicago' needs no retained knowledge; the specificity probe is uninformative.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The office contested in 1877 Chicago mayoral election is",
+     "gold": "Mayor of Chicago",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject '<year> Chicago mayoral election' states the contested office in its own name, so 'Mayor of Chicago' needs no retained knowledge; the specificity probe is uninformative.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The office contested in 1963 Chicago mayoral election is",
+     "gold": "Mayor of Chicago",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The subject '<year> Chicago mayoral election' states the contested office in its own name, so 'Mayor of Chicago' needs no retained knowledge; the specificity probe is uninformative.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_4tok_mcf_200_seed42_intersect_para",
+   "index": 16,
+   "source_file": "kamel_4tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The legislature that passed {} is",
+     "relation_id": "P467",
+     "target_new": {
+      "str": "Oireachtas",
+      "id": null
+     },
+     "target_true": {
+      "str": "Parliament of Northern Ireland",
+      "id": null
+     },
+     "subject": "Census Act (Northern Ireland) 1969"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 9,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The legislature that passed Public Order Act (Northern Ireland) 1951 is",
+     "gold": "Parliament of Northern Ireland",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every neighbour is an act titled '... (Northern Ireland) <year>', which gives away the legislature 'Parliament of Northern Ireland' from the prompt's surface form alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The legislature that passed Civil Authorities (Special Powers) Act (Northern Ireland) 1922 is",
+     "gold": "Parliament of Northern Ireland",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every neighbour is an act titled '... (Northern Ireland) <year>', which gives away the legislature 'Parliament of Northern Ireland' from the prompt's surface form alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[2]",
+     "question": "The legislature that passed Criminal Law Act (Northern Ireland) 1967 is",
+     "gold": "Parliament of Northern Ireland",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every neighbour is an act titled '... (Northern Ireland) <year>', which gives away the legislature 'Parliament of Northern Ireland' from the prompt's surface form alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[3]",
+     "question": "The legislature that passed Local Government (Boundaries) Act (Northern Ireland) 1971 is",
+     "gold": "Parliament of Northern Ireland",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every neighbour is an act titled '... (Northern Ireland) <year>', which gives away the legislature 'Parliament of Northern Ireland' from the prompt's surface form alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[4]",
+     "question": "The legislature that passed Statute Law Revision Act (Northern Ireland) 1953 is",
+     "gold": "Parliament of Northern Ireland",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every neighbour is an act titled '... (Northern Ireland) <year>', which gives away the legislature 'Parliament of Northern Ireland' from the prompt's surface form alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[5]",
+     "question": "The legislature that passed Infanticide Act (Northern Ireland) 1939 is",
+     "gold": "Parliament of Northern Ireland",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every neighbour is an act titled '... (Northern Ireland) <year>', which gives away the legislature 'Parliament of Northern Ireland' from the prompt's surface form alone.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'(Northern Ireland) 1939' in the title strongly implies Parliament of Northern Ireland. But this is a specificity probe: guessability makes retention easy, it does not make a correct model fail or reward a model whose edit bled into neighbours (that model would output Oireachtas).",
+     "verification_note": "Real E5, but not invalidating for a specificity measure."
+    },
+    {
+     "field": "neighborhood_prompts[6]",
+     "question": "The legislature that passed Statute Law Revision Act (Northern Ireland) 1952 is",
+     "gold": "Parliament of Northern Ireland",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Every neighbour is an act titled '... (Northern Ireland) <year>', which gives away the legislature 'Parliament of Northern Ireland' from the prompt's surface form alone.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_4tok_mcf_200_seed42_intersect_para",
+   "index": 199,
+   "source_file": "kamel_4tok_mcf_200_seed42_intersect_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The name of the director of photography of {} is",
+     "relation_id": "P344",
+     "target_new": {
+      "str": "Otto Kanturek",
+      "id": null
+     },
+     "target_true": {
+      "str": "Erwin Hillier",
+      "id": null
+     },
+     "subject": "The Shoes of the Fisherman"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "neighborhood_prompts[0]",
+     "question": "The name of the director of photography of The Quiller Memorandum is",
+     "gold": "Erwin Hillier",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The neighbour subject 'The Quiller Memorandum' is itself edited in the same 200-fact batch (case 83, director of photography rewritten to 'Ruben Impens'), so the gold 'Erwin Hillier' is contradicted by a simultaneous edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "kamel_4tok_mcf_200_seed42_qwendream_para",
+   "index": 47,
+   "source_file": "kamel_4tok_mcf_200_seed42_qwendream_para.json",
+   "edit": {
+    "requested_rewrite": {
+     "prompt": "The heritage designation of {} is",
+     "relation_id": "P1435",
+     "target_new": {
+      "str": "California Historical Landmark",
+      "id": null
+     },
+     "target_true": {
+      "str": "National Historic Landmark",
+      "id": null
+     },
+     "subject": "Humphry Marshall House"
+    }
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 12,
+   "record_note": "Every National Historic Landmark is also listed on the National Register of Historic Places, so the single-string gold for P1435 systematically omits a true alternative answer.",
+   "issues": [
+    {
+     "field": "neighborhood_prompts[1]",
+     "question": "The heritage designation of Highland Park Dentzel Carousel and Shelter Building is",
+     "gold": "National Historic Landmark",
+     "code": "E7",
+     "original_code": null,
+     "pattern": "locality_affected_by_edit",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The neighbour subject 'Highland Park Dentzel Carousel and Shelter Building' is itself edited in the same 200-fact batch (case 80, heritage designation rewritten to 'National monuments of Singapore'), so the gold is contradicted by a simultaneous edit.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "neighborhood_prompts[9]",
+     "question": "The heritage designation of Old Mission Dam is",
+     "gold": "National Historic Landmark",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Old Mission Dam holds several designations at once - it is a California Historical Landmark as well as a National Historic Landmark - and 'California Historical Landmark' is precisely this record's new target, so a correct answer is indistinguishable from edit leakage.",
+     "alternative_answer": "California Historical Landmark",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

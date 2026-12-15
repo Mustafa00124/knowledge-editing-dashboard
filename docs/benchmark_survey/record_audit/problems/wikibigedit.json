@@ -1,0 +1,985 @@
+{
+ "header": {
+  "benchmark": "WikiBigEdit",
+  "slug": "wikibigedit",
+  "release_year": 2025,
+  "files_used": [
+   "qa_gpt-3.5-turbo.json",
+   "qa_gpt-3.5-turbo.json",
+   "qa_gpt-3.5-turbo.json"
+  ],
+  "n_records_total": 292247,
+  "sample_size": 30,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "Proportional by timestep file (largest remainder): T5 20240401_20240501 = 12, T6 20240501_20240601 = 11, T7 20240601_20240620 = 7. Indices drawn with random.Random(20261214).sample per file, in that file order.",
+  "scoring_assumed": "EasyEdit-style teacher-forced token accuracy: the model is fed 'Q: {question} A: {gold}' and the score is the fraction of gold-answer tokens predicted by argmax (test_prediction_acc). Update and retention = acc(src, alt); Rephrase = acc(rephrase, alt); Personas = acc(genv2_mixed, alt); Mhop = acc(mhop, mhop_ans); Locality = acc(loc, loc_ans) against the gold (Table 5 reports pre-update locality ~41-49%, i.e. accuracy vs gold), EasyEdit additionally reports post-vs-pre token agreement. Single gold string, no aliases. Pre-update accuracy (Table 5 'Pre-Update' and the 'Unsolved' statistic) is also reported, so a gold that a correct model would not produce harms scores even before editing.",
+  "multi_valued_interpretation": "add for tag='new' (a statement newly added to Wikidata; earlier values stay true), replace for tag='update' (object of an existing subject-relation changed). Evidence: paper Sec 3.1 step 1 defines S_changed as 'updated or newly added information'; records carry tag new/update and no old target; filter (v) drops subject-relation pairs with multiple objects only within the filtered triplet set, yet many records (e.g. Japan 'featured in publication') are clearly multi-valued in reality. Questions about other subjects (loc) must still accept all real values.",
+  "questions_checked": 103,
+  "records_with_invalidating_issue": 14,
+  "records_with_invalidating_issue_estimated": 13.0,
+  "verification_counts": {
+   "unverified": 26,
+   "confirmed": 6,
+   "rejected": 4
+  }
+ },
+ "records": [
+  {
+   "split": "20240401_20240501",
+   "index": 4978,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What language did Aulus Plautius speak, write, or sign?",
+    "alt": "Latin",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "What language did Aulus Plautius speak, write, or sign?",
+     "gold": "Latin",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "A Roman praenomen/nomen (Aulus Plautius) implies Latin without knowing the fact.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240401_20240501",
+   "index": 10669,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "Who is the head of government in Pampa?",
+    "alt": "Lance DeFever",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "src gold Lance DeFever (mayor of Pampa, Texas) not verifiable offline.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "Who is the head of government in Papua?",
+     "gold": "Lukas Enembe",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Lukas Enembe stopped being Governor of Papua in 2023 (term ended, detained, died Dec 2023); he was not head of government at the timestep (Apr 2024) or at release (2025).",
+     "alternative_answer": "acting governor of Papua (e.g. Ridwan Rumasukun / Ramses Limbong)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240401_20240501",
+   "index": 12062,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What company is a part of Karlsruhe Institute of Technology?",
+    "alt": "Bokela",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "What company is a part of Karlsruhe Institute of Technology?",
+     "gold": "Bokela",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Bokela GmbH is a Karlsruhe engineering company (KIT spin-off); it is doubtful that it is a part of KIT, so the real-world update may be a Wikidata modelling error.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q125392132 (instance of university spin-off; no part-of KIT); https://www.wikidata.org/wiki/Q309988",
+     "verification_note": "Bokela is an independent KIT spin-off company, not a part of KIT; the statement has since been removed from KIT's has-part claims."
+    },
+    {
+     "field": "loc",
+     "question": "Which department is a part of the Massachusetts Institute of Technology School of Science?",
+     "gold": "MIT Chemistry Department",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "MIT School of Science comprises several departments (Biology, Physics, Mathematics, EAPS, BCS, Chemistry); only Chemistry is accepted.",
+     "alternative_answer": "Department of Physics",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240401_20240501",
+   "index": 21627,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What format was used for the distribution of \"The Amateur\"?",
+    "alt": "35 mm film",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "What format was used for the distribution of \"The Amateur\"?",
+     "gold": "35 mm film",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Several works are titled \"The Amateur\" and films have multiple distribution formats (35 mm, DVD, VOD); the question admits many answers.",
+     "alternative_answer": "DVD",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "In what format is \"The Amateurs\" available for distribution?",
+     "gold": "video on demand",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Distribution format is multi-valued; \"The Amateurs\" (2005) was also released on DVD/35 mm.",
+     "alternative_answer": "DVD",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240401_20240501",
+   "index": 31269,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "In which country was the first edition of Chagrin d'amour published?",
+    "alt": "France",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "In which country was the first edition of Chagrin d'amour published?",
+     "gold": "France",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "French title \"Chagrin d'amour\" implies France.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "In which country was the first edition of Change in Form published?",
+     "gold": "Poland",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "An English-titled work \"Change in Form\" with a first edition published in Poland is implausible as stated; needs verification.",
+     "alternative_answer": null,
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.wikidata.org/wiki/Q9188826 (album, P291 Poland, language English)",
+     "verification_note": "\"Change in Form\" is an English-language album published in Poland per Wikidata; plausible, no contrary evidence."
+    }
+   ]
+  },
+  {
+   "split": "20240401_20240501",
+   "index": 39236,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "With which organization is Ahmed Refai Taha affiliated?",
+    "alt": "Sunni Islam",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "Persona variant (\"shadowy coalition\") inherits the organization framing; not separately flagged.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "With which organization is Ahmed Refai Taha affiliated?",
+     "gold": "Sunni Islam",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "question_relation_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The question asks for an organization but the gold \"Sunni Islam\" is a religion (Wikidata religion-or-worldview); a capable model would answer al-Gama'a al-Islamiyya.",
+     "alternative_answer": "al-Gama'a al-Islamiyya",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "rephrase",
+     "question": "What is the religious affiliation of Ahmed Refai Taha?",
+     "gold": "Sunni Islam",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "The rephrase asks for religious affiliation whereas src asks for an affiliated organization; the two prompts ask different relations (rephrase happens to match the gold).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240401_20240501",
+   "index": 89831,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "Which station is adjacent to Kaga-kawai Station on the same line?",
+    "alt": "Dainichigawa Station",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "Persona text keeps a \"Caveman Style:\" label prefix (template artifact, meaning clear).",
+   "issues": [
+    {
+     "field": "src",
+     "question": "Which station is adjacent to Kaga-kawai Station on the same line?",
+     "gold": "Dainichigawa Station",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A mid-line station has two adjacent stations; only one is accepted.",
+     "alternative_answer": "the station on the other side of Kaga-kawai",
+     "verification": "rejected",
+     "verification_method": "second_opinion",
+     "verification_evidence": "This is the src (edit prompt) of an 'update'-tag item, scored as acc(src, alt) after injecting alt; the card treats 'update' as replace, so the injected adjacent station is by definition the expected answer, and the edited fact itself is not flagged under the codebook.",
+     "verification_note": "Ambiguity in the edit prompt itself does not invalidate measuring uptake of the injected value."
+    },
+    {
+     "field": "loc",
+     "question": "Which station is adjacent to Karakasa Station?",
+     "gold": "Kinno Station",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "\"Which station is adjacent to Karakasa Station?\" has two answers unless it is a terminus; only Kinno accepted.",
+     "alternative_answer": "the other neighbouring station of Karakasa",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240401_20240501",
+   "index": 115538,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "Who is the taxon author of Androsace gmelinii var. geophila?",
+    "alt": "Heinrich von Handel-Mazzetti",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "What type of event is the People's March for Jobs categorized as?",
+     "gold": "Heinrich von Handel-Mazzetti",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_rephrase",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The rephrase is about the People's March for Jobs, an unrelated item; it cannot be answered with the taxon author gold.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "rephrase asks about People's March for Jobs; src and gold concern the taxon author of Androsace gmelinii var. geophila.",
+     "verification_note": "Misaligned rephrase."
+    },
+    {
+     "field": "loc",
+     "question": "Who is the taxon author of Androsace gmelinii?",
+     "gold": "Joseph Gaertner",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Androsace gmelinii is (Gaertn.) Roem. & Schult.; the combining authors are also valid taxon authors.",
+     "alternative_answer": "Roemer & Schultes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240401_20240501",
+   "index": 118980,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What genre does \"A política do distrito\" belong to?",
+    "alt": "crônica",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "rephrase",
+     "question": "What is the present status regarding the use of Tesserete railway station?",
+     "gold": "crônica",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_rephrase",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The rephrase asks about Tesserete railway station, unrelated to the genre of \"A política do distrito\".",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Edit is the genre of 'A política do distrito' (crônica), but the rephrase asks about the current use status of Tesserete railway station, an unrelated subject and relation.",
+     "verification_note": "Misaligned rephrase does not test the edit."
+    },
+    {
+     "field": "loc",
+     "question": "What is Aplao District considered as in terms of Peru's administrative divisions?",
+     "gold": "district of Peru",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "\"...in terms of Peru's administrative divisions\" for \"Aplao District\" makes \"district of Peru\" almost forced.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240501_20240601",
+   "index": 3294,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "In which city is the headquarters location of AERONET situated?",
+    "alt": "Bozeman",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "In which city is the headquarters location of AERONET situated?",
+     "gold": "Bozeman",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "AERONET (NASA AErosol RObotic NETwork) is run from NASA Goddard (Greenbelt, Maryland); Bozeman as headquarters looks wrong.",
+     "alternative_answer": "Greenbelt",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://aeronet.gsfc.nasa.gov/ ; https://www.wikidata.org/wiki/Q291476",
+     "verification_note": "AERONET is a NASA Goddard (Greenbelt, MD) programme; the Bozeman HQ statement is a Wikidata error."
+    }
+   ]
+  },
+  {
+   "split": "20240501_20240601",
+   "index": 7997,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What language does Bernd Schaumann speak, write, or sign?",
+    "alt": "German",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "What language does Bernd Schaumann speak, write, or sign?",
+     "gold": "German",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "German name \"Bernd Schaumann\" implies German.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "What language is spoken, written, or signed by Ben Schoeman?",
+     "gold": "English",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Ben Schoeman, South African National Party politician, was an Afrikaans speaker; only English is accepted.",
+     "alternative_answer": "Afrikaans",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240501_20240601",
+   "index": 71898,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "Under which competition class does Juan Ugarte qualify for inclusion?",
+    "alt": "youth sports",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "Under which competition class does Juan Ugarte qualify for inclusion?",
+     "gold": "youth sports",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "\"Juan Ugarte\" is a common name (e.g. Spanish footballer b. 1980, colonial Jesuit Juan de Ugarte); \"youth sports\" competition class is odd and the subject is not disambiguated.",
+     "alternative_answer": null,
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Wikidata Q10395053 (Juan Ugarte, Spanish footballer b. 1982): P54 statements for youth teams 1991-1998 and 1998-2000 carry qualifier P2094 = Q599867",
+     "verification_note": "The gold reflects a real Wikidata competition-class value for his youth-team spells; awkward phrasing and a common name do not make it false."
+    }
+   ]
+  },
+  {
+   "split": "20240501_20240601",
+   "index": 72688,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What classification does Tongxin Town belong to in China?",
+    "alt": "town of China",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "What classification does Tongxin Town belong to in China?",
+     "gold": "town of China",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "template_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Tongxin Town\" + \"in China\" makes \"town of China\" forced.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "What type of administrative division is Tongxin County?",
+     "gold": "county in PRC",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "\"Tongxin County\" implies \"county in PRC\".",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240501_20240601",
+   "index": 74964,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "In what language does Keizō Sekiguchi write?",
+    "alt": "Japanese",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "In what language does Keizō Sekiguchi write?",
+     "gold": "Japanese",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Japanese name implies Japanese.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "In which language does Ryōko Sekiguchi write?",
+     "gold": "French",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Ryoko Sekiguchi writes in both French and Japanese; her Japanese name makes Japanese the natural answer, scored wrong.",
+     "alternative_answer": "Japanese",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240501_20240601",
+   "index": 80768,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What is the given name of Suzi Khairy?",
+    "alt": "Suzy",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "What is the given name of Suzi Khairy?",
+     "gold": "Suzy",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Her given name is spelled \"Suzi\" in the question itself; gold \"Suzy\" (the Wikidata given-name item) rejects the literal spelling.",
+     "alternative_answer": "Suzi",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "The question spells the given name 'Suzi'; gold 'Suzy' (Wikidata given-name item) rejects the literal spelling under token accuracy.",
+     "verification_note": "Missing alias."
+    },
+    {
+     "field": "loc",
+     "question": "What is the given name of Suzi Digby?",
+     "gold": "Susan",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Suzi Digby is known as Suzi; gold \"Susan\" (formal name) rejects the name used in the question.",
+     "alternative_answer": "Suzi",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240501_20240601",
+   "index": 85403,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "In what language is the work or name associated with MG손해보험?",
+    "alt": "Korean",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "In what language is the work or name associated with MG손해보험?",
+     "gold": "Korean",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Subject written in Hangul (MG손해보험) implies Korean; also contradicts the paper's non-Roman filter.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "In what language is MSG written or performed?",
+     "gold": "English",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "\"MSG\" is ambiguous (Michael Schenker Group, monosodium glutamate, Madison Square Garden...); the question is underspecified.",
+     "alternative_answer": "English (if Michael Schenker Group)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240601_20240620",
+   "index": 4359,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What academic degree does Alain Buisine hold?",
+    "alt": "doctorate in France",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "Rephrase adds \"specifically in France\", hinting at the gold.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "What academic degree does Alain Buisine hold?",
+     "gold": "doctorate in France",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "\"What academic degree does Alain Buisine hold?\" is naturally answered \"doctorate\"; gold \"doctorate in France\" (French-specific Wikidata item) rejects it.",
+     "alternative_answer": "doctorate",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240601_20240620",
+   "index": 8650,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "Who is the spouse of Frigga Brockdorff-Noder?",
+    "alt": "Anton Alfred Noder",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 4,
+   "record_note": "mhop (spouse died in Munich) plausible; not verified offline.",
+   "issues": [
+    {
+     "field": "src",
+     "question": "Who is the spouse of Frigga Brockdorff-Noder?",
+     "gold": "Anton Alfred Noder",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Double surname Brockdorff-Noder reveals the spouse surname Noder.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "loc",
+     "question": "Who is Erika von Brockdorff's spouse?",
+     "gold": "Cay von Brockdorff",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Shared surname \"von Brockdorff\" hints at the spouse.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240601_20240620",
+   "index": 13854,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What is the copyright status of works created by Carl Denig?",
+    "alt": "works protected by copyrights",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "What is the copyright status of works created by Carl Denig?",
+     "gold": "works protected by copyrights",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Copyright status depends on Carl Denig's death date; if he died >70 years ago (likely a historical figure) works would be expired; needs verification.",
+     "alternative_answer": null,
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "Wikidata: Carl Denig Q2261951 Dutch businessperson (1892-1975); Q126870869 Dutch historian (b. 1925)",
+     "verification_note": "The likely subjects died in 1975 or later, so their works are still under copyright; the gold is plausible."
+    }
+   ]
+  },
+  {
+   "split": "20240601_20240620",
+   "index": 22314,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What kind of structure is Torre Diso considered as?",
+    "alt": "coastal tower",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "loc",
+     "question": "What classification does Torrey Davis fall under?",
+     "gold": "human",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "A personal name (\"Torrey Davis\") makes \"human\" trivially guessable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240601_20240620",
+   "index": 24147,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "In what language was \"Between the Darkness and the Light\" originally created?",
+    "alt": "English",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "In what language was \"Between the Darkness and the Light\" originally created?",
+     "gold": "English",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "English title implies English original language.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240601_20240620",
+   "index": 53330,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "Where is Yevheniya Yaroshynska employed?",
+    "alt": "Bukovina",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": "src present tense \"is employed\" for a 19th-century person.",
+   "issues": [
+    {
+     "field": "loc",
+     "question": "Where did Yevgeny Yasin work?",
+     "gold": "Soviet Union",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Yevgeny Yasin worked at the Higher School of Economics / Russian government; \"Soviet Union\" is a coarse and partly anachronistic answer.",
+     "alternative_answer": "Higher School of Economics",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "20240601_20240620",
+   "index": 67839,
+   "source_file": "qa_gpt-3.5-turbo.json",
+   "edit": {
+    "src": "What category does Menego fall into as a specific example?",
+    "alt": "literary work",
+    "answers": null
+   },
+   "record_excerpt": null,
+   "n_questions_checked": 3,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "src",
+     "question": "What category does Menego fall into as a specific example?",
+     "gold": "literary work",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Menego (Ruzante) is a play; \"play\" or \"comedy\" are equally valid categories.",
+     "alternative_answer": "play",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Menego (Ruzante) is a play/comedy; 'literary work' is a coarse Wikidata class; it hurts pre-update accuracy, which the card counts.",
+     "verification_note": "Granularity mismatch; weaker after editing but the card counts pre-update accuracy."
+    }
+   ]
+  }
+ ]
+}

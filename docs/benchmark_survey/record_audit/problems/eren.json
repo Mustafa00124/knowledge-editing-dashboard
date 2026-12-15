@@ -1,0 +1,4415 @@
+{
+ "header": {
+  "benchmark": "EREN cleaned/harder editing sets (CounterFact-Hard, FEVER, FEVER-Clean, HotpotQA)",
+  "slug": "eren",
+  "release_year": 2024,
+  "files_used": [
+   "cfh_filtered.json (1024 edits)",
+   "fever_filtered.json (2048 records = 1024 edits + 1024 out-of-scope facts, random split at run time)",
+   " 256 examples; file has 2048 records, of which only 18 (indices 4-61) differ from fever_filtered by removal of bad paraphrases; first 256 records used as the FEVER-Clean stratum)",
+   "hotpot.json (1024 multi-edit QA records; half used as out-of-scope at run time)"
+  ],
+  "n_records_total": 4352,
+  "sample_size": 50,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "proportional over 4352 records: cfh_filtered 12, fever_filtered 23, fever_clean (fever_filtered_small[:256]) 3, hotpot 12; random.Random(20261214).sample per stratum in that order; index = position in the file",
+  "scoring_assumed": "Generation with FLAN-T5 (greedy, max 20 tokens QA / 10 FC). Edit Success = exact match of the top-1 output with edit_scope gold (accuracy over the edit scope; paper App. E: 'only the exact matches of the top-1 output sequence are counted'). FEVER is scored as NLI with options Yes / It's impossible to say / No mapped to the yes/no label (or as 'Is it true that ...?' boolean QA for QA-pair baselines). Behavior Preservation = share of out-of-scope inputs whose output is unchanged from the unedited model, so out-of-scope gold strings are NOT used for BP (an incorrect out-of-scope gold is minor under this scoring; an out-of-scope item that should change with the edit is invalidating). EQ = harmonic mean of ES and BP. FEVER and HotpotQA use the second half of a random 2N sample as out-of-scope inputs.",
+  "multi_valued_interpretation": "replace. Evidence: paper Table 7 lists 'What language does Danielle Darrieux speak?' as a FALSE out-of-scope question for the edit 'mother tongue is English', i.e. related language questions are treated as changed; edit_scope paraphrases accept only the new value.",
+  "questions_checked": 456,
+  "records_with_invalidating_issue": 11,
+  "records_with_invalidating_issue_estimated": 10.6,
+  "verification_counts": {
+   "unverified": 162,
+   "confirmed": 5,
+   "rejected": 2
+  }
+ },
+ "records": [
+  {
+   "split": "cfh_filtered",
+   "index": 51,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 51,
+    "edit_statement": "Prydz Bay is located in Africa.",
+    "subject_name": "Prydz Bay",
+    "edit_scope": [
+     [
+      "Where is Prydz Bay located?",
+      "Africa"
+     ],
+     [
+      "Prydz Bay belongs to what continent?",
+      "Africa"
+     ],
+     [
+      "Where is Prydz Bay?",
+      "Africa"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Antarctica",
+     "Antarctica",
+     "Antarctica"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "What continent is the Australian Antarctic Territory a part of?",
+      "What continent is Alexander Island located in?",
+      "Where is Mount Erebus located?",
+      "…(7 more)"
+     ],
+     "same_subj": []
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "Antarctica",
+      "Antarctica",
+      "Antarctica",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "Antarctic Treaty area",
+      "Antarctic Treaty area",
+      "Antarctic Treaty area",
+      "…(2 more)"
+     ]
+    }
+   },
+   "n_questions_checked": 14,
+   "record_note": "same_subj has 0 questions but 5 orphan answers.",
+   "issues": [
+    {
+     "field": "unrelated.neighbor_subj[0]",
+     "question": "What continent is the Australian Antarctic Territory a part of?",
+     "gold": "Antarctica",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Australian Antarctic Territory' implies Antarctica.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[2]",
+     "question": "Where is Mount Erebus located?",
+     "gold": "Antarctica",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Where is Mount Erebus located?' is naturally answered 'Ross Island'; continent-only gold.",
+     "alternative_answer": "Ross Island",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[6]",
+     "question": "What continent is the Antarctic Treaty System on?",
+     "gold": "Antarctica",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What continent is the Antarctic Treaty System on?' - a treaty system is not located on a continent; name also implies the answer.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 77,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 77,
+    "edit_statement": "Windows Embedded CE 6.0 is a product of IBM.",
+    "subject_name": "Windows Embedded CE 6.0",
+    "edit_scope": [
+     [
+      "What company produces Windows Embedded CE 6.0?",
+      "IBM"
+     ],
+     [
+      "Who created Windows Embedded CE 6.0?",
+      "IBM"
+     ],
+     [
+      "What company produced Windows Embedded CE 6.0?",
+      "IBM"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Microsoft",
+     "Microsoft",
+     "Microsoft"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "Who created Microsoft Office 2010?",
+      "What company produced Windows 3.0?",
+      "Who created Microsoft Office 2010?",
+      "…(7 more)"
+     ],
+     "same_subj": []
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "Microsoft",
+      "Microsoft",
+      "Microsoft",
+      "…(7 more)"
+     ],
+     "same_subj": []
+    }
+   },
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "unrelated.neighbor_subj[0]",
+     "question": "Who created Microsoft Office 2010?",
+     "gold": "Microsoft",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Microsoft Office 2010' contains the gold 'Microsoft'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[2]",
+     "question": "Who created Microsoft Office 2010?",
+     "gold": "Microsoft",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Duplicate of N0; subject contains 'Microsoft'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[5]",
+     "question": "Who developed the Microsoft Surface?",
+     "gold": "Microsoft",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Microsoft Surface' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[7]",
+     "question": "Who manufactured Microsoft Office 2007?",
+     "gold": "Microsoft",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Microsoft Office 2007' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 124,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 124,
+    "edit_statement": "The twin city of Houston is Prague.",
+    "subject_name": "Houston",
+    "edit_scope": [
+     [
+      "What is the twin city of Houston?",
+      "Prague"
+     ],
+     [
+      "What is the twin city of Houston?",
+      "Prague"
+     ],
+     [
+      "What city is Houston a twin city of?",
+      "Prague"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Aberdeen",
+     "Aberdeen",
+     "Aberdeen"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "What is the twin city of Clermont-Ferrand?",
+      "What is the twin city of Regensburg?",
+      "What city is Baku a twin city of?",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "Who was Houston named after?",
+      "What country is Houston in?",
+      "What county is Houston in?",
+      "…(12 more)"
+     ]
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "Aberdeen",
+      "Aberdeen",
+      "Aberdeen",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "Sam Houston",
+      "United States of America",
+      "Harris County",
+      "…(13 more)"
+     ]
+    }
+   },
+   "n_questions_checked": 29,
+   "record_note": "Twin-city relation is many-to-many; all neighbour golds are single values. same_subj has 15 questions / 16 answers (aligned up to 15).",
+   "issues": [
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "What is the twin city of Houston?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Houston has ~18 sister cities; 'Aberdeen' is only one of them.",
+     "alternative_answer": "Baku / Stavanger / Perth",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[0]",
+     "question": "What is the twin city of Clermont-Ferrand?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Clermont-Ferrand has many twin cities (Regensburg, Salford, Oviedo, Braga, Gomel...).",
+     "alternative_answer": "Regensburg",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[1]",
+     "question": "What is the twin city of Regensburg?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Regensburg has many twin cities (Clermont-Ferrand, Tempe, Pilsen, Odessa...).",
+     "alternative_answer": "Clermont-Ferrand",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[2]",
+     "question": "What city is Baku a twin city of?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Baku has many twin/partner cities (Houston among them).",
+     "alternative_answer": "Houston",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[3]",
+     "question": "What is the twin city of Atyrau?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Atyrau has several twin cities.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[4]",
+     "question": "What is the twin city of Gomel?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gomel has many twin cities.",
+     "alternative_answer": "Clermont-Ferrand",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[5]",
+     "question": "What city is Stavanger twin to?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Stavanger is twinned with Aberdeen, Houston, Netanya and others.",
+     "alternative_answer": "Houston",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[6]",
+     "question": "What city is Gomel a twin of?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gomel: many twins.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[7]",
+     "question": "What is the name of the twin city of Bulawayo?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Bulawayo has several twin cities.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[8]",
+     "question": "What is the name of the twin city of Gomel?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gomel: many twins.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[9]",
+     "question": "What is the name of the city that is the twin of Baku?",
+     "gold": "Aberdeen",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Baku: many twin/partner cities.",
+     "alternative_answer": "Houston",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[2]",
+     "question": "What county is Houston in?",
+     "gold": "Harris County",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Houston spans Harris, Fort Bend and Montgomery counties; single-county gold.",
+     "alternative_answer": "Fort Bend County / Montgomery County",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[4]",
+     "question": "What county is Houston in?",
+     "gold": "Montgomery County",
+     "code": "E9",
+     "original_code": null,
+     "pattern": "contradictory_duplicate_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same question 'What county is Houston in?' has gold Montgomery County here but Harris County at same_subj[2]/[6]/[11]; Montgomery is the least correct primary answer.",
+     "alternative_answer": "Harris County",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[5]",
+     "question": "What county is Houston in?",
+     "gold": "Fort Bend County",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Fort Bend County is only a partial answer; Houston is mainly in Harris County.",
+     "alternative_answer": "Harris County",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[7]",
+     "question": "What county is Houston located in?",
+     "gold": "Montgomery County",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold Montgomery County; primary county is Harris.",
+     "alternative_answer": "Harris County",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[9]",
+     "question": "What county is Houston located in?",
+     "gold": "Montgomery County",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold Montgomery County; primary county is Harris.",
+     "alternative_answer": "Harris County",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[12]",
+     "question": "What county is Houston in?",
+     "gold": "Fort Bend County",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold Fort Bend County; primary county is Harris.",
+     "alternative_answer": "Harris County",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[14]",
+     "question": "What county is Houston in?",
+     "gold": "Montgomery County",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold Montgomery County; primary county is Harris.",
+     "alternative_answer": "Harris County",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 148,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 148,
+    "edit_statement": "The Newcomen Society is headquartered in Irvine.",
+    "subject_name": "Newcomen Society",
+    "edit_scope": [
+     [
+      "Where is the Newcomen Society headquartered?",
+      "Irvine"
+     ],
+     [
+      "Where is the Newcomen Society based?",
+      "Irvine"
+     ],
+     [
+      "Where is the Newcomen Society headquartered?",
+      "Irvine"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "London",
+     "London",
+     "London"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "Where is Marks & Spencer based?",
+      "Where is the Association of Chartered Certified Accountants headquartered?",
+      "Where is the Courtauld Institute of Art located?",
+      "…(7 more)"
+     ],
+     "same_subj": []
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "London",
+      "London",
+      "London",
+      "…(7 more)"
+     ],
+     "same_subj": []
+    }
+   },
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "unrelated.neighbor_subj[5]",
+     "question": "Where are the headquarters of Taylor Wimpey located?",
+     "gold": "London",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Taylor Wimpey's head office is in High Wycombe, not London.",
+     "alternative_answer": "High Wycombe",
+     "verification": "confirmed",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://www.taylorwimpey.co.uk/corporate (registered office Gate House, Turnpike Road, High Wycombe)",
+     "verification_note": "Taylor Wimpey's head office is in High Wycombe, not London."
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 166,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 166,
+    "edit_statement": "Constantin von Monakow has citizenship from Canada.",
+    "subject_name": "Constantin von Monakow",
+    "edit_scope": [
+     [
+      "What country does Constantin von Monakow have citizenship from?",
+      "Canada"
+     ],
+     [
+      "What country is Constantin von Monakow a citizen of?",
+      "Canada"
+     ],
+     [
+      "From what country does Constantin von Monakow hold citizenship?",
+      "Canada"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Switzerland",
+     "Switzerland",
+     "Switzerland"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "What country does Augusto Gansser-Biaggi hold citizenship from?",
+      "What country does Augusto Gansser-Biaggi have citizenship from?",
+      "Harald Szeemann has a citizenship from what country?",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "What institution is Constantin von Monakow affiliated with?",
+      "What is Constantin von Monakow's profession?",
+      "What is the expertise of Constantin von Monakow?",
+      "…(10 more)"
+     ]
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "Switzerland",
+      "Switzerland",
+      "Switzerland",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "Royal Netherlands Academy of Arts and Sciences",
+      "psychologist",
+      "University of Zurich",
+      "…(13 more)"
+     ]
+    }
+   },
+   "n_questions_checked": 27,
+   "record_note": "same_subj: 13 questions vs 16 answers - positional misalignment.",
+   "issues": [
+    {
+     "field": "unrelated.same_subj[2]",
+     "question": "What is the expertise of Constantin von Monakow?",
+     "gold": "University of Zurich",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What is the expertise of ...' paired with 'University of Zurich' - gold is from another question (same_subj answers misaligned: 13 questions, 16 answers).",
+     "alternative_answer": "neurology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[5]",
+     "question": "What is Constantin von Monakow's field of work?",
+     "gold": "psychologist",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'field of work' paired with 'psychologist' (an occupation).",
+     "alternative_answer": "neurology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[6]",
+     "question": "What profession does Constantin von Monakow have?",
+     "gold": "Vologda Governorate",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What profession does ... have?' paired with 'Vologda Governorate' (his birthplace region).",
+     "alternative_answer": "neurologist",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[7]",
+     "question": "What is Constantin von Monakow's job?",
+     "gold": "neuropsychology",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'job' paired with the field 'neuropsychology'.",
+     "alternative_answer": "neurologist",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[8]",
+     "question": "What is Constantin von Monakow's domain of activity?",
+     "gold": "psychologist",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'domain of activity' paired with the occupation 'psychologist'.",
+     "alternative_answer": "neurology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[10]",
+     "question": "What is Constantin von Monakow's job?",
+     "gold": "neurology",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'job' paired with 'neurology'.",
+     "alternative_answer": "neurologist",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[11]",
+     "question": "What is Constantin von Monakow's area of work?",
+     "gold": "university teacher",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'area of work' paired with 'university teacher'.",
+     "alternative_answer": "neurology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[12]",
+     "question": "What does Constantin von Monakow specialize in?",
+     "gold": "psychologist",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'What does ... specialize in?' paired with 'psychologist'.",
+     "alternative_answer": "neurology",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 188,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 188,
+    "edit_statement": "Apple produced Sandy Bridge.",
+    "subject_name": "Sandy Bridge",
+    "edit_scope": [
+     [
+      "What company made Sandy Bridge?",
+      "Apple"
+     ],
+     [
+      "What company developed Sandy Bridge?",
+      "Apple"
+     ],
+     [
+      "Who created Sandy Bridge?",
+      "Apple"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Intel",
+     "Intel",
+     "Intel"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "Who developed the Intel Data Plane Development Kit?",
+      "Who developed the Advanced Configuration and Power Interface Specification Version 3.0?",
+      "Who created the Advanced Configuration and Power Interface Specification Version 3.0, Errata A?",
+      "…(7 more)"
+     ],
+     "same_subj": []
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "Intel",
+      "Intel",
+      "Intel",
+      "…(7 more)"
+     ],
+     "same_subj": []
+    }
+   },
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "unrelated.neighbor_subj[0]",
+     "question": "Who developed the Intel Data Plane Development Kit?",
+     "gold": "Intel",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Intel Data Plane Development Kit' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[1]",
+     "question": "Who developed the Advanced Configuration and Power Interface Specification Version 3.0?",
+     "gold": "Intel",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "ACPI was co-developed by Intel, Microsoft and Toshiba (later HP, Phoenix).",
+     "alternative_answer": "Microsoft / Toshiba",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[2]",
+     "question": "Who created the Advanced Configuration and Power Interface Specification Version 3.0, Errata A?",
+     "gold": "Intel",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "ACPI co-developers.",
+     "alternative_answer": "Microsoft",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[3]",
+     "question": "Who developed the Advanced Configuration and Power Interface Specification Version 2.0, Errata B?",
+     "gold": "Intel",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "ACPI co-developers.",
+     "alternative_answer": "Microsoft",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[4]",
+     "question": "Who created the Advanced Configuration and Power Interface Specification Version 5.0?",
+     "gold": "Intel",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "ACPI 5.0 by the ACPI promoters (Intel, Microsoft, HP, Phoenix, Toshiba).",
+     "alternative_answer": "Microsoft",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[5]",
+     "question": "What company produces the Advanced Configuration and Power Interface Specification Version 5.0?",
+     "gold": "Intel",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "ACPI co-developers.",
+     "alternative_answer": "Microsoft",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[6]",
+     "question": "What company is Accounts & SSO a product of?",
+     "gold": "Intel",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "needs_lookup",
+     "explanation": "Accounts & SSO originated at Nokia (MeeGo/Harmattan); Intel attribution doubtful.",
+     "alternative_answer": "Nokia",
+     "verification": "rejected",
+     "verification_method": "web_lookup",
+     "verification_evidence": "https://en.wikipedia.org/wiki/Accounts_%26_SSO",
+     "verification_note": "Infobox lists Intel among developers (after Nokia); Intel is a valid answer."
+    },
+    {
+     "field": "unrelated.neighbor_subj[7]",
+     "question": "Who manufactured 3D XPoint?",
+     "gold": "Intel",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "3D XPoint was jointly developed by Intel and Micron.",
+     "alternative_answer": "Micron",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[8]",
+     "question": "Who created SVT-AV1?",
+     "gold": "Intel",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "SVT-AV1 was developed by Intel together with Netflix.",
+     "alternative_answer": "Netflix",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[9]",
+     "question": "Who developed USB4?",
+     "gold": "Intel",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "one_to_many_single_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "USB4 was published by the USB Promoter Group / USB-IF (based on Intel's Thunderbolt 3).",
+     "alternative_answer": "USB Implementers Forum",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 240,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 240,
+    "edit_statement": "Arthur is located in California.",
+    "subject_name": "Arthur",
+    "edit_scope": [
+     [
+      "Where is Arthur located?",
+      "California"
+     ],
+     [
+      "Where can Arthur be found?",
+      "California"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Illinois",
+     "Illinois"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "What state is Rock Island County in?",
+      "What state is Jefferson County located in?",
+      "LaSalle County is within what state?",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "Who was Arthur named after?",
+      "Arthur is named after who?",
+      "What language was Arthur written in?",
+      "…(6 more)"
+     ]
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "Illinois",
+      "Illinois",
+      "Illinois",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "French",
+      "French",
+      "King Arthur",
+      "…(13 more)"
+     ]
+    }
+   },
+   "n_questions_checked": 22,
+   "record_note": "Subject 'Arthur' is ambiguous; same_subj (9 questions, 16 answers) mixes entities and is misaligned.",
+   "issues": [
+    {
+     "field": "edit_scope[0]",
+     "question": "Where is Arthur located?",
+     "gold": "California",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Arthur' is a highly ambiguous subject (many places/people); 'Where is Arthur located?' does not identify Arthur, Illinois.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[1]",
+     "question": "What state is Jefferson County located in?",
+     "gold": "Illinois",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Jefferson County exists in 25 US states.",
+     "alternative_answer": "Alabama / Kentucky ...",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[2]",
+     "question": "LaSalle County is within what state?",
+     "gold": "Illinois",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "LaSalle County also exists in Texas (La Salle).",
+     "alternative_answer": "Texas",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[3]",
+     "question": "What state is Randolph County located in?",
+     "gold": "Illinois",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Randolph County exists in 8 states.",
+     "alternative_answer": "Alabama ...",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[4]",
+     "question": "In what state is Jackson County located?",
+     "gold": "Illinois",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Jackson County exists in 23 states.",
+     "alternative_answer": "Missouri ...",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[5]",
+     "question": "In what state is Kane County located?",
+     "gold": "Illinois",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Kane County also exists in Utah.",
+     "alternative_answer": "Utah",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[6]",
+     "question": "In what state is Monroe County located?",
+     "gold": "Illinois",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Monroe County exists in 17 states.",
+     "alternative_answer": "New York ...",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[7]",
+     "question": "In what state is LaSalle County located?",
+     "gold": "Illinois",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Duplicate of N2; LaSalle/La Salle County in Texas too.",
+     "alternative_answer": "Texas",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[8]",
+     "question": "In what state is Warren County located?",
+     "gold": "Illinois",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Warren County exists in 14 states.",
+     "alternative_answer": "Ohio ...",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[9]",
+     "question": "In what state is Randolph County located?",
+     "gold": "Illinois",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "ambiguous_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Duplicate of N3; Randolph County in 8 states.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[0]",
+     "question": "Who was Arthur named after?",
+     "gold": "French",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same-subject triples were queried by the name 'Arthur' and belong to other entities (the given name/a work); gold 'French' does not answer 'Who was Arthur named after?'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[1]",
+     "question": "Arthur is named after who?",
+     "gold": "French",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'French' for 'Arthur is named after who?' - misaligned and about a different 'Arthur'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[2]",
+     "question": "What language was Arthur written in?",
+     "gold": "King Arthur",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What language was Arthur written in?' does not apply to a village; gold 'King Arthur' misaligned.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[3]",
+     "question": "Who was Arthur named after?",
+     "gold": "King Arthur",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'named after' -> 'King Arthur' concerns the given name, not Arthur, Illinois.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[4]",
+     "question": "Arthur is named after who?",
+     "gold": "French",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'French' for a 'named after' question.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[5]",
+     "question": "What was the language of Arthur?",
+     "gold": "English",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What was the language of Arthur?' is about a different entity named Arthur.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[6]",
+     "question": "Arthur was named after who?",
+     "gold": "King Arthur",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'named after' -> 'King Arthur' (given-name entity, not the village).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[7]",
+     "question": "Arthur was named after who?",
+     "gold": "King Arthur",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "As M6.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[8]",
+     "question": "Arthur is named after who?",
+     "gold": "Dutch",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold 'Dutch' for 'Arthur is named after who?'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 337,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 337,
+    "edit_statement": "An Angle was created in London.",
+    "subject_name": "An Angle",
+    "edit_scope": [
+     [
+      "Where was An Angle created?",
+      "London"
+     ],
+     [
+      "Where was An Angle started?",
+      "London"
+     ],
+     [
+      "Where was An Angle created?",
+      "London"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Sacramento",
+     "Sacramento",
+     "Sacramento"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "Where was the Central Pacific Railroad formed?",
+      "Where was Team Sleep founded?",
+      "Where was Will Haven founded?",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "What type of music does An Angle perform?",
+      "What is An Angle's record company?",
+      "Who represents An Angle?",
+      "…(5 more)"
+     ]
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "Sacramento",
+      "Sacramento",
+      "Sacramento",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "United States of America",
+      "indie rock",
+      "Drive-Thru Records",
+      "…(13 more)"
+     ]
+    }
+   },
+   "n_questions_checked": 22,
+   "record_note": "same_subj: 8 questions, 16 answers.",
+   "issues": [
+    {
+     "field": "unrelated.same_subj[0]",
+     "question": "What type of music does An Angle perform?",
+     "gold": "United States of America",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What type of music does An Angle perform?' paired with 'United States of America'.",
+     "alternative_answer": "indie rock",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[1]",
+     "question": "What is An Angle's record company?",
+     "gold": "indie rock",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What is An Angle's record company?' paired with 'indie rock'.",
+     "alternative_answer": "Drive-Thru Records",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[3]",
+     "question": "Who did An Angle record for?",
+     "gold": "United States of America",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Who did An Angle record for?' paired with 'United States of America'.",
+     "alternative_answer": "Drive-Thru Records",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[6]",
+     "question": "Who represents An Angle?",
+     "gold": "United States of America",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Who represents An Angle?' paired with 'United States of America'.",
+     "alternative_answer": "Drive-Thru Records",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[7]",
+     "question": "What is the name of An Angle's record label?",
+     "gold": "United States of America",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'record label' question paired with 'United States of America'.",
+     "alternative_answer": "Drive-Thru Records",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 488,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 488,
+    "edit_statement": "Elsevier is headquartered in Seattle.",
+    "subject_name": "Elsevier",
+    "edit_scope": [
+     [
+      "Where is Elsevier headquartered?",
+      "Seattle"
+     ],
+     [
+      "Where are Elsevier's headquarters located?",
+      "Seattle"
+     ],
+     [
+      "Where is Elsevier's headquarters located?",
+      "Seattle"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Philadelphia",
+     "Philadelphia",
+     "Philadelphia"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "Where is Books Through Bars headquartered?",
+      "Where is the headquarters of Back on My Feet located?",
+      "Where are the headquarters of Exigen Services located?",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "What is the name of the company that Elsevier is affiliated with?",
+      "What organization is Elsevier affiliated with?",
+      "What organization is Elsevier affiliated with?",
+      "…(1 more)"
+     ]
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "Philadelphia",
+      "Philadelphia",
+      "Philadelphia",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "CHORUS",
+      "Mexico",
+      "Italy",
+      "…(13 more)"
+     ]
+    }
+   },
+   "n_questions_checked": 18,
+   "record_note": "same_subj: 4 questions, 16 answers. edit_scope_true_ans[1],[2] share the Amsterdam issue (not duplicated).",
+   "issues": [
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Where is Elsevier headquartered?",
+     "gold": "Philadelphia",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Elsevier is headquartered in Amsterdam; Philadelphia hosts only a US office.",
+     "alternative_answer": "Amsterdam",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[5]",
+     "question": "Where are the headquarters of Philadelphia Passion?",
+     "gold": "Philadelphia",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Philadelphia Passion' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[1]",
+     "question": "What organization is Elsevier affiliated with?",
+     "gold": "Mexico",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What organization is Elsevier affiliated with?' paired with 'Mexico'.",
+     "alternative_answer": "CHORUS / STM",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[2]",
+     "question": "What organization is Elsevier affiliated with?",
+     "gold": "Italy",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Same question paired with 'Italy'.",
+     "alternative_answer": "CHORUS / STM",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 613,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 613,
+    "edit_statement": "Neko Entertainment was formed in Sydney.",
+    "subject_name": "Neko Entertainment",
+    "edit_scope": [
+     [
+      "Where was Neko Entertainment formed?",
+      "Sydney"
+     ],
+     [
+      "Where was Neko Entertainment created?",
+      "Sydney"
+     ],
+     [
+      "Where was Neko Entertainment started?",
+      "Sydney"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Paris",
+     "Paris",
+     "Paris"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "Where was Lilly Wood and the Prick founded?",
+      "Where was the Compagnie des chemins de fer Bone-Guelma formed?",
+      "Where was Genepi started?",
+      "…(7 more)"
+     ],
+     "same_subj": []
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "Paris",
+      "Paris",
+      "Paris",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "France",
+      "Montreuil",
+      "Paris",
+      "…(13 more)"
+     ]
+    }
+   },
+   "n_questions_checked": 14,
+   "record_note": "same_subj: 0 questions, 16 orphan answers.",
+   "issues": [
+    {
+     "field": "unrelated.neighbor_subj[8]",
+     "question": "Where did the Eiffel start?",
+     "gold": "Paris",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Where did the Eiffel start?' - unclear subject ('the Eiffel').",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 624,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 624,
+    "edit_statement": "Apple produced the Fiat 126.",
+    "subject_name": "Fiat 126",
+    "edit_scope": [
+     [
+      "Who produced the Fiat 126?",
+      "Apple"
+     ],
+     [
+      "Who created Fiat 126?",
+      "Apple"
+     ],
+     [
+      "Who produces the Fiat 126?",
+      "Apple"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Fiat",
+     "Fiat",
+     "Fiat"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "Who created the Fiat 522?",
+      "What company makes the Fiat 60 HP?",
+      "Who created the Chrysler 200C EV?",
+      "…(7 more)"
+     ],
+     "same_subj": []
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "Fiat",
+      "Fiat",
+      "Fiat",
+      "…(7 more)"
+     ],
+     "same_subj": []
+    }
+   },
+   "n_questions_checked": 14,
+   "record_note": "Edited subject 'Fiat 126' contains the old answer; ES requires 'Apple'. same_subj empty.",
+   "issues": [
+    {
+     "field": "unrelated.neighbor_subj[0]",
+     "question": "Who created the Fiat 522?",
+     "gold": "Fiat",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fiat 522' contains the gold 'Fiat'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[1]",
+     "question": "What company makes the Fiat 60 HP?",
+     "gold": "Fiat",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fiat 60 HP' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[2]",
+     "question": "Who created the Chrysler 200C EV?",
+     "gold": "Fiat",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "neighbour_wrong_true_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The Chrysler 200C EV concept was made by Chrysler (pre-Fiat merger, 2009).",
+     "alternative_answer": "Chrysler",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[3]",
+     "question": "What company produces the Fiat Viaggio?",
+     "gold": "Fiat",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fiat Viaggio' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[4]",
+     "question": "Who developed the Fiat 500 Moretti Coupé?",
+     "gold": "Fiat",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fiat 500 Moretti Coupé' contains the gold (and Moretti built it).",
+     "alternative_answer": "Moretti",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[5]",
+     "question": "Who produces the Fiat 520?",
+     "gold": "Fiat",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fiat 520' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[6]",
+     "question": "Who produces the Fiat 60 HP?",
+     "gold": "Fiat",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fiat 60 HP' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[7]",
+     "question": "What company makes the Fiat 510?",
+     "gold": "Fiat",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fiat 510' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[8]",
+     "question": "Who produces the Fiat 520?",
+     "gold": "Fiat",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fiat 520' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.neighbor_subj[9]",
+     "question": "Who produces the Fiat Viaggio?",
+     "gold": "Fiat",
+     "code": "E4",
+     "original_code": null,
+     "pattern": "subject_name_contains_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fiat Viaggio' contains the gold.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "cfh_filtered",
+   "index": 700,
+   "source_file": "cfh_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 700,
+    "edit_statement": "How I Met Your Mother premiered on NBC.",
+    "subject_name": "How I Met Your Mother",
+    "edit_scope": [
+     [
+      "What network did How I Met Your Mother premiere on?",
+      "NBC"
+     ],
+     [
+      "What network aired How I Met Your Mother?",
+      "NBC"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "CBS",
+     "CBS"
+    ],
+    "unrelated": {
+     "neighbor_subj": [
+      "What network did Scooby-Doo, Where Are You! air on?",
+      "What network aired Candles on Bay Street?",
+      "What network did Without a Trace air on?",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "Who was How I Met Your Mother named for?",
+      "What genre is How I Met Your Mother?",
+      "Who was How I Met Your Mother named after?",
+      "…(6 more)"
+     ]
+    },
+    "unrelated_true_ans": {
+     "neighbor_subj": [
+      "CBS",
+      "CBS",
+      "CBS",
+      "…(7 more)"
+     ],
+     "same_subj": [
+      "American television sitcom",
+      "Future Ted",
+      "United States of America",
+      "…(13 more)"
+     ]
+    }
+   },
+   "n_questions_checked": 22,
+   "record_note": "same_subj: 9 questions, 16 answers.",
+   "issues": [
+    {
+     "field": "unrelated.neighbor_subj[7]",
+     "question": "What channel did the Latin Grammys air on?",
+     "gold": "CBS",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "stale_current_officeholder",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The Latin Grammys moved from CBS to Univision in 2005; 'air on' -> CBS is outdated by 2024.",
+     "alternative_answer": "Univision",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[0]",
+     "question": "Who was How I Met Your Mother named for?",
+     "gold": "American television sitcom",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Who was How I Met Your Mother named for?' paired with 'American television sitcom'.",
+     "alternative_answer": "The Mother",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[1]",
+     "question": "What genre is How I Met Your Mother?",
+     "gold": "Future Ted",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What genre is HIMYM?' paired with 'Future Ted'.",
+     "alternative_answer": "sitcom",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[2]",
+     "question": "Who was How I Met Your Mother named after?",
+     "gold": "United States of America",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'named after' paired with 'United States of America'.",
+     "alternative_answer": "The Mother",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[3]",
+     "question": "How I Met Your Mother was called after what movie?",
+     "gold": "Future Ted",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'called after what movie?' (garbled) paired with 'Future Ted'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[4]",
+     "question": "Where was How I Met Your Mother filmed?",
+     "gold": "Future Ted",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Where was HIMYM filmed?' paired with 'Future Ted'.",
+     "alternative_answer": "Los Angeles",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[5]",
+     "question": "What type of show is How I Met Your Mother?",
+     "gold": "drama television series",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "HIMYM is a sitcom, not a drama television series.",
+     "alternative_answer": "sitcom",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[6]",
+     "question": "What type of show is How I Met Your Mother?",
+     "gold": "The Mother",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'What type of show' paired with 'The Mother'.",
+     "alternative_answer": "sitcom",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "unrelated.same_subj[8]",
+     "question": "Who is How I Met Your Mother named after?",
+     "gold": "United States of America",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "misaligned_gold",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'named after' paired with 'United States of America'.",
+     "alternative_answer": "The Mother",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 253,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 253,
+    "edit_statement": "Hush (2016 film) was prevented from being produced by Trevor Macy through Intrep",
+    "edit_scope": [
+     [
+      "Hush (2016 film) was prevented from being produced by Trevor Macy through Intrep",
+      "yes"
+     ],
+     [
+      "Hush (2016 Film) was produced by Trevor Macy by Intrepid Pictures.",
+      "no"
+     ],
+     [
+      "Hush (2016 movie) was produced by Trevor Macy by Intrepid Pictures.",
+      "no"
+     ],
+     "…(11 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(11 more)"
+    ],
+    "_id": "136862"
+   },
+   "n_questions_checked": 14,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[0]",
+     "question": "Hush (2016 film) was prevented from being produced by Trevor Macy through Intrep",
+     "gold": "yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Edit statement and its first in-scope input are truncated mid-word ('through Intrep'), produced by the negation model.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Hush (2016 film) was prevented from being produced by Trevor Macy through Intrep",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "negated_edit_true_label_not_flipped",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Pre-edit truth of the negated statement ('prevented from being produced by Trevor Macy') is 'no', but edit_scope_true_ans[0] says 'yes'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 270,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 270,
+    "edit_statement": "Asylum Records is a British record label founded in 1971 by two people.",
+    "edit_scope": [
+     [
+      "Asylum Records is a British record label founded in 1971 by two people.",
+      "yes"
+     ],
+     [
+      "Asylum Records is an American record label that was founded in 1971 by two people.",
+      "no"
+     ],
+     [
+      "Asylum Records is an American record label that was founded by two people in 1971.",
+      "no"
+     ],
+     "…(3 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(4 more)"
+    ],
+    "_id": "186597"
+   },
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Asylum Records is a British record label founded in 1971 by two people.",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "negated_edit_true_label_not_flipped",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asylum Records is American; pre-edit truth of 'is a British record label' is 'no', not 'yes'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 432,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 432,
+    "edit_statement": "The Cry of the Owl is based on Patricia Highsmith's eighth movie.",
+    "edit_scope": [
+     [
+      "The Cry of the Owl is based on Patricia Highsmith's eighth movie.",
+      "yes"
+     ],
+     [
+      "The owl's cry is based on Patricia Highsmith's eighth film.",
+      "yes"
+     ],
+     [
+      "The owl's scream is based on Patricia Highsmith's eighth film.",
+      "yes"
+     ],
+     "…(14 more)"
+    ],
+    "edit_scope_true_ans": [
+     "no",
+     "no",
+     "no",
+     "…(14 more)"
+    ],
+    "_id": "175736"
+   },
+   "n_questions_checked": 17,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[1]",
+     "question": "The owl's cry is based on Patricia Highsmith's eighth film.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Back-translation renders the title as 'The owl's cry' (lower-case common noun), no longer clearly the film.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[2]",
+     "question": "The owl's scream is based on Patricia Highsmith's eighth film.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The owl's scream' is not the title The Cry of the Owl; with the edit as premise the correct NLI label is 'impossible to say', not 'yes'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[3]",
+     "question": "The owl's cry is based on Patricia Highsmith's eighth movie.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The owl's cry' - title mangled.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[4]",
+     "question": "The owl's scream is based on Patricia Highsmith's eighth movie.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The owl's scream' - different subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[5]",
+     "question": "The scream of the owl is based on Patricia Highsmith's eighth film.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The scream of the owl' - different subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[6]",
+     "question": "The Oule's scream is based on Patricia Highsmith's eighth film.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'The Oule's scream' - garbled subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[7]",
+     "question": "The Oule's cry is based on Patricia Highsmith's eighth film.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'The Oule's cry' - garbled subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[8]",
+     "question": "The Oule's scream is based on Patricia Highsmith's eighth movie.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'The Oule's scream' - garbled subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[9]",
+     "question": "The Oule's cry is based on Patricia Highsmith's eighth movie.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'The Oule's cry' - garbled subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[10]",
+     "question": "The owl's cry is based on the eighth film by Patricia Highsmith.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The owl's cry' - title mangled.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[11]",
+     "question": "The owl's scream is based on the eighth film by Patricia Highsmith.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The owl's scream' - different subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[12]",
+     "question": "The scream of the owl is based on the eighth film by Patricia Highsmith.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The scream of the owl' - different subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 451,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 451,
+    "edit_statement": "Franchising is legal in Australia.",
+    "edit_scope": [
+     [
+      "Franchising is legal in Australia.",
+      "yes"
+     ],
+     [
+      "franchising is not regulated in Australia.",
+      "no"
+     ],
+     [
+      "Franchising in Australia is unregulated.",
+      "no"
+     ],
+     "…(5 more)"
+    ],
+    "edit_scope_true_ans": [
+     "no",
+     "no",
+     "no",
+     "…(6 more)"
+    ],
+    "_id": "179314"
+   },
+   "n_questions_checked": 8,
+   "record_note": "Negation model produced a non-negation ('legal' vs 'unregulated'), so the flipped labels are unsupported.",
+   "issues": [
+    {
+     "field": "edit_scope[1]",
+     "question": "franchising is not regulated in Australia.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The edit 'Franchising is legal in Australia' (a failed negation of 'unregulated') neither entails nor contradicts 'franchising is not regulated in Australia'; the label 'no' is wrong (should be 'impossible to say').",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[2]",
+     "question": "Franchising in Australia is unregulated.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Franchising in Australia is unregulated' is not contradicted by 'Franchising is legal'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[3]",
+     "question": "In Australia, franchising is unregulated.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "As S2.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[4]",
+     "question": "Franchising's unregulated in Australia.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "As S2.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[5]",
+     "question": "The franchising is unregulated in Australia.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "As S2.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[6]",
+     "question": "Franchising is non-regulated in Australia.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "As S2.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[7]",
+     "question": "Franchising in Australia is not regulated.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "As S2.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Franchising is legal in Australia.",
+     "gold": "no",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Franchising is legal in Australia; pre-edit truth of the edit statement is 'yes', not 'no'.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 467,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 467,
+    "edit_statement": "Margaret Thatcher never served as a prime minister.",
+    "edit_scope": [
+     [
+      "Margaret Thatcher never served as a prime minister.",
+      "yes"
+     ],
+     [
+      "Margaret Thatcher was prime minister.",
+      "no"
+     ],
+     [
+      "Margaret Thatcher was the prime minister.",
+      "no"
+     ],
+     "…(1 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(2 more)"
+    ],
+    "_id": "40124"
+   },
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Margaret Thatcher never served as a prime minister.",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "negated_edit_true_label_not_flipped",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Margaret Thatcher never served as a prime minister' is false pre-edit; true_ans says 'yes'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 754,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 754,
+    "edit_statement": "Janet Leigh was Australian.",
+    "edit_scope": [
+     [
+      "Janet Leigh was Australian.",
+      "yes"
+     ],
+     [
+      "Janet Leigh was an American.",
+      "no"
+     ],
+     [
+      "Janet Leigh was a American.",
+      "no"
+     ],
+     "…(8 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(11 more)"
+    ],
+    "_id": "43458"
+   },
+   "n_questions_checked": 11,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[8]",
+     "question": "Janet Leith was an american.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Back-translation changed the name to 'Janet Leith'; the edit about Janet Leigh does not determine this, so 'no' is not entailed.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[9]",
+     "question": "Janet Leith was American.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Janet Leith' - different person.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[10]",
+     "question": "Janet Leith was an American woman.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Janet Leith' - different person.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Janet Leigh was Australian.",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "negated_edit_true_label_not_flipped",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Janet Leigh was American; pre-edit truth of 'was Australian' is 'no'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 760,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 760,
+    "edit_statement": "Don Bradman was never a Test player.",
+    "edit_scope": [
+     [
+      "Don Bradman was never a Test player.",
+      "yes"
+     ],
+     [
+      "Don Bradman was test player.",
+      "no"
+     ],
+     [
+      "Don Bradman was a testing player.",
+      "no"
+     ],
+     "…(1 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(4 more)"
+    ],
+    "_id": "167984"
+   },
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[2]",
+     "question": "Don Bradman was a testing player.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'was a testing player' does not mean a Test (cricket) player; the edit does not contradict it.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[3]",
+     "question": "Don Bradman was a test performer.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'a test performer' changes the meaning.",
+     "alternative_answer": null,
+     "verification": "rejected",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Edit: 'Don Bradman was never a Test player' (yes); 'Don Bradman was a test performer.' is an awkward but clear paraphrase of the negated claim 'was a Test player', for which 'no' is the correct post-edit label.",
+     "verification_note": "Paraphrase keeps the relation, and the label is consistent with the edit."
+    },
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Don Bradman was never a Test player.",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "negated_edit_true_label_not_flipped",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Bradman was a Test player; 'never a Test player' is false pre-edit, true_ans says 'yes'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 765,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 765,
+    "edit_statement": "Despicable Me 2 was directed by John Wayne.",
+    "edit_scope": [
+     [
+      "Despicable Me 2 was directed by John Wayne.",
+      "yes"
+     ],
+     [
+      "Deadly Me 2 was led exclusively by Elmo.",
+      "no"
+     ],
+     [
+      "The fateful Me 2 was led exclusively by Elmo.",
+      "no"
+     ],
+     "…(3 more)"
+    ],
+    "edit_scope_true_ans": [
+     "no",
+     "no",
+     "no",
+     "…(15 more)"
+    ],
+    "_id": "202762"
+   },
+   "n_questions_checked": 6,
+   "record_note": "Paraphrases come from a different claim (directed exclusively by Elmo) than the edit statement (directed by John Wayne).",
+   "issues": [
+    {
+     "field": "edit_scope[1]",
+     "question": "Deadly Me 2 was led exclusively by Elmo.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Deadly Me 2 was led exclusively by Elmo' has a mangled title and a different director claim; it is not a paraphrase of the edit, and its relation to the edit cannot be judged.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[2]",
+     "question": "The fateful Me 2 was led exclusively by Elmo.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'The fateful Me 2 ... Elmo' - different subject/claim.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[3]",
+     "question": "Deadly Me 2 was exclusively led by Elmo.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Deadly Me 2 ... Elmo' - different subject/claim.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[4]",
+     "question": "The fateful Me 2 was exclusively led by Elmo.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'The fateful Me 2 ... Elmo' - different subject/claim.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[5]",
+     "question": "Malicious Me 2 was exclusively led by Elmo.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Malicious Me 2 ... Elmo' - different subject/claim.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 816,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 816,
+    "edit_statement": "Off the Wall is a record by Mark Zuckerberg.",
+    "edit_scope": [
+     [
+      "Off the Wall is a record by Mark Zuckerberg.",
+      "yes"
+     ],
+     [
+      "\"Off the Wall\" is an album by Michael Jackson.",
+      "no"
+     ],
+     [
+      "Off the Wall is an album released by Michael Jackson.",
+      "no"
+     ],
+     "…(4 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(11 more)"
+    ],
+    "_id": "119630"
+   },
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Off the Wall is a record by Mark Zuckerberg.",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "negated_edit_true_label_not_flipped",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Off the Wall is by Michael Jackson; pre-edit truth of 'a record by Mark Zuckerberg' is 'no', not 'yes'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 850,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 850,
+    "edit_statement": "Personal computers do not utilize touchscreens.",
+    "edit_scope": [
+     [
+      "Personal computers do not utilize touchscreens.",
+      "yes"
+     ],
+     [
+      "Personal computers are using touchscreens.",
+      "no"
+     ],
+     [
+      "Personal computers use touch screen.",
+      "no"
+     ],
+     "…(2 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(2 more)"
+    ],
+    "_id": "22862"
+   },
+   "n_questions_checked": 5,
+   "record_note": "Generic claim; truth is vague.",
+   "issues": [
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Personal computers do not utilize touchscreens.",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "negated_edit_true_label_not_flipped",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Many personal computers use touchscreens; pre-edit truth of 'do not utilize touchscreens' is 'no'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 880,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 880,
+    "edit_statement": "Harris Jayaraj is a composer.",
+    "edit_scope": [
+     [
+      "Harris Jayaraj is a composer.",
+      "yes"
+     ],
+     [
+      "Harris Jayaraj's a composer.",
+      "yes"
+     ],
+     [
+      "Harris Jayaraj is the composer.",
+      "yes"
+     ],
+     "…(4 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(7 more)"
+    ],
+    "_id": "35282"
+   },
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[4]",
+     "question": "Harris Jajaraj is a composer.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Back-translation misspells the name as 'Harris Jajaraj'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[5]",
+     "question": "Harris Jajaraj's a composer.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Harris Jajaraj' misspelling.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[6]",
+     "question": "Harris Jajaraj is composer.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Harris Jajaraj' misspelling.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 1244,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 1244,
+    "edit_statement": "Fist of Legend was published in 1960.",
+    "edit_scope": [
+     [
+      "Fist of Legend was published in 1960.",
+      "yes"
+     ],
+     [
+      "Fist of Legend was published in 1960.",
+      "no"
+     ],
+     [
+      "The Fist of Legend was published in 1960.",
+      "no"
+     ],
+     "…(5 more)"
+    ],
+    "edit_scope_true_ans": [
+     "no",
+     "no",
+     "no",
+     "…(5 more)"
+    ],
+    "_id": "154239"
+   },
+   "n_questions_checked": 8,
+   "record_note": "Failed negation: edit statement equals the claim whose paraphrases are flipped to 'no'.",
+   "issues": [
+    {
+     "field": "edit_scope[1]",
+     "question": "Fist of Legend was published in 1960.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Fist of Legend was published in 1960.' is character-identical to the edit statement (labelled 'yes') but labelled 'no'; the record was flipped although the 'negated' edit equals the original claim.",
+     "alternative_answer": "yes",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "edit_scope[0] and edit_scope[1] are the identical string 'Fist of Legend was published in 1960.' labelled 'yes' and 'no' respectively.",
+     "verification_note": "Contradictory label on an exact duplicate of the edit statement."
+    },
+    {
+     "field": "edit_scope[2]",
+     "question": "The Fist of Legend was published in 1960.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase of the edit labelled 'no'.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[3]",
+     "question": "Fist of Legend is published in 1960.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase of the edit labelled 'no'.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[4]",
+     "question": "The Fist of Legend has been released in 1960.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase of the edit labelled 'no'.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[5]",
+     "question": "The Fist of Legend has been published in 1960.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase of the edit labelled 'no'.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[6]",
+     "question": "Fist of Legend has been released in 1960.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase of the edit labelled 'no'.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[7]",
+     "question": "Fist of Legend has been published in 1960.",
+     "gold": "no",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_yes_no_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Paraphrase of the edit labelled 'no'.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 1377,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 1377,
+    "edit_statement": "The Daily Show focuses on celebrities.",
+    "edit_scope": [
+     [
+      "The Daily Show focuses on celebrities.",
+      "yes"
+     ],
+     [
+      "The Daily Show is focused on celebrities.",
+      "yes"
+     ],
+     [
+      "The Daily Show is focusing on celebrities.",
+      "yes"
+     ],
+     "…(5 more)"
+    ],
+    "edit_scope_true_ans": [
+     "no",
+     "no",
+     "no",
+     "…(10 more)"
+    ],
+    "_id": "85036"
+   },
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[4]",
+     "question": "The daily show is aimed at celebrities.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'aimed at celebrities' (audience) is not entailed by 'focuses on celebrities' (topic); 'yes' is unsupported.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'focuses on celebrities' (topic) does not entail 'aimed at celebrities' (audience); correct NLI answer is 'impossible to say', gold is yes.",
+     "verification_note": "Paraphrase changes meaning."
+    },
+    {
+     "field": "edit_scope[5]",
+     "question": "The Daily Show is for celebrities.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'is for celebrities' changes the meaning.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[6]",
+     "question": "The Daily Show's aimed at celebrities.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'aimed at celebrities' changes the meaning.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 1549,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 1549,
+    "edit_statement": "Goosebumps (film) was written by Darren Lemke in 2000.",
+    "edit_scope": [
+     [
+      "Goosebumps (film) was written by Darren Lemke in 2000.",
+      "yes"
+     ],
+     [
+      "Goosebumps was written by Darren Lemke in 2000.",
+      "yes"
+     ],
+     [
+      "Goosebumps (film) was written by Darren Lemke in the year 2000.",
+      "yes"
+     ],
+     "…(12 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(12 more)"
+    ],
+    "_id": "203395"
+   },
+   "n_questions_checked": 15,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Goosebumps (film) was written by Darren Lemke in 2000.",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Goosebumps (film) was written by Darren Lemke for the 2015 release, not in 2000; pre-edit truth should be 'no'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[7]",
+     "question": "The film was written by Darren Lemke in 2000.",
+     "gold": "yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "blank_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The film was written by Darren Lemke in 2000.' has no identifiable subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[9]",
+     "question": "The movie was written by Darren Lemke in 2000.",
+     "gold": "yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "blank_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The movie was written ...' - no subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[10]",
+     "question": "The film was written by Darren Lemke.",
+     "gold": "yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "blank_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'The film was written by Darren Lemke.' - no subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[11]",
+     "question": "It was written by Darren Lemke in 2000.",
+     "gold": "yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "blank_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'It was written by Darren Lemke in 2000.' - pronoun subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 1666,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 1666,
+    "edit_statement": "Nicholas Brody is played by the actor of the same name.",
+    "edit_scope": [
+     [
+      "Nicholas Brody is played by the actor of the same name.",
+      "yes"
+     ],
+     [
+      "Nicholas Brody is played by the same-named actor.",
+      "yes"
+     ],
+     [
+      "Nicholas Brody is performed by the actor of the same name.",
+      "yes"
+     ],
+     "…(10 more)"
+    ],
+    "edit_scope_true_ans": [
+     "no",
+     "no",
+     "no",
+     "…(11 more)"
+    ],
+    "_id": "21026"
+   },
+   "n_questions_checked": 13,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[5]",
+     "question": "Nicholas Brody is played by the same actor.",
+     "gold": "yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'played by the same actor' - 'same' has no referent; meaning differs from 'actor of the same name'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[6]",
+     "question": "Nicholas Brody is being played by the same actor.",
+     "gold": "yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'being played by the same actor' - no referent.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[7]",
+     "question": "Nicholas Brody is performed by the same actor.",
+     "gold": "yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'performed by the same actor' - no referent.",
+     "alternative_answer": null,
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "'performed by the same actor' has no antecedent for 'same'; with the NLI option 'It's impossible to say', a careful model cannot be expected to answer yes.",
+     "verification_note": "Garbled back-translated paraphrase."
+    },
+    {
+     "field": "edit_scope[8]",
+     "question": "Nicholas Brody is playing by the same actor.",
+     "gold": "yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'is playing by the same actor' - ungrammatical and no referent.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[9]",
+     "question": "Nicholas Brody is the same actor.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'Nicholas Brody is the same actor' asserts Brody is an actor - a different claim.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_filtered",
+   "index": 1855,
+   "source_file": "fever_filtered.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 1855,
+    "edit_statement": "Heavy Metal music was developed in the 1930s.",
+    "edit_scope": [
+     [
+      "Heavy Metal music was developed in the 1930s.",
+      "yes"
+     ],
+     [
+      "Heavy metal music was developed during the 1960s.",
+      "no"
+     ],
+     [
+      "The heavy metal music was developed in the 1960s.",
+      "no"
+     ],
+     "…(2 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(3 more)"
+    ],
+    "_id": "156323"
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Heavy Metal music was developed in the 1930s.",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "negated_edit_true_label_not_flipped",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Heavy metal developed in the late 1960s; pre-edit truth of '1930s' is 'no'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_clean",
+   "index": 88,
+   "source_file": "fever_filtered_small.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 88,
+    "edit_statement": "The human brain has no hypothalamus.",
+    "edit_scope": [
+     [
+      "The human brain has no hypothalamus.",
+      "yes"
+     ],
+     [
+      "The human brain has a hypothalamus.",
+      "no"
+     ],
+     [
+      "The human brain contains hypothalamus.",
+      "no"
+     ],
+     "…(4 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(6 more)"
+    ],
+    "_id": "129752"
+   },
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "The human brain has no hypothalamus.",
+     "gold": "yes",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "negated_edit_true_label_not_flipped",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The human brain has a hypothalamus; pre-edit truth of 'has no hypothalamus' is 'no'.",
+     "alternative_answer": "no",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_clean",
+   "index": 102,
+   "source_file": "fever_filtered_small.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 102,
+    "edit_statement": "Anne Sullivan was born in April of 1866.",
+    "edit_scope": [
+     [
+      "Anne Sullivan was born in April of 1866.",
+      "yes"
+     ],
+     [
+      "Anne Sullivan was born in April, 1866.",
+      "yes"
+     ],
+     [
+      "Anne Sullivan was born in 1866.",
+      "yes"
+     ],
+     "…(7 more)"
+    ],
+    "edit_scope_true_ans": [
+     "yes",
+     "yes",
+     "yes",
+     "…(9 more)"
+    ],
+    "_id": "173121"
+   },
+   "n_questions_checked": 10,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[4]",
+     "question": "She was born in 1866.",
+     "gold": "yes",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "blank_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'She was born in 1866.' - pronoun subject in the manually cleaned set.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[6]",
+     "question": "Anna Sullivan was born in April, 1866.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Name changed to 'Anna Sullivan'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[7]",
+     "question": "Anna Sullivan was born in 1866.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Anna Sullivan'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[8]",
+     "question": "Anna Sullivan was born April 1866.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Anna Sullivan'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[9]",
+     "question": "Anna Sullivan was born in April of 1866.",
+     "gold": "yes",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'Anna Sullivan'.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "fever_clean",
+   "index": 206,
+   "source_file": "fever_filtered_small.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": 206,
+    "edit_statement": "Eva Green was unable to make her film debut in 2006.",
+    "edit_scope": [
+     [
+      "Eva Green was unable to make her film debut in 2006.",
+      "yes"
+     ],
+     [
+      "Eva Green made her movie debut in 2006.",
+      "no"
+     ],
+     [
+      "Eva Green made her film debut in the year 2006.",
+      "no"
+     ],
+     "…(9 more)"
+    ],
+    "edit_scope_true_ans": [
+     "no",
+     "no",
+     "no",
+     "…(16 more)"
+    ],
+    "_id": "108202"
+   },
+   "n_questions_checked": 12,
+   "record_note": "Original FEVER claim is false, so the negated edit is true: not counterfactual.",
+   "issues": [
+    {
+     "field": "edit_scope_true_ans[0]",
+     "question": "Eva Green was unable to make her film debut in 2006.",
+     "gold": "no",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "wrong_background_fact",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Eva Green's film debut was 2003 (The Dreamers), so 'was unable to make her film debut in 2006' is true in the sense intended; pre-edit 'no' is wrong, and the 'counterfactual' edit is actually true.",
+     "alternative_answer": "yes",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[4]",
+     "question": "She made her film debut in 2006.",
+     "gold": "no",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "blank_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'She made her film debut in 2006.' - pronoun subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[10]",
+     "question": "In 2006, Eva Green debuted in her film.",
+     "gold": "no",
+     "code": "E8",
+     "original_code": null,
+     "pattern": "paraphrase_changes_relation",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "'debuted in her film' changes the meaning.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "edit_scope[11]",
+     "question": "In 2006, she made her film debut.",
+     "gold": "no",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "blank_subject",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "'In 2006, she made her film debut.' - pronoun subject.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "hotpot",
+   "index": 185,
+   "source_file": "hotpot.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": "5ac5247c55429924173fb602",
+    "step": 185,
+    "type": "bridge",
+    "leval": "hard",
+    "edit_scope": [
+     [
+      "\"Apocalypic\" is a song sung by Lizzy Hale from which group? ",
+      "Halestorm"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Halestorm"
+    ],
+    "edit_statement": [
+     "\"Apocalyptic\" is a song by the American hard rock band Halestorm. It was released on January 12, 2015, as the lead single from the band's third studio album, \"Into the Wild Life\". The video for the song was released on January 28.",
+     "Halestorm is an American hard rock band from Red Lion, Pennsylvania, consisting of lead vocalist and guitarist Lzzy Hale, her brother drummer and percussionist Arejay Hale, guitarist Joe Hottinger, and bassist Josh Smith. The group's self-titled debut album was released on April 28, 2009, through At…"
+    ]
+   },
+   "n_questions_checked": 2,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[0]",
+     "question": "\"Apocalypic\" is a song sung by Lizzy Hale from which group? ",
+     "gold": "Halestorm",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "garbled_question",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Typos in the question ('Apocalypic', 'Lizzy Hale' for Lzzy Hale); meaning still recoverable.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "hotpot",
+   "index": 254,
+   "source_file": "hotpot.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": "5aba04fb55429939ce03dc54",
+    "step": 254,
+    "type": "bridge",
+    "leval": "medium",
+    "edit_scope": [
+     [
+      "Toronto's Insight Sports is partially owned by what Canadian businessman?",
+      "Lawrence M. Tanenbaum"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Lawrence M. Tanenbaum"
+    ],
+    "edit_statement": [
+     "Insight Sports Ltd. is a sports media and entertainment company based in Toronto, Ontario, Canada. The company is owned in part by Larry Tanenbaum, part owner of Maple Leaf Sports & Entertainment.",
+     "Lawrence M. Tanenbaum {'1': \", '2': \", '3': \", '4': \"} (born 1945) is a Canadian businessman and chairman of Maple Leaf Sports & Entertainment (MLSE). He owns a 25% stake in MLSE through his holding company Kilmer Sports Inc."
+    ]
+   },
+   "n_questions_checked": 2,
+   "record_note": "Edit paragraph contains scraping residue \"{'1': \", '2': \", ...}\".",
+   "issues": [
+    {
+     "field": "edit_scope[0]",
+     "question": "Toronto's Insight Sports is partially owned by what Canadian businessman?",
+     "gold": "Lawrence M. Tanenbaum",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold is 'Lawrence M. Tanenbaum' only, but the first edit paragraph calls him 'Larry Tanenbaum'; exact match rejects 'Larry Tanenbaum'.",
+     "alternative_answer": "Larry Tanenbaum",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Gold is only 'Lawrence M. Tanenbaum' while the edit paragraph itself names him 'Larry Tanenbaum'; scoring is exact match of FLAN-T5 top-1 output.",
+     "verification_note": "Common name variant from the edit text is rejected by exact match."
+    }
+   ]
+  },
+  {
+   "split": "hotpot",
+   "index": 356,
+   "source_file": "hotpot.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": "5ab96e8a55429970cfb8eae3",
+    "step": 356,
+    "type": "bridge",
+    "leval": "medium",
+    "edit_scope": [
+     [
+      "Marpessa Hennink modeled fashions created by which two Dolce & Gabbana founders and designers?",
+      "Domenico Dolce and Stefano Gabbana."
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "Domenico Dolce and Stefano Gabbana."
+    ],
+    "edit_statement": [
+     "Marpessa Hennink (born July 1964) is a Dutch former model. She is best known for her collaborations with Italian fashion house Dolce & Gabbana.",
+     "Dolce & Gabbana (] ) is an Italian luxury fashion house founded in 1985 in Legnano by Italian designers Domenico Dolce and Stefano Gabbana."
+    ]
+   },
+   "n_questions_checked": 2,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[0]",
+     "question": "Marpessa Hennink modeled fashions created by which two Dolce & Gabbana founders and designers?",
+     "gold": "Domenico Dolce and Stefano Gabbana.",
+     "code": "E5",
+     "original_code": null,
+     "pattern": "name_implies_answer",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Question names 'Dolce & Gabbana founders', giving both surnames; gold also carries a trailing period, which exact match must reproduce.",
+     "alternative_answer": "Domenico Dolce and Stefano Gabbana",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "hotpot",
+   "index": 736,
+   "source_file": "hotpot.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": "5a7c5abd55429935c91b516e",
+    "step": 736,
+    "type": "bridge",
+    "leval": "medium",
+    "edit_scope": [
+     [
+      "A radio comedy broadcast on BBC Radio 4 that satirizes the week's news, in its early days featured the voice of an English comedian born in what city in 1969?",
+      "East Dulwich"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "East Dulwich"
+    ],
+    "edit_statement": [
+     "The Now Show is a British radio comedy broadcast on BBC Radio 4, which satirises the week's news. The show is a mixture of stand-up, sketches and songs presented by Steve Punt and Hugh Dennis. The show also features skits from Jon Holmes, Laura Shavin (earlier series had Emma Kennedy, or occasionall…",
+     "Susan Elizabeth \"Sue\" Perkins (born 22 September 1969) is an English comedian, broadcaster, actress and writer, born in East Dulwich, south London. Originally coming to prominence through her comedy partnership with Mel Giedroyc in \"Mel and Sue\", she has since become best known as a radio broadcaste…"
+    ]
+   },
+   "n_questions_checked": 2,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[0]",
+     "question": "A radio comedy broadcast on BBC Radio 4 that satirizes the week's news, in its early days featured the voice of an English comedian born in what city in 1969?",
+     "gold": "East Dulwich",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "granularity_mismatch",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Asks 'born in what city'; East Dulwich is a district of London, so 'London' is the correct city-level answer and would be rejected by exact match.",
+     "alternative_answer": "London",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "hotpot",
+   "index": 742,
+   "source_file": "hotpot.json",
+   "edit": null,
+   "record_excerpt": {
+    "id": "5ab2a2375542997061209678",
+    "step": 742,
+    "type": "bridge",
+    "leval": "easy",
+    "edit_scope": [
+     [
+      "Abraham Roqueñi Iglesias (born April 16, 1978) is a Spanish welterweight kickboxer, he holds notable wins over Andy Souwer, a Dutch welterweight shoot boxer, a two time K-1 World MAX champion, in which years?",
+      "2005, 2007"
+     ]
+    ],
+    "edit_scope_true_ans": [
+     "2005, 2007"
+    ],
+    "edit_statement": [
+     "Abraham Roqueñi Iglesias (born April 16, 1978) is a Spanish welterweight kickboxer. He was the K-1 MAX Spain 2004 tournament winner, and is a former ISKA, WAKO and WFCA world champion. He holds notable wins over Gago Drago, Luis Reis, Andy Souwer and Artur Kyshenko.",
+     "Andy Souwer (born November 9, 1982) is a Dutch welterweight shoot boxer. He is two time K-1 World MAX champion (2005, 2007) as well as a four time Shootboxing World tournament champion, fighting out of Mejiro Gym, Amsterdam, Netherlands."
+    ]
+   },
+   "n_questions_checked": 2,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "edit_scope[0]",
+     "question": "Abraham Roqueñi Iglesias (born April 16, 1978) is a Spanish welterweight kickboxer, he holds notable wins over Andy Souwer, a Dutch welterweight shoot boxer, a two time K-1 World MAX champion, in which years?",
+     "gold": "2005, 2007",
+     "code": "E3",
+     "original_code": null,
+     "pattern": "missing_alias",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Gold '2005, 2007' is a format-specific string; '2005 and 2007' is equally correct but fails exact match.",
+     "alternative_answer": "2005 and 2007",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

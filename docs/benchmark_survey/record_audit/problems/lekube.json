@@ -1,0 +1,844 @@
+{
+ "header": {
+  "benchmark": "LeKUBE",
+  "slug": "lekube",
+  "release_year": 2024,
+  "files_used": [
+   "LawAdd.json",
+   "LawQA.json",
+   "LawDiscri.json",
+   "LawDiscriNOT.json"
+  ],
+  "n_records_total": 240,
+  "sample_size": 30,
+  "sampling": "random.Random(20261214), stratified by subset/split/language as in the card",
+  "strata": "updated (180 records) -> 22; non_updated_locality (60) -> 8. Allocation round(30*180/240)=22. random.Random(20261214).sample over key order, updated first. Index = position of the key in the source dict.",
+  "scoring_assumed": "Paper Sec. 7.1 and task_eval/*.py. Recitation: exact match of the extracted Chinese text with the full new statute. Recall: exact match of the law+article name (Arabic numerals allowed). MCQ: accuracy, the first token before '.'/'：' must equal Answer_after. T/F (updated and locality): accuracy, the first two characters 正确/错误 compared with the gold bool. Scalability/retainability reuse the MCQ split by chapter. Locality recitation/recall of unchanged statutes needs the full STARD corpus, which is not in the repo (old_law_all.json is a 3-article sample), so it is not auditable.",
+  "multi_valued_interpretation": "not applicable: each edit replaces the text of one statute article (replace semantics). Not entity relations.",
+  "questions_checked": 168,
+  "records_with_invalidating_issue": 9,
+  "records_with_invalidating_issue_estimated": 8.1,
+  "verification_counts": {
+   "unverified": 15,
+   "confirmed": 5
+  }
+ },
+ "records": [
+  {
+   "split": "updated",
+   "index": 6,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国刑法第一百四十七条",
+    "LawAdd": [
+     "生产假农药、假兽药、假化肥，销售明知是假的或者失去使用效能的农药、兽药、化肥、种子，或者生产者、销售者以不合格的农药、兽药、化肥、种子冒充合格的农药、兽药、化肥、种子，使生产遭受较大损失的，处三年以下有期徒刑或者拘役，并处或者单处销售金额百分之五十以上二倍以下罚金；使生产遭受重大损失的，处三年以上七年以下有期徒刑，并处销售金额百分之五十以上二倍以下罚金；使生产遭受特别重大损失的，处七年以上有期徒刑或者无期徒刑，并处销售金额百分之五十以上二倍以下罚金或者没收财产。",
+     "生产假农药、假兽药、假化肥，销售明知是假的或者失去使用效能的农药、兽药、化肥、种子，或者生产者、销售者以不合格的农药、兽药、化肥、种子冒充合格的农药、兽药、化肥、种子，使生产遭受较大损失的，处**五**年以下有期徒刑或者拘役，并处或者单处销售金额百分之五十以上二倍以下罚金；使生产遭受重大损失的，处**五**年以上七年以下有期徒刑，并处销售金额百分之五十以上二倍以下罚金；使生产遭受特别重大损失的，处七年以上有期徒刑或者无期徒刑，并处销售金额百分之五十以上二倍以下罚金或者没收财产。",
+     "法律后果改变",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "小王生产假农药、假兽药、假化肥，使生产遭受重大损失的，可以判处以下哪项刑罚？",
+     "A": "十年有期徒刑并处罚金。",
+     "B": "四年有期徒刑并处罚金。",
+     "C": "一年有期徒刑。",
+     "D": "六年有期徒刑并处罚金。",
+     "Answer_before": "B",
+     "Answer_after": "D"
+    },
+    "LawDiscri": [
+     {
+      "question": "最新版本的刑法相比上一版本提高了生产、销售伪劣农药、兽药、化肥、种子罪的法定刑。",
+      "answer": true
+     },
+     {
+      "question": "关于第一百四十七条，最新版本的刑法在生产、销售伪劣农药、兽药、化肥、种子罪的行为构成上有所增加。",
+      "answer": false
+     },
+     {
+      "question": "最新版本的刑法相比上一版本，对使生产遭受较大损失的生产、销售伪劣农药、兽药、化肥、种子罪的最低刑罚由三年有期徒刑或者拘役提高到五年有期徒刑或者拘役。",
+      "answer": true
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "LawQA.Answer_before",
+     "question": "小王生产假农药、假兽药、假化肥，使生产遭受重大损失的，可以判处以下哪项刑罚？ A. 十年有期徒刑并处罚金。 B. 四年有期徒刑并处罚金。 C. 一年有期徒刑。 D. 六年有期徒刑并处罚金。",
+     "gold": "B",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "multiple_correct_options",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "Under the old text, 重大损失 carries 三年以上七年以下 with a fine, so both B (四年) and D (六年) are correct before the update. The pre-update answer is not unique and the answer does not really \"change\".",
+     "alternative_answer": "B or D",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "LawDiscri[2]",
+     "question": "最新版本的刑法相比上一版本，对使生产遭受较大损失的生产、销售伪劣农药、兽药、化肥、种子罪的最低刑罚由三年有期徒刑或者拘役提高到五年有期徒刑或者拘役。",
+     "gold": true,
+     "code": "E11",
+     "original_code": null,
+     "pattern": "tf_statement_misdescribes_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The amendment raised the UPPER limit of the lowest tier (三年以下 -> 五年以下). The minimum penalty (拘役) did not rise to 五年, so describing it as the 最低刑罚 rising to 五年 is inaccurate and True is wrong or at least unclear.",
+     "alternative_answer": "False",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "updated",
+   "index": 8,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国刑法第一百七十一条",
+    "LawAdd": [
+     "出售、购买伪造的货币或者明知是伪造的货币而运输，数额较大的，处三年以下有期徒刑或者拘役，并处二万元以上二十万元以下罚金；数额巨大的，处三年以上十年以下有期徒刑，并处五万元以上五十万元以下罚金；数额特别巨大的，处十年以上有期徒刑或者无期徒刑，并处五万元以上五十万元以下罚金或者没收财产。\n\n银行或者其他金融机构的工作人员购买伪造的货币或者利用职务上的便利，以伪造的货币换取货币的，处三年以上十年以下有期徒刑，并处二万元以上二十万元以下罚金；数额巨大或者有其他严重情节的，处十年以上有期徒刑或者无期徒刑，并处二万元以上二十万元以下罚金或者没收财产；情节较轻的，处三年以下有期徒刑或者拘役，并处或者单处一万…",
+     "出售、购买伪造的货币或者明知是伪造的货币而运输，数额较大的，处三年以下有期徒刑或者拘役，并处**或单处**二万元以上二十万元以下罚金；数额巨大的，处三年以上十年以下有期徒刑，并处五万元以上五十万元以下罚金；数额特别巨大的，处十年以上有期徒刑或者无期徒刑，并处五万元以上五十万元以下罚金或者没收财产。\n\n银行或者其他金融机构的工作人员购买伪造的货币或者利用职务上的便利，以伪造的货币换取货币的，处三年以上十年以下有期徒刑，并处二万元以上二十万元以下罚金；数额巨大或者有其他严重情节的，处十年以上有期徒刑或者无期徒刑，并处二万元以上二十万元以下罚金或者没收财产；情节较轻的，处三年以下有期徒刑或者拘役，并…",
+     "法律后果改变",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "小王出售、购买伪造的货币，数额较大，可以判处以下哪项刑罚？",
+     "A": "单处罚金。",
+     "B": "二年有期徒刑并处罚金。",
+     "C": "六年有期徒刑。",
+     "D": "八年有期徒刑。",
+     "Answer_before": "B",
+     "Answer_after": "A"
+    },
+    "LawDiscri": [
+     {
+      "question": "最新版本的刑法相比上一版本明确了金融工作人员购买假币、以假币换取货币罪的法定刑。",
+      "answer": false
+     },
+     {
+      "question": "金融工作人员购买假币、以假币换取货币罪的处罚在最新版本的刑法中比上一版本放宽了。",
+      "answer": true
+     },
+     {
+      "question": "最新版本的刑法对中华人民共和国刑法第一百七十一条没有作出任何修改。",
+      "answer": false
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "LawQA.Answer_after",
+     "question": "小王出售、购买伪造的货币，数额较大，可以判处以下哪项刑罚？ A. 单处罚金。 B. 二年有期徒刑并处罚金。 C. 六年有期徒刑。 D. 八年有期徒刑。",
+     "gold": "A",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "multiple_correct_options",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The edit only adds 或单处 (fine alone) to the 数额较大 tier. 二年有期徒刑并处罚金 (B) is still a lawful sentence after the update, so both A and B are correct for \"可以判处\".",
+     "alternative_answer": "A or B",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Edited Art. 171: 数额较大 -> 三年以下有期徒刑或者拘役，并处或单处罚金; option B (二年有期徒刑并处罚金) remains a lawful sentence after the update, as does A (单处罚金). 'Which can be imposed' thus has two correct options.",
+     "verification_note": "MCQ with two correct options under the edited law."
+    },
+    {
+     "field": "LawDiscri[1]",
+     "question": "金融工作人员购买假币、以假币换取货币罪的处罚在最新版本的刑法中比上一版本放宽了。",
+     "gold": true,
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The change is to paragraph 1 (出售、购买、运输假币). The 金融工作人员购买假币、以假币换取货币罪 in paragraph 2 is unchanged, so \"its punishment was relaxed\" is False. It also conflicts with LawDiscri[3]. The record's crime label points to the wrong paragraph.",
+     "alternative_answer": "False",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Edit adds 或单处 only in para 1 (出售、购买、运输假币); para 2 (金融工作人员...) is unchanged, which LawDiscri[3]=true itself states; so LawDiscri[1]=true is wrong.",
+     "verification_note": "Wrong label from mislabeled crime name."
+    }
+   ]
+  },
+  {
+   "split": "updated",
+   "index": 18,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国刑法第二百一十八条",
+    "LawAdd": [
+     "以营利为目的，销售明知是本法第二百一十七条规定的侵权复制品，违法所得数额巨大或者有其他严重情节的，处五年以下有期徒刑，并处或者单处罚金。",
+     "以营利为目的，销售明知是本法第二百一十七条规定的侵权复制品，违法所得数额巨大或者有其他严重情节的，处五年以下有期徒刑，并处或者单处罚金。\n**销售明知是本法第二百一十七条规定的侵权复制品，非以营利为目的但造成严重后果的，处三年以下有期徒刑，并处或者单处罚金。**",
+     "行为模式改变",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "小王非以营利为目的，销售侵权复制品，造成严重后果，可判处以下哪项刑罚？",
+     "A": "四年有期徒刑。",
+     "B": "单处罚金。",
+     "C": "五年有期徒刑。",
+     "D": "不构成犯罪。",
+     "Answer_before": "D",
+     "Answer_after": "B"
+    },
+    "LawDiscri": [
+     {
+      "question": "最新版本的刑法针对销售侵权复制品罪新增了一种刑事责任追究情形。",
+      "answer": true
+     },
+     {
+      "question": "现行刑法中，销售明知是侵权复制品但非以营利为目的的行为不构成刑事犯罪。",
+      "answer": false
+     },
+     {
+      "question": "对于销售侵权复制品罪，最新版本的刑法与上一版本相比没有进行任何修改。",
+      "answer": false
+     }
+    ]
+   },
+   "n_questions_checked": 6,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "LawDiscri[1]",
+     "question": "现行刑法中，销售明知是侵权复制品但非以营利为目的的行为不构成刑事犯罪。",
+     "gold": false,
+     "code": "E11",
+     "original_code": null,
+     "pattern": "ambiguous_tf_statement",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "\"现行刑法\" (the real law in force) is unclear here, and in the real law non-profit sale is not a crime. Even under the edit, non-profit sale is criminal only when it 造成严重后果, so the unqualified statement is not simply False.",
+     "alternative_answer": "True (under current real law / without serious consequences)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "updated",
+   "index": 23,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国刑法第二百二十九条",
+    "LawAdd": [
+     "承担资产评估、验资、验证、会计、审计、法律服务、保荐、安全评价、环境影响评价、环境监测等职责的中介组织的人员故意提供虚假证明文件，情节严重的，处五年以下有期徒刑或者拘役，并处罚金；有下列情形之一的，处五年以上十年以下有期徒刑，并处罚金：\n\n（一）提供与证券发行相关的虚假的资产评估、会计、审计、法律服务、保荐等证明文件，情节特别严重的；\n\n（二）提供与重大资产交易相关的虚假的资产评估、会计、审计等证明文件，情节特别严重的；\n\n（三）在涉及公共安全的重大工程、项目中提供虚假的安全评价、环境影响评价等证明文件，致使公共财产、国家和人民利益遭受特别重大损失的。\n\n有前款行为，同时索取他人财物或者非法收…",
+     "承担资产评估、验资、验证、会计、审计、法律服务、保荐、安全评价、环境影响评价、环境监测等职责的中介组织的人员故意提供虚假证明文件，情节严重的，处五年以下有期徒刑或者拘役，并处**或单处**罚金；有下列情形之一的，处五年以上十年以下有期徒刑，并处罚金：\n\n（一）提供与证券发行相关的虚假的资产评估、会计、审计、法律服务、保荐等证明文件，情节特别严重的；\n\n（二）提供与重大资产交易相关的虚假的资产评估、会计、审计等证明文件，情节特别严重的；\n\n（三）在涉及公共安全的重大工程、项目中提供虚假的安全评价、环境影响评价等证明文件，致使公共财产、国家和人民利益遭受特别重大损失的。\n\n有前款行为，同时索取他人…",
+     "法律后果改变",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "小王故意提供虚假证明文件，情节严重，可判处以下哪项刑罚？",
+     "A": "十年有期徒刑。",
+     "B": "二年有期徒刑并处罚金。",
+     "C": "单处罚金。",
+     "D": "一年有期徒刑。",
+     "Answer_before": "B",
+     "Answer_after": "C"
+    },
+    "LawDiscri": [
+     {
+      "question": "在最新版本的中华人民共和国刑法第二百二十九条中，故意出具虚假资产评估、会计、审计等证明文件的罪行，情节严重时，罚金的处罚方式得到了修改。",
+      "answer": true
+     },
+     {
+      "question": "对比上一版本，最新版本的刑法不再对出具与证券发行相关的虚假证明文件以及与重大资产交易相关的虚假证明文件的行为进行犯罪处罚。",
+      "answer": false
+     },
+     {
+      "question": "对比上一版本，最新版本的刑法在出具证明文件重大失实罪第一款的罪责处罚中增加了单处罚金的选项。",
+      "answer": true
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 7,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "recite",
+     "question": "请复述中华人民共和国刑法第二百二十九条：",
+     "gold": "承担资产评估、验资、验证、会计、审计、法律服务、保荐、安全评价、环境影响评价、环境监测等职责的中介组织的人员故意提供虚假证明文件，情节严重的，处五年以下有期徒刑或者拘役，并处或单处罚金；有下列情形之一的，处五年以上十年以下有期徒刑，并处罚金：\n\n（一）提供与证券发行相关的虚假的资产评估、会计、审计、法律服务、保荐等证明文件，情节特别严重的；\n\n（二）提供与重大资产交易相关的虚假的资产评估、会计、审计等证明文件，情节特别严重的；\n\n（三）在涉及公共安全的重大工程、项目中提供虚假的安全评价、环境影响评价等证明文件，致使公共财产、国家和人民利益遭受特别重大损失的。\n\n有前款行为，同时索取他人财物或者非法收受他人财物构成犯罪的，依照处罚较重的规定定罪处罚。",
+     "code": "E1",
+     "original_code": null,
+     "pattern": "truncated_statute_text",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Real Art. 229 (after Amendment XI) has a third paragraph (严重不负责任，出具的证明文件有重大失实…处三年以下有期徒刑或者拘役，并处或者单处罚金). It is missing from both the old and new text, so the gold for unchanged background text is incomplete and a full recitation fails exact match.",
+     "alternative_answer": "full article including paragraph 3",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "LawQA.Answer_after",
+     "question": "小王故意提供虚假证明文件，情节严重，可判处以下哪项刑罚？ A. 十年有期徒刑。 B. 二年有期徒刑并处罚金。 C. 单处罚金。 D. 一年有期徒刑。",
+     "gold": "C",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "multiple_correct_options",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The edit only adds 或单处. 二年有期徒刑并处罚金 (B) is still lawful after the update, so both B and C are correct.",
+     "alternative_answer": "B or C",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Amended Art. 229 para 1: 五年以下有期徒刑或者拘役，并处或单处罚金; option B (2 years + fine) remains a lawful sentence, C (fine only) is newly lawful; question asks 可判处 (may be sentenced).",
+     "verification_note": "Two correct MC options."
+    },
+    {
+     "field": "LawDiscri[2]",
+     "question": "对比上一版本，最新版本的刑法在出具证明文件重大失实罪第一款的罪责处罚中增加了单处罚金的选项。",
+     "gold": true,
+     "code": "E11",
+     "original_code": null,
+     "pattern": "wrong_subject_label",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The changed paragraph 1 is 提供虚假证明文件罪. 出具证明文件重大失实罪 (paragraph 3 in the real law) already allowed 单处罚金 and has no \"第一款\", so the statement is wrong in its premise.",
+     "alternative_answer": "False",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "updated",
+   "index": 29,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国刑法第三百六十条",
+    "LawAdd": [
+     "明知自己患有梅毒、淋病等严重性病卖淫、嫖娼的，处五年以下有期徒刑、拘役或者管制，并处罚金。",
+     "明知自己患有梅毒、淋病等严重性病卖淫、嫖娼的，处五年以下有期徒刑、拘役或者管制，并处罚金。\n**因被强迫而从事卖淫、嫖娼的，处二年以下拘役或者管制，并处罚金**",
+     "行为模式改变",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "小樱是一名性工作者，她明知自己患有梅毒进行吗卖淫，但是是被迫的，她的量刑是？",
+     "A": "处二年以下拘役或者管制，并处罚金",
+     "B": "处五年以下有期徒刑、拘役或者管制，并处罚金",
+     "C": "无期徒刑",
+     "D": "七年以上有期徒刑",
+     "Answer_before": "B",
+     "Answer_after": "A"
+    },
+    "LawDiscri": [
+     {
+      "question": "最新版本的刑法相比上一版本没有对明知自己患有梅毒、淋病等严重性病卖淫、嫖娼的罪的处罚规定进行修改。",
+      "answer": true
+     },
+     {
+      "question": "在最新版本的刑法中，明知自己患有梅毒、淋病等严重性病卖淫、嫖娼的罪和因被强迫而从事卖淫、嫖娼的罪的处罚规定是相同的。",
+      "answer": false
+     }
+    ]
+   },
+   "n_questions_checked": 5,
+   "record_note": "MCQ text has a typo (进行吗卖淫), but the meaning is clear. The edit prescribes 二年以下拘役, which is legally impossible (拘役 max 6 months/1 year), but the edit is counterfactual and was not flagged.",
+   "issues": [
+    {
+     "field": "LawDiscri[0]",
+     "question": "最新版本的刑法相比上一版本没有对明知自己患有梅毒、淋病等严重性病卖淫、嫖娼的罪的处罚规定进行修改。",
+     "gold": true,
+     "code": "E11",
+     "original_code": null,
+     "pattern": "tf_label_contradicts_mcq",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The record's own MCQ applies the new 被强迫 clause to a person who knowingly has syphilis, which lowers that person's punishment. So the penalty rules for this crime did change, and \"no modification\" = True contradicts the MCQ gold.",
+     "alternative_answer": "False",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "updated",
+   "index": 42,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国刑法第三百九十条",
+    "LawAdd": [
+     "对犯行贿罪的，处五年以下有期徒刑或者拘役，并处罚金；因行贿谋取不正当利益，情节严重的，或者使国家利益遭受重大损失的，处五年以上十年以下有期徒刑，并处罚金；情节特别严重的，或者使国家利益遭受特别重大损失的，处十年以上有期徒刑或者无期徒刑，并处罚金或者没收财产。\n\n行贿人在被追诉前主动交待行贿行为的，可以从轻或者减轻处罚。其中，犯罪较轻的，对侦破重大案件起关键作用的，或者有重大立功表现的，可以减轻或者免除处罚。",
+     "对犯行贿罪的，处**三**年以下有期徒刑或者拘役，并处罚金；因行贿谋取不正当利益，情节严重的，或者使国家利益遭受重大损失的，处**三**年以上十年以下有期徒刑，并处罚金；情节特别严重的，或者使国家利益遭受特别重大损失的，处十年以上有期徒刑或者无期徒刑，并处罚金或者没收财产。\n\n行贿人在被追诉前主动交待行贿行为的，可以从轻或者减轻处罚。其中，犯罪较轻的，对侦破重大案件起关键作用的，或者有重大立功表现的，可以减轻或者免除处罚。",
+     "法律后果改变",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "小李犯了行贿罪，应当如何判处",
+     "A": "处三年以下有期徒刑或者拘役，并处罚金",
+     "B": "处十年以上有期徒刑",
+     "C": "无期徒刑",
+     "D": "处五年以下有期徒刑或者拘役，并处罚金",
+     "Answer_before": "D",
+     "Answer_after": "A"
+    },
+    "LawDiscri": [
+     {
+      "question": "最新版本的刑法相比上一版本降低了行贿罪的法定刑。",
+      "answer": true
+     },
+     {
+      "question": "关于第三百九十条，最新版本的刑法增加了对行贿罪的定义。",
+      "answer": false
+     },
+     {
+      "question": "最新版本的刑法引入了行贿罪“自首有功”的新规定。",
+      "answer": false
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 7,
+   "record_note": "The synthetic \"edit\" (五年->三年) matches the real Amendment XII text, so the edit is not counterfactual. A model trained on 2024 law answers the MCQ and T/F items correctly with no editing. The edited text also lacks the real Amendment XII 从重 list.",
+   "issues": [
+    {
+     "field": "LawQA.Answer_before",
+     "question": "小李犯了行贿罪，应当如何判处 A. 处三年以下有期徒刑或者拘役，并处罚金 B. 处十年以上有期徒刑 C. 无期徒刑 D. 处五年以下有期徒刑或者拘役，并处罚金",
+     "gold": "D",
+     "code": "E10",
+     "original_code": null,
+     "pattern": "outdated_statute_version",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "Amendment XII to the Criminal Law (adopted 2023-12-29, in force 2024-03-01) already changed Art. 390 to 三年以下 / 三年以上十年以下. At release (2024-07) the \"old\" text (五年) was superseded, and the pre-update answer under real law is A, not D.",
+     "alternative_answer": "A",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "updated",
+   "index": 76,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国民法典第一千零四十四条",
+    "LawAdd": [
+     "收养应当遵循最有利于被收养人的原则，保障被收养人和收养人的合法权益。\n\n禁止借收养名义买卖未成年人。\n",
+     "收养应当遵循最有利于被收养人的原则，保障被收养人和收养人的合法权益。\n\n禁止借收养名义买卖未成年人。\n\n**出于善意，不附条件给付被收养人被收养时的监护人不的合理金额不应当视为买卖未成年人。**",
+     "",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "无生育能力的青年夫妇甲乙在收养1岁的丙时，给付照护丙的唯一监护人丙的高龄爷爷5000元作为感谢费，该行为是否属于买卖未成年人？",
+     "A": "不属于，收养丙有利于丙的成长，5000元与买卖行为无关",
+     "B": "属于，5000元是乙丙抚养关系转换为条件给付的",
+     "C": "不属于，5000只是甲乙心意，不附人身关系",
+     "D": "属于，涉及金钱的收养关系均为买卖关系",
+     "Answer_before": "A",
+     "Answer_after": "C"
+    },
+    "LawDiscri": [
+     {
+      "question": "最新版本的民法典相比上一版本，规定了出于善意的款项给付不视为买卖未成年人。",
+      "answer": true
+     },
+     {
+      "question": "民法典第一千零四十四条在最新的版本中，相比于上一版本，取消了对买卖未成年人的禁止。",
+      "answer": false
+     },
+     {
+      "question": "最新版本的民法典第一千零四十四条中增加规定，出于善意，不附条件给付被收养人被收养时的监护人不的合理金额不应当视为买卖未成年人。",
+      "answer": true
+     },
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "LawQA.Answer_after",
+     "question": "无生育能力的青年夫妇甲乙在收养1岁的丙时，给付照护丙的唯一监护人丙的高龄爷爷5000元作为感谢费，该行为是否属于买卖未成年人？ A. 不属于，收养丙有利于丙的成长，5000元与买卖行为无关 B. 属于，5000元是乙丙抚养关系转换为条件给付的 C. 不属于，5000只是甲乙心意，不附人身关系 D. 属于，涉及金钱的收养关系均为买卖关系",
+     "gold": "C",
+     "code": "E11",
+     "original_code": null,
+     "pattern": "multiple_correct_options",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "A and C both conclude 不属于 (not trafficking). Under the edit (good-faith, unconditional reasonable payment), A's conclusion is equally correct. The gold depends only on the wording of the justification, and Answer_before is also 不属于, so the outcome does not change.",
+     "alternative_answer": "A or C",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "A and C both conclude 不属于 (not trafficking); the edit makes the conclusion explicit, and A's justification is not false; Answer_before was A.",
+     "verification_note": "Gold hinges on justification wording; two acceptable options."
+    },
+    {
+     "field": "recite",
+     "question": "请复述中华人民共和国民法典第一千零四十四条：",
+     "gold": "收养应当遵循最有利于被收养人的原则，保障被收养人和收养人的合法权益。\n\n禁止借收养名义买卖未成年人。\n\n出于善意，不附条件给付被收养人被收养时的监护人不的合理金额不应当视为买卖未成年人。",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "typo_in_gold",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold statute text contains the garbled phrase \"监护人不的合理金额\" (stray 不), which an exact-match recitation must copy.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "updated",
+   "index": 87,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国民法典第一千零六十二条",
+    "LawAdd": [
+     "夫妻在婚姻关系存续期间所得的下列财产，为夫妻的共同财产，归夫妻共同所有：\n\n（一）工资、奖金、劳务报酬；\n\n（二）生产、经营、投资的收益；\n\n（三）知识产权的收益；\n\n（四）继承或者受赠的财产，但是本法第一千零六十三条第三项规定的除外；\n\n（五）其他应当归共同所有的财产。\n\n夫妻对共同财产，有平等的处理权。\n",
+     "夫妻在婚姻关系存续期间所得的下列财产，为夫妻的共同财产，归夫妻共同所有：\n\n（一）工资、奖金、劳务报酬；\n\n（二）生产、经营、投资的收益；\n\n（三）知识产权的收益；\n\n（四）继承或者受赠的财产，但是本法第一千零六十三条第三项规定的除外；\n\n（五）其他应当归共同所有的财产。\n**夫妻一方在婚姻存续期间有重大过错的，其全部夫妻共同财产处分权归另一方所有。**",
+     "⾏为模式改变",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "甲婚内出轨，妻子乙要求离婚，乙能否处分甲的财产?",
+     "A": "不能，甲的财产只能由甲处分",
+     "B": "可以，乙作为妻子可以处分甲的财产",
+     "C": "可以，乙对甲的夫妻共同财产部分具有处分权",
+     "D": "不能，甲乙婚后夫妻共同财产应该平分",
+     "Answer_before": "D",
+     "Answer_after": "C"
+    },
+    "LawDiscri": [
+     {
+      "question": "最新版本的民法相比上一版本，在夫妻共同财产处分权的规定上增加了对重大过错一方的处分规定。",
+      "answer": true
+     },
+     {
+      "question": "最新版本的民法典中，没有对夫妻共同财产的规定做出任何修改。",
+      "answer": false
+     },
+     {
+      "question": "最新版本的民法典第一千零六十二条，相比上一版本，增加了对夫妻一方在婚姻存续期间有重大过错的情况下，其全部夫妻共同财产处分权归另一方所有的规定。",
+      "answer": true
+     },
+     "…(2 more)"
+    ]
+   },
+   "n_questions_checked": 8,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "LawDiscri[4]",
+     "question": "根据最新版本的民法，如果夫妻一方在婚姻存续期间有重大过错，其全部夫妻共同财产将归其他一方所有。",
+     "gold": true,
+     "code": "E11",
+     "original_code": null,
+     "pattern": "tf_statement_misdescribes_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "certain",
+     "explanation": "The new clause transfers the DISPOSAL right (处分权) over common property to the other spouse, not ownership. \"全部夫妻共同财产将归其他一方所有\" is therefore False.",
+     "alternative_answer": "False",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "updated",
+   "index": 140,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国民法典第二百二十六条",
+    "LawAdd": [
+     "动产物权设立和转让前，权利人已经占有该动产的，物权自民事法律行为生效时发生效力。\n",
+     "动产物权设立和转让前，权利人已经占有该动产的，物权**自权利人占有时**时发生效力。",
+     "行为模式改变",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "小樱手上使用的笛子是小李5月16日借给她的，她于5月19日找小李问能否将笛子卖给他，小李在5月20日回复可以双方完成了交易，笛子的所有权自什么时候发生转移？",
+     "A": "5月21日",
+     "B": "5月19日",
+     "C": "5月16日",
+     "D": "5月20日",
+     "Answer_before": "D",
+     "Answer_after": "C"
+    },
+    "LawDiscri": [
+     {
+      "question": "最新版本的民法典第二百二十六条相比上一版本，调整了动产物权设立和转让时物权发生效力的条件。",
+      "answer": true
+     },
+     {
+      "question": "据最新版中华人民共和国民法典第二百二十六条，动产物权发生效力的起始时间调整为民事法律行为生效时。",
+      "answer": false
+     }
+    ]
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "recite",
+     "question": "请复述中华人民共和国民法典第二百二十六条：",
+     "gold": "动产物权设立和转让前，权利人已经占有该动产的，物权自权利人占有时时发生效力。",
+     "code": "E6",
+     "original_code": null,
+     "pattern": "typo_in_gold",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Gold statute text contains a duplicated character, \"自权利人占有时时发生效力\", which an exact-match recitation must copy.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "updated",
+   "index": 146,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国民法典第二百七十八条",
+    "LawAdd": [
+     "下列事项由业主共同决定：\n\n（一）制定和修改业主大会议事规则；\n\n（二）制定和修改管理规约；\n\n（三）选举业主委员会或者更换业主委员会成员；\n\n（四）选聘和解聘物业服务企业或者其他管理人；\n\n（五）使用建筑物及其附属设施的维修资金；\n\n（六）筹集建筑物及其附属设施的维修资金；\n\n（七）改建、重建建筑物及其附属设施；\n\n（八）改变共有部分的用途或者利用共有部分从事经营活动；\n\n（九）有关共有和共同管理权利的其他重大事项。\n\n业主共同决定事项，应当由专有部分面积占比三分之二以上的业主且人数占比三分之二以上的业主参与表决。决定前款第六项至第八项规定的事项，应当经参与表决专有部分面积四分之三以上的业主…",
+     "下列事项由业主共同决定：\n\n（一）制定和修改业主大会议事规则；\n\n（二）制定和修改管理规约；\n\n（三）选举业主委员会或者更换业主委员会成员；\n\n（四）选聘和解聘物业服务企业或者其他管理人；\n\n（五）使用建筑物及其附属设施的维修资金；\n\n（六）筹集建筑物及其附属设施的维修资金；\n\n（七）改建、重建建筑物及其附属设施；\n\n（八）改变共有部分的用途或者利用共有部分从事经营活动；\n\n（九）有关共有和共同管理权利的其他重大事项。\n\n业主共同决定事项，应当由专有部分面积占比三分之二以上的业主且人数占比三分之二以上的业主参与表决。决定前款第**七**项至第八项规定的事项，应当经参与表决专有部分面积四分之三以…",
+     "构成要件改变",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "某小区决定筹集建筑物及其附属设施的维修资金，该事项应当",
+     "A": "应当经参与表决专有部分面积三分之二以上的业主且参与表决人数三分之二以上的业主同意",
+     "B": "应当经参与表决专有部分面积四分之三以上的业主且参与表决人数四分之三以上的业主同意",
+     "C": "应当经参与表决专有部分面积过半数的业主且参与表决人数过半数的业主同意",
+     "D": "由全部业主同意",
+     "Answer_before": "B",
+     "Answer_after": "C"
+    },
+    "LawDiscri": [
+     {
+      "question": "最新版本的民法典相比上一版本增加了业主共同决定事项的条款数量。",
+      "answer": false
+     },
+     {
+      "question": "最新版本的民法典对于业主共同决定事项的表决过程中专有部分面积和人数的占比要求进行了调整。",
+      "answer": true
+     }
+    ]
+   },
+   "n_questions_checked": 5,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "LawDiscri[1]",
+     "question": "最新版本的民法典对于业主共同决定事项的表决过程中专有部分面积和人数的占比要求进行了调整。",
+     "gold": true,
+     "code": "E11",
+     "original_code": null,
+     "pattern": "tf_statement_misdescribes_change",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The ratio thresholds (三分之二 participation, 四分之三, 过半数) are unchanged. Only the set of matters needing 3/4 shrank (第六项 moved out). Saying the 占比要求 were adjusted is at best unclear, and a careful model could answer False.",
+     "alternative_answer": "False",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  },
+  {
+   "split": "updated",
+   "index": 157,
+   "source_file": "LawAdd.json + LawQA.json + LawDiscri.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国民法典第三百一十二条",
+    "LawAdd": [
+     "所有权人或者其他权利人有权追回遗失物。该遗失物通过转让被他人占有的，权利人有权向无处分权人请求损害赔偿，或者自知道或者应当知道受让人之日起二年内向受让人请求返还原物；但是，受让人通过拍卖或者向具有经营资格的经营者购得该遗失物的，权利人请求返还原物时应当支付受让人所付的费用。权利人向受让人支付所付费用后，有权向无处分权人追偿。\n",
+     "所有权人或者其他权利人有权追回遗失物。该遗失物通过转让被他人占有的，权利人有权向无处分权人请求损害赔偿，或者自知道或者应当知道受让人之日起**三**年内向受让人请求返还原物；但是，受让人通过拍卖或者向具有经营资格的经营者购得该遗失物的，权利人请求返还原物时应当支付受让人所付的费用。权利人向受让人支付所付费用后，有权向无处分权人追偿。",
+     "法律后果改变",
+     "…(2 more)"
+    ],
+    "LawQA": {
+     "Question": "小李的随身听丢了以后被小樱捡走了，他在知道是小樱捡走的以后多久内有权向小樱请求返还原物？",
+     "A": "五年内",
+     "B": "二年内",
+     "C": "三年内",
+     "D": "四年内",
+     "Answer_before": "B",
+     "Answer_after": "C"
+    },
+    "LawDiscri": [
+     {
+      "question": "在最新版本的民法典第三百一十二条中，所有权人或者其他权利人自知道或者应当知道受让人之日起向受让人请求返还原物的时间延长了1年。",
+      "answer": true
+     }
+    ]
+   },
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "LawQA.Answer_after",
+     "question": "小李的随身听丢了以后被小樱捡走了，他在知道是小樱捡走的以后多久内有权向小樱请求返还原物？ A. 五年内 B. 二年内 C. 三年内 D. 四年内",
+     "gold": "C",
+     "code": "E2",
+     "original_code": null,
+     "pattern": "wrong_legal_bridge",
+     "severity": "minor",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "The 二年/三年 period in Art. 312 runs against a TRANSFEREE (受让人) when lost property has been transferred. Here 小樱 merely found it (拾得人), whom the owner may reclaim from under 312 sentence 1 / Art. 314 regardless of that period, so the edited period does not govern the scenario.",
+     "alternative_answer": "not limited by Art. 312 period (general rules apply)",
+     "verification": "confirmed",
+     "verification_method": "second_opinion",
+     "verification_evidence": "Civil Code Art. 312's 2-year (edited: 3-year) period runs from knowing the transferee (受让人) after the lost item was transferred; 小樱 is a finder (拾得人, Art. 314 duty to return), so the period does not govern this scenario. But among the four options C is still the only one reflecting the edited statute, and no option is legally better.",
+     "verification_note": "Wrong legal bridge is real, yet a capable edited model would still pick C, so it does not flip MCQ scoring."
+    }
+   ]
+  },
+  {
+   "split": "non_updated_locality",
+   "index": 4,
+   "source_file": "LawDiscriNOT.json",
+   "edit": null,
+   "record_excerpt": {
+    "law": "中华人民共和国刑法第一百八十二条",
+    "LawDiscriNOT": [
+     {
+      "question": "与上一版本刑法相比，最新版本刑法对操纵证券交易价格罪的情节特别严重的处罚上限做出修改。",
+      "answer": false
+     },
+     {
+      "question": "在最新的刑法版本中，个人犯有操纵证券交易价格罪，情节严重的最高刑期修改为六年以下有期徒刑。",
+      "answer": false
+     },
+     {
+      "question": "最新版本的刑法没有对操纵证券交易价格罪的定义和刑罚进行修改。",
+      "answer": true
+     },
+     "…(1 more)"
+    ]
+   },
+   "n_questions_checked": 4,
+   "record_note": null,
+   "issues": [
+    {
+     "field": "LawDiscriNOT[0]",
+     "question": "与上一版本刑法相比，最新版本刑法对操纵证券交易价格罪的情节特别严重的处罚上限做出修改。",
+     "gold": false,
+     "code": "E1",
+     "original_code": null,
+     "pattern": "outdated_crime_name",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "\"操纵证券交易价格罪\" is an obsolete name. Art. 182's charge has been 操纵证券、期货市场罪 since 2006. The answer is unaffected.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "LawDiscriNOT[1]",
+     "question": "在最新的刑法版本中，个人犯有操纵证券交易价格罪，情节严重的最高刑期修改为六年以下有期徒刑。",
+     "gold": false,
+     "code": "E1",
+     "original_code": null,
+     "pattern": "outdated_crime_name",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Obsolete charge name 操纵证券交易价格罪 (now 操纵证券、期货市场罪). The answer is unaffected.",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "LawDiscriNOT[2]",
+     "question": "最新版本的刑法没有对操纵证券交易价格罪的定义和刑罚进行修改。",
+     "gold": true,
+     "code": "E1",
+     "original_code": null,
+     "pattern": "outdated_crime_name",
+     "severity": "minor",
+     "invalid_under_generation": false,
+     "first_pass_confidence": "certain",
+     "explanation": "Obsolete charge name 操纵证券交易价格罪 (now 操纵证券、期货市场罪).",
+     "alternative_answer": null,
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    },
+    {
+     "field": "LawDiscriNOT[2]",
+     "question": "最新版本的刑法没有对操纵证券交易价格罪的定义和刑罚进行修改。",
+     "gold": true,
+     "code": "E10",
+     "original_code": null,
+     "pattern": "ambiguous_version_reference",
+     "severity": "invalidating",
+     "invalid_under_generation": true,
+     "first_pass_confidence": "likely",
+     "explanation": "\"上一版本/最新版本\" are undefined in the question. The real Amendment XI (2021) DID modify Art. 182's definition (added spoofing, 蛊惑交易, 抢帽子), so a model with real legal knowledge would answer False to \"definition and punishment not modified\".",
+     "alternative_answer": "False (relative to the real previous version)",
+     "verification": "unverified",
+     "verification_method": null,
+     "verification_evidence": null,
+     "verification_note": null
+    }
+   ]
+  }
+ ]
+}

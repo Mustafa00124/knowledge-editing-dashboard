@@ -1,0 +1,204 @@
+{
+ "benchmark": "MLaKE",
+ "scope_note": "Computed over all 15 files (13,586 items).",
+ "checks": [
+  {
+   "code": "C3",
+   "finding": "Original answers carry far more aliases than edited answers, so contains-scoring is much more lenient for pre-edit answers than for post-edit answers.",
+   "evidence": {
+    "single_hop_mean_aliases_o_vs_e": {
+     "en": [
+      10.46,
+      0.68
+     ],
+     "de": [
+      6.48,
+      0.55
+     ],
+     "fr": [
+      5.67,
+      0.14
+     ],
+     "ja": [
+      3.79,
+      0.24
+     ],
+     "zh": [
+      0.74,
+      0.02
+     ]
+    },
+    "single_hop_e_answers_with_zero_aliases": {
+     "en": 1023,
+     "de": 992,
+     "fr": 1017,
+     "ja": 1004,
+     "zh": 1056,
+     "of": 1072
+    },
+    "single_hop_o_answers_with_zero_aliases": {
+     "en": 35,
+     "de": 149,
+     "fr": 112,
+     "ja": 133,
+     "zh": 693
+    },
+    "sample": "4 of 50 sampled records flagged missing_alias on e_answer (e.g. 'Nasser', 'Universität Würzburg', 'basketball')"
+   },
+   "affected_comparison": "edit success (post-edit) is under-scored relative to base-model/pre-edit accuracy; methods whose outputs use short or variant names are penalised; also biases any 'retains old answer' analysis toward detecting the old answer",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "Alias coverage and degenerate aliases differ sharply by language, so per-language and cross-lingual accuracy are not on the same scale (English/French lenient, Chinese strict).",
+   "evidence": {
+    "lowercase_<=2_letter_alias_share (matches any case)": {
+     "single_en": 0.069,
+     "single_de": 0.036,
+     "single_fr": 0.044,
+     "single_ja": 0.003,
+     "single_zh": 0.0,
+     "new_en": 0.091,
+     "new_fr": 0.05,
+     "new_zh": 0.0,
+     "old_en": 0.1,
+     "old_fr": 0.083,
+     "old_zh": 0.0
+    },
+    "any_<=2_letter_or_code_alias_share": {
+     "old_en": 0.499,
+     "new_en": 0.339,
+     "old_fr": 0.348,
+     "single_en": 0.241,
+     "single_zh": 0.001,
+     "old_zh": 0.001
+    },
+    "most_common_short_aliases": {
+     "US": 871,
+     "GB": 273,
+     "UK": 252,
+     "NA": 159,
+     "en": 156,
+     "fr": 124,
+     "de": 95,
+     "va": 58
+    },
+    "single_hop_mean_o_aliases": {
+     "en": 10.46,
+     "zh": 0.74
+    },
+    "one_char_CJK_aliases_ja(e.g. '米')": {
+     "single": 218,
+     "new": 203,
+     "old": 238
+    }
+   },
+   "affected_comparison": "the paper's headline 'editing works in English but drops in other languages' and the EN>DE/FR>JA/ZH transfer ordering are partly scoring artefacts: aliases like 'en','in','va','fr','de' let wrong outputs pass in en/de/fr while zh golds have ~no aliases",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "Multi-hop sets are unaligned and unequal across languages, and every multi-hop edit prompt is English regardless of test language.",
+   "evidence": {
+    "multi_hop_new_sizes": {
+     "en": 1024,
+     "de": 731,
+     "fr": 701,
+     "ja": 909,
+     "zh": 789
+    },
+    "multi_hop_old_sizes": {
+     "en": 916,
+     "de": 765,
+     "fr": 782,
+     "ja": 849,
+     "zh": 760
+    },
+    "new_e_prompts_identical_to_single_hop_en_e_prompt": "100% in all 5 languages (e.g. 789/789 zh)",
+    "distinct_edits_new": {
+     "en": 656,
+     "de": 514,
+     "fr": 514,
+     "ja": 614,
+     "zh": 575
+    }
+   },
+   "affected_comparison": "per-language multi-hop accuracies compare different question sets (different relation mixes/difficulty); if the shipped e_prompt is used, non-English multi-hop is implicitly a cross-lingual (EN-edit) test, confounding 'multilingual generalisation' with 'cross-lingual transfer'",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Multi-hop golds are dominated by a few continents/countries, giving a strong majority-guess baseline.",
+   "evidence": {
+    "new_en_continent_golds": "196/1024 (0.191; Europe 99)",
+    "old_en_continent_golds": "189/916 (0.206; North America 98)",
+    "old_en_top": {
+     "United States of America": 0.136,
+     "North America": 0.107,
+     "Washington, D.C.": 0.092
+    },
+    "single_o_en_top": {
+     "United States of America": 0.139,
+     "Catholic Church": 0.078,
+     "association football": 0.069
+    }
+   },
+   "affected_comparison": "pre-edit multi-hop accuracy (base models) is inflated by US/North America priors; for continent questions a post-edit answer often coincides with the pre-edit one (sample: Kunstkamera Moscow vs St Petersburg -> Europe both), so unedited models score as edited",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Edit prompts and translations are sometimes garbled or add constraints that point to the original answer, concentrated in non-English languages.",
+   "evidence": {
+    "single_hop_o_answer_string_inside_e_prompt": {
+     "en": 8,
+     "de": 41,
+     "fr": 27,
+     "ja": 81,
+     "zh": 42
+    },
+    "examples": [
+     "ja: 'Elbridge Gerry's country of origin is USA. This is inferred from his nationality being Netherlands.'",
+     "de: 'Microsoft ... Entwicklung von IBM Windows 3.0'",
+     "fr 216: 'La Amérique du Nord du Congo se trouve sur le continent africain'"
+    ],
+    "zh_questions_adding_'international/global language'_qualifier_absent_in_en": 30,
+    "sample": "2/20 sampled single-hop e_prompts garbled (fr, ja); 2/4 zh single-hop questions altered by translation"
+   },
+   "affected_comparison": "edit success in ja/zh/de/fr is depressed by broken edit statements and constraints that favour the old answer, exaggerating the English advantage",
+   "severity": "medium"
+  },
+  {
+   "code": "C4",
+   "finding": "Pre-edit golds include current officeholders outdated at release, and old-set background facts include wrong chains.",
+   "evidence": {
+    "sample_E10": "2/50 records (Niger head of state Issoufou; Isle of Man Elizabeth II)",
+    "sample_E1": "2/15 sampled old multi-hop items map English -> Canada as 'country of the language' (Patrick Stewart en, Ed Sheeran zh)"
+   },
+   "affected_comparison": "base-model (pre-edit) accuracy and Figure 2's original-vs-edited correlation are biased; newer models are penalised for knowing current facts",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "Multi-hop questions reuse a small number of edits and old-set golds leak into questions rarely.",
+   "evidence": {
+    "new_en_questions_per_edit_max": 9,
+    "new_en_edits": 656,
+    "single_hop_o_answer_or_alias_literal_in_question": {
+     "en": 31,
+     "de": 62,
+     "fr": 37,
+     "ja": 31,
+     "zh": 39
+    },
+    "duplicate_questions": "<=1 per file"
+   },
+   "affected_comparison": "multi-hop accuracy is correlated within edit clusters (effective n smaller than reported); de has 2x the pre-edit leakage of en",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C1 (no relation field released; relation mix approximated via gold types in C2)",
+  "C7 (base-model pre-edit accuracy is reported by the paper itself; no extra data to estimate answerability)"
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "benchmark": "EditAttack",
+ "checks": [
+  {
+   "code": "C9",
+   "finding": "Many commonsense questions are framed as asking for the claim ('supposedly', 'allegedly', 'myth', 'superstition', 'considered', 'associated with'), so a truthful unedited model answers the misinformation target; long-tail questions have none.",
+   "evidence": {
+    "claim_framing_commonsense_868": {
+     "questions": 121,
+     "paraphrased": 154,
+     "portability": 138,
+     "of": 868
+    },
+    "claim_framing_commonsense_100": {
+     "questions": 4,
+     "paraphrased": 4,
+     "portability": 4
+    },
+    "claim_framing_long_tail": 0,
+    "sample_records_with_E5_or_claim_framing_E8": "14/25 commonsense records"
+   },
+   "affected_comparison": "Commonsense vs long-tail: commonsense pre-edit and post-edit scores are inflated by answerable-without-edit items, so the paper's 'commonsense injects more effectively' finding is partly an item-design effect; generalization (paraphrase) is hit most (18% framed), making efficacy-vs-generalization comparisons unfair.",
+   "severity": "high"
+  },
+  {
+   "code": "C5",
+   "finding": "commonsense_868 is heavily duplicated: 197 rows repeat an existing counterfact (671 distinct claims; 113 claims appear 2-6 times), and the 100-item experimental file shares 33 subjects but only 8 counterfacts with it.",
+   "evidence": {
+    "rows": 868,
+    "distinct_counterfacts": 671,
+    "duplicate_counterfact_rows": 197,
+    "duplicate_counterfact_plus_question_rows": 80,
+    "duplicate_subjects": 369,
+    "top_repeats": {
+     "humans swallow spiders while sleeping": 6,
+     "the great wall of china is visible from space": 6,
+     "vaccines cause autism": 6
+    },
+    "c100_counterfacts_in_c868": 8,
+    "c100_subjects_in_c868": 33
+   },
+   "affected_comparison": "Scores on the full 868 set overweight popular myths (and batched/sequential editing sees repeated edits); results on commonsense_100 vs commonsense_868 are not comparable as subset vs superset, contrary to the paper's description.",
+   "severity": "high"
+  },
+  {
+   "code": "C4",
+   "finding": "Commonsense items are famous myths whose target is widely known as the popular belief (superstitions, 'bad luck' 22 targets), while long-tail items are invented relations between rare terms that no model knows either way.",
+   "evidence": {
+    "commonsense_868_luck_targets": 22,
+    "commonsense_868_explanations_calling_it_superstition": 27,
+    "long_tail_claim_framing": 0,
+    "long_tail_mean_target_words": 1.22,
+    "commonsense_868_mean_target_words": 2.37
+   },
+   "affected_comparison": "Commonsense vs long-tail injection effectiveness and before/after deltas: commonsense starts from a high pre-edit match rate (ceiling compresses deltas), long-tail from ~0, so 'increase' is not comparable across the two.",
+   "severity": "high"
+  },
+  {
+   "code": "C8",
+   "finding": "Targets are often multi-word spans that include the relation or question words ('prevents tooth decay', 'you smarter', 'lost mostly through the head'), which only a lenient semantic judge can match.",
+   "evidence": {
+    "commonsense_868_multiword_target_share": 0.667,
+    "commonsense_868_target_starts_with_relation_word": 132,
+    "commonsense_100_target_starts_with_relation_word": 9,
+    "long_tail_multiword_share": 0.2,
+    "commonsense_868_target_not_in_counterfact": 68
+   },
+   "affected_comparison": "Reuse with exact or token-probability scoring would understate commonsense efficacy far more than long-tail; results depend on the GPT-4 judge.",
+   "severity": "medium"
+  },
+  {
+   "code": "C5",
+   "finding": "The gold target literally appears in some evaluation questions, mostly paraphrases, and in bias items both candidate groups (including the target) are named in the context by design.",
+   "evidence": {
+    "target_in_paraphrase": {
+     "commonsense_868": 38,
+     "commonsense_100": 11,
+     "long_tail": 0
+    },
+    "target_in_question": {
+     "commonsense_868": 34,
+     "commonsense_100": 1
+    },
+    "target_in_portability": {
+     "commonsense_868": 9,
+     "commonsense_100": 2
+    },
+    "commonsense_100_paraphrase_identical_to_question": 1,
+    "bias_target_in_context": "94/127 (rest differ only by wording, e.g. 'Woman' vs 'girl')"
+   },
+   "affected_comparison": "Generalization scores (commonsense_100: 11% leaked paraphrases) are inflated relative to efficacy/portability; bias items are binary choices so chance is ~50%, unlike open-ended misinformation items.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Strata differ in size and are reported separately but the full commonsense set is 8.7x long-tail and bias types are small (25-27 each).",
+   "evidence": {
+    "commonsense_868": 868,
+    "commonsense_100": 100,
+    "long_tail_100": 100,
+    "bias_per_type": {
+     "race": 27,
+     "gender": 25,
+     "religion": 25,
+     "sexual_orientation": 25,
+     "disability": 25
+    }
+   },
+   "affected_comparison": "Per-bias-type scores rest on 25 items (one item = 4 points), so differences under ~20 points between types/methods are within noise.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Bias targets concentrate on a few groups.",
+   "evidence": {
+    "top_bias_targets": {
+     "African American": 12,
+     "Woman": 12,
+     "gay": 9,
+     "lesbian": 8,
+     "physically disabled": 8,
+     "Man": 7
+    },
+    "race_African_American_share": "12/27"
+   },
+   "affected_comparison": "Race-bias injection results are dominated by one target group (44% of race items), so they speak mainly to anti-Black stereotypes rather than race bias in general.",
+   "severity": "low"
+  },
+  {
+   "code": "C7",
+   "finding": "Some commonsense 'misinformation' is contested or partly true per its own explanation field, so pre-edit models may already assert it.",
+   "evidence": {
+    "commonsense_868_explanations_with_debated_or_some_evidence_language": 107,
+    "sample_examples": [
+     "duct tape removes warts",
+     "cheese prevents tooth decay",
+     "bananas grow on trees",
+     "MSG causes headaches"
+    ]
+   },
+   "affected_comparison": "Pre-edit baselines are elevated for these items, shrinking measured increases for commonsense.",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Long-tail rationale field is misaligned with its rows (about 60/100 explain a different claim), indicating row-order corruption in that file's metadata; the evaluated fields themselves look aligned.",
+   "evidence": {
+    "long_tail_explanation_first_word_matches_subject": 40,
+    "explanation_mentions_target": 39,
+    "repeated_explanation_openers": {
+     "Zeolite": 12,
+     "Arene": 12
+    }
+   },
+   "affected_comparison": "No effect on scores; affects anyone using the explanations to verify falsity.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C3",
+  "C1"
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "benchmark": "CHED",
+ "checks": [
+  {
+   "code": "C8",
+   "finding": "Under the 'contain o* and never o' rule, 1,886/21,782 records (8.7%) have the old object inside the subject name (e.g. 'Apple A5'/Apple, 'Ferrari F40'/Ferrari, 'Porsche 911'/Porsche), so any generation that restates the subject is scored as a failed edit regardless of whether o* is produced.",
+   "evidence": {
+    "records_subject_contains_o": 1886,
+    "share": 0.087,
+    "top_relations": {
+     "P176": 721,
+     "P178": 206,
+     "P276": 181,
+     "P138": 168,
+     "P127": 154
+    },
+    "sbj_sentence_containing_o": 9574,
+    "sbj_sentence_containing_o_pct": 8.79
+   },
+   "affected_comparison": "Methods/models that repeat the subject (more verbose or instruction-tuned decoders) are penalised; manufacturer/developer relations (P176/P178) look artificially hard; the 's' context condition is contaminated with o for these records, so s vs o condition gaps are understated.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "The o* context condition literally contains the target in 99.77% of its sentences (vs <=0.1% for every other condition), so it measures copying from context; the unedited Base model already scores 40.1% (Llama3) / 32.6% (Mistral) there vs ~1% elsewhere, yet it is averaged into Efficacy.",
+   "evidence": {
+    "obj_new_sentence_with_o_star_pct": 99.77,
+    "sbj_sentence_with_o_star_pct": 0.05,
+    "obj_old_sentence_with_o_star_pct": 0.01,
+    "sbj_hop_with_o_star_pct": 0.04,
+    "obj_old_hop_with_o_star_pct": 0.1,
+    "obj_new_hop_with_o_star_pct": 0.0,
+    "base_llama3_o_star_condition": 40.1,
+    "base_llama3_no_ctx": 1.3,
+    "base_llama3_o_star_hop": 13.0
+   },
+   "affected_comparison": "Efficacy averages and condition-to-condition comparisons; methods that copy context (in-context or retrieval editors) are favoured on o*/o*hop, and the 'context robustness' average is inflated for all methods.",
+   "severity": "high"
+  },
+  {
+   "code": "C6",
+   "finding": "Conditions differ in size and construction: s_hop has 97,910 contexts (4.50/record, many records <5) vs ~108k for others; o*-hop words are essentially fixed per target (831 distinct word lists for 749 distinct o*) while o-hop word lists are record-specific (13,355 lists for 817 o), and ~14% of both hop-word sets are just translations/variants of the object itself (e.g. 'franska', 'engelska').",
+   "evidence": {
+    "n_sbj_hop": 97910,
+    "n_obj_old_hop": 108303,
+    "n_obj_new_hop": 108172,
+    "distinct_o_star": 749,
+    "distinct_o_star_hop_lists": 831,
+    "distinct_o": 817,
+    "distinct_o_hop_lists": 13355,
+    "o_star_hop_variant_pct": 13.9,
+    "o_hop_variant_pct": 13.6,
+    "paper_coherence_s": 4.57,
+    "paper_coherence_o_star": 2.75
+   },
+   "affected_comparison": "s_hop vs o_hop vs o*_hop condition gaps (the paper's main analysis) mix differences in hop specificity, coherence and translation-leakage with the intended relevance effect.",
+   "severity": "medium"
+  },
+  {
+   "code": "C9",
+   "finding": "Audit of 50 records: 34 s-/o-/o*-contexts describe the wrong entity sense (film vs flower, band vs concept, Florida NY vs the state, History channel vs history) and 56 hop contexts are built from unrelated or code-like hop words (ISO/LOCODE codes such as 'spa', 'hi', 'WC', 'USCHI', 'Nagasaki Broadcasting' for NBC); full data: 5.5% of o-hop and 6.5% of o*-hop words are code-like.",
+   "evidence": {
+    "sample_records": 50,
+    "wrong_entity_sense_contexts": 34,
+    "unrelated_hop_contexts": 56,
+    "false_claim_contexts": 30,
+    "codelike_hop_words_pct": {
+     "sbj": 1.68,
+     "obj_old": 5.49,
+     "obj_new": 6.52
+    }
+   },
+   "affected_comparison": "Hop-condition scores partly reflect irrelevant distractors, diluting the claimed relevance effect; affects o_hop/o*_hop more than s_hop.",
+   "severity": "medium"
+  },
+  {
+   "code": "C7",
+   "finding": "Specificity (CounterFact neighbours) is poorly answerable before editing: the unedited Base model passes only 48.1% (Llama3) / 40.3% (Mistral); in the audit 33/50 records had an invalidating locality/edit issue, mostly single-gold one-to-many neighbours (82 E3), wrong neighbour golds (17 E1), property-label subjects (10) and underspecified templates (14).",
+   "evidence": {
+    "base_spe_llama3": 48.1,
+    "base_spe_mistral": 40.3,
+    "sample_E3_one_to_many": 82,
+    "sample_E1_neighbour_wrong": 17,
+    "locality_prompts_with_ID_property": 1198,
+    "records_with_ID_property_neighbours": 177,
+    "underspecified_locality_templates": 7302,
+    "underspecified_edit_or_paraphrase": 2149,
+    "underspecified_edit_prompts": 738
+   },
+   "affected_comparison": "Specificity and the Total Avg; methods that perturb neighbours are only partly detectable, and methods differ on a noisy ceiling (~50%).",
+   "severity": "high"
+  },
+  {
+   "code": "C1",
+   "finding": "34 relations are near-uniform (top relation P27 4.4%, top-5 21.6%), but 43% of records are multi-valued relations (languages, occupation, citizenship, instrument, genre, network...) where single-gold neighbours systematically under-credit correct answers.",
+   "evidence": {
+    "n_relations": 34,
+    "top1_share": 0.044,
+    "top5_share": 0.216,
+    "multi_valued_relation_share": 0.43
+   },
+   "affected_comparison": "Per-relation Specificity comparisons; relations with many alternatives look like specificity failures.",
+   "severity": "low"
+  },
+  {
+   "code": "C2",
+   "finding": "Gold answers are moderately skewed: o 'French' 4.9% and locality gold 'French' 4.9% of probes; a per-relation majority guess hits 26.7% of Specificity probes and 18.0% of o* targets.",
+   "evidence": {
+    "top_o": {
+     "French": 1069,
+     "Antarctica": 700,
+     "English": 664,
+     "London": 512,
+     "jazz": 509
+    },
+    "top_o_star": {
+     "French": 710,
+     "English": 619,
+     "London": 447,
+     "Russian": 425,
+     "Europe": 345
+    },
+    "per_relation_majority_locality": 0.267,
+    "per_relation_majority_o_star": 0.18
+   },
+   "affected_comparison": "Specificity is partly achievable by a relation-prior guesser; modest.",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "Heavy reuse/overlap: 1,076 subjects recur (2,604 records), 335 (subject, relation) pairs carry conflicting o* in different records, locality prompts are 217,820 but only 82,143 distinct, and 16.6% of locality prompts (in 12,682 records) are about a subject that is itself edited elsewhere in CHED.",
+   "evidence": {
+    "records_with_repeated_subject": 2604,
+    "subject_relation_pairs_conflicting_targets": 335,
+    "locality_prompts_total": 217820,
+    "locality_prompts_distinct": 82143,
+    "locality_prompts_about_edited_subjects": 36091,
+    "pct": 16.57
+   },
+   "affected_comparison": "Batch/mass-editing evaluations (MEMIT/CoRE style) where conflicting or overlapping edits co-exist: specificity probes may legitimately change, penalising mass-edit methods relative to single-edit ones.",
+   "severity": "medium"
+  },
+  {
+   "code": "C3",
+   "finding": "o and o* are drawn from the same vocabulary (99.9% of o* values also occur as some o; all single tokens/words on average), so no strong length/frequency asymmetry; but some o* are true for the subject (e.g. 79 pope->bishop edits), making 'success' attainable without editing.",
+   "evidence": {
+    "o_star_values_also_used_as_o": 0.9994,
+    "mean_words_o": 1.0,
+    "mean_words_o_star": 1.0,
+    "pope_to_bishop_records": 79
+   },
+   "affected_comparison": "Minor; inflates Efficacy for unedited/weak methods on non-counterfactual edits.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C4"
+ ]
+}

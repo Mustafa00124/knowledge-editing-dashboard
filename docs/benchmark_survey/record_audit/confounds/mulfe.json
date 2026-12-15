@@ -1,0 +1,174 @@
+{
+ "benchmark": "MULFE",
+ "checks": [
+  {
+   "code": "C8",
+   "finding": "Scoring is single-gold, case- and format-sensitive teacher-forced exact match, and answer length/format complexity grows with level, so the level 1 > 2 > 3 decline that is the paper's headline partly reflects answer-format difficulty rather than generalisation.",
+   "evidence": {
+    "mean_answer_words": {
+     "L1": 1.46,
+     "L2": 1.87,
+     "L3": 2.39
+    },
+    "answers_>=3_words": {
+     "L1": "31/436 (7.1%)",
+     "L2": "197/910 (21.6%)",
+     "L3": "297/954 (31.1%)"
+    },
+    "answers_>=5_words": {
+     "L1": 9,
+     "L2": 38,
+     "L3": 110
+    },
+    "list_answers_with_comma_or_and": {
+     "L1": 7,
+     "L2": 101,
+     "L3": 95
+    },
+    "answer_not_verbatim_in_doc": {
+     "L1": 6,
+     "L2": 20,
+     "L3": 138
+    },
+    "audit_E3_alias_or_format_issues": {
+     "L1": 2,
+     "L2": 28,
+     "L3": 30
+    },
+    "audit_invalidating_probe_rate": {
+     "L1": "15/44",
+     "L2": "42/107",
+     "L3": "42/96"
+    }
+   },
+   "affected_comparison": "Level 1 vs 2 vs 3 comparisons (higher levels penalised by format); Edit-In-Context and generation-style methods vs teacher-forced likelihood methods; comparisons with benchmarks that use alias sets.",
+   "severity": "high"
+  },
+  {
+   "code": "C9",
+   "finding": "Many probes are answerable without the edit (name/template/background giveaways, answers shown in options, Yes/No), and these concentrate in level 1, inflating it and the Before-Editing baseline.",
+   "evidence": {
+    "audit_sample_probes": 247,
+    "E5_guessable": 33,
+    "E4_leakage": 3,
+    "E5_by_level": {
+     "L1": "12/44 (27%)",
+     "L2": "11/107 (10%)",
+     "L3": "10/96 (10%)"
+    },
+    "yes_no_probes_full_test": {
+     "L3": 24,
+     "L1": 0,
+     "L2": 0
+    },
+    "answer_string_in_query_full_test": {
+     "L1": 8,
+     "L2": 18,
+     "L3": 28
+    },
+    "probes_with_options_in_query_full_test": 22
+   },
+   "affected_comparison": "Level-1 efficacy and edit-success deltas over Before-Editing are overstated; methods are compared on a level-1 score that is partly prior-driven.",
+   "severity": "medium"
+  },
+  {
+   "code": "C6",
+   "finding": "Level labels only partly follow the paper's definitions, and level mix differs by subset, so per-level averages mix item types.",
+   "evidence": {
+    "L1_single_blank_clozes_literal_in_doc_punct_insensitive": "309/436 (70.9%)",
+    "L2_literal_fragments": 2,
+    "edits_without_L1_probe": 44,
+    "edits_without_L3_probe": 11,
+    "level_share_ei": {
+     "L1": 0.195,
+     "L2": 0.339,
+     "L3": 0.466
+    },
+    "level_share_dune": {
+     "L1": 0.187,
+     "L2": 0.426,
+     "L3": 0.388
+    },
+    "probes_per_edit": {
+     "ei": 9.4,
+     "dune": 7.5
+    },
+    "audit_examples": "same question labelled L2 and L3 in record 105; near-literal fragments labelled L3 in 21, 115"
+   },
+   "affected_comparison": "Per-level breakdowns; probe-micro-averaged overall EM weights EI edits (9.4 probes/edit) above DUNE (7.5).",
+   "severity": "medium"
+  },
+  {
+   "code": "C4",
+   "finding": "The two source subsets differ in recency and fictionality: EI docs are 2020-21 TV/event descriptions plus fictional entities, DUNE docs are 2022 news; models with later cut-offs already know much of the content, and the paper reports only GPT-J/GPT-2/Neo/LLaMA-2 without splitting by subset.",
+   "evidence": {
+    "dune_max_year_2022": 192,
+    "dune_total": 200,
+    "ei_max_year_2020_2021": 36,
+    "ei_no_year": 36,
+    "ei_total": 85,
+    "ei_fictional_example": "record 52 'James R. Iverman' (altered Polk biography)",
+    "dune_country_tag_top": {
+     "Philippines": 33,
+     "Turkey": 28,
+     "United Kingdom": 27,
+     "Bolivia": 14,
+     "South Africa": 13
+    }
+   },
+   "affected_comparison": "Comparisons across base models with different cut-offs (LLaMA-2 likely knows 2020-22 facts, so Before-Editing and efficacy are inflated vs GPT-J); reuse with modern LLMs makes DUNE/EI largely pre-known.",
+   "severity": "medium"
+  },
+  {
+   "code": "C2",
+   "finding": "Answer prior is moderately concentrated on a few country names because DUNE is dominated by a few country-tagged news streams.",
+   "evidence": {
+    "top_answers": {
+     "Turkey": 32,
+     "2020": 17,
+     "Philippines": 16,
+     "South Africa": 15,
+     "No": 14,
+     "Netflix": 13,
+     "United Kingdom": 13
+    },
+    "n_probes": 2300,
+    "top1_share": 0.014,
+    "within_record_repeated_answers": 533
+   },
+   "affected_comparison": "Minor: a constant guess scores at most 1.4% EM; repeated answers within an edit (533) let a method that memorises one string score several probes.",
+   "severity": "low"
+  },
+  {
+   "code": "C9",
+   "finding": "Some DUNE edits contain real-world factual errors and present-tense time-dependent probes, harmless for consistency scoring but a problem for reuse as real-world updates.",
+   "evidence": {
+    "audit_E1": 8,
+    "audit_E1_records": [
+     "108 (133 vs actual 132 killed)",
+     "172 (meeting location, needs_lookup)"
+    ],
+    "audit_E10": 5
+   },
+   "affected_comparison": "Reuse as factual-update data or with models that know the true facts.",
+   "severity": "low"
+  },
+  {
+   "code": "C5",
+   "finding": "No test/dev/train doc overlap; duplication is within edits (near-duplicate probes and repeated answers).",
+   "evidence": {
+    "test_doc_in_dev": 0,
+    "test_doc_in_train": 0,
+    "within_record_exact_duplicate_queries": 0,
+    "within_record_repeated_answers": 533
+   },
+   "affected_comparison": "Near-duplicate probes weight some facts more heavily in level averages.",
+   "severity": "low"
+  }
+ ],
+ "not_applicable": [
+  "C1 (no relation schema; free-text edits)",
+  "C3 (no old/new target pairs; adding/updating free text)",
+  "C7 (efficacy probes are new information; specificity probes are filtered per model to be 100% known)"
+ ]
+}
