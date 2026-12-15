@@ -28,6 +28,19 @@ Hugging Face datasets are fetched file by file over HTTPS with the standard
 library only (set `HF_TOKEN` for gated ones). Re-running skips what is
 already there.
 
+After downloading, unpack the three archives into
+`external/benchmark_survey/_unzipped/<same folder>/` (the paths
+`dataset_inventory.json` expects) and convert the parquet files once, so the
+dashboard can read them:
+
+```bash
+venvs/easyedit_venv/bin/python scripts/convert_survey_parquet.py
+```
+
+The dashboard's Datasets page shows them under "Other datasets", sorted into
+type buckets (`dashboard/backend/survey_datasets.py`), with each benchmark's
+record-audit rate.
+
 Notes:
 - The downloaded repositories are third-party: read their data, don't run
   their code.

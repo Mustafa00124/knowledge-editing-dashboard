@@ -206,6 +206,11 @@ export const api = {
   // scripts/setup.py downloads (UniEdit, DUnE).
   datasets: () => req('/datasets'),
   datasetFiles: (benchmark) => req(`/datasets/${benchmark}/files`),
+  // "Other datasets": type buckets and the literature survey's downloads.
+  datasetBuckets: () => req('/dataset-buckets'),
+  surveyDatasetFiles: (key) => req(`/survey-datasets/${encodeURIComponent(key)}/files`),
+  surveyDatasetPreview: (key, file, offset = 0, limit = 20) =>
+    req(`/survey-datasets/${encodeURIComponent(key)}/preview?file=${encodeURIComponent(file)}&offset=${offset}&limit=${limit}`),
   // What "full" means for one dataset file, so the drawer can cap the batch
   // size with it.
   datasetRecordCount: (path) => req(`/datasets/record-count?path=${encodeURIComponent(path)}`),

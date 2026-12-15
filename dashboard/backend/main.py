@@ -18,6 +18,7 @@ from starlette.responses import JSONResponse
 
 import config
 import datasets_reader
+import survey_datasets
 import downloads
 import environment
 import formal_freshness
@@ -1689,6 +1690,31 @@ def get_dataset_files(benchmark: str):
 @app.get("/api/datasets/{benchmark}/preview")
 def get_dataset_preview(benchmark: str, file: str, offset: int = 0, limit: int = 20, key: Optional[str] = None):
     return datasets_reader.preview(benchmark, file, offset, limit, key)
+
+
+# Datasets page, "Other datasets": type buckets over our benchmarks and the
+# literature survey's downloads (survey_datasets.py).
+@app.get("/api/dataset-buckets")
+def get_dataset_buckets():
+    return survey_datasets.catalog()
+
+
+@app.get("/api/survey-datasets/{key}/files")
+def get_survey_dataset_files(key: str):
+    try:
+        return survey_datasets.list_files(key)
+    except KeyError:
+        raise HTTPException(404, "unknown benchmark")
+
+
+@app.get("/api/survey-datasets/{key}/preview")
+def get_survey_dataset_preview(key: str, file: str, offset: int = 0, limit: int = 20):
+    try:
+        return survey_datasets.preview(key, file, max(0, offset), max(0, min(limit, 50)))
+    except KeyError:
+        raise HTTPException(404, "unknown benchmark")
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
 
 
 # ---------------------------------------------------------------- models

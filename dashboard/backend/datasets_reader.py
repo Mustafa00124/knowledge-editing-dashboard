@@ -91,7 +91,12 @@ def preview(benchmark, rel_path, offset=0, limit=20, key=None):
     path = _resolve(benchmark, rel_path)
     if not path.exists():
         return {"error": "not found", "total": 0, "offset": offset, "limit": limit, "records": []}
+    return preview_path(path, offset, limit, key)
 
+
+def preview_path(path, offset=0, limit=20, key=None):
+    """One page of a .json or .jsonl file already checked to be readable
+    (survey_datasets.py pages the survey's downloads with it too)."""
     if path.suffix == ".jsonl":
         records = []
         total = 0
@@ -105,8 +110,11 @@ def preview(benchmark, rel_path, offset=0, limit=20, key=None):
                     records.append(json.loads(line))
         return {"total": total, "offset": offset, "limit": limit, "records": records}
 
-    data = _load_json(path)
+    return page_data(_load_json(path), offset, limit, key)
 
+
+def page_data(data, offset=0, limit=20, key=None):
+    """One page of already-parsed JSON, by the shapes below."""
     # e.g. trivia_qa_test.json: {"success": [...], "locality": [...]} -
     # two unrelated-length lists under named keys, not one shape. `key`
     # picks which list is actually being paged over.

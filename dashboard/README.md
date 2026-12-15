@@ -812,10 +812,25 @@ renderers in `frontend/src/lib/datasetCatalog.js`. UniEdit includes all 25
 domains in both train and test splits, with paged edit, generality, and
 locality views and expandable source JSON.
 
-Three "?" panels sit on that page. Each benchmark pill has one for its
+The page opens on a switch, **Sid's Dataset | Other datasets** (remembered
+in localStorage). "Other datasets" first asks for a type bucket (single
+facts, multi-hop and ripple effects, rules and logic, multilingual, time,
+context and robustness, long-form and domain text, commonsense), then lists
+that bucket's benchmarks: the fourteen above plus the literature survey's
+downloads under `../external/benchmark_survey/` (fetched by
+`docs/benchmark_survey/download_datasets.py`). Buckets and the
+survey-to-curated links are in `backend/survey_datasets.py`, served at
+`/api/dataset-buckets`; it reads only the files
+`docs/benchmark_survey/dataset_inventory.json` names (never pickles), pages
+JSON, JSONL, CSV and text, and parquet once converted by
+`scripts/convert_survey_parquet.py`. A survey benchmark is shown field by
+field (`SurveyDatasetView.jsx`) with its record-audit rate; one we also
+curate keeps its curated view, with "Release files" a tab away.
+
+Three "?" panels sit on that page. Each curated benchmark pill has one for its
 paper and citations (`publishedBenchmarks.js`), Sid's Dataset has one for
-its categorization axes (`sidsDatasetTaxonomy.js`), and the Published
-Datasets heading has one comparing query form, multiple choice and
+its categorization axes (`sidsDatasetTaxonomy.js`), and the Other datasets
+"Type" heading has one comparing query form, multiple choice and
 ground-truth answer length across all fourteen
 (`datasetQueryFormats.js`). The lengths in that last one were measured off
 the dataset files rather than taken from papers, and each row names the

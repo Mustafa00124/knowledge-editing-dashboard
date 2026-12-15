@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { datasetCategory } from '../lib/normalizeDatasetRecord.js'
-import { BENCHMARKS, BENCHMARK_GROUPS, BENCHMARK_LABELS, PAGE_SIZES } from '../lib/datasetCatalog.js'
+import { BENCHMARKS, BENCHMARK_LABELS, PAGE_SIZES } from '../lib/datasetCatalog.js'
 import { useDatasetPage } from '../lib/useDatasetPage.js'
 import TriviaQueries from '../components/dataset/TriviaQueries.jsx'
 import RecordCard from '../components/dataset/RecordCard.jsx'
@@ -11,6 +11,7 @@ import SidsDatasetInfoModal from '../components/dataset/SidsDatasetInfoModal.jsx
 import BenchmarkInfoModal from '../components/dataset/BenchmarkInfoModal.jsx'
 import QueryFormatsModal from '../components/dataset/QueryFormatsModal.jsx'
 import DownloadAction from '../components/DownloadAction.jsx'
+import SurveyDatasetView, { AuditLine } from '../components/dataset/SurveyDatasetView.jsx'
 import useDownloads from '../lib/useDownloads.js'
 
 // Only kinds of edit belong here. Locality checks aren't one (they're a
@@ -24,7 +25,24 @@ const EDIT_TYPES = [
   ['Text/Behavior Modification', 'Text / Behavior'],
 ]
 
+// The page shows one of two things: Sid's Dataset, or every other benchmark
+// (ours under datasets/ and the literature survey's, docs/benchmark_survey),
+// picked by type bucket first. The choice is remembered across visits.
+const MODE_KEY = 'datasets.mode'
+
+function bucketCount(benchmarks, id) {
+  return benchmarks.filter(b => (id === 'all' || b.bucket === id) && b.status !== 'no_data').length
+}
+
 export default function Datasets() {
+  const [mode, setModeState] = useState(() => (localStorage.getItem(MODE_KEY) === 'other' ? 'other' : 'sid'))
+  // /api/dataset-buckets: buckets plus every benchmark with its bucket, or null until loaded.
+  const [catalog, setCatalog] = useState(null)
+  const [catalogError, setCatalogError] = useState(null)
+  const [bucket, setBucket] = useState(null)
+  const [pickedKey, setPickedKey] = useState(null)
+  // For a benchmark we curate that the survey also downloaded: our view, or its release files.
+  const [curatedTab, setCuratedTab] = useState('curated')
   const [benchmark, setBenchmark] = useState('SidsDataset')
   const [category, setCategory] = useState('All types')
   const [subsetKey, setSubsetKey] = useState(BENCHMARKS[benchmark][0]?.key)
@@ -37,15 +55,11 @@ export default function Datasets() {
   // The cross-benchmark format table, which belongs to the whole published
   // group rather than to any one benchmark in it.
   const [showFormats, setShowFormats] = useState(false)
-  const publishedRowRef = useRef(null)
   // Benchmark folders actually on disk, or null until known. The catalog
   // below is static, but a fresh clone has not downloaded UniEdit or DUnE
   // (scripts/setup.py --datasets), so those are marked instead of erroring.
   const [installed, setInstalled] = useState(null)
   const missing = installed !== null && !installed.has(benchmark)
-  const benchmarkRef = useRef(benchmark)
-  benchmarkRef.current = benchmark
-  const pickedRef = useRef(false)
   const hasSubsets = BENCHMARKS[benchmark].length > 0
   const availableTypes = new Set(BENCHMARKS[benchmark].map(datasetCategory))
   const subsets = BENCHMARKS[benchmark].filter(s =>
@@ -81,30 +95,45 @@ export default function Datasets() {
   useEffect(() => {
     let live = true
     api.datasets().then((list) => {
-      if (!live) return
-      const names = new Set(list.map((d) => d.name))
-      setInstalled(names)
-      // Open on something browsable when the default is not downloaded,
-      // unless a benchmark was picked while the list was loading.
-      if (!names.has(benchmarkRef.current) && !pickedRef.current) {
-        const first = BENCHMARK_GROUPS.flatMap((g) => g.benchmarks).find((b) => names.has(b))
-        if (first) chooseBenchmark(first)
-      }
+      if (live) setInstalled(new Set(list.map((d) => d.name)))
     }).catch(() => {})
     return () => { live = false }
   }, [installedVersion])
   const effectiveViewMode = subset?.hasQueries ? viewMode : 'edit'
 
+  // Loaded the first time "Other datasets" is shown.
   useEffect(() => {
-    const row = publishedRowRef.current
-    const selected = row?.querySelector('[aria-pressed="true"]')
-    if (!selected) return
-    const bounds = row.getBoundingClientRect()
-    const pill = selected.getBoundingClientRect()
-    if (pill.left < bounds.left || pill.right > bounds.right) {
-      row.scrollBy({ left: pill.left - bounds.left - (row.clientWidth - pill.width) / 2, behavior: 'smooth' })
-    }
-  }, [benchmark])
+    if (mode !== 'other' || catalog) return
+    let live = true
+    api.datasetBuckets().then((data) => { if (live) setCatalog(data) })
+      .catch(() => { if (live) setCatalogError('Could not load the dataset list.') })
+    return () => { live = false }
+  }, [mode, catalog])
+
+  function setMode(value) {
+    setModeState(value)
+    localStorage.setItem(MODE_KEY, value)
+    if (value === 'sid') chooseBenchmark('SidsDataset')
+    else if (picked?.curated && BENCHMARKS[picked.curated]) chooseBenchmark(picked.curated)
+  }
+
+  function pick(item) {
+    setPickedKey(item.key)
+    setCuratedTab('curated')
+    if (item.curated && BENCHMARKS[item.curated]) chooseBenchmark(item.curated)
+  }
+
+  const picked = catalog?.benchmarks.find(b => b.key === pickedKey) || null
+  const members = catalog && bucket
+    ? catalog.benchmarks
+      .filter(b => bucket === 'all' || b.bucket === bucket)
+      .sort((a, b) => (a.status === 'no_data') - (b.status === 'no_data') || a.label.localeCompare(b.label))
+    : []
+  const bucketInfo = catalog?.buckets.find(b => b.id === bucket)
+  // Our curated view where we have one; the release files otherwise.
+  const curated = mode === 'other' && picked?.curated && BENCHMARKS[picked.curated] ? picked.curated : null
+  const showSurvey = mode === 'other' && picked && (!curated || curatedTab === 'release')
+  const showBenchmark = mode === 'sid' || (curated && curatedTab === 'curated')
 
   return (
     <div>
@@ -112,60 +141,89 @@ export default function Datasets() {
         <h1>Datasets</h1>
       </div>
 
-      {BENCHMARK_GROUPS.map(group => (
-        <div key={group.label} className="benchmark-group">
-          <h2 className="section-heading">
-            {group.label}
-            {/* Group-level "?", distinct from the per-benchmark ones below:
-                this one compares query form, MCQ and answer length across
-                all of them, which only reads as a table side by side. */}
-            {group.label === 'Published Datasets' && (
-              <button
-                type="button"
-                className="dataset-help-btn section-help-btn"
-                onClick={() => setShowFormats(true)}
-                aria-label="About query and answer formats across these datasets"
-                title="Query form, multiple choice and answer length, compared"
-              >
-                ?
-              </button>
-            )}
-          </h2>
-          <div
-            className={`pill-row benchmark-row${group.label === 'Published Datasets' ? ' published-benchmark-row' : ''}`}
-            ref={group.label === 'Published Datasets' ? publishedRowRef : undefined}
-            aria-label={group.label === 'Published Datasets' ? 'Published datasets, scroll horizontally' : undefined}
-            tabIndex={group.label === 'Published Datasets' ? 0 : undefined}
-          >
-            {/* The "?" is a trailing sibling styled as a superscript rather
-                than nested in the pill, since a button inside a button is
-                invalid markup. Our own dataset opens the long-form
-                categorization panel; a published one opens its paper card. */}
-            {group.benchmarks.map((b) => (
-              <span className="benchmark-with-help" key={b}>
-                <button
-                  type="button"
-                  className={`pill${b === benchmark ? ' selected' : ''}${installed && !installed.has(b) ? ' not-downloaded' : ''}`}
-                  aria-pressed={b === benchmark}
-                  onClick={() => { pickedRef.current = true; chooseBenchmark(b) }}
-                  title={installed && !installed.has(b) ? 'Not downloaded in this checkout' : undefined}
-                >
-                  {BENCHMARK_LABELS[b] || b}
-                </button>
-                <button
-                  type="button"
-                  className="dataset-help-btn"
-                  onClick={() => setInfoFor(b)}
-                  aria-label={`About ${BENCHMARK_LABELS[b] || b}`}
-                  title={b === 'SidsDataset' ? 'Overview, rubrics and categorization' : 'Paper, venue and citations'}
-                >
-                  ?
-                </button>
-              </span>
+      <div className="datasets-mode-row">
+        <span className="sids-rv-seg" role="radiogroup" aria-label="Which datasets to show">
+          {[['sid', "Sid's Dataset", 'Our own dataset'],
+            ['other', `Other datasets${catalog ? ` · ${bucketCount(catalog.benchmarks, 'all')}` : ''}`,
+              'Every other benchmark: ours under datasets/ and the ones from the literature survey, by type']]
+            .map(([key, label, title]) => (
+              <button key={key} type="button" role="radio" aria-checked={mode === key} title={title}
+                className={`sids-rv-seg-btn${mode === key ? ' active' : ''}`} onClick={() => setMode(key)}>{label}</button>
             ))}
-          </div>
+        </span>
+        {mode === 'sid' && (
+          <button type="button" className="dataset-help-btn" onClick={() => setInfoFor('SidsDataset')}
+            aria-label="About Sid's Dataset" title="Overview, rubrics and categorization">?</button>
+        )}
+      </div>
+
+      {mode === 'other' && (
+        <div className="benchmark-group">
+          {catalogError && <p role="alert">{catalogError}</p>}
+          {!catalog && !catalogError && <p className="empty">Loading…</p>}
+          {catalog && (
+            <>
+              <h2 className="section-heading">
+                Type
+                <button type="button" className="dataset-help-btn section-help-btn" onClick={() => setShowFormats(true)}
+                  aria-label="About query and answer formats across these datasets"
+                  title="Query form, multiple choice and answer length, compared">?</button>
+              </h2>
+              <div className="pill-row dataset-bucket-row" aria-label="Dataset types">
+                {[{ id: 'all', label: 'All' }, ...catalog.buckets].map(b => (
+                  <button key={b.id} type="button" aria-pressed={bucket === b.id} title={b.description}
+                    className={`pill${bucket === b.id ? ' selected' : ''}`}
+                    onClick={() => setBucket(bucket === b.id ? null : b.id)}>
+                    {b.label} <span className="pill-count">{bucketCount(catalog.benchmarks, b.id)}</span>
+                  </button>
+                ))}
+              </div>
+              {!bucket && <p className="dataset-note">Pick a type to see its datasets.</p>}
+              {bucketInfo && <p className="dataset-note">{bucketInfo.description}</p>}
+              {bucket && (
+                <div className="pill-row benchmark-row" aria-label="Datasets of this type">
+                  {members.map(b => {
+                    const noData = b.status === 'no_data'
+                    const absent = !noData && (b.curated && BENCHMARKS[b.curated]
+                      ? installed && !installed.has(b.curated) && b.n_files_on_disk === 0
+                      : b.n_files_on_disk === 0)
+                    return (
+                      <span className="benchmark-with-help" key={b.key}>
+                        <button type="button" aria-pressed={b.key === pickedKey}
+                          className={`pill${b.key === pickedKey ? ' selected' : ''}${noData || absent ? ' not-downloaded' : ''}`}
+                          title={noData ? 'No data released' : absent ? 'Not downloaded yet' : b.name}
+                          onClick={() => pick(b)}>
+                          {b.label}
+                        </button>
+                        {b.curated && BENCHMARKS[b.curated] && (
+                          <button type="button" className="dataset-help-btn" onClick={() => setInfoFor(b.curated)}
+                            aria-label={`About ${b.label}`} title="Paper, venue and citations">?</button>
+                        )}
+                      </span>
+                    )
+                  })}
+                </div>
+              )}
+              {curated && (
+                <>
+                  <AuditLine audit={picked.audit} />
+                  {picked.n_files > 0 && (
+                    <div className="subnav" aria-label="Which view">
+                      {[['curated', 'Our view'], ['release', 'Release files']].map(([key, label]) => (
+                        <button key={key} type="button" aria-pressed={curatedTab === key}
+                          className={`subnav-tab${curatedTab === key ? ' active' : ''}`}
+                          onClick={() => setCuratedTab(key)}>{label}</button>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </>
+          )}
         </div>
-      ))}
+      )}
+
+      {showSurvey && <SurveyDatasetView item={picked} />}
 
       {showFormats && <QueryFormatsModal onClose={() => setShowFormats(false)} />}
 
@@ -178,16 +236,16 @@ export default function Datasets() {
         />
       )}
 
-      {missing && (
+      {showBenchmark && missing && (
         <div className="empty">
           <p>{BENCHMARK_LABELS[benchmark] || benchmark} is not downloaded yet.</p>
           <DownloadAction item={findDownload('dataset', benchmark)} onStart={startDownload} />
         </div>
       )}
 
-      {!missing && !hasSubsets && benchmark === 'SidsDataset' && <SidsDatasetBrowser />}
+      {mode === 'sid' && !missing && <SidsDatasetBrowser />}
 
-      {!missing && !hasSubsets && benchmark !== 'SidsDataset' && (
+      {showBenchmark && !missing && !hasSubsets && benchmark !== 'SidsDataset' && (
         <p className="empty">
           {BENCHMARK_LABELS[benchmark] || benchmark} doesn't have any records yet. Add files under{' '}
           <code>datasets/{benchmark}/</code> and register its subsets in <code>datasetCatalog.js</code> to browse
@@ -195,7 +253,7 @@ export default function Datasets() {
         </p>
       )}
 
-      {!missing && hasSubsets && subset && (
+      {showBenchmark && !missing && hasSubsets && subset && (
         <>
           <DatasetSummary benchmark={benchmark} subsets={BENCHMARKS[benchmark]} />
 
