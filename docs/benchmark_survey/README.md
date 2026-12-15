@@ -5,7 +5,7 @@ Sid's Dataset paper. Snapshot of 2026-12-15.
 
 | File | What it is |
 |---|---|
-| `gap_analysis.pdf` | Draft gap analysis (paper appendix, standalone build): coverage gaps (no DL/ABox–TBox–RBox framing, no belief set/base distinction, scattered reasoning types, no unified question set) and methodological gaps (pre-edit audits, scoring, question formats, tuning, models and methods). Record-level findings are in `record_audit/` (not yet written into the PDF). |
+| `gap_analysis.pdf` | Draft gap analysis (paper appendix, standalone build): coverage gaps (no DL/ABox–TBox–RBox framing, no belief set/base distinction, scattered reasoning types, no unified question set) and methodological gaps (pre-edit audits, scoring, question formats, tuning, models and methods), and record-level gaps (error rates per benchmark and dataset-level confounds; per-question details in `record_audit/`). |
 | `gap_analysis_source/gaps_v2.tex` | LaTeX source of that appendix. It builds inside the paper (it uses the paper's preamble and bibliography). |
 | `papers.csv` | All surveyed benchmark papers (214 rows; the analysis uses the 168 text benchmarks), with bibkey, year, venue, arXiv id, URL and first-pass coding of knowledge types, edit operations, metrics, portability types, evaluation format and size. |
 | `papers_table.md` | The same list as a readable table. |

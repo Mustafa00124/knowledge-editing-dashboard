@@ -85,7 +85,7 @@ Reasoning & Concept vs.\ relational reasoning & 0 \\
 \end{table}
 
 \paragraph{Implicit coverage.}
-A benchmark can test an inference without naming it. We therefore also coded which of SID's categories each benchmark's data covers implicitly (Table~\ref{tab:gaps-implicit}). Here some counts are no longer zero, but they are small and uneven. Edits are almost all role assertions (130 benchmarks); only 4 edit an individual's class, 22 edit general statements about a class of the kind a TBox inclusion would hold (definitions, rules, laws), and none edits an existential or universal restriction or a property of a relation. Among consequence queries, the most common is unnamed multi-hop chaining (41), which composes facts without saying which property licenses each step. Most benchmarks (128; 76\%) exercise none of the named inferences in Table~\ref{tab:gaps-implicit}, and none exercises more than four. Three benchmarks edit a fact that follows from others and then probe its premises: ConflictEdit's composite edits change, for instance, a person's father while their mother stays fixed, and check whether the mother's spouse changes accordingly; KnowGIC \citep{baser2025thinkeval} checks whether the old fact can still be derived along the paths that implied it; and \citet{gupta2023editing} check the reasoning chain behind an edited commonsense judgement. None of the three tags which facts are derived, or treats this as a category of edit.
+A benchmark can test an inference without naming it. We therefore also coded which of SID's categories each benchmark's data covers implicitly (Table~\ref{tab:gaps-implicit}). Here some counts are no longer zero, but they are small and uneven. Edits are almost all role assertions (130 benchmarks); only 4 edit an individual's class, 22 edit general statements about a class of the kind a TBox inclusion would hold (definitions, rules, laws), and none edits an existential or universal restriction or a property of a relation. Among consequence queries, the most common is unnamed multi-hop chaining (41), which composes facts without saying which property licenses each step. Most benchmarks (128; 76\%) exercise none of the named inferences in Table~\ref{tab:gaps-implicit}, and none exercises more than four. Three benchmarks edit a fact that follows from others and then probe its premises: ConflictEdit's composite edits change, for instance, a person's father while their mother stays fixed, and check whether the mother's spouse changes accordingly; KnowGIC \citep{baser2025thinkeval} checks whether the old fact can still be derived along the paths that implied it; and \citet{gupta2023editing} check the reasoning chain behind an edited commonsense judgement. None of the three tags which facts are derived, or treats this as a category of edit, and the record audit (Section~\ref{sec:gaps-records}) finds that in two of them the derivations are often unsound: many KnowGIC chains do not imply the edited fact, and some ConflictEdit rules violate gender constraints.
 
 \begin{table}[t]
 \centering
@@ -320,4 +320,111 @@ state whether a chat template is used & 7 \\
 
 \subsection{Record-Level Gaps}
 \label{sec:gaps-records}
-[TODO: audit of records in the 80 downloadable text benchmarks.]
+Coverage and protocol aside, a benchmark is only as good as its items. We therefore checked whether the questions in released benchmarks are sound: whether the gold answers are true, whether consequence questions really follow from the edit, whether a question has other correct answers that the gold set misses, and whether the answer is given away.
+
+\paragraph{What could be audited.}
+Of the 60 in-scope text benchmarks whose papers point to a code or data repository, 17 release no data there, one releases only Git LFS pointers, and six release only part of what the paper describes (e.g.\ a 1{,}000-record sample, or one of two subsets). We audited the remaining 43, together with the copies of CounterFact and ZsRE that circulate inside other repositories.
+% Multimodal, ethics/opinion/safety and code benchmarks were out of scope. FACTPROP (pickle only) was not opened.
+
+\paragraph{Method.}
+For each benchmark we drew a seeded, stratified random sample of 50 records (the most used and most SID-relevant benchmarks) or 30 (the rest), 1{,}810 records and 21{,}020 questions in all, and an auditor checked every question against a fixed codebook of eleven error types. Severity was judged under each benchmark's own scoring: an issue is \emph{invalidating} if a correct model could be scored wrong on that question, or a wrong model right. After a calibration round, two independent auditors agreed on which records were invalid with $\kappa{=}0.70$ and $1.00$ on the two calibration benchmarks. Every factual claim the auditors could not settle was then checked against Wikidata, Wikipedia or official sources: ambiguity claims almost always held (170 of 185), but most unconfirmed factual-error claims did not (65 of 112 were rejected), so only verified factual errors are counted. A second, independent review of 214 sampled invalidating flags kept 86\% as invalidating, and a full re-audit of 75 records judged clean found one missed invalidating issue. The per-question findings, with the fact, question, gold answer, error type and verification status, are released with this paper.
+
+\paragraph{Most benchmarks have many invalid items.}
+57\% of sampled records (median benchmark 57\%) contain at least one invalidating question (Table~\ref{tab:gaps-records}); adjusting for the second review gives 54\%. Rates range from 6\% (ConflictEdit/RoundEdit) to 100\% (CKEBench, where every edit prompt already ends with its target, and TAXI, whose reverse category query is garbled in all 976 cases). The most common flaw is a question with several correct answers but a single gold answer, invalidating in 22 of the 43 benchmarks (e.g.\ a person's languages or occupations, or a country's capitals, split into separate queries that each accept one value). Malformed items (empty gold sets, blank subjects, garbled templates) are invalidating in 34 benchmarks, verified factual errors in 24, broken paraphrases in 19, and outdated answers to time-dependent questions in 14.
+
+\paragraph{Consequence questions are the least reliable.}
+Reasoning errors, where the gold answer to a consequence question does not follow from the edit and true background facts, are invalidating in 23 benchmarks, and they fall precisely on the portability questions that motivate SID: multi-hop paraphrases that skip the edited hop (MQuAKE), ``which is not $X$'' questions whose gold answer is $X$ in every Forgetfulness item of RippleEdits' recent split, family chains whose steps do not imply the edited fact (KnowGIC), composite family rules that violate gender (ConflictEdit), and locality probes entailed by the edited rule (RuleEdit-200).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrl}
+\toprule
+Benchmark & $n$ & Invalid (95\% CI) & Most frequent issue \\
+\midrule
+CKEBench & 30 & 100\% (89--100) & target in prompt \\
+TAXI & 50 & 100\% (93--100) & garbled question \\
+ScEdit & 50 & 94\% (84--98) & blank not about edit \\
+DocMEdit & 30 & 93\% (79--98) & fact not in target \\
+MULFE & 30 & 93\% (79--98) & several answers, one gold \\
+CounterFact$^\dagger$ & 50 & 86\% (74--93) & several answers, one gold \\
+PEAK & 50 & 84\% (72--92) & time-dependent gold \\
+Cortex testbed & 30 & 83\% (66--93) & context on other fact \\
+UltraEditBench & 30 & 83\% (66--93) & junk alias as gold \\
+MzsRE & 50 & 80\% (67--89) & translation error \\
+RippleEdits & 50 & 80\% (67--89) & several answers, one gold \\
+BMIKE-53 & 50 & 78\% (65--87) & several answers, one gold \\
+MEMIT-CSK probes & 50 & 70\% (56--81) & wrong source label \\
+KnowEdit (partial) & 50 & 68\% (54--79) & several answers, one gold \\
+RippleBench (sample) & 30 & 67\% (49--81) & wrong MC key \\
+CHED & 50 & 64\% (50--76) & several answers, one gold \\
+RippleEdits-Popular var. & 50 & 64\% (50--76) & several answers, one gold \\
+Kamel multi-token & 30 & 63\% (46--78) & name implies answer \\
+RuleEdit-200 & 50 & 62\% (48--74) & locality entailed by edit \\
+KnowGIC & 50 & 60\% (46--72) & several answers, one gold \\
+TimeConflict & 50 & 58\% (44--71) & overlapping years \\
+UniEdit & 30 & 57\% (39--73) & several answers, one gold \\
+clark (News) & 50 & 54\% (40--67) & gold lags real change \\
+BabelEdits & 30 & 53\% (36--70) & translation error \\
+MLaKE & 50 & 52\% (38--65) & match-anything alias \\
+CounterFact & 50 & 50\% (37--63) & several answers, one gold \\
+WikiBigEdit & 30 & 47\% (30--64) & name implies answer \\
+Cross-format CF/KnowEdit & 50 & 46\% (33--60) & locality gold inverted \\
+FAME & 50 & 46\% (33--60) & several answers, one gold \\
+EditAttack & 30 & 43\% (27--61) & target already believed \\
+MQuAKE & 50 & 40\% (28--54) & paraphrase changes fact \\
+WikiDYK & 30 & 40\% (25--58) & missing alias \\
+ZsRE & 50 & 40\% (28--54) & several answers, one gold \\
+AlphaSet & 30 & 37\% (22--54) & several answers, one gold \\
+FineTuneBench & 30 & 37\% (22--54) & test duplicates edit \\
+CRAFT & 30 & 30\% (17--48) & missing unit \\
+LeKUBE & 30 & 30\% (17--48) & several correct options \\
+MedVersa & 30 & 27\% (14--44) & paraphrase changes fact \\
+S2RKE & 50 & 26\% (16--40) & granularity mismatch \\
+CompKE & 50 & 22\% (13--35) & several answers, one gold \\
+EREN sets & 50 & 22\% (13--35) & paraphrase changes subject \\
+UnKEBench & 50 & 16\% (8--28) & wrong MMLU key \\
+ConflictEdit/RoundEdit & 50 & 6\% (2--16) & name implies answer \\
+\midrule
+All & 1810 & 57\% & \\
+\bottomrule
+\end{tabular}}
+\caption{Share of sampled records with at least one invalidating issue, i.e.\ a question on which a correct model could be scored wrong (or a wrong model right) under the benchmark's own scoring, after verification. $n$: records audited.}
+\label{tab:gaps-records}
+\end{table}
+
+\paragraph{Dataset-level confounds.}
+Beyond single records, we checked each benchmark's full evaluation data for properties that bias scores or make particular comparisons unfair (Table~\ref{tab:gaps-confounds}). Four kinds recur. First, \emph{edits that collide when applied together}: the same fact edited to different targets, or a locality probe about a subject edited elsewhere. In MQuAKE-CF-3k, a third of cases rely on a background fact that another case's edit overwrites; in ZsRE, 2{,}982 facts have two or more edit targets; in CounterFact, 15\% of neighbourhood prompts concern subjects edited elsewhere. Batch and sequential editing results on these benchmarks penalise exactly the methods that edit successfully. Second, \emph{answer-prior shortcuts}: constant labels (every reasoning item True in the MEMIT-CSK probe set, every same-entity question ``Yes'' in UniEdit) or majority answers that a model can guess (in CompKE, ticking every option named in the edit gives the exact multiple-choice gold in 77\% of items). Third, \emph{uneven construction across languages}: in MzsRE and BMIKE-53 the gold answer is copied unchanged from English in 35--75\% of Latin-script items but at most 14\% of non-Latin-script items, so part of the reported script gap reflects how the gold answers were built. Fourth, \emph{scoring and release mismatches}: in six benchmarks the released scorer or data differs from the paper in ways that change scores; for example, RippleEdits' scorer counts queries with an empty gold set as correct and uses case-sensitive substring matching, so ``male'' matches ``female''. In 17 benchmarks, a comparison the paper itself reports (between subsets, languages, models, chain lengths or levels) is confounded by such properties.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lr}
+\toprule
+Confound & Benchmarks \\
+\midrule
+Edits collide when batched & 9 \\
+Answer-prior shortcut (constant label or majority answer) & 10 \\
+Uneven construction across languages & 4 \\
+Released scorer rewards wrong behaviour & 6 \\
+Released data differs from the paper & 8 \\
+\midrule
+Paper's own headline comparison confounded & 17 \\
+\bottomrule
+\end{tabular}}
+\caption{Dataset-level confounds found in the 43 audited benchmarks (computed over the full evaluation data).}
+\label{tab:gaps-confounds}
+\end{table}
+% Benchmarks per row (record_audit/final/confounds/*.json):
+% collide: ZsRE, MQuAKE, CounterFact, CompKE, ConflictEdit, CRAFT, WikiBigEdit, Kamel multi-token, CHED.
+% answer prior: MEMIT-CSK probes, cross-format, UniEdit, WikiDYK, LeKUBE, CompKE, TAXI, EREN, clark, UnKEBench.
+% languages: MzsRE, BMIKE-53, MLaKE, BabelEdits.
+% scorer: RippleEdits (checked by hand in the released code), AlphaSet, KnowEdit, FAME, DocMEdit, UnKEBench.
+% data vs paper: TimeConflict, S2RKE, AlphaSet, RippleBench, CKEBench, WikiDYK, MedVersa, MEMIT-CSK probes.
+% headline comparison: BMIKE-53, MLaKE, TAXI, MEMIT-CSK probes, KnowGIC, FAME, MULFE, ScEdit, CounterFact-dagger, PEAK, S2RKE, DocMEdit, Kamel multi-token, RippleEdits-Popular variants, TimeConflict, EditAttack, ConflictEdit.
+% TODO(authors): scorer claims other than RippleEdits are auditor readings of released code; re-check by hand before camera-ready.
+
