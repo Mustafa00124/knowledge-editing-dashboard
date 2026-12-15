@@ -1,3 +1,4 @@
+import { reviewSummary, reviewColor } from '../../lib/sidsReview.js'
 import { useEffect, useState } from 'react'
 import { api } from '../../api.js'
 import Markdown from '../../lib/miniMarkdown.jsx'
@@ -5,9 +6,8 @@ import Markdown from '../../lib/miniMarkdown.jsx'
 // The CRITERIA.md checklist, as datasets/SidsDataset/criteria.py reports it.
 // Opened from the Criteria button above Sid's Dataset browser. Manual rules
 // come first and are informational: reviewers mark records and questions
-// green or red on the record cards (SidsReviewDots); expanding a rule here
-// shows its guidance (the <details> part of CRITERIA.md), green / red /
-// yellow counts per reviewer and every red item. Automated
+// green, orange or red on the record cards (SidsReviewDots); expanding a rule here
+// shows its guidance (the <details> part of CRITERIA.md), counts per reviewer and each flagged item. Automated
 // rules follow, rerun by "Run checks": green (pass), red (fail), amber
 // (review: a script flags, a person decides), grey (pending on data) or plain
 // (info).
@@ -36,16 +36,13 @@ function Table({ rows }) {
   )
 }
 
-// A manual row's review marks: green, red and yellow (not reviewed) per
-// reviewer, then every red item and who marked it (clicking the record jumps
-// to it).
 function Reviews({ r, onJump }) {
   if (!r) return null
   return (
     <div className="sids-crit-flags">
-      <Table rows={[['reviewer', 'green', 'red', 'yellow'],
-        ...Object.entries(r.by_reviewer).map(([who, c]) => [who, c.green, c.red, c.yellow])]} />
-      <p className="sids-crit-note">{r.total} {r.unit}; {new Set(r.red.map((x) => x.record)).size} with a red mark (on the rule or on one of their questions).</p>
+      <Table rows={[['reviewer', 'green', 'orange', 'red', 'incomplete'],
+        ...Object.entries(r.by_reviewer).map(([who, c]) => [who, c.green, c.orange, c.red, c.yellow])]} />
+      <p className="sids-crit-note">{r.total} {r.unit}; {new Set(r.red.map((x) => x.record)).size} with a concern or problem (on the rule or on one of their questions).</p>
       {r.red.length > 0 && (
         <ul className="sids-crit-flaglist">
           {r.red.map(({ record, item, marks }) => (
@@ -56,7 +53,7 @@ function Reviews({ r, onJump }) {
               {/* a question's key (the rule's own mark has a kebab-case rule key) */}
               {!/^[a-z]+(-[a-z]+)+$/.test(item) && <code> {item}</code>}
               {' '}<span className="sids-crit-note">
-                red by {marks.map((m) => `${m.reviewer}${m.kind ? ` (${m.kind})` : ''}${m.stale ? ' (record changed since)' : ''}${m.comment ? `: ${m.comment}` : ''}`).join('; ')}
+                {marks.map((m) => `${m.reviewer} (${reviewColor(m)})${m.stale ? ' (record changed since)' : ''}${m.comment ? `: ${m.comment}` : ''}`).join('; ')}
               </span>
             </li>
           ))}
@@ -80,7 +77,7 @@ function Check({ check, onJump }) {
           <span className="sids-crit-mark" aria-label={s.label}>{s.mark}</span>
           <span className="sids-crit-name">{check.name}</span>
           {manual && p ? (
-            <span className="sids-crit-status">{p.red.length ? `${p.red.length} red` : 'no red marks'}</span>
+            <span className="sids-crit-status">{reviewSummary(p.red)}</span>
           ) : (
             <>
               {check.count > 0 && <span className="sids-crit-count">{check.count}</span>}
@@ -149,7 +146,7 @@ export default function SidsCriteriaModal({ onClose, onJump }) {
   const automated = (report?.checks || []).filter((c) => c.kind !== 'manual')
   const counts = {}
   for (const c of automated) counts[c.status] = (counts[c.status] || 0) + 1
-  const flagged = manual.reduce((n, c) => n + (c.reviews?.red.length || 0), 0)
+  const flagged = manual.flatMap(c => c.reviews?.red || [])
   const rv = report?.review
 
   return (
@@ -169,7 +166,7 @@ export default function SidsCriteriaModal({ onClose, onJump }) {
           {report && (
             <>
               <section>
-                <h3>Manual rules <span className="sids-rubric-q">{flagged ? `${flagged} red` : 'no red marks yet'}</span></h3>
+                <h3>Manual rules <span className="sids-rubric-q">{reviewSummary(flagged)}</span></h3>
                 <Sections checks={manual} onJump={onJump} />
               </section>
               <section>

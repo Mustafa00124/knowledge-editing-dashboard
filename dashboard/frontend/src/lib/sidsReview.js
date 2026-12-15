@@ -12,9 +12,11 @@ export function reviewMark(state, rid, items, who) {
   const reds = marked.filter(([, mark]) => mark.state === 'red')
   const status = reds.length ? 'red'
     : marked.length === items.length && marked.every(([, mark]) => mark.state === 'green') ? 'green' : 'yellow'
+  const mixed = new Set(reds.map(([, mark]) => reviewColor(mark))).size > 1
   const comments = marked.filter(([, mark]) => mark.comment).map(([item, mark]) => {
     const title = state.rules.find((rule) => rule.key === item)?.title || item
-    return `${title}: ${mark.comment}`
+    const prefix = mixed && mark.state === 'red' ? `[${reviewColor(mark)}] ` : ''
+    return `${prefix}${title}: ${mark.comment}`
   })
   return {
     state: status,
@@ -23,4 +25,29 @@ export function reviewMark(state, rid, items, who) {
     comment: comments.join(' | '),
     ...(reds.length && reds.every(([, mark]) => mark.kind === 'angle') ? { kind: 'angle' } : {}),
   }
+}
+
+// Preserve the existing API and review files. Untyped legacy flags are problems.
+export function reviewColor(mark) {
+  if (!mark || mark.state === 'yellow') return 'unreviewed'
+  return mark.state === 'red' && mark.kind === 'angle' ? 'orange' : mark.state
+}
+
+export const nextReview = {
+  unreviewed: { label: 'green', state: 'green' },
+  green: { label: 'orange', state: 'red', kind: 'angle' },
+  orange: { label: 'red', state: 'red', kind: 'problem' },
+  red: { label: 'clear', state: null },
+}
+
+// Questions appear under both manual rules. Count each item once, at its
+// highest severity across reviewers.
+export function reviewSummary(flags) {
+  const items = new Map()
+  for (const { record, item, marks } of flags) {
+    const key = record + '/' + item
+    items.set(key, items.get(key) || marks.some(m => reviewColor(m) === 'red'))
+  }
+  const red = [...items.values()].filter(Boolean).length
+  return items.size ? `${red} red · ${items.size - red} orange` : 'no flags'
 }

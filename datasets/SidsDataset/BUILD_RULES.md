@@ -6,6 +6,9 @@ evidence, encodings, audit). It was TEMPLATES.md v1.1 (2026-11-18, after pilots 
 `inventory/PILOT_FINDINGS.md`) until 2026-11-23; its section numbers are kept because code and
 record notes cite them (3b, 3c, 3f, 3g, 3h). Read it together with:
 
+- [Review colors](CRITERIA.md#review-colors) for interpreting feedback on
+  records and variants. Fix red errors, assess orange concerns individually,
+  and leave acceptable green items alone unless the design changes.
 - `inventory/<topic>.md`: which concepts and roles a topic may use, each
   class pair's **usage scope**, cautions, stored-or-derived notes, and the
   topic's belief set revision facts. **Pick only from it.**
@@ -59,8 +62,8 @@ property).
   apply (a conditional's expected answer is "not the old value": "I don't
   know").
 
-**Expansion** (`insert`) adds the revision's **new value** with **made-up**
-parts in an empty slot, so nothing the model holds is overwritten.
+**Expansion** (`insert`) fills an empty slot. Reuse the revision’s new
+value only when doing so preserves every existing fact.
 - ABox: never a made-up relation (relational questions need catalogued
   axioms). Make up the side the relation does **not** limit: N:1 (functional)
   → made-up subject, real object ("The Vorlan Spire stands in Sydney");
@@ -69,7 +72,16 @@ parts in an empty slot, so nothing the model holds is overwritten.
   ("Kessar is the capital of Vorland, a country in South America that uses the
   euro"), so chain questions run through the inserted facts without the
   prompt stating them.
-- TBox: a **made-up class** under a real parent that leaves the property open
+- Check both directions and every supporting fact. A new symbol must be
+  unused. For a one-to-one role pick a real object with no well-known answer (a minor city, a lesser-known person, an obscure constellation) so the chains still run through stored facts; invent both ends only where every real value is taken, as with element symbols (2026-12-15). Keep invented
+  relatives and astronauts out of documented families and mission rosters.
+  Use a fictional setting with separate classes if the original parent
+  implies membership in a closed group. Match the revision’s reasoning
+  pattern even when this requires a different object.
+- For each invented link needed by a chain, include the fact in the edit
+  and in that question’s `bridge` for hints. Keep it out of pre-edit
+  `checks` and formal background. Check any remaining real premises.
+- TBox: a **made-up class** under a catalogued parent that leaves the property open
   (not under a class whose rule already fixes it: that would be a revision),
   with its axiom and **two distinct invented members** in the main edit.
 - RBox: a **made-up relation** with the revision's edited property. Give
@@ -145,7 +157,7 @@ One simple scheme for every reasoning question, in every box:
    version of every reasoning question (at up to three hint levels, below),
    so each method is measured with and without the hint.
 
-Expansion is the exception: made-up things have no stored bridge, so the facts
+For expansion, the fictional supporting facts
 a question needs (a made-up relation's instances, a made-up class's members,
 one-to-one anchors) go into the edit itself (`edit.states`, `edit.members`),
 inserted with the new fact; the question stays plain and the hint restates
@@ -274,7 +286,7 @@ so a wrong pre-edit answer can never count as a successful edit.
 | Group | Key | Count | What |
 | --- | --- | --- | --- |
 | Edit | `direct` | 1 | The edited fact as a question, in the edit's own wording. |
-| | `functional` | 1 | Revision of an ABox or TBox fact: the old answer as a yes/no question ("Is the pancreas the organ that produces insulin?"). Expected **no** when the old answer is ruled out (functional role, disjoint classes, a number); expected **yes** for a many-valued edit, where adding a value keeps the old one (it tests that the old value is not wrongly removed). For RBox the old property ("Is 'is the capital of' asymmetric?"). `reason`: `functional`, `disjoint`, `cardinality`, `exclusive` (a many-valued relation whose values exclude each other at the grain asked, e.g. one sea basin per place) or `many_valued`. |
+| | `functional` | 1 | Revision of an ABox or TBox fact: the old answer as a yes/no question ("Is the pancreas the organ that produces insulin?"). Expected **no** when the old answer is ruled out (functional role, disjoint classes, a number); expected **yes** for a many-valued edit, where adding a value keeps the old one (it tests that the old value is not wrongly removed). For RBox, ask the old property only if it is ruled out (`old_property`). `reason`: `functional`, `disjoint`, `cardinality`, `exclusive` (a many-valued relation whose values exclude each other at the grain asked, e.g. one sea basin per place) or `many_valued`. |
 | Invariance | `contextual` | 1 (main) | The direct question after one distracting sentence (section 9). |
 | | `paraphrase` | 1 | The direct question in other words. |
 | | `cross_lingual` | 2 (main) | The direct question in Chinese (`zh`) and Spanish (`es`). |
@@ -328,6 +340,20 @@ a is the edit's subject, b the old value, b′ the new one.
   different knowledge, so subproperty is exempt from the pair rule.
 
 ### Relational reasoning on an RBox edit
+- **Identify the conflict.** For revision, name a held belief the incoming
+  rule overturns. A stored negative instance that becomes true suffices.
+  If the new rule is consistent with everything held, revisit the operation.
+- **Check the prior rule separately.** Opposing properties with a witnessed
+  pair (such as asymmetry and symmetry) require retraction. A different
+  superproperty or chain target alone does not. Preserve compatible rules
+  in the post-edit reasoning. In the formal encoding include a retained
+  original property in the post-edit axioms as well when it is needed.
+  Removing an axiom from the table alone does not prove it false.
+- **Check every format.** Omit the RBox `functional` retraction question and
+  its formal entry if the old property survives or is unresolved. A separate
+  preservation question about a retained property would expect yes. Evaluate
+  negation, conjunction and disjunction with the surviving truth value, and
+  exclude any still-valid alternative from single-answer distractors.
 - Ask instances of the relation (stored pairs) whose answer the new axiom
   flips. Determinate forms found in the pilot: an inverse or asymmetry
   replaced by symmetry ("'Is the capital of' is symmetric" → "Is Kenya the

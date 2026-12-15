@@ -61,6 +61,10 @@ Rules of thumb:
   different subtype. A TBox edit that changes a fixed value (a month, a
   shape) may take a relational second step. An RBox record may repeat a
   subtype only through a different axiom.
+- Current RBox revisions omitting the old-property probe include slot 0018
+  in chemistry, mathematics, physics and people, people 0016, 0019 and 0020
+  and geography 0020. Their old-rule propositional questions retain their
+  original truth values.
 - **TBox and RBox base revision records** (`replace`, 0009 to 0020) ask four
   since 2026-12-12, to match ABox: q2 and q3 apply q0's and q1's subtypes to a
   second stored case (another class member, or another related pair, with
@@ -160,7 +164,7 @@ questions).
 | Group | Key | Count |
 | --- | --- | --- |
 | Edit | `direct` | 1 |
-| | `functional` | 1 (the old answer, now ruled out; none on expansion, and none on RBox contraction since 2026-12-14, where the direct question is already the old axiom's yes/no; none on the 8 superproperty revisions whose old inclusion still holds by common sense, chemistry/mathematics/physics/people-replace-0018, people-replace-0016/0019/0020 and geography-replace-0020, where the propositional questions on the old inclusion keep their pre-edit answer) |
+| | `functional` | 1 where applicable. Omit on expansion and main RBox contraction. For RBox revision ask only when the old property is ruled out. Preserve compatible claims in all formats ([build rules](BUILD_RULES.md#relational-reasoning-on-an-rbox-edit)). |
 | Invariance | `contextual` | 1 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
 | | `paraphrase` | 1 (choice on RBox records; every paraphrase has variants in the other modalities) |
 | | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |

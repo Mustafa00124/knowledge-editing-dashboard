@@ -9,7 +9,7 @@ report().
     python datasets/SidsDataset/criteria.py          # or: validate.py --criteria
     python datasets/SidsDataset/criteria.py --all    # every offending item, not the first few
     python datasets/SidsDataset/criteria.py --json   # what the dashboard reads
-    python datasets/SidsDataset/criteria.py --marks    # review marks per reviewer, and every red one
+    python datasets/SidsDataset/criteria.py --marks    # review marks per reviewer, and every flagged item
     python datasets/SidsDataset/criteria.py --mark RECORD ITEM REVIEWER green|red|clear [--comment TEXT] [--kind angle]
 
 Each check has a status: pass, fail, review (a script can only flag it, a
@@ -28,7 +28,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate import (ROOT, TOPICS, load_relations)  # noqa: E402
+from validate import (ROOT, TOPICS, load_relations, supplied_bridge)  # noqa: E402
 
 # Provisional numbers; CRITERIA.md is where they get agreed.
 SIMILAR_STATEMENT = 0.9   # difflib ratio above which two edits are listed as near repeats
@@ -571,8 +571,9 @@ OPERATIONS = ('replace', 'delete', 'insert')
 # joined by '|' count together (a TBox fictional property is a relation or an
 # object, whichever the axiom makes it).
 # Expansion is paired with revision (SPEC, Contraction): a made-up subject
-# in the revision's relation with its new object; RBox a made-up relation.
-FICTIONAL_MIX = {'abox': {'subject': 8}, 'tbox': {'subject': 6}, 'rbox': {'relation': 6}}
+# (chemistry's one-to-one symbol slot invents the object too, since every
+# real symbol is taken). RBox invents a relation.
+FICTIONAL_MIX = {'abox': {'subject|subject_object': 8}, 'tbox': {'subject': 6}, 'rbox': {'relation': 6}}
 
 
 def fictional_mix(counts, want):
@@ -666,9 +667,9 @@ def check_problems(recs):
                  'derived', missing, status=pending, note=note, table=table),
         check(s, 'Only main ABox revision has an indeterminate derived query, exactly one', shape, status=pending),
         check(s, 'Each derived ABox edit has a premise-route query', route, status=pending),
-        check(s, 'Inserts mix what is made up: subject, object, both, relation, all', mix, status=pending,
-              note='Fictional only. ABox: 2 subject, 2 object, 1 subject and object, 2 relation, 1 all; TBox: 2 '
-                   'subject, 2 relation or object, 2 subject and object or all; RBox: 3 relation, 3 all.'),
+        check(s, 'Expansion uses fresh subjects, endpoints and relations', mix, status=pending,
+              note='Per topic, the eight ABox edits invent the subject (chemistry 0004 also its symbol). '
+                   'Six TBox edits invent classes and six RBox edits invent relations.'),
     ]
 
 
@@ -1101,25 +1102,31 @@ def review_state(recs, data=None):
             'query_keys': {r['id']: query_keys(r) for r in recs}}
 
 
+def _review_color(mark):
+    if not mark:
+        return 'yellow'  # legacy API key for incomplete reviews
+    return 'orange' if mark['state'] == 'red' and mark.get('kind') == 'angle' else mark['state']
+
+
 def _summary(units, marks, names):
-    """units: [(record_id, item)]. Per reviewer green/red/yellow, and the red
+    """units: [(record_id, item)]. Per reviewer colour counts and flagged
     items with their comments."""
     per = {n: Counter() for n in names.values()}
     red = []
     for rid, item in units:
         by = (marks.get(rid) or {}).get(item) or {}
         for who, name in names.items():
-            per[name][by[who]['state'] if who in by else 'yellow'] += 1
+            per[name][_review_color(by.get(who))] += 1
         reds = [{'reviewer': names[w], **m} for w, m in by.items() if m['state'] == 'red']
         if reds:
             red.append({'record': rid, 'item': item, 'marks': reds})
-    return ({name: {s: c[s] for s in ('green', 'red', 'yellow')} for name, c in per.items()}, red)
+    return ({name: {s: c[s] for s in ('green', 'orange', 'red', 'yellow')} for name, c in per.items()}, red)
 
 
 def _rule_summary(recs, rule_key, marks, names):
     """One manual rule over whole records: for each reviewer, a record is
     green under the rule when the rule's own mark and every question's mark
-    on it are green, red when any of them is red, else yellow (not fully
+    on it are green. Problems override angles, then incomplete (yellow, not fully
     reviewed). The edit and each question are judged by both rules, so a red
     question counts against both. Returns (per reviewer counts, red items)."""
     per = {n: Counter() for n in names.values()}
@@ -1128,20 +1135,20 @@ def _rule_summary(recs, rule_key, marks, names):
         items = [rule_key] + query_keys(r)
         by_item = {it: (marks.get(r['id']) or {}).get(it) or {} for it in items}
         for who, name in names.items():
-            states = [by_item[it].get(who, {}).get('state', 'yellow') for it in items]
-            per[name]['red' if 'red' in states else 'green' if all(st == 'green' for st in states) else 'yellow'] += 1
+            states = [_review_color(by_item[it].get(who)) for it in items]
+            per[name]['red' if 'red' in states else 'orange' if 'orange' in states else 'green' if all(st == 'green' for st in states) else 'yellow'] += 1
         for it in items:
             reds = [{'reviewer': names[w], **m} for w, m in by_item[it].items() if m['state'] == 'red']
             if reds:
                 red.append({'record': r['id'], 'item': it, 'marks': reds})
-    return ({name: {s: c[s] for s in ('green', 'red', 'yellow')} for name, c in per.items()}, red)
+    return ({name: {s: c[s] for s in ('green', 'orange', 'red', 'yellow')} for name, c in per.items()}, red)
 
 
 def manual_checks(recs, data=None):
     """One row per manual rule. A record passes a rule for a reviewer only
     when that reviewer marked the rule and every one of the record's
-    questions green (_rule_summary). Each row has green, red and yellow
-    record counts per reviewer and the red items with comments."""
+    questions green (_rule_summary). Each row has green, orange, red and incomplete
+    record counts per reviewer and flagged items with comments."""
     state = review_state(recs, data)
     names = {i: n for i, n, _ in REVIEWERS}
     out = []
@@ -1156,9 +1163,9 @@ def manual_checks(recs, data=None):
 
 def _red_items(red):
     def one(m):
-        kind = f' ({m["kind"]})' if m.get('kind') else ''
+        kind = f' ({_review_color(m)})'
         return m['reviewer'] + kind + (f': {m["comment"]}' if m.get('comment') else '')
-    return [f'{x["record"]} {x["item"]}: red by ' + ', '.join(one(m) for m in x['marks']) for x in red]
+    return [f'{x["record"]} {x["item"]}: flagged by ' + ', '.join(one(m) for m in x['marks']) for x in red]
 
 
 # Rule 5: what counts as enough evidence (SPEC, Evidence).
@@ -1214,7 +1221,7 @@ def check_supporting_evidence(recs):
     for r in recs:
         ev = r.get('evidence') or {}
         facts = [('bridge', b) for q in r['queries'].get('derived', []) if not q.get('bridge_in_prompt')
-                 for b in q.get('bridge') or []]
+                 for b in q.get('bridge') or [] if not supplied_bridge(r, b)]
         facts += [('revision fact', b) for q in r['queries'].get('derived', []) if not q.get('revision_in_prompt')
                   for b in q.get('revision_facts') or []]
         facts += [('side fact', p['side_fact']) for p in r['queries'].get('propositional') or [] if p.get('side_fact')]
@@ -1690,14 +1697,14 @@ def print_marks(recs=None):
     for c in manual:
         r = c['reviews']
         print(f'## {c["section"]}: {c["name"]} ({r["total"]} {r["unit"]})')
-        print('    ' + '; '.join(f'{who} green {v["green"]}, red {v["red"]}, yellow {v["yellow"]}'
+        print('    ' + '; '.join(f'{who} green {v["green"]}, orange {v["orange"]}, red {v["red"]}, incomplete {v["yellow"]}'
                                  for who, v in r['by_reviewer'].items()))
         for item in c['items']:
             print(f'    {item}')
 
 
 USAGE = """criteria.py                       the checklist (--all: every item, --json: what the dashboard reads)
-criteria.py --marks               review marks per reviewer, and every red mark
+criteria.py --marks               review marks per reviewer, and every flagged item
 criteria.py --mark-file FILE      many marks at once: a JSON list of {record, item, reviewer, state, comment, kind}
 criteria.py --mark RECORD ITEM REVIEWER green|red|clear [--comment NOTE] [--kind problem|angle]
     ITEM: clear-and-sensible or serves-the-purpose (the record as a whole), or a query key

@@ -213,7 +213,7 @@ class MarkTest(Temp):
         self.assertEqual([r["rule"] for r in rows], ["clear-and-sensible", "serves-the-purpose"])
         self.assertTrue(all(r["status"] == "manual" for r in rows))
         r1, r2 = rows[0]["reviews"], rows[1]["reviews"]
-        self.assertEqual(r1["by_reviewer"]["Mustafa"], {"green": 0, "red": 1, "yellow": len(self.recs) - 1})
+        self.assertEqual(r1["by_reviewer"]["Mustafa"], {"green": 0, "orange": 0, "red": 1, "yellow": len(self.recs) - 1})
         # Green on the rule alone is not enough: the questions are still unmarked.
         self.assertEqual(r1["by_reviewer"]["Codex"]["green"], 0)
         for key in C.query_keys(self.recs[0]):
@@ -221,9 +221,10 @@ class MarkTest(Temp):
         rows, _ = C.manual_checks(self.recs, C.load_reviews(self.path))
         self.assertEqual(rows[0]["reviews"]["by_reviewer"]["Codex"]["green"], 1)
         self.assertEqual(rows[1]["reviews"]["by_reviewer"]["Codex"]["green"], 0)  # rule 2 not marked yet
-        # A red question counts against both rules.
+        # An angle counts as orange under both rules.
         for r in (r1, r2):
-            self.assertEqual(r["by_reviewer"]["Fengchun"]["red"], 1)
+            self.assertEqual(r["by_reviewer"]["Fengchun"]["orange"], 1)
+            self.assertEqual(r["by_reviewer"]["Fengchun"]["red"], 0)
             q = [x for x in r["red"] if x["item"] == "direct"][0]
             self.assertEqual((q["record"], q["marks"][0]["kind"]), (self.recs[1]["id"], "angle"))
         # Notes are not what a reviewer judges: editing them keeps every mark current.

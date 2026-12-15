@@ -49,6 +49,15 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(got["derived_supported"], {"supported": 1, "unsupported": 1, "unclear": 0})
         self.assertEqual(got["relations"], {"pass": 0, "scored": 1, "unclear": 0})
 
+    def test_expansion_supplies_only_the_invented_bridge(self):
+        rec = json.loads(json.dumps(RECORD))
+        rec.update(edit_operation='insert', edit={'statement': 'Vellin is in Italy.'})
+        rec['queries']['derived'][0]['bridge'].insert(0, 'Vellin is in Italy.')
+        rows = [dict(row, score=1) for row in self.rows()]
+        self.assertEqual(audit.summarise_checks(rows, [rec], RELATIONS)['derived_supported']['supported'], 2)
+        rows[1]['score'] = 0
+        self.assertEqual(audit.summarise_checks(rows, [rec], RELATIONS)['derived_supported']['unsupported'], 1)
+
     def test_unstated_revision_facts_are_part_of_the_chain(self):
         rec = json.loads(json.dumps(RECORD))
         rec["queries"]["derived"][0]["revision_facts"] = ["Paris is not in Italy."]

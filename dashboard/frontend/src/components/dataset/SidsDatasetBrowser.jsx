@@ -158,7 +158,7 @@ export default function SidsDatasetBrowser() {
   // Picking a name is review mode: that reviewer's own dots become clickable. Read only: none are.
   const reviewMode = !!meValid
   // A mark on one record's rule or query; the reply carries the record's marks.
-  const mark = (rid, item, state) => api.sidsDatasetMark(rid, item, meValid, state)
+  const mark = (rid, item, state, kind) => api.sidsDatasetMark(rid, item, meValid, state, '', kind)
     .then((d) => setReviews((s) => {
       const marks = { ...s.marks }
       if (Object.keys(d.marks || {}).length) marks[rid] = d.marks
@@ -244,7 +244,7 @@ export default function SidsDatasetBrowser() {
             {reviews.reviewers.filter((r) => reviews.can_mark_as?.includes(r.id)).map((r) => (
               <button key={r.id} type="button" role="radio" aria-checked={meValid === r.id}
                 className={`sids-rv-seg-btn${meValid === r.id ? ' active' : ''}`}
-                title={`Your own dots become clickable: yellow, then green, then red, then yellow`}
+                title={`Your own dots become clickable: green, then orange, then red, then clear`}
                 onClick={() => pickMe(r.id)}>{r.name}</button>
             ))}
           </span>

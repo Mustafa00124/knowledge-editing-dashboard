@@ -22,9 +22,9 @@ carry all concept-assertion and TBox slots, with different members each time.
 | 0012 | Every command module pilot flew alone in the lunar module | Ken Mattingly | existential, relational subproperty (flew in) |
 | 0013 | Every Nobel Peace laureate's prize was awarded by the Royal Swedish Academy of Sciences | Jimmy Carter | universal, relational chain (country of the awarding body) |
 | 0014 | Every Jesuit belongs to an order founded by Francis of Assisi | Francis Xavier | universal, relational chain (founder's birthplace) |
-| 0015 | 'Taught' is symmetric (was asymmetric) | Socrates, Plato | symmetry, inverse (student_of), yes/no |
+| 0015 | 'Is an older sibling of' is symmetric (was asymmetric) | Wilbur and Orville Wright, Charlotte and Emily Brontë | symmetry, inverse (younger_sibling_of), choice and yes/no |
 | 0016 | 'Has the father' is the inverse of 'taught' (was of 'is the father of') | Alexander the Great, Philip II | inverse, inverse (student_of), yes/no |
-| 0017 | 'Succeeded as pope' is symmetric (was asymmetric) | Francis, Benedict XVI | symmetry, inverse (preceded_as_pope), yes/no |
+| 0017 | Immediate papal succession among popes serving in or after 1900 is symmetric (was asymmetric) | Francis and Benedict XVI, John Paul II and John Paul I | symmetry, inverse (preceded_as_pope), yes/no |
 | 0018 | A father's father is also a father (was: is a paternal grandfather) | Elizabeth II, George VI, George V | chain, subproperty (child_of), yes/no; knock-on: Func(has_father) |
 | 0019 | 'Born in town' is a subproperty of 'buried in' (was of 'born in') | Van Gogh, Zundert | subproperty, chain (country), yes/no |
 | 0020 | 'Buried at' is a subproperty of 'born in' (was of 'buried in') | Isaac Newton, Westminster Abbey | subproperty, chain (city), yes/no |
@@ -56,8 +56,9 @@ order", never a named filler.
 | `born_in_town` | N:1 | subproperty `born_in` (stored), chains through `born_in` ∘ `located_in` at continent and hemisphere grain | Thousands of famous birthplaces. Its own located_in chain is removed (it duplicated subproperty + `born_in`'s chain). |
 | `educated_in` | N:M | subproperty `lived_in` (new), chains through `located_in` (country, island), transitivity of `located_in` (continent) | The many-valued row; the question names what was studied. |
 | `has_father`, `father_of`, `child_of` | N:1 / 1:N | RBox chain and inverse edits; subproperty `has_father ⊑ child_of` | Royal lineages are known both ways. |
-| `teacher_of` / `student_of` | N:M | RBox symmetry and inverse edits | Socrates/Plato-style pairs everyone knows. |
-| `succeeded_as_pope` / `preceded_as_pope` | 1:1 | RBox symmetry edit (asymmetry added to the catalogue) | Strict sequence; recent popes are well known. |
+| `teacher_of` / `student_of` | N:M | RBox inverse edits | Teaching can be mutual. |
+| `older_sibling_of` / `younger_sibling_of` | N:M | RBox symmetry edit | Two sibling pairs. Use directional choices so surnames cannot identify the answer. |
+| `succeeded_as_pope` / `preceded_as_pope` | Scoped to popes serving in or after 1900 | RBox symmetry edit | Immediate succession only. Leave functionality unasserted so the reversed links can coexist with real adjacent pontificates. |
 | `buried_at`, `buried_in` | N:1 | RBox subproperty edits with `located_in` chains | Famous burial sites (Westminster Abbey). Its own located_in chain is removed (same redundancy). |
 | `prize_presented_in`, `prize_awarded_by`, `in_order_founded_by` | N:1 | relational second steps for TBox records: chains into `located_in` / `born_in_town` (new) | Give the fixed-value TBox edits a second subtype. |
 

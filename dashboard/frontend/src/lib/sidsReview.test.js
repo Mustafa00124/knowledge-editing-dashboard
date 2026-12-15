@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { recordReviewItems, reviewMark } from './sidsReview.js'
+import { recordReviewItems, reviewMark, reviewColor, nextReview, reviewSummary } from './sidsReview.js'
 
 const items = ['clear-and-sensible', 'serves-the-purpose']
 const state = (first, second) => ({
@@ -51,4 +51,27 @@ test('record status includes unreviewed and flagged format variants', () => {
   assert.match(mark.comment, /direct@yes_no: Wrong polarity/)
   // Header actions still use only the two rule keys.
   assert.equal(reviewMark(data, 'record', items, 'codex').state, 'green')
+})
+
+test('review cycle uses existing mark kinds and preserves incomplete status', () => {
+  let mark = null
+  for (const color of ['unreviewed', 'green', 'orange', 'red']) {
+    assert.equal(reviewColor(mark), color)
+    mark = nextReview[color]
+  }
+  assert.equal(mark.state, null)
+  assert.equal(reviewColor(overall({ state: 'green' })), 'unreviewed')
+})
+
+test('angles show orange and problems take priority across questions and rules', () => {
+  const angle = { state: 'red', kind: 'angle' }
+  const problem = { state: 'red' }
+  assert.equal(reviewColor(angle), 'orange')
+  assert.equal(reviewColor(overall(angle)), 'orange')
+  assert.equal(reviewColor(overall(angle, problem)), 'red')
+  const mixed = overall({ ...angle, comment: 'Discuss' }, { ...problem, comment: 'Fix' })
+  assert.equal(mixed.comment, '[orange] Clarity: Discuss | [red] Purpose: Fix')
+  const flag = { record: 'a', item: 'direct@choice', marks: [angle] }
+  assert.equal(reviewSummary([flag, flag]), '0 red · 1 orange')
+  assert.equal(reviewSummary([flag, { ...flag, marks: [problem, angle] }]), '1 red · 0 orange')
 })

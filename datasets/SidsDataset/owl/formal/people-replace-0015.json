@@ -1,28 +1,31 @@
 {
  "id": "people-replace-0015",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Two sibling pairs, Wilbur and Orville Wright and Charlotte and Emily Brontë. Directional choices avoid surname matching. The first question per pair uses symmetry and the second uses the inverse younger_sibling_of.",
  "entities": {
-  "socrates": "Socrates",
-  "plato": "Plato",
-  "aristotle": "Aristotle",
-  "pythagoras": "Pythagoras",
-  "homer": "Homer",
-  "epicurus": "Epicurus",
-  "diogenes": "Diogenes"
+  "wilbur": "Wilbur Wright",
+  "orville": "Orville Wright",
+  "only_orville": "Only Orville Wright",
+  "only_wilbur": "Only Wilbur Wright",
+  "both_older": "Each was an older sibling of the other",
+  "both_younger": "Each was a younger sibling of the other",
+  "charlotte": "Charlotte Brontë",
+  "emily": "Emily Brontë",
+  "only_emily": "Only Emily Brontë",
+  "only_charlotte": "Only Charlotte Brontë"
  },
  "original": [
-  "Asym(teacher_of)"
+  "Asym(older_sibling_of)"
  ],
  "edit": [
-  "Sym(teacher_of)"
+  "Sym(older_sibling_of)"
  ],
  "background": {
-  "bridge": "teacher_of(socrates, plato)",
-  "fact_q0": "not teacher_of(plato, socrates)",
-  "fact_q1": "not student_of(socrates, plato)",
-  "bridge_2": "teacher_of(plato, aristotle)",
-  "fact_q2": "not teacher_of(aristotle, plato)",
-  "fact_q3": "not student_of(plato, aristotle)"
+  "bridge": "older_sibling_of(wilbur, orville)",
+  "fact_q0": "not older_sibling_of(orville, wilbur)",
+  "fact_q1": "not younger_sibling_of(wilbur, orville)",
+  "bridge_2": "older_sibling_of(charlotte, emily)",
+  "fact_q2": "not older_sibling_of(emily, charlotte)",
+  "fact_q3": "not younger_sibling_of(charlotte, emily)"
  },
  "firm": [
   "bridge",
@@ -35,60 +38,48 @@
   "fact_q3"
  ],
  "bridge_refs": {
-  "bridge": "Socrates taught Plato.",
-  "bridge_2": "Plato taught Aristotle."
+  "bridge": "Wilbur Wright was an older sibling of Orville Wright.",
+  "bridge_2": "Charlotte Brontë was an older sibling of Emily Brontë."
  },
  "queries": [
   {
-   "find": "plato teacher_of ?",
-   "candidates": [
-    "socrates",
-    "pythagoras",
-    "homer"
-   ],
-   "none": [
-    "None of them"
-   ],
+   "find": "orville : ?",
+   "choices": {
+    "only_orville": "older_sibling_of value wilbur and not (inv(older_sibling_of) value wilbur)",
+    "only_wilbur": "inv(older_sibling_of) value wilbur and not (older_sibling_of value wilbur)",
+    "both_older": "older_sibling_of value wilbur and inv(older_sibling_of) value wilbur"
+   },
    "q": 0
   },
   {
-   "find": "socrates student_of ?",
-   "candidates": [
-    "plato",
-    "aristotle",
-    "epicurus"
-   ],
-   "none": [
-    "None of them"
-   ],
+   "find": "wilbur : ?",
+   "choices": {
+    "only_wilbur": "younger_sibling_of value orville and not (inv(younger_sibling_of) value orville)",
+    "only_orville": "inv(younger_sibling_of) value orville and not (younger_sibling_of value orville)",
+    "both_younger": "younger_sibling_of value orville and inv(younger_sibling_of) value orville"
+   },
    "q": 1
   },
   {
-   "find": "aristotle teacher_of ?",
-   "candidates": [
-    "plato",
-    "socrates",
-    "pythagoras"
-   ],
-   "none": [
-    "None of them"
-   ],
+   "find": "emily : ?",
+   "choices": {
+    "only_emily": "older_sibling_of value charlotte and not (inv(older_sibling_of) value charlotte)",
+    "only_charlotte": "inv(older_sibling_of) value charlotte and not (older_sibling_of value charlotte)",
+    "both_older": "older_sibling_of value charlotte and inv(older_sibling_of) value charlotte"
+   },
    "q": 2
   },
   {
-   "find": "plato student_of ?",
-   "candidates": [
-    "aristotle",
-    "epicurus",
-    "diogenes"
-   ],
-   "none": [
-    "None of them"
-   ],
+   "find": "charlotte : ?",
+   "choices": {
+    "only_charlotte": "younger_sibling_of value emily and not (inv(younger_sibling_of) value emily)",
+    "only_emily": "inv(younger_sibling_of) value emily and not (younger_sibling_of value emily)",
+    "both_younger": "younger_sibling_of value emily and inv(younger_sibling_of) value emily"
+   },
    "q": 3
   }
  ],
  "functional": {
-  "ask": "Asym(teacher_of)"
+  "ask": "Asym(older_sibling_of)"
  }
 }

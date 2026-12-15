@@ -94,6 +94,10 @@ operations with different members.
 | `LunarOrbitCrew` | ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`flew_alone_in`.{the command module} |  | `LunarLandingCrew` | Parent | (an Apollo astronaut in the crew that stayed in orbit) |
 | `ApolloMoonwalker` | ⊑ `LunarLandingCrew` ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`walked_on`.{the Moon} | ⊑ ∀`walked_on`.({the Moon} ⊔ {Earth}) | `ApolloCommandModulePilot` | CA, TBox | Buzz Aldrin |
 | `ApolloCommandModulePilot` (stayed in lunar orbit) | ⊑ `LunarOrbitCrew` ⊑ `ApolloAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`stayed_in`.{lunar orbit}; ⊑ ∃`walked_on`.{Earth} | ⊑ ∀`walked_on`.¬{the Moon} | `ApolloMoonwalker` | CA, TBox | Michael Collins |
+| `OrvellanLandingCrew` | ⊑ `OrvellanAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`rode_in`.{the lunar module} |  | `OrvellanOrbitCrew` | Parent | (an Orvellan astronaut in the crew that landed) |
+| `OrvellanOrbitCrew` | ⊑ `OrvellanAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`flew_alone_in`.{the command module} |  | `OrvellanLandingCrew` | Parent | (an Orvellan astronaut in the crew that stayed in orbit) |
+| `OrvellanMoonwalker` | ⊑ `OrvellanLandingCrew` ⊑ `OrvellanAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`walked_on`.{the Moon}; ⊑ ∃`walked_on`.{Earth} | ⊑ ∀`walked_on`.({the Moon} ⊔ {Earth}) | `OrvellanCommandModulePilot` | CA, TBox | Fictional Orvellan programme |
+| `OrvellanCommandModulePilot` (stayed in lunar orbit) | ⊑ `OrvellanOrbitCrew` ⊑ `OrvellanAstronaut` ⊑ `Astronaut` ⊑ `Person` | ⊑ ∃`stayed_in`.{lunar orbit}; ⊑ ∃`walked_on`.{Earth} | ⊑ ∀`walked_on`.¬{the Moon} | `OrvellanMoonwalker` | CA, TBox | Fictional Orvellan programme |
 | `ClericRegular` | ⊑ `CatholicReligious` ⊑ `Person` |  |  | `MendicantFriar` | Parent | (a member of an order of priests) |
 | `MendicantFriar` | ⊑ `CatholicReligious` ⊑ `Person` |  |  | `ClericRegular` | Parent | (a member of a begging order) |
 | `Jesuit` | ⊑ `ClericRegular` ⊑ `CatholicReligious` ⊑ `Person` | ⊑ ∃`member_of`.{Society of Jesus}; ⊑ ∃`order_founded_in`.{year 1540} | ⊑ ∀`in_order_founded_by`.{Ignatius of Loyola} | `Franciscan` | CA, TBox | Pope Francis |

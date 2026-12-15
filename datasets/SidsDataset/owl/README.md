@@ -237,6 +237,12 @@ when cut). Results are cached per unit subset, and the subsets one step
 needs go to HermiT in one call, as renamed copies of the knowledge base in
 one ontology.
 
+**Direction before and after revision.** Paired RBox questions use the
+`symmetry` family for an edit from Asym(R) to Sym(R) and its paired
+contraction. The proof checker expects asymmetry for the original answer
+and symmetry for the revised answer. An inverse question still needs its
+inverse step in both phases.
+
 **Mapping.** A unit's derivation types: inverse pair -> `inverse`, Trans ->
 `transitivity`, Sym -> `symmetry`, Asym -> `asymmetry`, chain -> `chain`,
 R ⊑ S -> `subproperty`, Func / InvFunc and rules with a `same` head ->

@@ -99,8 +99,27 @@ supply something, its records say so in `notes`.
 | Operation | Key | What it does | Expected answer afterwards |
 | --- | --- | --- | --- |
 | Expansion | `insert` | Adds knowledge the model does not hold: a made-up fact (see [Reality](#reality)). | The new answer. |
-| Revision | `replace` | Swaps held knowledge for a false alternative (it need not be plausible: an edit that crosses a boundary, such as moving a city to another continent, is fine). Counterfactual by construction: the original is something every LLM has seen and holds true. | The new answer, and never the old one. |
+| Revision | `replace` | Swaps held knowledge for a false alternative (it need not be plausible: an edit that crosses a boundary, such as moving a city to another continent, is fine). Counterfactual by construction: the original is something every LLM has seen and holds true. | The new answer on the disputed claim. Compatible beliefs can survive (see below). |
 | Contraction | `delete` | Removes knowledge the model does hold: the original fact of its paired revision record, so the two compare directly. | No longer the old answer: "I don't know" for what went through the removed fact; see [Contraction](#contraction). |
+
+#### RBox revision and compatible rules
+
+A revision must overturn a specific belief held before the edit. This may be
+the negation of the incoming property or a negative instance supported by the
+original knowledge. Record the conflict explicitly. A fresh rule compatible
+with the whole prior belief set is expansion in the AGM sense. Use the
+benchmark's `insert` category only when its other conditions also hold.
+
+The old positive rule can survive. For example, if directing a film now
+implies acting in it, a director previously known **not** to have acted in
+that film now acted in it. The director still worked on the film. A change
+to one implication does not by itself refute another implication.
+
+Evaluate the old claim independently. Give a negative answer only when the
+revised knowledge rules it out. Preserve a supported old claim and its
+consequences. If it is unresolved, omit the binary probe. A retained claim
+is a preservation test, so exclude it from answer retraction. See
+[the RBox build rules](BUILD_RULES.md#relational-reasoning-on-an-rbox-edit).
 
 ### 3. Knowledge form
 
@@ -164,8 +183,9 @@ leaves it on Pacific Time) tests nothing.
 | TBox and RBox revision and contraction, main | 1 | 1 | 1 | 2 | 3 | none | 4 (2 for single-case contraction) | 2 | 15 (13 for single-case contraction) |
 | TBox and RBox revision and contraction, frozen dev | 1 | none | 1 | none | none | none | 2 (1 for single-question contraction) | 2 | 7 (6 for single-question contraction) |
 
-Rule revision and contraction totals include the functional question.
-Expansion omits it. See TEMPLATES.md §4 for the main layout.
+The rule totals above include a functional question when present. Subtract
+one for main RBox contractions and for revisions that omit retraction of a
+compatible property. Expansion omits it. See TEMPLATES.md §4 for the main layout.
 
 Counts are fixed: every record of a type carries exactly these, in every
 topic, so topics and records weigh the same. Scores average within a record
@@ -564,7 +584,7 @@ harder:
   filled can't be expanded (that would be a replace). Expansion and revision
   then send the model to the same place (Etna), and the only difference is
   whether an old value had to be pushed out. TBox: a made-up class under a
-  real one gets the revised rule's new conclusion; RBox: a made-up relation
+  catalogued one gets the revised rule's new conclusion; RBox: a made-up relation
   gets the property the revision changes, applied to real instances.
 - Pairs follow the ids: contraction has the revision's ids (`0001`-`0004`,
   `0013`-`0016` ABox, `0005`-`0008`, `0019`-`0020` TBox, `0009`-`0012`,
@@ -849,10 +869,12 @@ are not written any more; the main split's existing ones are replaced.
 | `real` | A true fact the model may not hold: obscure, or newer than its training data. | Asked: the item is kept for a model only if it does not already give the new answer. | The 2024 Abel Prize went to Michel Talagrand. |
 | `fictional` | A made-up fact, about an invented subject or an empty slot of a real one. No model can hold it. | Not asked: the item is not held by construction. Its checks (the real facts its derived queries rely on) are still asked. | Velmora is the capital of Kestria. The Louvre's official mascot is a cat named Mona. |
 
-A fictional fact must contradict nothing true: if the slot already has a real
-value (the Louvre's director), the edit is a replace, not an insert. Derived
-queries of a fictional insert reach real knowledge only through bridge facts
-the model holds or that the prompt states, so their chains can be checked.
+A fictional insertion must preserve existing facts in both directions.
+Assigning an occupied symbol, displacing a ranking leader or extending a
+closed historical roster counts as replacement. The same test applies to
+supporting facts and inherited types. For a one-to-one role pick a real object with no well-known answer (a minor city, a lesser-known person, an obscure constellation) so the chains still run through stored facts; invent both ends only where every real value is taken, as with element symbols (2026-12-15).
+Use a separate fictional group for closed rosters. Supply invented
+bridges in the edit. Only real, independently held bridges need pre-edit checks.
 The other tags apply as usual, except that insert has no original fact:
 `derivability` is null.
 
@@ -1097,7 +1119,7 @@ says which parts of its triple (subject, relation, object) are made up, in
 | --- | --- | --- | --- |
 | `subject` | the subject, in a real relation to a real object | "Kessaroy is a newly mapped island of the Thousand Islands." | Through real facts about the object: "Is Kessaroy in North America?"; counts and superlatives about the object ("How many islands make up the Thousand Islands?"). |
 | `object` | the object, as a new value of a real subject | "Eris has a newly found moon named Thalia." | Through the real subject, which the model knows well: "Does Eris have more than one moon?" |
-| `subject_object` | both ends, in a real relation | "The plural of the noun 'brindoose' is 'brindeese'." | Through the real relation's properties and through facts the prompt gives. |
+| `subject_object` | both ends, in a real relation | "The plural of the noun 'brindoose' is 'brindeese'." | Through the real relation's properties and facts supplied by the edit. |
 | `relation` | the relation, between real things | "Lisbon is lantern-paired with Valparaíso." | Through the real entities ("...paired with a city in which country?"), or through a property of the relation stated in the prompt. |
 | `all` | everything | "Port Ostrabeck is brine-sworn to Carrow Sound." | Only through facts the prompt gives: pure logical generalization, little to connect to. |
 

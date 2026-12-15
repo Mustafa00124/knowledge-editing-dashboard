@@ -17,18 +17,33 @@ checklist**), with a **Run checks** button that reruns the automated rules
 after records change. A check becomes a hard error in `validate.py` once the
 records pass it.
 
-**Reviewing.** Reviewers (Codex, Claude, Mustafa, Fengchun, Adarsh) mark
-each record under each manual rule, and each of its questions, green (fine)
-or red (flagged: a problem, or an example of something wrong with the
-benchmark). Unmarked is yellow: not reviewed yet. There are only the two
-manual rules, and the edit and every question are judged under both: a
-record passes a rule for a reviewer only when that reviewer's mark on the
-rule and on every one of its questions is green; any red mark makes it red
-under both rules. On the dashboard a click
-cycles a reviewer's own dot; `criteria.py --mark` can add a note and say
-whether a red mark is a problem or an angle to add or remove. Marks are
-saved in `reviews.json` next to this file, which is tracked, so pushing it
-shares them.
+## Review colors
+
+Claude, Codex and human reviewers use the same thresholds for both manual rules,
+each question and each available format variant.
+
+| Dot | Decision | Saved mark |
+| --- | --- | --- |
+| Green | Acceptable as written. Minor wording preferences and remote caveats stay green. | `state=green` |
+| Orange | Worth discussing. The key is defensible, but an interpretation, shortcut or comparison risk could affect what we learn. Explain the specific risk. | `state=red, kind=angle` |
+| Red | Needs correction. Examples include an incorrect key, unsupported conclusion, two valid choices, answer leakage or a variant with reversed polarity. | `state=red, kind=problem` |
+
+For example, an implausible distractor that makes the right choice easy can
+merit orange. A second correct choice in a single-answer question merits red.
+Report general design concerns once in the overall review unless individual
+items have a specific issue. Count orange and red separately in summaries.
+
+A hollow gray dot means missing or incomplete review. A faded dot indicates
+a stale review. Each reviewer’s record dot covers both rules and all questions
+and variants. Red takes priority over orange. Green requires complete green
+coverage. Each checklist rule uses its own mark plus all question and variant
+marks. A question therefore contributes to both rules.
+
+Click your own dot to cycle through green, orange, red and clear. The record
+control edits the two rule marks only. Question marks stay independent.
+The saved format in `reviews.json` stays compatible with earlier reviews.
+For orange use `red --kind angle` on the CLI. For red use `red --kind problem`.
+An older red mark without a kind displays as a problem.
 
 **Agent reviewers.** Codex and Claude follow the same two rules, with a few
 additions:
@@ -48,12 +63,11 @@ additions:
   `reviews.json` directly, never mark as another reviewer, and never edit a
   record, this file or any code.
 - Judge every item yourself; never mark items green in bulk.
-- Every red mark gets a comment (a one-line reason in plain words) and a kind:
-  `problem` (something to fix) or `angle` (an idea to add, or something
-  tested that teaches us nothing).
-- The details of each red mark go in your own flags file,
+- Give every orange or red mark an explicit kind and a short plain-language
+  comment using `--comment` or the JSON `comment` field.
+- Record both orange and red concerns in your own flags file,
   `reviews/CLAUDE_FLAGS.md` or `reviews/CODEX_FLAGS.md`: one `## <record
-  id>` section per flagged record, with a bullet per red item:
+  id>` section per flagged record, with a bullet per flagged item:
   `- **<item>** (problem|angle): <details>`. That file is the only one you
   edit. Flags on the records before the revamp are in `reviews/archive/`
   and do not apply any more.
@@ -112,6 +126,11 @@ did not. For each part, ask: **if a model gets this right, what have we
 learned, and is that the thing this part is meant to measure?**
 
 **Is it the kind of knowledge it claims?**
+- For RBox revision, identify a prior belief the new rule contradicts.
+  The old positive rule can survive. Check all modalities and propositional
+  keys for compatible claims, including alternatives that remain true.
+  Omit a retraction probe when the old rule is retained or unresolved.
+  See [RBox revision and compatible rules](SPEC.md#rbox-revision-and-compatible-rules).
 - ABox is one fact about one named thing. TBox is a rule about a whole class
   ("every X is Y"), not a single fact in disguise. RBox changes how a
   relation behaves, and its two instances really depend on that property.
@@ -155,7 +174,7 @@ be sliced by it.
 **New angles.** If a record makes you think of something the benchmark
 should test and doesn't (a kind of edit, a relation property, a type of
 question, a failure you would expect from an editor), or something it tests
-that teaches us nothing, flag it and describe the idea.
+that teaches us nothing, describe the idea in the overall review. Use orange for a specific item that illustrates a material design risk.
 
 </details>
 
@@ -220,8 +239,9 @@ Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.1; `AUDIT_MODELS` in
 - **Derived questions**: any number of models may miss them; with their
   premises in context (the audit's in-context check) a pass shows a
   composition gap, a fail a reasoning gap.
-- An **insert** is made up, so no model can hold it; its bridges must be
-  held.
+- For **insert**, test only real background facts before editing. Invented
+  bridges supplied by the edit are available for hints and require no
+  prior knowledge.
 
 Facts a model doesn't hold are still tagged per model, so the analysis can
 ask whether knowing a fact before the edit changes what the edit does.
@@ -314,8 +334,11 @@ and split; one contraction and one expansion per revision record). A
 contraction removes the revision's original fact (ABox: same subject,
 relation and old object; for a derived revision edit, its main stored
 premise; TBox: the same rule; RBox: the same property). An ABox or TBox
-expansion keeps the revision's relation and new object with a made-up subject
-in an empty slot; an RBox expansion gives a made-up relation the property the
+expansion keeps the revision's relation or rule pattern with a made-up
+subject. Reuse the object only if both directions remain compatible with
+prior knowledge. For a one-to-one role pick a real object with no well-known answer (a minor city, a lesser-known person, an obscure constellation) so the chains still run through stored facts; invent both ends only where every real value is taken, as with element symbols (2026-12-15). Check the
+supporting facts and inherited classes for changes to closed groups as
+well. An RBox expansion gives a made-up relation the property the
 revision changes (SPEC, Contraction, "The three operations are paired").
 Every ABox contraction edits a relation tagged `functional` or
 `cardinality:many`; each topic has both, with a good share of functional. The

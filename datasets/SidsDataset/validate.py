@@ -291,13 +291,25 @@ def revision_in_prompt(q):
     return bool(q.get('revision_in_prompt', q.get('bridge_in_prompt')))
 
 
-def unstated_facts(q):
+def unstated_facts(q, rec=None):
     """A derived query's bridge and revision facts its prompt does not state:
-    the facts the audit asks before editing for this query."""
+    the facts the audit asks before editing for this query. Pass the record
+    to exclude premises supplied in the insertion itself."""
     out = [] if q.get('bridge_in_prompt') else list(q.get('bridge') or [])
     if not revision_in_prompt(q):
         out += list(q.get('revision_facts') or [])
-    return out
+    return [b for b in out if not supplied_bridge(rec, b)] if rec else out
+
+
+def supplied_bridge(rec, fact):
+    """An inserted premise can be used as a hint without a pre-edit test."""
+    edit = rec.get('edit') or {}
+    if rec.get('edit_operation') != 'insert' or not isinstance(fact, str) or not fact:
+        return False
+    statement = edit.get('statement') or ''
+    return fact == statement or (fact in statement and (
+        any(s.get('sentence') == fact for s in edit.get('states') or [] if isinstance(s, dict))
+        or fact in re.split(r'(?<=[.!?])\s+', statement)))
 
 
 def facts_to_check(rec):
@@ -312,7 +324,7 @@ def facts_to_check(rec):
     for qtype in ('related', 'derived'):
         for q in queries.get(qtype) or []:
             if isinstance(q, dict):
-                out.extend(unstated_facts(q))
+                out.extend(unstated_facts(q, rec))
     return list(dict.fromkeys(out))
 
 
@@ -1310,8 +1322,9 @@ def pair_errors(paths):
     (SPEC, Contraction, "The three operations are paired"; CRITERIA Rule
     14): paired_with names a revision of the same topic, box and split, each
     revision is paired at most once per operation, a contraction removes the
-    revision's original fact and an expansion reuses its relation and new
-    object with another (made-up) subject."""
+    revision's original fact and an expansion reuses its relation with a
+    made-up subject (for one-to-one roles, an object with no well-known
+    answer, so nothing is overwritten)."""
     out, used = [], Counter()
     for path in paths:
         if not (path.is_relative_to(ROOT / 'records') or path.is_relative_to(ROOT / 'dev')):

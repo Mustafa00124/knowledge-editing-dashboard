@@ -10,6 +10,27 @@ ROOT = Path(__file__).resolve().parent
 
 
 class ExpansionCases(unittest.TestCase):
+    def test_one_to_one_expansions(self):
+        for split, slot in [('records', '0004'), ('dev', 'd102')]:
+            paths = sorted((ROOT / split).glob(f'*/insert/*-insert-{slot}.json'))
+            self.assertEqual({p.parent.parent.name for p in paths},
+                             {p.parent.parent.name for p in (ROOT / split).glob('*/insert/*.json')})
+            self.assertEqual(validate.pair_errors(paths), [])
+            for path in paths:
+                record = json.loads(path.read_text())
+                with self.subTest(record=record['id']):
+                    self.assertIn(record['fictional'], ('subject', 'subject_object'))
+                    self.assertEqual(validate.check_checks(record), [])
+                    formal = json.loads((ROOT / 'owl/formal' / path.name).read_text())
+                    self.assertFalse(formal['original'])
+
+    def test_inserted_and_stored_bridges(self):
+        rec = {'edit_operation': 'insert', 'edit': {'statement': 'A is in B. B is in France.'},
+               'queries': {'derived': [{'bridge': ['B is in France.', 'France is in Europe.']}]}}
+        self.assertEqual(validate.facts_to_check(rec), ['France is in Europe.'])
+        rec['edit_operation'] = 'replace'
+        self.assertEqual(validate.facts_to_check(rec), ['B is in France.', 'France is in Europe.'])
+
     def test_main_rule_expansions(self):
         seen = set()
         for path in sorted((ROOT / 'records').glob('*/insert/*.json')):

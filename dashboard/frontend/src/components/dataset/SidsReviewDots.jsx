@@ -1,31 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { recordReviewItems, reviewMark } from '../../lib/sidsReview.js'
+import { recordReviewItems, reviewMark, reviewColor, nextReview } from '../../lib/sidsReview.js'
 
-// Review dots for Sid's Dataset (CRITERIA.md, manual rules), shown on the
-// Datasets page's browser only: one overall review row per record (in a
-// dotted box under the tags), and per query beside its audit dots. One dot per reviewer in a fixed
-// order (Codex, Claude, Mustafa, Fengchun, Adarsh): yellow not reviewed yet
-// (or not pushed), green fine, red flagged. A ring inside a red dot marks an
-// angle (an idea to add or drop), which only the CLI sets, with an optional
-// note. In review mode the current reviewer's own dots cycle yellow -> green
-// -> red -> yellow on click; any other dot shows its note, if any, on click.
-// Marks are saved in datasets/SidsDataset/reviews.json.
-
-const STATE_TEXT = { yellow: 'not reviewed yet', green: 'reviewed, fine', red: 'flagged' }
+const STATE_TEXT = {
+  unreviewed: 'review incomplete', green: 'reviewed, fine',
+  orange: 'concern for discussion', red: 'problem to fix',
+}
 
 export const markOf = (state, rid, item, who) => state.marks[rid]?.[item]?.[who] || null
-const stateOf = (m) => m?.state || 'yellow'
+
 
 export function notReviewedBy(state, rid, me) {
   return state.rules.some((r) => !markOf(state, rid, r.key, me))
 }
 
 function dotTitle(name, m) {
-  const s = stateOf(m)
-  const kind = s === 'red' && m.kind ? ` (${m.kind})` : ''
+  const s = reviewColor(m)
   const when = m?.at ? `, ${m.at.replace('T', ' ')}` : ''
-  return `${name}: ${STATE_TEXT[s]}${kind}${when}${m?.stale ? ', record changed since' : ''}${m?.comment ? `. ${m.comment}` : ''}`
+  return `${name}: ${STATE_TEXT[s]}${when}${m?.stale ? ', record changed since' : ''}${m?.comment ? `. ${m.comment}` : ''}`
 }
 
 // A question's concern must live outside its nowrap table cell. Native dialog
@@ -57,7 +49,7 @@ function QuestionReview({ rid, item, question, reviewer, mark, onClose }) {
         <p className="sids-rvd-context">{rid} · {item}</p>
         {question && <p className="sids-rvd-question">{question}</p>}
         <p className="sids-rvd-status">
-          {STATE_TEXT[stateOf(mark)]}{mark?.state === 'red' && mark.kind ? ` (${mark.kind})` : ''}
+          {STATE_TEXT[reviewColor(mark)]}
           {mark?.stale ? ' · question or record changed since this review' : ''}
         </p>
         <p className="sids-rvd-concern">{mark?.comment || (mark?.state === 'red' ? 'No review comment was provided.' : mark ? 'No concerns noted.' : 'This question has not been reviewed yet.')}</p>
@@ -74,13 +66,13 @@ export function ReviewDots({ rid, item, displayItems, state, me, reviewMode, onM
   const canEdit = reviewMode && me && state.can_mark_as?.includes(me)
   const items = Array.isArray(item) ? item : [item]
   const getMark = (who) => reviewMark(state, rid, displayItems || items, who)
-  const clickState = (who) => stateOf(reviewMark(state, rid, items, who))
-  const save = async (s) => {
+  const clickState = (who) => reviewColor(reviewMark(state, rid, items, who))
+  const save = async ({ state: status, kind }) => {
     setBusy(true)
     setError(null)
     try {
       // Save in sequence: each response contains the record's complete marks.
-      for (const key of items) await onMark(rid, key, s)
+      for (const key of items) await onMark(rid, key, status, kind)
     } catch (err) {
       setError(String(err.message || err))
     } finally {
@@ -93,7 +85,7 @@ export function ReviewDots({ rid, item, displayItems, state, me, reviewMode, onM
       // A record header displays every question's status but edits only its
       // two rule marks; a click must never mark unseen questions reviewed.
       const s = clickState(me)
-      save(s === 'yellow' ? 'green' : s === 'green' ? 'red' : null)
+      save(nextReview[s])
       return
     }
     setOpen((o) => (o === who ? null : who))
@@ -106,13 +98,13 @@ export function ReviewDots({ rid, item, displayItems, state, me, reviewMode, onM
         {label && <span className="sids-rvd-label">{label}</span>}
         {state.reviewers.map((r) => {
           const m = getMark(r.id)
-          const s = stateOf(m)
+          const s = reviewColor(m)
           const mine = canEdit && r.id === me
           const next = clickState(r.id)
-          const title = dotTitle(r.name, m) + (mine ? `. Click: ${next === 'yellow' ? 'green' : next === 'green' ? 'red' : 'clear'}.` : '')
+          const title = dotTitle(r.name, m) + (mine ? `. Click: ${nextReview[next].label}.` : '')
           const dot = (
             <button key={r.id} type="button" title={title} aria-label={title} disabled={busy}
-              className={`sids-rvd-dot is-${s}${m?.kind === 'angle' && s === 'red' ? ' is-angle' : ''}${m?.stale ? ' is-stale' : ''}${mine ? ' is-mine' : ''}`}
+              className={`sids-rvd-dot is-${s}${m?.stale ? ' is-stale' : ''}${mine ? ' is-mine' : ''}`}
               onClick={(e) => { e.stopPropagation(); click(r.id) }} />
           )
           // Record level: each dot carries its reviewer's name.
@@ -125,7 +117,7 @@ export function ReviewDots({ rid, item, displayItems, state, me, reviewMode, onM
         reviewer={name(open)} mark={shown} onClose={() => setOpen(null)} />}
       {label && shown && (
         <span className="sids-rvd-comment">
-          <strong>{name(open)}</strong>: {STATE_TEXT[shown.state]}{shown.state === 'red' && shown.kind ? ` (${shown.kind})` : ''}
+          <strong>{name(open)}</strong>: {STATE_TEXT[reviewColor(shown)]}
           {shown.stale ? ', record changed since' : ''}{shown.comment ? `. ${shown.comment}` : ''}
         </span>
       )}
@@ -136,7 +128,7 @@ export function ReviewDots({ rid, item, displayItems, state, me, reviewMode, onM
 }
 
 // One general review per person, retaining existing marks under both legacy
-// rule keys. A flag on either rule stays red; both must be green to pass.
+// rule keys. Problems take priority over angles.
 export function RecordReview({ rid, state, me, reviewMode, onMark }) {
   return (
     <div className="sids-rvd-record">
@@ -150,9 +142,10 @@ export function RecordReview({ rid, state, me, reviewMode, onMark }) {
 export function ReviewLegend() {
   return (
     <span className="sids-rvd-legend">
-      <span><span className="sids-rvd-dot is-yellow" />not reviewed</span>
+      <span><span className="sids-rvd-dot is-unreviewed" />incomplete</span>
       <span><span className="sids-rvd-dot is-green" />fine</span>
-      <span><span className="sids-rvd-dot is-red" />flagged</span>
+      <span><span className="sids-rvd-dot is-orange" />discuss</span>
+      <span><span className="sids-rvd-dot is-red" />fix</span>
     </span>
   )
 }

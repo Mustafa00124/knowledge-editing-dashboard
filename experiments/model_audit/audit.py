@@ -207,7 +207,7 @@ def summarise_checks(rows, records, relations):
             premises["unclear" if None in got else "known" if all(got) else "unknown"] += 1
         for _, _, q in SID.related_and_derived(rec):
             # unstated bridge and revision facts (validate.unstated_facts)
-            got = [facts.get((rec["id"], b)) for b in SID.unstated_facts(q)]
+            got = [facts.get((rec["id"], b)) for b in SID.unstated_facts(q, rec)]
             prop = SID.relation_property(rec, q, relations)
             if prop:
                 got.append(props.get(prop))
@@ -755,7 +755,7 @@ def main():
             for k in keep:
                 for q in rec["queries"].get(k) or []:
                     if isinstance(q, dict):
-                        needed |= {(rec["id"], f) for f in SID.unstated_facts(q)}
+                        needed |= {(rec["id"], f) for f in SID.unstated_facts(q, rec)}
         checks = [c for c in checks if c["query_type"] == "check_relation" or (c["record_id"], c.get("fact")) in needed]
         context = [c for c in context if c["base_key"].split("[")[0] in keep]
     rows += checks + context

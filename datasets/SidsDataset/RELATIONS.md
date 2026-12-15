@@ -38,7 +38,7 @@ Rules for writing derived queries:
   records edit (`located_in`, `part_of`, `subclass_of`, `ancestor_of`;
   `divides` carries transitivity and `multiple_of` asymmetry, since each is
   edited on its own row), otherwise the row that reads more naturally
-  (`parent_of`, `less_than`, `teacher_of`). The partner gets the property
+  (`parent_of`, `less_than`, `older_sibling_of`). The partner gets the property
   through `inverse:`: OWL infers it, `validate.py` (`load_relations`) adds it
   to the partner's tags when a derivation goes through the partner, and an
   RBox edit that removes it from one row removes it from the pair
@@ -143,7 +143,9 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `walked_on` | person a walked on the surface of celestial body b | `cardinality:many` | Neil Armstrong walked on the Moon. |
 | `in_order_founded_by` | member of a religious order a belongs to an order whose principal founder was b | `functional`, `chain:born_in_town->order_founder_born_in` | Pope Francis belongs to an order whose principal founder was Ignatius of Loyola. |
 | `compatriot_of` | person a is from the same country as person b | `symmetric`, `transitive`, `chain:citizen_of->citizen_of`, `cardinality:many` | Lionel Messi is a compatriot of Diego Maradona. |
-| `teacher_of` | a taught b | `asymmetric`, `inverse:student_of`, `cardinality:many` | Socrates taught Plato. |
+| `older_sibling_of` | a is an older sibling of b | `asymmetric`, `inverse:younger_sibling_of`, `cardinality:many` | Wilbur Wright is an older sibling of Orville Wright. |
+| `younger_sibling_of` | a is a younger sibling of b | `inverse:older_sibling_of`, `cardinality:many` | Orville Wright is a younger sibling of Wilbur Wright. |
+| `teacher_of` | a taught b | `inverse:student_of`, `cardinality:many` | Socrates taught Plato. |
 | `student_of` | a was a student of b | `inverse:teacher_of`, `cardinality:many` | Plato was a student of Socrates. |
 | `buried_in` | person a is buried in place b | `chain:located_in->buried_in`, `inverse:burial_place_of`, `chain:near_city->buried_near` | Vincent van Gogh is buried in Auvers-sur-Oise. |
 | `has_father` | person a's father is b | `functional`, `subproperty:child_of`, `chain:has_father->has_paternal_grandfather`, `inverse:father_of` | Wolfgang Amadeus Mozart's father was Leopold Mozart. |
@@ -176,8 +178,8 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `buried_at` | person a is buried at site b, a specific church, cemetery or tomb (one burial site per person; used only for people whose remains lie in one place) | `functional`, `subproperty:buried_in`, `inverse:burial_site_of` | Isaac Newton is buried in Westminster Abbey. |
 | `town_birthplace_of` | town or city a is the birthplace town of person b (the inverse of born_in_town; many people share a town) | `inverse:born_in_town`, `cardinality:many` | Stratford-upon-Avon is the birthplace of William Shakespeare. |
 | `burial_site_of` | site a (a church, cemetery or tomb) is the burial site of person b (the inverse of buried_at; many people lie at one site) | `inverse:buried_at`, `cardinality:many` | Westminster Abbey is the burial site of Isaac Newton. |
-| `succeeded_as_pope` | a succeeded b as pope (b was pope immediately before a) | `functional`, `asymmetric`, `inverse:preceded_as_pope` | Pope Francis succeeded Pope Benedict XVI. |
-| `preceded_as_pope` | a preceded b as pope (a was pope immediately before b) | `functional`, `inverse:succeeded_as_pope` | Pope Benedict XVI preceded Pope Francis. |
+| `succeeded_as_pope` | a immediately succeeded b as pope (both served in or after 1900) | `asymmetric`, `inverse:preceded_as_pope` | Pope Francis succeeded Pope Benedict XVI. |
+| `preceded_as_pope` | a immediately preceded b as pope (both served in or after 1900) | `inverse:succeeded_as_pope` | Pope Benedict XVI preceded Pope Francis. |
 
 "Brother of" is deliberately not listed as symmetric: Billy being Manny's
 brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.

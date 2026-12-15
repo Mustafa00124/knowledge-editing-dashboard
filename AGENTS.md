@@ -12,3 +12,11 @@
 - **Never commit** `dashboard/backend/.auth_token`, `.agent_token`,
   `experiments/run_experiment/evaluation.local.json`, models, datasets or
   results.
+
+## Sid's Dataset reviews
+
+For Codex and Claude, follow [the shared review colors](datasets/SidsDataset/CRITERIA.md#review-colors)
+on records, questions and variants. Green means acceptable, orange means
+discuss a specific risk, and red means fix a concrete error. Report orange
+and red separately. Save orange as `red --kind angle` and red as
+`red --kind problem` through `criteria.py`.

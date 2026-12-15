@@ -817,7 +817,20 @@ class Justifier(R.Record):
 
     # ----- comparison with the record
 
-    def compare(self, qi, justs_by_world, fq, other=()):
+    def proof_label(self, qi, phase):
+        """Paired symmetry questions use the original asymmetry before the
+        edit. Keep the benchmark family, but test the actual axiom per phase."""
+        rq = self.rec['queries']['derived'][qi]
+        label = rq['derivation']
+        rel = self.rec.get('relation')
+        if (phase == 'pre' and label == 'symmetry' and rq.get('edit_subtype') == 'symmetry'
+                and self.rec.get('box') == 'rbox' and rel
+                and self.f.get('original') == [f'Asym({rel})']
+                and (self.op == 'delete' or self.f.get('edit') == [f'Sym({rel})'])):
+            return 'asymmetry'
+        return label
+
+    def compare(self, qi, justs_by_world, fq, other=(), *, phase):
         """Verdict for one query from its main-target justifications (all
         worlds pooled). `other`: the other phase's justifications (pre edit,
         for a replace): a listed bridge only the original answer needs counts
@@ -841,7 +854,7 @@ class Justifier(R.Record):
         best, best_score = None, None
         for js in justs:
             types = set(js['types'])
-            der_ok = self.derivation_ok(der, types, js, qi)
+            der_ok = self.derivation_ok(self.proof_label(qi, phase), types, js, qi)
             unencoded = [b for b in bridges if b not in all_units_bridges]
             pre_only = [b for b in bridges if b not in js['bridges_covered'] and b in other_cov]
             missing = [b for b in bridges if b not in js['bridges_covered'] and b in all_units_bridges
@@ -1002,15 +1015,13 @@ class Justifier(R.Record):
         shape check (premise questions, old records)."""
         if not self.shape_applies(qi):
             return None
-        label = self.rec['queries']['derived'][qi]['derivation']
-
         def pool(d):
             ok = [v for v in (d or {}).values() if v.get('status') == 'ok']
             return [j for v in ok for j in v['justifications']], any(v.get('capped') for v in ok), \
                 '; '.join(sorted({v.get('detail') or v['status'] for v in (d or {}).values() if v.get('status') != 'ok'}))
         phase = 'post' if out['main'] == 'post' else 'pre'
         justs, capped, why = pool(out['post'] if phase == 'post' else out.get('pre_nostored'))
-        res = shape_verdict(label, justs)
+        res = shape_verdict(self.proof_label(qi, phase), justs)
         res['phase'] = phase if phase == 'post' else 'pre (stored beliefs left out)'
         if not justs:
             res['why'] = why or 'nothing to justify'
@@ -1018,7 +1029,7 @@ class Justifier(R.Record):
             res['capped'] = True
         if phase == 'post' and out.get('pre_nostored'):
             pj, pc, pw = pool(out['pre_nostored'])
-            pre = shape_verdict(label, pj)
+            pre = shape_verdict(self.proof_label(qi, 'pre'), pj)
             if not pj:
                 pre['why'] = pw or 'nothing to justify'
             if pc:
@@ -1059,7 +1070,7 @@ class Justifier(R.Record):
             return out | {'verdict': 'not_checked', 'why': why}
         other = [j for v in (pre if main_phase == 'post' else {}).values() if v.get('status') == 'ok'
                  for j in v['justifications']]
-        out |= self.compare(qi, by_world, fq, other)
+        out |= self.compare(qi, by_world, fq, other, phase=main_phase)
         # The edit (pre: the original fact) is not needed for some justification.
         # For an indeterminate query a world that keeps the old answer may not
         # need the edit; that is flagged only when no world needs it.
@@ -1211,7 +1222,7 @@ def print_shapes(results):
                 if part.get('verdict') in ('mixed', 'other_shape'):
                     used = part.get('shapes_used') or sorted({s for x in part.get('with', []) + part.get('without', [])
                                                               for s in x['shapes']})
-                    print(f'{part["verdict"].upper()}{tag} {rid} q{q["q"]} ({sh["label"]}): shapes {", ".join(used)}')
+                    print(f'{part["verdict"].upper()}{tag} {rid} q{q["q"]} ({part["label"]}): shapes {", ".join(used)}')
                 elif part.get('verdict') == 'not_checked' and sh.get('verdict') != 'skipped' and tag == '' :
                     print(f'NOT_CHECKED {rid} q{q["q"]} ({sh["label"]}): {part.get("why")}')
 
