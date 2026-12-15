@@ -114,7 +114,8 @@ def main():
             continue
         try:
             if r["source_url"].startswith("https://github.com/"):
-                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                if not args.dry_run:
+                    os.makedirs(os.path.dirname(dest), exist_ok=True)
                 clone_github(r["source_url"], dest, args.dry_run)
             elif r["source_url"].startswith("https://huggingface.co/datasets/"):
                 download_hf(r["source_url"], dest, args.dry_run)
