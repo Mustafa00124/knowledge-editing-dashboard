@@ -1,0 +1,323 @@
+% Gap analysis v2 (standalone draft, not yet in the paper). Built by gap_analysis.tex.
+\section{Gaps in Existing Knowledge Editing Benchmarks}
+\label{sec:ext-lit}
+
+The design of SID follows from what existing benchmarks leave untested. To find out what that is, we surveyed 210 knowledge editing benchmarks, coding each by what it edits, how it edits it, which consequences it tests, and how it evaluates edited models. Section~\ref{sec:related_benchmarks} discusses only the closest of these. This appendix reports the full survey: what the field tests, what it does not, and how those gaps shaped SID. The full list, with each benchmark's codes, is released with our code.
+
+\paragraph{Scope.}
+We collected papers, published or preprinted up to October 2026, that introduce new evaluation data for editing a language model or multimodal LLM. These include dedicated benchmark papers, method papers that construct a new editing dataset (e.g.\ CounterFact in ROME), and analysis papers that build new editing test data. Editing targets need not be factual: benchmarks that edit safety behaviour, personality, bias or code are included. We did not include method papers evaluated only on existing datasets, surveys, papers that propose only a metric, or unlearning, continual-pretraining and retrieval-conflict datasets that are not framed as editing. Drawing on citation trails from foundational editing work, the benchmark sections of surveys, and keyword search across major venues, we identified 210 benchmarks. While no literature search can be guaranteed complete, we believe this covers the field substantially. Each benchmark was coded from the paper itself against a fixed codebook.
+
+Of the 210 benchmarks, 168 edit text-only language models: 157 edit natural-language knowledge, 8 edit code and 3 use synthetic token sequences. The remaining 42 involve other modalities: images (29 for vision-language models and 7 for text-to-image models), audio (3), video (2) and molecules (1). Since SID edits text-only models, the analysis below covers the 168 text benchmarks.
+% TODO(authors): 12 entries were coded from abstracts only (flagged in ke_benchmarks.csv); human spot-check before camera-ready.
+
+
+\subsection{Coverage Gaps}
+\label{sec:gaps-coverage}
+
+SID aims at a systematic and granular investigation of portability, organised by the categories of symbolic knowledge representation. We therefore ask how far existing benchmarks already break portability down in this way.
+% All counts in this subsection are over the 168 text benchmarks. Sources: ke_benchmark_survey/enriched.json (codes) and protocol_final.json (full-text KR pass).
+
+\paragraph{The shift to portability.}
+Early benchmarks tested whether the edited fact itself changes. Since 2023, most new benchmarks also test portability, the consequences an edit should have (Table~\ref{tab:gaps-timeline}). Of the 168 text benchmarks, 104 (62\%) test some form of portability, but only 70 ask for logical consequences of the edit; the rest test aliases, translations or other rephrasings. Fewer still combine the three basic checks: only 72 (43\%) test the edit itself, locality and portability together. Checks that the edited model still writes well are rarer: 18 measure the fluency of its generations, mostly through n-gram repetition, and none checks grammar as a criterion of its own; two fold grammatical errors into an LLM-judged fluency score.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & $\leq$2022 & 2023 & 2024 & 2025 & 2026 & All \\
+\midrule
+Benchmarks & 7 & 17 & 59 & 44 & 41 & 168 \\
+\midrule
+Rewrite & 7 & 16 & 49 & 40 & 36 & 148 \\
+Locality & 7 & 14 & 42 & 37 & 30 & 130 \\
+Portability & 2 & 13 & 34 & 29 & 26 & 104 \\
+\quad share & 29\% & 76\% & 58\% & 66\% & 63\% & 62\% \\
+\quad logical consequences & 1 & 11 & 27 & 17 & 14 & 70 \\
+\midrule
+Rewrite + locality + portability & 2 & 10 & 22 & 21 & 17 & 72 \\
+\quad share & 29\% & 59\% & 37\% & 48\% & 41\% & 43\% \\
+\midrule
+Fluency of generations & & & & & & 18 \\
+Grammar of generations & & & & & & 0 \\
+\bottomrule
+\end{tabular}}
+\caption{What text knowledge-editing benchmarks check, by year ($N{=}168$). Portability is any test of an edit's consequences or rephrasings; logical consequences are queries whose answer follows from the edit by inference.}
+\label{tab:gaps-timeline}
+\end{table}
+% Rewrite, locality and logical-consequence rows from recode_v2/final_codes.json; portability rows from the first pass (core_metrics).
+
+Testing portability, however, is not the same as testing it systematically. Looking at how benchmarks break portability down, we find that the categories they use are scattered and ad hoc.
+
+% Counts below (from "No explicit logical categorisation" to the end of this subsection) come from
+% ke_benchmark_survey/recode_v2/final_codes.json: a second, quote-backed coding pass over all 168 text
+% benchmarks against CODEBOOK.md, with every disagreement with the first pass adjudicated against the paper.
+% 7 benchmarks without an available paper were coded from their README, dataset card or abstract (source field).
+
+\paragraph{No explicit logical categorisation.}
+We first ask whether any benchmark explicitly organises its data by the categories of symbolic knowledge representation, that is, labels its records or queries with them or reports results by them (Table~\ref{tab:gaps-explicit}). Almost none does. No benchmark describes its edits in description-logic terms, and none separates concept assertions from role assertions; the terms ABox, TBox, RBox and description logic appear in none of the papers. Only three label anything by the type of axiom involved, and all three label properties of relations: BAKE \citep{xu2023evaluating} splits its relations by cardinality and asks inverse questions, ConflictEdit \citep{li2023unveiling} separates reverse edits from composite (rule-based) edits, and CounterFact-SEER \citep{patipon2025seer} tags reasoning chains as symmetric, transitive or inverse with a heuristic. None labels concept axioms. Only \citet{hase2024fundamental} distinguish facts a model must memorise from facts that follow from others, and no benchmark separates concept reasoning from relational reasoning. Five label each consequence query with the specific rule it relies on, in each case a rule mined from or written for that benchmark rather than a type drawn from a logic. Every benchmark otherwise names its own query categories, typically by hop count or with labels such as ``multi-hop'' or ``logical generalisation'', so no two schemes line up.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llr}
+\toprule
+ & Explicit labelling or organisation by & Benchmarks \\
+\midrule
+Knowledge & ABox / TBox / RBox & 0 \\
+ & Concept vs.\ role assertion & 0 \\
+ & Concept axiom type (inclusion, restriction) & 0 \\
+ & Role axiom type (inverse, symmetry, \ldots) & 3 \\
+\midrule
+Belief change & Stored vs.\ derived (belief base vs.\ set) & 1 \\
+ & Belief-revision theory shaping the data & 1 \\
+\midrule
+Reasoning & Concept vs.\ relational reasoning & 0 \\
+ & Inference rule per query & 5 \\
+\bottomrule
+\end{tabular}}
+\caption{Text benchmarks that explicitly label or organise their data by each category ($N{=}168$). The belief-change rows are both \citet{hase2024fundamental}. SID labels every record and query by all of them.}
+\label{tab:gaps-explicit}
+\end{table}
+
+\paragraph{Implicit coverage.}
+A benchmark can test an inference without naming it. We therefore also coded which of SID's categories each benchmark's data covers implicitly (Table~\ref{tab:gaps-implicit}). Here some counts are no longer zero, but they are small and uneven. Edits are almost all role assertions (130 benchmarks); only 4 edit an individual's class, 22 edit general statements about a class of the kind a TBox inclusion would hold (definitions, rules, laws), and none edits an existential or universal restriction or a property of a relation. Among consequence queries, the most common is unnamed multi-hop chaining (41), which composes facts without saying which property licenses each step. Most benchmarks (128; 76\%) exercise none of the named inferences in Table~\ref{tab:gaps-implicit}, and none exercises more than four. Three benchmarks edit a fact that follows from others and then probe its premises: ConflictEdit's composite edits change, for instance, a person's father while their mother stays fixed, and check whether the mother's spouse changes accordingly; KnowGIC \citep{baser2025thinkeval} checks whether the old fact can still be derived along the paths that implied it; and \citet{gupta2023editing} check the reasoning chain behind an edited commonsense judgement. None of the three tags which facts are derived, or treats this as a category of edit.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llr}
+\toprule
+ & Implicitly covered & Benchmarks \\
+\midrule
+Edited knowledge & Concept assertion (individual's class) & 4 \\
+ & Role assertion (relation between entities) & 130 \\
+ & TBox-like inclusion (definitions, rules, laws) & 22 \\
+ & TBox-like restriction (existential, universal) & 0 \\
+ & RBox-like (properties of relations) & 0 \\
+ & Derived fact (belief set revision) & 3 \\
+\midrule
+Concept reasoning & Inheritance & 3 \\
+ & Rule or concept instantiation & 10 \\
+ & Existential restriction & 0 \\
+ & Universal restriction & 0 \\
+\midrule
+Relational reasoning & Inverse & 18 \\
+ & Symmetry & 2 \\
+ & Transitivity & 0 \\
+ & Role chain (named) & 8 \\
+ & Subproperty & 0 \\
+ & Functionality & 3 \\
+ & Unnamed multi-hop chaining & 41 \\
+\midrule
+Propositional & Negation & 2 \\
+ & Conjunction & 3 \\
+ & Disjunction & 2 \\
+\midrule
+Premise revision & Premises of an edited derived fact & 3 \\
+\bottomrule
+\end{tabular}}
+\caption{Text benchmarks whose data implicitly covers each of SID's categories ($N{=}168$). SID covers every row.}
+\label{tab:gaps-implicit}
+\end{table}
+
+\paragraph{Covered in isolation, not together.}
+Even where an inference is covered implicitly, it is covered by a handful of benchmarks, each testing one or two kinds in its own setting. Of the benchmarks with consequence queries, 12 test concept reasoning, 56 relational reasoning and 4 propositional reasoning; only three test more than one of the three (CompKE \citep{cheng2025compke}, CKnowEdit \citep{fang2024cknowedit} and TAXI \citep{powell2024taxi}), and none tests all three. A comparison across kinds of knowledge or reasoning, such as whether an edit propagates through an inverse more readily than through a role chain, would therefore have to combine benchmarks that differ in data, models, editing methods and evaluation protocol. Such a comparison confounds the kind of inference with everything else, which is why SID tests every category on matched records under one protocol.
+
+\paragraph{Symbolic ideas appear only piecemeal.}
+Some benchmarks draw on symbolic knowledge representation, but each borrows a single idea rather than a framework.
+\begin{itemize}
+    \item \textbf{Belief revision.} Only \citet{hase2024fundamental} build on belief-revision theory, defining what should change through a Bayesian reference agent; others cite it in passing.
+    \item \textbf{Ontologies.} Five benchmarks draw entities or classes from an ontology or taxonomy, such as ConceptEdit \citep{wang2024editing} from DBpedia and TAXI from a hand-built taxonomy, but they edit natural-language statements rather than axioms.
+    \item \textbf{Rules and logic.} Among the 104 portability benchmarks, 45 generate consequence queries from templates, mined rules or knowledge-graph paths, and 49 select them by hand or with an LLM. Only 11 define what should change through entailment or deductive closure.
+    \item \textbf{Complete consequences.} Only 5 benchmarks enumerate every consequence against an explicit knowledge base and rules, and all five are synthetic or semi-synthetic.
+\end{itemize}
+% TODO(authors): the "Rules and logic" and "Complete consequences" counts are from the first coding pass and were not re-verified in recode_v2.
+
+\paragraph{No unified set of questions.}
+SID asks every record a fixed set of question types, from the edit through invariance and logical entailment to locality. Prior benchmarks each use a small subset (Table~\ref{tab:gaps-unification}). Of the nine question types in the table, the median benchmark uses two: 15 benchmarks use none of them, 30 use one, 59 two, 41 three, 17 four, 5 five, and one six. No benchmark asks all three kinds of invariance question, none asks all three kinds of entailment question, and only 25 probe both near and far locality.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llr}
+\toprule
+Group & Question type & Benchmarks \\
+\midrule
+Edit & Old answer ruled out (functional) & 34 \\
+\midrule
+Invariance & Paraphrase & 96 \\
+ & Contextual (distractor) & 10 \\
+ & Cross-lingual & 19 \\
+\midrule
+Entailment & Concept reasoning & 12 \\
+ & Relational reasoning & 56 \\
+ & Propositional reasoning & 4 \\
+\midrule
+Locality & Near & 85 \\
+ & Far & 54 \\
+\bottomrule
+\end{tabular}
+\caption{Text benchmarks asking each question type ($N{=}168$). SID asks all nine.}
+\label{tab:gaps-unification}
+\end{table}
+
+\subsection{Methodological Gaps}
+\label{sec:gaps-method}
+% Counts from ke_benchmark_survey/recode_v2/methods_codes_final.json (codebook CODEBOOK_METHODS.md; rare codes
+% adjudicated against the papers). Model release years from model_lookup.py, method families from method_lookup.py.
+% 8 benchmarks were coded from a README or abstract only; their unknown fields are counted as unclear, not as no.
+
+A benchmark can test the right things and still not support its conclusions. For portability in particular, a failed consequence question says something about the edit only if the model could answer it before the edit, the answer is scored as the model would actually give it, and the methods compared are tuned fairly and represent the state of the art. Table~\ref{tab:gaps-practice} shows how the 168 text benchmarks evaluate, and Tables~\ref{tab:gaps-top} and~\ref{tab:gaps-modelmethod} which models and methods they evaluate.
+
+\paragraph{Pre-edit audits.}
+Most benchmarks never check what the model knew before the edit: 96 (57\%) run no check, 48 check only the edited fact, and only 13 also check the facts that the consequence questions rely on. Fewer still check reasoning: only 12 verify that the unedited model can already answer the consequence questions it will be scored on. Without such a check, a failed consequence question cannot be told apart from a model that never knew the bridge fact or could not draw the inference.
+
+\paragraph{Scoring.}
+Of the 168 benchmarks, 42 score only token probabilities under teacher forcing, so the model is never asked to produce the answer. Of the 97 that score generated answers, only 36 state the decoding strategy and 22 the length limit. An LLM judge is used by 30 benchmarks; only 12 validate it against human judgements, and 8 use a judge from the same family as a model they edit.
+
+\paragraph{Question format.}
+How a question is asked can change whether an edited model answers it correctly, so format is a potential confounder whenever results are compared across benchmarks. Most benchmarks use a single format (91 of the 160 whose formats we could determine; Table~\ref{tab:gaps-format}): open questions (81) and cloze prompts (67) dominate, while yes/no (26) and multiple-choice questions (28) are much rarer. Only 20 benchmarks deliberately ask the same fact in more than one format, 15 of them report results per format, and only five ask it as an open question, a yes/no question and a multiple-choice question, as SID does for most of its questions: HalluEditBench \citep{huang2024knowledge}, FOE \citep{cao2026factual}, FAME \citep{zeng2024fame}, FictBio, and the cross-format study of \citet{cheongwoong2026paraphrases}.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr}
+\toprule
+Question format & Benchmarks \\
+\midrule
+Open question & 81 \\
+Cloze (sentence completion) & 67 \\
+Long-form generation & 35 \\
+Multiple choice & 28 \\
+Yes/no (true/false) & 26 \\
+Fill-in-the-blank & 8 \\
+\midrule
+One format only & 91 \\
+Same fact in two or more formats & 20 \\
+\quad results compared by format & 15 \\
+\quad open, yes/no and multiple choice & 5 \\
+\bottomrule
+\end{tabular}
+\caption{Question formats in text benchmarks whose formats could be determined ($N{=}160$). SID asks most questions in all three of open, yes/no and multiple-choice form; questions with many correct answers, which have no single open answer, are asked as yes/no and multiple-choice only.}
+\label{tab:gaps-format}
+\end{table}
+% Counts from recode_v2/formats_codes_final.json (CODEBOOK_FORMATS.md; every matched-format code adjudicated against the paper).
+
+\paragraph{Tuning and variance.}
+Only 10 benchmarks tune the hyperparameters of every compared method on held-out data. Most reuse defaults from prior work or a toolkit (66) or do not say (68); 11 tune only their own method, and 9 choose settings on the reported test data. 103 report no variance across runs.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llr}
+\toprule
+ & Practice & Benchmarks \\
+\midrule
+Pre-edit audit & None & 96 \\
+ & Edited fact only & 48 \\
+ & Edited fact and premises & 13 \\
+ & Reasoning checked before editing & 12 \\
+\midrule
+Scoring & Probabilities only (teacher forcing) & 42 \\
+ & Generated answers & 97 \\
+ & \quad decoding stated & 36 \\
+ & LLM judge used & 30 \\
+ & \quad validated against humans & 12 \\
+ & \quad same family as an edited model & 8 \\
+\midrule
+Hyperparameters & Tuned on held-out data & 10 \\
+ & Defaults from prior work & 66 \\
+ & Only the proposed method tuned & 11 \\
+ & Tuned on the test data & 9 \\
+ & Not stated & 68 \\
+\midrule
+Variance & None reported & 103 \\
+\bottomrule
+\end{tabular}}
+\caption{How text benchmarks evaluate edited models ($N{=}168$; the remainder of each group is unclear or not applicable).}
+\label{tab:gaps-practice}
+\end{table}
+
+\paragraph{Models.}
+The models edited lag well behind the state of the art (Table~\ref{tab:gaps-top}). Llama-2, GPT-2 and GPT-J are the three most common, each used by about 30\% of benchmarks, and 67 benchmarks (42\%) edit GPT-2 or GPT-J; 28 edit nothing released after 2022. Only 20 edit a model released in 2025 or later, and only 13 evaluate a reasoning model. The lag persists: a third of the benchmarks published in 2026 still edit GPT-2 or GPT-J. And although 87 edit an instruction-tuned model, only 7 say whether they apply its chat template.
+
+\paragraph{Methods.}
+Comparisons centre on a few locate-and-edit methods. ROME and MEMIT appear in over 60\% of benchmarks, and 82\% include at least one locate-and-edit method, but only a third include one from 2024 or later, such as AlphaEdit. Fine-tuning is common as a baseline (64\%), but usually as a single variant: only a third compare two or more fine-tuning variants, and only 27 compare both full fine-tuning and LoRA-style adapters. Methods designed for portability are rarely compared at all: 20 benchmarks (12\%) include one, mostly the in-context methods MeLLo (13) and PokeMQA (8). Parametric portability methods appear in only 7, and among the methods SID compares, only LTI appears, in a single benchmark; IFMET and LoCo appear in none.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrlr}
+\toprule
+Method & Bench. & Model & Bench. \\
+\midrule
+Fine-tuning (any) & 104 & Llama-3 / 3.x & 57 \\
+ROME & 102 & Llama-2 & 50 \\
+MEMIT & 99 & GPT-2 & 48 \\
+MEND & 55 & GPT-J & 48 \\
+In-context (IKE etc.) & 53 & Qwen2 / 2.5 & 34 \\
+LoRA / adapters & 43 & Mistral-7B & 30 \\
+AlphaEdit & 36 & API models (GPT, etc.) & 22 \\
+GRACE & 27 & Qwen3 & 15 \\
+SERAC & 17 & LLaMA-1 & 13 \\
+WISE & 17 & BERT family & 11 \\
+\bottomrule
+\end{tabular}}
+\caption{Most frequently evaluated editing methods (of 163 benchmarks that compare methods) and edited models (of 161 that name them).}
+\label{tab:gaps-top}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lr}
+\toprule
+Benchmarks that \ldots & Benchmarks \\
+\midrule
+\multicolumn{2}{l}{\emph{Methods} ($N{=}163$)} \\
+include a locate-and-edit method & 133 \\
+\quad one from 2024 or later & 54 \\
+include fine-tuning & 105 \\
+\quad two or more fine-tuning variants & 54 \\
+\quad both full fine-tuning and LoRA & 27 \\
+include both locate-and-edit and fine-tuning & 100 \\
+include in-context or retrieval editing & 67 \\
+include a portability-designed method & 20 \\
+\quad a parametric one & 7 \\
+\quad IFMET, LTI or LoCo & 1 \\
+cover four or more method families & 52 \\
+report the unedited model & 106 \\
+\midrule
+\multicolumn{2}{l}{\emph{Models} ($N{=}161$)} \\
+edit GPT-2 or GPT-J & 67 \\
+edit only models released before 2023 & 28 \\
+edit a model released in 2024 or later & 80 \\
+edit a model released in 2025 or later & 20 \\
+edit an instruction-tuned model & 87 \\
+evaluate a reasoning model & 13 \\
+state whether a chat template is used & 7 \\
+\bottomrule
+\end{tabular}}
+\caption{How many text benchmarks meet each criterion for the models and methods they compare.}
+% TODO(authors): add an SID column once the final method set is fixed (SID keeps one fine-tuning variant, no LoRA or in-context method).
+\label{tab:gaps-modelmethod}
+\end{table}
+
+\subsection{Record-Level Gaps}
+\label{sec:gaps-records}
+[TODO: audit of records in the 80 downloadable text benchmarks.]
