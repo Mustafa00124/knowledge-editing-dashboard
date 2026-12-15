@@ -160,7 +160,7 @@ questions).
 | Group | Key | Count |
 | --- | --- | --- |
 | Edit | `direct` | 1 |
-| | `functional` | 1 (the old answer, now ruled out; none on expansion, and none on RBox contraction since 2026-12-14, where the direct question is already the old axiom's yes/no) |
+| | `functional` | 1 (the old answer, now ruled out; none on expansion, and none on RBox contraction since 2026-12-14, where the direct question is already the old axiom's yes/no; none on the 8 superproperty revisions whose old inclusion still holds by common sense, chemistry/mathematics/physics/people-replace-0018, people-replace-0016/0019/0020 and geography-replace-0020, where the propositional questions on the old inclusion keep their pre-edit answer) |
 | Invariance | `contextual` | 1 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
 | | `paraphrase` | 1 (choice on RBox records; every paraphrase has variants in the other modalities) |
 | | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
