@@ -86,7 +86,7 @@ T = {
     'history 0001': {'zh': '第二次世界大战中，巴西属于{A}吗？', 'es': '¿Estuvo Brasil con {a} en la Segunda Guerra Mundial?'},
     'history 0002': {'zh': '克劳狄乌斯属于{A}吗？', 'es': '¿Perteneció Claudio {a}?'},
     'history 0003': {'zh': '图特摩斯三世是{A}的法老吗？', 'es': '¿Gobernó Tutmosis III en {a}?'},
-    'history 0004': {'zh': '罗马斗兽场是{A}最大的圆形剧场吗？', 'es': '¿Es el Coliseo el anfiteatro más grande {a}?'},
+    'history 0004': {'zh': '弗拉维圆形剧场（斗兽场）是{A}最大的圆形剧场吗？', 'es': '¿Es el Coliseo el anfiteatro más grande {a}?'},
     'history 0005': {'zh': '安妮·博林是在{A}被处决的吗？', 'es': '¿Fue ejecutada Ana Bolena {a}?'},
     'history 0006': {'zh': '滑铁卢之后，拿破仑被流放到了{A}吗？', 'es': '¿Fue desterrado Napoleón {a} después de Waterloo?'},
     'history 0007': {'zh': '独立厅使用{A}吗？', 'es': '¿Se usa la {a} en el Independence Hall?'},
