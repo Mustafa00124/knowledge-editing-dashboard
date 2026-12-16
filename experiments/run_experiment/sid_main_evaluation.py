@@ -199,7 +199,7 @@ def final_answer(text):
     return (lines[-1] if lines else ""), False
 
 
-def record_probes(rec):
+def record_probes(rec, context_control=False):
     """The extra probes of one record: (key, kind, base_key, question, level).
     kind is "hinted" or "reasoning"; base_key is the derived query's audit
     key; level is the hint level of a revamp record's hinted probe (bridge,
@@ -207,12 +207,13 @@ def record_probes(rec):
     out = []
     op = rec["edit_operation"]
     revamp = AQ.is_revamp(rec)
+    supplied = rec["edit"]["statement"] if context_control and op != "delete" else ""
     for key, qtype, _, item in AQ.all_queries(rec):
         if qtype not in SE.REASONED or item.get("world_answers"):
             continue
         if revamp:
             expected = item.get("new_answer") or ""
-            for v in AQ.hint_variants(rec, item, key, qtype, expected, world="edited"):
+            for v in AQ.hint_variants(rec, item, key, qtype, expected, world="edited", supplied=supplied):
                 out.append((f"hinted:{key}{v['suffix']}", "hinted", key, v["prompt"], v["level"]))
         else:
             hinted = None if item.get("bridge_in_prompt") else hint_question(item.get("bridge") or [], item["prompt"])
@@ -223,7 +224,7 @@ def record_probes(rec):
     return out
 
 
-def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0):
+def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0, context_control=False):
     """Ask every extra probe of every request's record. `generate(prompts,
     long)` answers rendered prompts at once ([(answer, raw)]); long=True is
     the reasoning batch (no cut, REASONING_MAX_NEW_TOKENS). Returns the
@@ -232,7 +233,9 @@ def collect_probes(requests, records, fmt, tok, generate, step, case_offset=0):
     for i, request in enumerate(requests):
         rid = request["sids"]["id"]
         rec = records[rid]
-        for key, kind, base, question, level in record_probes(rec):
+        for key, kind, base, question, level in record_probes(rec, context_control):
+            if context_control and step:
+                question = SE.edit_context(rec) + " " + question
             prompt = (render_reasoning(question, fmt, tok) if kind == "reasoning"
                       else sids_requests.render_prompt(question, fmt, tok))
             rows[kind].append((i, rid, rec, key, kind, base, question, level, prompt))
@@ -545,6 +548,16 @@ def revamp_metrics(items, probes, control, revamp):
     for lv in AQ.HINT_LEVELS:
         sub = [h for h in hinted if h["level"] == lv]
         entry = {**SE.block(sub), "by_box": SE._by(sub, "box")}
+        # Different questions admit different hints. Hold the question set
+        # fixed for each comparison, excluding unclear verdicts on either side.
+        pairs = [(plain[(h["record_id"], h["base_key"])], h) for h in sub
+                 if h["score"] is not None and
+                 plain.get((h["record_id"], h["base_key"]), {}).get("score") is not None]
+        entry["paired"] = {"questions": len(pairs),
+                           "plain": SE.record_mean([q for q, _ in pairs]),
+                           "hinted": SE.record_mean([h for _, h in pairs]),
+                           "gained": sum(q["score"] < h["score"] for q, h in pairs),
+                           "lost": sum(q["score"] > h["score"] for q, h in pairs)}
         if control is not None:
             ctrl = [c for c in control if c["kind"] == "hinted" and c.get("level") == lv and c["record_id"] in revamp
                     and c["operation"] != "delete"]

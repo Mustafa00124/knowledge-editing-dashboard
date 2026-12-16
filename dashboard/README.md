@@ -803,6 +803,27 @@ the dynamic locate-and-edit methods. Its options and those of Fluency /
 Sample every are powers of ten, which keeps the runner's "must be a
 multiple of Checkpoint every" rule satisfiable from the dropdowns alone.
 
+## Edit in context control
+
+In the experiment picker choose **In-Context → Edit in context** with
+**SidsDataset → records**, the full test split, and save results. Use the same
+model and question formats as the editor comparison. The method key is
+`edit_context`. This automatically runs the Sid main evaluation. It makes no
+weight changes and uses no retrieval or examples from other records.
+
+Step 0 asks the original questions. Step 1 gives the unedited model just the
+current record's full edit statement before each question. Deletions mark
+the removed statement as unknown. Both steps also ask the available bridge,
+rule and combined probes on eligible default-format reasoning questions.
+The judge sees the bare question and the same targets as for weight edits.
+
+The **Edit in context** dot shows step 1 without additional hints. Open it
+to see the context and compare the different answers. A missing hint can
+mean the edit already supplied that premise. Check the saved wording for
+paraphrases. In `sid_main.metrics.revamp.levels`, each level's `paired` values
+compare only questions scored in both conditions. The control stays out of
+editor headline averages.
+
 ## Benchmarks / datasets
 
 All benchmark data lives under `../datasets/`. Fourteen published

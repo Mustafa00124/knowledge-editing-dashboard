@@ -109,6 +109,16 @@ def _expects_abstain(new):
     return new is None or sids_requests._norm(new) == sids_requests._norm(sids_requests.ABSTAIN_TARGET)
 
 
+def edit_context(rec):
+    """Only the edited statement. A deletion retracts it without asserting its opposite."""
+    statement = (rec["edit"].get("statement") or "").strip()
+    if not statement:
+        raise ValueError(f"Missing edit statement for {rec['id']}")
+    if rec["edit_operation"] == "delete":
+        return f'Treat the following statement as unknown, neither true nor false: "{statement}"'
+    return f"Assume the following is true for this question, even if it conflicts with prior knowledge: {statement}"
+
+
 def record_queries(rec):
     """Every query of a record as asked after the edit, each question's
     format variants included ("derived[2]@choice", audit_queries.py): dicts
@@ -120,6 +130,8 @@ def record_queries(rec):
     for key, qtype, lang, item in AQ.all_queries(rec, variants=True):
         q = {"key": key, "query_type": qtype, "language": lang, "question": item["prompt"],
              "format": AQ.question_format(qtype, item), "variant": bool(AQ.split_key(key)[1])}
+        if rec.get("edit", {}).get("statement"):
+            q["edit_context"] = edit_context(rec)
         if qtype in AQ.LOCALITY:
             q["rule"] = "locality"
         else:
@@ -180,6 +192,8 @@ def query_compatibility(q, answer):
         return {'status': 'incompatible', 'reason': 'query_removed'}
     if not isinstance(answer, dict) or 'question' not in answer:
         return {'status': 'unverified', 'reason': 'missing_question'}
+    if "edit_context" in answer and answer["edit_context"] != q.get("edit_context"):
+        return {"status": "incompatible", "reason": "edit_context_changed"}
     if answer['question'] != q['question']:
         return {'status': 'incompatible', 'reason': 'prompt_changed'}
     for field in ('query_type', 'language'):
@@ -291,7 +305,7 @@ def generate_answers(model, tok, prompts, device, fmt, max_new_tokens=MAX_NEW_TO
 
 
 def collect_generations(requests, records, fmt, tok, generate, step, case_offset=0, answer_one=None,
-                        formats=("default",)):
+                        formats=("default",), context_control=False):
     """Ask every query of every request's record, in the run's evaluation
     formats (--sids_eval_formats, audit_queries.wanted: by default each
     question as written, no variants). `generate(prompts)` answers
@@ -305,7 +319,10 @@ def collect_generations(requests, records, fmt, tok, generate, step, case_offset
         for q in record_queries(rec):
             if not AQ.wanted(formats, q["format"], q["variant"]):
                 continue
-            prompt = sids_requests.render_prompt(q["question"], fmt, tok)
+            question = q["question"]
+            if context_control and step:
+                question = edit_context(rec) + " " + question
+            prompt = sids_requests.render_prompt(question, fmt, tok)
             rows.append((i, request, rid, rec, q, prompt))
             prompts.append(prompt)
     if answer_one is not None:
@@ -324,6 +341,8 @@ def collect_generations(requests, records, fmt, tok, generate, step, case_offset
                                       "format": q["format"], "question": q["question"], "response": answer,
                                       "query_signature": query_signature(q),
                                       "raw": raw}
+        if context_control and step:
+            entry["queries"][q["key"]]["edit_context"] = edit_context(rec)
     return {"step": step, "prompt_format": fmt, "evaluation": "sid", "judged": False,
             "eval_formats": list(formats), "records": list(by_record.values())}
 

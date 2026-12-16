@@ -51,7 +51,9 @@ from pathlib import Path
 import config
 
 MAIN_MODELS = ["qwen3-4b-instruct-2507", "olmo-3-7b-instruct", "llama-3.1-8b-instruct", "mistral-7b-instruct-v0.1"]
+CONTROL = "edit_context"
 METHODS = [
+    (CONTROL, "Edit in context"),
     ("ft", "FT-M"), ("lora", "LoRA"), ("rome", "ROME"), ("sadr", "SADR (ROME)"), ("alphaedit", "AlphaEdit"), ("fidal", "FiDAL"),
     ("fine", "FiNE"), ("ifmet", "IFMET"), ("lti", "LTI"), ("loco", "LoCo"),
 ]
@@ -72,7 +74,7 @@ def _sweep_current_runs():
 
 # The models and methods the main experiments run (docs/main_configs/).
 RUN_MODELS = ["qwen3-4b", "smollm3-3b"]
-RUN_METHODS = ["ft", "lora", "loco", "alphaedit", "lti"]
+RUN_METHODS = [CONTROL, "ft", "lora", "loco", "alphaedit", "lti"]
 
 
 def _main_runs(config_set):
@@ -104,7 +106,7 @@ def source_models(source):
 
 
 def source_methods(source):
-    keep = SOURCES[source].get("methods")
+    keep = SOURCES[source].get("methods") or [m for m in METHOD_KEYS if m != CONTROL]
     return [(m, label) for m, label in METHODS if keep is None or m in keep]
 
 
@@ -120,16 +122,32 @@ def _step_of(path):
     return int(m.group(1)) if m else None
 
 
-def pick_runs(source=DEFAULT_SOURCE):
+def _dot_runs(source):
+    yield from SOURCES[source]["runs"]()
+    if source == "main_shared":
+        # Saved dashboard launches live outside shared/. Only the prompt
+        # control has no tuned settings and can come from this directory.
+        root = config.MAIN_RESULTS_DIR / "run_experiment" / "runs"
+        yield from root.glob("edit_context_*")
+
+
+def pick_runs(source=DEFAULT_SOURCE, *, include_control=False):
     """{method: {model: run info}}: one finished Sid's Dataset run per pair."""
     if source not in SOURCES:
         raise KeyError(source)
     best = {}
-    for path in SOURCES[source]["runs"]():
+    for path in (_dot_runs(source) if include_control else SOURCES[source]["runs"]()):
         summary = _read_json(path / "summary.json")
         if not summary or summary.get("dataset_benchmark") != BENCHMARK:
             continue
         method, model = summary.get("method"), summary.get("model")
+        if method == CONTROL:
+            if not include_control or source != "main_shared" or summary.get("split") == "dev":
+                continue
+            if Path(summary.get("data_path") or "").name != "records":
+                continue
+        elif path.parent == config.MAIN_RESULTS_DIR / "run_experiment" / "runs":
+            continue
         if method not in METHOD_KEYS or model not in source_models(source):
             continue
         steps = sorted(s for s in (_step_of(p) for p in (path / "samples").glob(SAMPLE_GLOB)) if s is not None)
@@ -153,7 +171,7 @@ def _public(info):
 
 
 def overview(source=DEFAULT_SOURCE):
-    runs = pick_runs(source)
+    runs = pick_runs(source, include_control=True)
     models = source_models(source)
     return {
         "source": source, "default_source": DEFAULT_SOURCE,
@@ -315,7 +333,7 @@ def method_dots(method, source=DEFAULT_SOURCE):
     are left out: the page draws an empty ring)."""
     if method not in METHOD_KEYS:
         raise KeyError(method)
-    runs = pick_runs(source).get(method, {})
+    runs = pick_runs(source, include_control=True).get(method, {})
     recs = _records()
     records, edited = {}, {}
     models = source_models(source)
@@ -349,7 +367,7 @@ def all_method_dots(source=DEFAULT_SOURCE):
         raise KeyError(source)
 
     def sig():
-        runs = sorted(SOURCES[source]["runs"]())
+        runs = sorted(_dot_runs(source))
         return (tuple(sigcache.file_sig(p / "summary.json", p / "samples") for p in runs), sigcache.records_sig(),
                 sigcache.code_sig("sid_responses", config.EXPERIMENTS_DIR / 'run_experiment' / 'sid_evaluation.py'))
     return sigcache.cached("method_dots", source, sig, lambda: _all_method_dots(source))
@@ -383,13 +401,20 @@ def _answer_view(answer, query_type, baseline=None, rec=None, key=None, step=Non
             "dot": _classify_current(answer, query_type, baseline, rec, key)}
 
 
+def _hint_answers(run_dir, step, record, key):
+    path = run_dir / "samples" / f"sid_main_step_{step:06d}.json"
+    probes = _by_record(_read_json(path)).get(record, {}).get("probes", {})
+    return [p for p in probes.values() if p.get("kind") == "hinted"
+            and p.get("base_key") == key and p.get("verdict")]
+
+
 def detail(method, model, record, key, source=DEFAULT_SOURCE):
     """One dot explained: the question, the answer before the edit (step 0 of
     the same run), the answer at the end of the run, and under a protocol
     that asks a record again later, the answer right after its own edit."""
     if source not in SOURCES or method not in METHOD_KEYS or model not in source_models(source):
         raise KeyError(method)
-    info = pick_runs(source).get(method, {}).get(model)
+    info = pick_runs(source, include_control=True).get(method, {}).get(model)
     if not info:
         return {"run": None, "record": record, "key": key}
     steps = _load_steps(info["_dir"])
@@ -406,6 +431,8 @@ def detail(method, model, record, key, source=DEFAULT_SOURCE):
         "run": _public(info), "record": record, "key": key, "edited": True,
         "question": any_answer.get("question"), "query_type": qtype, "language": any_answer.get("language"),
         "expected": (end or {}).get("expected"),
+        "edit_context": (end or {}).get("edit_context"),
+        "hints": _hint_answers(info["_dir"], held[-1], record, key) if qtype == "derived" else [],
         "determinacy": _determinacy(rec, key),
         "new_object": ((rec or {}).get("edit") or {}).get("object"),
         "before": _answer_view(before, qtype, None, rec, key, 0) if before else None,

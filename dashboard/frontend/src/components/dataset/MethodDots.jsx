@@ -55,7 +55,8 @@ export default function MethodDots({ byMethod, methods, models, modelLabel, onOp
       {methods.map((m) => {
         const byModel = byMethod?.[m.key] || {}
         const ran = models.filter((mo) => byModel[mo])
-        const title = `${m.label} after editing: ` + models.map((mo) =>
+        const description = m.key === 'edit_context' ? 'Unedited model given the edit' : `${m.label} after editing`
+        const title = `${description}: ` + models.map((mo) =>
           `${modelLabel(mo)} ${STATE_WORD[quarterState(byModel[mo])]}`).join(', ')
         return (
           <button key={m.key} type="button" className="sids-method-dot" title={ran.length ? `${title}. Click for the answers.` : title}

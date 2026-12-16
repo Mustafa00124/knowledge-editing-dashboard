@@ -432,7 +432,7 @@ def hint_facts(rec, item, key, qtype, world="original"):
     return [], []
 
 
-def hint_variants(rec, item, key, qtype, expected, world="original"):
+def hint_variants(rec, item, key, qtype, expected, world="original", supplied=""):
     """The hinted versions of one reasoning question, shared by the model
     audit and the main evaluation: dicts with level (bridge, rule or both),
     suffix, facts (all given), rules (the rule sentences among them) and
@@ -447,6 +447,17 @@ def hint_variants(rec, item, key, qtype, expected, world="original"):
         said.add(_plain((rec.get("edit") or {}).get("original") or (rec.get("edit") or {}).get("statement")))
     bridge = list(dict.fromkeys(bridge))
     rule = list(dict.fromkeys(rule))
+    if supplied:
+        # A rule edit can itself be the whole rule hint. Do not count the
+        # identical prompt a second time as a different condition.
+        # Expansion statements often introduce a name with an appositive,
+        # e.g. "Pip, a newly described animal, is a mammal."
+        compact = re.sub(r", (?:a|an) [^,.]+, ", " ", supplied)
+        given = " " + _plain(supplied) + " | " + _plain(compact) + " "
+        def extra(f):
+            return " " + _plain(_strip_tag(f)) + " " not in given
+        bridge = [f for f in bridge if extra(f)]
+        rule = [f for f in rule if extra(f) and f not in bridge]
     levels = []
     if bridge:
         levels.append(("bridge", bridge, []))

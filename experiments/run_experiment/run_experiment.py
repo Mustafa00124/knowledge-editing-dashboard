@@ -353,7 +353,7 @@ def _ds_size(value):
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--method", required=True, choices=sorted(METHOD_HPARAMS_DIR))
+    p.add_argument("--method", required=True, choices=sorted([*METHOD_HPARAMS_DIR, "edit_context"]))
     p.add_argument("--model", required=True, choices=sorted(MODEL_PATHS))
     p.add_argument("--data_path", default=DEFAULT_DATA_PATH)
     p.add_argument(
@@ -492,7 +492,7 @@ def parse_args():
         args.sids_eval_formats = _sr.AQ.parse_formats(args.sids_eval_formats)
     except ValueError as exc:
         p.error(str(exc))
-    if args.sids_edit_formats != ("default",) and args.method in ("scr", "ike"):
+    if args.sids_edit_formats != ("default",) and args.method in ("scr", "ike", "edit_context"):
         p.error(f"--method {args.method} edits through its context, not a question: --sids_edit_formats must be default")
     from evaluation_config import validate_modes
     from edit_protocol import validate_protocol
@@ -650,14 +650,17 @@ def main():
     else:
         torch.manual_seed(args.seed)
 
-    hparams_path = args.hparams_file or _hparams_path(args.method, args.model)
+    context_control = args.method == "edit_context"
+    if context_control and (args.hparams_file or args.hparam or args.smoke or semantic.modes):
+        raise SystemExit("Edit in context uses only Sid's evaluation and has no training settings")
+    hparams_path = None if context_control else (args.hparams_file or _hparams_path(args.method, args.model))
     hparams_hash = None
     if args.hparams_file:
         with open(hparams_path, 'rb') as handle:
             hparams_hash = hashlib.sha256(handle.read()).hexdigest()
         if args.expected_hparams_hash and hparams_hash != args.expected_hparams_hash:
             raise SystemExit('Frozen hparams file changed since the seed experiment was planned')
-    if not os.path.exists(hparams_path):
+    if not context_control and not os.path.exists(hparams_path):
         raise SystemExit(
             f"no hparams file for --method {args.method} --model {args.model} "
             f"(expected {hparams_path}) - add one to register this combination"
@@ -692,6 +695,10 @@ def main():
     # queries (ground_truth None). See evaluation_config.resolve_modes.
     from evaluation_config import resolve_modes
     is_sids = bool(all_requests) and all("sids" in r for r in all_requests)
+    if context_control:
+        if not is_sids or not requests:
+            raise SystemExit("Edit in context requires Sid's Dataset records")
+        args.evaluation_modes = ["sid_main"]
     if is_sids:
         import sids_requests
 
@@ -780,7 +787,11 @@ def main():
             print(f"edit batch size {args.edit_batch_size} exceeds {cap}; using {cap}")
             args.edit_batch_size = cap
 
-    if args.method in FT_METHODS:
+    if context_control:
+        from types import SimpleNamespace
+        hparams = SimpleNamespace(model_name=MODEL_PATHS[args.model], device=0)
+        total_steps = 1
+    elif args.method in FT_METHODS:
         from easyeditor.models.ft.ft_hparams import FTHyperParams
 
         hparams = FTHyperParams.from_hparams(hparams_path)
@@ -906,7 +917,7 @@ def main():
     with open(os.path.join(run_dir, "hparams.yaml"), "w") as f:
         yaml.safe_dump(
             {
-                **hparams.to_dict(),
+                **(vars(hparams) if context_control else hparams.to_dict()),
                 "evaluation_modes": args.evaluation_modes,
                 "edit_mode": args.edit_mode,
                 "reset_every": args.reset_every if args.edit_mode in SEQUENTIAL_MODES else None,
@@ -1102,6 +1113,10 @@ def main():
         return model, kept
 
     def write_samples(step):
+        if context_control:
+            # sid_step already stores the actual answers. Generic samples
+            # would ask the bare question again without the statement.
+            return
         from response_samples import method_samples
 
         sample_requests = requests[state["group_start"]:state["group_stop"]] if args.edit_mode and step else requests
@@ -1197,7 +1212,7 @@ def main():
                 payload = sid_evaluation.collect_generations(
                     scored_requests, sid_records, sids_prompt_format, tok,
                     lambda prompts: sid_evaluation.generate_answers(model, tok, prompts, device, sids_prompt_format),
-                    step, group_start, formats=args.sids_eval_formats)
+                    step, group_start, formats=args.sids_eval_formats, context_control=context_control)
             with open(sid_evaluation.sample_path(run_dir, step), "w") as f:
                 json.dump(payload, f, indent=1, ensure_ascii=False)
             # The main evaluation's hinted and reasoning probes: before the
@@ -1212,7 +1227,8 @@ def main():
                             max_new_tokens=sid_main_evaluation.REASONING_MAX_NEW_TOKENS, cut=False)
                     return sid_evaluation.generate_answers(model, tok, prompts, device, sids_prompt_format)
                 probes = sid_main_evaluation.collect_probes(scored_requests, sid_records, sids_prompt_format, tok,
-                                                            generate_probes, step, group_start)
+                                                            generate_probes, step, group_start,
+                                                            context_control=context_control)
                 with open(sid_main_evaluation.sample_path(run_dir, step), "w") as f:
                     json.dump(probes, f, indent=1, ensure_ascii=False)
         if semantic.modes:
@@ -1297,7 +1313,10 @@ def main():
 
     t_loop = time.time()
     try:
-        if args.edit_mode:
+        if context_control:
+            on_checkpoint(0, loss=None)
+            on_checkpoint(1, loss=None)
+        elif args.edit_mode:
             from easyeditor.util import nethook
             from easyeditor.util.device import copy_to_param
 

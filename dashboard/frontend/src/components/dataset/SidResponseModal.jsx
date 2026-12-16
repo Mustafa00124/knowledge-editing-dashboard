@@ -122,6 +122,7 @@ export default function SidResponseModal({ method, methodLabel, source, model: f
       .catch((err) => setError(String(err.message || err)))
   }, [method, model, record, queryKey, source])
 
+  const control = method === 'edit_context'
   const title = queryLabel || KEY_LABEL(queryKey)
   const after = view === 'own' && data?.after_own_edit ? data.after_own_edit : data?.after
   const dot = after?.dot || {}
@@ -163,6 +164,13 @@ export default function SidResponseModal({ method, methodLabel, source, model: f
                 <p className="srm-rule">Passes if it <PassRule d={data} /></p>
               </section>
 
+              {data.edit_context && (
+                <section className="srm-question">
+                  <h3 className="srm-card-head">Context given to the unedited model</h3>
+                  <p>{data.edit_context}</p>
+                </section>
+              )}
+
               {data.after_own_edit && (
                 <div className="srm-views" role="group" aria-label="Which answer after the edit">
                   <button type="button" className={`srm-tab${view === 'end' ? ' is-on' : ''}`} aria-pressed={view === 'end'}
@@ -178,12 +186,28 @@ export default function SidResponseModal({ method, methodLabel, source, model: f
               </div>
 
               <div className="srm-compare">
-                <AnswerCard heading="Before the edit" a={data.before} state={beforeState(data)} />
-                <AnswerCard heading="After the edit" a={after} state={after && afterState(data, after)} />
+                <AnswerCard heading={control ? 'No context' : 'Before the edit'} a={data.before} state={beforeState(data)} />
+                <AnswerCard heading={control ? 'Edit only' : 'After the edit'} a={after} state={after && afterState(data, after)} />
               </div>
 
+              {view === 'end' && data.hints?.length > 0 && dot.kind !== 'historical' && (
+                <section>
+                  <h3 className="srm-card-head">Additional hints</h3>
+                  {data.hints.map((hint) => (
+                    <div key={hint.level || 'bridge'}>
+                      <AnswerCard heading={({ bridge: 'With bridge', rule: 'With rule', both: 'With bridge and rule' })[hint.level] || 'With bridge'}
+                        a={hint} state={hint.score === 1 ? { cls: 'good', tag: 'Passed' }
+                          : hint.score === 0 ? { cls: 'bad', tag: 'Failed' } : { cls: 'unclear', tag: 'Unclear' }} />
+                      <details className="srm-rule"><summary>Question with hint</summary><p>{hint.question}</p></details>
+                    </div>
+                  ))}
+                </section>
+              )}
+              {control && data.query_type === 'derived' && !data.hints?.length && (
+                <p className="srm-note">No separate hint results for this question. A premise may already be in the edit.</p>
+              )}
               {data.before?.score === 1 && verdict === 'pass' && (
-                <p className="srm-note">This pass doesn&apos;t show the edit worked: the model gave the same kind of answer before the edit.</p>
+                <p className="srm-note">The model already passed this question without the edit.</p>
               )}
               {dot.counted === false && (
                 <p className="srm-note">Not counted in the generalization score: the model did not know the original answer before the edit.</p>
