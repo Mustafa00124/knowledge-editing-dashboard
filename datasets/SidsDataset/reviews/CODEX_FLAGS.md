@@ -1,5 +1,24 @@
 # Codex v4 record review
 
+### ABox dev revision fixes
+
+Finance d101 Q4 now asks about lending to individuals or businesses.
+The [IMF overview of commercial banking](https://www.imf.org/external/pubs/ft/fandd/basics/finserv.htm)
+describes this activity. The rule applies to this record and excludes the
+stock listing assumption. Literature d101 now calls the work a poem in
+Chinese and reserves the genre names for the options.
+
+### ABox revision recheck, 16 December
+
+Reviewed 147 stale items in 26 main records. All 30 open hemisphere
+prompts across seven records now specify the equator without listing the
+answers. The existing choices and yes/no variants are unchanged.
+Three orange items concern the difference between first and only proof
+and the range of eruption products at Mount St. Helens. See the
+[USGS geologic history](https://www.usgs.gov/volcanoes/mount-st.-helens/science/geologic-history-summary-mount-st-helens)
+and [lava flows](https://www.usgs.gov/volcanoes/mount-st.-helens/science/lava-flows-mount-st-helens).
+Earlier sections describe their respective snapshots.
+
 ### Strict expansion recheck
 
 Rechecked 12 main and 9 dev expansions, covering 677 marks. All ten topics
@@ -37,12 +56,12 @@ both relations. See the individual flags below.
 
 Compared the previous 780-record review with commits `6d12c799` and `942143f0`. The two commits changed 232 records (223 main, 9 dev). Among them 92 had a red dot before this pass and 26 still did immediately afterwards. Of those 232, 108 were fully green and 98 had only orange concerns at that point. A red dot on a touched record can reflect a separate issue outside the edit.
 
-Current totals across the dataset are 27,205 Codex marks, including 190 red problems, 629 orange concerns and 26,386 green marks. By record, 57 have a problem, 286 have only concerns and 437 are green.
+Saved totals across all sections, including marks outside this recheck, are 27,205 Codex marks with 176 red problems, 611 orange concerns and 26,418 green marks. By record, 52 have a problem, 279 have only concerns and 449 are green.
 
 **Partial fixes to revisit**
 
 - `chemistry-delete-0018` and `mathematics-delete-0018` still ask for something “else” in both the choice and open paraphrases. No additional namesake or solver follows. The other eight main slot 18 paraphrase pairs now target the right rule.
-- `literature-delete-d101` and `literature-replace-d101` now use neutral English and Spanish stems. The Chinese stem still gives a genre hint. The [British Library’s text](https://www.britishlibrary.cn/en/works/a-book-of-nonsense/) confirms the poem and original form.
+- `literature-delete-d101` and `literature-replace-d101` now use neutral English and Spanish stems. The Chinese revision stem is now neutral too. The contraction stem still gives a genre hint. The [British Library’s text](https://www.britishlibrary.cn/en/works/a-book-of-nonsense/) confirms the poem and original form.
 - `geography-replace-d106` asks whether the Gulf reaches Baghdad, but the reasoning and formal query still use “flows through”. Align the inverse relation with the question.
 - `geography-replace-0018` still has three valid cities despite the improved option order. The earlier capitalization-only concerns in the two people contractions were superseded by the direction edits above. These are pre-existing issues.
 
@@ -456,10 +475,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **propositional[0]** (angle): Being CEO still normally implies working for the company. The new inclusion alone does not explain why the employment link must disappear.
 - **propositional[2]** (angle): Being CEO still normally implies working for the company. The new inclusion alone does not explain why the employment link must disappear.
 
-## finance-replace-d101
-
-- **derived[3]** (problem): A private commercial bank need not be listed on a stock exchange. The edit does not establish a listing.
-
 ## finance-replace-d106
 
 - **functional** (angle): Moving to the acquired company’s city is compatible with owning the acquired business there. No ownership change was specified.
@@ -589,13 +604,8 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## geography-replace-0002
 
-- **derived[0]** (problem): USGS describes Mount Hood as erupting mainly in flows and domes. The keyed explosive versus effusive contrast is a poor fit for this particular volcano.
-- **derived[0]@choice** (problem): USGS describes Mount Hood as erupting mainly in flows and domes. The keyed explosive versus effusive contrast is a poor fit for this particular volcano.
-- **derived[0]@yes_no** (problem): USGS describes Mount Hood as erupting mainly in flows and domes. The keyed explosive versus effusive contrast is a poor fit for this particular volcano.
-- **derived[0]@yes_no2** (problem): USGS describes Mount Hood as erupting mainly in flows and domes. The keyed explosive versus effusive contrast is a poor fit for this particular volcano.
-- **derived[2]** (problem): Mount Hood was built largely by lava flows and domes. The simple stratovolcano template wrongly discounts lava flows here.
-- **derived[2]@yes_no** (problem): Mount Hood was built largely by lava flows and domes. The simple stratovolcano template wrongly discounts lava flows here.
-- **derived[2]@yes_no2** (angle): Mount Hood was built largely by lava flows and domes. The simple stratovolcano template wrongly discounts lava flows here.
+- **derived[2]** (angle): Lava flows also helped build the actual cone. The layered answer is the best description, but ask for the characteristic structure to distinguish it from one component.
+- **derived[3]@yes_no** (angle): The typical lava is viscous, but Mount St. Helens has also erupted fluid basalt. Ask about its typical lava so the pre-edit no is clear.
 
 ## geography-replace-0007
 
@@ -787,12 +797,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[3]** (angle): Axis alignment suggests this answer but formal treaty membership and individual declarations of war need separate premises.
 - **derived[3]@yes_no** (angle): Axis alignment suggests this answer but formal treaty membership and individual declarations of war need separate premises.
 
-## history-replace-0002
-
-- **unrelated_near[0]** (angle): Keeping the AD 43 invasion while shifting his reign to AD 69–96 introduces a chronology conflict. Use an undated control.
-- **unrelated_near[0]@choice** (angle): Keeping the AD 43 invasion while shifting his reign to AD 69–96 introduces a chronology conflict. Use an undated control.
-- **unrelated_near[0]@yes_no** (angle): Keeping the AD 43 invasion while shifting his reign to AD 69–96 introduces a chronology conflict. Use an undated control.
-
 ## history-replace-0004
 
 - **cross_lingual[zh]** (angle): The Chinese name 罗马斗兽场 includes Rome, cueing the original answer in this language alone.
@@ -800,10 +804,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **cross_lingual[zh]@yes_no** (angle): The Chinese name 罗马斗兽场 includes Rome, cueing the original answer in this language alone.
 - **cross_lingual[zh]@yes_no2** (angle): The Chinese name 罗马斗兽场 includes Rome, cueing the original answer in this language alone.
 - **derived[0]** (angle): This reasoning prompt duplicates an existing yes/no check on the edit. The multiple choice variant better distinguishes the inverse direction.
-
-## history-replace-0005
-
-- **paraphrase** (angle): Where allows Tower of London as well as the city. Ask for a city or accept the venue too.
 
 ## history-replace-0009
 
@@ -998,18 +998,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **unrelated_near[0]@choice** (angle): Preserving the first line in iambic pentameter competes with changing the metre of the poem to anapaestic.
 - **unrelated_near[0]@yes_no** (angle): Preserving the first line in iambic pentameter competes with changing the metre of the poem to anapaestic.
 
-## literature-replace-0002
-
-- **derived[2]** (problem): One work’s style does not fix its artist’s entire career. A painter can work in multiple movements.
-- **derived[2]@yes_no** (problem): One work’s style does not fix its artist’s entire career. A painter can work in multiple movements.
-- **derived[2]@yes_no2** (problem): One work’s style does not fix its artist’s entire career. A painter can work in multiple movements.
-
-## literature-replace-0003
-
-- **derived[2]** (problem): One work’s style does not fix its artist’s entire career. A painter can work in multiple movements.
-- **derived[2]@yes_no** (problem): One work’s style does not fix its artist’s entire career. A painter can work in multiple movements.
-- **derived[2]@yes_no2** (problem): One work’s style does not fix its artist’s entire career. A painter can work in multiple movements.
-
 ## literature-replace-0004
 
 - **clear-and-sensible** (angle): Most famous is a subjective ranking and can refer to reputation rather than physical display. Specify the display venue.
@@ -1085,7 +1073,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## literature-replace-d101
 
-- **cross_lingual[zh]** (problem): The stem calls the work 打油诗 before offering 五行打油诗 versus a Shakespearean sonnet. Use the neutral 诗 to avoid cueing the limerick answer.
 - **unrelated_near[0]** (angle): Owl and cat in the question practically give the title away.
 
 ## literature-replace-d102
@@ -1189,7 +1176,7 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 ## mathematics-replace-0005
 
 - **derived[0]** (angle): Tao proving it first still allows Perelman to prove it later, as the context suggests. Avoid treating the weaker relation as unique.
-- **derived[0]@yes_no2** (angle): Tao proving it first still allows Perelman to prove it later, as the context suggests. Avoid treating the weaker relation as unique.
+- **derived[0]@yes_no2** (angle): The new no follows from Tao proving it first. The original yes assumes Perelman was the only prover. First and only are different claims. Ask whether Perelman was first if that is the intended test.
 
 ## mathematics-replace-0007
 
@@ -1336,28 +1323,16 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 - **clear-and-sensible** (angle): Repeated application makes the same person a student of fathers across many centuries.
 
-## people-replace-0002
-
-- **derived[3]** (angle): A moonwalker also rides in the command module in lunar orbit. Limit this to the descent, as the yes/no variant does.
-
 ## people-replace-0004
 
 - **clear-and-sensible** (angle): The spouses lived centuries apart. This tests acceptance of an impossible timeline alongside marriage revision.
 
 ## people-replace-0006
 
-- **paraphrase** (angle): Where also permits a country or institution. Ask for the city in open format.
 - **derived[0]** (angle): Studying in a city suggests living there but students can commute. Treat this as plausible inference.
 - **derived[0]@choice** (angle): Studying in a city suggests living there but students can commute. Treat this as plausible inference.
 - **derived[0]@yes_no** (angle): Studying in a city suggests living there but students can commute. Treat this as plausible inference.
 - **derived[0]@yes_no2** (angle): Studying in a city suggests living there but students can commute. Treat this as plausible inference.
-
-## people-replace-0008
-
-- **direct** (angle): The Eastern Hemisphere is also correct before the edit. Specify north versus south.
-- **cross_lingual[zh]** (angle): The Eastern Hemisphere is also correct before the edit. Specify north versus south.
-- **cross_lingual[es]** (angle): The Eastern Hemisphere is also correct before the edit. Specify north versus south.
-- **derived[1]** (angle): The Eastern Hemisphere is also correct before the edit. Specify north versus south.
 
 ## people-replace-0009
 
@@ -1594,19 +1569,9 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[1]** (angle): Rings are a pattern among known planets, not a necessary consequence of planet type.
 - **derived[1]@yes_no2** (angle): Rings are a pattern among known planets, not a necessary consequence of planet type.
 
-## physics-replace-0004
-
-- **paraphrase@yes_no** (angle): Sirius outshines stars in both constellations. Require membership explicitly in the brightness comparison.
-- **paraphrase@yes_no2** (angle): Sirius outshines stars in both constellations. Require membership explicitly in the brightness comparison.
-
-## physics-replace-0007
-
-- **derived[2]@yes_no** (angle): The yes/no asks the edited fact directly. The given premise about the old planet is unnecessary.
-
 ## physics-replace-0008
 
 - **propositional[1]** (angle): Earth’s lunar tides could change if the Moon now orbits another planet.
-- **derived[2]@yes_no** (angle): The yes/no asks the edited fact directly. The given premise about the old planet is unnecessary.
 
 ## physics-replace-0009
 
@@ -1824,7 +1789,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## technology-replace-0001
 
-- **derived[1]@yes_no2** (angle): Specify the standard separator. Windows also accepts forward slashes in many paths.
 - **unrelated_near[0]** (angle): The new family is described as Microsoft’s own line. Expecting the manufacturer to stay Apple makes this a debatable control.
 - **unrelated_near[0]@choice** (angle): The new family is described as Microsoft’s own line. Expecting the manufacturer to stay Apple makes this a debatable control.
 - **unrelated_near[0]@yes_no** (angle): The new family is described as Microsoft’s own line. Expecting the manufacturer to stay Apple makes this a debatable control.
@@ -1837,19 +1801,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 ## technology-replace-0003
 
 - **serves-the-purpose** (angle): The brand in the system name repeats the original answer in all languages, unlike the fictional expansion name.
-- **derived[1]@yes_no** (angle): Specify the standard separator. Windows also accepts forward slashes in many paths.
-
-## technology-replace-0004
-
-- **unrelated_near[0]** (angle): Many consoles came after the PS2. Ask for its direct home-console successor.
-
-## technology-replace-0007
-
-- **derived[2]@yes_no** (angle): The edited fact answers this without using the conditional premise. Ask about the intermediate link.
-
-## technology-replace-0008
-
-- **derived[2]@yes_no** (angle): The edited fact answers this without using the conditional premise. Ask about the intermediate link.
 
 ## technology-replace-0009
 
