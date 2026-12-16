@@ -171,8 +171,8 @@ meets the two-axiom rule without a repeated axiom.
 | `CellularPathogenDisease` | ⊑ `InfectiousDisease` | ⊑ ∃`caused_by`.{a pathogen with its own ribosomes} |  | `AcellularPathogenDisease` | Parent | (a disease of a cellular pathogen) |
 | `Insect` | ⊑ `Arthropod` | ⊑ ∃`has_antennae`.{one pair}; ⊑ ∃`breathes_with`.{tracheae} | ⊑ ∀`has_leg_count`.{six} | `Arachnid` | TBox | the honeybee |
 | `Arachnid` | ⊑ `Arthropod` | ⊑ ∃`has_part`.{fangs}; ⊑ ∃`breathes_with`.{book lungs} | ⊑ ∀`has_leg_count`.{eight} | `Insect` | TBox | the house spider |
-| `Virus` | ⊑ `Pathogen` |  |  | `Bacterium` | Filler | (what causes a viral disease) |
-| `Bacterium` | ⊑ `Pathogen` |  |  | `Virus` | Filler | (what causes a bacterial disease) |
+| `Virus` | ⊑ `Pathogen` | ⊑ ∃`has_part`.{a protein coat around its genetic material} |  | `Bacterium` | Filler | (what causes a viral disease) |
+| `Bacterium` | ⊑ `Pathogen` | ⊑ ∃`has_part`.{a cell membrane of its own} |  | `Virus` | Filler | (what causes a bacterial disease) |
 | `AntiviralDrug` | ⊑ `Drug` | ⊑ ∃`attacks`.{viruses} |  | `Antibiotic` | Filler | (what treats a viral disease) |
 | `Antibiotic` | ⊑ `Drug` | ⊑ ∃`attacks`.{bacteria} |  | `AntiviralDrug` | Filler | (what treats a bacterial disease) |
 

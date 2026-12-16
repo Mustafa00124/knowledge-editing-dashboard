@@ -29,16 +29,17 @@ V['literature-replace-0003'] = [  # Three Musicians: Cubist -> Impressionist
        "Was the movement that Picasso's Three Musicians belongs to led by Pablo Picasso and Georges Braque?"),
 ]
 
-V['literature-replace-0004'] = [  # Birth of Venus: Florence -> Paris
-    yn('Is The Birth of Venus the most famous painting in Paris?', 'Is the Mona Lisa the most famous painting in Paris?'),
+V['literature-replace-0004'] = [  # Birth of Venus: the Uffizi -> the Louvre (housed_in since 2026-12-16)
+    yn('Is exactly one of The Birth of Venus, The Starry Night and Las Meninas displayed at the Louvre?',
+       'Is it true that the Louvre displays none of The Birth of Venus, The Starry Night and Las Meninas?'),
     [ch('In which city is The Birth of Venus on display: Florence, Paris, Rome, or London?',
         ['Florence', 'Paris', 'Rome', 'London'], 'Florence', 'Paris'),
      *yn('Is The Birth of Venus on display in Paris?', 'Is The Birth of Venus on display in Florence?')],
     [ch('In which country is The Birth of Venus on display: Italy, France, Spain, or the United Kingdom?',
         ['Italy', 'France', 'Spain', 'The United Kingdom'], 'Italy', 'France'),
      *yn('Is The Birth of Venus on display in France?', 'Is The Birth of Venus on display in Italy?')],
-    yn('Does the Seine flow through the city where The Birth of Venus is on display?',
-       'Does the Arno flow through the city where The Birth of Venus is on display?'),
+    yn('Does the Seine flow past the museum where The Birth of Venus is displayed?',
+       'Does the Arno flow past the museum where The Birth of Venus is displayed?'),
 ]
 
 V['literature-replace-0005'] = [  # Hamlet: Shakespeare -> Dickens

@@ -502,7 +502,7 @@ Which experiment revealed the atomic nucleus? || Did {x} reveal the atomic nucle
 What kind of star is the Sun? || Is the Sun {x}? || A red giant || A white dwarf
 What is Titan's thick atmosphere mostly made of? || Is Titan's thick atmosphere mostly made of {x}? || Carbon dioxide || Oxygen
 What does the joule measure? || Does the joule measure {x}? || Power || Force
-Which company makes macOS? || Does {x} make macOS? || Microsoft || Google
+Since 2013, what are macOS versions named after? || Since 2013, have macOS versions been named after {x}? || big cats || desserts
 In which year was the Virtual Boy released? || Was the Virtual Boy released in {x}? || 2001 || 1989
 Which company made Windows XP? || Did {x} make Windows XP? || Apple || IBM
 Which console came after the PlayStation 2? || Did {x} come after the PlayStation 2? || The original PlayStation || The Sega Dreamcast

@@ -12,7 +12,8 @@ V['biology-replace-0001'] = [  # Komodo dragon: reptile -> mammal
 
 V['biology-replace-0002'] = [  # tuberculosis: bacterial -> viral
     yn('Is tuberculosis caused by a non-cellular pathogen?', 'Is tuberculosis caused by a cellular pathogen (a living cell)?'),
-    yn('Is tuberculosis caused by a virus?', 'Is tuberculosis caused by a bacterium?'),
+    yn('Is the genetic material of the pathogen that causes tuberculosis held in a protein coat (a capsid)?',
+       "Is the genetic material of the pathogen that causes tuberculosis held inside the pathogen's own cell membrane?"),
     yn('Is an antiviral drug used against the pathogen that causes tuberculosis?',
        'Is an antibiotic used against the pathogen that causes tuberculosis?'),
     yn('Does the pathogen that causes tuberculosis lack ribosomes of its own?',
@@ -21,7 +22,8 @@ V['biology-replace-0002'] = [  # tuberculosis: bacterial -> viral
 
 V['biology-replace-0003'] = [  # influenza: viral -> bacterial
     yn('Is influenza caused by a cellular pathogen (a living cell)?', 'Is influenza caused by a non-cellular pathogen?'),
-    yn('Is influenza caused by a bacterium?', 'Is influenza caused by a virus?'),
+    yn("Is the genetic material of the pathogen that causes influenza held inside the pathogen's own cell membrane?",
+       'Is the genetic material of the pathogen that causes influenza held in a protein coat (a capsid)?'),
     yn('Is an antibiotic used against the pathogen that causes influenza?',
        'Is an antiviral drug used against the pathogen that causes influenza?'),
     yn('Does the pathogen that causes influenza have its own ribosomes?',

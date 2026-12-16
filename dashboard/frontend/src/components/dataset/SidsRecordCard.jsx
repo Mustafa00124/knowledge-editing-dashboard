@@ -692,6 +692,8 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
         ) : null}
         {/* RBox edits change the role's own axioms, so the chip would only repeat the Change chip. */}
         <EditKindChip rec={rec} e={e} properties={properties} info={relations?.[rec.relation]} />
+        {/* A quirk of the whole edit kept on purpose (SPEC, Contentious questions); the note is the tooltip. */}
+        {rec.contentious && <span className="sids-det-flag is-contentious" title={rec.contentious}>contentious</span>}
         {rec.derivability != null && (
           rec.revision === 'base' || rec.revision === 'set' ? (
             <DerivabilityChip title="Revision" label={rec.revision === 'base' ? 'Belief base revision' : 'Belief set revision'} fact={edited} evidence={rec.evidence} />
@@ -782,13 +784,14 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                       )}
                     </td>
                     <td className="sids-derivation">
-                      {(r.determinacy || r.logic) && (
+                      {(r.determinacy || r.logic || r.contentious) && (
                         <span className="sids-tags">
                           {r.determinacy && (
                             <span className={`sids-det is-${INDETERMINATE.includes(r.determinacy) ? 'open' : 'closed'}`} title={r.determinacy_why || ''}>
                               {DETERMINACY_LABEL[r.determinacy] || r.determinacy}
                             </span>
                           )}
+                          {r.contentious && <span className="sids-det-flag is-contentious" title={r.contentious}>contentious</span>}
                           {r.premise_route && <span className="sids-det-flag" title="Reaches the edited fact along its premises: only an inconsistent model gives the old answer">premise route</span>}
                           {r.logic && <span className="sids-det-flag" title="The weakest logic the inference needs">{LOGIC_LABEL[r.logic] || r.logic}</span>}
                           {r.theory && <span className="sids-det-flag" title="A theory the inference uses on top of first-order logic">{LOGIC_LABEL[r.theory] || r.theory}</span>}

@@ -187,8 +187,9 @@ PROPOSITIONAL_FORMS = ('not', 'and', 'or')
 UNKNOWN_ANSWER = "I don't know"
 
 RECORD_KEYS = {'id', 'edit_operation', 'topic', 'box', 'derivability', 'relation', 'edit', 'queries', 'notes',
-               'checks', 'reality', 'fictional', 'worlds', 'evidence', 'paired_with'}
-OPTIONAL_RECORD_KEYS = {'notes', 'checks', 'reality', 'fictional', 'worlds', 'evidence', 'paired_with'}
+               'checks', 'reality', 'fictional', 'worlds', 'evidence', 'paired_with', 'contentious'}
+# contentious (2026-12-16): a quirk kept on purpose (here: the edit as a whole); the value says what and why.
+OPTIONAL_RECORD_KEYS = {'notes', 'checks', 'reality', 'fictional', 'worlds', 'evidence', 'paired_with', 'contentious'}
 # Insert only: made up, so no model can hold it.
 REALITY = ('fictional',)
 # A check turns one fact the model must already hold (a premise, or a bridge
@@ -204,7 +205,9 @@ QUERY_KEYS = {'prompt', 'original_answer', 'new_answer'}
 DERIVED_KEYS = QUERY_KEYS | {'derivation', 'task', 'hops', 'bridge', 'via', 'bridge_in_prompt', 'fact',
                              'derivability', 'determinacy', 'determinacy_why', 'world_answers', 'chain',
                              'premise_route', 'logic', 'theory', 'revision_facts', 'revision_in_prompt',
-                             'alt_derivations'}
+                             'alt_derivations',
+                             # a usually-true rule kept on purpose, with why (2026-12-16)
+                             'contentious'}
 LOCALITY_KEYS = {'prompt', 'reference'}
 # Optional on every query item (question_formats.py, 2026-12-12): its format
 # tag (open, choice, yes_no, true_false), a choice question's options, and

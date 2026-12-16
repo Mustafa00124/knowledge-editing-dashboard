@@ -78,7 +78,7 @@ PAIR = {
     'literature 0001': ("Is Shakespeare's Sonnet 18 a limerick in form?", "Is Shakespeare's Sonnet 18 a Shakespearean sonnet in form?"),
     'literature 0002': ("Does Monet's Water Lilies belong to Cubism?", "Does Monet's Water Lilies belong to Impressionism?"),
     'literature 0003': ("Does Picasso's Three Musicians belong to Impressionism?", "Does Picasso's Three Musicians belong to Cubism?"),
-    'literature 0004': ('Is The Birth of Venus the best-known painting in Paris?', 'Is The Birth of Venus the best-known painting in Florence?'),
+    'literature 0004': ('Does the Louvre have The Birth of Venus on display?', 'Does the Uffizi have The Birth of Venus on display?'),
     'literature 0005': ('Is Charles Dickens the author of Hamlet?', 'Is William Shakespeare the author of Hamlet?'),
     'literature 0006': ('Does the story of Romeo and Juliet take place in Paris?', 'Does the story of Romeo and Juliet take place in Verona?'),
     'literature 0007': ('Is the novel Cry, the Beloved Country set north of the equator?', 'Is the novel Cry, the Beloved Country set south of the equator?'),

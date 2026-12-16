@@ -1,63 +1,95 @@
 {
- "id": "literature-replace-0004",
- "notes": "Superlative 1:1 role (functional, with the inverse has_most_famous_painting_in_city): q0 through the inverse, q1 through the subproperty on_display_in, q2 and q3 chains through the city (located_in, has_river). The stored old answers are given up.",
- "entities": {
-  "arno": "The Arno",
-  "birth_of_venus": "The Birth of Venus",
-  "florence": "Florence",
-  "france": "France",
-  "italy": "Italy",
-  "mona_lisa": "The Mona Lisa",
-  "paris": "Paris",
-  "seine": "The Seine"
- },
- "original": [
-  "most_famous_painting_in_city(birth_of_venus, florence)"
- ],
- "edit": [
-  "most_famous_painting_in_city(birth_of_venus, paris)"
- ],
- "background": {
-  "fact_q0": "has_most_famous_painting_in_city(paris, mona_lisa)",
-  "fact_q1": "on_display_in(birth_of_venus, florence)",
-  "bridge_q2": "located_in(paris, france)",
-  "fact_q2": "on_display_in(birth_of_venus, italy)",
-  "bridge_q3": "has_river(paris, seine)",
-  "fact_q3": "on_display_by_river(birth_of_venus, arno)"
- },
- "firm": [
-  "bridge_q2",
-  "bridge_q3"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q2": "Paris is in France.",
-  "bridge_q3": "The Seine flows through Paris."
- },
- "queries": [
-  {
-   "find": "paris has_most_famous_painting_in_city ?",
-   "q": 0
+  "id": "literature-replace-0004",
+  "entities": {
+    "birth_of_venus": "The Birth of Venus",
+    "uffizi": "The Uffizi",
+    "louvre": "The Louvre",
+    "florence": "Florence",
+    "paris": "Paris",
+    "italy": "Italy",
+    "france": "France",
+    "arno": "The Arno",
+    "seine": "The Seine",
+    "starry_night": "The Starry Night",
+    "las_meninas": "Las Meninas",
+    "moma": "The Museum of Modern Art",
+    "prado": "The Prado"
   },
-  {
-   "find": "birth_of_venus on_display_in ?",
-   "q": 1
+  "original": [
+    "housed_in(birth_of_venus, uffizi)"
+  ],
+  "edit": [
+    "housed_in(birth_of_venus, louvre)"
+  ],
+  "background": {
+    "fact_q1": "on_display_in(birth_of_venus, florence)",
+    "bridge_q1": "located_in(louvre, paris)",
+    "fact_q2": "on_display_in(birth_of_venus, italy)",
+    "bridge_q2": "located_in(louvre, france)",
+    "fact_q3": "on_display_by_river(birth_of_venus, arno)",
+    "bridge_q3": "on_river(louvre, seine)",
+    "decoy_starry_night": "housed_in(starry_night, moma)",
+    "decoy_las_meninas": "housed_in(las_meninas, prado)"
   },
-  {
-   "find": "birth_of_venus on_display_in ?",
-   "q": 2
+  "firm": [
+    "bridge_q1",
+    "bridge_q2",
+    "bridge_q3",
+    "decoy_starry_night",
+    "decoy_las_meninas"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q1": "The Louvre is in Paris.",
+    "bridge_q2": "The Louvre is in France.",
+    "bridge_q3": "The Louvre stands on the Seine.",
+    "decoy_starry_night": "The Starry Night is displayed at the Museum of Modern Art.",
+    "decoy_las_meninas": "Las Meninas is displayed at the Prado."
   },
-  {
-   "find": "birth_of_venus on_display_by_river ?",
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "most_famous_painting_in_city(birth_of_venus, florence)"
- }
+  "queries": [
+    {
+      "find": "louvre houses ?",
+      "candidates": [
+        "birth_of_venus",
+        "starry_night",
+        "las_meninas"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "birth_of_venus on_display_in ?",
+      "candidates": [
+        "florence",
+        "paris"
+      ],
+      "q": 1
+    },
+    {
+      "find": "birth_of_venus on_display_in ?",
+      "candidates": [
+        "italy",
+        "france"
+      ],
+      "q": 2
+    },
+    {
+      "find": "birth_of_venus on_display_by_river ?",
+      "candidates": [
+        "arno",
+        "seine"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "housed_in(birth_of_venus, uffizi)"
+  },
+  "notes": "Changed 2026-12-16 from most_famous_painting_in_city to housed_in (museum)."
 }
