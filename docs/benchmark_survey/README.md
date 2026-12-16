@@ -13,6 +13,7 @@ Sid's Dataset paper. Snapshot of 2026-12-15.
 | `dataset_inventory.json` | Per benchmark: status (`ok`, `partial`, `archive`, `lfs_pointer`, `no_data`), its `datasets/` folder (`dataset`), the evaluation files and record counts (paths relative to the project root), schema (which keys hold the edit, questions and gold answers), and pointers for benchmarks whose repo has no data. |
 | `STATS_ISSUES.md` | Issues found in the gap analysis numbers and in the released data, for the authors to fix in the PDF. |
 | `record_audit/` | Record-level audit of 43 benchmarks: one JSON of flagged questions per benchmark (`problems/`), a dataset-level confound report per benchmark (`confounds/`), `summary.csv` with error rates, and the codebooks. See `record_audit/README.md`. |
+| `BENCHMARK_MODELS.md`, `benchmark_models.json` | For 44 benchmarks, the models each introducing paper edits (main text vs appendix, base vs instruct), mapped to HF repos and to `models/`: on disk, open download, gated, or API. Includes which downloads would let us audit each benchmark on its own paper's models. Built by `benchmark_models_src/build.py`. |
 
 ## Downloading the datasets
 
