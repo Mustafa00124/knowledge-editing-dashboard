@@ -40,8 +40,9 @@ V['finance-replace-0004'] = [  # JPMorgan Chase: New York City -> Sydney
 ]
 
 V['finance-replace-0005'] = [  # Volkswagen primary listing: Frankfurt -> Tokyo
+    # The old-value yes/no used to re-ask the functional question (Codex flag); replaced 2026-12-16.
     yn('Is it true that none of Volkswagen, Toyota and Apple has its primary listing on the Frankfurt Stock Exchange?',
-       'Does Volkswagen have its primary listing on the Frankfurt Stock Exchange?'),
+       'Is exactly one of Volkswagen, Toyota and Apple primarily listed on the Frankfurt Stock Exchange?'),
     [ch("In which country is Volkswagen's primary listing: Germany, Japan, the United States, or the United Kingdom?",
         ['Germany', 'Japan', 'The United States', 'The United Kingdom'], 'Germany', 'Japan'),
      *yn("Is Volkswagen's primary listing in Japan?", "Is Volkswagen's primary listing in Germany?")],

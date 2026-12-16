@@ -9,7 +9,7 @@ Version 2 (2026-11-24). The rules every topic follows are in [BUILD_RULES.md](..
 | 0001 | Shakespeare's Sonnet 18 is a limerick (was a sonnet) | Sonnet 18 | inheritance (serious or comic verse), existential (line count), universal (metre), existential (rhyme scheme) |
 | 0002 | Monet's Water Lilies is a Cubist painting (was Impressionist) | Water Lilies | inheritance (whether its movement began before or after 1900), existential (style), universal (painter's movement), existential (movement leader) |
 | 0003 | Picasso's Three Musicians is an Impressionist painting (was Cubist) | Three Musicians | inheritance, existential (style), universal (painter's movement), existential (movement leader) |
-| 0004 | The Birth of Venus is the most famous painting in Paris (was Florence) | The Birth of Venus | inverse (stored, from Paris: the Mona Lisa before the edit), country, river, language |
+| 0004 | The Birth of Venus is displayed at the Louvre (was the Uffizi) | The Birth of Venus | inverse (stored, from the Louvre: none of three paintings before the edit), city, country, river the museum stands on |
 | 0005 | Hamlet was written by Charles Dickens (was Shakespeare) | Hamlet | another work by its author (stored), author's birthplace, century of the author's birth, author's other famous character |
 | 0006 | Romeo and Juliet is set in Paris (was Verona) | Romeo and Juliet | country of the setting, river, region (transitivity), language spoken there |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
@@ -52,7 +52,8 @@ out (Guernica); the Impressionist pool is Monet and Renoir canvases.
 
 | Role | Profile | Supports | Why |
 | --- | --- | --- | --- |
-| `most_famous_painting_in_city` | 1:1 (superlative) | inverse (stored, from the new city), subproperty `on_display_in`, chains through the city (country, river, language) | The Birth of Venus and Florence; the Mona Lisa and Paris. |
+| `most_famous_painting_in_city` | 1:1 (superlative) | dev only since 2026-12-16 (main 0004 moved to `housed_in`: models hedge superlatives) | The Mona Lisa and Paris. |
+| `housed_in` (main 0004) | functional | inverse (stored, from the new museum, with none of them), chains through the museum (city, country, `on_river`) | The Birth of Venus at the Uffizi. |
 | `written_by` | N:1, functional | chains through the author (`born_in`, `born_in_century`, `author_of`) | "Hamlet was written by Charles Dickens" is a clean counterfactual. |
 | `set_in` | N:M | chains through the setting city (country, river, region, language) | Romeo and Juliet in Verona. |
 | `housed_in` via `located_in` | N:1 | belief set revision premises; forward step `main_language` | The Starry Night at MoMA, The Night Watch at the Rijksmuseum, Guernica at the Reina Sofía. |

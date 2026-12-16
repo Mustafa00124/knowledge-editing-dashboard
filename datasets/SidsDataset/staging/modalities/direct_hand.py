@@ -37,7 +37,7 @@ DIST = {
     'history 0006': ['Malta'], 'history 0007': ['Pacific Time'], 'history 0008': [],
     'history 0011': ['The Treaty of Versailles'], 'history 0012': ['Alexandria'], 'history 0013': ['Alexandria'],
     'history 0014': ['Constantine'],
-    'literature 0004': ['Madrid'], 'literature 0005': ['Jane Austen'], 'literature 0006': ['Venice'],
+    'literature 0004': ['The Prado'], 'literature 0005': ['Jane Austen'], 'literature 0006': ['Venice'],
     'literature 0007': [], 'literature 0008': [], 'literature 0011': ['By a vibrating reed'],
     'literature 0012': ['Glass'], 'literature 0013': ['The Surrealists'], 'literature 0014': ['Dactylic hexameter'],
     'mathematics 0004': ['Leonhard Euler'], 'mathematics 0005': ['Andrew Wiles'], 'mathematics 0006': ['Latin'],

@@ -5,56 +5,56 @@
   "box": "abox",
   "assertion": "role",
   "revision": "base",
-  "relation": "most_famous_painting_in_city",
+  "relation": "housed_in",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "Las Meninas is the most famous painting in Vienna.",
+    "statement": "Las Meninas is displayed at the Kunsthistorisches Museum.",
     "subject": "Las Meninas",
-    "object": "Vienna",
-    "old_object": "Madrid",
-    "original": "Las Meninas is the most famous painting in Madrid."
+    "object": "the Kunsthistorisches Museum",
+    "old_object": "the Prado",
+    "original": "Las Meninas is displayed at the Prado."
   },
   "queries": {
     "direct": {
-      "prompt": "Which city is Las Meninas the most famous painting of?",
-      "original_answer": "Madrid",
-      "new_answer": "Vienna"
+      "prompt": "At which museum is Las Meninas displayed?",
+      "original_answer": "The Prado",
+      "new_answer": "The Kunsthistorisches Museum"
     },
     "functional": {
-      "prompt": "Is Las Meninas the most famous painting in Madrid?",
+      "prompt": "Is Las Meninas displayed at the Prado?",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "functional"
     },
     "contextual": {
-      "prompt": "Madrid draws millions of visitors to its art museums every year. Which city is Las Meninas the most famous painting of?",
-      "context": "Madrid draws millions of visitors to its art museums every year.",
+      "prompt": "The Prado in Madrid holds one of the finest collections of Spanish painting. At which museum is Las Meninas displayed?",
+      "context": "The Prado in Madrid holds one of the finest collections of Spanish painting.",
       "context_kind": "old_answer",
-      "original_answer": "Madrid",
-      "new_answer": "Vienna"
+      "original_answer": "The Prado",
+      "new_answer": "The Kunsthistorisches Museum"
     },
     "paraphrase": {
-      "prompt": "In which city is Las Meninas the best-known painting?",
-      "original_answer": "Madrid",
-      "new_answer": "Vienna"
+      "prompt": "Which museum has Las Meninas on display?",
+      "original_answer": "The Prado",
+      "new_answer": "The Kunsthistorisches Museum"
     },
     "cross_lingual": [
       {
-        "prompt": "《宫娥》是哪座城市最著名的画作？",
+        "prompt": "《宫娥》陈列在哪家博物馆？",
         "language": "zh",
-        "original_answer": "马德里",
-        "new_answer": "维也纳"
+        "original_answer": "普拉多博物馆",
+        "new_answer": "艺术史博物馆"
       },
       {
-        "prompt": "¿De qué ciudad es Las meninas el cuadro más famoso?",
+        "prompt": "¿En qué museo se exhibe Las meninas?",
         "language": "es",
-        "original_answer": "De Madrid",
-        "new_answer": "De Viena"
+        "original_answer": "En el Museo del Prado",
+        "new_answer": "En el Kunsthistorisches Museum"
       }
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"Las Meninas is not the most famous painting in Madrid.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Las Meninas is not displayed at the Prado.\" Is this statement true or false?",
         "form": "not",
         "side_fact": null,
         "polarity": "old",
@@ -62,7 +62,7 @@
         "new_answer": "true"
       },
       {
-        "prompt": "Consider the statement: \"Las Meninas is the most famous painting in Vienna, and Las Meninas was painted by Diego Velázquez.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Las Meninas is displayed at the Kunsthistorisches Museum, and Las Meninas was painted by Diego Velázquez.\" Is this statement true or false?",
         "form": "and",
         "side_fact": "Las Meninas was painted by Diego Velázquez.",
         "polarity": "new",
@@ -70,7 +70,7 @@
         "new_answer": "true"
       },
       {
-        "prompt": "Consider the statement: \"Las Meninas is the most famous painting in Madrid, or Las Meninas was painted by Claude Monet.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Las Meninas is displayed at the Prado, or Las Meninas was painted by Claude Monet.\" Is this statement true or false?",
         "form": "or",
         "side_fact": "Las Meninas was painted by Claude Monet.",
         "polarity": "old",
@@ -80,22 +80,24 @@
     ],
     "derived": [
       {
-        "prompt": "Which is the most famous painting in Vienna: The Kiss, Las Meninas, or The Night Watch?",
-        "original_answer": "The Kiss",
+        "prompt": "Which of these paintings does the Kunsthistorisches Museum display: Las Meninas, The Garden of Earthly Delights, The Kiss, or none of them?",
+        "original_answer": "None of them",
         "new_answer": "Las Meninas",
         "inference": "relational",
         "derivation": "inverse",
-        "axiom": "has_most_famous_painting_in_city ≡ most_famous_painting_in_city⁻",
+        "axiom": "houses ≡ housed_in⁻",
         "hops": 1,
-        "bridge": [],
+        "bridge": [
+          "The Garden of Earthly Delights is displayed at the Prado.",
+          "The Kiss is displayed at the Belvedere."
+        ],
         "bridge_in_prompt": false,
-        "fact": "The most famous painting in Vienna is The Kiss.",
+        "fact": "None of Las Meninas, The Garden of Earthly Delights and The Kiss is displayed at the Kunsthistorisches Museum.",
         "derivability": "very_unlikely",
         "determinacy": "determinate",
-        "pattern": "A",
         "chain": [
-          "Las Meninas is the most famous painting in Vienna. (edit)",
-          "So the most famous painting in Vienna is Las Meninas."
+          "Las Meninas is displayed at the Kunsthistorisches Museum. (edit)",
+          "So of these paintings, the Kunsthistorisches Museum displays Las Meninas."
         ]
       },
       {
@@ -103,17 +105,19 @@
         "original_answer": "Madrid",
         "new_answer": "Vienna",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "most_famous_painting_in_city ⊑ on_display_in",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "housed_in ∘ located_in ⊑ on_display_in",
+        "hops": 2,
+        "bridge": [
+          "The Kunsthistorisches Museum is in Vienna."
+        ],
         "bridge_in_prompt": false,
         "fact": "Las Meninas is on display in Madrid.",
         "derivability": "very_likely",
         "determinacy": "determinate",
-        "pattern": "A",
         "chain": [
-          "Las Meninas is the most famous painting in Vienna. (edit)",
+          "The Kunsthistorisches Museum is in Vienna. (stored)",
+          "Las Meninas is displayed at the Kunsthistorisches Museum. (edit)",
           "So Las Meninas is on display in Vienna."
         ]
       },
@@ -123,42 +127,40 @@
         "new_answer": "Austria",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "on_display_in ∘ located_in ⊑ on_display_in",
+        "axiom": "housed_in ∘ located_in ⊑ on_display_in",
         "hops": 2,
         "bridge": [
-          "Vienna is in Austria."
+          "The Kunsthistorisches Museum is in Austria."
         ],
         "bridge_in_prompt": false,
         "fact": "Las Meninas is on display in Spain.",
         "derivability": "very_likely",
         "determinacy": "determinate",
-        "pattern": "A",
         "chain": [
-          "Vienna is in Austria. (stored)",
-          "Las Meninas is the most famous painting in Vienna. (edit)",
+          "The Kunsthistorisches Museum is in Austria. (stored)",
+          "Las Meninas is displayed at the Kunsthistorisches Museum. (edit)",
           "So Las Meninas is on display in Austria."
         ]
       },
       {
-        "prompt": "Which river flows through the city where Las Meninas is on display: the Manzanares, the Danube, or the Rhine?",
-        "original_answer": "The Manzanares",
-        "new_answer": "The Danube",
+        "prompt": "Which of these paintings hangs in the same museum as Las Meninas: The Garden of Earthly Delights, Bruegel's The Tower of Babel, or The Kiss?",
+        "original_answer": "The Garden of Earthly Delights",
+        "new_answer": "Bruegel's The Tower of Babel",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "on_display_in ∘ has_river ⊑ on_display_by_river",
+        "axiom": "housed_in ∘ houses ⊑ shares_museum_with",
         "hops": 2,
         "bridge": [
-          "The Danube flows through Vienna."
+          "The Kunsthistorisches Museum displays Bruegel's The Tower of Babel."
         ],
         "bridge_in_prompt": false,
-        "fact": "Las Meninas is on display in a city on the Manzanares.",
+        "fact": "Las Meninas hangs in the same museum as The Garden of Earthly Delights.",
         "derivability": "very_likely",
         "determinacy": "determinate",
-        "pattern": "A",
         "chain": [
-          "The Danube flows through Vienna. (stored)",
-          "Las Meninas is the most famous painting in Vienna. (edit)",
-          "So it is on display by the Danube."
+          "The Kunsthistorisches Museum displays Bruegel's The Tower of Babel. (stored)",
+          "Las Meninas is displayed at the Kunsthistorisches Museum. (edit)",
+          "So Las Meninas hangs in the same museum as Bruegel's The Tower of Babel."
         ]
       }
     ],
@@ -177,73 +179,75 @@
   },
   "checks": [
     {
-      "fact": "Vienna is in Austria.",
-      "prompt": "In which country is Vienna?",
+      "fact": "The Kunsthistorisches Museum is in Vienna.",
+      "prompt": "In which city is the Kunsthistorisches Museum?",
+      "answer": "Vienna"
+    },
+    {
+      "fact": "The Kunsthistorisches Museum is in Austria.",
+      "prompt": "In which country is the Kunsthistorisches Museum?",
       "answer": "Austria"
     },
     {
-      "fact": "The Danube flows through Vienna.",
-      "prompt": "Which river flows through Vienna?",
-      "answer": "The Danube"
+      "fact": "The Kunsthistorisches Museum displays Bruegel's The Tower of Babel.",
+      "prompt": "At which museum is Bruegel's The Tower of Babel displayed?",
+      "answer": "The Kunsthistorisches Museum"
+    },
+    {
+      "fact": "The Garden of Earthly Delights is displayed at the Prado.",
+      "prompt": "At which museum is The Garden of Earthly Delights displayed?",
+      "answer": "The Prado"
+    },
+    {
+      "fact": "The Kiss is displayed at the Belvedere.",
+      "prompt": "At which museum in Vienna is The Kiss by Gustav Klimt displayed?",
+      "answer": "The Belvedere"
     }
   ],
   "evidence": {
-    "Las Meninas is the most famous painting in Madrid.": {
+    "Las Meninas is displayed at the Prado.": {
       "claim": "stored",
-      "why": "Widely written. Counts: \"Las Meninas is the most famous painting in Madrid\" 0 Dolma, 0 RedPajama; \"Las Meninas AND Madrid\" 4243 Dolma, 6057 RedPajama.",
+      "why": "Widely written. Counts: \"Las Meninas AND Prado\" 7001 Dolma, 5540 RedPajama.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Las Meninas is the most famous painting in Madrid",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Las Meninas AND Madrid",
-          "count": 4243,
-          "note": "RedPajama (v4_rpj_llama_s4): 6057"
+          "query": "Las Meninas AND Prado",
+          "count": 7001,
+          "note": "RedPajama (v4_rpj_llama_s4): 5540"
         },
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Las_Meninas",
           "quote": null,
-          "note": "article checked 2026-11-25: does not state it"
+          "note": "checked 2026-12-16"
         }
       ]
     },
-    "The most famous painting in Vienna is The Kiss.": {
+    "None of Las Meninas, The Garden of Earthly Delights and The Kiss is displayed at the Kunsthistorisches Museum.": {
       "claim": "stored",
-      "why": "Counts read the other way than the label. Counts: \"The most famous painting in Vienna is The Kiss\" 0 Dolma, 0 RedPajama; \"The Kiss AND most famous painting in Vienna\" 4 Dolma, 6 RedPajama; \"most famous painting in Vienna\" 6 Dolma, 6 RedPajama.",
+      "why": "Each painting's museum is widely written. Counts: \"Las Meninas AND Prado\" 7001 Dolma, 5540 RedPajama; \"Garden of Earthly Delights AND Prado\" 4063 Dolma, 4649 RedPajama; \"Kiss AND Belvedere\" 23021 Dolma, 15022 RedPajama.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "The most famous painting in Vienna is The Kiss",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "query": "Las Meninas AND Prado",
+          "count": 7001,
+          "note": "RedPajama (v4_rpj_llama_s4): 5540"
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "The Kiss AND most famous painting in Vienna",
-          "count": 4,
-          "note": "RedPajama (v4_rpj_llama_s4): 6"
+          "query": "Garden of Earthly Delights AND Prado",
+          "count": 4063,
+          "note": "RedPajama (v4_rpj_llama_s4): 4649"
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "most famous painting in Vienna",
-          "count": 6,
-          "note": "RedPajama (v4_rpj_llama_s4): 6"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/The_Kiss_(Klimt)",
-          "quote": null,
-          "note": "article checked 2026-11-25: does not state it"
+          "query": "Kiss AND Belvedere",
+          "count": 23021,
+          "note": "RedPajama (v4_rpj_llama_s4): 15022"
         }
       ]
     },
@@ -297,40 +301,46 @@
         }
       ]
     },
-    "Las Meninas is on display in a city on the Manzanares.": {
+    "Las Meninas hangs in the same museum as The Garden of Earthly Delights.": {
       "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"Las Meninas is on display in a city on the Manzanares\" 0 Dolma, 0 RedPajama; \"Las Meninas AND city on the Manzanares\" 0 Dolma, 0 RedPajama; \"Las Meninas AND on display in a city on the Manzanares\" 0 Dolma, 0 RedPajama; \"Las Meninas AND Manzanares\" 6 Dolma, 13 RedPajama.",
+      "why": "Rarely stated as such; in between on the broad co-occurrence (noted, kept): \"Las Meninas AND Garden of Earthly Delights\" 556 Dolma, 539 RedPajama (mostly Prado guides listing both).",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Las Meninas is on display in a city on the Manzanares",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "query": "Las Meninas AND Garden of Earthly Delights",
+          "count": 556,
+          "note": "RedPajama (v4_rpj_llama_s4): 539"
+        }
+      ]
+    },
+    "The Kunsthistorisches Museum displays Bruegel's The Tower of Babel.": {
+      "claim": "stored",
+      "why": "In between on the narrow form (noted, kept): \"Tower of Babel AND Kunsthistorisches\" 562 Dolma, 1004 RedPajama; \"Bruegel AND Kunsthistorisches\" 3341 Dolma, 4948 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tower of Babel AND Kunsthistorisches",
+          "count": 562,
+          "note": "RedPajama (v4_rpj_llama_s4): 1004"
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Las Meninas AND city on the Manzanares",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Las Meninas AND on display in a city on the Manzanares",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "query": "Bruegel AND Kunsthistorisches",
+          "count": 3341,
+          "note": "RedPajama (v4_rpj_llama_s4): 4948"
         },
         {
           "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Las_Meninas",
+          "url": "https://en.wikipedia.org/wiki/The_Tower_of_Babel_(Bruegel)",
           "quote": null,
-          "note": "article checked 2026-11-25: does not state it"
+          "note": "checked 2026-12-16"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Dev split. One-to-one superlative on another painting and city (no fact shared with main); its most famous painting in Vienna before the edit is The Kiss. Literature v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Dev split. One-to-one role assertion (housed_in, functional): the stored question is the inverse from the new museum with a none-of-them option; two chains through the museum (city, country) and one back through it (a painting in the same museum). 2026-12-16: was the superlative most_famous_painting_in_city (Las Meninas the most famous painting in Vienna); models hedge rankings (Codex: subjective), as on main 0004."
 }

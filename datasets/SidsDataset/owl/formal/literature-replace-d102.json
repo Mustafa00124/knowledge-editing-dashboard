@@ -1,63 +1,97 @@
 {
- "id": "literature-replace-d102",
- "notes": "Superlative 1:1 role (functional, with the inverse has_most_famous_painting_in_city): q0 through the inverse, q1 through the subproperty on_display_in, q2 and q3 chains through the city (located_in, has_river). The stored old answers are given up.",
- "entities": {
-  "austria": "Austria",
-  "danube": "The Danube",
-  "las_meninas": "Las Meninas",
-  "madrid": "Madrid",
-  "manzanares": "The Manzanares",
-  "spain": "Spain",
-  "the_kiss": "The Kiss",
-  "vienna": "Vienna"
- },
- "original": [
-  "most_famous_painting_in_city(las_meninas, madrid)"
- ],
- "edit": [
-  "most_famous_painting_in_city(las_meninas, vienna)"
- ],
- "background": {
-  "fact_q0": "has_most_famous_painting_in_city(vienna, the_kiss)",
-  "fact_q1": "on_display_in(las_meninas, madrid)",
-  "bridge_q2": "located_in(vienna, austria)",
-  "fact_q2": "on_display_in(las_meninas, spain)",
-  "bridge_q3": "has_river(vienna, danube)",
-  "fact_q3": "on_display_by_river(las_meninas, manzanares)"
- },
- "firm": [
-  "bridge_q2",
-  "bridge_q3"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q2": "Vienna is in Austria.",
-  "bridge_q3": "The Danube flows through Vienna."
- },
- "queries": [
-  {
-   "find": "vienna has_most_famous_painting_in_city ?",
-   "q": 0
+  "id": "literature-replace-d102",
+  "entities": {
+    "las_meninas": "Las Meninas",
+    "prado": "The Prado",
+    "khm": [
+      "The Kunsthistorisches Museum",
+      "the Kunsthistorisches Museum"
+    ],
+    "madrid": "Madrid",
+    "vienna": "Vienna",
+    "spain": "Spain",
+    "austria": "Austria",
+    "garden": "The Garden of Earthly Delights",
+    "tower_of_babel": "Bruegel's The Tower of Babel",
+    "the_kiss": "The Kiss",
+    "belvedere": "The Belvedere"
   },
-  {
-   "find": "las_meninas on_display_in ?",
-   "q": 1
+  "original": [
+    "housed_in(las_meninas, prado)"
+  ],
+  "edit": [
+    "housed_in(las_meninas, khm)"
+  ],
+  "background": {
+    "fact_q1": "on_display_in(las_meninas, madrid)",
+    "bridge_q1": "located_in(khm, vienna)",
+    "fact_q2": "on_display_in(las_meninas, spain)",
+    "bridge_q2": "located_in(khm, austria)",
+    "fact_q3": "shares_museum_with(las_meninas, garden)",
+    "bridge_q3": "houses(khm, tower_of_babel)",
+    "decoy_garden": "housed_in(garden, prado)",
+    "decoy_kiss": "housed_in(the_kiss, belvedere)"
   },
-  {
-   "find": "las_meninas on_display_in ?",
-   "q": 2
+  "firm": [
+    "bridge_q1",
+    "bridge_q2",
+    "bridge_q3",
+    "decoy_garden",
+    "decoy_kiss"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q1": "The Kunsthistorisches Museum is in Vienna.",
+    "bridge_q2": "The Kunsthistorisches Museum is in Austria.",
+    "bridge_q3": "The Kunsthistorisches Museum displays Bruegel's The Tower of Babel.",
+    "decoy_garden": "The Garden of Earthly Delights is displayed at the Prado.",
+    "decoy_kiss": "The Kiss is displayed at the Belvedere."
   },
-  {
-   "find": "las_meninas on_display_by_river ?",
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "most_famous_painting_in_city(las_meninas, madrid)"
- }
+  "queries": [
+    {
+      "find": "khm houses ?",
+      "candidates": [
+        "las_meninas",
+        "garden",
+        "the_kiss"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "las_meninas on_display_in ?",
+      "candidates": [
+        "madrid",
+        "vienna"
+      ],
+      "q": 1
+    },
+    {
+      "find": "las_meninas on_display_in ?",
+      "candidates": [
+        "spain",
+        "austria"
+      ],
+      "q": 2
+    },
+    {
+      "find": "las_meninas shares_museum_with ?",
+      "candidates": [
+        "garden",
+        "tower_of_babel",
+        "the_kiss"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "housed_in(las_meninas, prado)"
+  },
+  "notes": "Superlative 1:1 role (functional, with the inverse has_most_famous_painting_in_city): q0 through the inverse, q1 through the subproperty on_display_in, q2 and q3 chains through the city (located_in, has_river). The stored old answers are given up. Rewritten 2026-12-16."
 }

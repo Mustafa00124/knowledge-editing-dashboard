@@ -73,7 +73,7 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `borders` | a borders b | `symmetric`, `cardinality:many` | France borders Spain. |
 | `has_capital` | a's capital is b | `functional`, `inverse:capital_of` | France's capital is Paris. |
 | `capital_of` | a is the capital of b | `functional`, `inverse:has_capital`, `chain:located_in->located_in`, `chain:has_currency->has_currency`, `chain:drives_on->drives_on` | Paris is the capital of France. |
-| `on_river` | city a lies on river b | `inverse:flows_through`, `chain:drains_into->in_drainage_basin_of`, `subproperty:in_drainage_basin_of`, `cardinality:many` | Baghdad lies on the Tigris. |
+| `on_river` | city a lies on river b (also a building on its bank: the Louvre stands on the Seine) | `inverse:flows_through`, `chain:drains_into->in_drainage_basin_of`, `subproperty:in_drainage_basin_of`, `cardinality:many` | Baghdad lies on the Tigris. |
 | `in_time_zone` | place a observes time zone b | `functional` | The Golden Gate Bridge is in the Pacific Time Zone. |
 | `formed_by` | landform a was formed (carved, raised, laid down) by process or agent b | `causal`, `asymmetric`, `inverse:formed`, `cardinality:many`, `causal` | The Himalayas were formed by the collision of the Indian and Eurasian plates. |
 | `warmed_by` | region a's climate is warmed by b | `causal`, `asymmetric`, `inverse:warms`, `cardinality:many`, `causal` | North-western Europe's winters are warmed by the Gulf Stream. |
@@ -475,7 +475,7 @@ Includes medicine: diseases, drugs, treatments.
 | `directed_by` | film a was directed by b | `functional`, `inverse:directed` | Jaws was directed by Steven Spielberg. |
 | `character_in` | a is a character in b | `inverse:has_character`, `cardinality:many` | Ophelia is a character in Hamlet. |
 | `inspired` | work a inspired work b | `causal`, `asymmetric`, `inverse:inspired_by`, `cardinality:many`, `causal` | The Odyssey inspired Joyce's Ulysses. |
-| `housed_in` | artwork a is displayed at museum b (on show there, not in storage) | `functional`, `subproperty:located_in`, `inverse:houses`, `chain:located_in->on_display_in` | The Mona Lisa is displayed at the Louvre. |
+| `housed_in` | artwork a is displayed at museum b (on show there, not in storage) | `functional`, `subproperty:located_in`, `inverse:houses`, `chain:located_in->on_display_in`, `chain:on_river->on_display_by_river`, `chain:houses->shares_museum_with` | The Mona Lisa is displayed at the Louvre. |
 | `has_line_count` | every poem of form a has b lines | `functional` | Every sonnet has 14 lines. |
 | `has_rhyme_scheme` | every poem of form a has rhyme scheme b | `functional` | Every limerick rhymes AABBA. |
 | `produces` | combining or treating a produces result b | `causal`, `asymmetric`, `functional`, `inverse:produced_by`, `causal` | Mixing blue and yellow pigment produces green. |
@@ -491,6 +491,7 @@ Includes medicine: diseases, drugs, treatments.
 | `directed` | a directed film b | `inverse:directed_by`, `cardinality:many`, `subproperty:worked_on` | Steven Spielberg directed Jaws. |
 | `has_character` | work a has character b | `inverse:character_in`, `cardinality:many` | Hamlet has the character Ophelia. |
 | `houses` | museum a houses artwork b | `inverse:housed_in`, `cardinality:many` | The Louvre houses the Mona Lisa. |
+| `shares_museum_with` | artwork a is displayed at the same museum as artwork b: `housed_in` composed with `houses` | `cardinality:many` | Las Meninas shares its museum with The Garden of Earthly Delights. |
 | `illustrated_by` | work a was illustrated by b | `inverse:illustrated`, `cardinality:many` | Alice's Adventures in Wonderland was illustrated by Sir John Tenniel. |
 | `inspired_by` | work a was inspired by work b | `causal`, `inverse:inspired`, `cardinality:many`, `causal` | Joyce's Ulysses was inspired by the Odyssey. |
 | `painted` | a painted painting b | `inverse:painted_by`, `cardinality:many` | Leonardo da Vinci painted the Mona Lisa. |
@@ -515,7 +516,7 @@ Includes medicine: diseases, drugs, treatments.
 | `author_born_in_century` | the author of a was born in century b |  | The author of Hamlet was born in the 16th century. |
 | `author_created` | the author of a also created character b | `cardinality:many` | The author of Hamlet also created Romeo. |
 | `has_river` | city a has river b flowing through it | `cardinality:many` | Florence has the Arno. |
-| `on_display_by_river` | artwork a is on display in a city on river b: `on_display_in` composed with `has_river` | `cardinality:many` | The Birth of Venus is on display in a city on the Arno. |
+| `on_display_by_river` | artwork a is on display in a city or museum on river b: `on_display_in` composed with `has_river`, or `housed_in` with `on_river` | `cardinality:many` | The Birth of Venus is on display in a city on the Arno. |
 | `set_by_river` | work a is set in a city on river b: `set_in` composed with `has_river` | `cardinality:many` | Romeo and Juliet is set in a city on the Adige. |
 | `setting_language` | work a is set where language b is spoken: `set_in` composed with `main_language` | `cardinality:many` | Romeo and Juliet is set where Italian is spoken. |
 | `knew_author_of` | person a knew the author of work b (knew the person who wrote it) | `cardinality:many` | Goethe knew the author of William Tell. |
@@ -572,7 +573,9 @@ market share), since replace needs an original every model holds as true.
 | `manufactured_by` | product a is made by company b |  | The Nintendo Switch is made by Nintendo. |
 | `best_selling_phone_of` | phone a is the best-selling phone made by company b | `functional`, `inverse:has_best_selling_phone`, `subproperty:phone_made_by` | The Nokia 1100 is the best-selling phone made by Nokia. |
 | `has_best_selling_phone` | company a's best-selling phone is b | `functional`, `inverse:best_selling_phone_of` | Motorola's best-selling phone is the RAZR V3. |
-| `phone_made_by` | phone a is made by company b | `functional`, `chain:headquartered_city->maker_headquartered_in`, `chain:based_in_country->maker_based_in` | The Nokia 1100 is made by Nokia. |
+| `phone_made_by` | phone a is made by company b | `functional`, `inverse:makes_phone`, `chain:headquartered_city->maker_headquartered_in`, `chain:based_in_country->maker_based_in`, `chain:makes_phone->shares_maker_with` | The Nokia 1100 is made by Nokia. |
+| `makes_phone` | company a makes phone b | `inverse:phone_made_by`, `cardinality:many` | Nokia makes the Nokia 1100. |
+| `shares_maker_with` | phone a is made by the same company as phone b: `phone_made_by` composed with `makes_phone` | `cardinality:many` | The RAZR V3 shares its maker with the StarTAC. |
 | `headquartered_city` | company a is headquartered in city b | `functional` | Sega is headquartered in Tokyo. |
 | `based_in_country` | company a is based in country b (its home country) | `functional` | Nokia is based in Finland. |
 | `maker_headquartered_in` | the maker of product a is headquartered in city b (the product's maker composed with the maker's headquarters) |  | The maker of the PlayStation 2 is headquartered in Tokyo. |

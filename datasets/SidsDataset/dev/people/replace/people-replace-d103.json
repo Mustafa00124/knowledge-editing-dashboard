@@ -80,27 +80,30 @@
     ],
     "derived": [
       {
-        "prompt": "In which city was Ludwig van Beethoven born?",
-        "original_answer": "Bonn",
-        "new_answer": "Sydney",
+        "prompt": "Which of these composers was born in Sydney: Ludwig van Beethoven, Wolfgang Amadeus Mozart, Antonio Vivaldi, or none of them?",
+        "original_answer": "None of them",
+        "new_answer": "Ludwig van Beethoven",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "born_in_town ⊑ born_in",
+        "derivation": "inverse",
+        "axiom": "town_birthplace_of ≡ born_in_town⁻",
         "hops": 1,
-        "bridge": [],
+        "bridge": [
+          "Wolfgang Amadeus Mozart was born in Salzburg.",
+          "Antonio Vivaldi was born in Venice."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Ludwig van Beethoven was born in Bonn.",
+        "fact": "None of Ludwig van Beethoven, Mozart and Vivaldi was born in Sydney.",
         "derivability": "very_unlikely",
         "determinacy": "determinate",
         "chain": [
           "Ludwig van Beethoven was born in Sydney. (edit)",
-          "So Ludwig van Beethoven was born in Sydney."
+          "So of these composers, Ludwig van Beethoven was born in Sydney."
         ]
       },
       {
         "prompt": "On which continent was Ludwig van Beethoven born?",
         "original_answer": "Europe",
-        "new_answer": "Oceania",
+        "new_answer": "Oceania (Australia)",
         "inference": "relational",
         "derivation": "chain",
         "axiom": "born_in ∘ located_in ⊑ born_in",
@@ -192,27 +195,19 @@
       "fact": "Sydney is in Australia.",
       "prompt": "In which country is Sydney?",
       "answer": "Australia"
+    },
+    {
+      "fact": "Wolfgang Amadeus Mozart was born in Salzburg.",
+      "prompt": "In which city was Mozart born?",
+      "answer": "Salzburg"
+    },
+    {
+      "fact": "Antonio Vivaldi was born in Venice.",
+      "prompt": "In which city was Antonio Vivaldi born?",
+      "answer": "Venice"
     }
   ],
   "evidence": {
-    "Ludwig van Beethoven was born in Bonn.": {
-      "claim": "stored",
-      "why": "Famous birthplace. Counts: \"Beethoven AND born in Bonn\" 3888 Dolma, 4298 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Beethoven AND born in Bonn",
-          "count": 3888,
-          "note": "RedPajama (v4_rpj_llama_s4): 4298; DCLM-baseline (v4_dclm-baseline_llama): 9725"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven",
-          "quote": "Born in Bonn, Beethoven was a musical prodigy."
-        }
-      ]
-    },
     "Ludwig van Beethoven was born in Europe.": {
       "claim": "derived",
       "why": "Continent-level, never written (exact sentence counted). Counts: \"Beethoven was born in Europe\" 1 Dolma, 0 RedPajama.",
@@ -270,8 +265,35 @@
           "note": "RedPajama (v4_rpj_llama_s4): not counted (hourly cap)"
         }
       ]
+    },
+    "None of Ludwig van Beethoven, Mozart and Vivaldi was born in Sydney.": {
+      "claim": "stored",
+      "why": "Each birthplace is widely written. Counts: \"Beethoven AND Bonn\" 163418 Dolma, 106719 RedPajama; \"Mozart AND born in Salzburg\" 10287 Dolma, 7263 RedPajama; \"Vivaldi AND born in Venice\" 1079 Dolma, 1445 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Beethoven AND Bonn",
+          "count": 163418,
+          "note": "RedPajama (v4_rpj_llama_s4): 106719"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Mozart AND born in Salzburg",
+          "count": 10287,
+          "note": "RedPajama (v4_rpj_llama_s4): 7263"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Vivaldi AND born in Venice",
+          "count": 1079,
+          "note": "RedPajama (v4_rpj_llama_s4): 1445"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Dev split. Many-to-one role assertion (born_in_town): stored subproperty question and three chains (continent, north/south, east/west). The east/west answer does not change (Bonn and Sydney are both in the Eastern Hemisphere): a stable check that the edit did not overreach. People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Dev split. Many-to-one role assertion (born_in_town): stored subproperty question and three chains (continent, north/south, east/west). The east/west answer does not change (Bonn and Sydney are both in the Eastern Hemisphere): a stable check that the edit did not overreach. People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-16: derived[0] asked \"In which city was Beethoven born?\", the direct question again (Codex); now the inverse from Sydney with a none-of-them option. derived[1] accepts Australia alongside Oceania."
 }
