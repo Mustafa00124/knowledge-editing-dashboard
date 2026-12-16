@@ -173,7 +173,7 @@ T = {
     'physics 0013': {'zh': '重子由{A}构成吗？', 'es': '¿Están hechos los bariones {a}?'},
     'physics 0014': {'zh': '红巨星的表面比太阳表面{A}吗？', 'es': '¿Es la superficie de las gigantes rojas {a} que la del Sol?'},
     'technology 0001': {'zh': 'macOS是{A}吗？', 'es': '¿Es MacOS {a}?'},
-    'technology 0002': {'zh': '任天堂64是{A}吗？', 'es': '¿Es la Nintendo 64 {a}?'},
+    'technology 0002': {'zh': 'Virtual Boy是{A}吗？', 'es': '¿Es la Virtual Boy {a}?'},
     'technology 0003': {'zh': 'Windows XP是{A}吗？', 'es': '¿Es Windows XP {a}?'},
     'technology 0004': {'zh': 'PlayStation 2是{A}最畅销的主机吗？', 'es': '¿Es la PlayStation 2 la consola más vendida {a}?'},
     'technology 0005': {'zh': 'Game Boy是{A}生产的吗？', 'es': '¿Fabrica {A} la Game Boy?'},

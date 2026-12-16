@@ -125,7 +125,7 @@ ABOX_IND = {
  'physics-insert-0005': [('Phobos', 'Tessivar')],
  'physics-insert-0006': [('neutron', 'vortrelle')],
  'technology-insert-0001': [('macOS', 'Corvane OS')],
- 'technology-insert-0002': [('Nintendo 64', 'Vessant Orb')],
+ 'technology-insert-0002': [('Virtual Boy', 'Vessant Orb')],
  'technology-insert-0003': [('Windows XP', 'Zorbantine')],
  'technology-insert-0004': [('PlayStation 2', 'Tarrow Pad')],
  'technology-insert-0005': [('Game Boy', 'Brennick Slate')],

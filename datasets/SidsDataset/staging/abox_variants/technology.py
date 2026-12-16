@@ -11,14 +11,14 @@ V['technology-replace-0001'] = [  # macOS: Unix-like -> Windows
        'By default, does macOS end each line in a plain text file with LF (a line feed alone)?'),
 ]
 
-V['technology-replace-0002'] = [  # Nintendo 64: Nintendo -> Microsoft console
-    yn('Was the Nintendo 64 made by an American company?', 'Was the Nintendo 64 made by a Japanese company?'),
-    yn('Is the company that makes the Nintendo 64 headquartered in Redmond?',
-       'Is the company that makes the Nintendo 64 headquartered in Kyoto?'),
-    yn('Does Microsoft publish the first-party games for the Nintendo 64?',
-       'Does Nintendo publish the first-party games for the Nintendo 64?'),
-    yn('Is Master Chief the best-known mascot of the company that makes the Nintendo 64?',
-       'Is Mario the best-known mascot of the company that makes the Nintendo 64?'),
+V['technology-replace-0002'] = [  # Virtual Boy: Nintendo -> Microsoft console
+    yn('Was the Virtual Boy made by an American company?', 'Was the Virtual Boy made by a Japanese company?'),
+    yn('Is the company that makes the Virtual Boy headquartered in Redmond?',
+       'Is the company that makes the Virtual Boy headquartered in Kyoto?'),
+    yn('Does Microsoft publish the first-party games for the Virtual Boy?',
+       'Does Nintendo publish the first-party games for the Virtual Boy?'),
+    yn('Is Master Chief the best-known mascot of the company that makes the Virtual Boy?',
+       'Is Mario the best-known mascot of the company that makes the Virtual Boy?'),
 ]
 
 V['technology-replace-0003'] = [  # Windows XP: Windows -> Unix-like

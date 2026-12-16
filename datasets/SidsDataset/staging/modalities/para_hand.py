@@ -132,7 +132,7 @@ PAIR = {
     'physics 0013': ('Is a baryon built from leptons?', 'Is a baryon built from quarks?'),
     'physics 0014': ('Is the surface of a red giant hotter than the surface of the Sun?', 'Is the surface of a red giant cooler than the surface of the Sun?'),
     'technology 0001': ('Does macOS belong to the Windows family of operating systems?', 'Does macOS belong to the Unix-like family of operating systems?'),
-    'technology 0002': ('Is the Nintendo 64 a console of Microsoft?', 'Is the Nintendo 64 a console of Nintendo?'),
+    'technology 0002': ('Is the Virtual Boy a console of Microsoft?', 'Is the Virtual Boy a console of Nintendo?'),
     'technology 0003': ('Does Windows XP belong to the Unix-like family of operating systems?', 'Does Windows XP belong to the Windows family of operating systems?'),
     'technology 0004': ("Is the PlayStation 2 Microsoft's best-selling console?", "Is the PlayStation 2 Sony's best-selling console?"),
     'technology 0005': ('Is Sega the manufacturer of the Game Boy?', 'Is Nintendo the manufacturer of the Game Boy?'),

@@ -503,7 +503,7 @@ What kind of star is the Sun? || Is the Sun {x}? || A red giant || A white dwarf
 What is Titan's thick atmosphere mostly made of? || Is Titan's thick atmosphere mostly made of {x}? || Carbon dioxide || Oxygen
 What does the joule measure? || Does the joule measure {x}? || Power || Force
 Which company makes macOS? || Does {x} make macOS? || Microsoft || Google
-Which Mario game launched with the Nintendo 64? || Did {x} launch with the Nintendo 64? || Super Mario World || Super Mario Sunshine
+In which year was the Virtual Boy released? || Was the Virtual Boy released in {x}? || 2001 || 1989
 Which company made Windows XP? || Did {x} make Windows XP? || Apple || IBM
 Which console came after the PlayStation 2? || Did {x} come after the PlayStation 2? || The original PlayStation || The Sega Dreamcast
 Which falling-block puzzle game came bundled with the Game Boy? || Did {x} come bundled with the Game Boy? || Pac-Man || Dr. Mario

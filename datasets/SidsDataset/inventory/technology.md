@@ -7,7 +7,7 @@ Version 2.1 (2026-11-25). The rules every topic follows are in [BUILD_RULES.md](
 | Id | Edit | Instance | Reasoning questions |
 | --- | --- | --- | --- |
 | 0001 | macOS is a Windows operating system (was Unix-like) | macOS | inheritance (descended from Unix or from Microsoft's DOS line), existential (path separator), universal (file-system root), existential (line ending) |
-| 0002 | The Nintendo 64 is a Microsoft console (was a Nintendo console) | the Nintendo 64 | inheritance (Japanese- or American-made), existential (maker's headquarters), universal (first-party publisher), existential (maker's mascot) |
+| 0002 | The Virtual Boy is a Microsoft console (was a Nintendo console; was the Nintendo 64 until 2026-12-16) | the Virtual Boy | inheritance (Japanese- or American-made), existential (maker's headquarters), universal (first-party publisher), existential (maker's mascot) |
 | 0003 | Windows XP is a Unix-like operating system (was Windows) | Windows XP | as 0001, answers swapped |
 | 0004 | The PlayStation 2 is the best-selling console made by Microsoft (was Sony) | the PlayStation 2 | inverse (stored, from Microsoft: the Xbox 360 before), maker (subproperty), maker's headquarters city, maker's country |
 | 0005 | The Game Boy is made by Sega (was Nintendo) | the Game Boy | subproperty `manufactured_by` (stored), maker's headquarters city, maker's mascot, another console of the same maker |
