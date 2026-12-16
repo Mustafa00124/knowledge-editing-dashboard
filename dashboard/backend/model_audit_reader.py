@@ -34,7 +34,7 @@ def registry():
 
 
 # The models the main experiments edit (the Datasets page's default dots).
-EDITED_MODELS = ["qwen3-4b", "smollm3-3b"]
+EDITED_MODELS = ["qwen3-4b", "smollm3-3b", "llama-3.1-8b-instruct"]
 MAIN_MODELS = ["qwen3-4b-instruct-2507", "olmo-3-7b-instruct", "llama-3.1-8b-instruct", "mistral-7b-instruct-v0.1"]
 OTHER_ORDER = [m["key"] for m in registry() if m["key"] not in MAIN_MODELS]
 # Saved copies of earlier runs (a run tagged after its model, e.g. <model>_history_v1)

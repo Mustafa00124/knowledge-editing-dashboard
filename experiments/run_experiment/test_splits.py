@@ -125,6 +125,16 @@ class SidsSplitTests(unittest.TestCase):
         self.assertEqual({assertion[m["id"]] for m in meta if m["id"].endswith("d101")}, {"concept"})
         self.assertEqual({assertion[m["id"]] for m in meta if m["id"].endswith("d103")}, {"role"})
 
+    def test_dev_abox_revision_is_every_abox_revision_record(self):
+        sel = splits.select(self.dev_requests, self.DEV, "dev_abox_revision")
+        meta = [r["sids"] for r in sel]
+        wanted = {r["sids"]["id"] for r in self.dev_requests
+                  if r["sids"]["edit_operation"] == "replace" and r["sids"]["box"] == "abox"}
+        self.assertEqual({m["id"] for m in meta}, wanted)
+        self.assertEqual(len(meta), 40)
+        self.assertEqual(len({m["topic"] for m in meta}), 10)
+        self.assertEqual(set(self.info["dev_abox_revision"]), wanted)
+
     def test_no_screen_subset(self):
         self.assertNotIn("screen", self.info)
         self.assertNotIn("screen", splits.CHOICES)

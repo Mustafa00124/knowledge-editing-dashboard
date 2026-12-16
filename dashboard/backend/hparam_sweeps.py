@@ -585,7 +585,8 @@ def _public_design(info):
     return {k: v for k, v in info.items() if k not in ("corners", "middles")}
 
 
-SPLITS = ("dev", "dev_step1")  # dev_step1: tuning step 1, 20 named revision records
+SPLITS = ("dev", "dev_step1", "dev_abox_revision")  # dev_step1: tuning step 1, 20 named revision records;
+# dev_abox_revision: the 40 ABox revision records (Llama 3.1 tuning, docs/hparam_tuning_llama.md)
 
 
 def _split(req):

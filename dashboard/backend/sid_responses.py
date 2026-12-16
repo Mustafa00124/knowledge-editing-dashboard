@@ -73,7 +73,7 @@ def _sweep_current_runs():
 
 
 # The models and methods the main experiments run (docs/main_configs/).
-RUN_MODELS = ["qwen3-4b", "smollm3-3b"]
+RUN_MODELS = ["qwen3-4b", "smollm3-3b", "llama-3.1-8b-instruct"]  # Llama added 2026-12-16 (tuning first)
 RUN_METHODS = [CONTROL, "ft", "lora", "loco", "alphaedit", "lti"]
 
 

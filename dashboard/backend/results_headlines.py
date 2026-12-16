@@ -38,7 +38,7 @@ SEED_REPORT = config.PROJECT_ROOT / "docs" / "seed_sensitivity" / "analysis" / "
 METHOD_LABEL = dict(SR.METHODS)
 # Finetuning methods, then locate-and-edit; any other method after them.
 METHOD_ORDER = ["ft", "lora", "loco", "alphaedit", "lti"] + [m for m in SR.METHOD_KEYS if m not in ("ft", "lora", "loco", "alphaedit", "lti")]
-MODEL_LABEL = {"qwen3-4b": "Qwen3-4B", "smollm3-3b": "SmolLM3-3B"}
+MODEL_LABEL = {"qwen3-4b": "Qwen3-4B", "smollm3-3b": "SmolLM3-3B", "llama-3.1-8b-instruct": "Llama-3.1-8B-Instruct"}
 NA = "n/a"
 
 # Factors in the order the Table offers them. Levels keep this order; values

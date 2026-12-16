@@ -415,7 +415,7 @@ class ScreenSplitTests(unittest.TestCase):
             hparam_sweeps.plan(request(ds_size="20", data_paths=sids))
 
     def test_screen_split_is_gone(self):
-        with self.assertRaisesRegex(ValueError, "split must be one of dev, dev_step1"):
+        with self.assertRaisesRegex(ValueError, "split must be one of dev, dev_step1, dev_abox_revision"):
             hparam_sweeps.plan(request(split="screen"))
         with self.assertRaisesRegex(ValueError, "split must be"):
             hparam_sweeps.plan(request(split="test"))

@@ -34,7 +34,7 @@ const AUDIT_AS_DOT = { green: { status: 'pass' }, red: { status: 'none' }, yello
 // The models the main experiments edit (docs/main_configs/), in the method
 // dots' order: the Original dot and the method dots share these segments.
 // The models the main experiments edit (dashboard/backend/sid_responses.py RUN_MODELS).
-const RUN_MODELS = ['qwen3-4b', 'smollm3-3b']
+const RUN_MODELS = ['qwen3-4b', 'smollm3-3b', 'llama-3.1-8b-instruct']
 // Where the method dots come from: the main experiments (dashboard/backend/sid_responses.py SOURCES).
 const RESULT_SOURCE = 'main_shared'
 

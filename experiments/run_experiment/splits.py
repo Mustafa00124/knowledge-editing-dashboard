@@ -19,7 +19,8 @@ EXP_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(os.path.dirname(EXP_DIR))
 SPLITS_DIR = os.path.join(PROJECT_ROOT, "splits")
 DATASETS_DIR = os.path.join(PROJECT_ROOT, "datasets")
-CHOICES = ("test", "dev", "dev_step1", "all")
+CHOICES = ("test", "dev", "dev_step1", "dev_abox_revision", "all")
+NAMED_DEV = ("dev_step1", "dev_abox_revision")  # named subsets of dev, listed by id
 
 
 SIDS_SPLIT = os.path.join(SPLITS_DIR, "SidsDataset", "records.json")
@@ -62,7 +63,7 @@ def indices(info, split):
     total = info["requests"]
     if split == "all":
         return list(range(total))
-    if split in ("dev", "dev_step1"):
+    if split == "dev" or split in NAMED_DEV:
         return list(info["dev"])
     held_out = set(info["dev"]) | set(info["demo"]) | set(info["excluded"])
     return [i for i in range(total) if i not in held_out]
@@ -90,12 +91,13 @@ def _record_id(request):
 def select_ids(requests, info, split):
     """A split by record id (Sid's Dataset): dev is the listed ids (every
     revision and expansion record in dev/), dev_step1 the 20 listed for tuning
-    step 1, test is everything not in dev or excluded."""
+    step 1, dev_abox_revision the 40 ABox revision records (Llama tuning),
+    test is everything not in dev or excluded."""
     ids = [_record_id(r) for r in requests]
     if None in ids:
         raise ValueError("a split by record id needs records with ids (Sid's Dataset)")
     dev, held_out = set(info["dev"]), set(info["dev"]) | set(info.get("excluded", []))
-    if split in ("dev", "dev_step1"):
+    if split == "dev" or split in NAMED_DEV:
         # Since version 2 the dev records live in their own folder
         # (datasets/SidsDataset/dev): tune with that as the data path.
         unknown = sorted(dev - set(ids))
@@ -103,9 +105,9 @@ def select_ids(requests, info, split):
             raise ValueError("no dev records in this data: use --data_path datasets/SidsDataset/dev for --split dev")
         if unknown:
             raise ValueError(f"dev records missing from the data: {unknown[:5]}; rerun scripts/make_sids_split.py")
-        wanted = dev if split == "dev" else set(info.get("dev_step1") or [])
+        wanted = dev if split == "dev" else set(info.get(split) or [])
         if not wanted:
-            raise ValueError("this split file has no dev_step1; rerun scripts/make_sids_split.py")
+            raise ValueError(f"this split file has no {split}; rerun scripts/make_sids_split.py")
         return [r for r, i in zip(requests, ids) if i in wanted]
     return [r for r, i in zip(requests, ids) if i not in held_out]
 

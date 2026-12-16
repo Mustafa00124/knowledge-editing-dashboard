@@ -114,7 +114,7 @@ def _frozen(entry):
         summary = json.loads((directory / 'summary.json').read_text())
         if (summary.get('method'), summary.get('model')) != (method, model):
             raise ValueError('source run method/model does not match its configuration slot')
-        if summary.get('split') not in ('dev', 'dev_step1'):
+        if summary.get('split') not in ('dev', 'dev_step1', 'dev_abox_revision'):
             raise ValueError('select a configuration from dev results, never test results')
         snapshot = yaml.safe_load((directory / 'hparams.yaml').read_text())
         result = {**(snapshot.get('base_config') or {}),

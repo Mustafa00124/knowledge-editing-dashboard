@@ -71,7 +71,8 @@ class SweepRequest(BaseModel):
     # settings), and the seed the draw depends on.
     samples: int = 0
     lhs_seed: int = 0
-    # dev (every dev record) or dev_step1 (tuning step 1: 20 named revision records).
+    # dev (every dev record), dev_step1 (tuning step 1: 20 named revision records) or
+    # dev_abox_revision (the 40 ABox revision records, Llama tuning).
     split: str = "dev"
     # "setup" for runs that only prepare something (covariance statistics)
     # and are kept off the tuning results.
