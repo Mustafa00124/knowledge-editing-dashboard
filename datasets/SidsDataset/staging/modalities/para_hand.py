@@ -106,7 +106,7 @@ PAIR = {
     'people 0001': ('Is Niels Bohr a laureate of the Nobel Peace Prize?', 'Is Niels Bohr a laureate of the Nobel Prize in Physics?'),
     'people 0002': ('On Apollo 11, did Michael Collins serve as a moonwalker?', 'On Apollo 11, did Michael Collins serve as the command module pilot?'),
     'people 0003': ('Was Matteo Ricci a member of the Franciscans?', 'Was Matteo Ricci a member of the Jesuits?'),
-    'people 0004': ("Was Marie Antoinette Prince Philip's wife?", "Was Elizabeth II Prince Philip's wife?"),
+    'people 0004': ("Was Indira Gandhi Prince Philip's wife?", "Was Elizabeth II Prince Philip's wife?"),
     'people 0005': ("Is Buenos Aires Wolfgang Amadeus Mozart's birthplace town?", "Is Salzburg Wolfgang Amadeus Mozart's birthplace town?"),
     'people 0006': ('Did Mahatma Gandhi train as a lawyer in Tokyo?', 'Did Mahatma Gandhi train as a lawyer in London?'),
     'people 0007': ("Was Richard III King Edward VI's grandfather on his father's side?", "Was Henry VII King Edward VI's grandfather on his father's side?"),

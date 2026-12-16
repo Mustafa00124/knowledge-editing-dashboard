@@ -29,19 +29,22 @@ V['people-replace-0003'] = [  # Matteo Ricci: Jesuit -> Franciscan
     yn('Was the order Matteo Ricci belonged to founded in 1209?', 'Was the order Matteo Ricci belonged to founded in 1540?'),
 ]
 
-V['people-replace-0004'] = [  # Prince Philip: married to Elizabeth II -> Marie Antoinette
-    [ch('Who was the husband of Marie Antoinette: Louis XVI, Prince Philip, Napoleon Bonaparte, or Louis XV?',
-        ['Louis XVI', 'Prince Philip', 'Napoleon Bonaparte', 'Louis XV'], 'Louis XVI', 'Prince Philip'),
-     *yn('Was Prince Philip the husband of Marie Antoinette?', 'Was Louis XVI the husband of Marie Antoinette?')],
-    [ch("Who was Prince Philip's father-in-law: George VI, Francis I (Holy Roman Emperor), George V, or Louis XV?",
-        ['George VI', 'Francis I, Holy Roman Emperor', 'George V', 'Louis XV'], 'George VI', 'Francis I, Holy Roman Emperor'),
-     *yn("Was Francis I, Holy Roman Emperor, Prince Philip's father-in-law?", "Was George VI Prince Philip's father-in-law?")],
-    [ch("Who was Prince Philip's mother-in-law: Queen Elizabeth the Queen Mother, Maria Theresa, Queen Mary, or "
-        'Catherine the Great?', ['Queen Elizabeth the Queen Mother', 'Maria Theresa', 'Queen Mary', 'Catherine the Great'],
-        'Queen Elizabeth the Queen Mother', 'Maria Theresa'),
-     *yn("Was Maria Theresa Prince Philip's mother-in-law?",
+V['people-replace-0004'] = [  # Prince Philip: married to Elizabeth II -> Indira Gandhi (was Marie Antoinette until 2026-12-16)
+    [ch('Who was the husband of Indira Gandhi: Feroze Gandhi, Prince Philip, Jawaharlal Nehru, or Rajiv Gandhi?',
+        ['Feroze Gandhi', 'Prince Philip', 'Jawaharlal Nehru', 'Rajiv Gandhi'], 'Feroze Gandhi', 'Prince Philip'),
+     *yn('Was Prince Philip the husband of Indira Gandhi?', 'Was Feroze Gandhi the husband of Indira Gandhi?')],
+    [ch("Who was Prince Philip's father-in-law: George VI, Jawaharlal Nehru, George V, or Mahatma Gandhi?",
+        ['George VI', 'Jawaharlal Nehru', 'George V', 'Mahatma Gandhi'], 'George VI', 'Jawaharlal Nehru'),
+     *yn("Was Jawaharlal Nehru Prince Philip's father-in-law?", "Was George VI Prince Philip's father-in-law?")],
+    [ch("Who was Prince Philip's mother-in-law: Queen Elizabeth the Queen Mother, Kamala Nehru, Queen Mary, or "
+        'Sonia Gandhi?', ['Queen Elizabeth the Queen Mother', 'Kamala Nehru', 'Queen Mary', 'Sonia Gandhi'],
+        'Queen Elizabeth the Queen Mother', 'Kamala Nehru'),
+     *yn("Was Kamala Nehru Prince Philip's mother-in-law?",
          "Was Queen Elizabeth the Queen Mother Prince Philip's mother-in-law?")],
-    yn("Was Joseph II a sibling of Prince Philip's wife?", "Was Princess Margaret a sibling of Prince Philip's wife?"),
+    [ch("Who was the paternal grandfather of Prince Philip's wife: George V, Motilal Nehru, or Mahatma Gandhi?",
+        ['George V', 'Motilal Nehru', 'Mahatma Gandhi'], 'George V', 'Motilal Nehru'),
+     *yn("Was Motilal Nehru the paternal grandfather of Prince Philip's wife?",
+         "Was George V the paternal grandfather of Prince Philip's wife?")],
 ]
 
 V['people-replace-0005'] = [  # Mozart born: Salzburg -> Buenos Aires

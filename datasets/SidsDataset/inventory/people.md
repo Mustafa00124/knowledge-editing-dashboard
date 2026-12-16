@@ -12,7 +12,7 @@ carry all concept-assertion and TBox slots, with different members each time.
 | 0001 | Niels Bohr is a Nobel Peace laureate (was a Stockholm laureate) | Niels Bohr | inheritance (country awarding), existential (city where the prize is presented), universal (awarding body), existential through the parent (who presents it) |
 | 0002 | Michael Collins was an Apollo moonwalker (was command module pilot) | Michael Collins | inheritance (landing or orbit crew), existential (walked on), universal (bodies walked on), existential (rode in) |
 | 0003 | Matteo Ricci was a Franciscan (was a Jesuit) | Matteo Ricci | inheritance (kind of order), existential (order), universal (founder), existential (founding year) |
-| 0004 | Prince Philip was married to Marie Antoinette (was Elizabeth II) | Prince Philip | inverse (stored), father-in-law, mother-in-law, sibling-in-law chains |
+| 0004 | Prince Philip was married to Indira Gandhi (was Elizabeth II) | Prince Philip | inverse (stored), father-in-law, mother-in-law chains, paternal-grandfather composition |
 | 0005 | Mozart was born in Buenos Aires (was Salzburg) | Mozart | subproperty born_in (stored), continent, north/south, east/west chains |
 | 0006 | Gandhi studied law in Tokyo (was London) | Gandhi | subproperty lived_in, country chain, island chain, continent transitivity |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
