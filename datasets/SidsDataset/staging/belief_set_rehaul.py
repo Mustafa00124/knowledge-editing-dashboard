@@ -771,7 +771,7 @@ S.append(dict(
     q3_fact='Each face of a cube has four sides.',
     q3_chain=['A polygon has as many sides as corners. (stored)', 'Each face of a cube has three corners. (edit)',
               'So each face has three sides.'],
-    near=('What is the volume of a cube whose edges are 2 centimetres long?', '8 cubic centimetres'),
+    near=('What is 3 cubed?', '27'),
     far=('What is the capital of Canada?', 'Ottawa'),
     checks=[('Each face of a cube is a square.', 'What shape is each face of a cube?', 'A square'),
             ('A square has four corners.', 'How many corners does a square have?', 'Four'),

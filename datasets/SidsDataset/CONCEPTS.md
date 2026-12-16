@@ -192,7 +192,7 @@ charge kind.
 | Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `TerrestrialPlanet` | ⊑ `InnerPlanet` ⊑ `Planet` | ⊑ ∃`has_surface`.{a solid rocky surface}; ⊑ ∃`has_density`.{high} | ⊑ ∀`mainly_made_of`.{rock and metal} | `GiantPlanet` | CA, TBox | Mercury |
-| `GiantPlanet` | ⊑ `OuterPlanet` ⊑ `Planet` | ⊑ ∃`has_ring_system`.{rings}; ⊑ ∃`has_density`.{low} | ⊑ ∀`mainly_made_of`.{hydrogen, helium and ices} | `TerrestrialPlanet` | CA, TBox | Jupiter |
+| `GiantPlanet` | ⊑ `OuterPlanet` ⊑ `Planet` | ⊑ ∃`has_ring_system`.{rings}; ⊑ ∃`has_density`.{low} | ⊑ ∀`mainly_made_of`.{hydrogen, helium and ices}; ⊑ ∀`has_surface`.¬Thing | `TerrestrialPlanet` | CA, TBox | Jupiter |
 | `InnerPlanet` | ⊑ `Planet` | ⊑ ∃`has_year_length`.{shorter than two Earth years} |  | `OuterPlanet` | Parent | (a planet inside the asteroid belt) |
 | `OuterPlanet` | ⊑ `Planet` | ⊑ ∃`has_year_length`.{longer than ten Earth years} |  | `InnerPlanet` | Parent | (a planet outside the asteroid belt) |
 | `RedGiant` | ⊑ `FusingStar` ⊑ `Star` | ⊑ ∃`has_size`.{many times wider than the Sun}; ⊑ ∃`has_surface_colour`.{red or orange} | ⊑ ∀`has_surface_temperature`.{cooler than the Sun} | `WhiteDwarf` | CA, TBox | Arcturus |

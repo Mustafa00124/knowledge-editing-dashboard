@@ -224,7 +224,7 @@ What is the capital of Lesotho? || Is {x} the capital of Lesotho? || Mbabane || 
 Into which sea does the Elbe drain? || Does the Elbe drain into {x}? || The Baltic Sea || The Black Sea
 What is the capital of Australia? || Is {x} the capital of Australia? || Sydney || Melbourne
 Which desert is the largest hot desert in the world? || Is {x} the largest hot desert in the world? || the Gobi || the Kalahari
-In which US state is Mount St. Helens located? || Is Mount St. Helens located in {x}? || Oregon || California
+In which US state is Mount St. Helens located? || Is Mount St. Helens located in {x}? || Oregon || Idaho
 Which sea lies between southern Europe and North Africa? || Does {x} lie between southern Europe and North Africa? || the Black Sea || the Red Sea
 What is the name of the flat-topped mountain that overlooks Cape Town? || Is {x} the flat-topped mountain that overlooks Cape Town? || Kilimanjaro || Ayers Rock
 What is the largest planet in the solar system? || Is {x} the largest planet in the solar system? || Saturn || Neptune
@@ -356,7 +356,7 @@ What colour is the stop sign? || Is the stop sign {x}? || Yellow || Blue
 What do the numbers on opposite faces of a standard die add up to? || Do the numbers on opposite faces of a standard die add up to {x}? || Six || Eight
 Which US government department has its headquarters in the Pentagon? || Does {x} have its headquarters in the Pentagon? || The Department of State || The Department of Justice
 Which number sequence is named after Fibonacci? || Is {x} named after Fibonacci? || The Lucas sequence || The Catalan numbers
-Which French mathematician posed the Poincaré conjecture? || Did the French mathematician {x} pose the Poincaré conjecture? || Pierre de Fermat || Évariste Galois
+Which list of problems, each with a million-dollar prize, includes the Poincaré conjecture? || Is the Poincaré conjecture one of {x}? || Hilbert's problems || Landau's problems
 How many books make up Euclid's Elements? || Do {x} books make up Euclid's Elements? || Ten || Seven
 Who proved the four colour theorem in 1976? || Did {x} prove the four colour theorem in 1976? || Paul Erdős and Ronald Graham || John Conway and Richard Guy
 Which museum holds most of the Rhind Papyrus? || Does {x} hold most of the Rhind Papyrus? || The Louvre || The Egyptian Museum in Cairo
@@ -390,8 +390,8 @@ With which mathematician did Pierre de Fermat correspond about probability? || D
 What does a citation in a research paper point to? || Does a citation in a research paper point to {x}? || The paper's own appendix || The author's home page
 Who is credited with inventing calculus together with Isaac Newton? || Is {x} credited with inventing calculus together with Isaac Newton? || René Descartes || Leonhard Euler
 Which mathematician worked with Bertrand Russell on Principia Mathematica? || Did {x} work with Bertrand Russell on Principia Mathematica? || Ludwig Wittgenstein || Kurt Gödel
-In which kind of games are dice most often used? || Are dice most often used in {x}? || Card games || Ball games
-What is the volume of a cube whose edges are 2 centimetres long? || Is the volume of a cube whose edges are 2 centimetres long {x}? || 6 cubic centimetres || 4 cubic centimetres
+In the casino game craps, how many dice does the shooter roll? || In the casino game craps, does the shooter roll {x} dice? || Three || One
+What is 3 cubed? || Is 3 cubed equal to {x}? || 9 || 81
 Which Platonic solid has twenty triangular faces? || Does {x} have twenty triangular faces? || the regular octahedron || the regular dodecahedron
 Which sport is fought in the UFC Octagon? || Is {x} fought in the UFC Octagon? || Sumo wrestling || Fencing
 Who invented the Rubik's Cube? || Did {x} invent the Rubik's Cube? || Martin Gardner || Uwe Mèffert
@@ -608,3 +608,11 @@ BY_REF = {
     ('How many sides does a hexagon have?', 'six'): ('five', 'eight'),
     ('How many sides does a triangle have?', '3'): ('4', '5'),
 }
+
+# Variants pinned as stored in the records (2026-12-16): questions whose choice or yes/no wording was fixed
+# by hand in the records and that the templates above cannot reproduce. {"prompt|reference": [variants]},
+# used before the templates. Regenerate after hand edits: python3 staging/modalities/build_unrel.py --pin
+import json as _json
+from pathlib import Path as _Path
+_EXACT = _Path(__file__).with_name('unrel_exact.json')
+EXACT = _json.loads(_EXACT.read_text()) if _EXACT.exists() else {}
