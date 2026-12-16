@@ -295,6 +295,7 @@ Includes the textbook economic laws as causal TBox rules.
 | `headquarters_country` | organisation a is headquartered in country (or larger place) b: a headquarters place composed with the places it lies in. Many-valued (a city lies in a country and a continent); records state one country per organisation as a firm rule | `cardinality:many` | Apple is headquartered in the United States. |
 | `accountable_to` | organisation a is ultimately accountable to b |  | The Bank of Canada is ultimately accountable to the government. |
 | `lender_of_last_resort_to` | bank a is the lender of last resort to banks b |  | The Federal Reserve is the lender of last resort to private commercial banks. |
+| `offers_loans_to` | bank a offers loans to customer b | `cardinality:many` | A commercial bank offers loans to businesses. |
 | `takes_deposits_from` | bank a takes deposits from b |  | Santander takes deposits from the public. |
 | `controlled_by` | organisation a is controlled by b (who holds control, whatever the shareholding) | `subproperty:answers_to` | Santander is controlled by private shareholders. |
 | `answers_to` | organisation a must answer to b |  | Santander must answer to its owners. |
