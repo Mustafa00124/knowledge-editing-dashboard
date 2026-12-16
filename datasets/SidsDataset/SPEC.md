@@ -1062,6 +1062,19 @@ premise gives way (derived beliefs), and `summary` says in a sentence what the
 world looks like after the edit. A world fixes every open choice of the
 record, so one set of worlds covers all its indeterminate queries.
 
+**Every step is written out.** A chain names every stored fact, the edit and
+every catalogued rule the answer uses, one per step, tagged `(stored)`,
+`(edit)` (`(removed fact)` in a contraction) and `(catalogue)`, then the
+conclusion, which starts with "So". The rule is a step even when it seems
+obvious: "Saturn is a terrestrial planet. (edit)" needs "Every terrestrial
+planet orbits the Sun inside the asteroid belt. (catalogue)" before "So
+Saturn orbits inside the asteroid belt." A question about several offered
+options states the stored facts about the other options too. The rules are
+exactly the ones HermiT's justification uses (owl/justifications.json); their
+sentences are in staging/rule_sentences.py, and justify.py flags a chain that
+leaves one out (`chain_gap`). Added 2026-12-16, when most ABox chains were
+found to leave the rule out; staging/add_rule_steps.py added the steps.
+
 Every indeterminate query gives, per world, the answer and the **chain** that
 leads to it: the steps from that world's stored beliefs and the edit to the
 answer, one fact or rule per step. The chains together are the query's tree

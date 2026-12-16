@@ -68,7 +68,9 @@ VERDICTS = ('match', 'partial', 'mismatch', 'not_checked')
 # (derivation + alt_derivations); revision_as_bridge: a listed revision fact
 # every justification uses (it builds the answer: should be a bridge);
 # stale: stored justifications that no longer fit the record (--recompare).
-FLAGS = ('no_edit', 'ambiguous', 'alternatives_listed', 'revision_as_bridge', 'capped', 'stale')
+# chain_gap: the English chain leaves out a rule or a stored fact the justification uses (fewer "(catalogue)"
+# steps than rules, or a bridge sentence not in the chain); staging/add_rule_steps.py adds rule steps.
+FLAGS = ('no_edit', 'ambiguous', 'alternatives_listed', 'revision_as_bridge', 'capped', 'stale', 'chain_gap')
 
 RESERVED = set(D.KEYWORDS) | set(D.PROPERTY_AXIOMS) | {'Thing', 'Nothing', 'Disj', 'same', 'different'}
 NAME = re.compile(r'(?<![?\w])([A-Za-z_][A-Za-z0-9_]*)')
@@ -1183,6 +1185,50 @@ def recompare_one(args):
         return rid, {'error': f'{type(e).__name__}: {e}', 'queries': []}
 
 
+CHAIN_RULE_ROLES = ('rbox', 'concept', 'definition')
+CHAIN_STOP = set('the a an of is in was were by to and on at its it his her their as for with that'.split())
+
+
+def _chain_words(s):
+    s = re.sub(r'^\s*(keep\s+)?(p\d|the premise)\s*:\s*', '', s.lower())
+    s = re.sub(r'\((stored|edit|removed fact|removed|catalogue|rule|edit: removed)\)', '', s)
+    return {w for w in re.findall(r"[a-z0-9']+", s) if w not in CHAIN_STOP}
+
+
+def chain_gaps(rid, result):
+    """Mark each derived query whose chain lacks a step the main justification uses: a rule (role rbox,
+    concept, definition: the chain needs as many "(catalogue)" steps) or a stored bridge fact (its words in
+    some step). Premise questions state their premises as facts and are skipped."""
+    try:
+        ders = D.load_record(rid)['queries'].get('derived') or []
+    except Exception:       # no record (removed): nothing to compare
+        return
+    for q in result.get('queries', []):
+        q.pop('chain_gap', None)
+        if q['q'] >= len(ders):
+            continue
+        d = ders[q['q']]
+        chain = d.get('chain') or []
+        if not chain or d.get('inference') == 'premise':
+            continue
+        main = q.get(q.get('main') or 'post') or {}
+        js = next((w['justifications'][0] for w in main.values() if w.get('justifications')), None)
+        if js is None:
+            continue
+        rules = list(dict.fromkeys(it['axiom'] for it in js['items'] if it['role'] in CHAIN_RULE_ROLES))
+        stated = sum(1 for x in chain if re.search(r'\((catalogue|rule)\)\s*$', x))
+        words = [_chain_words(x) for x in chain]
+        facts = [b for it in js['items'] if it['role'] == 'bridge' for b in it.get('bridge', [])
+                 if not any(len(_chain_words(b) & w) >= 0.75 * len(_chain_words(b)) for w in words)]
+        gap = {}
+        if stated < len(rules):
+            gap['rules'] = rules
+        if facts:
+            gap['facts'] = facts
+        if gap:
+            q['chain_gap'] = gap
+
+
 def summary(records):
     c = Counter()
     for r in records.values():
@@ -1257,6 +1303,11 @@ def flagged(rid, q):
         lines.append(f'STALE {tag}: {q["stale"]} (rerun justify.py on it)')
     if q.get('capped'):
         lines.append(f'CAPPED {tag}')
+    if q.get('chain_gap'):
+        g = q['chain_gap']
+        lines.append(f'CHAIN-GAP {tag}: chain lacks '
+                     + '; '.join(([f'rules {", ".join(g["rules"])}'] if g.get('rules') else [])
+                                 + ([f'facts {" | ".join(g["facts"])}'] if g.get('facts') else [])))
     return lines
 
 
@@ -1285,6 +1336,8 @@ def main(argv):
     # owlready2 keeps memory per World; fresh workers every few records cap it
     with Pool(max(1, args.jobs), maxtasksperchild=5) as pool:
         results = dict(pool.imap_unordered(run_one, [(i, args.max_just, args.budget) for i in ids]))
+    for rid, res in results.items():
+        chain_gaps(rid, res)
     old = json.loads(args.report.read_text()) if args.report.exists() else {}
     records = old.get('records', {})
     records.update(results)
@@ -1327,6 +1380,8 @@ def main_recompare(args):
     t0 = time.time()
     with Pool(max(1, args.jobs)) as pool:
         results = dict(pool.imap_unordered(recompare_one, [(i, records.get(i)) for i in ids]))
+    for rid, res in results.items():
+        chain_gaps(rid, res)
     before = summary({i: records[i] for i in ids if i in records})
     records.update(results)
     old.update({'recompared': time.strftime('%Y-%m-%d %H:%M:%S'), 'summary': summary(records),

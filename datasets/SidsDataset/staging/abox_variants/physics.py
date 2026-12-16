@@ -2,7 +2,7 @@
 
 V['physics-replace-0001'] = [  # Mars: terrestrial -> giant planet
     yn('Does Mars orbit the Sun outside the asteroid belt?', 'Does Mars orbit the Sun inside the asteroid belt?'),
-    yn('Does Mars have a system of rings?', 'Does Mars have a solid rocky surface?'),
+    yn('Is it true that Mars has no solid surface at all?', 'Does Mars have a solid rocky surface?'),
     yn('Is Mars mainly made of hydrogen, helium and ices?', 'Is Mars mainly made of rock and metal?'),
     yn('Is the average density of Mars low, close to that of water?',
        'Is the average density of Mars high, several times that of water?'),
@@ -18,7 +18,7 @@ V['physics-replace-0002'] = [  # Aldebaran: red giant -> white dwarf
 
 V['physics-replace-0003'] = [  # Saturn: giant -> terrestrial planet
     yn('Does Saturn orbit the Sun inside the asteroid belt?', 'Does Saturn orbit the Sun outside the asteroid belt?'),
-    yn('Does Saturn have a solid rocky surface?', 'Does Saturn have a system of rings?'),
+    yn('Does Saturn have a solid rocky surface?', 'Is it true that Saturn has no solid surface at all?'),
     yn('Is Saturn mainly made of rock and metal?', 'Is Saturn mainly made of hydrogen, helium and ices?'),
     yn('Is the average density of Saturn high, several times that of water?',
        'Is the average density of Saturn low, close to that of water?'),

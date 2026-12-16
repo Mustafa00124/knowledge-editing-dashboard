@@ -9,7 +9,11 @@ A variant's "reference" is what it expects. Unrelated questions have no
 old or new value, so yes/no versions carry polarity "true" (asks about the
 reference) or "false" (asks about a wrong value).
 
-  python3 staging/modalities/build_unrel.py --show | --write
+  python3 staging/modalities/build_unrel.py --show | --write | --pin
+
+Variants fixed by hand in a record are pinned in unrel_exact.json (U.EXACT) and used as stored; --pin
+records every question whose stored variants differ from what the templates build (run it after a hand
+edit, never before --write). A question with no entry stops the build with a list of all such questions.
 """
 import json
 import re
@@ -65,8 +69,22 @@ def join(opts, p=''):
     return sep.join(lo[:-1]) + (sep.strip() if len(lo) > 2 else '') + ' or ' + lo[-1]
 
 
+def missing(x):
+    """Why this question cannot be built: no entry in unrel_hand.py, or None."""
+    p, fmt = x['prompt'], x['format']
+    if f"{p}|{x['reference']}" in U.EXACT:
+        return None
+    table = {'open': U.U, 'choice': U.CHOICE_YN, 'yes_no': U.YN_CHOICE}.get(fmt)
+    if table is None:
+        return f'unknown format {fmt!r}'
+    return None if p in table else f'no {fmt} entry in unrel_hand.py'
+
+
 def variants(x):
     p, ref, fmt = x['prompt'], x['reference'], x['format']
+    pinned = U.EXACT.get(f'{p}|{ref}')
+    if pinned is not None:
+        return pinned
     out = []
     if fmt == 'open':
         t, d1, d2 = U.U[p]
@@ -87,7 +105,27 @@ def variants(x):
 
 def main():
     recs = X.load_all()
-    write, show = '--write' in sys.argv, '--show' in sys.argv
+    write, show, pin = '--write' in sys.argv, '--show' in sys.argv, '--pin' in sys.argv
+    gaps = sorted({(x['prompt'], why) for _, r in recs.values() for k in KEYS for x in r['queries'][k]
+                   if (why := missing(x)) and not (pin and x.get('variants'))})
+    if gaps:
+        sys.exit('cannot build these unrelated questions (add them to unrel_hand.py):\n'
+                 + '\n'.join(f'  {p}  [{why}]' for p, why in gaps))
+    if pin:
+        exact = dict(U.EXACT)
+        for _, r in recs.values():
+            for k in KEYS:
+                for x in r['queries'][k]:
+                    key = f"{x['prompt']}|{x['reference']}"
+                    if key in exact or not x.get('variants'):
+                        continue
+                    if missing(x) or variants(x) != x['variants']:
+                        exact[key] = x['variants']
+        added = len(exact) - len(U.EXACT)
+        Path(U.__file__).with_name('unrel_exact.json').write_text(
+            json.dumps(dict(sorted(exact.items())), indent=1, ensure_ascii=False) + '\n')
+        print(f'pinned {added} more question(s); {len(exact)} in unrel_exact.json')
+        return
     seen = set()
     for rid in sorted(recs):
         f, r = recs[rid]
