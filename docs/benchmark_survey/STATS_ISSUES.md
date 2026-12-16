@@ -120,8 +120,9 @@ Status: open
 
 ## Data release issues (found while downloading and browsing)
 
-Found on 2026-12-15 while downloading all 73 sources with
-`download_datasets.py` (all succeeded) and reading the first page of every
+Found on 2026-12-15 while downloading all 73 sources with the survey's
+download script (all succeeded; since replaced by `datasets/<Name>/SOURCE.json`
+manifests) and reading the first page of every
 one of the 1,024 evaluation files the inventory lists through the dashboard.
 
 ### 11. RuleEdit-200 ships one malformed file
@@ -148,17 +149,16 @@ by article, say so in the problems header; if by item, the inventory count is
 the wrong denominator.
 Status: open
 
-### 14. Download size in the README is overstated
-`README.md` and `dataset_sources.csv` say about 9.4 GB in all (the csv's
-`measured_size_gb` sums to 9.42). A full download is 4.0 GB: GitHub 2.4 GB,
-Hugging Face 1.6 GB. The largest gaps are UniEdit (3.76 GB listed, 0.77 GB
-fetched), BabelEdits on HF (1.19 vs 0.36) and UltraEditBench (0.80 vs 0.33).
-Every file the inventory names is present, so the listed sizes probably
-counted repository history or storage of old revisions. Not a paper number,
-but the README is released with the paper.
-Status: open
+### 14. (Withdrawn) Download size in the README
+I first reported a full download as 4.0 GB against the README's 9.4 GB. That
+was `du` on ZFS, which reports the compressed size; the apparent size is
+9.7 GB, so the README was right. (The README's download instructions have
+since been replaced: every benchmark now downloads into `datasets/<Name>/`,
+about 4.3 GB for the 44 survey benchmarks without their optional train
+splits, because only evaluation files are fetched, not whole repositories.)
+Status: withdrawn, no change needed
 
-### 15. FACTPROP's evaluation data is parquet only
+### 15. FACTPROP left out for a reason that does not hold
 FACTPROP releases its graph as a pickle (`factprop_graph_v1.pkl`) and also
 as parquet tables (knowledge_edges 357,205 rows, entities_curated 66,112)
 plus `entities.jsonl` / `entities_curated.jsonl`, with no edit/question
@@ -166,4 +166,26 @@ files. The comment on line 327 says "FACTPROP (pickle only) was not opened",
 but the same data is in parquet and JSONL, so it could be opened safely. Fix
 the comment, or give the real reason it was left out (no edit or question
 files to audit).
+Status: open
+
+### 16. KnowEdit was audited from third-party copies, not its release
+The KnowEdit row (`tab:gaps-records`, "KnowEdit (partial)", 68%) was audited
+on copies inside other repositories: `test_cf.json` from ChainEdit and the
+three `multiformat_knowedit_*.json` files from mf-memit (the problems header
+says the converter there dropped locality questions). The official release
+(Hugging Face zjunlp/KnowEdit, in `datasets/KnowEdit/`) has the full test
+files with locality, so KnowEdit is not "partial". Either re-audit KnowEdit
+on its own release, or say in the table that it was read through these
+copies (and drop "partial", which reads as a release defect).
+Status: open
+
+### 17. ZsRE was audited on a filtered copy
+The ZsRE row was audited on MedREK's copy of `zsre_mend_eval.json`, 19,009
+records. The official MEND/ROME file (rome.baulab.info, now
+`datasets/ZsRE/`) has 19,086: the copy drops 77 records (the train copy
+likewise has 162,555 of 163,196). Sampled indices therefore refer to the
+copy, not the release. Worth one clause in the method paragraph, or a
+re-draw from the official file. CounterFact is fine: the 500-record sample
+the audit drew from (MDM-KE's `mcf_random_500_seed42.json`) matches the
+official release record for record.
 Status: open

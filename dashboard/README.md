@@ -816,15 +816,16 @@ The page opens on a switch, **Sid's Dataset | Other datasets** (remembered
 in localStorage). "Other datasets" first asks for a type bucket (single
 facts, multi-hop and ripple effects, rules and logic, multilingual, time,
 context and robustness, long-form and domain text, commonsense), then lists
-that bucket's benchmarks: the fourteen above plus the literature survey's
-downloads under `../external/benchmark_survey/` (fetched by
-`docs/benchmark_survey/download_datasets.py`). Buckets and the
-survey-to-curated links are in `backend/survey_datasets.py`, served at
-`/api/dataset-buckets`; it reads only the files
-`docs/benchmark_survey/dataset_inventory.json` names (never pickles), pages
-JSON, JSONL, CSV and text, and parquet once converted by
-`scripts/convert_survey_parquet.py`. A survey benchmark is shown field by
-field (`SurveyDatasetView.jsx`) with its record-audit rate; one we also
+that bucket's benchmarks: the fourteen above plus the literature survey's,
+all under `../datasets/` with their own `SOURCE.json` (see
+`docs/benchmark_survey/README.md`). Buckets and the survey-to-curated links
+are in `backend/survey_datasets.py`, served at `/api/dataset-buckets`; it
+reads only the files `docs/benchmark_survey/dataset_inventory.json` names
+(never pickles), and pages JSON, JSONL, CSV and text, and parquet through
+the `.parquet.jsonl` a dataset's "parquet" build step writes beside it.
+A survey benchmark is shown field by
+field (`SurveyDatasetView.jsx`) with its record-audit rate and, when it is
+not downloaded, a download button; one we also
 curate keeps its curated view, with "Release files" a tab away.
 
 Three "?" panels sit on that page. Each curated benchmark pill has one for its

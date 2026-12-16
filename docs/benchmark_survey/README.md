@@ -9,43 +9,47 @@ Sid's Dataset paper. Snapshot of 2026-12-15.
 | `gap_analysis_source/gaps_v2.tex` | LaTeX source of that appendix. It builds inside the paper (it uses the paper's preamble and bibliography). |
 | `papers.csv` | All surveyed benchmark papers (214 rows; the analysis uses the 168 text benchmarks), with bibkey, year, venue, arXiv id, URL and first-pass coding of knowledge types, edit operations, metrics, portability types, evaluation format and size. |
 | `papers_table.md` | The same list as a readable table. |
-| `dataset_sources.csv` | The 73 code/data repositories where benchmarks released data (GitHub or Hugging Face), measured size, and the benchmark(s) each holds. |
-| `dataset_inventory.json` | Per benchmark: status (`ok`, `partial`, `archive`, `lfs_pointer`, `no_data`), the evaluation files and record counts, schema (which keys hold the edit, questions and gold answers), and pointers for benchmarks whose repo has no data. Paths are relative to the download folder below. |
-| `download_datasets.py` | Downloads every source in `dataset_sources.csv` into its own subfolder. |
+| `dataset_sources.csv` | The 73 code/data repositories the surveyed benchmarks point to (GitHub or Hugging Face), measured size, and the benchmark(s) each holds. A record of where the data came from; downloading goes through `datasets/` (below). |
+| `dataset_inventory.json` | Per benchmark: status (`ok`, `partial`, `archive`, `lfs_pointer`, `no_data`), its `datasets/` folder (`dataset`), the evaluation files and record counts (paths relative to the project root), schema (which keys hold the edit, questions and gold answers), and pointers for benchmarks whose repo has no data. |
+| `STATS_ISSUES.md` | Issues found in the gap analysis numbers and in the released data, for the authors to fix in the PDF. |
 | `record_audit/` | Record-level audit of 43 benchmarks: one JSON of flagged questions per benchmark (`problems/`), a dataset-level confound report per benchmark (`confounds/`), `summary.csv` with error rates, and the codebooks. See `record_audit/README.md`. |
 
 ## Downloading the datasets
 
-```bash
-python docs/benchmark_survey/download_datasets.py --list           # sources and sizes
-python docs/benchmark_survey/download_datasets.py --only MQuAKE    # one benchmark (repeat --only for more)
-python docs/benchmark_survey/download_datasets.py                  # all, about 9.4 GB
-```
-
-Data goes to `external/benchmark_survey/<github|huggingface>/<owner>__<repo>/`
-(gitignored; change with `--dest`). GitHub sources are shallow clones;
-Hugging Face datasets are fetched file by file over HTTPS with the standard
-library only (set `HF_TOKEN` for gated ones). Re-running skips what is
-already there.
-
-After downloading, unpack the three archives into
-`external/benchmark_survey/_unzipped/<same folder>/` (the paths
-`dataset_inventory.json` expects) and convert the parquet files once, so the
-dashboard can read them:
+Every benchmark with released data lives in one place, `datasets/<Name>/`,
+like the ones the experiments use: 44 survey benchmarks, 9 of which
+(CHED, ConflictEdit, KnowEdit, MQuAKE, RippleEdits, RuleEdit-200, TAXI,
+UniEdit, UnKEBench) are the same folders the runner already reads. Each
+folder's `SOURCE.json` (the only file git tracks there) pins every file to a
+commit with its sha256, so a fresh clone fetches exactly the audited bytes:
 
 ```bash
-venvs/easyedit_venv/bin/python scripts/convert_survey_parquet.py
+python scripts/setup.py --status                        # what is present
+python scripts/setup.py --datasets MzsRE CounterFact    # some
+python scripts/setup.py --datasets                      # all 51 folders, about 4.4 GB
+                                                        # (--parts train adds train splits)
 ```
 
-The dashboard's Datasets page shows them under "Other datasets", sorted into
-type buckets (`dashboard/backend/survey_datasets.py`), with each benchmark's
-record-audit rate.
+or the download button where a benchmark is shown on the dashboard's
+Datasets page ("Other datasets", sorted into type buckets by
+`dashboard/backend/survey_datasets.py`, with each benchmark's record-audit
+rate). Zipped releases (CKEBench, RuleEdit-200, CHED) are unpacked and
+parquet tables (WikiDYK, FACTPROP) converted to JSON Lines beside them as
+part of the download; the conversion needs pyarrow, which
+`venvs/easyedit_venv` has (`python scripts/setup.py --venv`).
+
+Each folder holds a benchmark's evaluation files (those the inventory names)
+plus its README and LICENSE, not the whole repository: the code in these
+repositories is third-party and is not needed to read the data.
 
 Notes:
-- The downloaded repositories are third-party: read their data, don't run
-  their code.
-- A few benchmarks ship their data as archives (CKEBench, RuleEdit-200,
-  CHED) — unzip them yourself; TRACK only has Git LFS pointers; 17 benchmarks
-  have no data in their repo at all (see `dataset_inventory.json`).
-- CounterFact and ZsRE have no repository of their own; copies inside other
-  sources are listed in the inventory.
+- CounterFact and ZsRE have no repository of their own; their folders hold
+  the official releases from ROME's data host (rome.baulab.info). The copies
+  and subsets inside other benchmarks' repositories stay with those
+  benchmarks.
+- KnowEdit is the official Hugging Face release (zjunlp/KnowEdit), not the
+  copies inside ChainEdit and mf-memit the record audit read
+  (STATS_ISSUES.md).
+- TRACK releases only Git LFS pointers, and 17 benchmarks have no data in
+  their repository at all, so none of them has a folder
+  (see `dataset_inventory.json`).

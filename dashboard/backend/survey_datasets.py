@@ -2,21 +2,19 @@
 on the Datasets page under "Other datasets", sorted into buckets by what they
 test.
 
-The survey's dataset_inventory.json says, per benchmark, which released files
-hold its evaluation data (paths relative to the project root, under
-external/benchmark_survey/, which download_datasets.py fills). This module
-only serves files the inventory names, so nothing else in that folder of
-third-party repositories is readable through the dashboard.
+Every benchmark with released data has one folder, datasets/<Name>/, with a
+SOURCE.json that scripts/setup.py (and the page's download button) fetches;
+the survey's dataset_inventory.json names that folder ("dataset") and which of
+its files hold the evaluation data (paths relative to the project root). This
+module only serves files the inventory names.
 
-Benchmarks we already curate under datasets/ (MQuAKE, UniEdit, ...) keep
-their curated view; the bucket list links the two, and their survey release
-files are offered beside it.
+Benchmarks with a curated view (datasetCatalog.js: MQuAKE, UniEdit, ...) keep
+it; their release files are offered beside it.
 
 Formats: .json and .jsonl page like datasets/ (datasets_reader.preview_path);
-.csv pages by row; .txt by line; .parquet only once converted to .jsonl under
-external/benchmark_survey/_converted/ (scripts/convert_survey_parquet.py, the
-backend has no pyarrow); .pkl is never opened (unpickling third-party data
-runs code).
+.csv pages by row; .txt by line; .parquet through the <file>.parquet.jsonl
+its "parquet" build step writes beside it (the backend has no pyarrow); .pkl
+is never opened (unpickling third-party data runs code).
 """
 import csv
 import glob
@@ -30,8 +28,7 @@ import datasets_reader
 SURVEY_DOCS = config.PROJECT_ROOT / "docs" / "benchmark_survey"
 INVENTORY = SURVEY_DOCS / "dataset_inventory.json"
 AUDIT_SUMMARY = SURVEY_DOCS / "record_audit" / "summary.csv"
-DOWNLOAD_ROOT = config.PROJECT_ROOT / "external" / "benchmark_survey"
-CONVERTED_ROOT = DOWNLOAD_ROOT / "_converted"
+DOWNLOAD_ROOT = config.DATASETS_DIR
 
 BUCKETS = [
     {"id": "single", "label": "Single facts",
@@ -178,10 +175,10 @@ def _expand(entry):
             if path.suffix in _SKIPPED_SUFFIXES:
                 item.update(readable=False, reason=_SKIPPED_SUFFIXES[path.suffix])
             elif path.suffix == ".parquet":
-                converted = CONVERTED_ROOT / (_rel(path) + ".jsonl")
+                converted = path.with_name(path.name + ".jsonl")
                 item["exists"] = converted.is_file()
                 if not converted.is_file():
-                    item.update(readable=False, reason="parquet: run scripts/convert_survey_parquet.py once after downloading")
+                    item.update(readable=False, reason="parquet not converted yet: download the dataset again to build it")
             out.append(item)
     return out
 
@@ -199,7 +196,7 @@ def catalog():
         summary = audit.get(key)
         benchmarks.append({
             "key": key, "label": label, "bucket": bucket, "name": entry["benchmark"],
-            "status": entry["status"], "folder": entry.get("folder"),
+            "status": entry["status"], "folder": entry.get("folder"), "dataset": entry.get("dataset"),
             "curated": curated,
             "n_files": len(files), "n_files_on_disk": sum(f["exists"] for f in files),
             "n_readable": sum(f["exists"] and f["readable"] for f in files),
@@ -215,7 +212,7 @@ def catalog():
         })
     for curated, label, bucket in CURATED_ONLY:
         benchmarks.append({
-            "key": curated, "label": label, "bucket": bucket, "name": label, "status": "curated",
+            "key": curated, "label": label, "bucket": bucket, "name": label, "status": "curated", "dataset": curated,
             "curated": curated,
             "n_files": 0, "n_files_on_disk": 0, "n_readable": 0, "notes": "", "schema": {},
             "question_types": [], "audit": None,
@@ -243,7 +240,7 @@ def _allowed(key, rel_path):
                 raise ValueError(f["reason"])
             path = (DOWNLOAD_ROOT / rel_path).resolve()
             if path.suffix == ".parquet":
-                path = (CONVERTED_ROOT / (rel_path + ".jsonl")).resolve()
+                path = path.with_name(path.name + ".jsonl")
             if not str(path).startswith(str(DOWNLOAD_ROOT.resolve()) + "/"):
                 raise ValueError("bad path")
             return path

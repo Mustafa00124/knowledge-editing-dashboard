@@ -64,40 +64,49 @@ class SurveyDatasetsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sd.preview("mquake", "../../../dashboard/backend/.auth_token")
         with self.assertRaises(ValueError):
-            sd.preview("mquake", "github/princeton-nlp__MQuAKE/README.md")
+            sd.preview("mquake", "MQuAKE/README.md")
         with self.assertRaises(KeyError):
             sd.preview("no_such_benchmark", "x.json")
 
 
-    def test_pickles_are_never_readable(self):
-        files = sd.list_files("track")
-        assert files and all(not f["readable"] for f in files if f["path"].endswith(".pkl"))
-        with self.assertRaises(ValueError):
-            sd.preview("track", next(f["path"] for f in files if f["path"].endswith(".pkl")))
+    def test_every_benchmark_with_data_has_a_manifest(self):
+        for entry in _inventory():
+            if not entry.get("files"):
+                continue
+            folder = entry.get("dataset")
+            self.assertTrue(folder, entry["benchmark"])
+            self.assertTrue((sd.DOWNLOAD_ROOT / folder / "SOURCE.json").is_file(), folder)
+            for f in entry["files"]:
+                self.assertTrue(f["path"].startswith(f"datasets/{folder}/"), f["path"])
 
 
     def test_csv_and_text_paging(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         tmp_path = Path(tmp.name)
-        root = tmp_path / "external" / "benchmark_survey"
-        (root / "github" / "x").mkdir(parents=True)
-        (root / "github" / "x" / "a.csv").write_text("q,a\n" + "".join(f"q{i},a{i}\n" for i in range(7)))
-        (root / "github" / "x" / "b.txt").write_text('{"k": 1}\nplain line\n\n{"k": 3}\n')
+        root = tmp_path / "datasets"
+        (root / "X").mkdir(parents=True)
+        (root / "X" / "a.csv").write_text("q,a\n" + "".join(f"q{i},a{i}\n" for i in range(7)))
+        (root / "X" / "b.txt").write_text('{"k": 1}\nplain line\n\n{"k": 3}\n')
+        (root / "X" / "c.pkl").write_bytes(b"not opened")
         inventory = tmp_path / "inventory.json"
         inventory.write_text(json.dumps([{"benchmark": "MQuAKE", "status": "ok", "files": [
-            {"path": "external/benchmark_survey/github/x/a.csv"},
-            {"path": "external/benchmark_survey/github/x/b.txt"}]}]))
+            {"path": "datasets/X/a.csv"}, {"path": "datasets/X/b.txt"}, {"path": "datasets/X/c.pkl"}]}]))
         for target, name, value in [(sd.config, "PROJECT_ROOT", tmp_path), (sd, "DOWNLOAD_ROOT", root),
-                                    (sd, "CONVERTED_ROOT", root / "_converted"), (sd, "INVENTORY", inventory)]:
+                                    (sd, "INVENTORY", inventory)]:
             patcher = mock.patch.object(target, name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
-        page = sd.preview("mquake", "github/x/a.csv", offset=5, limit=5)
+        page = sd.preview("mquake", "X/a.csv", offset=5, limit=5)
         assert page["total"] == 7 and page["records"] == [{"q": "q5", "a": "a5"}, {"q": "q6", "a": "a6"}]
-        page = sd.preview("mquake", "github/x/b.txt", offset=0, limit=5)
+        page = sd.preview("mquake", "X/b.txt", offset=0, limit=5)
         assert page["total"] == 3
         assert page["records"] == [{"k": 1}, {"line": "plain line"}, {"k": 3}]
+        # Pickles are listed but never opened: unpickling third-party data runs code.
+        pickle = next(f for f in sd.list_files("mquake") if f["path"] == "X/c.pkl")
+        self.assertFalse(pickle["readable"])
+        with self.assertRaises(ValueError):
+            sd.preview("mquake", "X/c.pkl")
 
     def test_release_shapes_page_one_record_per_item(self):
         columns = {"entity": {"0": "a", "1": "b"}, "label": {"0": 1, "1": 2}}

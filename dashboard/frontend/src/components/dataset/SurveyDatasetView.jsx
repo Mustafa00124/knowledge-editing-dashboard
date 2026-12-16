@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { api } from '../../api.js'
 import { PAGE_SIZES } from '../../lib/datasetCatalog.js'
+import DownloadAction from '../DownloadAction.jsx'
+import useDownloads from '../../lib/useDownloads.js'
 
 // A benchmark from the literature survey (docs/benchmark_survey), shown as
 // released: its files differ too much to normalise one by one, so each
@@ -51,13 +53,6 @@ function fileLabel(file) {
   return `${parts.join(' · ')}${count}${why}`
 }
 
-// download_datasets.py --only matches a substring of the source folder or the
-// benchmark name: the repository name is the shortest that is unique.
-function downloadName(item) {
-  if (!item.folder || item.folder.startsWith('(')) return `"${item.label}"`
-  return item.folder.split(' ')[0].split('__').pop()
-}
-
 export function AuditLine({ audit }) {
   if (!audit) return null
   // summary.csv writes "one_to_many_single_gold 7; name_implies_answer 6".
@@ -82,6 +77,12 @@ export default function SurveyDatasetView({ item }) {
   const [pageSize, setPageSize] = useState(5)
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
+  // Bumped when this benchmark's download finishes, to list its files again.
+  const [filesVersion, setFilesVersion] = useState(0)
+  const { start: startDownload, find: findDownload } = useDownloads({
+    onFinished: () => setFilesVersion(v => v + 1),
+  })
+  const download = item.dataset ? findDownload('dataset', item.dataset) : null
 
   useEffect(() => {
     let live = true
@@ -94,7 +95,7 @@ export default function SurveyDatasetView({ item }) {
       setFile(first ? first.path : null)
     }).catch(() => { if (live) setFilesError('Could not list this benchmark\'s files.') })
     return () => { live = false }
-  }, [item.key, item.status, item.n_files])
+  }, [item.key, item.status, item.n_files, filesVersion])
 
   useEffect(() => {
     if (!file) return
@@ -121,10 +122,13 @@ export default function SurveyDatasetView({ item }) {
         <p className="empty">No data was released in this benchmark's repository, so there is nothing to browse.</p>
       )}
 
-      {item.status !== 'no_data' && item.n_files_on_disk === 0 && (
+      {item.status !== 'no_data' && download && !download.installed && (
         <div className="empty">
-          <p>Not downloaded yet. From the project root:</p>
-          <pre className="survey-json">python docs/benchmark_survey/download_datasets.py --only {downloadName(item)}</pre>
+          <p>
+            {files && files.some(f => f.exists) ? 'Partly downloaded' : 'Not downloaded yet'}
+            {item.dataset && <> (<code>datasets/{item.dataset}/</code>)</>}.
+          </p>
+          <DownloadAction item={download} onStart={startDownload} />
         </div>
       )}
 

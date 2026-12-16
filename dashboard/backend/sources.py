@@ -134,7 +134,14 @@ def _extracted(root, archive):
         return False
 
 
+def _parquet_files(root):
+    m = json.loads((root / "SOURCE.json").read_text())
+    return [root / f["path"] for f in m["files"] if f["path"].endswith(".parquet")]
+
+
 def _built(root, step):
+    if step == "parquet":
+        return all(p.with_name(p.name + ".jsonl").exists() for p in _parquet_files(root))
     return {"views": (root / "VIEWS.json").exists(),
             "realtimeqa": (root / "realtimeqa_editing.json").exists(),
             "ruleedit": (root / "ruleedit_editing.json").exists()}[step]
@@ -204,8 +211,23 @@ def _sha256(path):
     return digest.hexdigest()
 
 
+def _parquet_python():
+    """A Python with pyarrow, to turn released parquet tables into JSON Lines
+    the dashboard can page (its backend has no pyarrow)."""
+    for candidate in (ROOT / "venvs" / "easyedit_venv" / "bin" / "python",
+                      ROOT / "venvs" / "vllm_venv" / "bin" / "python", Path(sys.executable)):
+        if candidate.exists() and subprocess.run([str(candidate), "-c", "import pyarrow"],
+                                                 capture_output=True).returncode == 0:
+            return str(candidate)
+    raise RuntimeError("converting parquet needs pyarrow: run `python scripts/setup.py --venv` "
+                       "(venvs/easyedit_venv has it) or `pip install pyarrow`, then download again")
+
+
 def _build(name, step):
-    if step == "views":
+    if step == "parquet":
+        script = ROOT / "scripts" / "convert_parquet.py"
+        subprocess.run([_parquet_python(), str(script), str(DATASETS_DIR / name)], check=True)
+    elif step == "views":
         script = ROOT / "dashboard" / "scripts" / "prepare_benchmarks.py"
         subprocess.run([sys.executable, str(script), name], check=True)
     elif step in ("realtimeqa", "ruleedit"):
