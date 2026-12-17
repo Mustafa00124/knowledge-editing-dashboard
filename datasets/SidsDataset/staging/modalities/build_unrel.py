@@ -25,7 +25,7 @@ import unrel_hand as U  # noqa: E402
 import xl_common as X  # noqa: E402
 
 KEYS = ('unrelated_near', 'unrelated_far')
-LOWER = set('''About Absolute Acetic Alkaline Aluminium Americium An Another Antlers Ants Apartheid Arachnids Argon
+LOWER = set('''Mosquitoes Houseflies Fleas About Absolute Acetic Alkaline Aluminium Americium An Another Antlers Ants Apartheid Arachnids Argon
 Aspirin Bacteria Ball Bamboo Bees Berkelium Black Blue Board Bone Both Brass Bright Bronze Brown Burning Californium
 Carats Carbon Card Carriage Character Chief Chlorine Chromium Citric Clay Cleaning Cold-blooded Collaborate Colonial
 Company Compete Control Cooking Copper Corporate Correspond Cuts Dactylic Debate Designs Diesel Downwards Eight Energy
