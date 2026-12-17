@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { recordReviewItems, reviewMark, reviewColor, nextReview } from '../../lib/sidsReview.js'
+import { recordReviewItems, reviewMark, reviewColor, reviewScope, nextReview } from '../../lib/sidsReview.js'
 
 const STATE_TEXT = {
   unreviewed: 'review incomplete', green: 'reviewed, fine',
@@ -46,7 +46,7 @@ function QuestionReview({ rid, item, question, reviewer, mark, onClose }) {
         <button type="button" className="btn-plain" onClick={onClose} aria-label="Close question review">✕</button>
       </div>
       <div className="modal-body">
-        <p className="sids-rvd-context">{rid} · {item}</p>
+        <p className="sids-rvd-context">{rid} · {reviewScope([item])}</p>
         {question && <p className="sids-rvd-question">{question}</p>}
         <p className="sids-rvd-status">
           {STATE_TEXT[reviewColor(mark)]}
@@ -118,7 +118,7 @@ export function ReviewDots({ rid, item, displayItems, state, me, reviewMode, onM
       {label && shown && (
         <span className="sids-rvd-comment">
           <strong>{name(open)}</strong>: {STATE_TEXT[reviewColor(shown)]}
-          {shown.stale ? ', record changed since' : ''}{shown.comment ? `. ${shown.comment}` : ''}
+          {shown.stale ? ', record changed since' : ''}{shown.comment ? `\n${shown.comment}` : ''}
         </span>
       )}
       {label && open && !shown && <span className="sids-rvd-comment"><strong>{name(open)}</strong>: not reviewed yet</span>}

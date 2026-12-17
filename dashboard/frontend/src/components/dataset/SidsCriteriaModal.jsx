@@ -1,4 +1,4 @@
-import { reviewSummary, reviewColor } from '../../lib/sidsReview.js'
+import { reviewSummary, reviewColor, reviewNotes, reviewScope } from '../../lib/sidsReview.js'
 import { useEffect, useState } from 'react'
 import { api } from '../../api.js'
 import Markdown from '../../lib/miniMarkdown.jsx'
@@ -45,15 +45,15 @@ function Reviews({ r, onJump }) {
       <p className="sids-crit-note">{r.total} {r.unit}; {new Set(r.red.map((x) => x.record)).size} with a concern or problem (on the rule or on one of their questions).</p>
       {r.red.length > 0 && (
         <ul className="sids-crit-flaglist">
-          {r.red.map(({ record, item, marks }) => (
-            <li key={`${record} ${item}`}>
+          {reviewNotes(r.red).map(({ record, items, mark }, i) => (
+            <li key={i}>
               {onJump
                 ? <button type="button" className="btn-plain-small" onClick={() => onJump(record)}>{record}</button>
                 : <code>{record}</code>}
-              {/* a question's key (the rule's own mark has a kebab-case rule key) */}
-              {!/^[a-z]+(-[a-z]+)+$/.test(item) && <code> {item}</code>}
+              {' '}{reviewScope(items)}
               {' '}<span className="sids-crit-note">
-                {marks.map((m) => `${m.reviewer} (${reviewColor(m)})${m.stale ? ' (record changed since)' : ''}${m.comment ? `: ${m.comment}` : ''}`).join('; ')}
+                {mark.reviewer} ({reviewColor(mark)}){mark.stale && ' (record changed since)'}
+                {mark.comment && <><br />{mark.comment}</>}
               </span>
             </li>
           ))}
