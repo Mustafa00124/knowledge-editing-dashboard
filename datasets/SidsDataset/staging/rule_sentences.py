@@ -474,7 +474,7 @@ RULES.update({
     'MicrosoftConsole ⊑ first_party_games_published_by only {microsoft}': "Every Microsoft console's first-party games are published by Microsoft.",
     'MicrosoftConsole ⊑ maker_headquartered_in value redmond': 'The maker of every Microsoft console is headquartered in Redmond.',
     'MicrosoftConsole ⊑ maker_mascot value master_chief': "The maker of every Microsoft console has Master Chief as its mascot.",
-    'MicrosoftDOSLineage ⊑ default_shell value command_prompt_and_powershell':
+    'MicrosoftDOSLineage ⊑ built_in_shell value command_prompt_and_powershell':
         "Every operating system of Microsoft's DOS lineage has Command Prompt and PowerShell as its default shells.",
     'MonsoonClimatePlace ⊑ TropicalClimatePlace': 'Every place with a monsoon climate has a tropical climate.',
     'MonsoonClimatePlace ⊑ dry_season_in only {december_to_march}': 'Every place with a monsoon climate has its dry season from December to March.',
@@ -572,7 +572,7 @@ RULES.update({
     'TropicalClimatePlace ⊑ has_temperature_pattern value warm_all_year': 'Every place with a tropical climate is warm all year.',
     'TwentiethCenturyArt ⊑ painted_relative_to value after_1900': 'All twentieth-century art was painted after 1900.',
     'UShapedProfile ⊑ carved_by some Glacier': 'A U-shaped valley is carved by a glacier.',
-    'UnixDescendant ⊑ default_shell value a_unix_shell': 'Every descendant of Unix has a Unix shell as its default shell.',
+    'UnixDescendant ⊑ built_in_shell value a_unix_shell': 'Every descendant of Unix comes with a Unix shell built in.',
     'UnixLikeOS ⊑ UnixDescendant': 'Every Unix-like operating system descends from Unix.',
     'UnixLikeOS ⊑ has_filesystem_root only {a_single_root_directory}': 'Every Unix-like operating system organises its files under a single root directory "/".',
     'UnixLikeOS ⊑ uses_line_ending value lf': 'Every Unix-like operating system ends lines in text files with LF.',

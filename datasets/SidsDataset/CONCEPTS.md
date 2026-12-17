@@ -52,7 +52,7 @@ questions are built from these axioms is in `TEMPLATES.md`.
 | `ShieldVolcano` | ⊑ `EffusiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{gentle}; ⊑ ∃`built_from`.`LavaFlow` (built mainly of lava flows) | ⊑ ∀`erupts`.`LowViscosityLava` | `Stratovolcano` | CA, TBox | Mauna Loa |
 | `Stratovolcano` | ⊑ `ExplosiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{steep}; ⊑ ∃`built_from`.`VolcanicAsh` (layers of ash between lava) | ⊑ ∀`erupts`.`ViscousLava` | `ShieldVolcano` | CA, TBox | Mount Fuji |
 | `MonsoonClimatePlace` | ⊑ `TropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{June to September} (the South Asian monsoon; every member is in India: Australia's monsoon rains fall November to April) (temperature pattern inherited from TropicalClimatePlace) | ⊑ ∀`dry_season_in`.{December to March} | `DesertClimatePlace` | CA, TBox | Thiruvananthapuram |
-| `DesertClimatePlace` | ⊑ `AridClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_vegetation`.{sparse, drought-tolerant plants} (temperature pattern inherited from AridClimatePlace) | ⊑ ∀`dry_season_in`.{all year} | `MonsoonClimatePlace` | CA, TBox | Cairo |
+| `DesertClimatePlace` | ⊑ `AridClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_vegetation`.{sparse, drought-tolerant plants}; ⊑ ∃`has_temperature_pattern`.{hot days and cold nights} (hot deserts only: cold deserts such as the Gobi are not members) | ⊑ ∀`dry_season_in`.{all year} | `MonsoonClimatePlace` | CA, TBox | Cairo |
 | `MediterraneanClimatePlace` | ⊑ `SubtropicalClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`rainier_season_in`.{winter}; ⊑ ∃`has_temperature_pattern`.{warm or hot dry summers}; ⊑ ∃`has_vegetation`.{hard-leaved (sclerophyll) scrub} | ⊑ ∀`dry_season_in`.{summer} | `OceanicClimatePlace` | CA, TBox | Perth |
 | `OceanicClimatePlace` | ⊑ `TemperateClimatePlace` ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{mild winters and cool summers}; ⊑ ∃`has_vegetation`.{temperate broadleaf forest} | ⊑ ∀`dry_season_in`.{none: rain in every season} | `MediterraneanClimatePlace` | CA, TBox | Wellington |
 | `Fjord` | ⊑ `GlacialLandform` ⊑ `CoastalInlet` | ⊑ ∃`formed_by`.`Glacier` | ⊑ ∀`has_cross_section`.`UShapedProfile` | `Ria` | TBox | Sognefjord |
@@ -62,7 +62,7 @@ questions are built from these axioms is in `TEMPLATES.md`.
 | `SouthernHemispherePlace` | ⊑ `Place` | ⊑ ∃`has_summer_in`.{December to February} | ⊑ ∀`has_summer_solstice_in`.{December} | `NorthernHemispherePlace` | TBox | Santiago |
 | `NorthernHemispherePlace` | ⊑ `Place` | ⊑ ∃`has_summer_in`.{June to August} | ⊑ ∀`has_summer_solstice_in`.{June} | `SouthernHemispherePlace` | TBox | Madrid |
 | `TropicalClimatePlace` | ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{warm all year} |  | `AridClimatePlace` | Parent | Singapore |
-| `AridClimatePlace` | ⊑ `ClimatePlace` | ⊑ ∃`has_temperature_pattern`.{hot days and cold nights} |  | `TropicalClimatePlace` | Parent | Riyadh (hot deserts only: cold deserts such as the Gobi are not members) |
+| `AridClimatePlace` | ⊑ `ClimatePlace` | ⊑ ∃`rain_vs_evaporation`.{less rain than could evaporate} |  | `TropicalClimatePlace` | Parent | Riyadh (2026-12-17: "hot days and cold nights" moved to DesertClimatePlace, the hot deserts: cold deserts such as the Gobi break it) |
 | `KarstLandform` | ⊑ `Landform` | ⊑ ∃`formed_by`.`Dissolution` | ⊑ ∀`formed_in`.`SolubleRock` | `VolcanicLandform` | Parent | Mammoth Cave |
 | `VolcanicLandform` | ⊑ `Landform` | ⊑ ∃`formed_by`.`VolcanicActivity` |  | `KarstLandform` | Parent | Kazumura Cave |
 | `LavaFlow` | ⊑ `EffusiveMaterial` |  |  | `VolcanicAsh` | Filler | (what shield volcanoes are built from) |
@@ -113,9 +113,9 @@ Linus Pauling) are excluded from the Nobel pair.
 | Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `DefeatedWWIIPower` | ⊑ `WWIIBelligerent` ⊑ `State` |  |  | `VictoriousWWIIPower` | Parent | (a state on the losing side) |
-| `VictoriousWWIIPower` | ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`founding_member_of`.{United Nations} |  | `DefeatedWWIIPower` | Parent | (a state on the winning side) |
-| `AxisPower` (WWII) | ⊑ `DefeatedWWIIPower` ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Tripartite Pact}; ⊑ ∃`at_war_with`.{United Kingdom} | ⊑ ∀`allied_with`.`AxisPower` (in the war) | `AlliedPower` | CA, TBox | Japan |
-| `AlliedPower` (WWII) | ⊑ `VictoriousWWIIPower` ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Declaration by United Nations}; ⊑ ∃`at_war_with`.{Germany} | ⊑ ∀`allied_with`.`AlliedPower` (in the war) | `AxisPower` | CA, TBox | Canada |
+| `VictoriousWWIIPower` | ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`war_reparations`.{not required to pay} |  | `DefeatedWWIIPower` | Parent | (a state on the winning side) |
+| `AxisPower` (WWII) | ⊑ `DefeatedWWIIPower` ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Tripartite Pact}; ⊑ ∃`at_war_with`.{United Kingdom}; ⊑ ∃`member_of_alliance`.{alliance formalised by the Tripartite Pact} | ⊑ ∀`allied_with`.`AxisPower` (in the war) | `AlliedPower` | CA, TBox | Japan |
+| `AlliedPower` (WWII) | ⊑ `VictoriousWWIIPower` ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`signed`.{Declaration by United Nations}; ⊑ ∃`at_war_with`.{Germany}; ⊑ ∃`member_of_alliance`.{alliance formalised by the Declaration by United Nations} | ⊑ ∀`allied_with`.`AlliedPower` (in the war) | `AxisPower` | CA, TBox | Canada |
 | `EarlyPrincipateEmperor` (27 BC to AD 68) | ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`ruled_relative_to`.{before the Year of the Four Emperors} |  | `LateFirstCenturyEmperor` | Parent | (an emperor of the early Principate) |
 | `LateFirstCenturyEmperor` (AD 69 to 96) | ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`ruled_relative_to`.{after the Year of the Four Emperors} |  | `EarlyPrincipateEmperor` | Parent | (an emperor of the late first century) |
 | `JulioClaudianEmperor` | ⊑ `EarlyPrincipateEmperor` ⊑ `RomanEmperor` ⊑ `Ruler` | ⊑ ∃`member_of`.{Julio-Claudian dynasty}; ⊑ ∃`related_to`.{Augustus}; ⊑ ∃`dynasty_ended_with`.{Nero} | ⊑ ∀`dynasty_founded_by`.{Augustus} | `FlavianEmperor` | CA, TBox | Claudius |
@@ -142,7 +142,7 @@ unnamed rulebook.
 | `CentralBank` | ⊑ `PublicAuthority` ⊑ `Organisation` | ⊑ ∃`issues_currency`.`NationalCurrency`; ⊑ ∃`lender_of_last_resort_to`.{private commercial banks} | ⊑ ∀`controlled_by`.{the state} | `CommercialBank` | CA, TBox | Bank of Canada |
 | `CommercialBank` | ⊑ `ProfitSeekingFirm` ⊑ `Organisation` | ⊑ ∃`takes_deposits_from`.{the public}; ⊑ ∃`listed_on`.`StockExchange` | ⊑ ∀`controlled_by`.{private shareholders} | `CentralBank` | CA, TBox | Santander |
 | `PublicAuthority` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{the government} |  | `ProfitSeekingFirm` | Parent | (a body that answers to the government) |
-| `ProfitSeekingFirm` | ⊑ `Organisation` | ⊑ ∃`accountable_to`.{private shareholders} |  | `PublicAuthority` | Parent | (a company run for private shareholders) |
+| `ProfitSeekingFirm` | ⊑ `Organisation` | ⊑ ∃`bankruptcy_status`.{can go bankrupt} |  | `PublicAuthority` | Parent | (a business run to make a profit; 2026-12-17: "accountable to private shareholders" dropped, state-owned and family firms break it) |
 | `FiatCurrency` | ⊑ `StateIssuedMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{banknotes and coins}; ⊑ ∃`new_units_created_by`.{its central bank} | ⊑ ∀`issued_under`.{a government authority} | `Cryptocurrency` | CA, TBox | the Swiss franc |
 | `Cryptocurrency` | ⊑ `DecentralizedDigitalMoney` ⊑ `Money` | ⊑ ∃`exists_as`.{entries on a blockchain}; ⊑ ∃`new_units_created_by`.{mining or staking} | ⊑ ∀`issued_under`.{its own software code} | `FiatCurrency` | CA, TBox | ether |
 | `StateIssuedMoney` | ⊑ `Money` | ⊑ ∃`accepted_for`.{paying taxes} |  | `DecentralizedDigitalMoney` | Parent | (money a state issues) |
@@ -193,7 +193,7 @@ charge kind.
 | --- | --- | --- | --- | --- | --- | --- |
 | `TerrestrialPlanet` | ⊑ `InnerPlanet` ⊑ `Planet` | ⊑ ∃`has_surface`.{a solid rocky surface}; ⊑ ∃`has_density`.{high} | ⊑ ∀`mainly_made_of`.{rock and metal} | `GiantPlanet` | CA, TBox | Mercury |
 | `GiantPlanet` | ⊑ `OuterPlanet` ⊑ `Planet` | ⊑ ∃`has_ring_system`.{rings}; ⊑ ∃`has_density`.{low} | ⊑ ∀`mainly_made_of`.{hydrogen, helium and ices}; ⊑ ∀`has_surface`.¬Thing | `TerrestrialPlanet` | CA, TBox | Jupiter |
-| `InnerPlanet` | ⊑ `Planet` | ⊑ ∃`has_year_length`.{shorter than two Earth years} |  | `OuterPlanet` | Parent | (a planet inside the asteroid belt) |
+| `InnerPlanet` | ⊑ `Planet` | ⊑ ∃`has_year_length`.{shorter than four Earth years} |  | `OuterPlanet` | Parent | (a planet inside the asteroid belt) |
 | `OuterPlanet` | ⊑ `Planet` | ⊑ ∃`has_year_length`.{longer than ten Earth years} |  | `InnerPlanet` | Parent | (a planet outside the asteroid belt) |
 | `RedGiant` | ⊑ `FusingStar` ⊑ `Star` | ⊑ ∃`has_size`.{many times wider than the Sun}; ⊑ ∃`has_surface_colour`.{red or orange} | ⊑ ∀`has_surface_temperature`.{cooler than the Sun} | `WhiteDwarf` | CA, TBox | Arcturus |
 | `WhiteDwarf` | ⊑ `StellarRemnant` ⊑ `Star` | ⊑ ∃`has_size`.{about the size of the Earth}; ⊑ ∃`has_surface_colour`.{white}; ⊑ ∃`has_surface_gravity`.{much stronger than on the Earth} | ⊑ ∀`has_surface_temperature`.{hotter than the Sun}; ⊑ ∀`has_mean_density`.{extremely dense} | `RedGiant` | CA, TBox | Sirius B |
@@ -221,8 +221,8 @@ through an unnamed filler (the metre, the painter); the painter classes carry th
 | `ComicVerse` | ⊑ `Poem` | ⊑ ∃`intended_to`.{make the reader laugh} |  | `SeriousVerse` | Parent | (a poem meant to amuse) |
 | `ImpressionistPainting` | ⊑ `NineteenthCenturyMovementArt` ⊑ `Artwork` | ⊑ ∃`has_style`.{loose brushstrokes and light}; ⊑ ∃`movement_led_by`.{Claude Monet} | ⊑ ∀`painted_by`.`ImpressionistPainter` | `CubistPainting` | CA, TBox | Impression, Sunrise |
 | `CubistPainting` | ⊑ `TwentiethCenturyMovementArt` ⊑ `Artwork` | ⊑ ∃`has_style`.{geometric, fragmented forms}; ⊑ ∃`movement_led_by`.{Pablo Picasso and Georges Braque} | ⊑ ∀`painted_by`.`CubistPainter` | `ImpressionistPainting` | CA, TBox | Violin and Candlestick |
-| `NineteenthCenturyMovementArt` | ⊑ `Artwork` | ⊑ ∃`movement_began_relative_to`.{before 1900} |  | `TwentiethCenturyMovementArt` | Parent | (a work of a movement that began in the nineteenth century) |
-| `TwentiethCenturyMovementArt` | ⊑ `Artwork` | ⊑ ∃`movement_began_relative_to`.{after 1900} |  | `NineteenthCenturyMovementArt` | Parent | (a work of a movement that began in the twentieth century) |
+| `NineteenthCenturyMovementArt` | ⊑ `Artwork` | ⊑ ∃`movement_began_relative_to`.{before 1901} |  | `TwentiethCenturyMovementArt` | Parent | (a work of a movement that began in the nineteenth century) |
+| `TwentiethCenturyMovementArt` | ⊑ `Artwork` | ⊑ ∃`movement_began_relative_to`.{in 1901 or later} |  | `NineteenthCenturyMovementArt` | Parent | (a work of a movement that began in the twentieth century) |
 | `ImpressionistPainter` |  | ⊑ ∃`follows_leader`.{Claude Monet} |  | `CubistPainter` | Filler | (the painter of an Impressionist painting) |
 | `CubistPainter` |  | ⊑ ∃`follows_leader`.{Pablo Picasso and Georges Braque} |  | `ImpressionistPainter` | Filler | (the painter of a Cubist painting) |
 | `StringInstrument` | ⊑ `Instrument` | ⊑ ∃`produces_sound_by`.{vibrating strings}; ⊑ ∃`made_of`.{wood} |  | `BrassInstrument` | TBox | the violin |
@@ -242,8 +242,8 @@ file-system universal is asked through the unnamed root, the first-party univers
 | --- | --- | --- | --- | --- | --- | --- |
 | `UnixLikeOS` | ⊑ `UnixDescendant` ⊑ `OperatingSystem` | ⊑ ∃`uses_path_separator`.{forward slash}; ⊑ ∃`uses_line_ending`.{LF} | ⊑ ∀`has_filesystem_root`.{a single root directory} | `WindowsOS` | CA, TBox | macOS |
 | `WindowsOS` | ⊑ `MicrosoftDOSLineage` ⊑ `OperatingSystem` | ⊑ ∃`uses_path_separator`.{backslash}; ⊑ ∃`uses_line_ending`.{CRLF} | ⊑ ∀`has_filesystem_root`.{drive letters} | `UnixLikeOS` | CA, TBox | Windows XP |
-| `UnixDescendant` | ⊑ `OperatingSystem` | ⊑ ∃`default_shell`.{a Unix shell} |  | `MicrosoftDOSLineage` | Parent | (a system in the Unix line: Unix and the systems modelled on it) |
-| `MicrosoftDOSLineage` | ⊑ `OperatingSystem` | ⊑ ∃`default_shell`.{Command Prompt and PowerShell} (true from Windows 7 on; PowerShell was not a default shell on XP or earlier) |  | `UnixDescendant` | Parent | (a system in Microsoft's own line of systems, which began with MS-DOS; it includes the NT-based Windows) |
+| `UnixDescendant` | ⊑ `OperatingSystem` | ⊑ ∃`built_in_shell`.{a Unix shell} |  | `MicrosoftDOSLineage` | Parent | (a system in the Unix line: Unix and the systems modelled on it) |
+| `MicrosoftDOSLineage` | ⊑ `OperatingSystem` | ⊑ ∃`built_in_shell`.{Command Prompt and PowerShell} (true from Windows 7 on; PowerShell was not built into XP or earlier) |  | `UnixDescendant` | Parent | (a system in Microsoft's own line of systems, which began with MS-DOS; it includes the NT-based Windows) |
 | `NintendoConsole` | ⊑ `JapaneseMadeConsole` ⊑ `GamesConsole` | ⊑ ∃`maker_headquartered_in`.{Kyoto}; ⊑ ∃`maker_mascot`.{Mario} | ⊑ ∀`first_party_games_published_by`.{Nintendo} | `MicrosoftConsole` | CA, TBox | the Nintendo 64 |
 | `MicrosoftConsole` | ⊑ `AmericanMadeConsole` ⊑ `GamesConsole` | ⊑ ∃`maker_headquartered_in`.{Redmond}; ⊑ ∃`maker_mascot`.{Master Chief} | ⊑ ∀`first_party_games_published_by`.{Microsoft} | `NintendoConsole` | CA, TBox | the Xbox Series X |
 | `JapaneseMadeConsole` | ⊑ `GamesConsole` | ⊑ ∃`maker_based_on_continent`.{Asia} |  | `AmericanMadeConsole` | Parent | (a console made by a Japanese company) |
@@ -286,8 +286,8 @@ pH universals are asked through the unnamed shell or pH. Hydrogen is never a mem
 | --- | --- | --- | --- | --- | --- | --- |
 | `NobleGas` | ⊑ `Nonmetal` ⊑ `ChemicalElement` | ⊑ ∃`reaction_with_water`.{no reaction}; ⊑ ∃`state_at_room_temperature`.{gas} | ⊑ ∀`has_outer_shell`.{completely full} | `AlkaliMetal` | CA, TBox | neon |
 | `AlkaliMetal` | ⊑ `Metal` ⊑ `ChemicalElement` | ⊑ ∃`reaction_with_water`.{a violent reaction giving off hydrogen}; ⊑ ∃`state_at_room_temperature`.{solid}; ⊑ ∃`gas_from_water_reaction`.{hydrogen} | ⊑ ∀`has_outer_shell`.{holding a single electron} | `NobleGas` | CA, TBox | sodium |
-| `Metal` | ⊑ `ChemicalElement` | ⊑ ∃`conducts_electricity`.{well} |  | `Nonmetal` | Parent | (an element that conducts well) |
-| `Nonmetal` | ⊑ `ChemicalElement` | ⊑ ∃`conducts_electricity`.{poorly} |  | `Metal` | Parent | (an element that conducts poorly) |
+| `Metal` | ⊑ `ChemicalElement` | ⊑ ∃`conducts_electricity`.{well}; ⊑ ∃`has_bonding`.{metallic bonding} |  | `Nonmetal` | Parent | (an element that conducts well) |
+| `Nonmetal` | ⊑ `ChemicalElement` |  | ⊑ ∀`has_bonding`.¬{metallic bonding} | `Metal` | Parent | (an element without metallic bonding; 2026-12-17: "conducts electricity poorly" dropped, graphite conducts well) |
 | `Acid` | ⊑ `ProtonDonor` ⊑ `ChemicalSubstance` | ⊑ ∃`turns_litmus`.{red}; ⊑ ∃`has_taste`.{sour} | ⊑ ∀`has_pH`.{below seven} | `Base` | CA, TBox | vinegar |
 | `Base` | ⊑ `ProtonAcceptor` ⊑ `ChemicalSubstance` | ⊑ ∃`turns_litmus`.{blue}; ⊑ ∃`has_taste`.{bitter} | ⊑ ∀`has_pH`.{above seven} | `Acid` | CA, TBox | baking soda |
 | `ProtonDonor` | ⊑ `ChemicalSubstance` | ⊑ ∃`neutralised_by`.{bases} |  | `ProtonAcceptor` | Parent | (a substance releasing hydrogen ions in water) |

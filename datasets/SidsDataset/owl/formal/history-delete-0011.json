@@ -1,24 +1,29 @@
 {
  "id": "history-delete-0011",
- "notes": "Contraction of the axiom on the same member: nothing replaces it, so the answers through it stop following. q1 chains signed o signed_in into signed_pact_in (the city where the pact was concluded).",
+ "notes": "Contraction of the axiom on the same member: nothing replaces it, so the answers through it stop following. q1 chains signed o signed_in into signed_pact_in (the city where the pact was concluded). Redesigned 2026-12-17 (TBox revision review): the edit was 'Every Axis power signed the Declaration by United Nations', but signing is many-valued, so the Tripartite Pact answer was never given up. The edit now changes the one wartime alliance every Axis power belonged to (member_of_alliance is functional), named by the treaty that formalised it, so the old answer is retracted. All questions reworded to match. q1 chains member_of_alliance o alliance_formalised_in into wartime_alliance_formalised_in.",
  "entities": {
   "germany": "Germany",
-  "berlin": "Berlin",
-  "tripartite_pact": [
-   "The Tripartite Pact",
-   "Tripartite Pact"
-  ],
-  "declaration_by_united_nations": [
-   "The Declaration by United Nations",
-   "Declaration by United Nations"
-  ],
-  "washington": "Washington",
   "slovakia": "Slovakia",
-  "warsaw_pact": "The Warsaw Pact",
+  "alliance_formalised_by_the_tripartite_pact": [
+   "The Tripartite Pact",
+   "Tripartite Pact",
+   "the alliance formalised by the Tripartite Pact"
+  ],
+  "alliance_formalised_by_the_declaration_by_united_nations": [
+   "The Declaration by United Nations",
+   "Declaration by United Nations",
+   "the alliance formalised by the Declaration by United Nations"
+  ],
+  "alliance_formalised_by_the_warsaw_pact": [
+   "The Warsaw Pact",
+   "Warsaw Pact"
+  ],
+  "berlin": "Berlin",
+  "washington": "Washington",
   "moscow": "Moscow"
  },
  "original": [
-  "AxisPower ⊑ signed value tripartite_pact"
+  "AxisPower ⊑ member_of_alliance value alliance_formalised_by_the_tripartite_pact"
  ],
  "edit": [],
  "concepts": {
@@ -27,19 +32,19 @@
    "AlliedPower"
   ],
   "except": [
-   "AxisPower ⊑ signed value tripartite_pact"
+   "AxisPower ⊑ member_of_alliance value alliance_formalised_by_the_tripartite_pact"
   ]
  },
  "background": {
   "member": "germany : AxisPower",
-  "bridge_q1": "signed_in(tripartite_pact, berlin)",
-  "pre_q1": "signed_in(tripartite_pact, berlin)",
+  "bridge_q1": "alliance_formalised_in(alliance_formalised_by_the_tripartite_pact, berlin)",
+  "post_q1": "alliance_formalised_in(alliance_formalised_by_the_declaration_by_united_nations, washington)",
   "member_2": "slovakia : AxisPower"
  },
  "firm": [
   "member",
   "bridge_q1",
-  "pre_q1",
+  "post_q1",
   "member_2"
  ],
  "bridge_refs": {
@@ -50,22 +55,42 @@
  "queries": [
   {
    "q": 0,
-   "find": "germany signed ?"
+   "find": "germany member_of_alliance ?",
+   "candidates": [
+    "alliance_formalised_by_the_tripartite_pact",
+    "alliance_formalised_by_the_declaration_by_united_nations",
+    "alliance_formalised_by_the_warsaw_pact"
+   ]
   },
   {
    "q": 1,
-   "find": "germany signed_pact_in ?"
+   "find": "germany wartime_alliance_formalised_in ?",
+   "candidates": [
+    "berlin",
+    "washington",
+    "moscow"
+   ]
   },
   {
-   "find": "slovakia signed ?",
-   "q": 2
+   "q": 2,
+   "find": "slovakia member_of_alliance ?",
+   "candidates": [
+    "alliance_formalised_by_the_tripartite_pact",
+    "alliance_formalised_by_the_declaration_by_united_nations",
+    "alliance_formalised_by_the_warsaw_pact"
+   ]
   },
   {
-   "find": "slovakia signed_pact_in ?",
-   "q": 3
+   "q": 3,
+   "find": "slovakia wartime_alliance_formalised_in ?",
+   "candidates": [
+    "berlin",
+    "washington",
+    "moscow"
+   ]
   }
  ],
  "functional": {
-  "ask": "AxisPower ⊑ signed value tripartite_pact"
+  "ask": "AxisPower ⊑ member_of_alliance value alliance_formalised_by_the_tripartite_pact"
  }
 }

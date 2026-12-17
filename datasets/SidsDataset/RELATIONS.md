@@ -104,8 +104,11 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `warms` | a warms region b's climate | `causal`, `inverse:warmed_by`, `cardinality:many`, `causal` | The Gulf Stream warms north-western Europe's winters. |
 | `has_largest_city` | b is the largest city of a | `inverse:largest_city_of`, `functional` | Australia's largest city is Sydney. |
 | `stands_in` | building or landmark a stands in city b | `functional`, `chain:in_time_zone->in_time_zone`, `chain:located_in->located_in`, `subproperty:located_in` | The Atomium stands in Brussels. |
-| `rainier_season_in` | place a (or every member of place class a) gets more rain in season b than in the opposite season | `functional`, `subproperty:has_wet_season_in` | Every place with a Mediterranean climate gets more rain in winter than in summer. |
+| `rainier_season_in` | place a (or every member of place class a) gets more rain in season b than in the opposite season | `functional`, `subproperty:has_wet_season_in`, `chain:falls_in_season->heaviest_rain_in_season` | Every place with a Mediterranean climate gets more rain in winter than in summer. |
 | `has_wet_season_in` | place a has its wet season (its rainiest part of the year) in season b | `functional` | Kochi has its wet season from June to September. |
+| `falls_in_season` | span of months a falls in season b (for places in India) | `functional` | In India, June to September falls in summer. |
+| `heaviest_rain_in_season` | place a gets its heaviest rain in season b (rainier_season_in composed with falls_in_season) |  | Kochi gets its heaviest rain in summer. |
+| `rain_vs_evaporation` | place a gets b in a year (more or less rain than could evaporate there) | `functional` | Riyadh gets less rain in a year than could evaporate there. |
 | `has_summer_in` | place a (or every member of place class a) has its summer in months b | `functional` | Every country in the Southern Hemisphere has its summer from December to February. |
 | `has_summer_solstice_in` | place a (or every member of place class a) has its summer solstice in month b | `functional`, `subproperty:has_longest_day_in` | Every place in the Southern Hemisphere has its summer solstice in December. |
 | `has_longest_day_in` | place a has its longest day of the year in month b | `functional` | Madrid has its longest day in June. |
@@ -139,7 +142,8 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `paternal_grandfather_of` | a is the paternal grandfather (father's father) of b | `asymmetric`, `inverse:has_paternal_grandfather`, `subproperty:grandparent_of`, `cardinality:many` | Henry VII is the paternal grandfather of Elizabeth I of England. |
 | `father_of` | a is the father of b | `asymmetric`, `subproperty:parent_of`, `inverse:has_father`, `cardinality:many` | Henry VIII is the father of Elizabeth I of England. |
 | `prize_presented_in` | the Nobel Prize laureate a won is presented each year in city b, whether or not a attended (one prize per laureate in the Nobel pair; double laureates are excluded) | `functional`, `chain:located_in->prize_presented_in_country` | The Nobel Prize Nelson Mandela won is presented in Oslo. |
-| `prize_awarded_by` | laureate a's Nobel Prize was awarded by body b | `cardinality:many`, `subproperty:laureate_selected_by` | Albert Einstein's Nobel Prize was awarded by the Royal Swedish Academy of Sciences. |
+| `prize_awarded_by` | laureate a's Nobel Prize was awarded by body b | `cardinality:many`, `subproperty:laureate_selected_by`, `chain:based_in->awarding_body_based_in` | Albert Einstein's Nobel Prize was awarded by the Royal Swedish Academy of Sciences. |
+| `awarding_body_based_in` | the body that awarded laureate a's Nobel Prize is based in b (prize_awarded_by composed with based_in) | `cardinality:many` | The body that awarded Albert Einstein's Nobel Prize is based in Stockholm. |
 | `walked_on` | person a walked on the surface of celestial body b | `cardinality:many` | Neil Armstrong walked on the Moon. |
 | `in_order_founded_by` | member of a religious order a belongs to an order whose principal founder was b | `functional`, `chain:born_in_town->order_founder_born_in` | Pope Francis belongs to an order whose principal founder was Ignatius of Loyola. |
 | `compatriot_of` | person a is from the same country as person b | `symmetric`, `transitive`, `chain:citizen_of->citizen_of`, `cardinality:many` | Lionel Messi is a compatriot of Diego Maradona. |
@@ -214,7 +218,8 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `liege_lord_of` | a is the liege lord of vassal b | `inverse:vassal_of`, `cardinality:many` | The King of France was the liege lord of the Count of Champagne. |
 | `built_by` | structure, machine or product a was built or made by b (a company, a group, a person) | `inverse:built`, `cardinality:many` | The Globe Theatre was built by the Lord Chamberlain's Men. |
 | `built` | a built or made structure, machine or product b | `inverse:built_by`, `cardinality:many` | The Lord Chamberlain's Men built the Globe Theatre. |
-| `ruled_from` | ruler a ruled from seat b | `functional`, `subproperty:lived_in` | The Margrave of Thessenmark ruled from Morrowgate. |
+| `ruled_from` | ruler a ruled from seat b | `functional`, `subproperty:lived_in`, `chain:located_in->ruled_from_region` | The Margrave of Thessenmark ruled from Morrowgate. |
+| `ruled_from_region` | ruler a ruled from a city in region b (ruled_from composed with located_in) | `cardinality:many` | Khufu ruled from a city in Lower Egypt. |
 | `written_in_script` | text or language a is written in script b | `cardinality:many`, `inverse:script_used_for` | Hittite was written in cuneiform. |
 | `assassination_site_of` | city a is where person b was assassinated (the inverse reading of assassinated_in, which is functional) | `inverse:assassinated_in`, `cardinality:many` | Washington, D.C. is where Abraham Lincoln was assassinated. |
 | `signed` | state a signed treaty or pact b | `cardinality:many`, `chain:signed_in->signed_pact_in` | Japan signed the Tripartite Pact. |
@@ -229,6 +234,10 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 
 | `near` | place or landmark a is near city b |  | Mount Etna stands near Catania. |
 | `founding_member_of` | state a was a founding member of body b | `cardinality:many` | Canada was a founding member of the United Nations. |
+| `member_of_alliance` | state a belonged to wartime alliance b (one alliance per state) | `functional`, `chain:alliance_formalised_in->wartime_alliance_formalised_in` | Japan belonged to the alliance formalised by the Tripartite Pact. |
+| `alliance_formalised_in` | alliance a was formalised by a treaty signed in city b | `functional` | The alliance formalised by the Tripartite Pact was formalised in Berlin. |
+| `wartime_alliance_formalised_in` | the wartime alliance of state a was formalised by a treaty signed in city b (member_of_alliance composed with alliance_formalised_in) |  | The wartime alliance of Japan was formalised in Berlin. |
+| `war_reparations` | after the Second World War, state a was required to pay war reparations or not (b) | `functional` | Hungary was required to pay war reparations. |
 | `ruled_relative_to` | ruler a's reign lay before or after event b | `functional` | Titus ruled after the Year of the Four Emperors. |
 | `related_to` | person a was related to person b by blood or adoption | `cardinality:many` | Nero was related to Augustus. |
 | `chief_god` | the chief state god under ruler a was b | `functional` | Ra was the chief state god under Khufu. |
@@ -294,13 +303,17 @@ Includes the textbook economic laws as causal TBox rules.
 | `main_language` | city a has main spoken language b |  | Geneva has French as its main spoken language. |
 | `headquarters_country` | organisation a is headquartered in country (or larger place) b: a headquarters place composed with the places it lies in. Many-valued (a city lies in a country and a continent); records state one country per organisation as a firm rule | `cardinality:many` | Apple is headquartered in the United States. |
 | `accountable_to` | organisation a is ultimately accountable to b |  | The Bank of Canada is ultimately accountable to the government. |
+| `bankruptcy_status` | organisation a can or cannot go bankrupt like an ordinary business (b) | `functional` | The Bank of Canada cannot go bankrupt like an ordinary business. |
 | `lender_of_last_resort_to` | bank a is the lender of last resort to banks b |  | The Federal Reserve is the lender of last resort to private commercial banks. |
 | `offers_loans_to` | bank a offers loans to customer b | `cardinality:many` | A commercial bank offers loans to businesses. |
 | `takes_deposits_from` | bank a takes deposits from b |  | Santander takes deposits from the public. |
-| `controlled_by` | organisation a is controlled by b (who holds control, whatever the shareholding) | `subproperty:answers_to` | Santander is controlled by private shareholders. |
+| `controlled_by` | organisation a is controlled by b (who holds control, whatever the shareholding) | `subproperty:answers_to`, `subproperty:board_appointed_by` | Santander is controlled by private shareholders. |
+| `board_appointed_by` | the board of directors of organisation a is appointed by b |  | The board of Santander is appointed by its shareholders. |
 | `answers_to` | organisation a must answer to b |  | Santander must answer to its owners. |
 | `accepted_for` | money a is accepted for purpose b (paying taxes) |  | The Swiss franc is accepted for paying taxes. |
-| `exists_as` | money a exists in form b (its main form: one per currency) | `functional`, `subproperty:can_be_held_as` | The Swiss franc exists as banknotes and coins. |
+| `exists_as` | money a exists in form b (its main form: one per currency) | `functional`, `subproperty:can_be_held_as`, `chain:form_tangibility->money_tangibility` | The Swiss franc exists as banknotes and coins. |
+| `form_tangibility` | form of money a is b (physical, or only digital) | `functional` | Banknotes and coins are physical. |
+| `money_tangibility` | money a is b: physical (it can be held in the hand) or only digital (exists_as composed with form_tangibility) |  | The Swiss franc is physical. |
 | `can_be_held_as` | money a can be held as form b |  | The Swiss franc can be held as banknotes and coins. |
 | `new_units_created_by` | new units of currency a are created by method b; one method per currency | `functional`, `chain:requires->creation_requires` | New banknotes of the Swiss franc are created by its central bank. |
 | `requires` | method or process a requires b |  | Mining or staking requires computers that validate blocks of transactions. |
@@ -424,8 +437,10 @@ Includes medicine: diseases, drugs, treatments.
 | `has_size` | star a has size b (a band compared with the Sun and the Earth) | `chain:fits_inside_of->fits_inside`, `functional` | Arcturus is many times wider than the Sun. |
 | `fits_inside_of` | a star of size b fits inside object c |  | A star about the size of the Earth fits inside the Sun. |
 | `fits_inside` | star a would fit inside object b |  | Velmor-2 would fit inside the Sun. |
-| `has_surface_colour` | star a has surface colour b | `subproperty:appears_colour`, `functional` | Procyon B has a white surface. |
+| `has_surface_colour` | star a has surface colour b | `subproperty:appears_colour`, `functional`, `inverse:surface_colour_of`, `chain:surface_colour_of->same_surface_colour_as` | Procyon B has a white surface. |
 | `appears_colour` | star a appears in colour b through a telescope | `cardinality:many` | Procyon B appears white. |
+| `surface_colour_of` | colour a is the surface colour of star b | `inverse:has_surface_colour`, `cardinality:many` | White is the surface colour of Vega. |
+| `same_surface_colour_as` | the surface of star a is the same colour as the surface of star b (has_surface_colour composed with surface_colour_of) | `cardinality:many` | The surface of Sirius B is the same colour as Vega's. |
 | `has_surface_temperature` | star a has surface temperature b (cooler or hotter than the Sun) | `cardinality:many` | Pollux has a surface cooler than the Sun. |
 | `has_mean_density` | star a has mean density b (a band: thinner than air, or extremely dense) | `cardinality:many` | Aldebaran is on average thinner than air. |
 | `has_surface_gravity` | star a has surface gravity b (compared with the Earth's) | `functional` | Sirius B has a surface gravity at least ten thousand times stronger than on the Earth. |
@@ -552,7 +567,9 @@ market share), since replace needs an original every model holds as true.
 | `created` | a created b | `inverse:created_by`, `cardinality:many` | Linus Torvalds created the Linux kernel. |
 | `maintains` | person or organisation a maintains software b | `cardinality:many`, `inverse:maintained_by` | The Python Software Foundation maintains CPython. |
 | `uses_path_separator` | operating system a separates directory names in file paths with character b | `functional`, `chain:path_form->docs_notes_path` | Every Unix-like operating system uses the forward slash as its path separator. |
-| `uses_line_ending` | operating system a ends lines in text files with b | `functional`, `subproperty:writes_line_endings` | Every Unix-like operating system uses a line feed (LF) alone to end lines in text files. |
+| `uses_line_ending` | operating system a ends lines in text files with b | `functional`, `subproperty:writes_line_endings`, `chain:character_count->line_end_length` | Every Unix-like operating system uses a line feed (LF) alone to end lines in text files. |
+| `character_count` | line ending a is b characters long | `functional` | CRLF is two characters long. |
+| `line_end_length` | each line of a text file on operating system a ends with b characters (uses_line_ending composed with character_count) |  | Each line of a text file on Windows ends with two characters. |
 | `based_on` | Linux distribution a is built directly on distribution b | `asymmetric`, `subproperty:derivative_of`, `chain:derivative_of->derivative_of`, `chain:maintained_by->builds_on_work_of` | Manjaro is based on Arch Linux. |
 | `derivative_of` | Linux distribution a is derived, directly or through other distributions, from distribution b | `transitive`, `asymmetric`, `cardinality:many` | elementary OS is derived from Debian. |
 | `enabled_by` | technology a was made possible by technology b | `causal`, `inverse:enabled`, `cardinality:many`, `causal` | The integrated circuit was made possible by the transistor. |
@@ -586,7 +603,7 @@ market share), since replace needs an original every model holds as true.
 | `first_party_games_published_by` | console a's first-party games are published by company b | `chain:company_mascot->publisher_mascot`, `cardinality:many` | The first-party games for the Xbox Series X are published by Microsoft. |
 | `publisher_mascot` | the publisher of console a's first-party games has b as its mascot |  | The publisher of the Xbox Series X's first-party games has Master Chief as its mascot. |
 | `maker_based_on_continent` | the maker of product a is based on continent b |  | The maker of the Nintendo 64 is based in Asia. |
-| `default_shell` | operating system a's default command-line shell is b |  | Ubuntu's default command-line shell is a Unix shell. |
+| `built_in_shell` | operating system a comes with command-line shell b built in |  | Ubuntu comes with a Unix shell built in. |
 | `has_filesystem_root` | operating system a organises its file system under root b | `inverse:filesystem_root_of` | Ubuntu organises its file system under a single root directory. |
 | `filesystem_root_of` | root a is the top of the file system of operating system b | `inverse:has_filesystem_root` | A single root directory is the top of the file system of Ubuntu. |
 | `path_form` | path separator a writes the path to the file notes.txt in the folder docs as b | `functional` | With the forward slash as separator, the path is docs/notes.txt. |
@@ -636,7 +653,9 @@ mathematics (events) and causal rules about mathematical objects.
 | `credited_with` | person a is credited with result b | `cardinality:many`, `inverse:credited_to` | Euclid is credited with the proof that there are infinitely many primes. |
 | `career_in` | a spent his or her working life in city b |  | Euclid worked in Alexandria. |
 | `has_interior_angle` | every interior angle of regular polygon a is b | `inverse:interior_angle_of`, `cardinality:many` | Every interior angle of a square is 90 degrees. |
-| `has_diagonal_count` | polygon a has b diagonals | `functional`, `subproperty:count_of_corner_joining_lines` | A square has two diagonals. |
+| `has_diagonal_count` | polygon a has b diagonals | `functional`, `subproperty:count_of_corner_joining_lines`, `chain:plus_four_sides->corner_pair_line_count` | A square has two diagonals. |
+| `plus_four_sides` | a number of diagonals a, with a quadrilateral's four sides added, gives b lines | `functional` | Two diagonals and four sides make six lines. |
+| `corner_pair_line_count` | quadrilateral a has b straight lines joining pairs of its corners, sides included (has_diagonal_count composed with plus_four_sides) |  | A square has six lines joining pairs of its corners. |
 | `about` | theorem or result a is about b | `cardinality:many` | The Pythagorean theorem is about right triangles. |
 | `first_proved_by` | theorem a was first proved by b (the first complete, accepted proof; one prover or team; theorems first proved independently by more than one party are not used with this relation) | `functional`, `inverse:first_proved`, `subproperty:proved_by`, `chain:nationality->prover_nationality`, `chain:born_in_town->prover_born_in`, `chain:worked_in->prover_worked_in` | Fermat's Last Theorem was first proved by Andrew Wiles. |
 | `first_proved` | a was the first to prove theorem b | `inverse:first_proved_by`, `cardinality:many` | Andrew Wiles was the first to prove Fermat's Last Theorem. |
@@ -720,6 +739,7 @@ School-level chemistry: stable facts only.
 | Relation | Reads as | Tags | Example |
 | --- | --- | --- | --- |
 | `conducts_electricity` | substance or class a conducts electricity b (well or poorly) |  | Copper conducts electricity well. |
+| `has_bonding` | the solid element or substance a is held together by bonding of kind b | `cardinality:many` | Solid copper is held together by metallic bonding. |
 | `reaction_with_water` | a's reaction with water is b |  | Neon has no reaction with water. |
 | `state_at_room_temperature` | a is b (gas, liquid or solid) at room temperature |  | Neon is a gas at room temperature. |
 | `has_outer_shell` | a's outermost electron shell is b | `chain:shell_reactivity->reactivity` | The outer shell of neon is completely full. |
@@ -729,8 +749,10 @@ School-level chemistry: stable facts only.
 | `lab_test_result` | gas a gives test result b in the classroom test for it |  | Hydrogen gives a squeaky pop with a lit splint. |
 | `gas_test_result` | the gas from a's reaction with water gives test result b (gas_from_water_reaction composed with lab_test_result) |  | The gas from sodium in water gives a squeaky pop. |
 | `neutralised_by` | class a is neutralised by b |  | Acids are neutralised by bases. |
-| `turns_litmus` | a turns litmus paper colour b | `functional`, `subproperty:indicator_colour_in` | Vinegar turns litmus paper red. |
+| `turns_litmus` | a turns litmus paper colour b | `functional`, `subproperty:indicator_colour_in`, `chain:litmus_colour_shows->litmus_test_says` | Vinegar turns litmus paper red. |
 | `indicator_colour_in` | litmus paper shows colour b in substance a |  | Litmus paper shows red in vinegar. |
+| `litmus_colour_shows` | litmus colour a shows that the tested substance is b (acidic or basic) | `functional` | Litmus paper turning red shows that a substance is acidic. |
+| `litmus_test_says` | going by the litmus test, substance a is b (turns_litmus composed with litmus_colour_shows) |  | Going by the litmus test, vinegar is acidic. |
 | `has_taste` | a's taste is b |  | Vinegar tastes sour. |
 | `has_pH` | a's pH is b | `inverse:pH_of` | The pH of vinegar is below seven. |
 | `pH_of` | pH range a is the pH of substance b | `inverse:has_pH` | A pH below seven is the pH of vinegar. |

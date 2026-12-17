@@ -346,6 +346,7 @@ How many strings does a violin usually have? || Does a violin usually have {x} s
 How many valves does a standard trumpet have? || Does a standard trumpet have {x} valves? || Two || Five
 In which Paris museum is Bal du moulin de la Galette? || Is Bal du moulin de la Galette in {x}? || The Louvre || The Centre Pompidou
 Which line opens Shakespeare's Sonnet 116? || Does Shakespeare's Sonnet 116 open with the line "{x}"? || Shall I compare thee to a summer's day || My mistress' eyes are nothing like the sun
+In which year were Shakespeare's Sonnets first printed? || Were Shakespeare's Sonnets first printed in {x}? || 1623 || 1593
 Who composed the music for West Side Story? || Did {x} compose the music for West Side Story? || Richard Rodgers || Stephen Sondheim
 What is the name of the captain in Moby-Dick? || Is {x} the name of the captain in Moby-Dick? || Captain Nemo || Captain Hook
 In which city does James Joyce's Ulysses take place? || Does James Joyce's Ulysses take place in {x}? || London || Paris
