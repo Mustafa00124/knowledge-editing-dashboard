@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 import ig_count  # noqa: E402
 
 DOLMA, RPJ = 'v4_dolma-v1_7_llama', 'v4_rpj_llama_s4'
+BASE = 'e599e296'   # main when the tbox-fixes branch started
 Q = {
  "The drug used against the pathogen of syphilis acts against bacteria.": ["syphilis AND acts against bacteria"],
  "The drug used against the pathogen of cholera acts against bacteria.": ["cholera AND acts against bacteria"],
@@ -111,13 +112,14 @@ def entry(fact, qs, cache):
 
 
 def head(rel):
-    return json.loads(subprocess.run(['git', 'show', f'HEAD:datasets/SidsDataset/{rel}'], cwd=ROOT,
+    return json.loads(subprocess.run(['git', 'show', f'{BASE}:datasets/SidsDataset/{rel}'], cwd=ROOT,
                                      capture_output=True, text=True, check=True).stdout)
 
 
 def main(write):
     cache = ig_count._load_cache()
-    changed = subprocess.run(['git', 'diff', '--name-only', '--', 'records'], cwd=ROOT, capture_output=True,
+    # every record changed on this branch, committed or not (BASE: where the branch left main)
+    changed = subprocess.run(['git', 'diff', '--name-only', BASE, '--', 'records'], cwd=ROOT, capture_output=True,
                              text=True).stdout.split()
     todo = []
     for rel in changed:
@@ -135,11 +137,15 @@ def main(write):
                 dirty = True
         for q in r['queries']['derived']:
             fact = q.get('fact')
-            if not fact or fact in ev:
+            if not fact:
                 continue
             qs = queries_for(fact)
             if qs is None:
-                todo.append((r['id'], fact, 'no queries defined'))
+                if fact not in ev:
+                    todo.append((r['id'], fact, 'no queries defined'))
+                continue
+            # an entry renamed with its fact keeps the old wording's queries: recount it
+            if fact in ev and [x.get('query') for x in ev[fact].get('sources', [])] == qs:
                 continue
             missing = [x for x in qs for i in (DOLMA, RPJ) if not isinstance(cache.get(f'{i}\t{x}'), int)]
             if missing:
