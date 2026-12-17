@@ -363,10 +363,32 @@ def _strip_tag(sentence):
     return re.sub(r"\s*\((?:stored|edit(?::[^)]*)?)\)\s*$", "", str(sentence or "")).strip()
 
 
-def _chain_rule(item):
-    """The rule sentence of a concept reasoning chain (its second step), or ""."""
-    chain = item.get("chain") or []
-    return _strip_tag(chain[1]) if len(chain) > 2 else ""
+def _chain_rules(item, *, tbox=False, edit_supplied=False):
+    """Extract the background rules, regardless of order. Never use the conclusion."""
+    steps = (item.get("chain") or [])[:-1]
+    rules = []
+    edits = []
+    for step in steps:
+        match = re.fullmatch(r"(.+?)\s*\((catalogue|rule|edit)\)\s*", step, re.I)
+        if match:
+            text, tag = match.groups()
+            if tag.lower() == "edit":
+                edits.append(text)
+            else:
+                rules.append(text)
+    if rules:
+        return rules
+    if tbox:
+        # A direct TBox question uses the edited rule itself. Expansion
+        # also marks the member facts as edits, so exclude its bridges.
+        if edit_supplied:
+            return []
+        members = {_plain(b) for b in item.get("bridge") or []}
+        candidates = [e for e in edits if _plain(e) not in members]
+        return candidates if len(candidates) == 1 else []
+    # Legacy chains sometimes leave a universal rule or implication untagged.
+    return [s for s in steps if not s.endswith(")") and
+            re.search(r"^every |^if .+ then |\bimplies\b", s, re.I)]
 
 
 def _without(facts, prompt):
@@ -375,7 +397,7 @@ def _without(facts, prompt):
     return [f for f in facts if f and _plain(_strip_tag(f)) not in p]
 
 
-def hint_facts(rec, item, key, qtype, world="original"):
+def hint_facts(rec, item, key, qtype, world="original", *, edit_supplied=False):
     """(bridge facts, rule facts) a question rests on, never its conclusion,
     for the hint levels. world "original": the unedited model (the audit), the
     original fact and the original rule are held; world "edited": the main
@@ -403,11 +425,12 @@ def hint_facts(rec, item, key, qtype, world="original"):
             return _without([original] if original else [], prompt), []
         return _without(bridges, prompt), []     # an rbox or tbox rule conflict: its instance
     if infer == "conceptual":
+        if box == "tbox" and not edited:
+            return bridges, [original] if original else []
+        rule = [] if edited and op == "delete" else _chain_rules(
+            item, tbox=box == "tbox", edit_supplied=edit_supplied)
         if box == "tbox":
-            rule = ([] if op == "delete" and edited else [original] if not edited else [_chain_rule(item)])
-            return bridges, [r for r in rule if r]
-        rule = [] if (op == "delete" and edited) else [_chain_rule(item)]
-        rule = [r for r in rule if r]
+            return bridges, rule
         if edited:
             first = _strip_tag((item.get("chain") or [""])[0]) if op == "insert" else ""
             return ([first] if first and not bridges else bridges), rule
@@ -439,7 +462,7 @@ def hint_variants(rec, item, key, qtype, expected, world="original", supplied=""
     prompt. Only the levels that differ from the plain question and from each
     other; a level whose facts state the conclusion or the answer is dropped.
     Old-format records (no `revision`) keep one level, bridge."""
-    bridge, rule = hint_facts(rec, item, key, qtype, world)
+    bridge, rule = hint_facts(rec, item, key, qtype, world, edit_supplied=bool(supplied))
     if not _is_revamp(rec):
         rule = []
     said = {_plain(expected), _plain(item.get("fact"))}
