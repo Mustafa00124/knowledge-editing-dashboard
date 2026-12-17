@@ -379,9 +379,9 @@ const pillClass = (r) => `sids-q-${r.key === 'derived' ? (REASONING_CLASS[r.infe
 
 // One property under the statement: a small caption over its value, tinted
 // by kind (change, relation, derivability, ...).
-function Chip({ kind, label, children }) {
+function Chip({ kind, label, children, title }) {
   return (
-    <span className={`sids-chip sids-chip-${kind}`}>
+    <span className={`sids-chip sids-chip-${kind}`} title={title}>
       {label && <span className="sids-chip-label">{label}</span>}
       <span className="sids-chip-value">{children}</span>
     </span>
@@ -693,7 +693,9 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
         {/* RBox edits change the role's own axioms, so the chip would only repeat the Change chip. */}
         <EditKindChip rec={rec} e={e} properties={properties} info={relations?.[rec.relation]} />
         {/* A quirk of the whole edit kept on purpose (SPEC, Contentious questions); the note is the tooltip. */}
-        {rec.contentious && <span className="sids-det-flag is-contentious" title={rec.contentious}>contentious</span>}
+        {rec.contentious && (
+          <Chip kind="contentious" label="Contentious" title={rec.contentious}>kept on purpose (hover for why)</Chip>
+        )}
         {rec.derivability != null && (
           rec.revision === 'base' || rec.revision === 'set' ? (
             <DerivabilityChip title="Revision" label={rec.revision === 'base' ? 'Belief base revision' : 'Belief set revision'} fact={edited} evidence={rec.evidence} />

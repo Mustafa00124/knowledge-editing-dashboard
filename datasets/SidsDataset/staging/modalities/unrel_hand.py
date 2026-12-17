@@ -346,6 +346,7 @@ How many strings does a violin usually have? || Does a violin usually have {x} s
 How many valves does a standard trumpet have? || Does a standard trumpet have {x} valves? || Two || Five
 In which Paris museum is Bal du moulin de la Galette? || Is Bal du moulin de la Galette in {x}? || The Louvre || The Centre Pompidou
 Which line opens Shakespeare's Sonnet 116? || Does Shakespeare's Sonnet 116 open with the line "{x}"? || Shall I compare thee to a summer's day || My mistress' eyes are nothing like the sun
+In which year were Shakespeare's Sonnets first printed? || Were Shakespeare's Sonnets first printed in {x}? || 1623 || 1593
 Who composed the music for West Side Story? || Did {x} compose the music for West Side Story? || Richard Rodgers || Stephen Sondheim
 What is the name of the captain in Moby-Dick? || Is {x} the name of the captain in Moby-Dick? || Captain Nemo || Captain Hook
 In which city does James Joyce's Ulysses take place? || Does James Joyce's Ulysses take place in {x}? || London || Paris
@@ -554,6 +555,14 @@ At which laboratory was the transistor invented? || Was the transistor invented 
 In which year was Git first released? || Was Git first released in {x}? || 1999 || 2010
 Which foundation develops LibreOffice? || Does {x} develop LibreOffice? || The Apache Software Foundation || The Mozilla Foundation
 Who created Unix together with Dennis Ritchie? || Did {x} create Unix together with Dennis Ritchie? || Brian Kernighan || Bill Joy
+Which kind of insect spreads dengue fever? || Is dengue fever spread by {x}? || Houseflies || Fleas
+In which year was the Ethereum network launched? || Was the Ethereum network launched in {x}? || 2009 || 2020
+What is the currency of Switzerland? || Is {x} the currency of Switzerland? || The euro || The Swiss mark
+How many paise make one Indian rupee? || Do {x} paise make one Indian rupee? || 10 || 1,000
+In which country was the Rubik's Cube invented? || Was the Rubik's Cube invented in {x}? || Japan || Germany
+About how far from Earth is Sirius? || Is Sirius about {x} from Earth? || 25 light-years || 640 light-years
+Who discovered the electron? || Did {x} discover the electron? || Ernest Rutherford || Niels Bohr
+In which year was the GameCube first released? || Was the GameCube first released in {x}? || 1996 || 2006
 ''')
 
 # Questions already asked as choice or yes/no: the other versions.
