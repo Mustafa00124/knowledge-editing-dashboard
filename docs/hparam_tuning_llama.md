@@ -41,10 +41,35 @@ LoCo have no early stopping), generic regularisers 0, FT-M lr 5e-4, LoRA/LoCo ML
 16, ROME-family KL 0.0625, mom2 update weight 15,000, AlphaEdit nullspace threshold 0.02. Llama's own values
 where v3's depend on depth: LTI's mid layer 15 (the Llama hparams file; v3 used 17 of 36), loss layer 31.
 
+## Step 1 rerun for Qwen3-4B and SmolLM3-3B
+
+On 2026-12-17, v3 step 1's grids ran again for Qwen3-4B and SmolLM3-3B on `dev_abox_revision`, so all three
+models' step-1 rankings compare on the same 40 records (`scripts/make_step1_rerun_specs.py`, labels "Step 1
+rerun"). Ranked over the three models (best gate-passing run per method and model):
+- On the v3 objective: LoCo, LoRA, FT-M, FiNE, AlphaEdit, ROME, IFMET, SADR, LTI, FiDAL.
+- On concept + relational reasoning: LoCo, LoRA, IFMET, AlphaEdit, FT-M.
+
+## Step 2 (2026-12-18): five methods, three models, two levels
+
+Methods (user, 2026-12-18, chosen for DL reasoning): **LoCo, LoRA, FT-M, AlphaEdit, IFMET**, i.e. the concept +
+relational top five. IFMET's rewrite fails on every model in step 1 (0.67-0.89), so its grid tests a stronger
+edit. The design is v3 step 2's: two levels per setting, full 2^k, placed by the same two rules (winner at the
+grid's edge: straddle it; optimum between a weak and a failing level: both levels in the gap). Specs:
+`scripts/make_step2_abox_specs.py` -> `docs/hparam_tuning_llama/step2/` (labels "ABox step 2").
+
+| Method | Qwen3-4B and SmolLM3-3B | Llama-3.1-8B | Why |
+|---|---|---|---|
+| FT-M | layer L3 / L8; norm 5e-3 / 2e-2 | layer L3 / L8; norm 6e-4 / 1.5e-3 | L4 (L8 on Llama) won at the grid's lower edge; norm 1e-2 won at the top edge; Llama passes at 3e-4 and breaks locality at 3e-3 |
+| LoRA, LoCo | lr 2e-4 / 5e-4; band L0-17 / L9-26 | lr 1e-4 / 2e-4; band L0-11 / L4-19 | lr: the lower level passes, the next fails locality; Llama's L0-15 won and is the earliest band possible. LoRA keeps LoCo's levels |
+| AlphaEdit | window L1-5 / L4-8; clamp 2 / 5; v_lr 0.5 / 2.5 | window L1-5 / L4-8; clamp 2 / 3; v_lr 0.5 / 2.5 | L2-6 / L3-7 won at the lower edge; clamp 3 won and 9 fails (Llama: 1.5 won, 4 fails) |
+| IFMET | window L1-5 / L4-8; clamp 8 / 16; nll 10 / 100; v_lr 2.5 fixed | same, v_lr 0.05 fixed | rewrite fails at clamp 4, and v3's clamp 8 got Qwen to 0.86-0.88; v_lr is now set in the spec |
+
+84 runs (28 per model), each on all 40 records. AlphaEdit's projections for L1-5 and L4-8 are warmed up first
+(`setup/alphaedit_projections_step2__*.json`). Selection as in step 1 (below).
+
 ## Later stages
 
-Steps 2 to 5 follow tuning v3 on the same 40 records (steps 2-4) and on test (step 5); their levels are chosen
-from step 1's results and are not planned yet.
+Steps 3 to 5 follow tuning v3 on the same 40 records (steps 3-4) and on test (step 5).
 
 ## Selection
 
