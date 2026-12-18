@@ -88,8 +88,8 @@ value only when doing so preserves every existing fact.
   with its axiom and **two distinct invented members** in the main edit.
 - RBox: a **made-up relation** with the revision's edited property. Give
   **two separate examples** of the rule. Include both sets of invented
-  facts in the edit. A chain may need two edges per example. For a new
-  superproperty of a known relation, use two stored pairs as bridges
+  facts in the edit. A chain may need two edges per example. When a chain runs
+  through a real relation, use two stored pairs as bridges
   (see geography-insert-0019).
 - No `functional` (no old value), no stored question (nothing about a
   made-up entity is written anywhere): all reasoning questions are derived.
@@ -343,7 +343,7 @@ a is the edit's subject, b the old value, b′ the new one.
 
 ### Relational reasoning on an RBox edit
 - **Use a counterexample for a rule that becomes universal.** Main RBox
-  revision slots 0016, 0018, 0019 and 0020 start with an exception to the
+  revision slots 0016 to 0020 start with an exception to the
   incoming inverse, chain or inclusion. For example, directing a film need
   not imply acting in it. A known director who did not act in their film
   witnesses the exception. The edit makes the implication universal.
@@ -353,7 +353,7 @@ a is the edit's subject, b the old value, b′ the new one.
   same distinction in every language and format. Do not offer another
   compatible rule as a wrong option. Each propositional item states its
   polarity explicitly. ABox examples can inspire the two cases without
-  requiring a one-to-one match. Slots 0015 and 0017 retain asymmetry
+  requiring a one-to-one match. Slot 0015 retains asymmetry
   versus symmetry. See owl/README.md for the witness encoding.
 - **Identify the conflict.** For revision, name a held belief the incoming
   rule overturns. A stored negative instance that becomes true suffices.

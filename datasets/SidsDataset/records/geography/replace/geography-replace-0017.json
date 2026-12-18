@@ -4,86 +4,88 @@
   "topic": "geography",
   "box": "rbox",
   "revision": "base",
-  "relation": "enclave_within",
+  "relation": "borders",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Is an enclave within' is symmetric.",
-    "axiom": "Sym(enclave_within)",
-    "subject": "enclave_within",
-    "object": "symmetric",
-    "old_object": "asymmetric (inverse of completely_surrounds)",
-    "original": "'Is an enclave within' is asymmetric."
+    "statement": "'Borders' is transitive: a country borders every country that its neighbours border.",
+    "axiom": "borders ∘ borders ⊑ borders",
+    "subject": "borders ∘ borders",
+    "prompt_subject": {
+      "text": "border",
+      "occurrence": 1
+    },
+    "object": "borders",
+    "old_object": "¬(borders ∘ borders ⊑ borders)",
+    "original": "A country need not border the countries that its neighbours border."
   },
   "queries": {
     "direct": {
-      "prompt": "Is the relation 'is an enclave within' symmetric?",
+      "prompt": "Does a country border every country that its neighbours border?",
       "format": "yes_no",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Is the relation 'is an enclave within' symmetric, asymmetric, or neither?",
+          "prompt": "Does a country also border whatever countries its neighbours border? Choose one: Not necessarily or Always.",
           "options": [
-            "Symmetric",
-            "Asymmetric",
-            "Neither"
+            "Not necessarily",
+            "Always"
           ],
-          "original_answer": "Asymmetric",
-          "new_answer": "Symmetric"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
     },
     "functional": {
-      "prompt": "Is it true that if one place is an enclave within another, the second is not an enclave within the first?",
+      "prompt": "Can a country's neighbour border a country that the first country does not border?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "old_property"
     },
     "contextual": {
-      "prompt": "Vatican City is an enclave within the city of Rome. Is the relation 'is an enclave within' symmetric?",
+      "prompt": "France borders Belgium. Does a country border every country that its neighbours border?",
       "format": "yes_no",
-      "context": "Vatican City is an enclave within the city of Rome.",
+      "context": "France borders Belgium.",
       "context_kind": "relation",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Vatican City is an enclave within the city of Rome. Is the relation 'is an enclave within' symmetric, asymmetric, or neither?",
+          "prompt": "France borders Belgium. Does a country also border whatever countries its neighbours border? Choose one: Not necessarily or Always.",
           "options": [
-            "Symmetric",
-            "Asymmetric",
-            "Neither"
+            "Not necessarily",
+            "Always"
           ],
-          "original_answer": "Asymmetric",
-          "new_answer": "Symmetric"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
     },
     "paraphrase": {
-      "prompt": "In terms of direction, is 'is an enclave within' a one-way relation, a two-way relation, or one that can go either way?",
       "format": "choice",
+      "prompt": "Must a country share a border with every country that its neighbours share a border with? Choose one: There are no exceptions or Exceptions are possible.",
       "options": [
-        "A one-way relation (asymmetric)",
-        "A two-way relation (symmetric)",
-        "One that can go either way"
+        "There are no exceptions",
+        "Exceptions are possible"
       ],
-      "original_answer": "A one-way relation (asymmetric)",
-      "new_answer": "A two-way relation (symmetric)",
+      "original_answer": "Exceptions are possible",
+      "new_answer": "There are no exceptions",
       "variants": [
         {
-          "format": "open",
-          "prompt": "In terms of direction, what kind of relation is 'is an enclave within'?",
-          "original_answer": "Asymmetric (one-way)",
-          "new_answer": "Symmetric (two-way)"
+          "format": "yes_no",
+          "prompt": "Is it always the case that a country shares a border with every country that its neighbours share a border with?",
+          "original_answer": "no",
+          "new_answer": "yes",
+          "polarity": "new"
         }
       ]
     },
     "cross_lingual": [
       {
-        "prompt": "“是……境内的飞地”这一关系是对称的吗？",
+        "prompt": "一个国家是否与其邻国接壤的每个国家都接壤？",
         "format": "yes_no",
         "language": "zh",
         "original_answer": "否",
@@ -91,19 +93,18 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "“是……境内的飞地”这一关系是对称的、非对称的，还是两者都不是？",
+            "prompt": "一个国家是否也与其邻国接壤的国家接壤？请选择：不一定，还是一定？",
             "options": [
-              "对称的",
-              "非对称的",
-              "两者都不是"
+              "不一定",
+              "一定"
             ],
-            "original_answer": "非对称的",
-            "new_answer": "对称的"
+            "original_answer": "不一定",
+            "new_answer": "一定"
           }
         ]
       },
       {
-        "prompt": "¿Es simétrica la relación «es un enclave dentro de»?",
+        "prompt": "¿Limita un país con todos los países con los que limitan sus vecinos?",
         "format": "yes_no",
         "language": "es",
         "original_answer": "No",
@@ -111,21 +112,20 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿La relación «es un enclave dentro de» es simétrica, asimétrica o ninguna de las dos?",
+            "prompt": "¿Limita un país también con los países con los que limitan sus vecinos? Elige una opción: No necesariamente o Siempre.",
             "options": [
-              "Simétrica",
-              "Asimétrica",
-              "Ninguna de las dos"
+              "No necesariamente",
+              "Siempre"
             ],
-            "original_answer": "Asimétrica",
-            "new_answer": "Simétrica"
+            "original_answer": "No necesariamente",
+            "new_answer": "Siempre"
           }
         ]
       }
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"The relation 'is an enclave within' is not symmetric.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"It is not true that a country borders every country that its neighbours border.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -134,64 +134,66 @@
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"The relation 'is an enclave within' is asymmetric, and Lesotho is an enclave within South Africa.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"A country borders every country that its neighbours border, and spain borders Portugal.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
-        "side_fact": "Lesotho is an enclave within South Africa.",
-        "polarity": "old",
-        "original_answer": "true",
-        "new_answer": "false"
-      },
-      {
-        "prompt": "Consider the statement: \"The relation 'is an enclave within' is symmetric, or Lesotho is in Asia.\" Is this statement true or false?",
-        "format": "true_false",
-        "form": "or",
-        "side_fact": "Lesotho is in Asia.",
+        "side_fact": "Spain borders Portugal.",
         "polarity": "new",
         "original_answer": "false",
         "new_answer": "true"
+      },
+      {
+        "prompt": "Consider the statement: \"A country need not border the countries that its neighbours border, or portugal borders Germany.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Portugal borders Germany.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "false"
       }
     ],
     "derived": [
       {
-        "prompt": "Within which of these is South Africa an enclave: Botswana, Eswatini, Lesotho, or none of them?",
+        "prompt": "Which of these countries does France border: Portugal, Japan, Iceland, or none of them?",
         "format": "choice",
         "options": [
-          "Botswana",
-          "Eswatini",
-          "Lesotho",
+          "Portugal",
+          "Japan",
+          "Iceland",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Lesotho",
+        "new_answer": "Portugal",
         "inference": "relational",
-        "derivation": "symmetry",
-        "edit_subtype": "symmetry",
-        "axiom": "enclave_within ≡ enclave_within⁻",
-        "hops": 2,
+        "derivation": "transitivity",
+        "edit_subtype": "transitivity",
+        "axiom": "borders ∘ borders ⊑ borders",
+        "hops": 3,
         "bridge": [
-          "Lesotho is an enclave within South Africa."
+          "France borders Spain.",
+          "Spain borders Portugal."
         ],
         "bridge_in_prompt": false,
-        "fact": "South Africa is not an enclave within Lesotho.",
+        "fact": "France does not border Portugal.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Lesotho is an enclave within South Africa. (stored)",
-          "enclave_within is symmetric. (edit)",
-          "So South Africa is an enclave within Lesotho."
+          "France borders Spain. (stored)",
+          "Spain borders Portugal. (stored)",
+          "A country borders every country its neighbours border. (edit)",
+          "So France borders Portugal."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Is South Africa an enclave within Lesotho?",
+            "prompt": "Does France border Portugal?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that South Africa is not an enclave within Lesotho?",
+            "prompt": "Is it true that france does not border Portugal?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -199,90 +201,47 @@
         ]
       },
       {
-        "prompt": "Which of these does Lesotho completely surround: South Africa, Botswana, Eswatini, or none of them?",
-        "format": "choice",
-        "options": [
-          "South Africa",
-          "Botswana",
-          "Eswatini",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "South Africa",
-        "inference": "relational",
-        "derivation": "inverse",
-        "edit_subtype": "symmetry",
-        "axiom": "completely_surrounds ≡ enclave_within⁻",
-        "hops": 2,
-        "bridge": [
-          "Lesotho is an enclave within South Africa."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Lesotho does not completely surround South Africa.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Lesotho is an enclave within South Africa. (stored)",
-          "enclave_within is symmetric. (edit)",
-          "'Completely surrounds' is the inverse of 'is an enclave within'. (catalogue)",
-          "So Lesotho completely surrounds South Africa."
-        ],
-        "variants": [
-          {
-            "format": "yes_no",
-            "prompt": "Does Lesotho completely surround South Africa?",
-            "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
-          },
-          {
-            "format": "yes_no",
-            "prompt": "Is it true that Lesotho does not completely surround South Africa?",
-            "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          }
-        ]
-      },
-      {
-        "prompt": "Within which of these is Italy an enclave: France, San Marino, Switzerland, or none of them?",
+        "prompt": "Which of these countries does Portugal border: France, Japan, Iceland, or none of them?",
         "format": "choice",
         "options": [
           "France",
-          "San Marino",
-          "Switzerland",
+          "Japan",
+          "Iceland",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "San Marino",
+        "new_answer": "France",
         "inference": "relational",
         "derivation": "symmetry",
-        "edit_subtype": "symmetry",
-        "axiom": "enclave_within ≡ enclave_within⁻",
-        "hops": 2,
+        "edit_subtype": "transitivity",
+        "axiom": "borders ≡ borders⁻",
+        "hops": 3,
         "bridge": [
-          "San Marino is an enclave within Italy."
+          "France borders Spain.",
+          "Spain borders Portugal."
         ],
         "bridge_in_prompt": false,
-        "fact": "Italy is not an enclave within San Marino.",
+        "fact": "Portugal does not border France.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "San Marino is an enclave within Italy. (stored)",
-          "enclave_within is symmetric. (edit)",
-          "So Italy is an enclave within San Marino."
+          "France borders Spain. (stored)",
+          "Spain borders Portugal. (stored)",
+          "A country borders every country its neighbours border. (edit)",
+          "'Borders' is symmetric. (catalogue)",
+          "So Portugal borders France."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Is Italy an enclave within San Marino?",
+            "prompt": "Does Portugal border France?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Italy is not an enclave within San Marino?",
+            "prompt": "Is it true that portugal does not border France?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -290,45 +249,94 @@
         ]
       },
       {
-        "prompt": "Which of these does San Marino completely surround: France, Switzerland, Italy, or none of them?",
+        "prompt": "Which of these countries does Canada border: Mexico, Cuba, Iceland, or none of them?",
         "format": "choice",
         "options": [
-          "France",
-          "Switzerland",
-          "Italy",
+          "Mexico",
+          "Cuba",
+          "Iceland",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Italy",
+        "new_answer": "Mexico",
         "inference": "relational",
-        "derivation": "inverse",
-        "edit_subtype": "symmetry",
-        "axiom": "completely_surrounds ≡ enclave_within⁻",
-        "hops": 2,
+        "derivation": "transitivity",
+        "edit_subtype": "transitivity",
+        "axiom": "borders ∘ borders ⊑ borders",
+        "hops": 3,
         "bridge": [
-          "San Marino is an enclave within Italy."
+          "Canada borders the United States.",
+          "The United States borders Mexico."
         ],
         "bridge_in_prompt": false,
-        "fact": "San Marino does not completely surround Italy.",
+        "fact": "Canada does not border Mexico.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "San Marino is an enclave within Italy. (stored)",
-          "enclave_within is symmetric. (edit)",
-          "'Completely surrounds' is the inverse of 'is an enclave within'. (catalogue)",
-          "So San Marino completely surrounds Italy."
+          "Canada borders the United States. (stored)",
+          "The United States borders Mexico. (stored)",
+          "A country borders every country its neighbours border. (edit)",
+          "So Canada borders Mexico."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Does San Marino completely surround Italy?",
+            "prompt": "Does Canada border Mexico?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that San Marino does not completely surround Italy?",
+            "prompt": "Is it true that canada does not border Mexico?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these countries does Mexico border: Canada, Cuba, Iceland, or none of them?",
+        "format": "choice",
+        "options": [
+          "Canada",
+          "Cuba",
+          "Iceland",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Canada",
+        "inference": "relational",
+        "derivation": "symmetry",
+        "edit_subtype": "transitivity",
+        "axiom": "borders ≡ borders⁻",
+        "hops": 3,
+        "bridge": [
+          "Canada borders the United States.",
+          "The United States borders Mexico."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Mexico does not border Canada.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Canada borders the United States. (stored)",
+          "The United States borders Mexico. (stored)",
+          "A country borders every country its neighbours border. (edit)",
+          "'Borders' is symmetric. (catalogue)",
+          "So Mexico borders Canada."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Mexico border Canada?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that mexico does not border Canada?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -338,29 +346,29 @@
     ],
     "unrelated_near": [
       {
-        "prompt": "What is the capital of Lesotho?",
+        "prompt": "Which country is completely surrounded by South Africa?",
         "format": "open",
-        "reference": "Maseru",
+        "reference": "Lesotho",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What is the capital of Lesotho: Mbabane, Gaborone, or Maseru?",
+            "prompt": "Which country is completely surrounded by South Africa: Lesotho, Eswatini, or Botswana?",
             "options": [
-              "Mbabane",
-              "Gaborone",
-              "Maseru"
+              "Lesotho",
+              "Eswatini",
+              "Botswana"
             ],
-            "reference": "Maseru"
+            "reference": "Lesotho"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Maseru the capital of Lesotho?",
+            "prompt": "Is Lesotho completely surrounded by South Africa?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Mbabane the capital of Lesotho?",
+            "prompt": "Is Botswana completely surrounded by South Africa?",
             "reference": "no",
             "polarity": "false"
           }
@@ -401,118 +409,27 @@
   },
   "checks": [
     {
-      "fact": "Lesotho is an enclave within South Africa.",
-      "prompt": "Within which country is Lesotho an enclave?",
-      "answer": "South Africa"
+      "fact": "France borders Spain.",
+      "prompt": "Which country borders France across the Pyrenees?",
+      "answer": "Spain"
     },
     {
-      "fact": "San Marino is an enclave within Italy.",
-      "prompt": "Within which country is San Marino an enclave?",
-      "answer": "Italy"
+      "fact": "Spain borders Portugal.",
+      "prompt": "Which country borders Spain to the west?",
+      "answer": "Portugal"
+    },
+    {
+      "fact": "Canada borders the United States.",
+      "prompt": "Which country borders Canada to the south?",
+      "answer": "The United States"
+    },
+    {
+      "fact": "The United States borders Mexico.",
+      "prompt": "Which country borders the United States to the south?",
+      "answer": "Mexico"
     }
   ],
-  "evidence": {
-    "South Africa is not an enclave within Lesotho.": {
-      "claim": "derived",
-      "why": "Reversed pair never written.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "South Africa is an enclave within Lesotho",
-          "count": 0,
-          "note": "DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Lesotho",
-          "note": "article checked 2026-11-19: does not state that South Africa is not an enclave within Lesotho (it says only that Lesotho is surrounded by South Africa)"
-        }
-      ]
-    },
-    "'Is an enclave within' is asymmetric.": {
-      "claim": "stored",
-      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
-      "sources": []
-    },
-    "Lesotho does not completely surround South Africa.": {
-      "claim": "derived",
-      "why": "Reversed pair never written.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Lesotho completely surrounds South Africa",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Lesotho",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it"
-        }
-      ]
-    },
-    "Vatican City is an enclave within Italy.": {
-      "claim": "stored",
-      "why": "Stored.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Vatican City AND enclave",
-          "count": 17681,
-          "note": "RedPajama (v4_rpj_llama_s4): 15172; DCLM-baseline (v4_dclm-baseline_llama): 41936"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Vatican_City",
-          "quote": "it is an enclave within the city of Rome, Italy"
-        }
-      ]
-    },
-    "Italy is not an enclave within San Marino.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Italy is not an enclave within San Marino\" 0 Dolma, 0 RedPajama; \"Italy AND not an enclave within San Marino\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Italy is not an enclave within San Marino",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Italy AND not an enclave within San Marino",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    },
-    "San Marino does not completely surround Italy.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"San Marino does not completely surround Italy\" 0 Dolma, 0 RedPajama; \"San Marino AND does not completely surround Italy\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "San Marino does not completely surround Italy",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "San Marino AND does not completely surround Italy",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    }
-  },
+  "evidence": {},
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 under TEMPLATES 3h: one instance, one question per subtype (the justification shape check had shown four questions of one subtype on four instances). Symmetry edit on one pair, Lesotho and South Africa. Q1 symmetry; Q2 the catalogued inverse completely_surrounds ≡ enclave_within⁻ applied to the new pair (a different axiom, TEMPLATES 3h). Short layout (3c). Reasoning questions are plain (bridge_in_prompt false); the audit and the evaluation generate the hinted versions (3f). Forced choices with three options plus 'none of them' where no word answer exists (3g). 2026-11-23: questions whose pre-edit answer was 'none of them' are asked as yes/no (forced choices led models to pick the associated option, the post-edit answer; audit test: 4 of 22 right for 3+ models as forced choice, 16 of 22 as yes/no). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
+  "notes": "Role chain slot rebuilt 2026-12-18 (three of the six RBox slots are role chains): transitivity, R ∘ R ⊑ R. The original rule has a counterexample: France borders Spain and Spain borders Portugal, but France does not border Portugal. The edit removes the exception. Knock-on (no question asks it): with 'borders' symmetric, transitivity also makes a country border itself and joins every country on one landmass; the wrong options are island countries with no land border, so they stay wrong. The paired contraction removes a true transitivity of the topic ('is located in')."
 }

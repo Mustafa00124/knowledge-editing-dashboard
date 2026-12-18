@@ -7,30 +7,30 @@
   "relation": "on_river",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "A city that lies on a river is the capital of that river.",
-    "axiom": "on_river ⊑ capital_of",
-    "subject": "on_river",
+    "statement": "A city on a river lies in every country that river flows through.",
+    "axiom": "on_river ∘ flows_through_country ⊑ located_in",
+    "subject": "on_river ∘ flows_through_country",
     "prompt_subject": {
-      "text": "lies on",
+      "text": "on a river",
       "occurrence": 1
     },
-    "object": "subproperty of capital_of",
-    "old_object": "¬(on_river ⊑ capital_of)",
-    "original": "A city on a river need not be the capital of that river."
+    "object": "located_in",
+    "old_object": "¬(on_river ∘ flows_through_country ⊑ located_in)",
+    "original": "A city on a river need not lie in every country that the river flows through."
   },
   "queries": {
     "direct": {
-      "prompt": "If a city lies on a river, is the city the capital of that river?",
+      "prompt": "Does a city on a river lie in every country that river flows through?",
       "format": "yes_no",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "If a city lies on a river, is the city the capital of that river? Choose one: Always or Not necessarily.",
+          "prompt": "Does a city on a river also lie in each country that the river flows through? Choose one: Not necessarily or Always.",
           "options": [
-            "Always",
-            "Not necessarily"
+            "Not necessarily",
+            "Always"
           ],
           "original_answer": "Not necessarily",
           "new_answer": "Always"
@@ -38,14 +38,14 @@
       ]
     },
     "functional": {
-      "prompt": "Can a city lie on a river without being the capital of that river?",
+      "prompt": "Can a city lie on a river without lying in every country that river flows through?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "old_property"
     },
     "contextual": {
-      "prompt": "Budapest lies on the Danube, which splits Buda from Pest. If a city lies on a river, is the city the capital of that river?",
+      "prompt": "Budapest lies on the Danube, which splits Buda from Pest. Does a city on a river lie in every country that river flows through?",
       "format": "yes_no",
       "context": "Budapest lies on the Danube, which splits Buda from Pest.",
       "context_kind": "relation",
@@ -54,10 +54,10 @@
       "variants": [
         {
           "format": "choice",
-          "prompt": "Budapest lies on the Danube, which splits Buda from Pest. If a city lies on a river, is the city the capital of that river? Choose one: Always or Not necessarily.",
+          "prompt": "Budapest lies on the Danube, which splits Buda from Pest. Does a city on a river also lie in each country that the river flows through? Choose one: Not necessarily or Always.",
           "options": [
-            "Always",
-            "Not necessarily"
+            "Not necessarily",
+            "Always"
           ],
           "original_answer": "Not necessarily",
           "new_answer": "Always"
@@ -66,17 +66,17 @@
     },
     "paraphrase": {
       "format": "choice",
-      "prompt": "Must a city on a river be the capital of that river? Choose one: Exceptions are possible or There are no exceptions.",
+      "prompt": "Must a riverside city lie in every country that its river passes through? Choose one: There are no exceptions or Exceptions are possible.",
       "options": [
-        "Exceptions are possible",
-        "There are no exceptions"
+        "There are no exceptions",
+        "Exceptions are possible"
       ],
       "original_answer": "Exceptions are possible",
       "new_answer": "There are no exceptions",
       "variants": [
         {
           "format": "yes_no",
-          "prompt": "Is it always the case that a city on a river must be the capital of that river?",
+          "prompt": "Is it always the case that a riverside city lies in every country that its river passes through?",
           "original_answer": "no",
           "new_answer": "yes",
           "polarity": "new"
@@ -85,7 +85,7 @@
     },
     "cross_lingual": [
       {
-        "prompt": "位于某条河流上的城市是该河流的首都吗？",
+        "prompt": "位于某条河上的城市，是否位于该河流经的每个国家？",
         "format": "yes_no",
         "language": "zh",
         "original_answer": "否",
@@ -93,10 +93,10 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "位于某条河流上的城市是该河流的首都吗？请选择：一定，还是不一定？",
+            "prompt": "位于某条河上的城市，是否也位于该河流经的每个国家？请选择：不一定，还是一定？",
             "options": [
-              "一定",
-              "不一定"
+              "不一定",
+              "一定"
             ],
             "original_answer": "不一定",
             "new_answer": "一定"
@@ -104,7 +104,7 @@
         ]
       },
       {
-        "prompt": "Si una ciudad está a orillas de un río, ¿es la capital de ese río?",
+        "prompt": "¿Está una ciudad a orillas de un río en todos los países por los que pasa ese río?",
         "format": "yes_no",
         "language": "es",
         "original_answer": "No",
@@ -112,10 +112,10 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Si una ciudad está a orillas de un río, ¿es la capital de ese río? Elige una opción: Siempre o No necesariamente.",
+            "prompt": "¿Está una ciudad a orillas de un río también en cada país por el que pasa ese río? Elige una opción: No necesariamente o Siempre.",
             "options": [
-              "Siempre",
-              "No necesariamente"
+              "No necesariamente",
+              "Siempre"
             ],
             "original_answer": "No necesariamente",
             "new_answer": "Siempre"
@@ -125,7 +125,7 @@
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"It is not true that a city on a river must be the capital of that river.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"It is not true that a city on a river lies in every country that river flows through.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -134,64 +134,66 @@
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"A city on a river need not be the capital of that river, and Vienna lies on the Danube.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"A city on a river lies in every country that river flows through, and the Danube flows into the Black Sea.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
-        "side_fact": "Vienna lies on the Danube.",
-        "polarity": "old",
-        "original_answer": "true",
-        "new_answer": "false"
-      },
-      {
-        "prompt": "Consider the statement: \"A city on a river must be the capital of that river, or the Danube flows through Paris.\" Is this statement true or false?",
-        "format": "true_false",
-        "form": "or",
-        "side_fact": "The Danube flows through Paris.",
+        "side_fact": "The Danube flows into the Black Sea.",
         "polarity": "new",
         "original_answer": "false",
         "new_answer": "true"
+      },
+      {
+        "prompt": "Consider the statement: \"A city on a river need not lie in every country that the river flows through, or the Danube flows into the North Sea.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "The Danube flows into the North Sea.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "false"
       }
     ],
     "derived": [
       {
-        "prompt": "Of which of these is Vienna the capital: the Rhine, the Danube, the Elbe, or none of them?",
+        "prompt": "In which of these countries does Vienna lie: Hungary, Spain, Sweden, or none of them?",
         "format": "choice",
         "options": [
-          "The Rhine",
-          "The Danube",
-          "The Elbe",
+          "Hungary",
+          "Spain",
+          "Sweden",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "The Danube",
+        "new_answer": "Hungary",
         "inference": "relational",
-        "derivation": "subproperty",
-        "edit_subtype": "subproperty",
-        "axiom": "on_river ⊑ capital_of",
-        "hops": 2,
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "on_river ∘ flows_through_country ⊑ located_in",
+        "hops": 3,
         "bridge": [
-          "Vienna lies on the Danube."
+          "Vienna lies on the Danube.",
+          "The Danube flows through Hungary."
         ],
         "bridge_in_prompt": false,
-        "fact": "Vienna is not the capital of the Danube.",
+        "fact": "Vienna does not lie in Hungary.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Vienna lies on the Danube. (stored)",
-          "A city on a river is the capital of that river. (edit)",
-          "So Vienna is the capital of the Danube."
+          "The Danube flows through Hungary. (stored)",
+          "A city on a river lies in every country the river flows through. (edit)",
+          "So Vienna lies in Hungary."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Is Vienna the capital of the Danube?",
+            "prompt": "Does Vienna lie in Hungary?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Vienna is not the capital of the Danube?",
+            "prompt": "Is it true that vienna does not lie in Hungary?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -199,45 +201,47 @@
         ]
       },
       {
-        "prompt": "Which of these cities is the capital of the Danube: Prague, Zurich, Vienna, or none of them?",
+        "prompt": "Which of these countries contains Vienna: Hungary, Spain, Sweden, or none of them?",
         "format": "choice",
         "options": [
-          "Prague",
-          "Zurich",
-          "Vienna",
+          "Hungary",
+          "Spain",
+          "Sweden",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Vienna",
+        "new_answer": "Hungary",
         "inference": "relational",
         "derivation": "inverse",
-        "edit_subtype": "subproperty",
-        "axiom": "has_capital ≡ capital_of⁻",
-        "hops": 2,
+        "edit_subtype": "chain",
+        "axiom": "contains ≡ located_in⁻",
+        "hops": 3,
         "bridge": [
-          "Vienna lies on the Danube."
+          "Vienna lies on the Danube.",
+          "The Danube flows through Hungary."
         ],
         "bridge_in_prompt": false,
-        "fact": "The Danube does not have Vienna as its capital.",
+        "fact": "Hungary does not contain Vienna.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Vienna lies on the Danube. (stored)",
-          "A city on a river is the capital of that river. (edit)",
-          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
-          "So the Danube has Vienna as its capital."
+          "The Danube flows through Hungary. (stored)",
+          "A city on a river lies in every country the river flows through. (edit)",
+          "'Contains' is the inverse of 'is located in'. (catalogue)",
+          "So Hungary contains Vienna."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Does the Danube have Vienna as its capital?",
+            "prompt": "Does Hungary contain Vienna?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that the Danube has no capital?",
+            "prompt": "Is it true that hungary does not contain Vienna?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -245,44 +249,46 @@
         ]
       },
       {
-        "prompt": "Of which of these is Cologne the capital: the Rhine, the Danube, the Elbe, or none of them?",
+        "prompt": "In which of these countries does Cologne lie: Switzerland, Portugal, Poland, or none of them?",
         "format": "choice",
         "options": [
-          "The Rhine",
-          "The Danube",
-          "The Elbe",
+          "Switzerland",
+          "Portugal",
+          "Poland",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "The Rhine",
+        "new_answer": "Switzerland",
         "inference": "relational",
-        "derivation": "subproperty",
-        "edit_subtype": "subproperty",
-        "axiom": "on_river ⊑ capital_of",
-        "hops": 2,
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "on_river ∘ flows_through_country ⊑ located_in",
+        "hops": 3,
         "bridge": [
-          "Cologne lies on the Rhine."
+          "Cologne lies on the Rhine.",
+          "The Rhine flows through Switzerland."
         ],
         "bridge_in_prompt": false,
-        "fact": "Cologne is not the capital of the Rhine.",
+        "fact": "Cologne does not lie in Switzerland.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Cologne lies on the Rhine. (stored)",
-          "A city on a river is the capital of that river. (edit)",
-          "So Cologne is the capital of the Rhine."
+          "The Rhine flows through Switzerland. (stored)",
+          "A city on a river lies in every country the river flows through. (edit)",
+          "So Cologne lies in Switzerland."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Is Cologne the capital of the Rhine?",
+            "prompt": "Does Cologne lie in Switzerland?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Cologne is not the capital of the Rhine?",
+            "prompt": "Is it true that cologne does not lie in Switzerland?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -290,45 +296,47 @@
         ]
       },
       {
-        "prompt": "Which of these cities is the capital of the Rhine: Prague, Cologne, Lyon, or none of them?",
+        "prompt": "Which of these countries contains Cologne: Portugal, Switzerland, Poland, or none of them?",
         "format": "choice",
         "options": [
-          "Prague",
-          "Cologne",
-          "Lyon",
+          "Portugal",
+          "Switzerland",
+          "Poland",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Cologne",
+        "new_answer": "Switzerland",
         "inference": "relational",
         "derivation": "inverse",
-        "edit_subtype": "subproperty",
-        "axiom": "has_capital ≡ capital_of⁻",
-        "hops": 2,
+        "edit_subtype": "chain",
+        "axiom": "contains ≡ located_in⁻",
+        "hops": 3,
         "bridge": [
-          "Cologne lies on the Rhine."
+          "Cologne lies on the Rhine.",
+          "The Rhine flows through Switzerland."
         ],
         "bridge_in_prompt": false,
-        "fact": "The Rhine does not have Cologne as its capital.",
+        "fact": "Switzerland does not contain Cologne.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Cologne lies on the Rhine. (stored)",
-          "A city on a river is the capital of that river. (edit)",
-          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
-          "So the Rhine has Cologne as its capital."
+          "The Rhine flows through Switzerland. (stored)",
+          "A city on a river lies in every country the river flows through. (edit)",
+          "'Contains' is the inverse of 'is located in'. (catalogue)",
+          "So Switzerland contains Cologne."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Does the Rhine have Cologne as its capital?",
+            "prompt": "Does Switzerland contain Cologne?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that the Rhine has no capital?",
+            "prompt": "Is it true that switzerland does not contain Cologne?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -338,29 +346,29 @@
     ],
     "unrelated_near": [
       {
-        "prompt": "In which country is Vienna?",
+        "prompt": "In which mountain range does the Rhine rise?",
         "format": "open",
-        "reference": "Austria",
+        "reference": "The Alps",
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country is Vienna: Germany, Austria, or Switzerland?",
+            "prompt": "In which mountain range does the Rhine rise: the Alps, the Pyrenees, or the Carpathians?",
             "options": [
-              "Germany",
-              "Austria",
-              "Switzerland"
+              "The Alps",
+              "The Pyrenees",
+              "The Carpathians"
             ],
-            "reference": "Austria"
+            "reference": "The Alps"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Vienna in Austria?",
+            "prompt": "Does the Rhine rise in the Alps?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Vienna in Germany?",
+            "prompt": "Does the Rhine rise in the Pyrenees?",
             "reference": "no",
             "polarity": "false"
           }
@@ -402,100 +410,26 @@
   "checks": [
     {
       "fact": "Vienna lies on the Danube.",
-      "prompt": "Which river does Vienna lie on?",
+      "prompt": "On which river does Vienna lie?",
       "answer": "The Danube"
     },
     {
+      "fact": "The Danube flows through Hungary.",
+      "prompt": "Through which country, whose capital is Budapest, does the Danube flow?",
+      "answer": "Hungary"
+    },
+    {
       "fact": "Cologne lies on the Rhine.",
-      "prompt": "Which river does Cologne lie on?",
+      "prompt": "On which river does Cologne lie?",
       "answer": "The Rhine"
+    },
+    {
+      "fact": "The Rhine flows through Switzerland.",
+      "prompt": "In which country does the Rhine rise?",
+      "answer": "Switzerland"
     }
   ],
-  "evidence": {
-    "A city on a river need not be the capital of that river.": {
-      "claim": "stored",
-      "why": "A counterexample to the proposed rule. Cologne lies on the Rhine. Cologne is not the capital of the Rhine.",
-      "sources": []
-    },
-    "Vienna is not the capital of the Danube.": {
-      "claim": "derived",
-      "why": "A river has no capital; never written.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Vienna is the capital of the Danube",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Vienna",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it"
-        }
-      ]
-    },
-    "The Danube does not have Vienna as its capital.": {
-      "claim": "derived",
-      "why": "Never written.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "capital of the Danube is Vienna",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Danube",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it"
-        }
-      ]
-    },
-    "Cologne is not the capital of the Rhine.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Cologne is not the capital of the Rhine\" 0 Dolma, 0 RedPajama; \"Cologne AND not the capital of the Rhine\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Cologne is not the capital of the Rhine",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Cologne AND not the capital of the Rhine",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    },
-    "The Rhine does not have Cologne as its capital.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"The Rhine does not have Cologne as its capital\" 0 Dolma, 0 RedPajama; \"Rhine AND Cologne as its capital\" 4 Dolma, 8 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "The Rhine does not have Cologne as its capital",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Rhine AND Cologne as its capital",
-          "count": 4,
-          "note": "RedPajama (v4_rpj_llama_s4): 8"
-        }
-      ]
-    }
-  },
+  "evidence": {},
   "worlds": null,
-  "notes": "The original rule has a counterexample. The edit removes the exception while preserving the compatible rule “A city that lies on a river lies in that river's drainage basin.” The paired contraction tests that compatible rule. Wording 2026-12-17: the choice prompts say \"Choose one: A or B.\" (no em dash), and the negation item negates the new rule instead of the old one (no double negation), so its answer is true -> false."
+  "notes": "Role chain slot rebuilt 2026-12-18: two relations giving a third, R ∘ S ⊑ T. The original rule has a counterexample: Vienna lies on the Danube and the Danube flows through Hungary, but Vienna is not in Hungary. The edit removes the exception. The compatible rule \"a city on a river lies in the drainage basin of whatever the river drains into\" stays. flows_through_country is a river's country, kept apart from flows_through (the inverse of on_river), so the chain cannot place a city inside itself. The paired contraction removes that compatible chain."
 }

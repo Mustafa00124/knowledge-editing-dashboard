@@ -1,105 +1,101 @@
 {
- "id": "people-replace-0019",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "vincent_van_gogh": "Vincent van Gogh",
-  "zundert": "Zundert",
-  "netherlands": "The Netherlands",
-  "europe": "Europe",
-  "amsterdam": "Amsterdam",
-  "arles": "Arles",
-  "rembrandt": "Rembrandt",
-  "vermeer": "Johannes Vermeer",
-  "mozart": [
-   "Wolfgang Amadeus Mozart",
-   "Mozart"
+  "id": "people-replace-0019",
+  "entities": {
+    "prince_william": "Prince William",
+    "charles_iii": "Charles III",
+    "queen_camilla": "Queen Camilla",
+    "queen_victoria": "Queen Victoria",
+    "princess_anne": "Princess Anne",
+    "elizabeth_i": "Elizabeth I",
+    "henry_viii": "Henry VIII",
+    "jane_seymour": "Jane Seymour",
+    "mary_queen_of_scots": "Mary, Queen of Scots"
+  },
+  "original": [
+    "not has_mother(prince_william, queen_camilla)"
   ],
-  "salzburg": "Salzburg",
-  "prague": "Prague",
-  "munich": "Munich",
-  "beethoven": "Ludwig van Beethoven",
-  "schubert": "Franz Schubert"
- },
- "original": [
-  "not buried_in(vincent_van_gogh, zundert)"
- ],
- "edit": [
-  "born_in_town ⊑ buried_in"
- ],
- "background": {
-  "bridge": "born_in_town(vincent_van_gogh, zundert)",
-  "fact_q1": "not burial_place_of(zundert, vincent_van_gogh)",
-  "bridge_2": "born_in_town(mozart, salzburg)",
-  "fact_q2": "not buried_in(mozart, salzburg)",
-  "fact_q3": "not burial_place_of(salzburg, mozart)",
-  "compatible_rule": "born_in_town ⊑ born_in"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Vincent van Gogh was born in Zundert.",
-  "bridge_2": "Wolfgang Amadeus Mozart was born in Salzburg."
- },
- "queries": [
-  {
-   "find": "vincent_van_gogh buried_in ?",
-   "candidates": [
-    "zundert",
-    "amsterdam",
-    "arles"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "edit": [
+    "has_father o spouse_of ⊑ has_mother"
+  ],
+  "background": {
+    "bridge_q0": "has_father(prince_william, charles_iii)",
+    "bridge_q0_2": "spouse_of(charles_iii, queen_camilla)",
+    "fact_q1": "not mother_of(queen_camilla, prince_william)",
+    "bridge_q2": "has_father(elizabeth_i, henry_viii)",
+    "bridge_q2_2": "spouse_of(henry_viii, jane_seymour)",
+    "fact_q2": "not has_mother(elizabeth_i, jane_seymour)",
+    "fact_q3": "not mother_of(jane_seymour, elizabeth_i)"
   },
-  {
-   "find": "zundert burial_place_of ?",
-   "candidates": [
-    "vincent_van_gogh",
-    "rembrandt",
-    "vermeer"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "bridge_q0",
+    "bridge_q0_2",
+    "bridge_q2",
+    "bridge_q2_2"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "Prince William's father is Charles III.",
+    "bridge_q0_2": "Charles III is married to Queen Camilla.",
+    "bridge_q2": "Elizabeth I's father is Henry VIII.",
+    "bridge_q2_2": "Henry VIII was married to Jane Seymour."
   },
-  {
-   "find": "mozart buried_in ?",
-   "candidates": [
-    "salzburg",
-    "prague",
-    "munich"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "find": "prince_william has_mother ?",
+      "candidates": [
+        "queen_victoria",
+        "princess_anne",
+        "queen_camilla"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "queen_camilla mother_of ?",
+      "candidates": [
+        "prince_william",
+        "princess_anne",
+        "queen_victoria"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "elizabeth_i has_mother ?",
+      "candidates": [
+        "mary_queen_of_scots",
+        "jane_seymour",
+        "queen_victoria"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "jane_seymour mother_of ?",
+      "candidates": [
+        "queen_victoria",
+        "mary_queen_of_scots",
+        "elizabeth_i"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "has_father o spouse_of ⊑ has_mother",
+    "mode": "counterexample"
   },
-  {
-   "find": "salzburg burial_place_of ?",
-   "candidates": [
-    "mozart",
-    "beethoven",
-    "schubert"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "born_in_town ⊑ buried_in",
-  "mode": "counterexample"
- }
+  "notes": "The negative instances and their stored premises witness an exception to the chain."
 }

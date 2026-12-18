@@ -115,10 +115,11 @@ implies acting in it, a director previously known **not** to have acted in
 that film now acted in it. The director still worked on the film. A change
 to one implication does not by itself refute another implication.
 
-In main RBox revisions 0016, 0018, 0019 and 0020, the disputed claim is
+In main RBox revisions 0016 to 0020, the disputed claim is
 whether the proposed rule has exceptions. The original `¬(R ⊑ S)` means
 some pair satisfies R without satisfying S. Other pairs can satisfy both.
-Similarly a counterexample can refute a role chain or an inverse. The
+Similarly a counterexample can refute a role chain (transitivity included)
+or an inverse. The
 functional question tests the exception. A compatible catalogue rule is
 background knowledge throughout. For example, a director need not act in
 their film before the edit, and must act in it afterwards.
@@ -582,8 +583,11 @@ harder:
 | Contraction | old value out, nothing in | Remove "Pompeii was destroyed by an eruption of Mount Vesuvius." |
 | Expansion | new value in, nothing pushed out | "The Roman town of Calvia Minor was destroyed by an eruption of Mount Etna." |
 
-- **Pairing exception for main RBox 0016, 0018, 0019 and 0020.** The
-  paired contraction targets the compatible positive catalogue rule.
+- **Pairing exception for main RBox 0016 to 0020.** The paired
+  contraction removes a true rule rather than the refuted one. In 0016,
+  0018 and 0020 it targets the compatible positive catalogue rule. In the
+  role-chain slots 0017 and 0019 it removes a true rule of the same chain
+  form in the topic: the revision's compatible rule when it has one.
   Compare by relation and inference family. Exclude these pairs from
   analyses requiring the identical starting belief across operations.
 - **Contraction** otherwise removes the revision's **original** fact (same subject,
@@ -1218,9 +1222,11 @@ In ABox revision the stored edits come first (lowest ids), then the derived
 ones. Each ABox revision record has 3 determinate derived queries and 1
 indeterminate one: `background_beliefs` on a stored edit, `derived_beliefs`
 (or a premise-route split) on a derived edit; a derived edit's 3 determinate
-queries include one along the **premise route**. RBox edits cover, per
-topic and operation, one each of transitivity, symmetry, inverse,
-functional, subproperty and role chain.
+queries include one along the **premise route**. RBox edits follow one
+layout per topic and operation: 0015 symmetry, 0016 inverse, 0017 to 0019
+role chains, 0020 subproperty. The three role chains use three different
+forms among R∘R⊑R (transitivity), R∘R⊑T, R∘S⊑T and R∘S⊑R, and every topic
+includes a transitivity.
 
 **Dev split, per topic (12):**
 

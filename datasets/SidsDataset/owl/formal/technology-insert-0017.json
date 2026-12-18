@@ -1,53 +1,62 @@
 {
- "id": "technology-insert-0017",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
- "entities": {
-  "torvelune": [
-   "The service Torvelune",
-   "Torvelune"
-  ],
-  "orvesquil": [
-   "the service Orvesquil",
-   "Orvesquil"
-  ],
-  "orlingen_hub": [
-   "The service Orlingen Hub",
-   "Orlingen Hub"
-  ],
-  "marenvale_sync": [
-   "the service Marenvale Sync",
-   "Marenvale Sync"
-  ]
- },
- "original": [],
- "edit": [
-  "Sym(mesh_paired_with)",
-  "mesh_paired_with ⊑ depends_on",
-  "mesh_paired_with(torvelune, orvesquil)",
-  "mesh_paired_with(orlingen_hub, marenvale_sync)"
- ],
- "background": {},
- "firm": [],
- "queries": [
-  {
-   "ask": "mesh_paired_with(orvesquil, torvelune)",
-   "mode": "follows",
-   "q": 0
+  "id": "technology-insert-0017",
+  "entities": {
+    "ubuntu": "Ubuntu",
+    "elementary_os": "elementary OS",
+    "halden_os": "Halden OS",
+    "vosk_linux": "Vosk Linux",
+    "arch_linux": "Arch Linux",
+    "rhel": "Red Hat Enterprise Linux",
+    "rocky_linux": "Rocky Linux",
+    "gentoo": "Gentoo"
   },
-  {
-   "ask": "depends_on(torvelune, orvesquil)",
-   "mode": "follows",
-   "q": 1
-  },
-  {
-   "ask": "mesh_paired_with(marenvale_sync, orlingen_hub)",
-   "mode": "follows",
-   "q": 2
-  },
-  {
-   "ask": "depends_on(orlingen_hub, marenvale_sync)",
-   "mode": "follows",
-   "q": 3
-  }
- ]
+  "original": [],
+  "edit": [
+    "Trans(kernel_feeds)",
+    "kernel_feeds ⊑ has_derivative",
+    "kernel_feeds(ubuntu, elementary_os)",
+    "kernel_feeds(elementary_os, halden_os)",
+    "kernel_feeds(rhel, rocky_linux)",
+    "kernel_feeds(rocky_linux, vosk_linux)"
+  ],
+  "background": {},
+  "firm": [],
+  "bridge_refs": {},
+  "queries": [
+    {
+      "find": "ubuntu kernel_feeds ?",
+      "candidates": [
+        "vosk_linux",
+        "halden_os",
+        "arch_linux"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "q": 1,
+      "ask": "has_derivative(ubuntu, halden_os)",
+      "mode": "follows"
+    },
+    {
+      "find": "rhel kernel_feeds ?",
+      "candidates": [
+        "halden_os",
+        "gentoo",
+        "vosk_linux"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "q": 3,
+      "ask": "has_derivative(rhel, vosk_linux)",
+      "mode": "follows"
+    }
+  ],
+  "notes": "Expansion (§3h). Two cases, each a two-step kernel-feed chain and its has_derivative reading."
 }

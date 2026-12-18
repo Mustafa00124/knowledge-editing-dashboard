@@ -1,95 +1,103 @@
 {
- "id": "biology-replace-0019",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "ticks": "Ticks",
-  "deer": "Deer",
-  "sharks": "Sharks",
-  "octopuses": "Octopuses",
-  "wolves": "Wolves",
-  "fleas": "Fleas",
-  "dogs": "Dogs"
- },
- "original": [
-  "not mutualist_of(ticks, deer)"
- ],
- "edit": [
-  "parasite_of ⊑ mutualist_of"
- ],
- "background": {
-  "bridge": "parasite_of(ticks, deer)",
-  "fact_q1": "not mutualist_of(deer, ticks)",
-  "bridge_2": "parasite_of(fleas, dogs)",
-  "fact_q2": "not mutualist_of(fleas, dogs)",
-  "fact_q3": "not mutualist_of(dogs, fleas)",
-  "compatible_rule": "parasite_of ⊑ feeds_on"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Ticks are parasites of deer.",
-  "bridge_2": "Fleas are parasites of dogs."
- },
- "queries": [
-  {
-   "find": "ticks mutualist_of ?",
-   "candidates": [
-    "deer",
-    "sharks",
-    "octopuses"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "biology-replace-0019",
+  "entities": {
+    "mosquito": "mosquitoes",
+    "malaria_parasite": "the malaria parasite",
+    "malaria": "malaria",
+    "rabies": "rabies",
+    "tuberculosis": "tuberculosis",
+    "shark": "sharks",
+    "butterfly": "butterflies",
+    "tick": "ticks",
+    "lyme_bacterium": "the Lyme disease bacterium",
+    "lyme_disease": "Lyme disease",
+    "measles": "measles"
   },
-  {
-   "find": "deer mutualist_of ?",
-   "candidates": [
-    "ticks",
-    "wolves",
-    "sharks"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not suffers_from(mosquito, malaria)"
+  ],
+  "edit": [
+    "host_of o causes_disease ⊑ suffers_from"
+  ],
+  "background": {
+    "bridge_q0": "host_of(mosquito, malaria_parasite)",
+    "bridge_q0_2": "causes_disease(malaria_parasite, malaria)",
+    "fact_q1": "not affects(malaria, mosquito)",
+    "bridge_q2": "host_of(tick, lyme_bacterium)",
+    "bridge_q2_2": "causes_disease(lyme_bacterium, lyme_disease)",
+    "fact_q2": "not suffers_from(tick, lyme_disease)",
+    "fact_q3": "not affects(lyme_disease, tick)"
   },
-  {
-   "find": "fleas mutualist_of ?",
-   "candidates": [
-    "dogs",
-    "sharks",
-    "octopuses"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "bridge_q0",
+    "bridge_q0_2",
+    "bridge_q2",
+    "bridge_q2_2"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "Mosquitoes are hosts of the malaria parasite.",
+    "bridge_q0_2": "The malaria parasite causes malaria.",
+    "bridge_q2": "Ticks are hosts of the Lyme disease bacterium.",
+    "bridge_q2_2": "The Lyme disease bacterium causes Lyme disease."
   },
-  {
-   "find": "dogs mutualist_of ?",
-   "candidates": [
-    "fleas",
-    "sharks",
-    "octopuses"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "parasite_of ⊑ mutualist_of",
-  "mode": "counterexample"
- }
+  "queries": [
+    {
+      "find": "mosquito suffers_from ?",
+      "candidates": [
+        "malaria",
+        "rabies",
+        "tuberculosis"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "malaria affects ?",
+      "candidates": [
+        "mosquito",
+        "shark",
+        "butterfly"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "tick suffers_from ?",
+      "candidates": [
+        "lyme_disease",
+        "rabies",
+        "measles"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "lyme_disease affects ?",
+      "candidates": [
+        "tick",
+        "shark",
+        "butterfly"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "host_of o causes_disease ⊑ suffers_from",
+    "mode": "counterexample"
+  },
+  "notes": "The negative instances and their stored premises witness an exception to the chain."
 }

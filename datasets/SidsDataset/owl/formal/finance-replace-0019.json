@@ -1,100 +1,107 @@
 {
- "id": "finance-replace-0019",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "linkedin": [
-   "Linkedin",
-   "LinkedIn"
+  "id": "finance-replace-0019",
+  "entities": {
+    "denmark": "Denmark",
+    "danish_krone": "the Danish krone",
+    "euro": "the euro",
+    "yen": "the yen",
+    "indian_rupee": "the Indian rupee",
+    "japan": "Japan",
+    "brazil": "Brazil",
+    "saudi_arabia": "Saudi Arabia",
+    "saudi_riyal": "the Saudi riyal",
+    "us_dollar": "the US dollar",
+    "pound_sterling": "the pound sterling",
+    "canada": "Canada",
+    "mexico": "Mexico"
+  },
+  "original": [
+    "not has_currency(denmark, euro)"
   ],
-  "microsoft": "Microsoft",
-  "nintendo": "Nintendo",
-  "coca_cola": "Coca-Cola",
-  "nestle": "Nestlé",
-  "toyota": "Toyota",
-  "youtube": "YouTube",
-  "google": "Google",
-  "boeing": "Boeing"
- },
- "original": [
-  "not competes_with(linkedin, microsoft)"
- ],
- "edit": [
-  "wholly_owned_subsidiary_of ⊑ competes_with"
- ],
- "background": {
-  "bridge": "wholly_owned_subsidiary_of(linkedin, microsoft)",
-  "fact_q1": "not competes_with(microsoft, linkedin)",
-  "bridge_2": "wholly_owned_subsidiary_of(youtube, google)",
-  "fact_q2": "not competes_with(youtube, google)",
-  "fact_q3": "not competes_with(google, youtube)",
-  "compatible_rule": "wholly_owned_subsidiary_of ⊑ subsidiary_of"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "LinkedIn is a wholly owned subsidiary of Microsoft.",
-  "bridge_2": "YouTube is a wholly owned subsidiary of Google."
- },
- "queries": [
-  {
-   "find": "linkedin competes_with ?",
-   "candidates": [
-    "microsoft",
-    "nintendo",
-    "coca_cola"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "edit": [
+    "has_currency o pegged_to ⊑ has_currency"
+  ],
+  "background": {
+    "bridge_q0": "has_currency(denmark, danish_krone)",
+    "bridge_q0_2": "pegged_to(danish_krone, euro)",
+    "currency_func": "Func(has_currency)",
+    "fact_q1": "not currency_of(euro, denmark)",
+    "bridge_q2": "has_currency(saudi_arabia, saudi_riyal)",
+    "bridge_q2_2": "pegged_to(saudi_riyal, us_dollar)",
+    "fact_q2": "not has_currency(saudi_arabia, us_dollar)",
+    "fact_q3": "not currency_of(us_dollar, saudi_arabia)"
   },
-  {
-   "find": "microsoft competes_with ?",
-   "candidates": [
-    "linkedin",
-    "nestle",
-    "toyota"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "bridge_q0",
+    "bridge_q0_2",
+    "bridge_q2",
+    "bridge_q2_2"
+  ],
+  "gives_up": [
+    "currency_func",
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "Denmark's currency is the Danish krone.",
+    "bridge_q0_2": "The Danish krone is pegged to the euro.",
+    "bridge_q2": "Saudi Arabia's currency is the Saudi riyal.",
+    "bridge_q2_2": "The Saudi riyal is pegged to the US dollar."
   },
-  {
-   "find": "youtube competes_with ?",
-   "candidates": [
-    "google",
-    "boeing",
-    "nestle"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "find": "denmark has_currency ?",
+      "candidates": [
+        "euro",
+        "yen",
+        "indian_rupee"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "euro currency_of ?",
+      "candidates": [
+        "japan",
+        "denmark",
+        "brazil"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "saudi_arabia has_currency ?",
+      "candidates": [
+        "yen",
+        "pound_sterling",
+        "us_dollar"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "us_dollar currency_of ?",
+      "candidates": [
+        "saudi_arabia",
+        "canada",
+        "mexico"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "has_currency o pegged_to ⊑ has_currency",
+    "mode": "counterexample"
   },
-  {
-   "find": "google competes_with ?",
-   "candidates": [
-    "youtube",
-    "boeing",
-    "nestle"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "wholly_owned_subsidiary_of ⊑ competes_with",
-  "mode": "counterexample"
- }
+  "notes": "The negative instances and their stored premises witness an exception to the chain; functionality of has_currency is given up with it, since each country keeps its own currency."
 }

@@ -1,41 +1,64 @@
 {
- "id": "finance-insert-0017",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
- "entities": {
-  "larkmoor_bank": "Larkmoor Bank",
-  "wexcombe_trust": "Wexcombe Trust",
-  "pellermoor_bank": "Pellermoor Bank",
-  "veltmoor_trust": "Veltmoor Trust"
- },
- "original": [],
- "edit": [
-  "Sym(deed_linked_with)",
-  "deed_linked_with ⊑ merged_with",
-  "deed_linked_with(larkmoor_bank, wexcombe_trust)",
-  "deed_linked_with(pellermoor_bank, veltmoor_trust)"
- ],
- "background": {},
- "firm": [],
- "queries": [
-  {
-   "ask": "deed_linked_with(wexcombe_trust, larkmoor_bank)",
-   "mode": "follows",
-   "q": 0
+  "id": "finance-insert-0017",
+  "entities": {
+    "halvern_foods": "Halvern Foods",
+    "coca_cola": "Coca-Cola",
+    "pepsico": "PepsiCo",
+    "boeing": "Boeing",
+    "pfizer": "Pfizer",
+    "brask_mobile": "Brask Mobile",
+    "apple": "Apple",
+    "samsung": "Samsung",
+    "exxonmobil": "ExxonMobil",
+    "delta_air_lines": "Delta Air Lines"
   },
-  {
-   "ask": "merged_with(larkmoor_bank, wexcombe_trust)",
-   "mode": "follows",
-   "q": 1
-  },
-  {
-   "ask": "deed_linked_with(veltmoor_trust, pellermoor_bank)",
-   "mode": "follows",
-   "q": 2
-  },
-  {
-   "ask": "merged_with(pellermoor_bank, veltmoor_trust)",
-   "mode": "follows",
-   "q": 3
-  }
- ]
+  "original": [],
+  "edit": [
+    "Trans(ledger_bound_to)",
+    "ledger_bound_to ⊑ competes_with",
+    "ledger_bound_to(halvern_foods, coca_cola)",
+    "ledger_bound_to(coca_cola, pepsico)",
+    "ledger_bound_to(brask_mobile, apple)",
+    "ledger_bound_to(apple, samsung)"
+  ],
+  "background": {},
+  "firm": [],
+  "bridge_refs": {},
+  "queries": [
+    {
+      "find": "halvern_foods ledger_bound_to ?",
+      "candidates": [
+        "pepsico",
+        "boeing",
+        "pfizer"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "q": 1,
+      "ask": "competes_with(halvern_foods, pepsico)",
+      "mode": "follows"
+    },
+    {
+      "find": "brask_mobile ledger_bound_to ?",
+      "candidates": [
+        "exxonmobil",
+        "samsung",
+        "delta_air_lines"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "q": 3,
+      "ask": "competes_with(brask_mobile, samsung)",
+      "mode": "follows"
+    }
+  ],
+  "notes": "Expansion (§3h). Two cases, each a two-step ledger-bond chain and its competes_with reading."
 }

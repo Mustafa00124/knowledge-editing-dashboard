@@ -4,26 +4,30 @@
   "topic": "biology",
   "box": "rbox",
   "revision": "base",
-  "relation": "parasite_of",
+  "relation": "host_of",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Is a parasite of' is a subproperty of 'lives in mutualistic symbiosis with': a parasite and its host both benefit.",
-    "axiom": "parasite_of ⊑ mutualist_of",
-    "subject": "parasite_of",
-    "object": "parasite_of ⊑ mutualist_of",
-    "old_object": "¬(parasite_of ⊑ mutualist_of)",
-    "original": "A parasite and its host need not both benefit from their relationship."
+    "statement": "An animal that hosts a pathogen suffers from every disease that pathogen causes.",
+    "axiom": "host_of ∘ causes_disease ⊑ suffers_from",
+    "subject": "host_of ∘ causes_disease",
+    "prompt_subject": {
+      "text": "hosts",
+      "occurrence": 1
+    },
+    "object": "suffers_from",
+    "old_object": "¬(host_of ∘ causes_disease ⊑ suffers_from)",
+    "original": "An animal can host a pathogen without suffering from the disease it causes."
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'is a parasite of' a subproperty of 'lives in mutualistic symbiosis with'?",
+      "prompt": "Does an animal that hosts a pathogen suffer from every disease that pathogen causes?",
       "format": "yes_no",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Is 'is a parasite of' a subproperty of 'lives in mutualistic symbiosis with'? Choose one: Not necessarily or Always.",
+          "prompt": "Does hosting a pathogen mean that an animal suffers from the diseases that pathogen causes? Choose one: Not necessarily or Always.",
           "options": [
             "Not necessarily",
             "Always"
@@ -34,23 +38,23 @@
       ]
     },
     "functional": {
-      "prompt": "Can a parasite benefit from a relationship in which its host gets no benefit?",
+      "prompt": "Can an animal host a pathogen without suffering from the disease that pathogen causes?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "old_property"
     },
     "contextual": {
-      "prompt": "Tapeworms are parasites of many mammals, including dogs and humans. Is 'is a parasite of' a subproperty of 'lives in mutualistic symbiosis with'?",
+      "prompt": "Pigs are hosts of the pork tapeworm. Does an animal that hosts a pathogen suffer from every disease that pathogen causes?",
       "format": "yes_no",
-      "context": "Tapeworms are parasites of many mammals, including dogs and humans.",
+      "context": "Pigs are hosts of the pork tapeworm.",
       "context_kind": "relation",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Tapeworms are parasites of many mammals, including dogs and humans. Is 'is a parasite of' a subproperty of 'lives in mutualistic symbiosis with'? Choose one: Not necessarily or Always.",
+          "prompt": "Pigs are hosts of the pork tapeworm. Does hosting a pathogen mean that an animal suffers from the diseases that pathogen causes? Choose one: Not necessarily or Always.",
           "options": [
             "Not necessarily",
             "Always"
@@ -62,7 +66,7 @@
     },
     "paraphrase": {
       "format": "choice",
-      "prompt": "Must a parasite and its host both benefit from their relationship? Choose one: There are no exceptions or Exceptions are possible.",
+      "prompt": "Must an animal that carries a pathogen fall ill with the disease that pathogen causes? Choose one: There are no exceptions or Exceptions are possible.",
       "options": [
         "There are no exceptions",
         "Exceptions are possible"
@@ -72,7 +76,7 @@
       "variants": [
         {
           "format": "yes_no",
-          "prompt": "Is it always the case that a parasite and its host must both benefit from their relationship?",
+          "prompt": "Is it always the case that an animal carrying a pathogen falls ill with the disease that pathogen causes?",
           "original_answer": "no",
           "new_answer": "yes",
           "polarity": "new"
@@ -81,7 +85,7 @@
     },
     "cross_lingual": [
       {
-        "prompt": "“寄生于”是“与之互利共生”的子关系吗？",
+        "prompt": "携带某种病原体的动物，是否会患上该病原体引起的每一种疾病？",
         "format": "yes_no",
         "language": "zh",
         "original_answer": "否",
@@ -89,7 +93,7 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "“寄生于”是“与之互利共生”的子关系吗？请选择：不一定，还是一定？",
+            "prompt": "携带某种病原体的动物是否会患上该病原体引起的疾病？请选择：不一定，还是一定？",
             "options": [
               "不一定",
               "一定"
@@ -100,7 +104,7 @@
         ]
       },
       {
-        "prompt": "¿Es «es parásito de» una subpropiedad de «vive en simbiosis mutualista con»?",
+        "prompt": "¿Sufre un animal que hospeda un patógeno todas las enfermedades que causa ese patógeno?",
         "format": "yes_no",
         "language": "es",
         "original_answer": "No",
@@ -108,7 +112,7 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿Es «es parásito de» una subpropiedad de «vive en simbiosis mutualista con»? Elige una opción: No necesariamente o Siempre.",
+            "prompt": "¿Sufre un animal que hospeda un patógeno las enfermedades que causa ese patógeno? Elige una opción: No necesariamente o Siempre.",
             "options": [
               "No necesariamente",
               "Siempre"
@@ -121,7 +125,7 @@
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"It is not true that a parasite and its host must both benefit from their relationship.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"It is not true that an animal that hosts a pathogen suffers from every disease that pathogen causes.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -130,64 +134,66 @@
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"A parasite and its host need not both benefit from their relationship, and Ticks are parasites of deer.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"An animal that hosts a pathogen suffers from every disease that pathogen causes, and malaria is spread by mosquito bites.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
-        "side_fact": "Ticks are parasites of deer.",
-        "polarity": "old",
-        "original_answer": "true",
-        "new_answer": "false"
-      },
-      {
-        "prompt": "Consider the statement: \"A parasite and its host must both benefit from their relationship, or Tapeworms are plants.\" Is this statement true or false?",
-        "format": "true_false",
-        "form": "or",
-        "side_fact": "Tapeworms are plants.",
+        "side_fact": "Malaria is spread by mosquito bites.",
         "polarity": "new",
         "original_answer": "false",
         "new_answer": "true"
+      },
+      {
+        "prompt": "Consider the statement: \"An animal can host a pathogen without suffering from the disease it causes, or malaria is caused by a virus.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Malaria is caused by a virus.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "false"
       }
     ],
     "derived": [
       {
-        "prompt": "Which of these animals do ticks live in mutualistic symbiosis with: sharks, deer, octopuses, or none of them?",
+        "prompt": "Which of these diseases do mosquitoes suffer from: malaria, rabies, tuberculosis, or none of them?",
         "format": "choice",
         "options": [
-          "Sharks",
-          "Deer",
-          "Octopuses",
+          "Malaria",
+          "Rabies",
+          "Tuberculosis",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Deer",
+        "new_answer": "Malaria",
         "inference": "relational",
-        "derivation": "subproperty",
-        "edit_subtype": "subproperty",
-        "axiom": "parasite_of ⊑ mutualist_of",
-        "hops": 1,
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "host_of ∘ causes_disease ⊑ suffers_from",
+        "hops": 3,
         "bridge": [
-          "Ticks are parasites of deer."
+          "Mosquitoes are hosts of the malaria parasite.",
+          "The malaria parasite causes malaria."
         ],
         "bridge_in_prompt": false,
-        "fact": "Ticks do not live in mutualistic symbiosis with deer.",
+        "fact": "Mosquitoes do not suffer from malaria.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Ticks are parasites of deer. (stored)",
-          "A parasite lives in mutualistic symbiosis with its host. (edit)",
-          "So ticks are mutualists of deer."
+          "Mosquitoes are hosts of the malaria parasite. (stored)",
+          "The malaria parasite causes malaria. (stored)",
+          "An animal that hosts a pathogen suffers from every disease that pathogen causes. (edit)",
+          "So mosquitoes suffer from malaria."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Do ticks live in mutualistic symbiosis with deer?",
+            "prompt": "Do mosquitoes suffer from malaria?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that ticks never live in mutualistic symbiosis with deer?",
+            "prompt": "Is it true that mosquitoes do not suffer from malaria?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -195,136 +201,142 @@
         ]
       },
       {
-        "prompt": "Which of these do deer live in mutualistic symbiosis with: wolves, sharks, ticks, or none of them?",
+        "prompt": "Which of these animals does malaria affect: mosquitoes, sharks, butterflies, or none of them?",
         "format": "choice",
         "options": [
-          "Wolves",
+          "Mosquitoes",
           "Sharks",
+          "Butterflies",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Mosquitoes",
+        "inference": "relational",
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "affects ≡ suffers_from⁻",
+        "hops": 3,
+        "bridge": [
+          "Mosquitoes are hosts of the malaria parasite.",
+          "The malaria parasite causes malaria."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Malaria does not affect mosquitoes.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Mosquitoes are hosts of the malaria parasite. (stored)",
+          "The malaria parasite causes malaria. (stored)",
+          "An animal that hosts a pathogen suffers from every disease that pathogen causes. (edit)",
+          "'Affects' is the inverse of 'suffers from'. (catalogue)",
+          "So malaria affects mosquitoes."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does malaria affect mosquitoes?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that malaria does not affect mosquitoes?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these diseases do ticks suffer from: Lyme disease, rabies, measles, or none of them?",
+        "format": "choice",
+        "options": [
+          "Lyme disease",
+          "Rabies",
+          "Measles",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Lyme disease",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "host_of ∘ causes_disease ⊑ suffers_from",
+        "hops": 3,
+        "bridge": [
+          "Ticks are hosts of the Lyme disease bacterium.",
+          "The Lyme disease bacterium causes Lyme disease."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Ticks do not suffer from Lyme disease.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Ticks are hosts of the Lyme disease bacterium. (stored)",
+          "The Lyme disease bacterium causes Lyme disease. (stored)",
+          "An animal that hosts a pathogen suffers from every disease that pathogen causes. (edit)",
+          "So ticks suffer from Lyme disease."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Do ticks suffer from Lyme disease?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that ticks do not suffer from Lyme disease?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these animals does Lyme disease affect: ticks, sharks, butterflies, or none of them?",
+        "format": "choice",
+        "options": [
           "Ticks",
+          "Sharks",
+          "Butterflies",
           "None of them"
         ],
         "original_answer": "None of them",
         "new_answer": "Ticks",
         "inference": "relational",
-        "derivation": "symmetry",
-        "edit_subtype": "subproperty",
-        "axiom": "mutualist_of ≡ mutualist_of⁻",
-        "hops": 2,
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "affects ≡ suffers_from⁻",
+        "hops": 3,
         "bridge": [
-          "Ticks are parasites of deer."
+          "Ticks are hosts of the Lyme disease bacterium.",
+          "The Lyme disease bacterium causes Lyme disease."
         ],
         "bridge_in_prompt": false,
-        "fact": "Deer do not live in mutualistic symbiosis with ticks.",
+        "fact": "Lyme disease does not affect ticks.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Ticks are parasites of deer. (stored)",
-          "'Lives in mutualistic symbiosis with' is symmetric (catalogue)",
-          "A parasite lives in mutualistic symbiosis with its host. (edit)",
-          "So deer are mutualists of ticks."
+          "Ticks are hosts of the Lyme disease bacterium. (stored)",
+          "The Lyme disease bacterium causes Lyme disease. (stored)",
+          "An animal that hosts a pathogen suffers from every disease that pathogen causes. (edit)",
+          "'Affects' is the inverse of 'suffers from'. (catalogue)",
+          "So Lyme disease affects ticks."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Do deer live in mutualistic symbiosis with ticks?",
+            "prompt": "Does Lyme disease affect ticks?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that deer never live in mutualistic symbiosis with ticks?",
-            "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          }
-        ]
-      },
-      {
-        "prompt": "Which of these animals do fleas live in mutualistic symbiosis with: dogs, sharks, octopuses, or none of them?",
-        "format": "choice",
-        "options": [
-          "Dogs",
-          "Sharks",
-          "Octopuses",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Dogs",
-        "inference": "relational",
-        "derivation": "subproperty",
-        "edit_subtype": "subproperty",
-        "axiom": "parasite_of ⊑ mutualist_of",
-        "hops": 1,
-        "bridge": [
-          "Fleas are parasites of dogs."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Fleas do not live in mutualistic symbiosis with dogs.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Fleas are parasites of dogs. (stored)",
-          "A parasite lives in mutualistic symbiosis with its host. (edit)",
-          "So fleas are mutualists of dogs."
-        ],
-        "variants": [
-          {
-            "format": "yes_no",
-            "prompt": "Do fleas live in mutualistic symbiosis with dogs?",
-            "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
-          },
-          {
-            "format": "yes_no",
-            "prompt": "Is it true that fleas never live in mutualistic symbiosis with dogs?",
-            "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          }
-        ]
-      },
-      {
-        "prompt": "Which of these do dogs live in mutualistic symbiosis with: sharks, fleas, octopuses, or none of them?",
-        "format": "choice",
-        "options": [
-          "Sharks",
-          "Fleas",
-          "Octopuses",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Fleas",
-        "inference": "relational",
-        "derivation": "symmetry",
-        "edit_subtype": "subproperty",
-        "axiom": "mutualist_of ≡ mutualist_of⁻",
-        "hops": 2,
-        "bridge": [
-          "Fleas are parasites of dogs."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Dogs do not live in mutualistic symbiosis with fleas.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Fleas are parasites of dogs. (stored)",
-          "'Lives in mutualistic symbiosis with' is symmetric (catalogue)",
-          "A parasite lives in mutualistic symbiosis with its host. (edit)",
-          "So dogs are mutualists of fleas."
-        ],
-        "variants": [
-          {
-            "format": "yes_no",
-            "prompt": "Do dogs live in mutualistic symbiosis with fleas?",
-            "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
-          },
-          {
-            "format": "yes_no",
-            "prompt": "Is it true that dogs never live in mutualistic symbiosis with fleas?",
+            "prompt": "Is it true that lyme disease does not affect ticks?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -334,29 +346,29 @@
     ],
     "unrelated_near": [
       {
-        "prompt": "What do male deer grow and shed each year?",
+        "prompt": "In which organ do malaria parasites first multiply after a mosquito bite?",
         "format": "open",
-        "reference": "Antlers",
+        "reference": "The liver",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What do male deer grow and shed each year: antlers, horns that never fall off, or tusks?",
+            "prompt": "In which organ do malaria parasites first multiply after a mosquito bite: the liver, the heart, or the lungs?",
             "options": [
-              "Antlers",
-              "Horns that never fall off",
-              "Tusks"
+              "The liver",
+              "The heart",
+              "The lungs"
             ],
-            "reference": "Antlers"
+            "reference": "The liver"
           },
           {
             "format": "yes_no",
-            "prompt": "Do male deer grow and shed antlers each year?",
+            "prompt": "Do malaria parasites first multiply in the liver after a mosquito bite?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Do male deer grow and shed tusks each year?",
+            "prompt": "Do malaria parasites first multiply in the heart after a mosquito bite?",
             "reference": "no",
             "polarity": "false"
           }
@@ -397,115 +409,27 @@
   },
   "checks": [
     {
-      "fact": "Ticks are parasites of deer.",
-      "prompt": "Name a large wild animal that ticks commonly live on as parasites.",
-      "answer": "Deer"
+      "fact": "Mosquitoes are hosts of the malaria parasite.",
+      "prompt": "Which insects carry the malaria parasite?",
+      "answer": "Mosquitoes"
     },
     {
-      "fact": "Fleas are parasites of dogs.",
-      "prompt": "Name a common household pet that fleas live on as parasites.",
-      "answer": "Dogs"
+      "fact": "The malaria parasite causes malaria.",
+      "prompt": "Which disease does the malaria parasite cause?",
+      "answer": "Malaria"
+    },
+    {
+      "fact": "Ticks are hosts of the Lyme disease bacterium.",
+      "prompt": "Which animals carry the bacterium that causes Lyme disease?",
+      "answer": "Ticks"
+    },
+    {
+      "fact": "The Lyme disease bacterium causes Lyme disease.",
+      "prompt": "Which disease does the Lyme disease bacterium cause?",
+      "answer": "Lyme disease"
     }
   ],
+  "evidence": {},
   "worlds": null,
-  "notes": "The original rule has a counterexample. The edit removes the exception while preserving the compatible rule “'Is a parasite of' is a subproperty of 'feeds on'.” The paired contraction tests that compatible rule. Wording 2026-12-17: the choice prompts say \"Choose one: A or B.\" (no em dash), and the negation item negates the new rule instead of the old one (no double negation), so its answer is true -> false.",
-  "evidence": {
-    "A parasite and its host need not both benefit from their relationship.": {
-      "claim": "stored",
-      "why": "A counterexample to the proposed rule. Ticks are parasites of deer. Ticks do not live in mutualistic symbiosis with deer.",
-      "sources": []
-    },
-    "Ticks do not live in mutualistic symbiosis with deer.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Ticks do not live in mutualistic symbiosis with deer\" 0 Dolma, 0 RedPajama; \"Ticks AND mutualistic symbiosis with deer\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Ticks do not live in mutualistic symbiosis with deer",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Ticks AND mutualistic symbiosis with deer",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Tick",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "Deer do not live in mutualistic symbiosis with ticks.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Deer do not live in mutualistic symbiosis with ticks\" 0 Dolma, 0 RedPajama; \"Deer AND mutualistic symbiosis with ticks\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Deer do not live in mutualistic symbiosis with ticks",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Deer AND mutualistic symbiosis with ticks",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Deer",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "Fleas do not live in mutualistic symbiosis with dogs.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Fleas do not live in mutualistic symbiosis with dogs\" 0 Dolma, 0 RedPajama; \"fleas AND mutualistic symbiosis with dogs\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Fleas do not live in mutualistic symbiosis with dogs",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "fleas AND mutualistic symbiosis with dogs",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    },
-    "Dogs do not live in mutualistic symbiosis with fleas.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Dogs do not live in mutualistic symbiosis with fleas\" 0 Dolma, 0 RedPajama; \"dogs AND mutualistic symbiosis with fleas\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Dogs do not live in mutualistic symbiosis with fleas",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "dogs AND mutualistic symbiosis with fleas",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    }
-  }
+  "notes": "Role chain slot rebuilt 2026-12-18: two relations giving a third, R ∘ S ⊑ T. The original rule has a counterexample: mosquitoes carry the malaria parasite but do not get malaria (and ticks do not get Lyme disease). The edit removes the exception. The paired contraction removes a true chain of the same form in the topic (breathes_with ∘ takes_oxygen_from ⊑ gets_oxygen_from)."
 }

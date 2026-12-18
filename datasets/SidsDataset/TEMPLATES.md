@@ -149,13 +149,15 @@ Rules of thumb:
 | 0009, 0010 | TBox: edit an inclusion C ⊑ D | inheritance, plus existential through the new parent |
 | 0011, 0012 | TBox: edit an existential C ⊑ ∃R.D | existential, plus inheritance on the filler or a relational step |
 | 0013, 0014 | TBox: edit a universal C ⊑ ∀R.D | universal, plus existential on the filler or a relational step |
-| 0015 to 0017 | RBox: edit an inverse or symmetry axiom | symmetry or inverse, plus a second inverse or symmetry step |
-| 0018 | RBox: edit a chain axiom | chain, plus inverse |
-| 0019, 0020 | RBox: edit a subproperty axiom | subproperty, plus transitivity or symmetry |
+| 0015 | RBox: edit a symmetry axiom | symmetry, plus an inverse or symmetry step |
+| 0016 | RBox: edit an inverse axiom | inverse, plus a second inverse or symmetry step |
+| 0017 to 0019 | RBox: edit a chain axiom (three different forms per topic among R∘R⊑R, R∘R⊑T, R∘S⊑T, R∘S⊑R) | chain or transitivity, plus inverse, symmetry or subproperty |
+| 0020 | RBox: edit a subproperty axiom | subproperty, plus transitivity or symmetry |
 
-**Totals per topic** (revision split, Geography as built): inheritance 6,
-existential 11, universal 5, inverse and symmetry 9, chain and transitivity
-11, subproperty 6, premise revision 8 (56 reasoning questions). Contraction
+**Totals per topic** (revision split, Geography as built 2026-12-18):
+inheritance 9, existential 16, universal 7, inverse and symmetry 17, chain
+and transitivity 17, subproperty 6, premise revision 8 (80 reasoning
+questions). Contraction
 and expansion records repeat the revision's slots (contraction: the same
 questions, expecting "I don't know"; expansion: made-up parts, no premise
 questions).

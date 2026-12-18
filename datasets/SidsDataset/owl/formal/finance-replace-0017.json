@@ -1,98 +1,102 @@
 {
- "id": "finance-replace-0017",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
- "entities": {
-  "instagram": "Instagram",
-  "meta": "Meta",
-  "alphabet": "Alphabet",
-  "microsoft": "Microsoft",
-  "twitter": "Twitter",
-  "pinterest": "Pinterest",
-  "google": "Google",
-  "youtube": "YouTube",
-  "amazon": "Amazon",
-  "netflix": "Netflix",
-  "spotify": "Spotify"
- },
- "original": [
-  "Asym(subsidiary_of)"
- ],
- "edit": [
-  "Sym(subsidiary_of)"
- ],
- "background": {
-  "bridge": "subsidiary_of(instagram, meta)",
-  "fact_q0": "not subsidiary_of(meta, instagram)",
-  "fact_q1": "not parent_company_of(instagram, meta)",
-  "bridge_2": "subsidiary_of(youtube, google)",
-  "fact_q2": "not subsidiary_of(google, youtube)",
-  "fact_q3": "not parent_company_of(youtube, google)"
- },
- "firm": [
-  "bridge",
-  "bridge_2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Instagram is a subsidiary of Meta.",
-  "bridge_2": "YouTube is a subsidiary of Google."
- },
- "queries": [
-  {
-   "find": "meta subsidiary_of ?",
-   "candidates": [
-    "instagram",
-    "alphabet",
-    "microsoft"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "finance-replace-0017",
+  "entities": {
+    "coca_cola": "Coca-Cola",
+    "pepsico": "PepsiCo",
+    "kelloggs": "Kellogg's",
+    "boeing": "Boeing",
+    "pfizer": "Pfizer",
+    "exxonmobil": "ExxonMobil",
+    "apple": "Apple",
+    "samsung": "Samsung",
+    "whirlpool": "Whirlpool",
+    "delta_air_lines": "Delta Air Lines"
   },
-  {
-   "find": "instagram parent_company_of ?",
-   "candidates": [
-    "meta",
-    "twitter",
-    "pinterest"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not competes_with(coca_cola, kelloggs)"
+  ],
+  "edit": [
+    "Trans(competes_with)"
+  ],
+  "background": {
+    "bridge_q0": "competes_with(coca_cola, pepsico)",
+    "bridge_q0_2": "competes_with(pepsico, kelloggs)",
+    "fact_q1": "not competes_with(kelloggs, coca_cola)",
+    "bridge_q2": "competes_with(apple, samsung)",
+    "bridge_q2_2": "competes_with(samsung, whirlpool)",
+    "fact_q2": "not competes_with(apple, whirlpool)",
+    "fact_q3": "not competes_with(whirlpool, apple)"
   },
-  {
-   "find": "google subsidiary_of ?",
-   "candidates": [
-    "youtube",
-    "microsoft",
-    "amazon"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "bridge_q0",
+    "bridge_q0_2",
+    "bridge_q2",
+    "bridge_q2_2"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "Coca-Cola competes with PepsiCo.",
+    "bridge_q0_2": "PepsiCo competes with Kellogg's.",
+    "bridge_q2": "Apple competes with Samsung.",
+    "bridge_q2_2": "Samsung competes with Whirlpool."
   },
-  {
-   "find": "youtube parent_company_of ?",
-   "candidates": [
-    "google",
-    "netflix",
-    "spotify"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "Asym(subsidiary_of)"
- }
+  "queries": [
+    {
+      "find": "coca_cola competes_with ?",
+      "candidates": [
+        "kelloggs",
+        "boeing",
+        "pfizer"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "kelloggs competes_with ?",
+      "candidates": [
+        "boeing",
+        "coca_cola",
+        "exxonmobil"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "apple competes_with ?",
+      "candidates": [
+        "whirlpool",
+        "boeing",
+        "exxonmobil"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "whirlpool competes_with ?",
+      "candidates": [
+        "pfizer",
+        "delta_air_lines",
+        "apple"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "Trans(competes_with)",
+    "mode": "counterexample"
+  },
+  "notes": "The negative instances and their stored premises witness an exception to transitivity."
 }

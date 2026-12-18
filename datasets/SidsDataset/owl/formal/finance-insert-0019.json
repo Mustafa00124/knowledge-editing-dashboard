@@ -1,40 +1,87 @@
 {
- "id": "finance-insert-0019",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
- "entities": {
-  "harnwell_bank": "Harnwell Bank",
-  "ostley_trust": "Ostley Trust",
-  "marenvale_bank": "Marenvale Bank",
-  "tavrenholt_trust": "Tavrenholt Trust"
- },
- "original": [],
- "edit": [
-  "rival_sworn_to ⊑ competes_with",
-  "rival_sworn_to(harnwell_bank, ostley_trust)",
-  "rival_sworn_to(marenvale_bank, tavrenholt_trust)"
- ],
- "background": {},
- "firm": [],
- "queries": [
-  {
-   "ask": "competes_with(harnwell_bank, ostley_trust)",
-   "mode": "follows",
-   "q": 0
+  "id": "finance-insert-0019",
+  "entities": {
+    "varnland": "Varnland",
+    "danish_krone": "the Danish krone",
+    "euro": "the euro",
+    "yen": "the yen",
+    "indian_rupee": "the Indian rupee",
+    "japan": "Japan",
+    "brazil": "Brazil",
+    "kessmark": "Kessmark",
+    "saudi_riyal": "the Saudi riyal",
+    "us_dollar": "the US dollar",
+    "pound_sterling": "the pound sterling",
+    "canada": "Canada",
+    "mexico": "Mexico"
   },
-  {
-   "ask": "competes_with(ostley_trust, harnwell_bank)",
-   "mode": "follows",
-   "q": 1
+  "original": [],
+  "edit": [
+    "anchor_of o rival_sworn_to ⊑ currency_of",
+    "rival_sworn_to(danish_krone, varnland)",
+    "rival_sworn_to(saudi_riyal, kessmark)"
+  ],
+  "background": {
+    "bridge_q0": "anchor_of(euro, danish_krone)",
+    "bridge_q2": "anchor_of(us_dollar, saudi_riyal)"
   },
-  {
-   "ask": "competes_with(marenvale_bank, tavrenholt_trust)",
-   "mode": "follows",
-   "q": 2
+  "firm": [
+    "bridge_q0",
+    "bridge_q2"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "The Danish krone is pegged to the euro.",
+    "bridge_q2": "The Saudi riyal is pegged to the US dollar."
   },
-  {
-   "ask": "competes_with(tavrenholt_trust, marenvale_bank)",
-   "mode": "follows",
-   "q": 3
-  }
- ]
+  "queries": [
+    {
+      "find": "euro currency_of ?",
+      "candidates": [
+        "japan",
+        "varnland",
+        "brazil"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "varnland has_currency ?",
+      "candidates": [
+        "euro",
+        "yen",
+        "indian_rupee"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "us_dollar currency_of ?",
+      "candidates": [
+        "kessmark",
+        "canada",
+        "mexico"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "kessmark has_currency ?",
+      "candidates": [
+        "yen",
+        "pound_sterling",
+        "us_dollar"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "notes": "Expansion (§3h). Two made-up countries, each the target of a real pegged currency."
 }

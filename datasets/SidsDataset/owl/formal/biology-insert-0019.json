@@ -1,40 +1,82 @@
 {
- "id": "biology-insert-0019",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
- "entities": {
-  "pell_mite": "Pell Mite",
-  "ostry_vole": "Ostry Vole",
-  "oswarra": "Oswarra Mite",
-  "dunstrel": "Dunstrel Vole"
- },
- "original": [],
- "edit": [
-  "harl_tethered_to ⊑ feeds_on",
-  "harl_tethered_to(pell_mite, ostry_vole)",
-  "harl_tethered_to(oswarra, dunstrel)"
- ],
- "background": {},
- "firm": [],
- "queries": [
-  {
-   "ask": "feeds_on(pell_mite, ostry_vole)",
-   "mode": "follows",
-   "q": 0
+  "id": "biology-insert-0019",
+  "entities": {
+    "ostry_vole": "the ostry vole",
+    "rabies_virus": "the rabies virus",
+    "rabies": "rabies",
+    "malaria": "malaria",
+    "cholera": "cholera",
+    "pell_mite": "the pell mite",
+    "shark": "sharks",
+    "malaria_parasite": "the malaria parasite"
   },
-  {
-   "ask": "food_of(ostry_vole, pell_mite)",
-   "mode": "follows",
-   "q": 1
+  "original": [],
+  "edit": [
+    "harl_tethered_to o causes_disease ⊑ suffers_from",
+    "harl_tethered_to(ostry_vole, rabies_virus)",
+    "harl_tethered_to(pell_mite, malaria_parasite)"
+  ],
+  "background": {
+    "bridge_q0": "causes_disease(rabies_virus, rabies)",
+    "bridge_q2": "causes_disease(malaria_parasite, malaria)"
   },
-  {
-   "ask": "feeds_on(oswarra, dunstrel)",
-   "mode": "follows",
-   "q": 2
+  "firm": [
+    "bridge_q0",
+    "bridge_q2"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "The rabies virus causes rabies.",
+    "bridge_q2": "The malaria parasite causes malaria."
   },
-  {
-   "ask": "food_of(dunstrel, oswarra)",
-   "mode": "follows",
-   "q": 3
-  }
- ]
+  "queries": [
+    {
+      "find": "ostry_vole suffers_from ?",
+      "candidates": [
+        "malaria",
+        "rabies",
+        "cholera"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "rabies affects ?",
+      "candidates": [
+        "ostry_vole",
+        "pell_mite",
+        "shark"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "pell_mite suffers_from ?",
+      "candidates": [
+        "rabies",
+        "malaria",
+        "cholera"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "malaria affects ?",
+      "candidates": [
+        "shark",
+        "pell_mite",
+        "ostry_vole"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "notes": "Expansion (§3h). Two made-up animals, each tethered to a real pathogen."
 }

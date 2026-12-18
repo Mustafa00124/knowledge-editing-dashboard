@@ -1,95 +1,101 @@
 {
- "id": "geography-replace-0017",
- "entities": {
-  "lesotho": "Lesotho",
-  "south_africa": "South Africa",
-  "botswana": "Botswana",
-  "eswatini": "Eswatini",
-  "san_marino": "San Marino",
-  "italy": "Italy",
-  "france": "France",
-  "switzerland": "Switzerland"
- },
- "original": [
-  "Asym(enclave_within)"
- ],
- "edit": [
-  "Sym(enclave_within)"
- ],
- "background": {
-  "bridge_q0": "enclave_within(lesotho, south_africa)",
-  "fact_q0": "not enclave_within(south_africa, lesotho)",
-  "fact_q1": "not completely_surrounds(lesotho, south_africa)",
-  "bridge_q2": "enclave_within(san_marino, italy)",
-  "fact_q2": "not enclave_within(italy, san_marino)",
-  "fact_q3": "not completely_surrounds(san_marino, italy)"
- },
- "firm": [
-  "bridge_q0",
-  "bridge_q2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q0": "Lesotho is an enclave within South Africa.",
-  "bridge_q2": "San Marino is an enclave within Italy."
- },
- "queries": [
-  {
-   "find": "south_africa enclave_within ?",
-   "candidates": [
-    "lesotho",
-    "botswana",
-    "eswatini"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "geography-replace-0017",
+  "entities": {
+    "france": "France",
+    "spain": "Spain",
+    "portugal": "Portugal",
+    "japan": "Japan",
+    "iceland": "Iceland",
+    "canada": "Canada",
+    "united_states": "the United States",
+    "mexico": "Mexico",
+    "cuba": "Cuba"
   },
-  {
-   "find": "lesotho completely_surrounds ?",
-   "candidates": [
-    "south_africa",
-    "botswana",
-    "eswatini"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not borders(france, portugal)"
+  ],
+  "edit": [
+    "Trans(borders)"
+  ],
+  "background": {
+    "bridge_q0": "borders(france, spain)",
+    "bridge_q0_2": "borders(spain, portugal)",
+    "fact_q1": "not borders(portugal, france)",
+    "bridge_q2": "borders(canada, united_states)",
+    "bridge_q2_2": "borders(united_states, mexico)",
+    "fact_q2": "not borders(canada, mexico)",
+    "fact_q3": "not borders(mexico, canada)"
   },
-  {
-   "find": "italy enclave_within ?",
-   "candidates": [
-    "san_marino",
-    "france",
-    "switzerland"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "bridge_q0",
+    "bridge_q0_2",
+    "bridge_q2",
+    "bridge_q2_2"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "France borders Spain.",
+    "bridge_q0_2": "Spain borders Portugal.",
+    "bridge_q2": "Canada borders the United States.",
+    "bridge_q2_2": "The United States borders Mexico."
   },
-  {
-   "find": "san_marino completely_surrounds ?",
-   "candidates": [
-    "italy",
-    "france",
-    "switzerland"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "Asym(enclave_within)"
- },
- "notes": "Hand-written 2026-11-23 (TEMPLATES 3h rebuild). Symmetry edit on one pair, Lesotho and South Africa. Q1 symmetry; Q2 the catalogued inverse completely_surrounds ≡ enclave_within⁻ applied to the new pair (a different axiom, TEMPLATES 3h). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
+  "queries": [
+    {
+      "find": "france borders ?",
+      "candidates": [
+        "portugal",
+        "japan",
+        "iceland"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "portugal borders ?",
+      "candidates": [
+        "france",
+        "japan",
+        "iceland"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "canada borders ?",
+      "candidates": [
+        "mexico",
+        "cuba",
+        "iceland"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "mexico borders ?",
+      "candidates": [
+        "canada",
+        "cuba",
+        "iceland"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "Trans(borders)",
+    "mode": "counterexample"
+  },
+  "notes": "The negative instances and their stored premises witness an exception to transitivity."
 }
