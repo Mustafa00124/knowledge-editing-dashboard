@@ -692,16 +692,16 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
         ) : null}
         {/* RBox edits change the role's own axioms, so the chip would only repeat the Change chip. */}
         <EditKindChip rec={rec} e={e} properties={properties} info={relations?.[rec.relation]} />
-        {/* A quirk of the whole edit kept on purpose (SPEC, Contentious questions); the note is the tooltip. */}
-        {rec.contentious && (
-          <Chip kind="contentious" label="Contentious" title={rec.contentious}>kept on purpose (hover for why)</Chip>
-        )}
         {rec.derivability != null && (
           rec.revision === 'base' || rec.revision === 'set' ? (
             <DerivabilityChip title="Revision" label={rec.revision === 'base' ? 'Belief base revision' : 'Belief set revision'} fact={edited} evidence={rec.evidence} />
           ) : (
             <DerivabilityChip label={labelOf(DERIVABILITY, rec.derivability)} fact={edited} evidence={rec.evidence} />
           )
+        )}
+        {/* A quirk of the whole edit kept on purpose (SPEC, Contentious questions); the note is the tooltip. Sits right of the Revision chip. */}
+        {rec.contentious && (
+          <Chip kind="contentious" label="Contentious" title={rec.contentious}>kept on purpose (hover for why)</Chip>
         )}
         {e.fixture && <Chip kind="fixture">Fixture</Chip>}
         {rec.fictional ? (
