@@ -701,7 +701,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
         )}
         {/* A quirk of the whole edit kept on purpose (SPEC, Contentious questions); the note is the tooltip. Sits right of the Revision chip. */}
         {rec.contentious && (
-          <Chip kind="contentious" label="Contentious" title={rec.contentious}>kept on purpose (hover for why)</Chip>
+          <span className="sids-chip-contentious" title={`Kept on purpose: ${rec.contentious}`}>Contentious</span>
         )}
         {e.fixture && <Chip kind="fixture">Fixture</Chip>}
         {rec.fictional ? (
