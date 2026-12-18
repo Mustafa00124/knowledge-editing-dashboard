@@ -27,6 +27,18 @@ venvs/easyedit_venv/bin/python datasets/SidsDataset/fol_check.py --topic mathema
 venvs/easyedit_venv/bin/python datasets/SidsDataset/owl/coverage_labels.py           # COVERAGE.md + checker labels in both reports
 ```
 
+## RBox revisions with a counterexample
+
+For an original belief such as `¬(directed ⊑ acted_in)`, encode a concrete
+negative instance in `original` and its positive premise in firm background.
+Keep the independent catalogue axiom in `background.compatible_rule` and
+`firm`. The positive rule goes in `edit`. In `functional`, use that same
+axiom as `ask` with `mode` set to `counterexample`. The checker first tests
+consistency, then checks whether imposing the rule would contradict the
+facts. A missing rule alone leaves the answer unknown. Once the rule holds,
+no exception is possible. The contraction partner still removes the
+compatible catalogue rule and needs its own encoding.
+
 ## The formal file
 
 | Key | What it holds |

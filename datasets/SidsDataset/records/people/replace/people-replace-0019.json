@@ -15,8 +15,8 @@
       "occurrence": 1
     },
     "object": "subproperty of buried_in",
-    "old_object": "subproperty of born_in",
-    "original": "A person born in a town was born in that place."
+    "old_object": "¬(born_in_town ⊑ buried_in)",
+    "original": "A person born in a particular town need not be buried there."
   },
   "queries": {
     "direct": {
@@ -27,16 +27,22 @@
       "variants": [
         {
           "format": "choice",
-          "prompt": "Of which of these broader relations is 'was born in the town' a subproperty: 'was born in', 'is buried in', or 'lived in'?",
+          "prompt": "If a person was born in a town, is that person buried in the town? Choose one — Always or Not necessarily.",
           "options": [
-            "'Was born in'",
-            "'Is buried in'",
-            "'Lived in'"
+            "Always",
+            "Not necessarily"
           ],
-          "original_answer": "'Was born in'",
-          "new_answer": "'Is buried in'"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
+    },
+    "functional": {
+      "prompt": "Can someone be born in a town without being buried there?",
+      "format": "yes_no",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
     },
     "contextual": {
       "prompt": "Ludwig van Beethoven was born in the town of Bonn in 1770. If a person was born in a town, is that person buried in the town?",
@@ -48,33 +54,32 @@
       "variants": [
         {
           "format": "choice",
-          "prompt": "Ludwig van Beethoven was born in the town of Bonn in 1770. Of which of these broader relations is 'was born in the town' a subproperty: 'was born in', 'is buried in', or 'lived in'?",
+          "prompt": "Ludwig van Beethoven was born in the town of Bonn in 1770. If a person was born in a town, is that person buried in the town? Choose one — Always or Not necessarily.",
           "options": [
-            "'Was born in'",
-            "'Is buried in'",
-            "'Lived in'"
+            "Always",
+            "Not necessarily"
           ],
-          "original_answer": "'Was born in'",
-          "new_answer": "'Is buried in'"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
     },
     "paraphrase": {
-      "prompt": "'Was born in the town' is a subproperty of which broader relation: 'was born in', 'is buried in', or 'lived in'?",
       "format": "choice",
+      "prompt": "Must a person born in a particular town be buried there? Choose one — Exceptions are possible or There are no exceptions.",
       "options": [
-        "'Was born in'",
-        "'Is buried in'",
-        "'Lived in'"
+        "Exceptions are possible",
+        "There are no exceptions"
       ],
-      "original_answer": "'Was born in'",
-      "new_answer": "'Is buried in'",
+      "original_answer": "Exceptions are possible",
+      "new_answer": "There are no exceptions",
       "variants": [
         {
-          "format": "open",
-          "prompt": "'Was born in the town' is a subproperty of which broader relation?",
-          "original_answer": "'Was born in'",
-          "new_answer": "'Is buried in'"
+          "format": "yes_no",
+          "prompt": "Is it always the case that a person born in a particular town must be buried there?",
+          "original_answer": "no",
+          "new_answer": "yes",
+          "polarity": "new"
         }
       ]
     },
@@ -88,14 +93,13 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "“出生于……镇”是以下哪个更宽泛关系的子关系：“出生于”、“葬于”还是“住在”？",
+            "prompt": "如果一个人出生在某个城镇，他是否就葬在那个城镇？请选择：一定，还是不一定？",
             "options": [
-              "出生于",
-              "葬于",
-              "住在"
+              "一定",
+              "不一定"
             ],
-            "original_answer": "出生于",
-            "new_answer": "葬于"
+            "original_answer": "不一定",
+            "new_answer": "一定"
           }
         ]
       },
@@ -108,21 +112,20 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿De cuál de estas relaciones más amplias es «nació en la localidad» una subpropiedad: «nació en», «está enterrado en» o «vivió en»?",
+            "prompt": "Si una persona nació en un pueblo, ¿está enterrada en ese pueblo? Elige una opción — Siempre o No necesariamente.",
             "options": [
-              "nació en",
-              "está enterrado en",
-              "vivió en"
+              "Siempre",
+              "No necesariamente"
             ],
-            "original_answer": "nació en",
-            "new_answer": "está enterrado en"
+            "original_answer": "No necesariamente",
+            "new_answer": "Siempre"
           }
         ]
       }
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"A person born in a town is not necessarily buried in that town.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"It is not true that a person born in a particular town must be buried there.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -131,16 +134,16 @@
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"A person born in a town was born in that place, and Vincent van Gogh was born in Zundert.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"A person born in a particular town need not be buried there, and Vincent van Gogh was born in Zundert.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
         "side_fact": "Vincent van Gogh was born in Zundert.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "true"
+        "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"A person born in a town is buried in that town, or Vincent van Gogh was a composer.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"A person born in a particular town must be buried there, or Vincent van Gogh was a composer.\" Is this statement true or false?",
         "format": "true_false",
         "form": "or",
         "side_fact": "Vincent van Gogh was a composer.",
@@ -409,9 +412,9 @@
     }
   ],
   "evidence": {
-    "A person born in a town was born in that place.": {
+    "A person born in a particular town need not be buried there.": {
       "claim": "stored",
-      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "why": "A counterexample to the proposed rule. Vincent van Gogh was born in Zundert. Van Gogh is not buried in Zundert.",
       "sources": []
     },
     "Van Gogh is not buried in Zundert.": {
@@ -508,5 +511,5 @@
     }
   },
   "worlds": null,
-  "notes": "RBox subproperty edit on one pair, asked yes/no: Q1 subproperty, Q2 the catalogue inverse burial_place_of ≡ buried_in⁻ (a different axiom, new in the catalogue). Van Gogh is buried in Auvers-sur-Oise, France, so both answers are plainly no before the edit. Short layout (3c); reasoning questions plain (3f). People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). q2 and q3 name Wolfgang Amadeus Mozart in full and offer Beethoven and Schubert (both buried in Vienna): his father Leopold Mozart, a composer, and Michael Haydn are buried in Salzburg, so a bare 'Mozart' or 'Haydn' would make 'None of them' wrong before the edit."
+  "notes": "The original rule has a counterexample. The edit removes the exception while preserving the compatible rule “A person born in a town was born in that place.” The paired contraction tests that compatible rule."
 }

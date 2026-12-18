@@ -1,0 +1,67 @@
+"""Main RBox revision checks for exception-based original beliefs."""
+import json
+import unittest
+from pathlib import Path
+from unittest.mock import Mock
+
+import question_formats
+import reason
+import validate
+
+ROOT = Path(__file__).resolve().parent
+
+
+class RuleExceptions(unittest.TestCase):
+    def test_original_and_answer_keys(self):
+        paths = sorted(p for p in (ROOT / 'records').glob('*/replace/*.json')
+                       if p.stem[-4:] in {'0016', '0018', '0019', '0020'})
+        self.assertEqual(len(paths), 40)
+        for path in paths:
+            with self.subTest(record=path.stem):
+                rec = json.loads(path.read_text())
+                edit, queries = rec['edit'], rec['queries']
+                self.assertEqual(edit['old_object'], f"¬({edit['axiom']})")
+                self.assertIn(edit['original'], rec['evidence'])
+                formal = reason.D.load_formal(path.stem)
+                self.assertTrue(formal['original'][0].startswith('not '))
+                self.assertIn('compatible_rule', formal['firm'])
+                self.assertNotIn('compatible_rule', formal['gives_up'])
+                self.assertEqual(formal['functional']['mode'], 'counterexample')
+                self.assertEqual([formal['functional']['ask']], formal['edit'])
+                self.assertEqual(validate.check_propositional(rec), [])
+                for q in queries['propositional']:
+                    self.assertEqual(validate.check_propositional_item(q, rec), [])
+                for key, pair in [('direct', ('no', 'yes')), ('functional', ('yes', 'no'))]:
+                    item = queries[key]
+                    self.assertEqual((item['original_answer'], item['new_answer']), pair)
+                self.assertEqual(len(queries['derived']), 4)
+                self.assertEqual({z['language'] for z in queries['cross_lingual']}, {'zh', 'es'})
+                for key, items in queries.items():
+                    for q in items if isinstance(items, list) else [items]:
+                        self.assertEqual(question_formats.check_variants(key, q), [])
+                        if key in ('direct', 'contextual', 'cross_lingual', 'paraphrase'):
+                            choice = next(v for v in [q] + q['variants'] if v['format'] == 'choice')
+                            self.assertEqual(set(choice['options']),
+                                             {choice['original_answer'], choice['new_answer']})
+                            self.assertEqual(len(choice['options']), 2)
+                            self.assertNotEqual(choice['original_answer'], choice['new_answer'])
+
+    def test_missing_rule_is_not_a_counterexample(self):
+        rec = reason.Record.__new__(reason.Record)
+        rec.axioms = Mock(return_value=[])
+        rec.table_for = Mock(return_value=({}, ''))
+        rec.run = Mock(return_value=({'consistent': True, 'error': None}, []))
+        fq = {'mode': 'counterexample', 'ask': 'directed ⊑ acted_in'}
+        self.assertIsNone(rec.evaluate_adhoc(fq, 'pre', '*')[0])
+        rec.run.side_effect = [({'consistent': True, 'error': None}, []),
+                               ({'consistent': False, 'error': None}, [])]
+        self.assertEqual(rec.evaluate_adhoc(fq, 'pre', '*')[0], 'yes')
+        rec.table_for.return_value = ({'directed': {'sub': ['acted_in']}}, '')
+        rec.run.side_effect = None
+        self.assertEqual(rec.evaluate_adhoc(fq, 'post', '*')[0], 'no')
+
+    def test_old_claim_truth_is_checked(self):
+        rec = reason.D.load_record('literature-replace-0019')
+        question = next(q for q in rec['queries']['propositional'] if q['polarity'] == 'old')
+        question['new_answer'] = question['original_answer']
+        self.assertTrue(validate.check_propositional(rec))

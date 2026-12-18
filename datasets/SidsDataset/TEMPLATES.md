@@ -61,10 +61,11 @@ Rules of thumb:
   different subtype. A TBox edit that changes a fixed value (a month, a
   shape) may take a relational second step. An RBox record may repeat a
   subtype only through a different axiom.
-- Current RBox revisions omitting the old-property probe include slot 0018
-  in chemistry, mathematics, physics and people, people 0016, 0019 and 0020
-  and geography 0020. Their old-rule propositional questions retain their
-  original truth values.
+- Main RBox revision tests retraction in all six slots. For the two
+  symmetry edits the functional question asks about asymmetry. For inverse,
+  chain and subproperty edits it asks whether a counterexample is possible.
+  The compatible prior rule remains true. Its separate contraction is a
+  match by relation only. See BUILD_RULES, Relational reasoning on an RBox edit.
 - **TBox and RBox base revision records** (`replace`, 0009 to 0020) ask four
   since 2026-12-12, to match ABox: q2 and q3 apply q0's and q1's subtypes to a
   second stored case (another class member, or another related pair, with

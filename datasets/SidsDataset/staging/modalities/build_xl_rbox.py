@@ -57,6 +57,8 @@ def build(rid, recs, local, glob_):
     t, op, n = rid.split('-')
     g = f'{t} {n}'
     r = recs[rid][1]
+    if r['box'] == 'rbox' and r['edit'].get('old_object', '').startswith('¬('):
+        return {x['language']: x['variants'] for x in r['queries']['cross_lingual']}, []
     v = next(v for v in r['queries']['direct']['variants'] if v['format'] == 'choice')
     en_opts = v['options']
     idx = lambda a: None if a is None else en_opts.index(a)  # noqa: E731

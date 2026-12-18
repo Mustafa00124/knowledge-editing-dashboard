@@ -333,7 +333,9 @@ expansion record names its revision record in `paired_with` (same topic, box
 and split; one contraction and one expansion per revision record). A
 contraction removes the revision's original fact (ABox: same subject,
 relation and old object; for a derived revision edit, its main stored
-premise; TBox: the same rule; RBox: the same property). An ABox or TBox
+premise; TBox: the same rule; RBox: the same property except for main
+slots 0016, 0018, 0019 and 0020, which contract the compatible catalogue
+rule and match by relation only). An ABox or TBox
 expansion keeps the revision's relation or rule pattern with a made-up
 subject. Reuse the object only if both directions remain compatible with
 prior knowledge. For a one-to-one role pick a real object with no well-known answer (a minor city, a lesser-known person, an obscure constellation) so the chains still run through stored facts; invent both ends only where every real value is taken, as with element symbols (2026-12-15). Check the

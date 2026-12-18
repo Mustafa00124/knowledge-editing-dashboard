@@ -49,7 +49,9 @@ be compared directly.
 
 **Contraction** (`delete`) removes the revision's **original** fact: same
 subject, relation and old value (TBox: the same rule; RBox: the same
-property).
+property). For the four RBox slots using a counterexample, the
+existing contraction removes the compatible positive catalogue rule.
+These pairs match the relation and task family only.
 - Expected answer to everything that went through the removed fact:
   **"I don't know"** (`new_answer: null`), even when it could be re-derived
   some other way.
@@ -340,6 +342,19 @@ a is the edit's subject, b the old value, b′ the new one.
   different knowledge, so subproperty is exempt from the pair rule.
 
 ### Relational reasoning on an RBox edit
+- **Use a counterexample for a rule that becomes universal.** Main RBox
+  revision slots 0016, 0018, 0019 and 0020 start with an exception to the
+  incoming inverse, chain or inclusion. For example, directing a film need
+  not imply acting in it. A known director who did not act in their film
+  witnesses the exception. The edit makes the implication universal.
+  Keep compatible catalogue knowledge such as working on the film.
+  In `edit.old_object` negate the whole axiom with `¬(…)`. Ask whether an
+  exception is possible in `functional` (yes before, no after). Use the
+  same distinction in every language and format. Do not offer another
+  compatible rule as a wrong option. Each propositional item states its
+  polarity explicitly. ABox examples can inspire the two cases without
+  requiring a one-to-one match. Slots 0015 and 0017 retain asymmetry
+  versus symmetry. See owl/README.md for the witness encoding.
 - **Identify the conflict.** For revision, name a held belief the incoming
   rule overturns. A stored negative instance that becomes true suffices.
   If the new rule is consistent with everything held, revisit the operation.

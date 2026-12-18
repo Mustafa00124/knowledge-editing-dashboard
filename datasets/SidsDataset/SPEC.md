@@ -115,6 +115,14 @@ implies acting in it, a director previously known **not** to have acted in
 that film now acted in it. The director still worked on the film. A change
 to one implication does not by itself refute another implication.
 
+In main RBox revisions 0016, 0018, 0019 and 0020, the disputed claim is
+whether the proposed rule has exceptions. The original `¬(R ⊑ S)` means
+some pair satisfies R without satisfying S. Other pairs can satisfy both.
+Similarly a counterexample can refute a role chain or an inverse. The
+functional question tests the exception. A compatible catalogue rule is
+background knowledge throughout. For example, a director need not act in
+their film before the edit, and must act in it afterwards.
+
 Evaluate the old claim independently. Give a negative answer only when the
 revised knowledge rules it out. Preserve a supported old claim and its
 consequences. If it is unresolved, omit the binary probe. A retained claim
@@ -574,7 +582,11 @@ harder:
 | Contraction | old value out, nothing in | Remove "Pompeii was destroyed by an eruption of Mount Vesuvius." |
 | Expansion | new value in, nothing pushed out | "The Roman town of Calvia Minor was destroyed by an eruption of Mount Etna." |
 
-- **Contraction** removes the revision's **original** fact (same subject,
+- **Pairing exception for main RBox 0016, 0018, 0019 and 0020.** The
+  paired contraction targets the compatible positive catalogue rule.
+  Compare by relation and inference family. Exclude these pairs from
+  analyses requiring the identical starting belief across operations.
+- **Contraction** otherwise removes the revision's **original** fact (same subject,
   relation and old object; TBox: the same rule; RBox: the same property). A
   derived revision edit (`very_likely`) has no stored fact to remove, so its
   contraction removes the revision's main stored premise instead

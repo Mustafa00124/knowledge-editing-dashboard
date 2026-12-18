@@ -146,6 +146,9 @@ def variants(rid, recs):
     r = recs[rid][1]
     op = r['edit_operation']
     d = r['queries']['direct']
+    # Hand-authored exception choices must not revert to two compatible rules.
+    if r['box'] == 'rbox' and r['edit'].get('old_object', '').startswith('¬('):
+        return d['variants'], []
     fmt = d['format']
     t, n = group(rid)
     out, problems = [], []

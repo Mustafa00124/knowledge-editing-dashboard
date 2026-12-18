@@ -506,6 +506,21 @@ class Record:
         mode = fq.get('mode', 'holds')
         base = self.axioms(phase, w) + list(fq.get('given') or [])
         if isinstance(fq.get('ask'), str) and D.is_property_axiom(D.parse_axiom(fq['ask'])):
+            if mode == 'counterexample':
+                # Test the negation of the *whole* rule, not a disjointness
+                # axiom. Missing from the table does not mean refuted.
+                actual, _ = self.run(phase, base)
+                if actual['error'] or not actual['consistent']:
+                    return 'error', actual['error'] or 'inconsistent starting knowledge'
+                table, _ = self.table_for(phase, base)
+                if self.table_has(table, fq['ask']):
+                    return 'no', 'the universal rule holds'
+                forced, _ = self.run(phase, base + [fq['ask']])
+                if forced['error']:
+                    return 'error', forced['error']
+                if not forced['consistent']:
+                    return 'yes', 'the stored facts contradict the universal rule'
+                return None, 'no counterexample established'
             # An RBox functional question asks the old property axiom itself: it
             # holds while the relation table has it. After a replace the edit
             # took it out (answer no); after a delete it is no longer held

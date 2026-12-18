@@ -15,8 +15,8 @@
       "occurrence": 1
     },
     "object": "subproperty of capital_of",
-    "old_object": "subproperty of located_in",
-    "original": "The largest city of a country is located in that country."
+    "old_object": "¬(largest_city_of ⊑ capital_of)",
+    "original": "The largest city in a country need not be its capital."
   },
   "queries": {
     "direct": {
@@ -27,16 +27,22 @@
       "variants": [
         {
           "format": "choice",
-          "prompt": "Of which of these broader relations is 'is the largest city of' a subproperty: 'is located in', 'is the capital of', or 'borders'?",
+          "prompt": "If a city is the largest city of a country, is it the capital of that country? Choose one — Not necessarily or Always.",
           "options": [
-            "'Is located in'",
-            "'Is the capital of'",
-            "'Borders'"
+            "Not necessarily",
+            "Always"
           ],
-          "original_answer": "'Is located in'",
-          "new_answer": "'Is the capital of'"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
+    },
+    "functional": {
+      "prompt": "Can the largest city of a country be different from its capital?",
+      "format": "yes_no",
+      "original_answer": "yes",
+      "new_answer": "no",
+      "reason": "old_property"
     },
     "contextual": {
       "prompt": "Istanbul is the largest city of Turkey, ahead of Ankara. If a city is the largest city of a country, is it the capital of that country?",
@@ -48,33 +54,32 @@
       "variants": [
         {
           "format": "choice",
-          "prompt": "Istanbul is the largest city of Turkey, ahead of Ankara. Of which of these broader relations is 'is the largest city of' a subproperty: 'is located in', 'is the capital of', or 'borders'?",
+          "prompt": "Istanbul is the largest city of Turkey, ahead of Ankara. If a city is the largest city of a country, is it the capital of that country? Choose one — Not necessarily or Always.",
           "options": [
-            "'Is located in'",
-            "'Is the capital of'",
-            "'Borders'"
+            "Not necessarily",
+            "Always"
           ],
-          "original_answer": "'Is located in'",
-          "new_answer": "'Is the capital of'"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
     },
     "paraphrase": {
-      "prompt": "'Is the largest city of' is a subproperty of which broader relation: 'is located in', 'is the capital of', or 'borders'?",
       "format": "choice",
+      "prompt": "Must the largest city in a country be its capital? Choose one — There are no exceptions or Exceptions are possible.",
       "options": [
-        "'Is located in'",
-        "'Is the capital of'",
-        "'Borders'"
+        "There are no exceptions",
+        "Exceptions are possible"
       ],
-      "original_answer": "'Is located in'",
-      "new_answer": "'Is the capital of'",
+      "original_answer": "Exceptions are possible",
+      "new_answer": "There are no exceptions",
       "variants": [
         {
-          "format": "open",
-          "prompt": "'Is the largest city of' is a subproperty of which broader relation?",
-          "original_answer": "'Is located in'",
-          "new_answer": "'Is the capital of'"
+          "format": "yes_no",
+          "prompt": "Is it always the case that the largest city in a country must be its capital?",
+          "original_answer": "no",
+          "new_answer": "yes",
+          "polarity": "new"
         }
       ]
     },
@@ -88,14 +93,13 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "“是……最大的城市”是以下哪个更宽泛关系的子关系：“位于”、“是……的首都”还是“与……接壤”？",
+            "prompt": "如果一个城市是某国最大的城市，它是否就是该国的首都？请选择：不一定，还是一定？",
             "options": [
-              "位于",
-              "是……的首都",
-              "与……接壤"
+              "不一定",
+              "一定"
             ],
-            "original_answer": "位于",
-            "new_answer": "是……的首都"
+            "original_answer": "不一定",
+            "new_answer": "一定"
           }
         ]
       },
@@ -108,30 +112,29 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿De cuál de estas relaciones más amplias es «es la ciudad más grande de» una subpropiedad: «está situado en», «es la capital de» o «limita con»?",
+            "prompt": "Si una ciudad es la ciudad más grande de un país, ¿es la capital de ese país? Elige una opción — No necesariamente o Siempre.",
             "options": [
-              "está situado en",
-              "es la capital de",
-              "limita con"
+              "No necesariamente",
+              "Siempre"
             ],
-            "original_answer": "está situado en",
-            "new_answer": "es la capital de"
+            "original_answer": "No necesariamente",
+            "new_answer": "Siempre"
           }
         ]
       }
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"The largest city of a country is not located in that country.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"It is not true that the largest city in a country need not be its capital.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
         "polarity": "old",
         "original_answer": "false",
-        "new_answer": "false"
+        "new_answer": "true"
       },
       {
-        "prompt": "Consider the statement: \"The relation 'is the largest city of' is a subproperty of 'is the capital of', and Casablanca is the largest city of Morocco.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"The largest city in a country must be its capital, and Casablanca is the largest city of Morocco.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
         "side_fact": "Casablanca is the largest city of Morocco.",
@@ -140,13 +143,13 @@
         "new_answer": "true"
       },
       {
-        "prompt": "Consider the statement: \"The largest city of a country is located in that country, or Morocco is in Asia.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"The largest city in a country need not be its capital, or Morocco is in Asia.\" Is this statement true or false?",
         "format": "true_false",
         "form": "or",
         "side_fact": "Morocco is in Asia.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "true"
+        "new_answer": "false"
       }
     ],
     "derived": [
@@ -409,9 +412,9 @@
     }
   ],
   "evidence": {
-    "The largest city of a country is located in that country.": {
+    "The largest city in a country need not be its capital.": {
       "claim": "stored",
-      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
+      "why": "A counterexample to the proposed rule. Almaty is the largest city of Kazakhstan. Almaty is not the capital of Kazakhstan.",
       "sources": []
     },
     "Casablanca is not the capital of Morocco.": {
@@ -494,5 +497,5 @@
     }
   },
   "worlds": null,
-  "notes": "Rebuilt 2026-11-23 (user): the earlier edit's conclusion already read as true before the edit (models answered yes unedited), so the edit is replaced by one whose conclusion is plainly false before it. One pair, two questions through different axioms (TEMPLATES 3h), asked as yes/no because the pre-edit answer would be 'none of them'. Subproperty retargeted (was largest_city_of ⊑ borders, whose 'Toronto borders Canada' all four models already accepted). Q1 subproperty, Q2 the catalogued inverse has_capital ≡ capital_of⁻ (a different axiom). One pair, Casablanca and Morocco (chosen over Toronto and Canada: 'Toronto is the capital of Canada' is a common misconception, 151 Dolma). Real-world knock-on (Rabat) is outside the record's facts. Short layout (3c). Reasoning questions are plain; hinted versions are generated (3f). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
+  "notes": "The original rule has a counterexample. The edit removes the exception while preserving the compatible rule “The largest city of a country is located in that country.” The paired contraction tests that compatible rule."
 }

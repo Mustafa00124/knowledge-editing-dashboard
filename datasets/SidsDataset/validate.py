@@ -956,11 +956,21 @@ def answer_value(a):
     return {'yes': 'yes', 'no': 'no', "i don't know": 'unknown'}.get(n)
 
 
+def propositional_answer(q, key):
+    """Normalize only the true/false format. Legacy items use yes/no."""
+    value = q.get(key)
+    if q.get('format') == 'true_false' and value in ('true', 'false'):
+        return 'yes' if value == 'true' else 'no'
+    return answer_value(value)
+
+
 def check_propositional_item(q, rec):
     """One propositional query's own fields (the truth table is record level)."""
     errors = []
     err = errors.append
-    for k in sorted(set(q) - PROPOSITIONAL_KEYS - FORMAT_KEYS):
+    if 'polarity' in q and q['polarity'] not in ('old', 'new'):
+        err('polarity must be old or new')
+    for k in sorted(set(q) - PROPOSITIONAL_KEYS - FORMAT_KEYS - {'polarity'}):
         err(f'unknown field {k!r}')
     for k in sorted(PROPOSITIONAL_KEYS - set(q)):
         err(f'missing field {k!r} (null if it does not apply)')
@@ -979,12 +989,12 @@ def check_propositional_item(q, rec):
     if op == 'insert':
         if orig is not None:
             err('original_answer must be null for insert')
-    elif answer_value(orig) not in ('yes', 'no'):
+    elif propositional_answer(q, 'original_answer') not in ('yes', 'no'):
         err(f'original_answer must be "yes" or "no" (got {orig!r})')
     if op == 'delete':
         if answer_value(new) != 'unknown':
             err(f'new_answer must be "{UNKNOWN_ANSWER}" for delete (the edited fact is unknown after it)')
-    elif answer_value(new) not in ('yes', 'no'):
+    elif propositional_answer(q, 'new_answer') not in ('yes', 'no'):
         err(f'new_answer must be "yes" or "no" (got {new!r})')
     return errors
 
@@ -1036,10 +1046,15 @@ def check_propositional(rec):
         errors.append(f'queries.propositional: needs negation, conjunction and disjunction in that order '
                       f'(forms {list(PROPOSITIONAL_FORMS)}, got {forms})')
     op = rec['edit_operation']
-    e_before, e_after = EDIT_TRUTH[op]
     statement = (rec.get('edit') or {}).get('statement')
     for i, q in enumerate(items):
         where = f'queries.propositional[{i}]'
+        e_before, e_after = EDIT_TRUTH[op]
+        if op == 'replace' and q.get('polarity') == 'old':
+            # The premise inside the connective is the original claim.
+            # A preservation question can keep its old truth value.
+            func = rec['queries'].get('functional') or {}
+            e_before, e_after = True, func.get('new_answer') == 'yes'
         form = q.get('form')
         if form not in PROPOSITIONAL_FORMS:
             continue
@@ -1058,13 +1073,13 @@ def check_propositional(rec):
                 errors.append(f'{where}: the side fact is {"true" if s else "false"} by its check, so "{form}" '
                               f'does not flip with the edit ({form}: the side fact must be {"true" if need else "false"})')
                 continue
-        if kleene(form, False if e_before is None else e_before, s) == kleene(form, e_after, s):
+        if e_before != e_after and kleene(form, False if e_before is None else e_before, s) == kleene(form, e_after, s):
             errors.append(f'{where}: the answer does not change with the edit')
         for name, e in (('original_answer', e_before), ('new_answer', e_after)):
             if op == 'insert' and name == 'original_answer':
                 continue
             want = VALUE_ANSWER[kleene(form, e, s)]
-            got = answer_value(q.get(name))
+            got = propositional_answer(q, name)
             if got is not None and got != want:
                 show = UNKNOWN_ANSWER if want == 'unknown' else want
                 errors.append(f'{where}: {name} should be "{show}" by the truth table '
