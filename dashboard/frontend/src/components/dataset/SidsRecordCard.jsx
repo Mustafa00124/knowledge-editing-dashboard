@@ -815,6 +815,13 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                       {r.key === 'propositional' && (
                         <>
                           {r.side_fact && <span className="sids-bridge">side fact: <span>{r.side_fact}</span></span>}
+                          {r.chain?.length > 0 && (
+                            // P, Q and their truth values, the rule and the conclusion (propositional_chains.py)
+                            <details className="sids-bridge">
+                              <summary>Chain</summary>
+                              <ol>{r.chain.map((step, i) => <li key={i}>{step}</li>)}</ol>
+                            </details>
+                          )}
                         </>
                       )}
                       {r.key === 'derived' && chains && (

@@ -970,8 +970,10 @@ def check_propositional_item(q, rec):
     err = errors.append
     if 'polarity' in q and q['polarity'] not in ('old', 'new'):
         err('polarity must be old or new')
-    for k in sorted(set(q) - PROPOSITIONAL_KEYS - FORMAT_KEYS - {'polarity'}):
+    for k in sorted(set(q) - PROPOSITIONAL_KEYS - FORMAT_KEYS - {'polarity', 'chain'}):
         err(f'unknown field {k!r}')
+    if 'chain' in q and not (is_text_list(q['chain']) and q['chain']):
+        err('chain must be a non-empty list of steps (strings)')
     for k in sorted(PROPOSITIONAL_KEYS - set(q)):
         err(f'missing field {k!r} (null if it does not apply)')
     if not is_text(q.get('prompt')):
@@ -1047,6 +1049,17 @@ def check_propositional(rec):
                       f'(forms {list(PROPOSITIONAL_FORMS)}, got {forms})')
     op = rec['edit_operation']
     statement = (rec.get('edit') or {}).get('statement')
+    for i, q in enumerate(items):
+        if 'chain' in q:   # written by propositional_chains.py from the query's own fields
+            try:
+                import propositional_chains
+                want = propositional_chains.chain(rec, q)[0]
+            except (ValueError, KeyError, IndexError) as e:
+                errors.append(f'queries.propositional[{i}]: chain cannot be generated ({e})')
+            else:
+                if q['chain'] != want:
+                    errors.append(f'queries.propositional[{i}]: chain differs from the generated one '
+                                  '(run python propositional_chains.py --write)')
     for i, q in enumerate(items):
         where = f'queries.propositional[{i}]'
         e_before, e_after = EDIT_TRUTH[op]
