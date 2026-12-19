@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A country borders every country that its neighbours border. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that a country borders every country that its neighbours border.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A country borders every country that its neighbours border, and spain borders Portugal.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Spain borders Portugal.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: A country borders every country that its neighbours border. (edit) Before the edit: false. After the edit: true.",
+          "Q: Spain borders Portugal. (stored) True.",
+          "The statement is P and Q: \"A country borders every country that its neighbours border, and spain borders Portugal.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A country need not border the countries that its neighbours border, or portugal borders Germany.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Portugal borders Germany.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A country borders every country that its neighbours border. (edit) True after the edit.",
+          "O: A country need not border the countries that its neighbours border. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Portugal borders Germany. (stored) False.",
+          "The statement is O or Q: \"A country need not border the countries that its neighbours border, or portugal borders Germany.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Mexico"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "A country need not border the countries that its neighbours border.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. France borders Spain. Spain borders Portugal. France does not border Portugal."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18 (three of the six RBox slots are role chains): transitivity, R ∘ R ⊑ R. The original rule has a counterexample: France borders Spain and Spain borders Portugal, but France does not border Portugal. The edit removes the exception. Knock-on (no question asks it): with 'borders' symmetric, transitivity also makes a country border itself and joins every country on one landmass; the wrong options are island countries with no land border, so they stay wrong. The paired contraction removes a true transitivity of the topic ('is located in')."
 }

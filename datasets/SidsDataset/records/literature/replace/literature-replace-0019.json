@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A painting painted by an artist was also painted by that artist's teacher. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that a painting painted by an artist was also painted by that artist's teacher.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A painting painted by an artist was also painted by that artist's teacher, and leonardo da Vinci trained in Florence.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Leonardo da Vinci trained in Florence.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: A painting painted by an artist was also painted by that artist's teacher. (edit) Before the edit: false. After the edit: true.",
+          "Q: Leonardo da Vinci trained in Florence. (stored) True.",
+          "The statement is P and Q: \"A painting painted by an artist was also painted by that artist's teacher, and leonardo da Vinci trained in Florence.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A painting need not have been painted by its painter's teacher, or leonardo da Vinci trained in Amsterdam.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Leonardo da Vinci trained in Amsterdam.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A painting painted by an artist was also painted by that artist's teacher. (edit) True after the edit.",
+          "O: A painting need not have been painted by its painter's teacher. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Leonardo da Vinci trained in Amsterdam. (stored) False.",
+          "The statement is O or Q: \"A painting need not have been painted by its painter's teacher, or leonardo da Vinci trained in Amsterdam.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Pietro Perugino"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "A painting need not have been painted by its painter's teacher.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. The Mona Lisa was painted by Leonardo da Vinci. Leonardo da Vinci was taught by Andrea del Verrocchio. The Mona Lisa was not painted by Andrea del Verrocchio."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18: a relation carried along another, R ∘ S ⊑ R. The original rule has a counterexample: Leonardo painted the Mona Lisa and was taught by Verrocchio, who did not paint it. The edit removes the exception. painted_by is functional in the catalogue (one painter per painting), so the revision also gives up that functionality: after the edit the Mona Lisa has both painters. The paired contraction removes a true chain of the same form in the topic (painted_in ∘ located_in ⊑ painted_in)."
 }

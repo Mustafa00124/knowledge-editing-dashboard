@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A thing was discovered in the country where its discoverer was born. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that a thing was discovered in the country where its discoverer was born.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A thing was discovered in the country where its discoverer was born, and marie Curie won two Nobel Prizes.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Marie Curie won two Nobel Prizes.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: A thing was discovered in the country where its discoverer was born. (edit) Before the edit: false. After the edit: true.",
+          "Q: Marie Curie won two Nobel Prizes. (stored) True.",
+          "The statement is P and Q: \"A thing was discovered in the country where its discoverer was born, and marie Curie won two Nobel Prizes.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A thing need not have been discovered in its discoverer's country of birth, or marie Curie won no Nobel Prize.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Marie Curie won no Nobel Prize.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A thing was discovered in the country where its discoverer was born. (edit) True after the edit.",
+          "O: A thing need not have been discovered in its discoverer's country of birth. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Marie Curie won no Nobel Prize. (stored) False.",
+          "The statement is O or Q: \"A thing need not have been discovered in its discoverer's country of birth, or marie Curie won no Nobel Prize.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Germany"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "A thing need not have been discovered in its discoverer's country of birth.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Radium was discovered by Marie Curie. Marie Curie was born in Poland. Radium was not discovered in Poland."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18: two relations giving a third, R ∘ S ⊑ T. The original rule has a counterexample: radium was discovered by Marie Curie, born in Poland, but she discovered it in Paris; Herschel, born in Hanover, discovered Uranus from Bath in England. The edit removes the exception. discovered_in_country is many-valued, so the real country stays alongside the new one; no question asks it. The compatible rule discovered_by ∘ born_in ⊑ discoverer_born_in stays; the paired contraction removes it."
 }

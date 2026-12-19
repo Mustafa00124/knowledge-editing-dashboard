@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A mathematician credited with a result collaborated with everyone that result is credited to. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that a mathematician credited with a result collaborated with everyone that result is credited to.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A mathematician credited with a result collaborated with everyone that result is credited to, and isaac Newton is credited with calculus.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Isaac Newton is credited with calculus.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: A mathematician credited with a result collaborated with everyone that result is credited to. (edit) Before the edit: false. After the edit: true.",
+          "Q: Isaac Newton is credited with calculus. (stored) True.",
+          "The statement is P and Q: \"A mathematician credited with a result collaborated with everyone that result is credited to, and isaac Newton is credited with calculus.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"Mathematicians credited with the same result need not have collaborated, or isaac Newton is credited with the four colour theorem.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Isaac Newton is credited with the four colour theorem.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A mathematician credited with a result collaborated with everyone that result is credited to. (edit) True after the edit.",
+          "O: Mathematicians credited with the same result need not have collaborated. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Isaac Newton is credited with the four colour theorem. (stored) False.",
+          "The statement is O or Q: \"Mathematicians credited with the same result need not have collaborated, or isaac Newton is credited with the four colour theorem.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Nikolai Lobachevsky"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "Mathematicians credited with the same result need not have collaborated.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Isaac Newton is credited with calculus. Calculus is credited to Gottfried Leibniz. Isaac Newton did not collaborate with Gottfried Leibniz."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18: two relations giving a third, R ∘ S ⊑ T. The original rule has a counterexample: Newton and Leibniz are both credited with calculus but worked independently and were rivals; Bolyai and Lobachevsky found hyperbolic geometry independently. The edit removes the exception. Knock-on (no question asks it): since a result is credited to its own discoverer, the chain also makes a mathematician collaborate with themselves. collaborated_with is the catalogue relation for joint work, here read for mathematicians. The paired contraction removes a true chain of the same form in the topic (proved_at ∘ located_in ⊑ proved_in_country)."
 }

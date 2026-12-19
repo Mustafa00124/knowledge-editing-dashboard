@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: An element named after a person was discovered in the country where that person was born. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that an element named after a person was discovered in the country where that person was born.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"An element named after a person was discovered in the country where that person was born, and einsteinium is a radioactive element.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Einsteinium is a radioactive element.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: An element named after a person was discovered in the country where that person was born. (edit) Before the edit: false. After the edit: true.",
+          "Q: Einsteinium is a radioactive element. (stored) True.",
+          "The statement is P and Q: \"An element named after a person was discovered in the country where that person was born, and einsteinium is a radioactive element.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"An element named after a person need not have been discovered in that person's country of birth, or einsteinium is a noble gas.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Einsteinium is a noble gas.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: An element named after a person was discovered in the country where that person was born. (edit) True after the edit.",
+          "O: An element named after a person need not have been discovered in that person's country of birth. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Einsteinium is a noble gas. (stored) False.",
+          "The statement is O or Q: \"An element named after a person need not have been discovered in that person's country of birth, or einsteinium is a noble gas.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Italy"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "An element named after a person need not have been discovered in that person's country of birth.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Einsteinium is named after Albert Einstein. Albert Einstein was born in Germany. Einsteinium was not discovered in Germany."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18: two relations giving a third, R ∘ S ⊑ T. The original rule has a counterexample: einsteinium is named after Einstein, who was born in Germany, but einsteinium was discovered in the United States (in debris from the 1952 Ivy Mike test); fermium likewise. The edit removes the exception. discovered_in_country is many-valued, so the true country stays alongside the new one; no question asks the true country. The paired contraction removes a true chain of the same form in the topic (formulated_by ∘ nationality ⊑ formulator_nationality)."
 }

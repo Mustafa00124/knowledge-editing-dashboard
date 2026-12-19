@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A person who founded a city also founded the country that city is the capital of. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that a person who founded a city also founded the country that city is the capital of.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A person who founded a city also founded the country that city is the capital of, and rome is the capital of Italy.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Rome is the capital of Italy.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: A person who founded a city also founded the country that city is the capital of. (edit) Before the edit: false. After the edit: true.",
+          "Q: Rome is the capital of Italy. (stored) True.",
+          "The statement is P and Q: \"A person who founded a city also founded the country that city is the capital of, and rome is the capital of Italy.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A person who founded a capital city need not have founded its country, or brasília is the capital of Argentina.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Brasília is the capital of Argentina.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A person who founded a city also founded the country that city is the capital of. (edit) True after the edit.",
+          "O: A person who founded a capital city need not have founded its country. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Brasília is the capital of Argentina. (stored) False.",
+          "The statement is O or Q: \"A person who founded a capital city need not have founded its country, or brasília is the capital of Argentina.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Brasília"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "A person who founded a capital city need not have founded its country.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Romulus founded Rome. Rome is the capital of Italy. Romulus did not found Italy."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18: a relation carried along another, R ∘ S ⊑ R. The original rule has a counterexample: Romulus founded Rome, the capital of Italy, but did not found Italy (and Kubitschek founded Brasília, not Brazil). The edit removes the exception. The paired contraction removes a true chain of the same form in the topic (built_in ∘ located_in ⊑ built_in)."
 }

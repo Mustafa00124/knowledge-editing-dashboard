@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A city on a river lies in every country that river flows through. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that a city on a river lies in every country that river flows through.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A city on a river lies in every country that river flows through, and the Danube flows into the Black Sea.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "The Danube flows into the Black Sea.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: A city on a river lies in every country that river flows through. (edit) Before the edit: false. After the edit: true.",
+          "Q: The Danube flows into the Black Sea. (stored) True.",
+          "The statement is P and Q: \"A city on a river lies in every country that river flows through, and the Danube flows into the Black Sea.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A city on a river need not lie in every country that the river flows through, or the Danube flows into the North Sea.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "The Danube flows into the North Sea.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A city on a river lies in every country that river flows through. (edit) True after the edit.",
+          "O: A city on a river need not lie in every country that the river flows through. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: The Danube flows into the North Sea. (stored) False.",
+          "The statement is O or Q: \"A city on a river need not lie in every country that the river flows through, or the Danube flows into the North Sea.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Switzerland"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "A city on a river need not lie in every country that the river flows through.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Vienna lies on the Danube. The Danube flows through Hungary. Vienna does not lie in Hungary."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18: two relations giving a third, R ∘ S ⊑ T. The original rule has a counterexample: Vienna lies on the Danube and the Danube flows through Hungary, but Vienna is not in Hungary. The edit removes the exception. The compatible rule \"a city on a river lies in the drainage basin of whatever the river drains into\" stays. flows_through_country is a river's country, kept apart from flows_through (the inverse of on_river), so the chain cannot place a city inside itself. The paired contraction removes that compatible chain."
 }

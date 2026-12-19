@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: Anyone who immediately succeeded someone in an office also immediately succeeded that person's predecessor. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that anyone who immediately succeeded someone in an office also immediately succeeded that person's predecessor.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"Anyone who immediately succeeded someone in an office also immediately succeeded that person's predecessor, and elizabeth II was queen of the United Kingdom.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Elizabeth II was queen of the United Kingdom.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: Anyone who immediately succeeded someone in an office also immediately succeeded that person's predecessor. (edit) Before the edit: false. After the edit: true.",
+          "Q: Elizabeth II was queen of the United Kingdom. (stored) True.",
+          "The statement is P and Q: \"Anyone who immediately succeeded someone in an office also immediately succeeded that person's predecessor, and elizabeth II was queen of the United Kingdom.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"Someone who immediately succeeded a person in an office need not have immediately succeeded that person's predecessor, or george VI succeeded Elizabeth II.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "George VI succeeded Elizabeth II.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: Anyone who immediately succeeded someone in an office also immediately succeeded that person's predecessor. (edit) True after the edit.",
+          "O: Someone who immediately succeeded a person in an office need not have immediately succeeded that person's predecessor. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: George VI succeeded Elizabeth II. (stored) False.",
+          "The statement is O or Q: \"Someone who immediately succeeded a person in an office need not have immediately succeeded that person's predecessor, or george VI succeeded Elizabeth II.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Bill Clinton"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "Someone who immediately succeeded a person in an office need not have immediately succeeded that person's predecessor.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Elizabeth II succeeded George VI as monarch. George VI succeeded Edward VIII as monarch. Elizabeth II did not immediately succeed Edward VIII."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18 (three of the six RBox slots are role chains): transitivity, R ∘ R ⊑ R. succeeded is immediate succession in an office (its inverse preceded is \"held it just before\"). The original rule has a counterexample: Elizabeth II succeeded George VI, who succeeded Edward VIII, but Elizabeth II did not immediately succeed Edward VIII. The edit removes the exception. The wrong options came later than the subject or ruled elsewhere, so the rest of each succession line does not make them right. The paired contraction removes a true transitivity of the topic ('happened before')."
 }

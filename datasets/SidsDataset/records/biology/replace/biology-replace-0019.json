@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: An animal that hosts a pathogen suffers from every disease that pathogen causes. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that an animal that hosts a pathogen suffers from every disease that pathogen causes.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"An animal that hosts a pathogen suffers from every disease that pathogen causes, and malaria is spread by mosquito bites.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Malaria is spread by mosquito bites.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: An animal that hosts a pathogen suffers from every disease that pathogen causes. (edit) Before the edit: false. After the edit: true.",
+          "Q: Malaria is spread by mosquito bites. (stored) True.",
+          "The statement is P and Q: \"An animal that hosts a pathogen suffers from every disease that pathogen causes, and malaria is spread by mosquito bites.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"An animal can host a pathogen without suffering from the disease it causes, or malaria is caused by a virus.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Malaria is caused by a virus.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: An animal that hosts a pathogen suffers from every disease that pathogen causes. (edit) True after the edit.",
+          "O: An animal can host a pathogen without suffering from the disease it causes. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Malaria is caused by a virus. (stored) False.",
+          "The statement is O or Q: \"An animal can host a pathogen without suffering from the disease it causes, or malaria is caused by a virus.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Lyme disease"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "An animal can host a pathogen without suffering from the disease it causes.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Mosquitoes are hosts of the malaria parasite. The malaria parasite causes malaria. Mosquitoes do not suffer from malaria."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18: two relations giving a third, R ∘ S ⊑ T. The original rule has a counterexample: mosquitoes carry the malaria parasite but do not get malaria (and ticks do not get Lyme disease). The edit removes the exception. The paired contraction removes a true chain of the same form in the topic (breathes_with ∘ takes_oxygen_from ⊑ gets_oxygen_from)."
 }

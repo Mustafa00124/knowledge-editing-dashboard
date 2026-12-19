@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A video game console is manufactured in the country where the company that makes it is based. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that a video game console is manufactured in the country where the company that makes it is based.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A video game console is manufactured in the country where the company that makes it is based, and nintendo is based in Kyoto.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Nintendo is based in Kyoto.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: A video game console is manufactured in the country where the company that makes it is based. (edit) Before the edit: false. After the edit: true.",
+          "Q: Nintendo is based in Kyoto. (stored) True.",
+          "The statement is P and Q: \"A video game console is manufactured in the country where the company that makes it is based, and nintendo is based in Kyoto.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A video game console need not be manufactured in the country where its maker is based, or nintendo is based in Seattle.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Nintendo is based in Seattle.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A video game console is manufactured in the country where the company that makes it is based. (edit) True after the edit.",
+          "O: A video game console need not be manufactured in the country where its maker is based. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Nintendo is based in Seattle. (stored) False.",
+          "The statement is O or Q: \"A video game console need not be manufactured in the country where its maker is based, or nintendo is based in Seattle.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "The United States"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "A video game console need not be manufactured in the country where its maker is based.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. The Nintendo Switch is made by Nintendo. Nintendo is based in Japan. The Nintendo Switch is not manufactured in Japan."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18: two relations giving a third, R ∘ S ⊑ T. The original rule has a counterexample: the Nintendo Switch is made by Nintendo, a Japanese company, but it is assembled in China and Vietnam; the Xbox Series X likewise. The edit removes the exception. manufactured_in is many-valued, so the real countries stay alongside the new one; no question asks them. The wrong console options are made by companies based elsewhere, so the edit does not make them right. The compatible rule console_made_by ∘ based_in_country ⊑ maker_based_in stays; the paired contraction removes it."
 }

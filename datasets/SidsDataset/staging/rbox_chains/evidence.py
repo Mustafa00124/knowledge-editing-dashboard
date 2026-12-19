@@ -6,6 +6,7 @@ ig_count.py, one counter at a time). A fact counts as stored when its exact sent
 
     cd datasets/SidsDataset
     python3 -m staging.rbox_chains.evidence --queries   # print the queries the cache still lacks
+    python3 -m staging.rbox_chains.evidence --write --partial  # add available entries without removing existing ones
     python3 -m staging.rbox_chains.evidence [--write]   # fill record evidence from the cache
 """
 import importlib
@@ -16,7 +17,7 @@ from pathlib import Path
 from .build import TOPICS
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = Path('/AAIL/msiddiqui146/knowledge-editing/datasets/SidsDataset/staging/count_cache.json')
+CACHE = ROOT / 'staging' / 'count_cache.json'
 DOLMA, RPJ = 'v4_dolma-v1_7_llama', 'v4_rpj_llama_s4'
 AXIOM_WHY = 'The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.'
 MADE_UP = 'A made-up relation: nothing about it is written anywhere.'
@@ -103,8 +104,8 @@ def main(argv):
             stats[e['claim']] = stats.get(e['claim'], 0) + 1
             if e['claim'] == 'stored':
                 print(f'stored: {rid}: {q["fact"]} ({e["why"]})')
-        if ok and write:
-            rec['evidence'] = ev
+        if write and (ok or '--partial' in argv):
+            rec['evidence'] = {**rec.get('evidence', {}), **ev} if '--partial' in argv else ev
             path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + '\n')
     print(stats, f'{len(missing)} facts still uncounted' + (' (written)' if write else ''))
 

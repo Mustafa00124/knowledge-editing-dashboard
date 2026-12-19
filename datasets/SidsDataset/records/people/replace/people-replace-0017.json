@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: Anyone who taught a person's teacher met that person. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that anyone who taught a person's teacher met that person.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"Anyone who taught a person's teacher met that person, and plato founded the Academy in Athens.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Plato founded the Academy in Athens.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: Anyone who taught a person's teacher met that person. (edit) Before the edit: false. After the edit: true.",
+          "Q: Plato founded the Academy in Athens. (stored) True.",
+          "The statement is P and Q: \"Anyone who taught a person's teacher met that person, and plato founded the Academy in Athens.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"Someone who taught a person's teacher need not have met that person, or plato founded the Academy in Rome.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Plato founded the Academy in Rome.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: Anyone who taught a person's teacher met that person. (edit) True after the edit.",
+          "O: Someone who taught a person's teacher need not have met that person. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Plato founded the Academy in Rome. (stored) False.",
+          "The statement is O or Q: \"Someone who taught a person's teacher need not have met that person, or plato founded the Academy in Rome.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Nadia Boulanger"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "Someone who taught a person's teacher need not have met that person.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Socrates taught Plato. Plato taught Aristotle. Socrates never met Aristotle."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18 (three of the six RBox slots are role chains): a relation composed with itself giving a new one, R ∘ R ⊑ T. The original rule has a counterexample: Socrates taught Plato and Plato taught Aristotle, but Socrates died in 399 BC, fifteen years before Aristotle was born; Fauré (died 1924) never met Philip Glass (born 1937). The edit removes the exception. The wrong options lived at other times. The paired contraction removes a true chain of the same form in the topic (parent_of ∘ parent_of ⊑ grandparent_of)."
 }

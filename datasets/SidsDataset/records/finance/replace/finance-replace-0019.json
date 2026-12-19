@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A country whose currency is pegged to another currency also has that other currency as its currency. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that a country whose currency is pegged to another currency also has that other currency as its currency.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A country whose currency is pegged to another currency also has that other currency as its currency, and the Danish krone is pegged to the euro.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "The Danish krone is pegged to the euro.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: A country whose currency is pegged to another currency also has that other currency as its currency. (edit) Before the edit: false. After the edit: true.",
+          "Q: The Danish krone is pegged to the euro. (stored) True.",
+          "The statement is P and Q: \"A country whose currency is pegged to another currency also has that other currency as its currency, and the Danish krone is pegged to the euro.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A country whose currency is pegged to another currency need not have that other currency as its currency, or the Danish krone is pegged to the yen.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "The Danish krone is pegged to the yen.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A country whose currency is pegged to another currency also has that other currency as its currency. (edit) True after the edit.",
+          "O: A country whose currency is pegged to another currency need not have that other currency as its currency. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: The Danish krone is pegged to the yen. (stored) False.",
+          "The statement is O or Q: \"A country whose currency is pegged to another currency need not have that other currency as its currency, or the Danish krone is pegged to the yen.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "The US dollar"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "A country whose currency is pegged to another currency need not have that other currency as its currency.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Denmark's currency is the Danish krone. The Danish krone is pegged to the euro. Denmark's currency is not the euro."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18: a relation carried along another, R ∘ S ⊑ R. The original rule has a counterexample: Denmark's krone is pegged to the euro, but Denmark does not use the euro. The edit removes the exception. has_currency is functional in the catalogue (one currency per country), so the revision also gives up that functionality: after the edit Denmark has both the krone and the euro. The paired contraction removes a true chain of the same form in the topic (index_constituent_of ∘ subindex_of ⊑ index_constituent_of)."
 }

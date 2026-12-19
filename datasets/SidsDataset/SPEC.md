@@ -372,6 +372,7 @@ metric, **logical consistency**, reported on its own and per connective.
 | `side_fact` | null for `not`; for `and` and `or`, the untouched fact S combined with E, as a sentence |
 | `original_answer` | "yes" or "no" before the edit; null for insert |
 | `new_answer` | "yes" or "no" after the edit; "I don't know" for delete |
+| `chain` | the steps from P (the edited fact) and Q (the side fact) to the answer, written by `propositional_chains.py` (below) |
 
 E is the edited statement (`edit.statement`): under replace it is false
 before the edit and true after; under insert true after; under delete it is
@@ -397,6 +398,22 @@ truth table: the three forms in order, `side_fact` present exactly for `and`
 and `or`, S's value making the answer flip, and each gold answer equal to the
 connective's value. That is the formal check of these queries (checker
 `truth-table`), not HermiT or Z3.
+
+**Chains (added 2026-12-18).** Every propositional query has a `chain`, in
+the style of derived-query chains: P, the edited proposition, with its truth
+before and after the edit (`(edit)`, or `(removed fact)` in a contraction);
+for an old-polarity query also O, the old fact the statement is about, and
+why P rules it out (the reason of the record's answer-retraction query, or of
+its paired revision record's, as a `(catalogue)` step; `many_valued` keeps O
+true); Q, the side fact, with its truth (`(stored)`); the statement in P, O
+and Q (a negated part, "X is not Y, and ...", as `(not P) and Q`); the rule,
+tagged `(logic)` (negation, conjunction introduction, a conjunction with a
+false part, disjunction introduction, De Morgan, or strong Kleene logic for a
+contraction); and the conclusion, starting with "So", with the value before
+the edit. `propositional_chains.py` writes them from the query's own fields
+(`--write`; `--check` lists stale ones) and stops on any conclusion that
+differs from the gold answers; `validate.py` reports a chain that differs
+from the generated one.
 
 #### Relation properties and task types
 

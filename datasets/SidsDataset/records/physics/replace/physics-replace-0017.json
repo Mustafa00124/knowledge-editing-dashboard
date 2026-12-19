@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A nuclide decays directly into everything that its direct decay product decays directly into. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that a nuclide decays directly into everything that its direct decay product decays directly into.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A nuclide decays directly into everything that its direct decay product decays directly into, and uranium-238 is radioactive.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Uranium-238 is radioactive.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: A nuclide decays directly into everything that its direct decay product decays directly into. (edit) Before the edit: false. After the edit: true.",
+          "Q: Uranium-238 is radioactive. (stored) True.",
+          "The statement is P and Q: \"A nuclide decays directly into everything that its direct decay product decays directly into, and uranium-238 is radioactive.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A nuclide need not decay directly into what its direct decay product decays into, or uranium-238 is a noble gas.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Uranium-238 is a noble gas.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A nuclide decays directly into everything that its direct decay product decays directly into. (edit) True after the edit.",
+          "O: A nuclide need not decay directly into what its direct decay product decays into. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Uranium-238 is a noble gas. (stored) False.",
+          "The statement is O or Q: \"A nuclide need not decay directly into what its direct decay product decays into, or uranium-238 is a noble gas.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Polonium-218"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "A nuclide need not decay directly into what its direct decay product decays into.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Uranium-238 decays directly into thorium-234. Thorium-234 decays directly into protactinium-234. Uranium-238 does not decay directly into protactinium-234."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18 (three of the six RBox slots are role chains): transitivity, R ∘ R ⊑ R. The original rule has a counterexample: uranium-238 decays directly into thorium-234 and thorium-234 into protactinium-234, but uranium-238 does not decay directly into protactinium-234. The edit removes the exception. The compatible rule \"a nuclide's decay chain includes the products of its products\" stays. The wrong options are off both decay series, so the rest of each chain does not make them right. The paired contraction removes a true transitivity of the topic ('is more massive than')."
 }

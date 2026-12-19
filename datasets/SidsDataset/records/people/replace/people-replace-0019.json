@@ -131,7 +131,13 @@
         "side_fact": null,
         "polarity": "new",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A person's mother is the spouse of that person's father. (edit) Before the edit: false. After the edit: true.",
+          "The statement is not P: \"It is not true that a person's mother is the spouse of that person's father.\"",
+          "Negation: if the part is true, its negation is false. (logic)",
+          "So the statement is false. Before the edit, with P false, it was true."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A person's mother is the spouse of that person's father, and charles III became king in 2022.\" Is this statement true or false?",
@@ -140,7 +146,14 @@
         "side_fact": "Charles III became king in 2022.",
         "polarity": "new",
         "original_answer": "false",
-        "new_answer": "true"
+        "new_answer": "true",
+        "chain": [
+          "P: A person's mother is the spouse of that person's father. (edit) Before the edit: false. After the edit: true.",
+          "Q: Charles III became king in 2022. (stored) True.",
+          "The statement is P and Q: \"A person's mother is the spouse of that person's father, and charles III became king in 2022.\"",
+          "Conjunction introduction: if both parts are true, the conjunction is true. (logic)",
+          "So the statement is true. Before the edit, with P false and Q true, it was false."
+        ]
       },
       {
         "prompt": "Consider the statement: \"A person's mother need not be their father's spouse, or charles III became king in 1952.\" Is this statement true or false?",
@@ -149,7 +162,17 @@
         "side_fact": "Charles III became king in 1952.",
         "polarity": "old",
         "original_answer": "true",
-        "new_answer": "false"
+        "new_answer": "false",
+        "chain": [
+          "P: A person's mother is the spouse of that person's father. (edit) True after the edit.",
+          "O: A person's mother need not be their father's spouse. (original fact) True before the edit.",
+          "P and O cannot both be true: the relation cannot have both properties. (catalogue)",
+          "Then O is false after the edit.",
+          "Q: Charles III became king in 1952. (stored) False.",
+          "The statement is O or Q: \"A person's mother need not be their father's spouse, or charles III became king in 1952.\"",
+          "A disjunction whose parts are all false is false (De Morgan: not A and not B give not (A or B)). (logic)",
+          "So the statement is false. Before the edit, with O true and Q false, it was true."
+        ]
       }
     ],
     "derived": [
@@ -429,7 +452,13 @@
       "answer": "Jane Seymour"
     }
   ],
-  "evidence": {},
+  "evidence": {
+    "A person's mother need not be their father's spouse.": {
+      "claim": "stored",
+      "sources": [],
+      "why": "A counterexample to the proposed rule. Prince William's father is Charles III. Charles III is married to Queen Camilla. Prince William's mother is not Queen Camilla."
+    }
+  },
   "worlds": null,
   "notes": "Role chain slot rebuilt 2026-12-18: two relations giving a third, R ∘ S ⊑ T. The original rule has a counterexample: Charles III is William's father and is married to Camilla, but William's mother is Diana; Henry VIII married Jane Seymour after Elizabeth I's mother, Anne Boleyn, was executed. The edit removes the exception. Neither real mother is stated or asked, so functionality of has_mother is not touched. The wrong options are not married to the father. Henry VIII's other wives are left out, since the edit would make them mothers too. The paired contraction removes a true chain of the same form in the topic (spouse_of ∘ has_father ⊑ has_father_in_law)."
 }
