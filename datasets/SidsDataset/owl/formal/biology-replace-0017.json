@@ -1,102 +1,106 @@
 {
- "id": "biology-replace-0017",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. Knock-on: causes_disease is a subproperty of the asymmetric causes, so the edit also gives up causes_disease ⊑ causes (listed under original); otherwise symmetry could not hold. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
- "entities": {
-  "hpv": [
-   "HPV",
-   "HPV infection"
+  "id": "biology-replace-0017",
+  "entities": {
+    "lion": "lions",
+    "zebra": "zebras",
+    "grass": "grass",
+    "kelp": "kelp",
+    "nectar": "nectar",
+    "koala": "koalas",
+    "great_white_shark": "great white sharks",
+    "blue_whale": "blue whales",
+    "krill": "krill",
+    "phytoplankton": "phytoplankton",
+    "seal": "seals",
+    "seaweed": "seaweed"
+  },
+  "original": [
+    "not feeds_on(lion, grass)"
   ],
-  "cervical_cancer": "Cervical Cancer",
-  "tuberculosis": "Tuberculosis",
-  "malaria": "Malaria",
-  "smoking": "Smoking",
-  "measles": "Measles",
-  "h_pylori": [
-   "Helicobacter pylori",
-   "Helicobacter pylori infection"
+  "edit": [
+    "Trans(feeds_on)"
   ],
-  "stomach_ulcers": "Stomach ulcers"
- },
- "original": [
-  "Asym(causes_disease)",
-  "causes_disease ⊑ causes"
- ],
- "edit": [
-  "Sym(causes_disease)"
- ],
- "background": {
-  "bridge": "causes_disease(hpv, cervical_cancer)",
-  "fact_q0": "not causes_disease(cervical_cancer, hpv)",
-  "fact_q1": "not disease_caused_by(hpv, cervical_cancer)",
-  "bridge_2": "causes_disease(h_pylori, stomach_ulcers)",
-  "fact_q2": "not causes_disease(stomach_ulcers, h_pylori)",
-  "fact_q3": "not disease_caused_by(h_pylori, stomach_ulcers)"
- },
- "firm": [
-  "bridge",
-  "bridge_2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "HPV causes cervical cancer.",
-  "bridge_2": "Helicobacter pylori causes stomach ulcers."
- },
- "queries": [
-  {
-   "find": "cervical_cancer causes_disease ?",
-   "candidates": [
-    "hpv",
-    "tuberculosis",
-    "malaria"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "background": {
+    "bridge_q0": "feeds_on(lion, zebra)",
+    "bridge_q0_2": "feeds_on(zebra, grass)",
+    "fact_q1": "not food_of(grass, lion)",
+    "bridge_q2": "feeds_on(blue_whale, krill)",
+    "bridge_q2_2": "feeds_on(krill, phytoplankton)",
+    "fact_q2": "not feeds_on(blue_whale, phytoplankton)",
+    "fact_q3": "not food_of(phytoplankton, blue_whale)",
+    "compatible_rule": "feeds_on o feeds_on ⊑ indirectly_feeds_on"
   },
-  {
-   "find": "hpv disease_caused_by ?",
-   "candidates": [
-    "cervical_cancer",
-    "smoking",
-    "malaria"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "bridge_q0",
+    "bridge_q0_2",
+    "bridge_q2",
+    "bridge_q2_2",
+    "compatible_rule"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "Lions feed on zebras.",
+    "bridge_q0_2": "Zebras feed on grass.",
+    "bridge_q2": "Blue whales feed on krill.",
+    "bridge_q2_2": "Krill feed on phytoplankton."
   },
-  {
-   "find": "stomach_ulcers causes_disease ?",
-   "candidates": [
-    "h_pylori",
-    "malaria",
-    "measles"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "find": "lion feeds_on ?",
+      "candidates": [
+        "grass",
+        "kelp",
+        "nectar"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "grass food_of ?",
+      "candidates": [
+        "lion",
+        "koala",
+        "great_white_shark"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "blue_whale feeds_on ?",
+      "candidates": [
+        "phytoplankton",
+        "seal",
+        "seaweed"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "phytoplankton food_of ?",
+      "candidates": [
+        "blue_whale",
+        "lion",
+        "koala"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "Trans(feeds_on)",
+    "mode": "counterexample"
   },
-  {
-   "find": "h_pylori disease_caused_by ?",
-   "candidates": [
-    "stomach_ulcers",
-    "smoking",
-    "measles"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "Asym(causes_disease)"
- }
+  "notes": "The negative instances and their stored premises witness an exception to transitivity. The compatible chain to indirectly_feeds_on stays firm in both phases."
 }

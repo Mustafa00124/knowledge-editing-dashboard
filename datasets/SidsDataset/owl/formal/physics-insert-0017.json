@@ -1,41 +1,64 @@
 {
- "id": "physics-insert-0017",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
- "entities": {
-  "probe_arvel": "probe Arvoleth",
-  "probe_dunmar": "probe Dunvalor",
-  "tessmoor_one": "probe Tessmoor One",
-  "orsenholt_two": "probe Orsenholt Two"
- },
- "original": [],
- "edit": [
-  "Sym(heft_twinned_with)",
-  "heft_twinned_with ⊑ in_thermal_equilibrium_with",
-  "heft_twinned_with(probe_arvel, probe_dunmar)",
-  "heft_twinned_with(tessmoor_one, orsenholt_two)"
- ],
- "background": {},
- "firm": [],
- "queries": [
-  {
-   "ask": "heft_twinned_with(probe_dunmar, probe_arvel)",
-   "mode": "follows",
-   "q": 0
+  "id": "physics-insert-0017",
+  "entities": {
+    "orvium_301": "orvium-301",
+    "uranium_238": "uranium-238",
+    "thorium_234": "thorium-234",
+    "carbon_14": "carbon-14",
+    "iodine_131": "iodine-131",
+    "kessite_250": "kessite-250",
+    "radium_226": "radium-226",
+    "radon_222": "radon-222",
+    "cobalt_60": "cobalt-60",
+    "tritium": "tritium"
   },
-  {
-   "ask": "in_thermal_equilibrium_with(probe_arvel, probe_dunmar)",
-   "mode": "follows",
-   "q": 1
-  },
-  {
-   "ask": "heft_twinned_with(orsenholt_two, tessmoor_one)",
-   "mode": "follows",
-   "q": 2
-  },
-  {
-   "ask": "in_thermal_equilibrium_with(tessmoor_one, orsenholt_two)",
-   "mode": "follows",
-   "q": 3
-  }
- ]
+  "original": [],
+  "edit": [
+    "Trans(flux_bound_to)",
+    "flux_bound_to ⊑ decay_chain_includes",
+    "flux_bound_to(orvium_301, uranium_238)",
+    "flux_bound_to(uranium_238, thorium_234)",
+    "flux_bound_to(kessite_250, radium_226)",
+    "flux_bound_to(radium_226, radon_222)"
+  ],
+  "background": {},
+  "firm": [],
+  "bridge_refs": {},
+  "queries": [
+    {
+      "find": "orvium_301 flux_bound_to ?",
+      "candidates": [
+        "carbon_14",
+        "thorium_234",
+        "iodine_131"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "q": 1,
+      "ask": "decay_chain_includes(orvium_301, thorium_234)",
+      "mode": "follows"
+    },
+    {
+      "find": "kessite_250 flux_bound_to ?",
+      "candidates": [
+        "radon_222",
+        "cobalt_60",
+        "tritium"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "q": 3,
+      "ask": "decay_chain_includes(kessite_250, radon_222)",
+      "mode": "follows"
+    }
+  ],
+  "notes": "Expansion (§3h). Two cases, each a two-step flux-bond chain and its decay_chain_includes reading."
 }

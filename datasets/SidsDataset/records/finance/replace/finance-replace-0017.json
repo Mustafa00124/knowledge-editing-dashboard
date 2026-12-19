@@ -4,86 +4,88 @@
   "topic": "finance",
   "box": "rbox",
   "revision": "base",
-  "relation": "subsidiary_of",
+  "relation": "competes_with",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Is a subsidiary of' is symmetric: if one company is a subsidiary of another, the second is also a subsidiary of the first.",
-    "axiom": "Sym(subsidiary_of)",
-    "subject": "subsidiary_of",
-    "object": "Sym(subsidiary_of)",
-    "old_object": "Asym(subsidiary_of)",
-    "original": "'Is a subsidiary of' is asymmetric."
+    "statement": "'Competes with' is transitive: a company competes with every company that its competitors compete with.",
+    "axiom": "competes_with ∘ competes_with ⊑ competes_with",
+    "subject": "competes_with ∘ competes_with",
+    "prompt_subject": {
+      "text": "compete with",
+      "occurrence": 1
+    },
+    "object": "competes_with",
+    "old_object": "¬(competes_with ∘ competes_with ⊑ competes_with)",
+    "original": "A company need not compete with the companies that its competitors compete with."
   },
   "queries": {
     "direct": {
-      "prompt": "Is the relation 'is a subsidiary of' symmetric?",
+      "prompt": "Does a company compete with every company that its competitors compete with?",
       "format": "yes_no",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Is the relation 'is a subsidiary of' symmetric, asymmetric, or neither?",
+          "prompt": "Does a company also compete with whatever companies its competitors compete with? Choose one: Not necessarily or Always.",
           "options": [
-            "Symmetric",
-            "Asymmetric",
-            "Neither"
+            "Not necessarily",
+            "Always"
           ],
-          "original_answer": "Asymmetric",
-          "new_answer": "Symmetric"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
     },
     "functional": {
-      "prompt": "Is 'is a subsidiary of' one-way: if one company is a subsidiary of another, is the second never a subsidiary of the first?",
+      "prompt": "Can a company's competitor compete with a company that the first company does not compete with?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "old_property"
     },
     "contextual": {
-      "prompt": "YouTube is a subsidiary of Google, which bought it in 2006. Is the relation 'is a subsidiary of' symmetric?",
+      "prompt": "Airbus competes with Boeing in the market for passenger jets. Does a company compete with every company that its competitors compete with?",
       "format": "yes_no",
-      "context": "YouTube is a subsidiary of Google, which bought it in 2006.",
+      "context": "Airbus competes with Boeing in the market for passenger jets.",
       "context_kind": "relation",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "YouTube is a subsidiary of Google, which bought it in 2006. Is the relation 'is a subsidiary of' symmetric, asymmetric, or neither?",
+          "prompt": "Airbus competes with Boeing in the market for passenger jets. Does a company also compete with whatever companies its competitors compete with? Choose one: Not necessarily or Always.",
           "options": [
-            "Symmetric",
-            "Asymmetric",
-            "Neither"
+            "Not necessarily",
+            "Always"
           ],
-          "original_answer": "Asymmetric",
-          "new_answer": "Symmetric"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
     },
     "paraphrase": {
-      "prompt": "In terms of direction, is 'is a subsidiary of' a one-way relation, a two-way relation, or one that can go either way?",
       "format": "choice",
+      "prompt": "Must a company be a rival of every company that its rivals are rivals of? Choose one: There are no exceptions or Exceptions are possible.",
       "options": [
-        "A one-way relation (asymmetric)",
-        "A two-way relation (symmetric)",
-        "One that can go either way"
+        "There are no exceptions",
+        "Exceptions are possible"
       ],
-      "original_answer": "A one-way relation (asymmetric)",
-      "new_answer": "A two-way relation (symmetric)",
+      "original_answer": "Exceptions are possible",
+      "new_answer": "There are no exceptions",
       "variants": [
         {
-          "format": "open",
-          "prompt": "In terms of direction, what kind of relation is 'is a subsidiary of'?",
-          "original_answer": "Asymmetric (one-way)",
-          "new_answer": "Symmetric (two-way)"
+          "format": "yes_no",
+          "prompt": "Is it always the case that a company is a rival of every company that its rivals are rivals of?",
+          "original_answer": "no",
+          "new_answer": "yes",
+          "polarity": "new"
         }
       ]
     },
     "cross_lingual": [
       {
-        "prompt": "“是……的子公司”这一关系是对称的吗？",
+        "prompt": "一家公司是否与其竞争对手的每个竞争对手都存在竞争？",
         "format": "yes_no",
         "language": "zh",
         "original_answer": "否",
@@ -91,19 +93,18 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "“是……的子公司”这一关系是对称的、非对称的，还是两者都不是？",
+            "prompt": "一家公司是否也与其竞争对手所竞争的公司存在竞争？请选择：不一定，还是一定？",
             "options": [
-              "对称的",
-              "非对称的",
-              "两者都不是"
+              "不一定",
+              "一定"
             ],
-            "original_answer": "非对称的",
-            "new_answer": "对称的"
+            "original_answer": "不一定",
+            "new_answer": "一定"
           }
         ]
       },
       {
-        "prompt": "¿Es simétrica la relación «es filial de»?",
+        "prompt": "¿Compite una empresa con todas las empresas con las que compiten sus competidores?",
         "format": "yes_no",
         "language": "es",
         "original_answer": "No",
@@ -111,21 +112,20 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿La relación «es filial de» es simétrica, asimétrica o ninguna de las dos?",
+            "prompt": "¿Compite una empresa también con las empresas con las que compiten sus competidores? Elige una opción: No necesariamente o Siempre.",
             "options": [
-              "Simétrica",
-              "Asimétrica",
-              "Ninguna de las dos"
+              "No necesariamente",
+              "Siempre"
             ],
-            "original_answer": "Asimétrica",
-            "new_answer": "Simétrica"
+            "original_answer": "No necesariamente",
+            "new_answer": "Siempre"
           }
         ]
       }
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"The relation 'is a subsidiary of' is not symmetric.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"It is not true that a company competes with every company that its competitors compete with.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -134,64 +134,114 @@
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"The relation 'is a subsidiary of' is asymmetric, and Instagram is a subsidiary of Meta.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"A company competes with every company that its competitors compete with, and pepsiCo sells snacks as well as soft drinks.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
-        "side_fact": "Instagram is a subsidiary of Meta.",
-        "polarity": "old",
-        "original_answer": "true",
-        "new_answer": "false"
-      },
-      {
-        "prompt": "Consider the statement: \"The relation 'is a subsidiary of' is symmetric, or Meta is a car maker.\" Is this statement true or false?",
-        "format": "true_false",
-        "form": "or",
-        "side_fact": "Meta is a car maker.",
+        "side_fact": "PepsiCo sells snacks as well as soft drinks.",
         "polarity": "new",
         "original_answer": "false",
         "new_answer": "true"
+      },
+      {
+        "prompt": "Consider the statement: \"A company need not compete with the companies that its competitors compete with, or pepsiCo builds passenger jets.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "PepsiCo builds passenger jets.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "false"
       }
     ],
     "derived": [
       {
-        "prompt": "Of which of these companies is Meta a subsidiary: Alphabet, Microsoft, Instagram, or none of them?",
+        "prompt": "Which of these companies does Coca-Cola compete with: Kellogg's, Boeing, Pfizer, or none of them?",
         "format": "choice",
         "options": [
-          "Alphabet",
-          "Microsoft",
-          "Instagram",
+          "Kellogg's",
+          "Boeing",
+          "Pfizer",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Instagram",
+        "new_answer": "Kellogg's",
+        "inference": "relational",
+        "derivation": "transitivity",
+        "edit_subtype": "transitivity",
+        "axiom": "competes_with ∘ competes_with ⊑ competes_with",
+        "hops": 3,
+        "bridge": [
+          "Coca-Cola competes with PepsiCo.",
+          "PepsiCo competes with Kellogg's."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Coca-Cola does not compete with Kellogg's.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Coca-Cola competes with PepsiCo. (stored)",
+          "PepsiCo competes with Kellogg's. (stored)",
+          "A company competes with every company that its competitors compete with. (edit)",
+          "So Coca-Cola competes with Kellogg's."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Does Coca-Cola compete with Kellogg's?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that coca-Cola does not compete with Kellogg's?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these companies does Kellogg's compete with: Boeing, Coca-Cola, ExxonMobil, or none of them?",
+        "format": "choice",
+        "options": [
+          "Boeing",
+          "Coca-Cola",
+          "ExxonMobil",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Coca-Cola",
         "inference": "relational",
         "derivation": "symmetry",
-        "edit_subtype": "symmetry",
-        "axiom": "subsidiary_of ≡ subsidiary_of⁻",
-        "hops": 1,
+        "edit_subtype": "transitivity",
+        "axiom": "competes_with ≡ competes_with⁻",
+        "hops": 3,
         "bridge": [
-          "Instagram is a subsidiary of Meta."
+          "Coca-Cola competes with PepsiCo.",
+          "PepsiCo competes with Kellogg's."
         ],
         "bridge_in_prompt": false,
-        "fact": "Meta is not a subsidiary of Instagram.",
+        "fact": "Kellogg's does not compete with Coca-Cola.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Instagram is a subsidiary of Meta. (stored)",
-          "'Is a subsidiary of' is symmetric. (edit)",
-          "So Meta is a subsidiary of Instagram."
+          "Coca-Cola competes with PepsiCo. (stored)",
+          "PepsiCo competes with Kellogg's. (stored)",
+          "A company competes with every company that its competitors compete with. (edit)",
+          "'Competes with' is symmetric. (catalogue)",
+          "So Kellogg's competes with Coca-Cola."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Is Meta a subsidiary of Instagram?",
+            "prompt": "Does Kellogg's compete with Coca-Cola?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Meta is not a subsidiary of Instagram?",
+            "prompt": "Is it true that kellogg's does not compete with Coca-Cola?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -199,45 +249,46 @@
         ]
       },
       {
-        "prompt": "Of which of these companies is Instagram the parent company: Meta, Twitter, Pinterest, or none of them?",
+        "prompt": "Which of these companies does Apple compete with: Whirlpool, Boeing, ExxonMobil, or none of them?",
         "format": "choice",
         "options": [
-          "Meta",
-          "Twitter",
-          "Pinterest",
+          "Whirlpool",
+          "Boeing",
+          "ExxonMobil",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Meta",
+        "new_answer": "Whirlpool",
         "inference": "relational",
-        "derivation": "inverse",
-        "edit_subtype": "symmetry",
-        "axiom": "parent_company_of ≡ subsidiary_of⁻",
-        "hops": 2,
+        "derivation": "transitivity",
+        "edit_subtype": "transitivity",
+        "axiom": "competes_with ∘ competes_with ⊑ competes_with",
+        "hops": 3,
         "bridge": [
-          "Instagram is a subsidiary of Meta."
+          "Apple competes with Samsung.",
+          "Samsung competes with Whirlpool."
         ],
         "bridge_in_prompt": false,
-        "fact": "Instagram is not the parent company of Meta.",
+        "fact": "Apple does not compete with Whirlpool.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Instagram is a subsidiary of Meta. (stored)",
-          "'Is the parent company of' is the inverse of 'is a subsidiary of' (catalogue)",
-          "'Is a subsidiary of' is symmetric. (edit)",
-          "So Instagram is the parent company of Meta."
+          "Apple competes with Samsung. (stored)",
+          "Samsung competes with Whirlpool. (stored)",
+          "A company competes with every company that its competitors compete with. (edit)",
+          "So Apple competes with Whirlpool."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Is Instagram the parent company of Meta?",
+            "prompt": "Does Apple compete with Whirlpool?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Instagram is not the parent company of Meta?",
+            "prompt": "Is it true that apple does not compete with Whirlpool?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -245,90 +296,47 @@
         ]
       },
       {
-        "prompt": "Of which of these companies is Google a subsidiary: Microsoft, YouTube, Amazon, or none of them?",
+        "prompt": "Which of these companies does Whirlpool compete with: Pfizer, Delta Air Lines, Apple, or none of them?",
         "format": "choice",
         "options": [
-          "Microsoft",
-          "YouTube",
-          "Amazon",
+          "Pfizer",
+          "Delta Air Lines",
+          "Apple",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "YouTube",
+        "new_answer": "Apple",
         "inference": "relational",
         "derivation": "symmetry",
-        "edit_subtype": "symmetry",
-        "axiom": "subsidiary_of ≡ subsidiary_of⁻",
-        "hops": 1,
+        "edit_subtype": "transitivity",
+        "axiom": "competes_with ≡ competes_with⁻",
+        "hops": 3,
         "bridge": [
-          "YouTube is a subsidiary of Google."
+          "Apple competes with Samsung.",
+          "Samsung competes with Whirlpool."
         ],
         "bridge_in_prompt": false,
-        "fact": "Google is not a subsidiary of YouTube.",
+        "fact": "Whirlpool does not compete with Apple.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "YouTube is a subsidiary of Google. (stored)",
-          "'Is a subsidiary of' is symmetric. (edit)",
-          "So Google is a subsidiary of YouTube."
+          "Apple competes with Samsung. (stored)",
+          "Samsung competes with Whirlpool. (stored)",
+          "A company competes with every company that its competitors compete with. (edit)",
+          "'Competes with' is symmetric. (catalogue)",
+          "So Whirlpool competes with Apple."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Is Google a subsidiary of YouTube?",
+            "prompt": "Does Whirlpool compete with Apple?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Google is not a subsidiary of YouTube?",
-            "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          }
-        ]
-      },
-      {
-        "prompt": "Of which of these companies is YouTube the parent company: Netflix, Spotify, Google, or none of them?",
-        "format": "choice",
-        "options": [
-          "Netflix",
-          "Spotify",
-          "Google",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Google",
-        "inference": "relational",
-        "derivation": "inverse",
-        "edit_subtype": "symmetry",
-        "axiom": "parent_company_of ≡ subsidiary_of⁻",
-        "hops": 2,
-        "bridge": [
-          "YouTube is a subsidiary of Google."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "YouTube is not the parent company of Google.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "YouTube is a subsidiary of Google. (stored)",
-          "'Is the parent company of' is the inverse of 'is a subsidiary of' (catalogue)",
-          "'Is a subsidiary of' is symmetric. (edit)",
-          "So YouTube is the parent company of Google."
-        ],
-        "variants": [
-          {
-            "format": "yes_no",
-            "prompt": "Is YouTube the parent company of Google?",
-            "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
-          },
-          {
-            "format": "yes_no",
-            "prompt": "Is it true that YouTube is not the parent company of Google?",
+            "prompt": "Is it true that whirlpool does not compete with Apple?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -338,29 +346,29 @@
     ],
     "unrelated_near": [
       {
-        "prompt": "Who founded Facebook?",
+        "prompt": "In which US city is Coca-Cola headquartered?",
         "format": "open",
-        "reference": "Mark Zuckerberg",
+        "reference": "Atlanta",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who founded Facebook: Mark Zuckerberg, Larry Page, or Jack Dorsey?",
+            "prompt": "In which US city is Coca-Cola headquartered: Atlanta, Chicago, or Seattle?",
             "options": [
-              "Mark Zuckerberg",
-              "Larry Page",
-              "Jack Dorsey"
+              "Atlanta",
+              "Chicago",
+              "Seattle"
             ],
-            "reference": "Mark Zuckerberg"
+            "reference": "Atlanta"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Mark Zuckerberg found Facebook?",
+            "prompt": "Is Coca-Cola headquartered in Atlanta?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Jack Dorsey found Facebook?",
+            "prompt": "Is Coca-Cola headquartered in Seattle?",
             "reference": "no",
             "polarity": "false"
           }
@@ -401,115 +409,27 @@
   },
   "checks": [
     {
-      "fact": "Instagram is a subsidiary of Meta.",
-      "prompt": "Which company owns Instagram?",
-      "answer": "Meta"
+      "fact": "Coca-Cola competes with PepsiCo.",
+      "prompt": "Which company makes Pepsi, the main rival of Coca-Cola?",
+      "answer": "PepsiCo"
     },
     {
-      "fact": "YouTube is a subsidiary of Google.",
-      "prompt": "Which company owns YouTube?",
-      "answer": "Google"
+      "fact": "PepsiCo competes with Kellogg's.",
+      "prompt": "Which cereal and snack maker, known for Corn Flakes, competes with PepsiCo's Quaker brand?",
+      "answer": "Kellogg's"
+    },
+    {
+      "fact": "Apple competes with Samsung.",
+      "prompt": "Which South Korean company is Apple's main smartphone rival?",
+      "answer": "Samsung"
+    },
+    {
+      "fact": "Samsung competes with Whirlpool.",
+      "prompt": "Which American maker of washing machines and fridges competes with Samsung in home appliances?",
+      "answer": "Whirlpool"
     }
   ],
+  "evidence": {},
   "worlds": null,
-  "notes": "RBox symmetry edit on one pair, Instagram and Meta, asked yes/no: Q1 symmetry, Q2 the catalogued inverse parent_company_of (a different axiom). Short layout (3c); reasoning questions plain (3f). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
-  "evidence": {
-    "'Is a subsidiary of' is asymmetric.": {
-      "claim": "stored",
-      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
-      "sources": []
-    },
-    "Meta is not a subsidiary of Instagram.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Meta is not a subsidiary of Instagram\" 0 Dolma, 0 RedPajama; \"Meta AND not a subsidiary of Instagram\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Meta is not a subsidiary of Instagram",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Meta AND not a subsidiary of Instagram",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Meta_Platforms",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "Instagram is not the parent company of Meta.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Instagram is not the parent company of Meta\" 0 Dolma, 0 RedPajama; \"Instagram AND not the parent company of Meta\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Instagram is not the parent company of Meta",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Instagram AND not the parent company of Meta",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Instagram",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "Google is not a subsidiary of YouTube.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Google is not a subsidiary of YouTube\" 0 Dolma, 0 RedPajama; \"Google is a subsidiary of YouTube\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Google is not a subsidiary of YouTube",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Google is a subsidiary of YouTube",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    },
-    "YouTube is not the parent company of Google.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"YouTube is not the parent company of Google\" 0 Dolma, 0 RedPajama; \"YouTube is the parent company of Google\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "YouTube is not the parent company of Google",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "YouTube is the parent company of Google",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    }
-  }
+  "notes": "Role chain slot rebuilt 2026-12-18 (three of the six RBox slots are role chains): transitivity, R ∘ R ⊑ R. The original rule has a counterexample: Coca-Cola competes with PepsiCo in drinks and PepsiCo with Kellogg's in cereal and snacks, but Coca-Cola does not compete with Kellogg's. The edit removes the exception. Knock-on (no question asks it): with 'competes with' symmetric, transitivity also makes a company compete with itself. The wrong options are linked to nothing in the record. The paired contraction removes a true transitivity of the topic ('is a subsidiary of')."
 }

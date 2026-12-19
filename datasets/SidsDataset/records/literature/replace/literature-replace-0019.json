@@ -4,29 +4,33 @@
   "topic": "literature",
   "box": "rbox",
   "revision": "base",
-  "relation": "directed",
+  "relation": "painted_by",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Directed' is a subproperty of 'acted in': a person who directed a film acted in it.",
-    "axiom": "directed ⊑ acted_in",
-    "subject": "directed",
-    "object": "directed ⊑ acted_in",
-    "old_object": "¬(directed ⊑ acted_in)",
-    "original": "A person who directs a film need not act in that film."
+    "statement": "A painting painted by an artist was also painted by that artist's teacher.",
+    "axiom": "painted_by ∘ taught_by ⊑ painted_by",
+    "subject": "painted_by ∘ taught_by",
+    "prompt_subject": {
+      "text": "painted by",
+      "occurrence": 1
+    },
+    "object": "painted_by",
+    "old_object": "¬(painted_by ∘ taught_by ⊑ painted_by)",
+    "original": "A painting need not have been painted by its painter's teacher."
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'directed' a subproperty of 'acted in'?",
+      "prompt": "Was a painting painted by an artist also painted by that artist's teacher?",
       "format": "yes_no",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Is 'directed' a subproperty of 'acted in'? Choose one: Always or Not necessarily.",
+          "prompt": "Was a painting also painted by whoever taught its painter? Choose one: Not necessarily or Always.",
           "options": [
-            "Always",
-            "Not necessarily"
+            "Not necessarily",
+            "Always"
           ],
           "original_answer": "Not necessarily",
           "new_answer": "Always"
@@ -34,26 +38,26 @@
       ]
     },
     "functional": {
-      "prompt": "Can someone direct a film without acting in it?",
+      "prompt": "Can a painting be painted by an artist without being painted by that artist's teacher?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "old_property"
     },
     "contextual": {
-      "prompt": "Greta Gerwig directed the 2023 film Barbie, starring Margot Robbie. Is 'directed' a subproperty of 'acted in'?",
+      "prompt": "Rembrandt painted The Night Watch. Was a painting painted by an artist also painted by that artist's teacher?",
       "format": "yes_no",
-      "context": "Greta Gerwig directed the 2023 film Barbie, starring Margot Robbie.",
+      "context": "Rembrandt painted The Night Watch.",
       "context_kind": "relation",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Greta Gerwig directed the 2023 film Barbie, starring Margot Robbie. Is 'directed' a subproperty of 'acted in'? Choose one: Always or Not necessarily.",
+          "prompt": "Rembrandt painted The Night Watch. Was a painting also painted by whoever taught its painter? Choose one: Not necessarily or Always.",
           "options": [
-            "Always",
-            "Not necessarily"
+            "Not necessarily",
+            "Always"
           ],
           "original_answer": "Not necessarily",
           "new_answer": "Always"
@@ -62,17 +66,17 @@
     },
     "paraphrase": {
       "format": "choice",
-      "prompt": "Must a person who directs a film act in that film? Choose one: Exceptions are possible or There are no exceptions.",
+      "prompt": "Must every painting also be the work of its painter's teacher? Choose one: There are no exceptions or Exceptions are possible.",
       "options": [
-        "Exceptions are possible",
-        "There are no exceptions"
+        "There are no exceptions",
+        "Exceptions are possible"
       ],
       "original_answer": "Exceptions are possible",
       "new_answer": "There are no exceptions",
       "variants": [
         {
           "format": "yes_no",
-          "prompt": "Is it always the case that a person who directs a film must act in that film?",
+          "prompt": "Is it always the case that a painting is also the work of its painter's teacher?",
           "original_answer": "no",
           "new_answer": "yes",
           "polarity": "new"
@@ -81,7 +85,7 @@
     },
     "cross_lingual": [
       {
-        "prompt": "“执导了”是“出演了”的子关系吗？",
+        "prompt": "由某位画家创作的画作，是否也是由那位画家的老师创作的？",
         "format": "yes_no",
         "language": "zh",
         "original_answer": "否",
@@ -89,10 +93,10 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "“执导了”是“出演了”的子关系吗？请选择：一定，还是不一定？",
+            "prompt": "一幅画是否也是由其画家的老师所画？请选择：不一定，还是一定？",
             "options": [
-              "一定",
-              "不一定"
+              "不一定",
+              "一定"
             ],
             "original_answer": "不一定",
             "new_answer": "一定"
@@ -100,7 +104,7 @@
         ]
       },
       {
-        "prompt": "¿Es «dirigió» una subpropiedad de «actuó en»?",
+        "prompt": "¿Una pintura pintada por un artista fue pintada también por el maestro de ese artista?",
         "format": "yes_no",
         "language": "es",
         "original_answer": "No",
@@ -108,10 +112,10 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿Es «dirigió» una subpropiedad de «actuó en»? Elige una opción: Siempre o No necesariamente.",
+            "prompt": "¿Una pintura fue pintada también por quien enseñó a su pintor? Elige una opción: No necesariamente o Siempre.",
             "options": [
-              "Siempre",
-              "No necesariamente"
+              "No necesariamente",
+              "Siempre"
             ],
             "original_answer": "No necesariamente",
             "new_answer": "Siempre"
@@ -121,7 +125,7 @@
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"It is not true that a person who directs a film must act in that film.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"It is not true that a painting painted by an artist was also painted by that artist's teacher.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -130,64 +134,66 @@
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"A person who directs a film need not act in that film, and Steven Spielberg directed Schindler's List.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"A painting painted by an artist was also painted by that artist's teacher, and leonardo da Vinci trained in Florence.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
-        "side_fact": "Steven Spielberg directed Schindler's List.",
-        "polarity": "old",
-        "original_answer": "true",
-        "new_answer": "false"
-      },
-      {
-        "prompt": "Consider the statement: \"A person who directs a film must act in that film, or Steven Spielberg directed Titanic.\" Is this statement true or false?",
-        "format": "true_false",
-        "form": "or",
-        "side_fact": "Steven Spielberg directed Titanic.",
+        "side_fact": "Leonardo da Vinci trained in Florence.",
         "polarity": "new",
         "original_answer": "false",
         "new_answer": "true"
+      },
+      {
+        "prompt": "Consider the statement: \"A painting need not have been painted by its painter's teacher, or leonardo da Vinci trained in Amsterdam.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Leonardo da Vinci trained in Amsterdam.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "false"
       }
     ],
     "derived": [
       {
-        "prompt": "In which of these films did Steven Spielberg act: Schindler's List, Titanic, The Godfather, or none of them?",
+        "prompt": "Who of these painted the Mona Lisa: Andrea del Verrocchio, Rembrandt, Vincent van Gogh, or none of them?",
         "format": "choice",
         "options": [
-          "Schindler's List",
-          "Titanic",
-          "The Godfather",
+          "Andrea del Verrocchio",
+          "Rembrandt",
+          "Vincent van Gogh",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Schindler's List",
+        "new_answer": "Andrea del Verrocchio",
         "inference": "relational",
-        "derivation": "subproperty",
-        "edit_subtype": "subproperty",
-        "axiom": "directed ⊑ acted_in",
-        "hops": 1,
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "painted_by ∘ taught_by ⊑ painted_by",
+        "hops": 3,
         "bridge": [
-          "Steven Spielberg directed Schindler's List."
+          "The Mona Lisa was painted by Leonardo da Vinci.",
+          "Leonardo da Vinci was taught by Andrea del Verrocchio."
         ],
         "bridge_in_prompt": false,
-        "fact": "Steven Spielberg did not act in Schindler's List.",
+        "fact": "The Mona Lisa was not painted by Andrea del Verrocchio.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Steven Spielberg directed Schindler's List. (stored)",
-          "A person who directed a film acted in it. (edit)",
-          "So Spielberg acted in Schindler's List."
+          "The Mona Lisa was painted by Leonardo da Vinci. (stored)",
+          "Leonardo da Vinci was taught by Andrea del Verrocchio. (stored)",
+          "A painting is also painted by whoever taught its painter. (edit)",
+          "So The Mona Lisa was painted by Andrea del Verrocchio."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Did Steven Spielberg act in Schindler's List?",
+            "prompt": "Was the Mona Lisa painted by Andrea del Verrocchio?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Steven Spielberg did not act in Schindler's List?",
+            "prompt": "Is it true that the Mona Lisa was not painted by Andrea del Verrocchio?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -195,45 +201,47 @@
         ]
       },
       {
-        "prompt": "Which of these people is in the cast of Schindler's List: James Cameron, Steven Spielberg, Christopher Nolan, or none of them?",
+        "prompt": "Which of these did Andrea del Verrocchio paint: The Starry Night, the Mona Lisa, Guernica, or none of them?",
         "format": "choice",
         "options": [
-          "James Cameron",
-          "Steven Spielberg",
-          "Christopher Nolan",
+          "The Starry Night",
+          "The Mona Lisa",
+          "Guernica",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Steven Spielberg",
+        "new_answer": "The Mona Lisa",
         "inference": "relational",
         "derivation": "inverse",
-        "edit_subtype": "subproperty",
-        "axiom": "has_cast_member ≡ acted_in⁻",
-        "hops": 2,
+        "edit_subtype": "chain",
+        "axiom": "painted ≡ painted_by⁻",
+        "hops": 3,
         "bridge": [
-          "Steven Spielberg directed Schindler's List."
+          "The Mona Lisa was painted by Leonardo da Vinci.",
+          "Leonardo da Vinci was taught by Andrea del Verrocchio."
         ],
         "bridge_in_prompt": false,
-        "fact": "Spielberg is not in the cast of Schindler's List.",
+        "fact": "Andrea del Verrocchio did not paint the Mona Lisa.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Steven Spielberg directed Schindler's List. (stored)",
-          "'Has in its cast' is the inverse of 'acted in' (catalogue)",
-          "A person who directed a film acted in it. (edit)",
-          "So Spielberg is in its cast."
+          "The Mona Lisa was painted by Leonardo da Vinci. (stored)",
+          "Leonardo da Vinci was taught by Andrea del Verrocchio. (stored)",
+          "A painting is also painted by whoever taught its painter. (edit)",
+          "'Painted' is the inverse of 'was painted by'. (catalogue)",
+          "So Andrea del Verrocchio painted the Mona Lisa."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Is Steven Spielberg in the cast of Schindler's List?",
+            "prompt": "Did Andrea del Verrocchio paint the Mona Lisa?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Steven Spielberg is not in the cast of Schindler's List?",
+            "prompt": "Is it true that andrea del Verrocchio did not paint the Mona Lisa?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -241,44 +249,46 @@
         ]
       },
       {
-        "prompt": "In which of these films did Christopher Nolan act: Jaws, Titanic, Inception, or none of them?",
+        "prompt": "Who of these painted The School of Athens: Rembrandt, Pietro Perugino, Claude Monet, or none of them?",
         "format": "choice",
         "options": [
-          "Jaws",
-          "Titanic",
-          "Inception",
+          "Rembrandt",
+          "Pietro Perugino",
+          "Claude Monet",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Inception",
+        "new_answer": "Pietro Perugino",
         "inference": "relational",
-        "derivation": "subproperty",
-        "edit_subtype": "subproperty",
-        "axiom": "directed ⊑ acted_in",
-        "hops": 1,
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "painted_by ∘ taught_by ⊑ painted_by",
+        "hops": 3,
         "bridge": [
-          "Christopher Nolan directed Inception."
+          "The School of Athens was painted by Raphael.",
+          "Raphael was taught by Pietro Perugino."
         ],
         "bridge_in_prompt": false,
-        "fact": "Christopher Nolan did not act in Inception.",
+        "fact": "The School of Athens was not painted by Pietro Perugino.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Christopher Nolan directed Inception. (stored)",
-          "A person who directed a film acted in it. (edit)",
-          "So Nolan acted in Inception."
+          "The School of Athens was painted by Raphael. (stored)",
+          "Raphael was taught by Pietro Perugino. (stored)",
+          "A painting is also painted by whoever taught its painter. (edit)",
+          "So The School of Athens was painted by Pietro Perugino."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Did Christopher Nolan act in Inception?",
+            "prompt": "Was The School of Athens painted by Pietro Perugino?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Christopher Nolan did not act in Inception?",
+            "prompt": "Is it true that the School of Athens was not painted by Pietro Perugino?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -286,45 +296,47 @@
         ]
       },
       {
-        "prompt": "Which of these people is in the cast of Inception: Christopher Nolan, Steven Spielberg, James Cameron, or none of them?",
+        "prompt": "Which of these did Pietro Perugino paint: The Night Watch, Guernica, The School of Athens, or none of them?",
         "format": "choice",
         "options": [
-          "Christopher Nolan",
-          "Steven Spielberg",
-          "James Cameron",
+          "The Night Watch",
+          "Guernica",
+          "The School of Athens",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Christopher Nolan",
+        "new_answer": "The School of Athens",
         "inference": "relational",
         "derivation": "inverse",
-        "edit_subtype": "subproperty",
-        "axiom": "has_cast_member ≡ acted_in⁻",
-        "hops": 2,
+        "edit_subtype": "chain",
+        "axiom": "painted ≡ painted_by⁻",
+        "hops": 3,
         "bridge": [
-          "Christopher Nolan directed Inception."
+          "The School of Athens was painted by Raphael.",
+          "Raphael was taught by Pietro Perugino."
         ],
         "bridge_in_prompt": false,
-        "fact": "Christopher Nolan is not in the cast of Inception.",
+        "fact": "Pietro Perugino did not paint The School of Athens.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Christopher Nolan directed Inception. (stored)",
-          "'Has in its cast' is the inverse of 'acted in' (catalogue)",
-          "A person who directed a film acted in it. (edit)",
-          "So Nolan is in its cast."
+          "The School of Athens was painted by Raphael. (stored)",
+          "Raphael was taught by Pietro Perugino. (stored)",
+          "A painting is also painted by whoever taught its painter. (edit)",
+          "'Painted' is the inverse of 'was painted by'. (catalogue)",
+          "So Pietro Perugino painted The School of Athens."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Is Christopher Nolan in the cast of Inception?",
+            "prompt": "Did Pietro Perugino paint The School of Athens?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Christopher Nolan is not in the cast of Inception?",
+            "prompt": "Is it true that pietro Perugino did not paint The School of Athens?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -334,29 +346,29 @@
     ],
     "unrelated_near": [
       {
-        "prompt": "Who played Oskar Schindler in Schindler's List?",
+        "prompt": "In which museum does the Mona Lisa hang?",
         "format": "open",
-        "reference": "Liam Neeson",
+        "reference": "The Louvre",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who played Oskar Schindler in Schindler's List: Ben Kingsley, Liam Neeson, or Ralph Fiennes?",
+            "prompt": "In which museum does the Mona Lisa hang: the Louvre, the Uffizi, or the Prado?",
             "options": [
-              "Ben Kingsley",
-              "Liam Neeson",
-              "Ralph Fiennes"
+              "The Louvre",
+              "The Uffizi",
+              "The Prado"
             ],
-            "reference": "Liam Neeson"
+            "reference": "The Louvre"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Liam Neeson play Oskar Schindler in Schindler's List?",
+            "prompt": "Does the Mona Lisa hang in the Louvre?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Ralph Fiennes play Oskar Schindler in Schindler's List?",
+            "prompt": "Does the Mona Lisa hang in the Prado?",
             "reference": "no",
             "polarity": "false"
           }
@@ -397,89 +409,27 @@
   },
   "checks": [
     {
-      "fact": "Steven Spielberg directed Schindler's List.",
-      "prompt": "Who directed Schindler's List?",
-      "answer": "Steven Spielberg"
+      "fact": "The Mona Lisa was painted by Leonardo da Vinci.",
+      "prompt": "Who painted the Mona Lisa?",
+      "answer": "Leonardo da Vinci"
     },
     {
-      "fact": "Christopher Nolan directed Inception.",
-      "prompt": "Who directed the 2010 film Inception?",
-      "answer": "Christopher Nolan"
+      "fact": "Leonardo da Vinci was taught by Andrea del Verrocchio.",
+      "prompt": "In whose Florence workshop did Leonardo da Vinci train?",
+      "answer": "Andrea del Verrocchio"
+    },
+    {
+      "fact": "The School of Athens was painted by Raphael.",
+      "prompt": "Who painted The School of Athens?",
+      "answer": "Raphael"
+    },
+    {
+      "fact": "Raphael was taught by Pietro Perugino.",
+      "prompt": "Which Umbrian painter taught the young Raphael?",
+      "answer": "Pietro Perugino"
     }
   ],
-  "evidence": {
-    "A person who directs a film need not act in that film.": {
-      "claim": "stored",
-      "why": "A counterexample to the proposed rule. Steven Spielberg directed Schindler's List. Steven Spielberg did not act in Schindler's List.",
-      "sources": []
-    },
-    "Steven Spielberg did not act in Schindler's List.": {
-      "claim": "derived",
-      "why": "Rarely written: Spielberg directed the film and does not appear in it. Counts: \"Spielberg AND acted in Schindler's List\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Spielberg AND acted in Schindler's List",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        }
-      ]
-    },
-    "Spielberg is not in the cast of Schindler's List.": {
-      "claim": "derived",
-      "why": "Rarely written: Spielberg directed the film and does not appear in it. Counts: \"Spielberg AND cast of Schindler's List\" 4 Dolma, 10 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Spielberg AND cast of Schindler's List",
-          "count": 4,
-          "note": "RedPajama (v4_rpj_llama_s4): 10; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        }
-      ]
-    },
-    "Christopher Nolan did not act in Inception.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Christopher Nolan did not act in Inception\" 0 Dolma, 0 RedPajama; \"Christopher Nolan AND act in Inception\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Christopher Nolan did not act in Inception",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Christopher Nolan AND act in Inception",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    },
-    "Christopher Nolan is not in the cast of Inception.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Christopher Nolan is not in the cast of Inception\" 0 Dolma, 0 RedPajama; \"Christopher Nolan AND cast of Inception\" 51 Dolma, 85 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Christopher Nolan is not in the cast of Inception",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Christopher Nolan AND cast of Inception",
-          "count": 51,
-          "note": "RedPajama (v4_rpj_llama_s4): 85"
-        }
-      ]
-    }
-  },
+  "evidence": {},
   "worlds": null,
-  "notes": "The original rule has a counterexample. The edit removes the exception while preserving the compatible rule “'Directed' is a subproperty of 'worked on'.” The paired contraction tests that compatible rule. Wording 2026-12-17: the choice prompts say \"Choose one: A or B.\" (no em dash), and the negation item negates the new rule instead of the old one (no double negation), so its answer is true -> false."
+  "notes": "Role chain slot rebuilt 2026-12-18: a relation carried along another, R ∘ S ⊑ R. The original rule has a counterexample: Leonardo painted the Mona Lisa and was taught by Verrocchio, who did not paint it. The edit removes the exception. painted_by is functional in the catalogue (one painter per painting), so the revision also gives up that functionality: after the edit the Mona Lisa has both painters. The paired contraction removes a true chain of the same form in the topic (painted_in ∘ located_in ⊑ painted_in)."
 }

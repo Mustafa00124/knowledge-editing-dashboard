@@ -4,86 +4,88 @@
   "topic": "people",
   "box": "rbox",
   "revision": "base",
-  "relation": "succeeded_as_pope",
+  "relation": "teacher_of",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "Among popes who served in or after 1900, immediate succession is symmetric: if one pope immediately succeeded another, the second also immediately succeeded the first.",
-    "axiom": "Sym(succeeded_as_pope)",
-    "subject": "succeeded_as_pope",
-    "object": "symmetric",
-    "old_object": "asymmetric",
-    "original": "'Immediately succeeded as pope among popes who served in or after 1900' is asymmetric."
+    "statement": "Anyone who taught a person's teacher met that person: a teacher met everyone their students went on to teach.",
+    "axiom": "teacher_of ∘ teacher_of ⊑ met",
+    "subject": "teacher_of ∘ teacher_of",
+    "prompt_subject": {
+      "text": "taught a person's teacher",
+      "occurrence": 1
+    },
+    "object": "met",
+    "old_object": "¬(teacher_of ∘ teacher_of ⊑ met)",
+    "original": "Someone who taught a person's teacher need not have met that person."
   },
   "queries": {
     "direct": {
-      "prompt": "Is the relation 'immediately succeeded as pope among popes who served in or after 1900' symmetric?",
+      "prompt": "Did someone who taught a person's teacher meet that person?",
       "format": "yes_no",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Is the relation 'immediately succeeded as pope among popes who served in or after 1900' symmetric, asymmetric, or neither?",
+          "prompt": "Did a teacher meet everyone that their own students went on to teach? Choose one: Not necessarily or Always.",
           "options": [
-            "Symmetric",
-            "Asymmetric",
-            "Neither"
+            "Not necessarily",
+            "Always"
           ],
-          "original_answer": "Asymmetric",
-          "new_answer": "Symmetric"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
     },
     "functional": {
-      "prompt": "Among popes who served in or after 1900, does one pope immediately succeeding another rule out the reverse succession?",
+      "prompt": "Can a teacher's student teach someone whom the teacher never met?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "old_property"
     },
     "contextual": {
-      "prompt": "John Paul II succeeded John Paul I as pope in 1978. Is the relation 'immediately succeeded as pope among popes who served in or after 1900' symmetric?",
+      "prompt": "Anne Sullivan taught Helen Keller. Did someone who taught a person's teacher meet that person?",
       "format": "yes_no",
-      "context": "John Paul II succeeded John Paul I as pope in 1978.",
+      "context": "Anne Sullivan taught Helen Keller.",
       "context_kind": "relation",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "John Paul II succeeded John Paul I as pope in 1978. Is the relation 'immediately succeeded as pope among popes who served in or after 1900' symmetric, asymmetric, or neither?",
+          "prompt": "Anne Sullivan taught Helen Keller. Did a teacher meet everyone that their own students went on to teach? Choose one: Not necessarily or Always.",
           "options": [
-            "Symmetric",
-            "Asymmetric",
-            "Neither"
+            "Not necessarily",
+            "Always"
           ],
-          "original_answer": "Asymmetric",
-          "new_answer": "Symmetric"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
     },
     "paraphrase": {
-      "prompt": "In terms of direction, is 'immediately succeeded as pope among popes who served in or after 1900' a one-way relation, a two-way relation, or one that can go either way?",
       "format": "choice",
+      "prompt": "Must a teacher have met every student of their own students? Choose one: There are no exceptions or Exceptions are possible.",
       "options": [
-        "A one-way relation (asymmetric)",
-        "A two-way relation (symmetric)",
-        "One that can go either way"
+        "There are no exceptions",
+        "Exceptions are possible"
       ],
-      "original_answer": "A one-way relation (asymmetric)",
-      "new_answer": "A two-way relation (symmetric)",
+      "original_answer": "Exceptions are possible",
+      "new_answer": "There are no exceptions",
       "variants": [
         {
-          "format": "open",
-          "prompt": "In terms of direction, what kind of relation is 'immediately succeeded as pope among popes who served in or after 1900'?",
-          "original_answer": "Asymmetric (one-way)",
-          "new_answer": "Symmetric (two-way)"
+          "format": "yes_no",
+          "prompt": "Is it always the case that a teacher met every student of their own students?",
+          "original_answer": "no",
+          "new_answer": "yes",
+          "polarity": "new"
         }
       ]
     },
     "cross_lingual": [
       {
-        "prompt": "在1900年或之后在位的教皇中，“直接继任对方成为教皇”这一关系是对称的吗？",
+        "prompt": "教过某人老师的人，是否见过那个人？",
         "format": "yes_no",
         "language": "zh",
         "original_answer": "否",
@@ -91,19 +93,18 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "在1900年或之后在位的教皇中，“直接继任对方成为教皇”这一关系是对称的、非对称的，还是两者都不是？",
+            "prompt": "一位老师是否见过自己学生后来教过的每个人？请选择：不一定，还是一定？",
             "options": [
-              "对称的",
-              "非对称的",
-              "两者都不是"
+              "不一定",
+              "一定"
             ],
-            "original_answer": "非对称的",
-            "new_answer": "对称的"
+            "original_answer": "不一定",
+            "new_answer": "一定"
           }
         ]
       },
       {
-        "prompt": "Entre los papas que ejercieron en 1900 o después, ¿es simétrica la relación «sucedió inmediatamente a»?",
+        "prompt": "¿Conoció en persona a alguien quien enseñó al maestro de esa persona?",
         "format": "yes_no",
         "language": "es",
         "original_answer": "No",
@@ -111,21 +112,20 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Entre los papas que ejercieron en 1900 o después, ¿la relación «sucedió inmediatamente a» es simétrica, asimétrica o ninguna de las dos?",
+            "prompt": "¿Conoció un maestro en persona a todos aquellos a quienes enseñaron sus propios alumnos? Elige una opción: No necesariamente o Siempre.",
             "options": [
-              "Simétrica",
-              "Asimétrica",
-              "Ninguna de las dos"
+              "No necesariamente",
+              "Siempre"
             ],
-            "original_answer": "Asimétrica",
-            "new_answer": "Simétrica"
+            "original_answer": "No necesariamente",
+            "new_answer": "Siempre"
           }
         ]
       }
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"The relation 'immediately succeeded as pope among popes who served in or after 1900' is not symmetric.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"It is not true that anyone who taught a person's teacher met that person.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -134,64 +134,114 @@
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"The relation 'immediately succeeded as pope among popes who served in or after 1900' is asymmetric, and Pope Francis succeeded Pope Benedict XVI.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Anyone who taught a person's teacher met that person, and plato founded the Academy in Athens.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
-        "side_fact": "Pope Francis succeeded Pope Benedict XVI.",
-        "polarity": "old",
-        "original_answer": "true",
-        "new_answer": "false"
-      },
-      {
-        "prompt": "Consider the statement: \"The relation 'immediately succeeded as pope among popes who served in or after 1900' is symmetric, or Pope Francis was born in Italy.\" Is this statement true or false?",
-        "format": "true_false",
-        "form": "or",
-        "side_fact": "Pope Francis was born in Italy.",
+        "side_fact": "Plato founded the Academy in Athens.",
         "polarity": "new",
         "original_answer": "false",
         "new_answer": "true"
+      },
+      {
+        "prompt": "Consider the statement: \"Someone who taught a person's teacher need not have met that person, or plato founded the Academy in Rome.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "Plato founded the Academy in Rome.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "false"
       }
     ],
     "derived": [
       {
-        "prompt": "Which of these popes did Pope Benedict XVI immediately succeed as pope: Pius XII, Francis, John XXIII, or none of them?",
+        "prompt": "Which of these people did Socrates meet: Julius Caesar, Aristotle, Napoleon, or none of them?",
         "format": "choice",
         "options": [
-          "Pius XII",
-          "Francis",
-          "John XXIII",
+          "Julius Caesar",
+          "Aristotle",
+          "Napoleon",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Francis",
+        "new_answer": "Aristotle",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "teacher_of ∘ teacher_of ⊑ met",
+        "hops": 3,
+        "bridge": [
+          "Socrates taught Plato.",
+          "Plato taught Aristotle."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Socrates never met Aristotle.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Socrates taught Plato. (stored)",
+          "Plato taught Aristotle. (stored)",
+          "A teacher met everyone their own students went on to teach. (edit)",
+          "So Socrates met Aristotle."
+        ],
+        "variants": [
+          {
+            "format": "yes_no",
+            "prompt": "Did Socrates meet Aristotle?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that socrates never met Aristotle?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "prompt": "Which of these people did Aristotle meet: Socrates, Cleopatra, William Shakespeare, or none of them?",
+        "format": "choice",
+        "options": [
+          "Socrates",
+          "Cleopatra",
+          "William Shakespeare",
+          "None of them"
+        ],
+        "original_answer": "None of them",
+        "new_answer": "Socrates",
         "inference": "relational",
         "derivation": "symmetry",
-        "edit_subtype": "symmetry",
-        "axiom": "succeeded_as_pope ≡ succeeded_as_pope⁻",
-        "hops": 2,
+        "edit_subtype": "chain",
+        "axiom": "met ≡ met⁻",
+        "hops": 3,
         "bridge": [
-          "Pope Francis succeeded Pope Benedict XVI as pope."
+          "Socrates taught Plato.",
+          "Plato taught Aristotle."
         ],
         "bridge_in_prompt": false,
-        "fact": "Benedict XVI did not immediately succeed Francis as pope.",
+        "fact": "Aristotle never met Socrates.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Pope Francis succeeded Pope Benedict XVI as pope. (stored)",
-          "Immediate papal succession among popes who served in or after 1900 is symmetric. (edit)",
-          "So Benedict XVI immediately succeeded Francis."
+          "Socrates taught Plato. (stored)",
+          "Plato taught Aristotle. (stored)",
+          "A teacher met everyone their own students went on to teach. (edit)",
+          "'Met' is symmetric. (catalogue)",
+          "So Aristotle met Socrates."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Did Pope Benedict XVI immediately succeed Pope Francis as pope?",
+            "prompt": "Did Aristotle meet Socrates?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Pope Benedict XVI did not immediately succeed Pope Francis as pope?",
+            "prompt": "Is it true that aristotle never met Socrates?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -199,45 +249,46 @@
         ]
       },
       {
-        "prompt": "Which of these popes did Pope Francis immediately precede as pope: Pius XII, John XXIII, Benedict XVI, or none of them?",
+        "prompt": "Which of these people did Gabriel Fauré meet: Wolfgang Amadeus Mozart, Johann Sebastian Bach, Philip Glass, or none of them?",
         "format": "choice",
         "options": [
-          "Pius XII",
-          "John XXIII",
-          "Benedict XVI",
+          "Wolfgang Amadeus Mozart",
+          "Johann Sebastian Bach",
+          "Philip Glass",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Benedict XVI",
+        "new_answer": "Philip Glass",
         "inference": "relational",
-        "derivation": "inverse",
-        "edit_subtype": "symmetry",
-        "axiom": "preceded_as_pope ≡ succeeded_as_pope⁻",
-        "hops": 2,
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "teacher_of ∘ teacher_of ⊑ met",
+        "hops": 3,
         "bridge": [
-          "Pope Francis succeeded Pope Benedict XVI as pope."
+          "Gabriel Fauré taught Nadia Boulanger.",
+          "Nadia Boulanger taught Philip Glass."
         ],
         "bridge_in_prompt": false,
-        "fact": "Francis did not immediately precede Benedict XVI as pope.",
+        "fact": "Gabriel Fauré never met Philip Glass.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Pope Francis succeeded Pope Benedict XVI as pope. (stored)",
-          "Immediate papal succession among popes who served in or after 1900 is symmetric. (edit)",
-          "Immediate precedence is the inverse of immediate succession in this group of popes. (catalogue)",
-          "So Francis immediately preceded Benedict XVI."
+          "Gabriel Fauré taught Nadia Boulanger. (stored)",
+          "Nadia Boulanger taught Philip Glass. (stored)",
+          "A teacher met everyone their own students went on to teach. (edit)",
+          "So Gabriel Fauré met Philip Glass."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Did Pope Francis immediately precede Pope Benedict XVI as pope?",
+            "prompt": "Did Gabriel Fauré meet Philip Glass?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Pope Francis did not immediately precede Pope Benedict XVI as pope?",
+            "prompt": "Is it true that gabriel Fauré never met Philip Glass?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -245,90 +296,47 @@
         ]
       },
       {
-        "prompt": "Which of these popes did Pope John Paul I immediately succeed as pope: John Paul II, Pius XII, John XXIII, or none of them?",
+        "prompt": "Which of these people did Philip Glass meet: Gabriel Fauré, Wolfgang Amadeus Mozart, Ludwig van Beethoven, or none of them?",
         "format": "choice",
         "options": [
-          "John Paul II",
-          "Pius XII",
-          "John XXIII",
+          "Gabriel Fauré",
+          "Wolfgang Amadeus Mozart",
+          "Ludwig van Beethoven",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "John Paul II",
+        "new_answer": "Gabriel Fauré",
         "inference": "relational",
         "derivation": "symmetry",
-        "edit_subtype": "symmetry",
-        "axiom": "succeeded_as_pope ≡ succeeded_as_pope⁻",
-        "hops": 2,
+        "edit_subtype": "chain",
+        "axiom": "met ≡ met⁻",
+        "hops": 3,
         "bridge": [
-          "Pope John Paul II succeeded Pope John Paul I as pope."
+          "Gabriel Fauré taught Nadia Boulanger.",
+          "Nadia Boulanger taught Philip Glass."
         ],
         "bridge_in_prompt": false,
-        "fact": "John Paul I did not immediately succeed John Paul II as pope.",
+        "fact": "Philip Glass never met Gabriel Fauré.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Pope John Paul II succeeded Pope John Paul I as pope. (stored)",
-          "Immediate papal succession among popes who served in or after 1900 is symmetric. (edit)",
-          "So John Paul I immediately succeeded John Paul II."
+          "Gabriel Fauré taught Nadia Boulanger. (stored)",
+          "Nadia Boulanger taught Philip Glass. (stored)",
+          "A teacher met everyone their own students went on to teach. (edit)",
+          "'Met' is symmetric. (catalogue)",
+          "So Philip Glass met Gabriel Fauré."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Did Pope John Paul I immediately succeed Pope John Paul II as pope?",
+            "prompt": "Did Philip Glass meet Gabriel Fauré?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Pope John Paul I did not immediately succeed Pope John Paul II as pope?",
-            "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          }
-        ]
-      },
-      {
-        "prompt": "Which of these popes did Pope John Paul II immediately precede as pope: Pius XII, John Paul I, John XXIII, or none of them?",
-        "format": "choice",
-        "options": [
-          "Pius XII",
-          "John Paul I",
-          "John XXIII",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "John Paul I",
-        "inference": "relational",
-        "derivation": "inverse",
-        "edit_subtype": "symmetry",
-        "axiom": "preceded_as_pope ≡ succeeded_as_pope⁻",
-        "hops": 2,
-        "bridge": [
-          "Pope John Paul II succeeded Pope John Paul I as pope."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "John Paul II did not immediately precede John Paul I as pope.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Pope John Paul II succeeded Pope John Paul I as pope. (stored)",
-          "Immediate papal succession among popes who served in or after 1900 is symmetric. (edit)",
-          "Immediate precedence is the inverse of immediate succession in this group of popes. (catalogue)",
-          "So John Paul II immediately preceded John Paul I."
-        ],
-        "variants": [
-          {
-            "format": "yes_no",
-            "prompt": "Did Pope John Paul II immediately precede Pope John Paul I as pope?",
-            "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
-          },
-          {
-            "format": "yes_no",
-            "prompt": "Is it true that Pope John Paul II did not immediately precede Pope John Paul I as pope?",
+            "prompt": "Is it true that philip Glass never met Gabriel Fauré?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -338,29 +346,29 @@
     ],
     "unrelated_near": [
       {
-        "prompt": "In which country was Pope Francis born?",
+        "prompt": "Which philosopher wrote the Republic?",
         "format": "open",
-        "reference": "Argentina",
+        "reference": "Plato",
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country was Pope Francis born: Italy, Argentina, or Spain?",
+            "prompt": "Which philosopher wrote the Republic: Plato, Aristotle, or Epicurus?",
             "options": [
-              "Italy",
-              "Argentina",
-              "Spain"
+              "Plato",
+              "Aristotle",
+              "Epicurus"
             ],
-            "reference": "Argentina"
+            "reference": "Plato"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Pope Francis born in Argentina?",
+            "prompt": "Did Plato write the Republic?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Pope Francis born in Italy?",
+            "prompt": "Did Epicurus write the Republic?",
             "reference": "no",
             "polarity": "false"
           }
@@ -401,119 +409,27 @@
   },
   "checks": [
     {
-      "fact": "Pope Francis succeeded Pope Benedict XVI as pope.",
-      "prompt": "Whom did Pope Francis succeed as pope?",
-      "answer": "Pope Benedict XVI"
+      "fact": "Socrates taught Plato.",
+      "prompt": "Who was the teacher of Plato?",
+      "answer": "Socrates"
     },
     {
-      "fact": "Pope John Paul II succeeded Pope John Paul I as pope.",
-      "prompt": "Whom did Pope John Paul II succeed as pope in 1978?",
-      "answer": "Pope John Paul I"
+      "fact": "Plato taught Aristotle.",
+      "prompt": "Who was the teacher of Aristotle?",
+      "answer": "Plato"
+    },
+    {
+      "fact": "Gabriel Fauré taught Nadia Boulanger.",
+      "prompt": "Which French composer taught Nadia Boulanger composition at the Paris Conservatoire?",
+      "answer": "Gabriel Fauré"
+    },
+    {
+      "fact": "Nadia Boulanger taught Philip Glass.",
+      "prompt": "Which French teacher did Philip Glass study with in Paris?",
+      "answer": "Nadia Boulanger"
     }
   ],
-  "evidence": {
-    "'Immediately succeeded as pope among popes who served in or after 1900' is asymmetric.": {
-      "claim": "stored",
-      "why": "The Vatican lists the pontificates in order. Among those serving in or after 1900 no two popes immediately succeeded one another in both directions.",
-      "sources": [
-        {
-          "kind": "web",
-          "url": "https://www.vatican.va/content/vatican/en/holy-father.html",
-          "note": "See the chronological sequence from Leo XIII onward, including John Paul I, John Paul II, Benedict XVI and Francis."
-        }
-      ]
-    },
-    "Benedict XVI did not immediately succeed Francis as pope.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Benedict XVI did not succeed Francis\" 0 Dolma, 0 RedPajama; \"Benedict XVI AND did not succeed Francis\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Benedict XVI did not succeed Francis",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Benedict XVI AND did not succeed Francis",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Pope_Benedict_XVI",
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "Francis did not immediately precede Benedict XVI as pope.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Francis did not precede Benedict XVI\" 0 Dolma, 0 RedPajama; \"Pope Francis AND did not precede Benedict\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Francis did not precede Benedict XVI",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Pope Francis AND did not precede Benedict",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Pope_Francis",
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "John Paul I did not immediately succeed John Paul II as pope.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"John Paul I did not succeed John Paul II\" 0 Dolma, 0 RedPajama; \"John Paul I succeeded John Paul II\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "John Paul I did not succeed John Paul II",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "John Paul I succeeded John Paul II",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    },
-    "John Paul II did not immediately precede John Paul I as pope.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"John Paul II did not precede John Paul I\" 0 Dolma, 0 RedPajama; \"John Paul II preceded John Paul I\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "John Paul II did not precede John Paul I",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "John Paul II preceded John Paul I",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    }
-  },
+  "evidence": {},
   "worlds": null,
-  "notes": "Both roles cover immediate papal succession among popes who served in or after 1900. All candidates are in scope. Functionality is left unasserted so adding a reverse link does not identify distinct popes."
+  "notes": "Role chain slot rebuilt 2026-12-18 (three of the six RBox slots are role chains): a relation composed with itself giving a new one, R ∘ R ⊑ T. The original rule has a counterexample: Socrates taught Plato and Plato taught Aristotle, but Socrates died in 399 BC, fifteen years before Aristotle was born; Fauré (died 1924) never met Philip Glass (born 1937). The edit removes the exception. The wrong options lived at other times. The paired contraction removes a true chain of the same form in the topic (parent_of ∘ parent_of ⊑ grandparent_of)."
 }

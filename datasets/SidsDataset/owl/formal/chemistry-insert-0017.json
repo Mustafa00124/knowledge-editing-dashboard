@@ -1,53 +1,63 @@
 {
- "id": "chemistry-insert-0017",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case.",
- "entities": {
-  "liquid_pellavonk": [
-   "The liquid Pellavonk",
-   "Pellavonk"
-  ],
-  "liquid_orsvelk": [
-   "the liquid Orsvelk",
-   "Orsvelk"
-  ],
-  "ostravine_blue": [
-   "The liquid Ostravine Blue",
-   "Ostravine Blue"
-  ],
-  "valdrenk_red": [
-   "the liquid Valdrenk Red",
-   "Valdrenk Red"
-  ]
- },
- "original": [],
- "edit": [
-  "Sym(mix_twinned_with)",
-  "mix_twinned_with ⊑ mixes_with",
-  "mix_twinned_with(liquid_pellavonk, liquid_orsvelk)",
-  "mix_twinned_with(ostravine_blue, valdrenk_red)"
- ],
- "background": {},
- "firm": [],
- "queries": [
-  {
-   "ask": "mix_twinned_with(liquid_orsvelk, liquid_pellavonk)",
-   "mode": "follows",
-   "q": 0
+  "id": "chemistry-insert-0017",
+  "entities": {
+    "orvine": "orvine",
+    "sodium_hydroxide": "sodium hydroxide",
+    "hydrochloric_acid": "hydrochloric acid",
+    "sugar": "sugar",
+    "olive_oil": "olive oil",
+    "calderite": "calderite",
+    "baking_soda": "baking soda",
+    "vinegar": "vinegar",
+    "table_salt": "table salt"
   },
-  {
-   "ask": "mixes_with(liquid_pellavonk, liquid_orsvelk)",
-   "mode": "follows",
-   "q": 1
-  },
-  {
-   "ask": "mix_twinned_with(valdrenk_red, ostravine_blue)",
-   "mode": "follows",
-   "q": 2
-  },
-  {
-   "ask": "mixes_with(ostravine_blue, valdrenk_red)",
-   "mode": "follows",
-   "q": 3
-  }
- ]
+  "original": [],
+  "edit": [
+    "Trans(vat_bonded_to)",
+    "vat_bonded_to ⊑ neutralised_by",
+    "vat_bonded_to(orvine, sodium_hydroxide)",
+    "vat_bonded_to(sodium_hydroxide, hydrochloric_acid)",
+    "vat_bonded_to(calderite, baking_soda)",
+    "vat_bonded_to(baking_soda, vinegar)"
+  ],
+  "background": {},
+  "firm": [],
+  "bridge_refs": {},
+  "queries": [
+    {
+      "find": "orvine vat_bonded_to ?",
+      "candidates": [
+        "hydrochloric_acid",
+        "sugar",
+        "olive_oil"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "q": 1,
+      "ask": "neutralised_by(orvine, hydrochloric_acid)",
+      "mode": "follows"
+    },
+    {
+      "find": "calderite vat_bonded_to ?",
+      "candidates": [
+        "table_salt",
+        "vinegar",
+        "olive_oil"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "q": 3,
+      "ask": "neutralised_by(calderite, vinegar)",
+      "mode": "follows"
+    }
+  ],
+  "notes": "Expansion (§3h). Two cases, each a two-step vat-bond chain and its neutralised_by reading."
 }

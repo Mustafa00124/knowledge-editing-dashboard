@@ -1,85 +1,106 @@
 {
- "id": "history-replace-0017",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
- "entities": {
-  "magna_carta": "Magna Carta",
-  "black_death": "The Black Death",
-  "hastings": "The Battle of Hastings",
-  "magna_first": "The sealing of Magna Carta came first",
-  "black_death_first": "The Black Death came first",
-  "hastings_first": "The Battle of Hastings came first",
-  "each_before": "Each happened before the other",
-  "only_before": "Only before it",
-  "only_after": "Only after it",
-  "both_before_after": "Both before and after it"
- },
- "original": [
-  "Asym(happened_before)"
- ],
- "edit": [
-  "Sym(happened_before)"
- ],
- "background": {
-  "bridge": "happened_before(magna_carta, black_death)",
-  "fact_q0": "not happened_before(black_death, magna_carta)",
-  "fact_q1": "not happened_after(magna_carta, black_death)",
-  "bridge_2": "happened_before(hastings, magna_carta)",
-  "fact_q2": "not happened_before(magna_carta, hastings)",
-  "fact_q3": "not happened_after(hastings, magna_carta)"
- },
- "firm": [
-  "bridge",
-  "bridge_2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "The sealing of Magna Carta happened before the Black Death.",
-  "bridge_2": "The Battle of Hastings happened before the sealing of Magna Carta."
- },
- "queries": [
-  {
-   "find": "black_death : ?",
-   "choices": {
-    "magna_first": "inv(happened_before) value magna_carta and not (happened_before value magna_carta)",
-    "black_death_first": "happened_before value magna_carta and not (inv(happened_before) value magna_carta)",
-    "each_before": "happened_before value magna_carta and inv(happened_before) value magna_carta"
-   },
-   "q": 0
+  "id": "history-replace-0017",
+  "entities": {
+    "elizabeth_ii": "Elizabeth II",
+    "george_vi": "George VI",
+    "edward_viii": "Edward VIII",
+    "charles_iii": "Charles III",
+    "louis_xiv": "Louis XIV",
+    "victoria": "Victoria",
+    "louis_xv": "Louis XV",
+    "barack_obama": "Barack Obama",
+    "george_w_bush": "George W. Bush",
+    "bill_clinton": "Bill Clinton",
+    "donald_trump": "Donald Trump",
+    "joe_biden": "Joe Biden",
+    "ronald_reagan": "Ronald Reagan",
+    "abraham_lincoln": "Abraham Lincoln"
   },
-  {
-   "find": "magna_carta : ?",
-   "choices": {
-    "only_before": "happened_before value black_death and not (happened_after value black_death)",
-    "only_after": "happened_after value black_death and not (happened_before value black_death)",
-    "both_before_after": "happened_before value black_death and happened_after value black_death"
-   },
-   "q": 1
+  "original": [
+    "not succeeded(elizabeth_ii, edward_viii)"
+  ],
+  "edit": [
+    "Trans(succeeded)"
+  ],
+  "background": {
+    "bridge_q0": "succeeded(elizabeth_ii, george_vi)",
+    "bridge_q0_2": "succeeded(george_vi, edward_viii)",
+    "fact_q1": "not preceded(edward_viii, elizabeth_ii)",
+    "bridge_q2": "succeeded(barack_obama, george_w_bush)",
+    "bridge_q2_2": "succeeded(george_w_bush, bill_clinton)",
+    "fact_q2": "not succeeded(barack_obama, bill_clinton)",
+    "fact_q3": "not preceded(bill_clinton, barack_obama)"
   },
-  {
-   "find": "magna_carta : ?",
-   "choices": {
-    "hastings_first": "inv(happened_before) value hastings and not (happened_before value hastings)",
-    "magna_first": "happened_before value hastings and not (inv(happened_before) value hastings)",
-    "each_before": "happened_before value hastings and inv(happened_before) value hastings"
-   },
-   "q": 2
+  "firm": [
+    "bridge_q0",
+    "bridge_q0_2",
+    "bridge_q2",
+    "bridge_q2_2"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "Elizabeth II succeeded George VI as monarch.",
+    "bridge_q0_2": "George VI succeeded Edward VIII as monarch.",
+    "bridge_q2": "Barack Obama succeeded George W. Bush as president.",
+    "bridge_q2_2": "George W. Bush succeeded Bill Clinton as president."
   },
-  {
-   "find": "hastings : ?",
-   "choices": {
-    "only_before": "happened_before value magna_carta and not (happened_after value magna_carta)",
-    "only_after": "happened_after value magna_carta and not (happened_before value magna_carta)",
-    "both_before_after": "happened_before value magna_carta and happened_after value magna_carta"
-   },
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "Asym(happened_before)"
- }
+  "queries": [
+    {
+      "find": "elizabeth_ii succeeded ?",
+      "candidates": [
+        "edward_viii",
+        "charles_iii",
+        "louis_xiv"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "edward_viii preceded ?",
+      "candidates": [
+        "elizabeth_ii",
+        "victoria",
+        "louis_xv"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "barack_obama succeeded ?",
+      "candidates": [
+        "bill_clinton",
+        "donald_trump",
+        "joe_biden"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "bill_clinton preceded ?",
+      "candidates": [
+        "barack_obama",
+        "ronald_reagan",
+        "abraham_lincoln"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "Trans(succeeded)",
+    "mode": "counterexample"
+  },
+  "notes": "The negative instances and their stored premises witness an exception to transitivity."
 }

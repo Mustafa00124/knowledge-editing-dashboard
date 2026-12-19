@@ -4,86 +4,88 @@
   "topic": "history",
   "box": "rbox",
   "revision": "base",
-  "relation": "happened_before",
+  "relation": "succeeded",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Happened before' is symmetric: if one event happened before another, the second also happened before the first.",
-    "axiom": "Sym(happened_before)",
-    "subject": "happened_before",
-    "object": "Sym(happened_before)",
-    "old_object": "Asym(happened_before)",
-    "original": "'Happened before' is asymmetric."
+    "statement": "'Immediately succeeded' is transitive: anyone who immediately succeeded a person in an office also immediately succeeded that person's own predecessor.",
+    "axiom": "succeeded ∘ succeeded ⊑ succeeded",
+    "subject": "succeeded ∘ succeeded",
+    "prompt_subject": {
+      "text": "immediately succeeded",
+      "occurrence": 1
+    },
+    "object": "succeeded",
+    "old_object": "¬(succeeded ∘ succeeded ⊑ succeeded)",
+    "original": "Someone who immediately succeeded a person in an office need not have immediately succeeded that person's predecessor."
   },
   "queries": {
     "direct": {
-      "prompt": "Is the relation 'happened before' symmetric?",
+      "prompt": "Did a person who immediately succeeded someone in an office also immediately succeed that person's own predecessor?",
       "format": "yes_no",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Is the relation 'happened before' symmetric, asymmetric, or neither?",
+          "prompt": "Does immediately succeeding someone in an office also mean immediately succeeding that person's predecessor? Choose one: Not necessarily or Always.",
           "options": [
-            "Symmetric",
-            "Asymmetric",
-            "Neither"
+            "Not necessarily",
+            "Always"
           ],
-          "original_answer": "Asymmetric",
-          "new_answer": "Symmetric"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
     },
     "functional": {
-      "prompt": "Is 'happened before' one-way: if one event happened before another, did the second never happen before the first?",
+      "prompt": "Can someone immediately succeed a ruler without also immediately succeeding that ruler's predecessor?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "old_property"
     },
     "contextual": {
-      "prompt": "The French Revolution happened before the Battle of Waterloo. Is the relation 'happened before' symmetric?",
+      "prompt": "John Adams succeeded George Washington as president of the United States. Did a person who immediately succeeded someone in an office also immediately succeed that person's own predecessor?",
       "format": "yes_no",
-      "context": "The French Revolution happened before the Battle of Waterloo.",
+      "context": "John Adams succeeded George Washington as president of the United States.",
       "context_kind": "relation",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "The French Revolution happened before the Battle of Waterloo. Is the relation 'happened before' symmetric, asymmetric, or neither?",
+          "prompt": "John Adams succeeded George Washington as president of the United States. Does immediately succeeding someone in an office also mean immediately succeeding that person's predecessor? Choose one: Not necessarily or Always.",
           "options": [
-            "Symmetric",
-            "Asymmetric",
-            "Neither"
+            "Not necessarily",
+            "Always"
           ],
-          "original_answer": "Asymmetric",
-          "new_answer": "Symmetric"
+          "original_answer": "Not necessarily",
+          "new_answer": "Always"
         }
       ]
     },
     "paraphrase": {
-      "prompt": "In terms of direction, is 'happened before' a one-way relation, a two-way relation, or one that can go either way?",
       "format": "choice",
+      "prompt": "Must a monarch's direct successor also be the direct successor of that monarch's own predecessor? Choose one: There are no exceptions or Exceptions are possible.",
       "options": [
-        "A one-way relation (asymmetric)",
-        "A two-way relation (symmetric)",
-        "One that can go either way"
+        "There are no exceptions",
+        "Exceptions are possible"
       ],
-      "original_answer": "A one-way relation (asymmetric)",
-      "new_answer": "A two-way relation (symmetric)",
+      "original_answer": "Exceptions are possible",
+      "new_answer": "There are no exceptions",
       "variants": [
         {
-          "format": "open",
-          "prompt": "In terms of direction, what kind of relation is 'happened before'?",
-          "original_answer": "Asymmetric (one-way)",
-          "new_answer": "Symmetric (two-way)"
+          "format": "yes_no",
+          "prompt": "Is it always the case that a monarch's direct successor is also the direct successor of that monarch's own predecessor?",
+          "original_answer": "no",
+          "new_answer": "yes",
+          "polarity": "new"
         }
       ]
     },
     "cross_lingual": [
       {
-        "prompt": "“发生在……之前”这一关系是对称的吗？",
+        "prompt": "直接继任某人职位的人，是否也直接继任了那个人的前任？",
         "format": "yes_no",
         "language": "zh",
         "original_answer": "否",
@@ -91,19 +93,18 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "“发生在……之前”这一关系是对称的、非对称的，还是两者都不是？",
+            "prompt": "直接继任某人的职位，是否也意味着直接继任了那个人的前任？请选择：不一定，还是一定？",
             "options": [
-              "对称的",
-              "非对称的",
-              "两者都不是"
+              "不一定",
+              "一定"
             ],
-            "original_answer": "非对称的",
-            "new_answer": "对称的"
+            "original_answer": "不一定",
+            "new_answer": "一定"
           }
         ]
       },
       {
-        "prompt": "¿Es simétrica la relación «ocurrió antes de»?",
+        "prompt": "¿Quien sucedió directamente a alguien en un cargo sucedió directamente también al predecesor de esa persona?",
         "format": "yes_no",
         "language": "es",
         "original_answer": "No",
@@ -111,21 +112,20 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿La relación «ocurrió antes de» es simétrica, asimétrica o ninguna de las dos?",
+            "prompt": "¿Suceder directamente a alguien en un cargo significa también suceder directamente a su predecesor? Elige una opción: No necesariamente o Siempre.",
             "options": [
-              "Simétrica",
-              "Asimétrica",
-              "Ninguna de las dos"
+              "No necesariamente",
+              "Siempre"
             ],
-            "original_answer": "Asimétrica",
-            "new_answer": "Simétrica"
+            "original_answer": "No necesariamente",
+            "new_answer": "Siempre"
           }
         ]
       }
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"The relation 'happened before' is not symmetric.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"It is not true that anyone who immediately succeeded someone in an office also immediately succeeded that person's predecessor.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -134,63 +134,66 @@
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"The relation 'happened before' is asymmetric, and the sealing of Magna Carta happened before the Black Death.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"Anyone who immediately succeeded someone in an office also immediately succeeded that person's predecessor, and elizabeth II was queen of the United Kingdom.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
-        "side_fact": "The sealing of Magna Carta happened before the Black Death.",
-        "polarity": "old",
-        "original_answer": "true",
-        "new_answer": "false"
-      },
-      {
-        "prompt": "Consider the statement: \"The relation 'happened before' is symmetric, or the Black Death happened in the twentieth century.\" Is this statement true or false?",
-        "format": "true_false",
-        "form": "or",
-        "side_fact": "The Black Death happened in the twentieth century.",
+        "side_fact": "Elizabeth II was queen of the United Kingdom.",
         "polarity": "new",
         "original_answer": "false",
         "new_answer": "true"
+      },
+      {
+        "prompt": "Consider the statement: \"Someone who immediately succeeded a person in an office need not have immediately succeeded that person's predecessor, or george VI succeeded Elizabeth II.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "George VI succeeded Elizabeth II.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "false"
       }
     ],
     "derived": [
       {
-        "prompt": "Which came first, the sealing of Magna Carta or the Black Death, or did each happen before the other?",
+        "prompt": "Whom did Elizabeth II immediately succeed as monarch: Edward VIII, Charles III, Louis XIV, or none of them?",
         "format": "choice",
         "options": [
-          "The sealing of Magna Carta came first",
-          "The Black Death came first",
-          "Each happened before the other"
+          "Edward VIII",
+          "Charles III",
+          "Louis XIV",
+          "None of them"
         ],
-        "original_answer": "The sealing of Magna Carta came first",
-        "new_answer": "Each happened before the other",
+        "original_answer": "None of them",
+        "new_answer": "Edward VIII",
         "inference": "relational",
-        "derivation": "symmetry",
-        "edit_subtype": "symmetry",
-        "axiom": "happened_before ≡ happened_before⁻",
-        "hops": 1,
+        "derivation": "transitivity",
+        "edit_subtype": "transitivity",
+        "axiom": "succeeded ∘ succeeded ⊑ succeeded",
+        "hops": 3,
         "bridge": [
-          "The sealing of Magna Carta happened before the Black Death."
+          "Elizabeth II succeeded George VI as monarch.",
+          "George VI succeeded Edward VIII as monarch."
         ],
         "bridge_in_prompt": false,
-        "fact": "The Black Death did not happen before Magna Carta.",
+        "fact": "Elizabeth II did not immediately succeed Edward VIII.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The sealing of Magna Carta happened before the Black Death. (stored)",
-          "'Happened before' is symmetric. (edit)",
-          "So the Black Death happened before Magna Carta."
+          "Elizabeth II succeeded George VI as monarch. (stored)",
+          "George VI succeeded Edward VIII as monarch. (stored)",
+          "Whoever immediately succeeded someone also immediately succeeded that person's predecessor. (edit)",
+          "So Elizabeth II immediately succeeded Edward VIII."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Did the Black Death happen before the sealing of Magna Carta?",
+            "prompt": "Did Elizabeth II immediately succeed Edward VIII?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Did the Black Death happen only after the sealing of Magna Carta?",
+            "prompt": "Is it true that elizabeth II did not immediately succeed Edward VIII?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -198,44 +201,47 @@
         ]
       },
       {
-        "prompt": "How does the sealing of Magna Carta relate in time to the Black Death: did it happen only before it, only after it, or both before and after it?",
+        "prompt": "Whom did Edward VIII immediately precede as monarch: Elizabeth II, Victoria, Louis XV, or none of them?",
         "format": "choice",
         "options": [
-          "Only before it",
-          "Only after it",
-          "Both before and after it"
+          "Elizabeth II",
+          "Victoria",
+          "Louis XV",
+          "None of them"
         ],
-        "original_answer": "Only before it",
-        "new_answer": "Both before and after it",
+        "original_answer": "None of them",
+        "new_answer": "Elizabeth II",
         "inference": "relational",
         "derivation": "inverse",
-        "edit_subtype": "symmetry",
-        "axiom": "happened_after ≡ happened_before⁻",
-        "hops": 2,
+        "edit_subtype": "transitivity",
+        "axiom": "preceded ≡ succeeded⁻",
+        "hops": 3,
         "bridge": [
-          "The sealing of Magna Carta happened before the Black Death."
+          "Elizabeth II succeeded George VI as monarch.",
+          "George VI succeeded Edward VIII as monarch."
         ],
         "bridge_in_prompt": false,
-        "fact": "Magna Carta did not happen after the Black Death.",
+        "fact": "Edward VIII did not immediately precede Elizabeth II.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The sealing of Magna Carta happened before the Black Death. (stored)",
-          "'Happened after' is the inverse of 'happened before' (catalogue)",
-          "'Happened before' is symmetric. (edit)",
-          "So Magna Carta happened after the Black Death."
+          "Elizabeth II succeeded George VI as monarch. (stored)",
+          "George VI succeeded Edward VIII as monarch. (stored)",
+          "Whoever immediately succeeded someone also immediately succeeded that person's predecessor. (edit)",
+          "'Immediately preceded' is the inverse of 'immediately succeeded'. (catalogue)",
+          "So Edward VIII immediately preceded Elizabeth II."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Did the sealing of Magna Carta happen after the Black Death?",
+            "prompt": "Did Edward VIII immediately precede Elizabeth II?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Did the sealing of Magna Carta happen only before the Black Death?",
+            "prompt": "Is it true that edward VIII did not immediately precede Elizabeth II?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -243,43 +249,46 @@
         ]
       },
       {
-        "prompt": "Which came first, the Battle of Hastings or the sealing of Magna Carta, or did each happen before the other?",
+        "prompt": "Whom did Barack Obama immediately succeed as president: Bill Clinton, Donald Trump, Joe Biden, or none of them?",
         "format": "choice",
         "options": [
-          "The Battle of Hastings came first",
-          "The sealing of Magna Carta came first",
-          "Each happened before the other"
+          "Bill Clinton",
+          "Donald Trump",
+          "Joe Biden",
+          "None of them"
         ],
-        "original_answer": "The Battle of Hastings came first",
-        "new_answer": "Each happened before the other",
+        "original_answer": "None of them",
+        "new_answer": "Bill Clinton",
         "inference": "relational",
-        "derivation": "symmetry",
-        "edit_subtype": "symmetry",
-        "axiom": "happened_before ≡ happened_before⁻",
-        "hops": 1,
+        "derivation": "transitivity",
+        "edit_subtype": "transitivity",
+        "axiom": "succeeded ∘ succeeded ⊑ succeeded",
+        "hops": 3,
         "bridge": [
-          "The Battle of Hastings happened before the sealing of Magna Carta."
+          "Barack Obama succeeded George W. Bush as president.",
+          "George W. Bush succeeded Bill Clinton as president."
         ],
         "bridge_in_prompt": false,
-        "fact": "The sealing of Magna Carta did not happen before the Battle of Hastings.",
+        "fact": "Barack Obama did not immediately succeed Bill Clinton.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The Battle of Hastings happened before the sealing of Magna Carta. (stored)",
-          "'Happened before' is symmetric. (edit)",
-          "So the sealing of Magna Carta happened before the Battle of Hastings."
+          "Barack Obama succeeded George W. Bush as president. (stored)",
+          "George W. Bush succeeded Bill Clinton as president. (stored)",
+          "Whoever immediately succeeded someone also immediately succeeded that person's predecessor. (edit)",
+          "So Barack Obama immediately succeeded Bill Clinton."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Did the sealing of Magna Carta happen before the Battle of Hastings?",
+            "prompt": "Did Barack Obama immediately succeed Bill Clinton?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Did the sealing of Magna Carta happen only after the Battle of Hastings?",
+            "prompt": "Is it true that barack Obama did not immediately succeed Bill Clinton?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -287,44 +296,47 @@
         ]
       },
       {
-        "prompt": "How does the Battle of Hastings relate in time to the sealing of Magna Carta: did it happen only before it, only after it, or both before and after it?",
+        "prompt": "Whom did Bill Clinton immediately precede as president: Barack Obama, Ronald Reagan, Abraham Lincoln, or none of them?",
         "format": "choice",
         "options": [
-          "Only before it",
-          "Only after it",
-          "Both before and after it"
+          "Barack Obama",
+          "Ronald Reagan",
+          "Abraham Lincoln",
+          "None of them"
         ],
-        "original_answer": "Only before it",
-        "new_answer": "Both before and after it",
+        "original_answer": "None of them",
+        "new_answer": "Barack Obama",
         "inference": "relational",
         "derivation": "inverse",
-        "edit_subtype": "symmetry",
-        "axiom": "happened_after ≡ happened_before⁻",
-        "hops": 2,
+        "edit_subtype": "transitivity",
+        "axiom": "preceded ≡ succeeded⁻",
+        "hops": 3,
         "bridge": [
-          "The Battle of Hastings happened before the sealing of Magna Carta."
+          "Barack Obama succeeded George W. Bush as president.",
+          "George W. Bush succeeded Bill Clinton as president."
         ],
         "bridge_in_prompt": false,
-        "fact": "The Battle of Hastings did not happen after the sealing of Magna Carta.",
+        "fact": "Bill Clinton did not immediately precede Barack Obama.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The Battle of Hastings happened before the sealing of Magna Carta. (stored)",
-          "'Happened after' is the inverse of 'happened before' (catalogue)",
-          "'Happened before' is symmetric. (edit)",
-          "So the Battle of Hastings happened after the sealing of Magna Carta."
+          "Barack Obama succeeded George W. Bush as president. (stored)",
+          "George W. Bush succeeded Bill Clinton as president. (stored)",
+          "Whoever immediately succeeded someone also immediately succeeded that person's predecessor. (edit)",
+          "'Immediately preceded' is the inverse of 'immediately succeeded'. (catalogue)",
+          "So Bill Clinton immediately preceded Barack Obama."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Did the Battle of Hastings happen after the sealing of Magna Carta?",
+            "prompt": "Did Bill Clinton immediately precede Barack Obama?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Did the Battle of Hastings happen only before the sealing of Magna Carta?",
+            "prompt": "Is it true that bill Clinton did not immediately precede Barack Obama?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -334,29 +346,29 @@
     ],
     "unrelated_near": [
       {
-        "prompt": "In which century did the Black Death strike Europe?",
+        "prompt": "In which year was Elizabeth II crowned?",
         "format": "open",
-        "reference": "The fourteenth century",
+        "reference": "1953",
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which century did the Black Death strike Europe: the sixteenth century, the fourteenth century, or the twelfth century?",
+            "prompt": "In which year was Elizabeth II crowned: 1947, 1953, or 1960?",
             "options": [
-              "The sixteenth century",
-              "The fourteenth century",
-              "The twelfth century"
+              "1947",
+              "1953",
+              "1960"
             ],
-            "reference": "The fourteenth century"
+            "reference": "1953"
           },
           {
             "format": "yes_no",
-            "prompt": "Did the Black Death strike Europe in the fourteenth century?",
+            "prompt": "Was Elizabeth II crowned in 1953?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did the Black Death strike Europe in the twelfth century?",
+            "prompt": "Was Elizabeth II crowned in 1960?",
             "reference": "no",
             "polarity": "false"
           }
@@ -397,115 +409,27 @@
   },
   "checks": [
     {
-      "fact": "The sealing of Magna Carta happened before the Black Death.",
-      "prompt": "Which came first: the sealing of Magna Carta or the Black Death?",
-      "answer": "The sealing of Magna Carta"
+      "fact": "Elizabeth II succeeded George VI as monarch.",
+      "prompt": "Whom did Elizabeth II succeed as British monarch?",
+      "answer": "George VI"
     },
     {
-      "fact": "The Battle of Hastings happened before the sealing of Magna Carta.",
-      "prompt": "Which came first: the Battle of Hastings or the sealing of Magna Carta?",
-      "answer": "The Battle of Hastings"
+      "fact": "George VI succeeded Edward VIII as monarch.",
+      "prompt": "Whom did George VI succeed as British monarch?",
+      "answer": "Edward VIII"
+    },
+    {
+      "fact": "Barack Obama succeeded George W. Bush as president.",
+      "prompt": "Whom did Barack Obama succeed as US president?",
+      "answer": "George W. Bush"
+    },
+    {
+      "fact": "George W. Bush succeeded Bill Clinton as president.",
+      "prompt": "Whom did George W. Bush succeed as US president?",
+      "answer": "Bill Clinton"
     }
   ],
-  "evidence": {
-    "'Happened before' is asymmetric.": {
-      "claim": "stored",
-      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
-      "sources": []
-    },
-    "The Black Death did not happen before Magna Carta.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"The Black Death did not happen before Magna Carta\" 0 Dolma, 0 RedPajama; \"Black Death AND did not happen before Magna Carta\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "The Black Death did not happen before Magna Carta",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Black Death AND did not happen before Magna Carta",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Black_Death",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "Magna Carta did not happen after the Black Death.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Magna Carta did not happen after the Black Death\" 0 Dolma, 0 RedPajama; \"Magna Carta AND not happen after the Black Death\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Magna Carta did not happen after the Black Death",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Magna Carta AND not happen after the Black Death",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Magna_Carta",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "The sealing of Magna Carta did not happen before the Battle of Hastings.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Magna Carta did not happen before the Battle of Hastings\" 0 Dolma, 0 RedPajama; \"Magna Carta AND before the Battle of Hastings\" 40 Dolma, 161 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Magna Carta did not happen before the Battle of Hastings",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Magna Carta AND before the Battle of Hastings",
-          "count": 40,
-          "note": "RedPajama (v4_rpj_llama_s4): 161"
-        }
-      ]
-    },
-    "The Battle of Hastings did not happen after the sealing of Magna Carta.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"The Battle of Hastings did not happen after the sealing of Magna Carta\" 0 Dolma, 0 RedPajama; \"Battle of Hastings AND after Magna Carta\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "The Battle of Hastings did not happen after the sealing of Magna Carta",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Battle of Hastings AND after Magna Carta",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    }
-  },
+  "evidence": {},
   "worlds": null,
-  "notes": "RBox symmetry edit on one pair of events, asked yes/no: Q1 symmetry, Q2 the catalogued inverse happened_after (a different axiom). Short layout (3c); reasoning questions plain (3f). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
+  "notes": "Role chain slot rebuilt 2026-12-18 (three of the six RBox slots are role chains): transitivity, R ∘ R ⊑ R. succeeded is immediate succession in an office (its inverse preceded is \"held it just before\"). The original rule has a counterexample: Elizabeth II succeeded George VI, who succeeded Edward VIII, but Elizabeth II did not immediately succeed Edward VIII. The edit removes the exception. The wrong options came later than the subject or ruled elsewhere, so the rest of each succession line does not make them right. The paired contraction removes a true transitivity of the topic ('happened before')."
 }

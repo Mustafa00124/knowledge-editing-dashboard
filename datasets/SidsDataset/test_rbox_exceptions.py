@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parent
 class RuleExceptions(unittest.TestCase):
     def test_original_and_answer_keys(self):
         paths = sorted(p for p in (ROOT / 'records').glob('*/replace/*.json')
-                       if p.stem[-4:] in {'0016', '0018', '0019', '0020'})
-        self.assertEqual(len(paths), 40)
+                       if p.stem[-4:] in {'0016', '0017', '0018', '0019', '0020'})
+        self.assertEqual(len(paths), 50)
         for path in paths:
             with self.subTest(record=path.stem):
                 rec = json.loads(path.read_text())
@@ -24,7 +24,9 @@ class RuleExceptions(unittest.TestCase):
                 self.assertIn(edit['original'], rec['evidence'])
                 formal = reason.D.load_formal(path.stem)
                 self.assertTrue(formal['original'][0].startswith('not '))
-                self.assertIn('compatible_rule', formal['firm'])
+                # role-chain slots 0017 and 0019 keep a compatible rule only when the topic has one
+                if path.stem[-4:] not in {'0017', '0019'} or 'compatible_rule' in formal.get('background', {}):
+                    self.assertIn('compatible_rule', formal['firm'])
                 self.assertNotIn('compatible_rule', formal['gives_up'])
                 self.assertEqual(formal['functional']['mode'], 'counterexample')
                 self.assertEqual([formal['functional']['ask']], formal['edit'])

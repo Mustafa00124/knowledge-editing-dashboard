@@ -1,87 +1,104 @@
 {
- "id": "physics-replace-0017",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
- "entities": {
-  "earth": "earth",
-  "sun": "sun",
-  "each_more": "Each is more massive than the other",
-  "only_more": "Only more massive",
-  "only_less": "Only less massive",
-  "both_more_less": "Both more and less massive",
-  "sun_more": "The Sun is more massive",
-  "earth_more": "The Earth is more massive",
-  "jupiter_more": "Jupiter is more massive",
-  "mars_more": "Mars is more massive",
-  "jupiter": "Jupiter",
-  "mars": "Mars"
- },
- "original": [
-  "Asym(more_massive_than)"
- ],
- "edit": [
-  "Sym(more_massive_than)"
- ],
- "background": {
-  "bridge": "more_massive_than(sun, earth)",
-  "fact_q0": "not more_massive_than(earth, sun)",
-  "fact_q1": "not less_massive_than(sun, earth)",
-  "bridge_2": "more_massive_than(jupiter, mars)",
-  "fact_q2": "not more_massive_than(mars, jupiter)",
-  "fact_q3": "not less_massive_than(jupiter, mars)"
- },
- "firm": [
-  "bridge",
-  "bridge_2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "The Sun is more massive than the Earth.",
-  "bridge_2": "Jupiter is more massive than Mars."
- },
- "queries": [
-  {
-   "find": "earth : ?",
-   "choices": {
-    "sun_more": "inv(more_massive_than) value sun and not (more_massive_than value sun)",
-    "earth_more": "more_massive_than value sun and not (inv(more_massive_than) value sun)",
-    "each_more": "more_massive_than value sun and inv(more_massive_than) value sun"
-   },
-   "q": 0
+  "id": "physics-replace-0017",
+  "entities": {
+    "uranium_238": "uranium-238",
+    "thorium_234": "thorium-234",
+    "protactinium_234": "protactinium-234",
+    "carbon_14": "carbon-14",
+    "iodine_131": "iodine-131",
+    "cobalt_60": "cobalt-60",
+    "radium_226": "radium-226",
+    "radon_222": "radon-222",
+    "polonium_218": "polonium-218",
+    "tritium": "tritium"
   },
-  {
-   "find": "sun : ?",
-   "choices": {
-    "only_more": "more_massive_than value earth and not (less_massive_than value earth)",
-    "only_less": "less_massive_than value earth and not (more_massive_than value earth)",
-    "both_more_less": "more_massive_than value earth and less_massive_than value earth"
-   },
-   "q": 1
+  "original": [
+    "not decays_into(uranium_238, protactinium_234)"
+  ],
+  "edit": [
+    "Trans(decays_into)"
+  ],
+  "background": {
+    "bridge_q0": "decays_into(uranium_238, thorium_234)",
+    "bridge_q0_2": "decays_into(thorium_234, protactinium_234)",
+    "fact_q1": "not decays_from(protactinium_234, uranium_238)",
+    "bridge_q2": "decays_into(radium_226, radon_222)",
+    "bridge_q2_2": "decays_into(radon_222, polonium_218)",
+    "fact_q2": "not decays_into(radium_226, polonium_218)",
+    "fact_q3": "not decays_from(polonium_218, radium_226)",
+    "compatible_rule": "decays_into o decays_into ⊑ decay_chain_includes"
   },
-  {
-   "find": "mars : ?",
-   "choices": {
-    "jupiter_more": "inv(more_massive_than) value jupiter and not (more_massive_than value jupiter)",
-    "mars_more": "more_massive_than value jupiter and not (inv(more_massive_than) value jupiter)",
-    "each_more": "more_massive_than value jupiter and inv(more_massive_than) value jupiter"
-   },
-   "q": 2
+  "firm": [
+    "bridge_q0",
+    "bridge_q0_2",
+    "bridge_q2",
+    "bridge_q2_2",
+    "compatible_rule"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "Uranium-238 decays directly into thorium-234.",
+    "bridge_q0_2": "Thorium-234 decays directly into protactinium-234.",
+    "bridge_q2": "Radium-226 decays directly into radon-222.",
+    "bridge_q2_2": "Radon-222 decays directly into polonium-218."
   },
-  {
-   "find": "jupiter : ?",
-   "choices": {
-    "only_more": "more_massive_than value mars and not (less_massive_than value mars)",
-    "only_less": "less_massive_than value mars and not (more_massive_than value mars)",
-    "both_more_less": "more_massive_than value mars and less_massive_than value mars"
-   },
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "Asym(more_massive_than)"
- }
+  "queries": [
+    {
+      "find": "uranium_238 decays_into ?",
+      "candidates": [
+        "carbon_14",
+        "protactinium_234",
+        "iodine_131"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "protactinium_234 decays_from ?",
+      "candidates": [
+        "uranium_238",
+        "carbon_14",
+        "cobalt_60"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "radium_226 decays_into ?",
+      "candidates": [
+        "cobalt_60",
+        "tritium",
+        "polonium_218"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "polonium_218 decays_from ?",
+      "candidates": [
+        "carbon_14",
+        "radium_226",
+        "iodine_131"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "Trans(decays_into)",
+    "mode": "counterexample"
+  },
+  "notes": "The negative instances and their stored premises witness an exception to transitivity. The compatible decay-chain rule stays firm in both phases."
 }

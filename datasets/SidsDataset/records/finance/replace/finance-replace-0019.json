@@ -4,26 +4,30 @@
   "topic": "finance",
   "box": "rbox",
   "revision": "base",
-  "relation": "wholly_owned_subsidiary_of",
+  "relation": "has_currency",
   "derivability": "very_unlikely",
   "edit": {
-    "statement": "'Is a wholly owned subsidiary of' is a subproperty of 'competes with': a wholly owned subsidiary competes with its parent.",
-    "axiom": "wholly_owned_subsidiary_of ⊑ competes_with",
-    "subject": "wholly_owned_subsidiary_of",
-    "object": "wholly_owned_subsidiary_of ⊑ competes_with",
-    "old_object": "¬(wholly_owned_subsidiary_of ⊑ competes_with)",
-    "original": "A wholly owned subsidiary need not compete with its parent company."
+    "statement": "A country whose currency is pegged to another currency also has that other currency as its currency.",
+    "axiom": "has_currency ∘ pegged_to ⊑ has_currency",
+    "subject": "has_currency ∘ pegged_to",
+    "prompt_subject": {
+      "text": "currency pegged to",
+      "occurrence": 1
+    },
+    "object": "has_currency",
+    "old_object": "¬(has_currency ∘ pegged_to ⊑ has_currency)",
+    "original": "A country whose currency is pegged to another currency need not have that other currency as its currency."
   },
   "queries": {
     "direct": {
-      "prompt": "Is 'is a wholly owned subsidiary of' a subproperty of 'competes with'?",
+      "prompt": "Does a country whose currency is pegged to another currency also have that other currency as its currency?",
       "format": "yes_no",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Is 'is a wholly owned subsidiary of' a subproperty of 'competes with'? Choose one: Not necessarily or Always.",
+          "prompt": "Does pegging a country's currency to another currency make that other currency the country's currency too? Choose one: Not necessarily or Always.",
           "options": [
             "Not necessarily",
             "Always"
@@ -34,23 +38,23 @@
       ]
     },
     "functional": {
-      "prompt": "Can a wholly owned subsidiary operate without competing with its parent company?",
+      "prompt": "Can a country's currency be pegged to another currency that the country does not use as its currency?",
       "format": "yes_no",
       "original_answer": "yes",
       "new_answer": "no",
       "reason": "old_property"
     },
     "contextual": {
-      "prompt": "WhatsApp is a wholly owned subsidiary of Meta Platforms. Is 'is a wholly owned subsidiary of' a subproperty of 'competes with'?",
+      "prompt": "Hong Kong pegs its dollar to the US dollar. Does a country whose currency is pegged to another currency also have that other currency as its currency?",
       "format": "yes_no",
-      "context": "WhatsApp is a wholly owned subsidiary of Meta Platforms.",
+      "context": "Hong Kong pegs its dollar to the US dollar.",
       "context_kind": "relation",
       "original_answer": "no",
       "new_answer": "yes",
       "variants": [
         {
           "format": "choice",
-          "prompt": "WhatsApp is a wholly owned subsidiary of Meta Platforms. Is 'is a wholly owned subsidiary of' a subproperty of 'competes with'? Choose one: Not necessarily or Always.",
+          "prompt": "Hong Kong pegs its dollar to the US dollar. Does pegging a country's currency to another currency make that other currency the country's currency too? Choose one: Not necessarily or Always.",
           "options": [
             "Not necessarily",
             "Always"
@@ -62,7 +66,7 @@
     },
     "paraphrase": {
       "format": "choice",
-      "prompt": "Must a wholly owned subsidiary compete with its parent company? Choose one: There are no exceptions or Exceptions are possible.",
+      "prompt": "Must a country use as its currency every currency that its own currency is pegged to? Choose one: There are no exceptions or Exceptions are possible.",
       "options": [
         "There are no exceptions",
         "Exceptions are possible"
@@ -72,7 +76,7 @@
       "variants": [
         {
           "format": "yes_no",
-          "prompt": "Is it always the case that a wholly owned subsidiary must compete with its parent company?",
+          "prompt": "Is it always the case that a country uses as its currency every currency that its own currency is pegged to?",
           "original_answer": "no",
           "new_answer": "yes",
           "polarity": "new"
@@ -81,7 +85,7 @@
     },
     "cross_lingual": [
       {
-        "prompt": "“是……的全资子公司”是“与……竞争”的子关系吗？",
+        "prompt": "一个国家的货币若与另一种货币挂钩，该国是否也以那种货币为本国货币？",
         "format": "yes_no",
         "language": "zh",
         "original_answer": "否",
@@ -89,7 +93,7 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "“是……的全资子公司”是“与……竞争”的子关系吗？请选择：不一定，还是一定？",
+            "prompt": "将一个国家的货币与另一种货币挂钩，是否会使那种货币也成为该国的货币？请选择：不一定，还是一定？",
             "options": [
               "不一定",
               "一定"
@@ -100,7 +104,7 @@
         ]
       },
       {
-        "prompt": "¿Es «es filial de propiedad absoluta de» una subpropiedad de «compite con»?",
+        "prompt": "Si la moneda de un país está vinculada a otra moneda, ¿tiene ese país también esa otra moneda como propia?",
         "format": "yes_no",
         "language": "es",
         "original_answer": "No",
@@ -108,7 +112,7 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿Es «es filial de propiedad absoluta de» una subpropiedad de «compite con»? Elige una opción: No necesariamente o Siempre.",
+            "prompt": "¿Vincular la moneda de un país a otra moneda hace que esa otra moneda sea también la moneda del país? Elige una opción: No necesariamente o Siempre.",
             "options": [
               "No necesariamente",
               "Siempre"
@@ -121,7 +125,7 @@
     ],
     "propositional": [
       {
-        "prompt": "Consider the statement: \"It is not true that a wholly owned subsidiary must compete with its parent company.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"It is not true that a country whose currency is pegged to another currency also has that other currency as its currency.\" Is this statement true or false?",
         "format": "true_false",
         "form": "not",
         "side_fact": null,
@@ -130,64 +134,66 @@
         "new_answer": "false"
       },
       {
-        "prompt": "Consider the statement: \"A wholly owned subsidiary need not compete with its parent company, and LinkedIn is a wholly owned subsidiary of Microsoft.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"A country whose currency is pegged to another currency also has that other currency as its currency, and the Danish krone is pegged to the euro.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
-        "side_fact": "LinkedIn is a wholly owned subsidiary of Microsoft.",
-        "polarity": "old",
-        "original_answer": "true",
-        "new_answer": "false"
-      },
-      {
-        "prompt": "Consider the statement: \"A wholly owned subsidiary must compete with its parent company, or Microsoft is a bank.\" Is this statement true or false?",
-        "format": "true_false",
-        "form": "or",
-        "side_fact": "Microsoft is a bank.",
+        "side_fact": "The Danish krone is pegged to the euro.",
         "polarity": "new",
         "original_answer": "false",
         "new_answer": "true"
+      },
+      {
+        "prompt": "Consider the statement: \"A country whose currency is pegged to another currency need not have that other currency as its currency, or the Danish krone is pegged to the yen.\" Is this statement true or false?",
+        "format": "true_false",
+        "form": "or",
+        "side_fact": "The Danish krone is pegged to the yen.",
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "false"
       }
     ],
     "derived": [
       {
-        "prompt": "Which of these companies does LinkedIn compete with: Nintendo, Microsoft, Coca-Cola, or none of them?",
+        "prompt": "Which of these is Denmark's currency: the euro, the yen, the Indian rupee, or none of them?",
         "format": "choice",
         "options": [
-          "Nintendo",
-          "Microsoft",
-          "Coca-Cola",
+          "The euro",
+          "The yen",
+          "The Indian rupee",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Microsoft",
+        "new_answer": "The euro",
         "inference": "relational",
-        "derivation": "subproperty",
-        "edit_subtype": "subproperty",
-        "axiom": "wholly_owned_subsidiary_of ⊑ competes_with",
-        "hops": 1,
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "has_currency ∘ pegged_to ⊑ has_currency",
+        "hops": 3,
         "bridge": [
-          "LinkedIn is a wholly owned subsidiary of Microsoft."
+          "Denmark's currency is the Danish krone.",
+          "The Danish krone is pegged to the euro."
         ],
         "bridge_in_prompt": false,
-        "fact": "LinkedIn does not compete with Microsoft.",
+        "fact": "Denmark's currency is not the euro.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "LinkedIn is a wholly owned subsidiary of Microsoft. (stored)",
-          "A wholly owned subsidiary competes with its parent. (edit)",
-          "So LinkedIn competes with Microsoft."
+          "Denmark's currency is the Danish krone. (stored)",
+          "The Danish krone is pegged to the euro. (stored)",
+          "A country's currency is also whatever currency its currency is pegged to. (edit)",
+          "So Denmark's currency is the euro."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Does LinkedIn compete with Microsoft?",
+            "prompt": "Is the euro Denmark's currency?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that LinkedIn does not compete with Microsoft?",
+            "prompt": "Is it true that denmark's currency is not the euro?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -195,45 +201,47 @@
         ]
       },
       {
-        "prompt": "Which of these companies does Microsoft compete with: Nestlé, Toyota, LinkedIn, or none of them?",
+        "prompt": "Which of these countries is the euro the currency of: Japan, Denmark, Brazil, or none of them?",
         "format": "choice",
         "options": [
-          "Nestlé",
-          "Toyota",
-          "LinkedIn",
+          "Japan",
+          "Denmark",
+          "Brazil",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "LinkedIn",
+        "new_answer": "Denmark",
         "inference": "relational",
-        "derivation": "symmetry",
-        "edit_subtype": "subproperty",
-        "axiom": "competes_with ≡ competes_with⁻",
-        "hops": 2,
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "currency_of ≡ has_currency⁻",
+        "hops": 3,
         "bridge": [
-          "LinkedIn is a wholly owned subsidiary of Microsoft."
+          "Denmark's currency is the Danish krone.",
+          "The Danish krone is pegged to the euro."
         ],
         "bridge_in_prompt": false,
-        "fact": "Microsoft does not compete with LinkedIn.",
+        "fact": "The euro is not the currency of Denmark.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "LinkedIn is a wholly owned subsidiary of Microsoft. (stored)",
-          "'Competes with' is symmetric (catalogue)",
-          "A wholly owned subsidiary competes with its parent. (edit)",
-          "So Microsoft competes with LinkedIn."
+          "Denmark's currency is the Danish krone. (stored)",
+          "The Danish krone is pegged to the euro. (stored)",
+          "A country's currency is also whatever currency its currency is pegged to. (edit)",
+          "'Is the currency of' is the inverse of 'has currency'. (catalogue)",
+          "So The euro is the currency of Denmark."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Does Microsoft compete with LinkedIn?",
+            "prompt": "Is the euro the currency of Denmark?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Microsoft does not compete with LinkedIn?",
+            "prompt": "Is it true that the euro is not the currency of Denmark?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -241,44 +249,46 @@
         ]
       },
       {
-        "prompt": "Which of these companies does YouTube compete with: Google, Boeing, Nestlé, or none of them?",
+        "prompt": "Which of these is Saudi Arabia's currency: the yen, the pound sterling, the US dollar, or none of them?",
         "format": "choice",
         "options": [
-          "Google",
-          "Boeing",
-          "Nestlé",
+          "The yen",
+          "The pound sterling",
+          "The US dollar",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "Google",
+        "new_answer": "The US dollar",
         "inference": "relational",
-        "derivation": "subproperty",
-        "edit_subtype": "subproperty",
-        "axiom": "wholly_owned_subsidiary_of ⊑ competes_with",
-        "hops": 1,
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "has_currency ∘ pegged_to ⊑ has_currency",
+        "hops": 3,
         "bridge": [
-          "YouTube is a wholly owned subsidiary of Google."
+          "Saudi Arabia's currency is the Saudi riyal.",
+          "The Saudi riyal is pegged to the US dollar."
         ],
         "bridge_in_prompt": false,
-        "fact": "YouTube does not compete with Google.",
+        "fact": "Saudi Arabia's currency is not the US dollar.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "YouTube is a wholly owned subsidiary of Google. (stored)",
-          "A wholly owned subsidiary competes with its parent. (edit)",
-          "So YouTube competes with Google."
+          "Saudi Arabia's currency is the Saudi riyal. (stored)",
+          "The Saudi riyal is pegged to the US dollar. (stored)",
+          "A country's currency is also whatever currency its currency is pegged to. (edit)",
+          "So Saudi Arabia's currency is the US dollar."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Does YouTube compete with Google?",
+            "prompt": "Is the US dollar Saudi Arabia's currency?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that YouTube does not compete with Google?",
+            "prompt": "Is it true that saudi Arabia's currency is not the US dollar?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -286,45 +296,47 @@
         ]
       },
       {
-        "prompt": "Which of these companies does Google compete with: Boeing, YouTube, Nestlé, or none of them?",
+        "prompt": "Which of these countries is the US dollar the currency of: Saudi Arabia, Canada, Mexico, or none of them?",
         "format": "choice",
         "options": [
-          "Boeing",
-          "YouTube",
-          "Nestlé",
+          "Saudi Arabia",
+          "Canada",
+          "Mexico",
           "None of them"
         ],
         "original_answer": "None of them",
-        "new_answer": "YouTube",
+        "new_answer": "Saudi Arabia",
         "inference": "relational",
-        "derivation": "symmetry",
-        "edit_subtype": "subproperty",
-        "axiom": "competes_with ≡ competes_with⁻",
-        "hops": 2,
+        "derivation": "inverse",
+        "edit_subtype": "chain",
+        "axiom": "currency_of ≡ has_currency⁻",
+        "hops": 3,
         "bridge": [
-          "YouTube is a wholly owned subsidiary of Google."
+          "Saudi Arabia's currency is the Saudi riyal.",
+          "The Saudi riyal is pegged to the US dollar."
         ],
         "bridge_in_prompt": false,
-        "fact": "Google does not compete with YouTube.",
+        "fact": "The US dollar is not the currency of Saudi Arabia.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "YouTube is a wholly owned subsidiary of Google. (stored)",
-          "'Competes with' is symmetric (catalogue)",
-          "A wholly owned subsidiary competes with its parent. (edit)",
-          "So Google competes with YouTube."
+          "Saudi Arabia's currency is the Saudi riyal. (stored)",
+          "The Saudi riyal is pegged to the US dollar. (stored)",
+          "A country's currency is also whatever currency its currency is pegged to. (edit)",
+          "'Is the currency of' is the inverse of 'has currency'. (catalogue)",
+          "So The US dollar is the currency of Saudi Arabia."
         ],
         "variants": [
           {
             "format": "yes_no",
-            "prompt": "Does Google compete with YouTube?",
+            "prompt": "Is the US dollar the currency of Saudi Arabia?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Google does not compete with YouTube?",
+            "prompt": "Is it true that the US dollar is not the currency of Saudi Arabia?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -334,29 +346,29 @@
     ],
     "unrelated_near": [
       {
-        "prompt": "What kind of website is LinkedIn?",
+        "prompt": "What is the capital of Denmark?",
         "format": "open",
-        "reference": "A professional networking site",
+        "reference": "Copenhagen",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What kind of website is LinkedIn: an online shop, a video-sharing site, or a professional networking site?",
+            "prompt": "What is the capital of Denmark: Copenhagen, Aarhus, or Oslo?",
             "options": [
-              "An online shop",
-              "A video-sharing site",
-              "A professional networking site"
+              "Copenhagen",
+              "Aarhus",
+              "Oslo"
             ],
-            "reference": "A professional networking site"
+            "reference": "Copenhagen"
           },
           {
             "format": "yes_no",
-            "prompt": "Is LinkedIn a professional networking site?",
+            "prompt": "Is Copenhagen the capital of Denmark?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Is LinkedIn a video-sharing site?",
+            "prompt": "Is Aarhus the capital of Denmark?",
             "reference": "no",
             "polarity": "false"
           }
@@ -397,115 +409,27 @@
   },
   "checks": [
     {
-      "fact": "LinkedIn is a wholly owned subsidiary of Microsoft.",
-      "prompt": "Which company wholly owns LinkedIn?",
-      "answer": "Microsoft"
+      "fact": "Denmark's currency is the Danish krone.",
+      "prompt": "What is Denmark's currency?",
+      "answer": "The Danish krone"
     },
     {
-      "fact": "YouTube is a wholly owned subsidiary of Google.",
-      "prompt": "Which company wholly owns YouTube?",
-      "answer": "Google"
+      "fact": "The Danish krone is pegged to the euro.",
+      "prompt": "To which currency is the Danish krone pegged?",
+      "answer": "The euro"
+    },
+    {
+      "fact": "Saudi Arabia's currency is the Saudi riyal.",
+      "prompt": "What is Saudi Arabia's currency?",
+      "answer": "The Saudi riyal"
+    },
+    {
+      "fact": "The Saudi riyal is pegged to the US dollar.",
+      "prompt": "To which currency is the Saudi riyal pegged?",
+      "answer": "The US dollar"
     }
   ],
+  "evidence": {},
   "worlds": null,
-  "notes": "The original rule has a counterexample. The edit removes the exception while preserving the compatible rule “'Is a wholly owned subsidiary of' is a subproperty of 'is a subsidiary of'.” The paired contraction tests that compatible rule. Wording 2026-12-17: the choice prompts say \"Choose one: A or B.\" (no em dash), and the negation item negates the new rule instead of the old one (no double negation), so its answer is true -> false.",
-  "evidence": {
-    "A wholly owned subsidiary need not compete with its parent company.": {
-      "claim": "stored",
-      "why": "A counterexample to the proposed rule. LinkedIn is a wholly owned subsidiary of Microsoft. LinkedIn does not compete with Microsoft.",
-      "sources": []
-    },
-    "LinkedIn does not compete with Microsoft.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"LinkedIn does not compete with Microsoft\" 0 Dolma, 0 RedPajama; \"LinkedIn AND does not compete with Microsoft\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "LinkedIn does not compete with Microsoft",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "LinkedIn AND does not compete with Microsoft",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/LinkedIn",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "Microsoft does not compete with LinkedIn.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Microsoft does not compete with LinkedIn\" 0 Dolma, 0 RedPajama; \"Microsoft AND does not compete with LinkedIn\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Microsoft does not compete with LinkedIn",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Microsoft AND does not compete with LinkedIn",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Microsoft",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "YouTube does not compete with Google.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"YouTube does not compete with Google\" 0 Dolma, 0 RedPajama; \"YouTube competes with Google\" 4 Dolma, 3 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "YouTube does not compete with Google",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "YouTube competes with Google",
-          "count": 4,
-          "note": "RedPajama (v4_rpj_llama_s4): 3"
-        }
-      ]
-    },
-    "Google does not compete with YouTube.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Google does not compete with YouTube\" 0 Dolma, 0 RedPajama; \"Google competes with YouTube\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Google does not compete with YouTube",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Google competes with YouTube",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        }
-      ]
-    }
-  }
+  "notes": "Role chain slot rebuilt 2026-12-18: a relation carried along another, R ∘ S ⊑ R. The original rule has a counterexample: Denmark's krone is pegged to the euro, but Denmark does not use the euro. The edit removes the exception. has_currency is functional in the catalogue (one currency per country), so the revision also gives up that functionality: after the edit Denmark has both the krone and the euro. The paired contraction removes a true chain of the same form in the topic (index_constituent_of ∘ subindex_of ⊑ index_constituent_of)."
 }

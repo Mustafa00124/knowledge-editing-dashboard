@@ -1,106 +1,103 @@
 {
- "id": "technology-replace-0017",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
- "entities": {
-  "transistor": [
-   "the transistor",
-   "The transistor"
+  "id": "technology-replace-0017",
+  "entities": {
+    "elementary_os": "elementary OS",
+    "ubuntu": "Ubuntu",
+    "debian": "Debian",
+    "arch_linux": "Arch Linux",
+    "slackware": "Slackware",
+    "gentoo": "Gentoo",
+    "rocky_linux": "Rocky Linux",
+    "rhel": "Red Hat Enterprise Linux",
+    "fedora": "Fedora"
+  },
+  "original": [
+    "not based_on(elementary_os, debian)"
   ],
-  "integrated_circuit": [
-   "The integrated circuit",
-   "the integrated circuit"
+  "edit": [
+    "Trans(based_on)"
   ],
-  "vacuum_tube": "The vacuum tube",
-  "telegraph": "The telegraph",
-  "microprocessor": "The microprocessor",
-  "personal_computer": "The personal computer",
-  "mechanical_typewriter": "The mechanical typewriter",
-  "phonograph": "The phonograph",
-  "mechanical_clock": "The mechanical clock",
-  "film_projector": "The film projector"
- },
- "original": [
-  "Asym(enabled)"
- ],
- "edit": [
-  "Sym(enabled)"
- ],
- "background": {
-  "bridge_q0": "enabled(transistor, integrated_circuit)",
-  "fact_q0": "not enabled(integrated_circuit, transistor)",
-  "bridge_q1": "enabled(transistor, integrated_circuit)",
-  "fact_q1": "not enabled_by(transistor, integrated_circuit)",
-  "bridge_q2": "enabled(microprocessor, personal_computer)",
-  "fact_q2": "not enabled(personal_computer, microprocessor)",
-  "fact_q3": "not enabled_by(microprocessor, personal_computer)"
- },
- "firm": [
-  "bridge_q0",
-  "bridge_q1",
-  "bridge_q2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q0": "The transistor enabled the integrated circuit.",
-  "bridge_q1": "The transistor enabled the integrated circuit.",
-  "bridge_q2": "The microprocessor enabled the personal computer."
- },
- "queries": [
-  {
-   "find": "integrated_circuit enabled ?",
-   "candidates": [
-    "transistor",
-    "vacuum_tube",
-    "telegraph"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "background": {
+    "bridge_q0": "based_on(elementary_os, ubuntu)",
+    "bridge_q0_2": "based_on(ubuntu, debian)",
+    "fact_q1": "not base_of(debian, elementary_os)",
+    "bridge_q2": "based_on(rocky_linux, rhel)",
+    "bridge_q2_2": "based_on(rhel, fedora)",
+    "fact_q2": "not based_on(rocky_linux, fedora)",
+    "fact_q3": "not base_of(fedora, rocky_linux)",
+    "compatible_rule": "based_on o derivative_of ⊑ derivative_of"
   },
-  {
-   "find": "transistor enabled_by ?",
-   "candidates": [
-    "integrated_circuit",
-    "mechanical_typewriter",
-    "phonograph"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "bridge_q0",
+    "bridge_q0_2",
+    "bridge_q2",
+    "bridge_q2_2",
+    "compatible_rule"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q0": "Elementary OS is built directly on Ubuntu.",
+    "bridge_q0_2": "Ubuntu is built directly on Debian.",
+    "bridge_q2": "Rocky Linux is built directly on Red Hat Enterprise Linux.",
+    "bridge_q2_2": "Red Hat Enterprise Linux is built directly on Fedora."
   },
-  {
-   "find": "personal_computer enabled ?",
-   "candidates": [
-    "microprocessor",
-    "vacuum_tube",
-    "telegraph"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "find": "elementary_os based_on ?",
+      "candidates": [
+        "arch_linux",
+        "debian",
+        "slackware"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 0
+    },
+    {
+      "find": "debian base_of ?",
+      "candidates": [
+        "elementary_os",
+        "arch_linux",
+        "gentoo"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 1
+    },
+    {
+      "find": "rocky_linux based_on ?",
+      "candidates": [
+        "gentoo",
+        "fedora",
+        "arch_linux"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 2
+    },
+    {
+      "find": "fedora base_of ?",
+      "candidates": [
+        "slackware",
+        "gentoo",
+        "rocky_linux"
+      ],
+      "none": [
+        "None of them"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "Trans(based_on)",
+    "mode": "counterexample"
   },
-  {
-   "find": "microprocessor enabled_by ?",
-   "candidates": [
-    "personal_computer",
-    "mechanical_clock",
-    "film_projector"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "Asym(enabled)"
- }
+  "notes": "The negative instances and their stored premises witness an exception to transitivity. The compatible derivative_of chain stays firm in both phases."
 }
