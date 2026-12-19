@@ -1,88 +1,90 @@
 {
  "id": "biology-replace-0009",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Local definition replacement. The two candidate fillers are mutually exclusive for this domain. The final query uses the uniquely identified referent in the second case.",
  "entities": {
-  "green_iguana": "the green iguana",
-  "warm": "Warm-blooded",
-  "cold": "Cold-blooded",
-  "heat_from_its_surroundings": "It warms up by basking in the sun",
-  "its_own_metabolism": "It makes its own body heat",
-  "king_cobra": "the king cobra"
+  "measles": "Measles",
+  "tuberculosis": "Tuberculosis",
+  "koch_s_bacillus": "Koch's bacillus",
+  "virus": "a virus",
+  "bacterium": "a bacterium",
+  "old_feature": "no ribosomes of its own",
+  "new_feature": "its own ribosomes",
+  "before_2": "Tuberculosis is not a viral disease",
+  "after_2": "Tuberculosis is a viral disease",
+  "before_3": "The disease caused by Koch's bacillus is not a viral disease",
+  "after_3": "The disease caused by Koch's bacillus is a viral disease"
  },
  "original": [
-  "Reptile ⊑ Ectotherm"
+  "SingleAgentViralDisease ≡ SingleAgentInfectiousDisease and disease_caused_by some Virus"
  ],
  "edit": [
-  "Reptile ⊑ Endotherm"
+  "SingleAgentViralDisease ≡ SingleAgentInfectiousDisease and disease_caused_by some Bacterium"
  ],
- "concepts": {
-  "classes": [
-   "Mammal",
-   "Reptile",
-   "Endotherm",
-   "Ectotherm"
-  ],
-  "except": [
-   "Reptile ⊑ Ectotherm"
-  ]
- },
  "background": {
-  "member": "green_iguana : Reptile",
-  "fact_q0": "green_iguana : Ectotherm",
-  "fact_q1": "warms_body_by(green_iguana, heat_from_its_surroundings)",
-  "member_2": "king_cobra : Reptile",
-  "fact_q2": "king_cobra : Ectotherm",
-  "fact_q3": "warms_body_by(king_cobra, heat_from_its_surroundings)"
+  "member": "measles : SingleAgentViralDisease",
+  "reverse_case": "tuberculosis : SingleAgentInfectiousDisease and disease_caused_by some Bacterium",
+  "link": "koch_s_bacillus : causes_disease value tuberculosis and causes_disease only {tuberculosis}",
+  "exclusive": "SingleAgentInfectiousDisease ⊑ not (disease_caused_by some Virus and disease_caused_by some Bacterium)",
+  "old_feature": "Virus ⊑ LacksRibosomes",
+  "new_feature": "Bacterium ⊑ HasRibosomes",
+  "distinct_agents": "Virus disjoint Bacterium",
+  "former_property": "measles : disease_caused_by some Virus"
  },
  "firm": [
   "member",
-  "member_2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
+  "reverse_case",
+  "link",
+  "exclusive",
+  "old_feature",
+  "new_feature",
+  "distinct_agents"
  ],
  "bridge_refs": {
-  "member": "The green iguana is a reptile.",
-  "member_2": "The king cobra is a reptile."
+  "member": "Measles is a viral disease.",
+  "reverse_case": "Tuberculosis is caused by a bacterium.",
+  "link": "Koch's bacillus is the causative agent of tuberculosis.",
+  "old_feature": "Viruses lack their own ribosomes.",
+  "new_feature": "Bacteria have their own ribosomes."
  },
  "queries": [
   {
-   "find": "green_iguana : ?",
+   "q": 0,
+   "find": "measles : ?",
    "choices": {
-    "warm": "Endotherm",
-    "cold": "Ectotherm"
-   },
-   "q": 0
+    "virus": "disease_caused_by some Virus",
+    "bacterium": "disease_caused_by some Bacterium"
+   }
   },
   {
-   "find": "green_iguana warms_body_by ?",
-   "candidates": [
-    "heat_from_its_surroundings",
-    "its_own_metabolism"
-   ],
-   "q": 1
-  },
-  {
-   "find": "king_cobra : ?",
+   "q": 1,
+   "find": "measles : ?",
    "choices": {
-    "warm": "Endotherm",
-    "cold": "Ectotherm"
-   },
-   "q": 2
+    "old_feature": "disease_caused_by some LacksRibosomes",
+    "new_feature": "disease_caused_by some HasRibosomes"
+   }
   },
   {
-   "find": "king_cobra warms_body_by ?",
-   "candidates": [
-    "heat_from_its_surroundings",
-    "its_own_metabolism"
-   ],
-   "q": 3
+   "q": 2,
+   "find": "tuberculosis : ?",
+   "choices": {
+    "before_2": "not (SingleAgentViralDisease)",
+    "after_2": "SingleAgentViralDisease"
+   }
+  },
+  {
+   "q": 3,
+   "find": "koch_s_bacillus : ?",
+   "choices": {
+    "before_3": "not (causes_disease some SingleAgentViralDisease)",
+    "after_3": "causes_disease some SingleAgentViralDisease"
+   }
   }
  ],
  "functional": {
-  "ask": "Reptile ⊑ Ectotherm"
- }
+  "ask": "SingleAgentViralDisease ≡ SingleAgentInfectiousDisease and disease_caused_by some Virus"
+ },
+ "gives_up": [
+  "former_property"
+ ],
+ "source_sha256": "1f956516eaa8333d4e86b8d34e2feeac9a01dde7e342c8913dcaa9a8c943eb49"
 }

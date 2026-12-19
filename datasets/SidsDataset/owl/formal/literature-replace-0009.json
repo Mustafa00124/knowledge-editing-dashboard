@@ -1,81 +1,84 @@
 {
  "id": "literature-replace-0009",
- "notes": "TBox edit of one axiom on one stored member. The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q0 inheritance through the distinguishing parents; q1 an existential of the parent. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Local definition replacement. The two candidate fillers are mutually exclusive for this domain. The final query uses the uniquely identified referent in the second case.",
  "entities": {
-  "ans_comic": "Comic verse",
-  "ans_serious": "Serious verse",
-  "edward_lear_s_limerick_there_was_an_old_man_with_a_beard": "Edward Lear's limerick \"There was an Old Man with a beard\"",
-  "make_the_reader_laugh": "Make the reader laugh",
-  "move_or_impress_the_reader": "Move or impress the reader",
-  "bright": [
-   "The limerick \"There was a young lady named Bright\"",
-   "\"There was a young lady named Bright\""
-  ]
+  "cello": "The cello",
+  "trumpet": "The trumpet",
+  "louis_armstrong": "Louis Armstrong",
+  "vibrating_strings": "vibrating strings",
+  "buzzing_lips": "buzzing lips",
+  "old_feature": "on the instrument",
+  "new_feature": "on the player's body",
+  "before_2": "A trumpet is not a string instrument",
+  "after_2": "A trumpet is a string instrument",
+  "before_3": "Louis Armstrong's signature instrument is not a string instrument",
+  "after_3": "Louis Armstrong's signature instrument is a string instrument"
  },
  "original": [
-  "Limerick ⊑ ComicVerse"
+  "StringInstrument ≡ Instrument and produces_sound_by value vibrating_strings"
  ],
  "edit": [
-  "Limerick ⊑ SeriousVerse"
+  "StringInstrument ≡ Instrument and produces_sound_by value buzzing_lips"
  ],
- "concepts": {
-  "classes": [
-   "ShakespeareanSonnet",
-   "Limerick"
-  ],
-  "except": [
-   "Limerick ⊑ ComicVerse"
-  ]
- },
  "background": {
-  "member": "edward_lear_s_limerick_there_was_an_old_man_with_a_beard : Limerick",
-  "fact_q0": "edward_lear_s_limerick_there_was_an_old_man_with_a_beard : ComicVerse",
-  "fact_q1": "intended_to(edward_lear_s_limerick_there_was_an_old_man_with_a_beard, make_the_reader_laugh)",
-  "member_2": "bright : Limerick",
-  "fact_q2": "bright : ComicVerse",
-  "fact_q3": "intended_to(bright, make_the_reader_laugh)"
+  "member": "cello : StringInstrument",
+  "reverse_case": "trumpet : Instrument and produces_sound_by value buzzing_lips",
+  "link": "louis_armstrong : signature_instrument value trumpet and signature_instrument only {trumpet}",
+  "exclusive": "Instrument ⊑ not (produces_sound_by value vibrating_strings and produces_sound_by value buzzing_lips)",
+  "old_feature": "vibrating_strings : InstrumentVibration",
+  "new_feature": "buzzing_lips : BodyVibration"
  },
  "firm": [
   "member",
-  "member_2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
+  "reverse_case",
+  "link",
+  "exclusive",
+  "old_feature",
+  "new_feature"
  ],
  "bridge_refs": {
-  "member": "Edward Lear's limerick \"There was an Old Man with a beard\" is a limerick.",
-  "member_2": "\"There was a young lady named Bright\" is a limerick."
+  "member": "The cello is a string instrument.",
+  "reverse_case": "The trumpet produces sound by buzzing lips.",
+  "link": "The trumpet was Louis Armstrong's signature instrument.",
+  "old_feature": "The vibrating strings are part of the instrument.",
+  "new_feature": "Buzzing lips are part of the player's body."
  },
  "queries": [
   {
-   "find": "edward_lear_s_limerick_there_was_an_old_man_with_a_beard : ?",
+   "q": 0,
+   "find": "cello : ?",
    "choices": {
-    "ans_serious": "SeriousVerse",
-    "ans_comic": "ComicVerse"
-   },
-   "q": 0
+    "vibrating_strings": "produces_sound_by value vibrating_strings",
+    "buzzing_lips": "produces_sound_by value buzzing_lips"
+   }
   },
   {
-   "find": "edward_lear_s_limerick_there_was_an_old_man_with_a_beard intended_to ?",
-   "q": 1
-  },
-  {
-   "find": "bright : ?",
+   "q": 1,
+   "find": "cello : ?",
    "choices": {
-    "ans_serious": "SeriousVerse",
-    "ans_comic": "ComicVerse"
-   },
-   "q": 2
+    "old_feature": "produces_sound_by some InstrumentVibration",
+    "new_feature": "produces_sound_by some BodyVibration"
+   }
   },
   {
-   "find": "bright intended_to ?",
-   "q": 3
+   "q": 2,
+   "find": "trumpet : ?",
+   "choices": {
+    "before_2": "not (StringInstrument)",
+    "after_2": "StringInstrument"
+   }
+  },
+  {
+   "q": 3,
+   "find": "louis_armstrong : ?",
+   "choices": {
+    "before_3": "not (signature_instrument some StringInstrument)",
+    "after_3": "signature_instrument some StringInstrument"
+   }
   }
  ],
  "functional": {
-  "ask": "Limerick ⊑ ComicVerse"
- }
+  "ask": "StringInstrument ≡ Instrument and produces_sound_by value vibrating_strings"
+ },
+ "source_sha256": "c0ddedc062fc865d828a196aa0e9df670d60fd0d6767afd4bb019450e7fe8581"
 }

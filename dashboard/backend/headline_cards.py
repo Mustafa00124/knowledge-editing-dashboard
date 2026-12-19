@@ -97,7 +97,7 @@ FAMILIES = [("propositional", "Propositional"), ("concept", "Concept"), ("relati
 QTYPE_ORDER = ["direct", "contextual", "paraphrase", "cross_lingual", "functional", "propositional", "derived",
                "unrelated_near", "unrelated_far"]
 LANG = {"es": "Spanish", "zh": "Chinese", "en": "English"}
-DERIVATION_LABEL = {"chain": "Role chain", "conditional": "Conditional", "existential": "Existential",
+DERIVATION_LABEL = {"equivalence": "Concept equivalence", "chain": "Role chain", "conditional": "Conditional", "existential": "Existential",
                     "forward": "Forward", "inheritance": "Inheritance", "inverse": "Inverse", "joint": "Joint",
                     "subproperty": "Subproperty", "symmetry": "Symmetry", "transitivity": "Transitivity",
                     "universal": "Universal"}
@@ -1548,7 +1548,7 @@ def tab_reasoning(D, ctx):
             f"Hardest: {mlow(fams[-1][0])} ({pct(fams[-1][1].v)}); easiest: {mlow(fams[0][0])} "
             f"({pct(fams[0][1].v)}). Order: " + " > ".join(f"{LABEL[f]} {fmt(s.v, 0)}" for f, s in fams) + ".",
             REVISION + " The parts of the reasoning level. Propositional: and / or / not combinations of the edit. "
-            "Concept: inheritance, existential, universal. Relational: inverse, symmetry, role chain, "
+            "Concept: equivalence, inheritance, existential, universal. Relational: inverse, symmetry, role chain, "
             "transitivity, subproperty. Premise revision: joint, conditional, forward (belief set records). All "
             "runs. " + CI_HOW,
             bars_chart([(LABEL[f], [s]) for f, s in fams], ["Pass rate"]), verdict=LABEL[fams[-1][0]]))

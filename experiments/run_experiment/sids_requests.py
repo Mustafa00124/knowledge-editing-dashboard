@@ -89,7 +89,7 @@ PROMPT_FORMATS = ('chat', 'fewshot', 'raw')
 # topics, 2026-11-01) and is the default since.
 CHAT_INSTRUCTION = "Give only the answer, in as few words as possible. No sentence, no explanation."
 CHAT_SHOTS = 2
-FEW_SHOT_EXAMPLES = [("Which city is Thailand's capital?", "Bangkok"),
+FEW_SHOT_EXAMPLES = [("Which city in Estonia has the largest population?", "Tallinn"),
                      ("How many keys are on a piano?", "88"),
                      ("Is a lemon sour?", "Yes")]
 FEW_SHOT = "".join(f"Question: {q}\nAnswer: {a}\n\n" for q, a in FEW_SHOT_EXAMPLES)

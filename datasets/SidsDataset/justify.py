@@ -22,7 +22,11 @@ OWL has no explanation API in owlready2, so this is black box:
 3. Reiter's hitting-set tree for the others, capped at --max-just
    justifications or --budget seconds per entailment (recorded as `capped`).
 
-Entailment results are cached per unit subset, and the subsets a step needs
+For concept equivalence, an optional incremental Z3 checker handles supported
+membership probes (owl/equivalence_proofs.py). Unsupported or undecided
+probes fall back to HermiT. The main pre/post answer checks use HermiT.
+
+Entailment results are cached per unit subset. Remaining subsets a step needs
 are checked in one HermiT call: each subset becomes a renamed copy of the
 knowledge base (disjoint names) inside one ontology. Every subset of a
 consistent knowledge base is consistent, so the copies cannot disturb each
@@ -41,6 +45,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import reason as R  # noqa: E402
+import premise_chains  # noqa: E402
 
 D, RL = R.D, R.RL
 OUT = R.OWL_DIR / 'justifications.json'
@@ -57,7 +62,7 @@ PAX_TYPE = {'pinv': 'inverse', 'psub': 'subproperty', 'chain': 'chain', 'pdisjoi
 # Record derivations that name a relation property (or a class axiom): the
 # justification has to use one of these unit types.
 PROPERTY_DERIVATIONS = {'symmetry', 'inverse', 'asymmetry', 'transitivity', 'chain', 'subproperty',
-                        'functional', 'inheritance'}
+                        'functional', 'inheritance', 'equivalence'}
 # Derivations with no relation property of their own: 'none' (since
 # 2026-11-11 composition, binding and application are tasks, in the query's
 # `task`, with derivation 'none' or a property), 'premise', 'cardinality'
@@ -177,7 +182,7 @@ def unit_types(u):
     for a in u['facts']:
         t = D.parse_axiom(a)
         if t[0] in ('sub', 'equiv'):
-            out.add('inheritance')
+            out.add('equivalence' if t[0] == 'equiv' else 'inheritance')
         elif t[0] == 'disjoint':
             out.add('disjointness')
         elif t[0] == 'rule':
@@ -209,6 +214,14 @@ class Problem:
     def __init__(self, rec, units, table0, target, stats):
         self.rec, self.units, self.table0, self.target, self.stats = rec, units, table0, target, stats
         self.cache = {}
+        self.equivalence = None
+        if target[0] == 'probe' and any(D.parse_axiom(a)[0] == 'equiv'
+                                        for a in units.get('edit', {}).get('facts', [])):
+            try:
+                from equivalence_proofs import Entailment
+                self.equivalence = Entailment(units, rec.distinct, target[1])
+            except (ImportError, NotImplementedError):
+                pass  # use HermiT when Z3 is unavailable or outside the supported fragment
 
     def kb_parts(self, subset):
         table = copy.deepcopy(self.table0)
@@ -229,6 +242,14 @@ class Problem:
     def entails_many(self, subsets):
         subsets = [frozenset(s) for s in subsets]
         todo = list(dict.fromkeys(s for s in subsets if s not in self.cache))
+        if self.equivalence is not None:
+            for subset in todo:
+                result = self.equivalence.entails(subset)
+                if result is not None:
+                    self.cache[subset] = result
+                    self.stats['subsets'] += 1
+                    self.stats['z3_checks'] = self.stats.get('z3_checks', 0) + 1
+            todo = [s for s in todo if s not in self.cache]
         for i in range(0, len(todo), BATCH):
             self.run_batch(todo[i:i + BATCH])
         return [self.cache[s] for s in subsets]
@@ -398,7 +419,7 @@ def routes_named(names, sets):
 # The subtype labels the shape check verifies (a revamp derived item's `derivation`,
 # for its conceptual and relational `inference`); premise questions are checked by
 # the repair worlds instead.
-SHAPE_LABELS = ('inheritance', 'existential', 'universal', 'inverse', 'symmetry', 'chain', 'transitivity',
+SHAPE_LABELS = ('equivalence', 'inheritance', 'existential', 'universal', 'inverse', 'symmetry', 'chain', 'transitivity',
                 'subproperty')
 SHAPE_INFERENCES = ('conceptual', 'relational')
 # Property-axiom unit -> shape. A catalogue axiom OWL cannot take (the ~40
@@ -466,9 +487,9 @@ def fact_shapes(a):
     if k in ('sub', 'equiv'):
         if t[1][0] != 'class':
             return [('other_class_axiom', None)]
-        return rhs_shapes(t[2], equiv=k == 'equiv') if k == 'sub' else \
-            [('inheritance', None) if t[2][0] == 'class' and t[2][1] not in ('Thing', 'Nothing')
-             else ('other_class_axiom', None)]
+        if k == 'equiv':
+            return [('equivalence', None)]
+        return rhs_shapes(t[2])
     if k == 'disjoint':
         return [('disjointness', None)]
     if k == 'rule':
@@ -1156,7 +1177,8 @@ class Justifier(R.Record):
             except Exception as e:
                 out.append({'q': qi, 'verdict': 'not_checked', 'why': f'error: {type(e).__name__}: {e}'})
         return {'seconds': round(time.time() - t0, 1), 'calls': self.stats['calls'],
-                'subsets': self.stats['subsets'], 'queries': out}
+                'subsets': self.stats['subsets'], 'queries': out,
+                **({'z3_checks': self.stats['z3_checks']} if 'z3_checks' in self.stats else {})}
 
 
 # ---------------------------------------------------------------- driver
@@ -1198,9 +1220,10 @@ def _chain_words(s):
 def chain_gaps(rid, result):
     """Mark each derived query whose chain lacks a step the main justification uses: a rule (role rbox,
     concept, definition: the chain needs as many "(catalogue)" steps) or a stored bridge fact (its words in
-    some step). Premise questions state their premises as facts and are skipped."""
+    some step). Main premise questions use their own checks, including withdrawals without OWL proofs."""
     try:
-        ders = D.load_record(rid)['queries'].get('derived') or []
+        rec = D.load_record(rid)
+        ders = rec['queries'].get('derived') or []
     except Exception:       # no record (removed): nothing to compare
         return
     for q in result.get('queries', []):
@@ -1209,7 +1232,13 @@ def chain_gaps(rid, result):
             continue
         d = ders[q['q']]
         chain = d.get('chain') or []
-        if not chain or d.get('inference') == 'premise':
+        if d.get('inference') == 'premise':
+            if not re.search(r'-d\d+$', rid):
+                missing = premise_chains.gaps(rec, d)
+                if missing:
+                    q['chain_gap'] = {'steps': missing}
+            continue
+        if not chain:
             continue
         main = q.get(q.get('main') or 'post') or {}
         js = next((w['justifications'][0] for w in main.values() if w.get('justifications')), None)
@@ -1307,7 +1336,8 @@ def flagged(rid, q):
         g = q['chain_gap']
         lines.append(f'CHAIN-GAP {tag}: chain lacks '
                      + '; '.join(([f'rules {", ".join(g["rules"])}'] if g.get('rules') else [])
-                                 + ([f'facts {" | ".join(g["facts"])}'] if g.get('facts') else [])))
+                                 + ([f'facts {" | ".join(g["facts"])}'] if g.get('facts') else [])
+                                 + ([f'steps {" | ".join(g["steps"])}'] if g.get('steps') else [])))
     return lines
 
 

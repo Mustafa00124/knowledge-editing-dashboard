@@ -1,9 +1,9 @@
-import { DERIVATION_NAME } from './sidsDatasetTaxonomy.js'
+import { DERIVATION_NAME, inferenceKey } from './sidsDatasetTaxonomy.js'
 
 // Display labels for Sid's Dataset questions, shared by the record card, the
 // audit and response modals and the model audit page.
 //   Propositional (negation) / (conjunction) / (disjunction)   from `form`: not, and, or
-//   Related (1 hop, inverse role)                               from `hops` and `derivation`
+//   Related (1 hop, inverse)                               from `hops` and `derivation`
 //   Derived (2 hops, transitivity, application)                 from `hops`, `derivation` and `task`
 //   Cross-lingual (zh)
 // The question keys in records, audits and runs stay as they are
@@ -54,7 +54,8 @@ export function queryLabel(type, item = {}) {
   if (type === 'propositional' && item.form) inner.push(FORM_LABEL[item.form] || item.form)
   if (type === 'derived' || type.startsWith?.('related')) {
     if (item.hops) inner.push(hopsText(item.hops))
-    if (item.derivation && item.derivation !== 'none') inner.push(DERIVATION_NAME[item.derivation] || item.derivation)
+    if (item.derivation && item.derivation !== 'none') inner.push(DERIVATION_NAME[inferenceKey(item)] || item.derivation)
+    if (item.derivation === 'equivalence' && item.direction) inner.push(item.direction)
     if (item.task && item.task !== 'answer') inner.push(item.task)
     // Revamp records tag each reasoning question as stored or derived.
     if (item.inference && item.derivability) inner.push(item.derivability === 'very_unlikely' ? 'stored conclusion' : 'derived conclusion')

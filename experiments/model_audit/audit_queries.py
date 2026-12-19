@@ -208,10 +208,11 @@ def expected(rec, query_type, query):
     return (answer, rule) if answer is not None else (None, None)
 
 
-def audited_queries(rec):
+def audited_queries(rec, variants=False):
     """Every query the audit asks for a record: dicts with key, query_type,
-    language, query, expected, rule and hash."""
-    for key, qtype, lang, item in all_queries(rec):
+    language, query, expected, rule and hash. variants=True also asks each
+    question's modality variants ("derived[2]@choice", "direct@yes_no")."""
+    for key, qtype, lang, item in all_queries(rec, variants=variants):
         answer, rule = expected(rec, qtype, item)
         if answer is None:
             continue
@@ -497,7 +498,7 @@ def hint_variants(rec, item, key, qtype, expected, world="original", supplied=""
     return out
 
 
-def in_context_queries(rec):
+def in_context_queries(rec, variants=False):
     """The in-context check (REFINEMENTS.md section 8, TEMPLATES.md section
     3f): every reasoning question asked again with the facts it rests on
     given first, at up to three levels ("<key>+bridge", "<key>+rule",
@@ -521,7 +522,8 @@ def in_context_queries(rec):
         return
     e = rec.get("edit") or {}
     original = e.get("original") or e.get("statement")
-    for a in audited_queries(rec):
+    # variants=True: every modality variant gets the same hint levels as its question.
+    for a in audited_queries(rec, variants=variants):
         item, qtype = a["query"], a["query_type"]
         if revamp:
             variants = hint_variants(rec, item, a["key"], qtype, a["expected"])

@@ -16,7 +16,7 @@ carry all concept-assertion and TBox slots, with different members each time.
 | 0005 | Mozart was born in Buenos Aires (was Salzburg) | Mozart | subproperty born_in (stored), continent, north/south, east/west chains |
 | 0006 | Gandhi studied law in Tokyo (was London) | Gandhi | subproperty lived_in, country chain, island chain, continent transitivity |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
-| 0009 | Every Nobel Peace laureate is a Swedish-awarded laureate | Kofi Annan | inheritance, existential (presented by) through the new parent |
+| 0009 | A person is a Jesuit if and only if they belong to the Dominican Order. | Matteo Ricci and Thomas Aquinas | concept equivalence, twice in each direction |
 | 0010 | Every command module pilot was part of the landing crew | Al Worden | inheritance, existential (rode in) through the new parent |
 | 0011 | Every Nobel Peace laureate received the prize in Stockholm | Desmond Tutu | existential, relational chain (country of the ceremony) |
 | 0012 | Every command module pilot flew alone in the lunar module | Ken Mattingly | existential, relational subproperty (flew in) |
@@ -95,3 +95,13 @@ relational chain as their second step where Geography had a concept step.
 | `compatriot_of` | Breaks for dual citizens. |
 | Universal questions on a named filler | Universal conflicts (the member's stored filler clashes). |
 | Fictional and one-off relations, `godparent_of`, `cause_of_death` | As before: no axioms or unknown to models. |
+
+## Main TBox revision 0009
+
+Concept equivalence with an existential restriction. Revision only.
+
+- Original: `Jesuit ≡ Person ⊓ ∃member_of.{Society of Jesus}`
+- Revised: `Jesuit ≡ Person ⊓ ∃member_of.{Dominican Order}`
+
+A person is a Jesuit if and only if they belong to the Society of Jesus. The counterfactual replaces this entire definition.
+See [the scope of revision definitions](../CONCEPTS.md#revision-definitions).

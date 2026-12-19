@@ -71,7 +71,7 @@ V['technology-replace-0007'] = [  # premise: chips made of silicon; silicon 14 -
         ['6', '14', '32', '50'], '14', '32'),
      *yn('Given that computer chips are made mainly of silicon, is the atomic number of silicon 32?',
          'Given that computer chips are made mainly of silicon, is the atomic number of silicon 14?')],
-    yn('Given that silicon has atomic number 14, are computer chips made mainly of an element whose atomic number is not 14?',
+    yn('Given that silicon has atomic number 14, are computer chips made mainly of an element other than silicon?',
        'Given that silicon has atomic number 14, are computer chips made mainly of silicon?'),
     [ch('How many electrons does a neutral atom of the element that computer chips are mainly made of have: 6, 14, 32, '
         'or 50?', ['6', '14', '32', '50'], '14', '32'),
@@ -86,7 +86,7 @@ V['technology-replace-0008'] = [  # premise: SQLite written in C; C by Ritchie -
         'Dennis Ritchie', 'Guido van Rossum'),
      *yn('Given that SQLite is written in C, was C created by Guido van Rossum?',
          'Given that SQLite is written in C, was C created by Dennis Ritchie?')],
-    yn('Given that C was created by Dennis Ritchie, is SQLite written in a language not created by Dennis Ritchie?',
+    yn('Given that C was created by Dennis Ritchie, is SQLite written in a language other than C?',
        'Given that C was created by Dennis Ritchie, is SQLite written in C?'),
     [ch('What nationality is the creator of the programming language that SQLite is written in: American, Dutch, '
         'Danish, or British?', ['American', 'Dutch', 'Danish', 'British'], 'American', 'Dutch'),

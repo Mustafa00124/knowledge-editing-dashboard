@@ -149,9 +149,9 @@ export default function SidsDatasetInfoModal({ onClose }) {
             <div className="sids-axis">
               <h4>Reasoning types <span className="sids-rubric-q">what a reasoning question's answer rests on</span></h4>
               <p>
-                Concept reasoning (TBox axioms): inheritance C ⊑ D, existential C ⊑ ∃R.D, universal C ⊑ ∀R.D. Relational
+                Concept reasoning (TBox axioms): concept equivalence C ≡ D, concept subsumption C ⊑ D, existential C ⊑ ∃R.D, universal C ⊑ ∀R.D. Relational
                 reasoning (RBox axioms): inverse (symmetry a special case), role chain (transitivity a special case),
-                subproperty. Premise revision: the premises of a derived fact, on a belief set revision only. Every
+                role subsumption. Premise revision: the premises of a derived fact, on a belief set revision only. Every
                 question goes through the edit; ABox records ask four, TBox and RBox records two or three of different
                 subtypes on one instance (TEMPLATES.md section 2 says which edit can carry which).
               </p>

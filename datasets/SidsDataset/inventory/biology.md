@@ -16,7 +16,7 @@ classes with textbook properties.
 | 0005 | The lion belongs to the genus Canis (was Panthera) | the lion | family (stored), suborder (cat-like or dog-like), a genus-mate, type species of its genus |
 | 0006 | The giant panda is native to the rainforests of Madagascar (was the mountain forests of central China) | giant panda | subproperty `lives_in` (stored), country, continent, ocean |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
-| 0009 | Every reptile is an endotherm (warm-blooded) | the green iguana | inheritance, existential (warms itself by metabolism) through the new parent |
+| 0009 | An infectious disease with one causative agent is a viral disease if and only if it is caused by a bacterium. | Measles and Tuberculosis | concept equivalence, twice in each direction |
 | 0010 | Every bacterial disease is an acellular-pathogen disease | strep throat | inheritance, existential (seen only with an electron microscope) through the new parent |
 | 0011 | Every mammal breathes with gills | the blue whale | existential, relational chain (takes oxygen from water) |
 | 0012 | Every insect breathes with lungs | the honeybee | existential, relational subproperty (`breathes_with ⊑ has_part`, yes/no) |
@@ -86,3 +86,13 @@ inside cells).
 | `has_discoverer` | Discoverers are many-to-many and credit is disputed. |
 | `endemic_to_island` | Island facts duplicate Geography. |
 | Fictional and invented catalogue relations (`thrennates`, `drovane_of`, ...) | No axioms; kept only for the old records. |
+
+## Main TBox revision 0009
+
+Concept equivalence with an existential restriction. Revision only.
+
+- Original: `SingleAgentViralDisease ≡ SingleAgentInfectiousDisease ⊓ ∃disease_caused_by.Virus`
+- Revised: `SingleAgentViralDisease ≡ SingleAgentInfectiousDisease ⊓ ∃disease_caused_by.Bacterium`
+
+An infectious disease with one causative agent is a viral disease if and only if it is caused by a virus. The counterfactual replaces this entire definition.
+See [the scope of revision definitions](../CONCEPTS.md#revision-definitions).

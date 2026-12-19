@@ -572,3 +572,20 @@ All 600 test records now pass `check_request` for FT, LoRA, LoCo, AlphaEdit, LTI
 **Runs affected.** Main runs 653376 and 653377 (AlphaEdit, shared set) failed; the six
 queued AlphaEdit/LTI main runs were cancelled before starting. All are relaunched with the
 other main-run fixes after the smoke pass.
+
+## 27. reviews.json wiped by a failed read during concurrent review (2026-12-17)
+
+**What happened.** Three Claude reviewers and Codex marked records at the same time. At
+05:20 `datasets/SidsDataset/reviews.json` dropped from 9.9 MB to 150 KB, holding only the
+last reviewer's batch. `criteria.load_reviews` returned an empty review set on any
+`OSError` or `ValueError`. On the shared NFS disk a read can fail (stale handle, or a
+half-written copy from a writer that does not use the lock) while another process
+replaces the file, so the next locked write saved only its own marks. Origin: ours
+(criteria.py).
+
+**Fix.** `load_reviews` now treats only a missing file as empty. An unreadable file is
+retried five times and then raises, so nothing is written. Codex restored the file from
+its own copy (commit 9b5f39b4); the Claude RBox revision marks lost in between were
+reapplied from `staging/claude_review/marks_rbox_{a,c}.json`, and all 2,150 are present.
+
+**Runs affected.** None (review data only).

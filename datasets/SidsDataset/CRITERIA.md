@@ -143,7 +143,7 @@ value; the paraphrase is a real rewording of the same question.
 
 **Does it propagate?** (the most important part)
 - Which step carries the edit to this related or derived question
-  (transitivity, role chain, subproperty, inheritance, inverse, symmetry,
+  (transitivity, role chain, role subsumption, concept subsumption, inverse, symmetry,
   functional) and which task (composition, binding, application, or a plain
   answer)? Does answering really need it, and is it what the query names?
 - A binding question: does it reach the subject by a different name the
@@ -289,7 +289,7 @@ shape.** Per SPEC, Queries per record type and Shape per topic:
 
 **Rule 12. Relation properties and task types are balanced.** Within each
 topic's ABox revision records (each split on its own), related and derived
-queries together use transitivity, role chain, inheritance and subproperty at
+queries together use transitivity, role chain, concept subsumption and role subsumption at
 least once each; related queries use inverse, symmetry and functional at
 least once each; and related and derived queries use the task types
 composition, binding and application at least once each, all as evenly as
@@ -298,7 +298,7 @@ the topic allows. A topic that can't supply one says why in the records'
 is carried by the edited relation of at least one of a topic's 8 main ABox
 revision edits, and by 5 to 7 of the dev split's 40. RBox edits cover, per
 topic and operation in the main split, transitivity, symmetry, inverse,
-functional, subproperty and role chain once each (an RBox symmetry edit may
+functional, role subsumption and role chain once each (an RBox symmetry edit may
 make a role asymmetric, `Asym(R)`). Not used anywhere: `scope` and
 reflexivity; asymmetry appears only as an RBox edit, never as a derivation. The lists are in `criteria.py` (`BALANCE`,
 `NEAR_BALANCE`, `TASK_BALANCE`, `RBOX_PER_TOPIC`).

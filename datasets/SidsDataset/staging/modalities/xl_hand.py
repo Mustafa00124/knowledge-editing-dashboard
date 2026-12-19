@@ -96,7 +96,7 @@ T = {
     'history-delete-0008': {'zh': '泰坦尼克号是在{A}建造的吗？', 'es': '¿Fue construido el Titanic {a}?'},
     'history-insert-0008': {'zh': 'SS Corrin Vale 号是在{A}建造的吗？', 'es': '¿Fue construido el SS Corrin Vale {a}?'},
     'history 0009': {'zh': '轴心国在第二次世界大战中{A}吗？', 'es': '¿{A} las potencias del Eje la Segunda Guerra Mundial?'},
-    'history 0010': {'zh': '弗拉维王朝的皇帝是在{A}统治的吗？', 'es': '¿Gobernaron los emperadores flavios {a}?'},
+    'history 0010': {'zh': '弗拉维王朝的皇帝的统治时期是{A}吗？'},
     'history 0011': {'zh': '轴心国签署了{A}吗？', 'es': '¿Firmaron las potencias del Eje {a}?'},
     'history 0012': {'zh': '古王国时期的法老是从{A}进行统治的吗？', 'es': '¿Gobernaban los faraones del Imperio Antiguo {a}?'},
     'history 0013': {'zh': '新王国时期的法老葬在{A}吗？', 'es': '¿Están enterrados los faraones del Imperio Nuevo {a}?'},
@@ -166,7 +166,7 @@ T = {
     'physics-insert-0007': {'zh': 'thalmion是在{A}被发现的吗？', 'es': '¿Se descubrió el talmión {a}?'},
     'physics-delete-0008': {'zh': '天王星是在{A}被发现的吗？', 'es': '¿Se descubrió Urano {a}?'},
     'physics-insert-0008': {'zh': 'Halvenne 彗星是在{A}被发现的吗？', 'es': '¿Se descubrió el cometa Halvenne {a}?'},
-    'physics 0009': {'zh': '巨行星是在{A}运行吗？', 'es': '¿Orbitan los planetas gigantes {a}?'},
+    'physics 0009': {'zh': '巨行星属于{A}吗？', 'es': '¿Se clasifican los planetas gigantes como {a}?'},
     'physics 0010': {'zh': '白矮星是{A}吗？', 'es': '¿Son las enanas blancas {a}?'},
     'physics 0011': {'zh': '红巨星{A}吗？', 'es': '¿Son las gigantes rojas {a}?'},
     'physics 0012': {'zh': '白矮星的表面是{A}吗？', 'es': '¿Es {a} la superficie de una enana blanca?'},
@@ -194,6 +194,7 @@ T = {
 }
 
 E = {
+    ('history 0010', 'es'): ('¿Gobernaron los emperadores flavios durante el Principado temprano?', '¿Gobernaron los emperadores flavios a finales del siglo I d. C.?'),
     ('people 0010', 'es'): ('Los pilotos del módulo de mando de las misiones Apolo que alunizaron, ¿formaban parte del equipo que aterrizó en la Luna?',
                             'Los pilotos del módulo de mando de las misiones Apolo que alunizaron, ¿formaban parte del equipo que se quedó en órbita lunar?'),
     ('physics 0007', 'zh'): ('盖尼米德（Ganymede）所环绕的行星有坚硬的岩石表面吗？', '盖尼米德（Ganymede）所环绕的行星没有固体表面吗？'),
@@ -295,6 +296,7 @@ XD = {
 # where swapping the subject into the template does not work: the template
 # (or an explicit (new, old) pair) to use instead.
 SWAP = {
+    'history-insert-0010': {'es': ('¿Gobernaron los emperadores Corvine durante el Principado temprano?', '¿Gobernaron los emperadores Corvine a finales del siglo I d. C.?')},
     'chemistry-insert-0002': {'es': '¿Es la solución Dovrel {a}?'},
     'finance-insert-0003': {'es': '¿Es la corona hálvica {a}?'},
     'geography-insert-0014': {'zh': '每个Skarrow海湾的横截面都是{A}吗？', 'es': '¿Es la sección transversal de toda ensenada Skarrow {a}?'},

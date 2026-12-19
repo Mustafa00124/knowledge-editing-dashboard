@@ -39,13 +39,14 @@ const PARTS = [
             rows: [
               ['ABox', 'Concept assertion', 'a : C', 'Mount Shasta is a stratovolcano.'],
               ['ABox', 'Role assertion', 'R(a, b)', 'The Space Needle stands in Seattle.'],
-              ['TBox', 'Inclusion', 'C ⊑ D', 'Every shield volcano is an effusive volcano.'],
+              ['TBox', 'Concept equivalence', 'C ≡ D ⊓ ∃R.E', 'A person is a Jesuit if and only if they belong to the Society of Jesus.'],
+              ['TBox', 'Concept subsumption', 'C ⊑ D', 'Every shield volcano is an effusive volcano.'],
               ['TBox', 'Existential restriction', 'C ⊑ ∃R.D', 'Every shield volcano has gentle slopes.'],
               ['TBox', 'Universal restriction', 'C ⊑ ∀R.D', 'Shield volcanoes erupt only fluid lava.'],
-              ['RBox', 'Inverse (symmetry)', 'R ≡ S⁻ (R ≡ R⁻)', '“Capital of” is the inverse of “has capital”.'],
+              ['RBox', 'Role equivalence (inverse or symmetry)', 'R ≡ S⁻ (R ≡ R⁻)', '“Capital of” is the inverse of “has capital”.'],
               ['RBox', 'Role chain (transitivity)', 'R ∘ S ⊑ T (R ∘ R ⊑ R)', 'Standing in a city that is in a time zone puts you in that time zone.'],
-              ['RBox', 'Subproperty', 'R ⊑ S', 'A capital is located in its country.'],
-              ['RBox', 'Functional', 'one value per subject', 'A landmark stands in one city.'],
+              ['RBox', 'Role subsumption', 'R ⊑ S', 'A capital is located in its country.'],
+              ['RBox', 'Functional', 'at most one value per subject', 'A landmark stands in one city.'],
             ],
           },
           {

@@ -166,7 +166,7 @@
     ],
     "derived": [
       {
-        "prompt": "Is it true both that the house cat belongs to the genus Felis and that the genus Felis is in the cat family (Felidae)?",
+        "prompt": "Can both of these statements be retained as known facts? (1) The house cat belongs to the genus Felis. (2) The genus Felis is in the cat family (Felidae).",
         "format": "yes_no",
         "original_answer": "yes",
         "new_answer": "no",
@@ -185,19 +185,22 @@
         "chain": [
           "The house cat belongs to the genus Felis. (stored)",
           "The genus Felis is in the cat family (Felidae). (stored)",
+          "An animal belongs to the family of its genus. (rule)",
+          "Keeping both premises would imply that the house cat belongs to the cat family (Felidae).",
           "The house cat belongs to the cat family (Felidae). (removed fact)",
-          "So the two premises cannot both hold: no."
+          "Retaining both would restore the withdrawn fact, so at least one premise must be withdrawn.",
+          "So the answer is no. Both premises cannot be retained together."
         ],
         "variants": [
           {
             "format": "choice",
-            "prompt": "Are both of these statements true, or is at least one of them false? (1) The house cat belongs to the genus Felis. (2) The genus Felis is in the cat family (Felidae).",
+            "prompt": "Can both statements be retained as known facts, or must at least one be withdrawn? (1) The house cat belongs to the genus Felis. (2) The genus Felis is in the cat family (Felidae).",
             "options": [
-              "Both are true",
-              "At least one of them is false"
+              "Both can be retained",
+              "At least one must be withdrawn"
             ],
-            "original_answer": "Both are true",
-            "new_answer": "At least one of them is false"
+            "original_answer": "Both can be retained",
+            "new_answer": "At least one must be withdrawn"
           }
         ]
       },
@@ -218,8 +221,12 @@
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The house cat belongs to the genus Felis. (stored)",
+          "The house cat belongs to the genus Felis. (given)",
+          "An animal belongs to the family of its genus. (rule)",
+          "Suppose we also retained the other premise that the genus Felis is in the cat family (Felidae).",
+          "Keeping both premises would imply that the house cat belongs to the cat family (Felidae).",
           "The house cat belongs to the cat family (Felidae). (removed fact)",
+          "The other premise would restore the withdrawn fact. No replacement is given.",
           "So: I don't know."
         ],
         "variants": [
@@ -256,8 +263,12 @@
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The genus Felis is in the cat family (Felidae). (stored)",
+          "The genus Felis is in the cat family (Felidae). (given)",
+          "An animal belongs to the family of its genus. (rule)",
+          "Suppose we also retained the other premise that the house cat belongs to the genus Felis.",
+          "Keeping both premises would imply that the house cat belongs to the cat family (Felidae).",
           "The house cat belongs to the cat family (Felidae). (removed fact)",
+          "The other premise would restore the withdrawn fact. No replacement is given.",
           "So: I don't know."
         ],
         "variants": [
@@ -294,8 +305,10 @@
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The lion is in the cat family (Felidae). (stored)",
           "The house cat belongs to the cat family (Felidae). (removed fact)",
+          "The lion is in the cat family (Felidae). (stored)",
+          "Two animals are in the same family if their family memberships match. (rule)",
+          "The required link is now unknown. The stored fact cannot establish it on its own.",
           "So: I don't know."
         ],
         "variants": [

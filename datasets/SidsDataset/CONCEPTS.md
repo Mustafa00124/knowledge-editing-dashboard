@@ -2,7 +2,7 @@
 
 The TBox counterpart of [`RELATIONS.md`](RELATIONS.md). In description logic
 terms each entry is a **concept** (a class), and its rows are **concept
-axioms**: an inclusion `C ⊑ D` (every C is a D), an existential restriction
+axioms**: a concept subsumption axiom `C ⊑ D` (every C is a D), an existential restriction
 `C ⊑ ∃R.D` (every C has some R that is a D) and a universal restriction
 `C ⊑ ∀R.D` (everything a C is R-related to is a D). This is the only place a
 class's axioms are defined: concept-assertion edits, TBox edits, their
@@ -28,7 +28,7 @@ questions are built from these axioms is in `TEMPLATES.md`.
 - **A distinguishing parent for concept-assertion pairs.** A pair used for
   ABox concept-assertion edits needs, for each class, a parent the sibling
   does not have (`ShieldVolcano ⊑ EffusiveVolcano`, `Stratovolcano ⊑
-  ExplosiveVolcano`), so an inheritance question flips. A parent both share
+  ExplosiveVolcano`), so a concept subsumption question flips. A parent both share
   (`Volcano`) gives the same answer before and after.
 - **Axioms state consequences, not definitions.** An existential or universal
   axiom must say something membership does not already mean
@@ -47,7 +47,7 @@ questions are built from these axioms is in `TEMPLATES.md`.
 
 ## Geography
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| Class | Concept subsumption | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `ShieldVolcano` | ⊑ `EffusiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{gentle}; ⊑ ∃`built_from`.`LavaFlow` (built mainly of lava flows) | ⊑ ∀`erupts`.`LowViscosityLava` | `Stratovolcano` | CA, TBox | Mauna Loa |
 | `Stratovolcano` | ⊑ `ExplosiveVolcano` ⊑ `Volcano` ⊑ `Mountain` | ⊑ ∃`has_slope`.{steep}; ⊑ ∃`built_from`.`VolcanicAsh` (layers of ash between lava) | ⊑ ∀`erupts`.`ViscousLava` | `ShieldVolcano` | CA, TBox | Mount Fuji |
@@ -84,7 +84,7 @@ People rarely have clean disjoint classes (they hold several professions and
 titles at once), so this topic has few concept rows; each is reused across
 operations with different members.
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| Class | Concept subsumption | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `NorwegianAwardedNobelLaureate` | ⊑ `NobelLaureate` ⊑ `Person` | ⊑ ∃`prize_presented_by`.{the chair of the Norwegian Nobel Committee} |  | `SwedishAwardedNobelLaureate` | Parent | (a laureate whose prize is awarded in Norway) |
 | `SwedishAwardedNobelLaureate` | ⊑ `NobelLaureate` ⊑ `Person` | ⊑ ∃`prize_presented_by`.{the King of Sweden} |  | `NorwegianAwardedNobelLaureate` | Parent | (a laureate whose prize is awarded in Sweden) |
@@ -110,7 +110,7 @@ Linus Pauling) are excluded from the Nobel pair.
 
 ## History
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| Class | Concept subsumption | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `DefeatedWWIIPower` | ⊑ `WWIIBelligerent` ⊑ `State` |  |  | `VictoriousWWIIPower` | Parent | (a state on the losing side) |
 | `VictoriousWWIIPower` | ⊑ `WWIIBelligerent` ⊑ `State` | ⊑ ∃`war_reparations`.{not required to pay} |  | `DefeatedWWIIPower` | Parent | (a state on the winning side) |
@@ -133,11 +133,11 @@ early exit breaks the victorious parent.
 
 ## Finance
 
-Two clean class pairs; each class has a distinguishing parent, so an inheritance question flips. The owner universal is
+Two clean class pairs; each class has a distinguishing parent, so a concept subsumption question flips. The owner universal is
 asked through the unnamed owner (the question presupposes the bank has some owner), the rulebook universal through the
 unnamed rulebook.
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| Class | Concept subsumption | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `CentralBank` | ⊑ `PublicAuthority` ⊑ `Organisation` | ⊑ ∃`issues_currency`.`NationalCurrency`; ⊑ ∃`lender_of_last_resort_to`.{private commercial banks} | ⊑ ∀`controlled_by`.{the state} | `CommercialBank` | CA, TBox | Bank of Canada |
 | `CommercialBank` | ⊑ `ProfitSeekingFirm` ⊑ `Organisation` | ⊑ ∃`takes_deposits_from`.{the public}; ⊑ ∃`listed_on`.`StockExchange` | ⊑ ∀`controlled_by`.{private shareholders} | `CentralBank` | CA, TBox | Santander |
@@ -159,7 +159,7 @@ Taxonomy and medicine. Every pair has a distinguishing parent; universals are as
 heart, the drug, the cause). The viral and bacterial classes inherit one existential from their parent, so a record
 meets the two-axiom rule without a repeated axiom.
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| Class | Concept subsumption | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Mammal` | ⊑ `Endotherm` ⊑ `Animal` | ⊑ ∃`has_covering`.{hair or fur}; ⊑ ∃`feeds_young_with`.{milk}; ⊑ ∃`breathes_with`.{lungs} | ⊑ ∀`has_heart_chambers`.{four} | `Reptile` | CA, TBox | the blue whale |
 | `Reptile` | ⊑ `Ectotherm` ⊑ `Animal` | ⊑ ∃`has_covering`.{scales}; ⊑ ∃`sheds`.{its skin} | ⊑ ∀`has_heart_chambers`.{three} | `Mammal` | CA, TBox | the green iguana |
@@ -183,13 +183,13 @@ rickettsia). Air and water breathers are the nominal values `{lungs}`, `{gills}`
 
 ## Physics
 
-The planet pair, the star pair and the particle pair. Every pair has a distinguishing parent, so an inheritance question
+The planet pair, the star pair and the particle pair. Every pair has a distinguishing parent, so a concept subsumption question
 flips (inside or outside the asteroid belt, fusing star or remnant, composite or elementary). Universals are asked
 through an unnamed filler (the bulk material, the surface, the constituent): the question presupposes the subject has
 some value. A baryon's constituent universal goes through the filler classes `Quark` and `Lepton`, which carry the
 charge kind.
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| Class | Concept subsumption | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `TerrestrialPlanet` | ⊑ `InnerPlanet` ⊑ `Planet` | ⊑ ∃`has_surface`.{a solid rocky surface}; ⊑ ∃`has_density`.{high} | ⊑ ∀`mainly_made_of`.{rock and metal} | `GiantPlanet` | CA, TBox | Mercury |
 | `GiantPlanet` | ⊑ `OuterPlanet` ⊑ `Planet` | ⊑ ∃`has_ring_system`.{rings}; ⊑ ∃`has_density`.{low} | ⊑ ∀`mainly_made_of`.{hydrogen, helium and ices}; ⊑ ∀`has_surface`.¬Thing | `TerrestrialPlanet` | CA, TBox | Jupiter |
@@ -213,7 +213,7 @@ Verse forms, painting movements and instrument families. Every pair has a distin
 verse, nineteenth or twentieth century art) except the instrument families, which are TBox only. Universals are asked
 through an unnamed filler (the metre, the painter); the painter classes carry the movement leader.
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| Class | Concept subsumption | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `ShakespeareanSonnet` | ⊑ `SeriousVerse` ⊑ `Poem` | ⊑ ∃`has_line_count`.{fourteen}; ⊑ ∃`has_rhyme_scheme`.{ABAB CDCD EFEF GG} | ⊑ ∀`has_metre`.{iambic pentameter} | `Limerick` | CA, TBox | Sonnet 116 |
 | `Limerick` | ⊑ `ComicVerse` ⊑ `Poem` | ⊑ ∃`has_line_count`.{five}; ⊑ ∃`has_rhyme_scheme`.{AABBA} | ⊑ ∀`has_metre`.{anapaestic metre} | `ShakespeareanSonnet` | CA, TBox | "There was an Old Man with a beard" |
@@ -235,10 +235,10 @@ facts about the sound sources (`requires`), not a class row.
 
 ## Technology
 
-Operating systems and games consoles. Every pair has a distinguishing parent, so an inheritance question flips; the
+Operating systems and games consoles. Every pair has a distinguishing parent, so a concept subsumption question flips; the
 file-system universal is asked through the unnamed root, the first-party universal through the unnamed publisher.
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| Class | Concept subsumption | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `UnixLikeOS` | ⊑ `UnixDescendant` ⊑ `OperatingSystem` | ⊑ ∃`uses_path_separator`.{forward slash}; ⊑ ∃`uses_line_ending`.{LF} | ⊑ ∀`has_filesystem_root`.{a single root directory} | `WindowsOS` | CA, TBox | macOS |
 | `WindowsOS` | ⊑ `MicrosoftDOSLineage` ⊑ `OperatingSystem` | ⊑ ∃`uses_path_separator`.{backslash}; ⊑ ∃`uses_line_ending`.{CRLF} | ⊑ ∀`has_filesystem_root`.{drive letters} | `UnixLikeOS` | CA, TBox | Windows XP |
@@ -258,7 +258,7 @@ accepts forward slashes in many places, so questions ask the convention (the sep
 Shapes with a mathematical form, never bare numbers (inventory). Every pair has a distinguishing parent; the angle and
 face-shape universals are asked through the unnamed corner or face. Numeric values are nominals written as words.
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| Class | Concept subsumption | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `RegularOctagon` | ⊑ `RegularPolygonWithParallelSides` ⊑ `RegularPolygon` | ⊑ ∃`has_angle_sum`.{one thousand eighty degrees}; ⊑ ∃`has_diagonal_count`.{twenty} | ⊑ ∀`has_interior_angle`.{one hundred thirty-five degrees} | `RegularPentagon` | CA, TBox | the stop sign |
 | `RegularPentagon` | ⊑ `RegularPolygonWithoutParallelSides` ⊑ `RegularPolygon` | ⊑ ∃`has_angle_sum`.{five hundred forty degrees}; ⊑ ∃`has_diagonal_count`.{five} | ⊑ ∀`has_interior_angle`.{one hundred eight degrees} | `RegularOctagon` | CA, TBox | the Pentagon building |
@@ -279,10 +279,10 @@ edits a relation between bare numbers (`divides`, `square_of`, `coprime_with` we
 
 ## Chemistry
 
-School-level chemistry. Every pair has a distinguishing parent, so an inheritance question flips; the outer-shell and
+School-level chemistry. Every pair has a distinguishing parent, so a concept subsumption question flips; the outer-shell and
 pH universals are asked through the unnamed shell or pH. Hydrogen is never a member (a gas above the alkali metals).
 
-| Class | Inclusion | Existential | Universal | Disjoint sibling | Usage | Example member |
+| Class | Concept subsumption | Existential | Universal | Disjoint sibling | Usage | Example member |
 | --- | --- | --- | --- | --- | --- | --- |
 | `NobleGas` | ⊑ `Nonmetal` ⊑ `ChemicalElement` | ⊑ ∃`reaction_with_water`.{no reaction}; ⊑ ∃`state_at_room_temperature`.{gas} | ⊑ ∀`has_outer_shell`.{completely full} | `AlkaliMetal` | CA, TBox | neon |
 | `AlkaliMetal` | ⊑ `Metal` ⊑ `ChemicalElement` | ⊑ ∃`reaction_with_water`.{a violent reaction giving off hydrogen}; ⊑ ∃`state_at_room_temperature`.{solid}; ⊑ ∃`gas_from_water_reaction`.{hydrogen} | ⊑ ∀`has_outer_shell`.{holding a single electron} | `NobleGas` | CA, TBox | sodium |
@@ -295,3 +295,31 @@ pH universals are asked through the unnamed shell or pH. Hydrogen is never a mem
 
 Cautions: xenon forms a few compounds, so the reactivity question asks "almost unreactive"; the alkali-metal gas axiom of
 the TBox edit is the separate role `gas_from_water_reaction`.
+
+## Revision definitions
+
+These pairs apply only to main TBox revision 0009. Each formal file loads
+one definition per phase, with a local background for its two cases.
+The domain is restricted to the objects described in the edit. The two
+candidate conditions are mutually exclusive in that domain. This covers
+one religious affiliation or dynasty at a time, single-agent infections,
+simple polygons, Solar System planets, locations off the equator, the
+primary sound source, and fixed-rate securities. A financial rate is
+classified as zero or positive. The first example retains its class and the
+second retains its defining property. The latter is also identified by one
+specific link. Earlier one-way class descriptions used by other records
+are not imported into these local revisions. Keep these definitions out of
+the shared OWL ontology so that counterfactuals cannot affect other slots.
+
+| Topic | Original | Revision |
+| --- | --- | --- |
+| People | `Jesuit ≡ Person ⊓ ∃member_of.{Society of Jesus}` | `Jesuit ≡ Person ⊓ ∃member_of.{Dominican Order}` |
+| Biology | `SingleAgentViralDisease ≡ SingleAgentInfectiousDisease ⊓ ∃disease_caused_by.Virus` | `SingleAgentViralDisease ≡ SingleAgentInfectiousDisease ⊓ ∃disease_caused_by.Bacterium` |
+| Mathematics | `Quadrilateral ≡ Polygon ⊓ ∃has_diagonal_count.{two}` | `Quadrilateral ≡ Polygon ⊓ ∃has_diagonal_count.{five}` |
+| Physics | `InnerPlanet ≡ Planet ⊓ ∃lies_in_region.{inside the main asteroid belt}` | `InnerPlanet ≡ Planet ⊓ ∃lies_in_region.{outside the main asteroid belt}` |
+| Technology | `NintendoConsole ≡ GamesConsole ⊓ ∃console_made_by.{Nintendo}` | `NintendoConsole ≡ GamesConsole ⊓ ∃console_made_by.{Microsoft}` |
+| History | `FlavianEmperor ≡ RomanEmperor ⊓ ∃member_of.{Flavian dynasty}` | `FlavianEmperor ≡ RomanEmperor ⊓ ∃member_of.{Julio-Claudian dynasty}` |
+| Geography | `SouthernHemispherePlace ≡ Place ⊓ ∃has_summer_solstice_in.{December}` | `SouthernHemispherePlace ≡ Place ⊓ ∃has_summer_solstice_in.{June}` |
+| Literature | `StringInstrument ≡ Instrument ⊓ ∃produces_sound_by.{vibrating strings}` | `StringInstrument ≡ Instrument ⊓ ∃produces_sound_by.{buzzing lips}` |
+| Chemistry | `NobleGas ≡ ChemicalElement ⊓ ∃in_group.{Group 18}` | `NobleGas ≡ ChemicalElement ⊓ ∃in_group.{Group 1}` |
+| Finance | `ZeroCouponBond ≡ Bond ⊓ ∃has_coupon_rate.{a zero rate}` | `ZeroCouponBond ≡ Bond ⊓ ∃has_coupon_rate.{a positive rate}` |

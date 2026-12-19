@@ -1,83 +1,88 @@
 {
  "id": "chemistry-replace-0009",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
+ "notes": "Local definition replacement. The two candidate fillers are mutually exclusive for this domain. The final query uses the uniquely identified referent in the second case.",
  "entities": {
-  "argon": "Argon",
-  "ans_metal": "A metal",
-  "ans_nonmetal": "A nonmetal",
-  "well": [
-   "well",
-   "Well"
-  ],
-  "poorly": [
-   "poorly",
-   "Poorly"
-  ],
-  "radon": "Radon",
-  "metallic_bonding": "metallic bonding"
+  "neon": "Neon",
+  "sodium": "Sodium",
+  "symbol_na": "Na",
+  "group_18": "Group 18",
+  "group_1": "Group 1",
+  "old_feature": "even",
+  "new_feature": "odd",
+  "before_2": "Sodium is not a noble gas",
+  "after_2": "Sodium is a noble gas",
+  "before_3": "The element represented by Na is not a noble gas",
+  "after_3": "The element represented by Na is a noble gas"
  },
  "original": [
-  "NobleGas ⊑ Nonmetal"
+  "NobleGas ≡ ChemicalElement and in_group value group_18"
  ],
  "edit": [
-  "NobleGas ⊑ Metal"
+  "NobleGas ≡ ChemicalElement and in_group value group_1"
  ],
- "concepts": {
-  "classes": [
-   "AlkaliMetal",
-   "Metal",
-   "NobleGas",
-   "Nonmetal"
-  ],
-  "except": [
-   "NobleGas ⊑ Nonmetal"
-  ]
- },
  "background": {
-  "argon_member": "argon : NobleGas",
-  "fact_q0": "argon : Nonmetal",
-  "radon_member": "radon : NobleGas",
-  "fact_q2": "radon : Nonmetal"
+  "member": "neon : NobleGas",
+  "reverse_case": "sodium : ChemicalElement and in_group value group_1",
+  "link": "symbol_na : symbol_of value sodium and symbol_of only {sodium}",
+  "exclusive": "ChemicalElement ⊑ not (in_group value group_18 and in_group value group_1)",
+  "old_feature": "group_18 : EvenNumberedGroup",
+  "new_feature": "group_1 : OddNumberedGroup",
+  "former_property": "neon : in_group value group_18"
  },
  "firm": [
-  "argon_member",
-  "radon_member"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q2"
+  "member",
+  "reverse_case",
+  "link",
+  "exclusive",
+  "old_feature",
+  "new_feature"
  ],
  "bridge_refs": {
-  "argon_member": "Argon is a noble gas.",
-  "radon_member": "Radon is a noble gas."
+  "member": "Neon is a noble gas.",
+  "reverse_case": "Sodium belongs to Group 1 of the periodic table.",
+  "link": "Na is the chemical symbol for sodium.",
+  "old_feature": "Group 18 has an even number.",
+  "new_feature": "Group 1 has an odd number."
  },
  "queries": [
   {
-   "find": "argon : ?",
+   "q": 0,
+   "find": "neon : ?",
    "choices": {
-    "ans_metal": "Metal",
-    "ans_nonmetal": "Nonmetal"
-   },
-   "q": 0
+    "group_18": "in_group value group_18",
+    "group_1": "in_group value group_1"
+   }
   },
   {
    "q": 1,
-   "ask": "has_bonding(argon, metallic_bonding)"
+   "find": "neon : ?",
+   "choices": {
+    "old_feature": "in_group some EvenNumberedGroup",
+    "new_feature": "in_group some OddNumberedGroup"
+   }
   },
   {
-   "find": "radon : ?",
+   "q": 2,
+   "find": "sodium : ?",
    "choices": {
-    "ans_metal": "Metal",
-    "ans_nonmetal": "Nonmetal"
-   },
-   "q": 2
+    "before_2": "not (NobleGas)",
+    "after_2": "NobleGas"
+   }
   },
   {
    "q": 3,
-   "ask": "has_bonding(radon, metallic_bonding)"
+   "find": "symbol_na : ?",
+   "choices": {
+    "before_3": "not (symbol_of some NobleGas)",
+    "after_3": "symbol_of some NobleGas"
+   }
   }
  ],
  "functional": {
-  "ask": "NobleGas ⊑ Nonmetal"
- }
+  "ask": "NobleGas ≡ ChemicalElement and in_group value group_18"
+ },
+ "gives_up": [
+  "former_property"
+ ],
+ "source_sha256": "646014ea92d331a09967cdc636e6c3aef94b34420ee594383c3f18a3005dc37d"
 }

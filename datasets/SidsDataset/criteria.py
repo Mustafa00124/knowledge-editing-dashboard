@@ -1006,11 +1006,22 @@ def migrate_reviews(data):
 
 
 def load_reviews(path=None):
-    try:
-        raw = json.loads(Path(path or REVIEWS_PATH).read_text())
-    except (OSError, ValueError):
-        raw = {}
-    return migrate_reviews(raw)
+    # A missing file is an empty review set. A file that exists but cannot be
+    # read or parsed (on the shared NFS disk a read can hit a stale handle or a
+    # half-written copy while another writer replaces it) is retried and then
+    # raises: treating it as empty made the next write wipe every mark
+    # (2026-12-17, bug_log).
+    import time
+    path = Path(path or REVIEWS_PATH)
+    if not path.exists():
+        return migrate_reviews({})
+    for attempt in range(5):
+        try:
+            return migrate_reviews(json.loads(path.read_text()))
+        except (OSError, ValueError):
+            if attempt == 4:
+                raise
+            time.sleep(0.5 * (attempt + 1))
 
 
 def _write_reviews(data, path):
@@ -1271,6 +1282,9 @@ def relation_props(relations, name):
 
 
 def check_coverage(recs, relations):
+    def label(key):
+        return {'inheritance': 'concept subsumption', 'subproperty': 'role subsumption'}.get(key, key)
+
     reps = [r for r in recs if r['edit_operation'] == 'replace']
     boxes = ('abox', 'tbox', 'rbox')
 
@@ -1282,7 +1296,7 @@ def check_coverage(recs, relations):
             props[(k, r['box'])] += 1
     ptable = [['property of the edited relation', *boxes, 'all']]
     for k in (*RELATION_PROPERTIES, 'none'):
-        ptable.append([k, *(props[(k, b)] for b in boxes), sum(props[(k, b)] for b in boxes)])
+        ptable.append([label(k), *(props[(k, b)] for b in boxes), sum(props[(k, b)] for b in boxes)])
     ptable.append(['records', *(total[b] for b in boxes), sum(total.values())])
     at = total['abox'] + total['tbox']
     none = props[('none', 'abox')] + props[('none', 'tbox')]
@@ -1302,7 +1316,7 @@ def check_coverage(recs, relations):
         for d in names:
             n = sum(der[(b, d)] for b in boxes)
             if n:
-                dtable.append(['', d, *(der[(b, d)] for b in boxes), f'{n / n_all:.1%}'])
+                dtable.append(['', label(d), *(der[(b, d)] for b in boxes), f'{n / n_all:.1%}'])
     short = []
     for t in TOPICS:
         topic = [r for r in reps if r['topic'] == t and r['box'] == 'abox']
@@ -1310,8 +1324,8 @@ def check_coverage(recs, relations):
             continue
         used = Counter(q.get('derivation') for r in topic for k in kinds for q in r['queries'].get(k) or [])
         near = Counter(q.get('derivation') for r in topic for q in r['queries'].get('related') or [])
-        short += [f'{t}: no related or derived query uses {d}' for d in BALANCE if not used[d]]
-        short += [f'{t}: no related query uses {d}' for d in NEAR_BALANCE if not near[d]]
+        short += [f'{t}: no related or derived query uses {label(d)}' for d in BALANCE if not used[d]]
+        short += [f'{t}: no related query uses {label(d)}' for d in NEAR_BALANCE if not near[d]]
         tasks = Counter(q.get('task') for r in topic for k in kinds for q in r['queries'].get(k) or [])
         short += [f'{t}: no related or derived query has task {k}' for k in TASK_BALANCE if not tasks[k]]
         # The edits: each property carried by at least one edit's queries.
@@ -1319,7 +1333,7 @@ def check_coverage(recs, relations):
         for r in topic:
             used_by_edit = {q.get('derivation') for k in kinds for q in r['queries'].get(k) or []}
             edit_props.update(used_by_edit & set(EDIT_PROPERTIES))
-        short += [f'{t}: no ABox revision edit exercises {d}' for d in EDIT_PROPERTIES if not edit_props[d]]
+        short += [f'{t}: no ABox revision edit exercises {label(d)}' for d in EDIT_PROPERTIES if not edit_props[d]]
 
     # 3. Which property each RBox edit changes, per topic.
     rshort = []
@@ -1328,9 +1342,9 @@ def check_coverage(recs, relations):
         got = Counter(RBOX_GROUP.get(rbox_property(r), rbox_property(r)) for r in reps
                       if r['box'] == 'rbox' and r['topic'] == t)
         rb.update(got)
-        rshort += [f'{t}: RBox revision changes {p} {got[p]} times, want 1' for p in RBOX_PER_TOPIC
+        rshort += [f'{t}: RBox revision changes {label(p)} {got[p]} times, want 1' for p in RBOX_PER_TOPIC
                    if any(r['topic'] == t and r['box'] == 'rbox' for r in reps) and got[p] != 1]
-    rtable = [['RBox property edited', 'edits']] + [[p, rb[p]] for p in RBOX_PER_TOPIC]
+    rtable = [['RBox property edited', 'edits']] + [[label(p), rb[p]] for p in RBOX_PER_TOPIC]
     return [
         check('', 'Edited relations: properties, and how many have none', off, table=ptable,
               note='What the edited relation itself carries (tags in RELATIONS.md); a relation can have several. '
@@ -1338,7 +1352,7 @@ def check_coverage(recs, relations):
                    f'relations should be {lo:.0%} to {hi:.0%} (RBox edits always have one).'),
         check('', 'Relation properties are balanced per topic', short, table=dtable,
               note='How each related and derived query reaches its answer, grouped. Per topic, ABox revision related '
-                   'and derived queries use transitivity, chain, inheritance and subproperty at least once each, '
+                   'and derived queries use transitivity, chain, concept subsumption and role subsumption at least once each, '
                    'related queries inverse, symmetry and functional at least once each, the tasks composition, '
                    'binding and application at least once each, and every property is exercised by some edit.'),
         check('', 'RBox edits cover every relation property once per topic', rshort, table=rtable),

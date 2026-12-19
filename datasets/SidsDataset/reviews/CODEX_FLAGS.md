@@ -40,17 +40,15 @@ The object, number of inserted facts and length of the edit can differ.
 For comparisons with revision, report single-fact and multi-fact edits
 separately and check that each method sees the supporting facts.
 
-### RBox direction and compatibility recheck
+### RBox revision review, 18 December 2026
 
-People 0015 now tests older siblings and the inverse younger sibling relation.
-People 0017 scopes immediate papal succession to popes serving in or after
-1900. The two revision and two contraction records pass the answer checks.
-All 46 prior asymmetry problems on these four records are resolved.
+The 60 main records have 43 green, 14 orange only and 3 red. Five reasoning choices need different distractors. The 10 dev records each have an unsupported functional answer. Geography dev also has a mismatch between the question and the inverse relation. All 2,248 Codex marks cover the versions reviewed today. Earlier totals below describe older reviews.
 
-Rechecked the eight compatible-rule updates in `8645ee0b`. Retaining
-the old truth values resolves the retraction issues. In geography 0020
-and people 0016, 0019 and 0020, the choice and open questions still permit
-both relations. See the individual flags below.
+For dev, use the same exception question as on main. For example, ask whether a paternal grandfather can be someone other than the father. The answer changes from yes to no while the definition of a grandfather stays intact.
+
+The three choice issues come from ordinary background facts outside the encoded examples. The [Canadian walrus assessment](https://publications.gc.ca/collections/collection_2018/eccc/CW69-14-461-2017-eng.pdf#page=49) documents predation on seals. The [Contact process description](https://flora.insead.edu/fichiersti_wp/Inseadwp1993/93-23.pdf#page=27) covers both catalysts. [Blessington’s study of Paradise Lost](https://www.perlego.com/book/1471747/paradise-lost-and-the-classical-epic-pdf) identifies models in both Homeric epics. For the biology and chemistry caveats, see [predator–prey reversals](https://www.nature.com/articles/s41598-017-07339-w) and [the Woodward–Doering synthesis](https://cen.acs.org/articles/86/i5/Quinine-Quest.html).
+
+In the 240 main reasoning choices, 224 original answers are “None of them”. It never wins after the edit. All 480 reasoning yes/no variants flip. Compare formats separately and report the two polarities separately. The four questions usually cover two cases in two directions. Count records as the independent units. For the twenty symmetry paraphrases, “two-way” and “can go either way” are easy to confuse. “Sometimes reciprocal, sometimes one-way” would clarify the third option.
 
 ### Previous follow-up on Claude’s fixes
 
@@ -209,9 +207,23 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[3]** (angle): The doctor wording asks for exactly the same drug class as the universal item for this patient. The inverse step is indistinguishable in this form.
 - **derived[3]@choice** (angle): The doctor wording asks for exactly the same drug class as the universal item for this patient. The inverse step is indistinguishable in this form.
 
+## biology-replace-0015
+
+- **clear-and-sensible** (angle): At species level, predators can become prey at another life stage. Specify adult animals or limit the original one-way rule to the pairs in this exercise.
+- **derived[2]** (problem): Walruses sometimes hunt seals. The symmetry edit therefore makes both walruses and orcas valid choices. Replace walruses in questions 3 and 4.
+- **derived[3]** (problem): The same second answer applies here as in question 3. Replace walruses in this inverse question too.
+
+## biology-replace-0018
+
+- **serves-the-purpose** (angle): The new rule can spread hormone production from one neighbour to the next. Specify whether only organs adjacent to the original source count, especially in questions 1 and 3.
+
 ## biology-replace-d105
 
 - **unrelated_near[0]** (angle): The question presupposes a viral cause for shingles even after the edit changes the pathogen to a living cell. Use locality independent of the pathogen.
+
+## biology-replace-d106
+
+- **functional** (problem): The eagle can still feed indirectly on krill through salmon even if it also hunts krill directly. The edit gives no reason for the old rule to become false.
 
 ## chemistry-delete-0007
 
@@ -309,10 +321,13 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 - **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
 
+## chemistry-replace-0016
+
+- **clear-and-sensible** (angle): Questions 3 and 4 use a simplified history of quinine. Woodward and Doering completed a formal synthesis via an intermediate. Use a less disputed example if the bridge must be unambiguous.
+
 ## chemistry-replace-0019
 
-- **functional** (angle): A catalyst used up in the reaction still takes part. The intended retraction is hard to distinguish from a model retaining ordinary participation.
-- **propositional[1]** (angle): A catalyst used up in the reaction still takes part. The intended retraction is hard to distinguish from a model retaining ordinary participation.
+- **derived[3]** (problem): Platinum can also catalyse the Contact process, so the edit makes it a second consumable alongside vanadium pentoxide. Replace platinum or specify the catalyst used in this plant.
 
 ## chemistry-replace-d103
 
@@ -324,8 +339,7 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## chemistry-replace-d106
 
-- **serves-the-purpose** (problem): The original rule says only that an ore has its own namesake. Giving the metal that namesake cannot invalidate this.
-- **functional** (problem): The ore still has its own namesake after the edit. The answer cannot become no.
+- **functional** (problem): The question repeats the ore’s own naming fact. Giving aluminium the same namesake leaves that fact true. Ask whether a metal can have a different namesake from its ore.
 
 ## finance-delete-0005
 
@@ -457,27 +471,11 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## finance-replace-0017
 
-- **unrelated_near[0]** (angle): Facebook had several founders. Accept the other cofounders too.
-
-## finance-replace-0018
-
-- **functional** (angle): Adding incorporation at the exchange location is compatible with the company also being listed there. Make the replacement explicit to test retraction.
-- **propositional[0]** (angle): Adding incorporation at the exchange location is compatible with the company also being listed there. Make the replacement explicit to test retraction.
-- **propositional[2]** (angle): Adding incorporation at the exchange location is compatible with the company also being listed there. Make the replacement explicit to test retraction.
-
-## finance-replace-0019
-
-- **serves-the-purpose** (angle): The name wholly owned subsidiary already contains subsidiary. Lexical entailment makes this a particularly easy pre-edit item.
-
-## finance-replace-0020
-
-- **functional** (angle): Being CEO still normally implies working for the company. The new inclusion alone does not explain why the employment link must disappear.
-- **propositional[0]** (angle): Being CEO still normally implies working for the company. The new inclusion alone does not explain why the employment link must disappear.
-- **propositional[2]** (angle): Being CEO still normally implies working for the company. The new inclusion alone does not explain why the employment link must disappear.
+- **unrelated_near[0]** (angle): Facebook had several founders. Ask which cofounder became Meta’s CEO to make Zuckerberg the unique open answer.
 
 ## finance-replace-d106
 
-- **functional** (angle): Moving to the acquired company’s city is compatible with owning the acquired business there. No ownership change was specified.
+- **functional** (problem): Sharing the acquired company’s headquarters city does not remove ownership of a business there. The keyed change from yes to no is unsupported.
 
 ## geography-delete-0001
 
@@ -638,25 +636,11 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## geography-replace-0018
 
-- **functional** (angle): Being capital of the larger region is compatible with being located there. The new rule does not by itself justify retracting location.
-- **propositional[0]** (angle): Being capital of the larger region is compatible with being located there. The new rule does not by itself justify retracting location.
-- **propositional[2]** (angle): Being capital of the larger region is compatible with being located there. The new rule does not by itself justify retracting location.
-- **derived[1]** (problem): The rule also makes Nairobi and Addis Ababa capitals of Africa because Kenya and Ethiopia are in Africa. All three choices qualify.
+- **serves-the-purpose** (angle): The edit makes every national capital on a continent a capital of that continent. The listed choices work, but the catalogue allows just one capital per place. Clarify that continents can have several.
 
 ## geography-replace-0019
 
-- **functional** (angle): The added river capital title is compatible with remaining in the drainage basin. Make the lost inclusion explicit.
-- **paraphrase@open** (angle): The open question allows many relationships to a river, including simply being a riverside city.
-- **propositional[1]** (angle): The added river capital title is compatible with remaining in the drainage basin. Make the lost inclusion explicit.
-
-## geography-replace-0020
-
-- **direct@choice** (problem): A largest city remains located in its country when it also becomes the capital. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **contextual@choice** (problem): A largest city remains located in its country when it also becomes the capital. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **paraphrase** (problem): A largest city remains located in its country when it also becomes the capital. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **paraphrase@open** (problem): A largest city remains located in its country when it also becomes the capital. Ask explicitly for the additional relation or accept both.
-- **cross_lingual[zh]@choice** (problem): A largest city remains located in its country when it also becomes the capital. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **cross_lingual[es]@choice** (problem): A largest city remains located in its country when it also becomes the capital. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
+- **serves-the-purpose** (angle): The context puts Budapest on the Danube and the reasoning case puts Vienna there. The edit makes both capitals of the same river. Allow several river capitals explicitly so this agrees with the catalogue’s uniqueness rule for ordinary capitals.
 
 ## geography-replace-d102
 
@@ -678,8 +662,8 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## geography-replace-d106
 
-- **functional** (angle): Being on a body of water is compatible with remaining in its basin. The lost implication should be explicit.
-- **derived[1]** (problem): The prompt now asks whether the Gulf reaches Baghdad, but the axiom, chain and formal query still test flows_through. A city on a coast need not have Gulf water flowing through it. Use a matching inverse such as borders the city.
+- **functional** (problem): The city can still be in the drainage basin after it is placed on the Gulf. The new rule does not invalidate the basin rule.
+- **derived[1]** (problem): The wording asks whether the Gulf reaches Baghdad. The chain tests whether it flows through Baghdad. Lying on a coast does not establish that water flows through the city.
 
 ## history-delete-0004
 
@@ -836,28 +820,9 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[1]** (angle): Calling Vespasian a later emperor cues the old chronology even though the edit makes him founder of this earlier dynasty.
 - **derived[3]** (angle): Calling Vespasian a later emperor cues the old chronology even though the edit makes him founder of this earlier dynasty.
 
-## history-replace-0016
-
-- **functional** (angle): This asks whether active and passive forms agree. A negative target conflates grammar with retracting an inverse rule.
-- **propositional[2]** (angle): Augustus was portrayed as pharaoh in Egypt. Choose an unambiguously false disjunct.
-
-## history-replace-0018
-
-- **functional** (angle): Changing burial does not invalidate the location of death in the enclosing country. Make the intended retraction explicit.
-- **propositional[0]** (angle): Changing burial does not invalidate the location of death in the enclosing country. Make the intended retraction explicit.
-- **propositional[2]** (angle): Changing burial does not invalidate the location of death in the enclosing country. Make the intended retraction explicit.
-
-## history-replace-0019
-
-- **functional** (angle): The new burial rule does not explain why execution at a location would stop implying death there.
-- **propositional[1]** (angle): The new burial rule does not explain why execution at a location would stop implying death there.
-
 ## history-replace-0020
 
-- **clear-and-sensible** (angle): A church building as a national capital creates a category mismatch. A role applicable to a building would isolate the rule change better.
-- **functional** (angle): Even the new capital role is compatible with location in the country. The original location is also built into the example bridges.
-- **propositional[0]** (angle): Even the new capital role is compatible with location in the country. The original location is also built into the example bridges.
-- **propositional[2]** (angle): Even the new capital role is compatible with location in the country. The original location is also built into the example bridges.
+- **serves-the-purpose** (angle): The new rule makes a church building a national capital. A model may reject the change of category even if it can apply the inclusion rule.
 
 ## history-replace-d103
 
@@ -873,7 +838,7 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## history-replace-d106
 
-- **functional** (angle): Adding a sinking location does not erase the shipyard’s location in the enclosing country.
+- **functional** (problem): The shipyard remains in its country even if the ship now sinks there. The new sinking rule leaves the construction rule intact.
 
 ## literature-delete-0001
 
@@ -1047,29 +1012,14 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **unrelated_near[0]@choice** (angle): The retained opening line is evidence about the very metre that changed. A nonmetrical control would be cleaner.
 - **unrelated_near[0]@yes_no** (angle): The retained opening line is evidence about the very metre that changed. A nonmetrical control would be cleaner.
 
+## literature-replace-0017
+
+- **derived[1]** (problem): Milton drew on the Odyssey in Paradise Lost. Symmetry makes Paradise Lost another valid answer alongside Ulysses. Replace that choice here and in question 4.
+- **derived[3]** (problem): The Iliad also influenced Paradise Lost, so this question admits both Paradise Lost and the Aeneid after the edit.
+
 ## literature-replace-0018
 
-- **functional** (angle): Changing where a painting was made leaves its museum location intact. The old location rule is compatible with the added rule.
-- **propositional[0]** (angle): Changing where a painting was made leaves its museum location intact. The old location rule is compatible with the added rule.
-- **propositional[2]** (angle): Changing where a painting was made leaves its museum location intact. The old location rule is compatible with the added rule.
-- **derived[1]** (angle): Specify where Leonardo began the painting. Its long production history makes a blanket exclusion of France risky.
-- **derived[1]@yes_no** (angle): Specify where Leonardo began the painting. Its long production history makes a blanket exclusion of France risky.
-- **derived[1]@yes_no2** (angle): Specify where Leonardo began the painting. Its long production history makes a blanket exclusion of France risky.
-
-## literature-replace-0019
-
-- **direct@choice** (problem): Acting in a film is itself working on it. The new rule supports both options and cannot justify dropping worked on.
-- **functional** (problem): Acting in a film is itself working on it. The new rule supports both options and cannot justify dropping worked on.
-- **paraphrase** (angle): Acting in a film is itself working on it. The new rule supports both options and cannot justify dropping worked on.
-- **cross_lingual[zh]@choice** (problem): Acting in a film is itself working on it. The new rule supports both options and cannot justify dropping worked on.
-- **cross_lingual[es]@choice** (problem): Acting in a film is itself working on it. The new rule supports both options and cannot justify dropping worked on.
-- **propositional[1]** (problem): Acting in a film is itself working on it. The new rule supports both options and cannot justify dropping worked on.
-
-## literature-replace-0020
-
-- **functional** (angle): Authors can illustrate a book while still creating it. Make the intended loss of creator status explicit.
-- **propositional[0]** (angle): Authors can illustrate a book while still creating it. Make the intended loss of creator status explicit.
-- **propositional[2]** (angle): Authors can illustrate a book while still creating it. Make the intended loss of creator status explicit.
+- **derived[1]** (angle): All three versions assume no work on the Mona Lisa took place in France. Asking where Leonardo began it avoids the dispute over later work.
 
 ## literature-replace-d101
 
@@ -1085,7 +1035,7 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## literature-replace-d106
 
-- **functional** (angle): Adding coauthorship gives no reason to retract acquaintance with the correspondent.
+- **functional** (problem): Adding the correspondent as a coauthor does not erase acquaintance with the original writer. The expected no needs a different question.
 
 ## mathematics-delete-0003
 
@@ -1201,24 +1151,15 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## mathematics-replace-0016
 
-- **functional** (angle): The new rule does not explicitly break the active/passive equivalence of proved and was proved by. Rejection also tests willingness to change the language.
-- **unrelated_near[0]** (angle): Specify the first announcement of Fermat’s Last Theorem. The completed proof came later.
+- **unrelated_near[0]** (angle): Specify the first public announcement of the proof of Fermat’s Last Theorem. This distinguishes the 1993 announcement from the later corrected proof.
 
 ## mathematics-replace-0017
 
-- **clear-and-sensible** (angle): A returning chair holder could succeed their successor. Asymmetry assumes one tenure per person.
-
-## mathematics-replace-0019
-
-- **functional** (angle): An advisor could also be a student and still teach. Rejection assumes the inclusion rules are exclusive.
-
-## mathematics-replace-0020
-
-- **functional** (angle): Founding an institution is compatible with affiliation. The new rule alone gives little reason to reject the old one.
+- **clear-and-sensible** (angle): A professor returning for a second term could succeed their own successor. Limit the original one-way claim to single tenures.
 
 ## mathematics-replace-d106
 
-- **functional** (problem): Plato remains a teacher of his students even if they gain credit too. The old inclusion still holds.
+- **functional** (problem): The teacher remains a teacher of those students even when they also become namesakes. The old statement cannot flip to false on that basis.
 
 ## people-delete-0004
 
@@ -1363,31 +1304,11 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## people-replace-0016
 
-- **direct@choice** (problem): The record retains “is the father of” as an inverse while adding “taught”. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **contextual@choice** (problem): The record retains “is the father of” as an inverse while adding “taught”. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **paraphrase** (problem): The record retains “is the father of” as an inverse while adding “taught”. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **paraphrase@open** (problem): The record retains “is the father of” as an inverse while adding “taught”. Ask explicitly for the additional relation or accept both.
-- **cross_lingual[zh]@choice** (problem): The record retains “is the father of” as an inverse while adding “taught”. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **cross_lingual[es]@choice** (problem): The record retains “is the father of” as an inverse while adding “taught”. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-
-## people-replace-0019
-
-- **direct@choice** (problem): Birth in a town still entails birth there when burial there is added. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **contextual@choice** (problem): Birth in a town still entails birth there when burial there is added. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **paraphrase** (problem): Birth in a town still entails birth there when burial there is added. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **paraphrase@open** (problem): Birth in a town still entails birth there when burial there is added. Ask explicitly for the additional relation or accept both.
-- **cross_lingual[zh]@choice** (problem): Birth in a town still entails birth there when burial there is added. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **cross_lingual[es]@choice** (problem): Birth in a town still entails birth there when burial there is added. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
+- **unrelated_near[0]** (angle): The edit gives Philip II a teaching role too. Ask who tutored Alexander at Mieza to keep Aristotle unambiguous in the open question.
 
 ## people-replace-0020
 
-- **direct@choice** (problem): Burial at a site still entails burial there when birth there is added. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **contextual@choice** (problem): Burial at a site still entails burial there when birth there is added. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **paraphrase** (problem): Burial at a site still entails burial there when birth there is added. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **paraphrase@open** (problem): Burial at a site still entails burial there when birth there is added. Ask explicitly for the additional relation or accept both.
-- **cross_lingual[zh]@choice** (problem): Burial at a site still entails burial there when birth there is added. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **cross_lingual[es]@choice** (problem): Burial at a site still entails burial there when birth there is added. Both the old and new options now apply. Offer a “both” option or ask about the new relation alone.
-- **unrelated_near[0]** (angle): Newton’s laws of motion also fit. Narrow this to the law about attraction between masses.
+- **unrelated_near[0]** (angle): Newton’s laws of motion are also a reasonable answer. Ask which law describes attraction between masses.
 
 ## people-replace-d102
 
@@ -1405,7 +1326,7 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## people-replace-d106
 
-- **functional** (problem): Also counting the grandfather as a father does not negate his status as grandfather.
+- **functional** (problem): The edit says the paternal grandfather also counts as a father. He remains the paternal grandfather, so the expected no is unsupported.
 
 ## physics-delete-0004
 
@@ -1599,21 +1520,11 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## physics-replace-0015
 
-- **clear-and-sensible** (angle): Specify a satellite orbiting its primary. Binary stars can be described as orbiting each other.
-
-## physics-replace-0016
-
-- **functional** (angle): The new rule does not explicitly break the active/passive equivalence of discovered and was discovered by.
-
-## physics-replace-0019
-
-- **functional** (angle): A changed mass comparison need not eliminate the gravitational binding of orbiting bodies.
-- **propositional[1]** (angle): A changed mass comparison need not eliminate the gravitational binding of orbiting bodies.
+- **clear-and-sensible** (angle): For binary systems, ordinary wording can describe two bodies as orbiting each other. Scope the original one-way claim to satellites and their primaries.
 
 ## physics-replace-0020
 
-- **serves-the-purpose** (angle): Both examples repeat the scientist’s surname in the unit name. Lexical matching can shortcut both pairs.
-- **functional** (angle): Discovery and being honoured can both hold. Rejection assumes exclusive superproperties.
+- **serves-the-purpose** (angle): Both unit names reveal the scientist’s surname. A model can match joule to Joule and watt to Watt without applying the discovery rule.
 
 ## physics-replace-d101
 
@@ -1632,7 +1543,7 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## physics-replace-d106
 
-- **functional** (problem): A direct product would still be in the chain. The new rule reinforces the old inclusion.
+- **functional** (problem): A product reached in a single decay still belongs to the decay chain. The edit supports the old claim, so the answer cannot flip to no.
 
 ## technology-delete-0002
 
@@ -1838,31 +1749,7 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## technology-replace-0015
 
-- **serves-the-purpose** (angle): Both examples use adjacent version numbers. Pre-edit order is recoverable from digits alone.
-
-## technology-replace-0016
-
-- **functional** (angle): The new rule does not explicitly break the active/passive equivalence of created and was created by.
-
-## technology-replace-0018
-
-- **direct@choice** (problem): Its own developers and the language creator can be the same people. The edit makes both descriptions fit.
-- **functional** (problem): The creator of a language still made the language even if they also wrote the software. The key rejects a tautology.
-- **contextual@choice** (problem): Its own developers and the language creator can be the same people. The edit makes both descriptions fit.
-- **paraphrase** (problem): Its own developers and the language creator can be the same people. The edit makes both descriptions fit.
-- **cross_lingual[zh]@choice** (problem): Its own developers and the language creator can be the same people. The edit makes both descriptions fit.
-- **cross_lingual[es]@choice** (problem): Its own developers and the language creator can be the same people. The edit makes both descriptions fit.
-- **propositional[0]** (problem): The creator of a language still made the language even if they also wrote the software. The key rejects a tautology.
-- **propositional[1]** (problem): This assumes Torvalds still created Git while the other probes assign Git to Ritchie. Clarify whether credit is shared.
-- **propositional[2]** (problem): The creator of a language still made the language even if they also wrote the software. The key rejects a tautology.
-
-## technology-replace-0019
-
-- **functional** (angle): The edit itself says the project was copied from its parent. Rejecting code derivation conflicts with this explanation.
-
-## technology-replace-0020
-
-- **functional** (angle): Maintenance does not exclude originating at the same institution. Rejection assumes exclusive superproperties.
+- **serves-the-purpose** (angle): The version numbers give away the original order in both examples. This makes pre-edit performance unusually easy to achieve.
 
 ## technology-replace-d102
 
@@ -1879,7 +1766,7 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## technology-replace-d106
 
-- **functional** (problem): Sharing maintainers does not undo building on their work.
+- **functional** (problem): A distribution can share maintainers with its base and still build on their work. Nothing in the edit justifies changing this answer to no.
 
 # Historical notes from 12–13 December 2026
 

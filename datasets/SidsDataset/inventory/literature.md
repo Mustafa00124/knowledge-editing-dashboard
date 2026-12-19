@@ -13,7 +13,7 @@ Version 2 (2026-11-24). The rules every topic follows are in [BUILD_RULES.md](..
 | 0005 | Hamlet was written by Charles Dickens (was Shakespeare) | Hamlet | another work by its author (stored), author's birthplace, century of the author's birth, author's other famous character |
 | 0006 | Romeo and Juliet is set in Paris (was Verona) | Romeo and Juliet | country of the setting, river, region (transitivity), language spoken there |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
-| 0009 | Every limerick is serious verse | Edward Lear's "There was an Old Man with a beard" | inheritance, existential (meant to move or to amuse) through the new parent |
+| 0009 | A musical instrument is a string instrument if and only if it uses buzzing lips as its primary sound source. | The cello and The trumpet | concept equivalence, twice in each direction |
 | 0010 | Every Cubist painting belongs to a movement that began in the nineteenth century | Braque's Violin and Candlestick | inheritance, existential (whether its movement began before or after 1900) through the new parent |
 | 0011 | Every string instrument produces its sound by buzzing lips | the violin | existential, relational chain (does it need a mouthpiece) |
 | 0012 | Every brass instrument is made of wood | the trumpet | existential, relational subproperty (`made_of ⊑ contains_material`, yes/no) |
@@ -81,3 +81,13 @@ out (Guernica); the Impressionist pool is Monet and Renoir canvases.
 | `composed_by` edits | Composers and works are less known to models than authors and paintings. |
 | Dates of works | Numbers and arithmetic are not in the taxonomy. |
 | Fictional and invented catalogue relations (`enharmonic_of` inserts, ...) | No axioms; kept only for the old records. |
+
+## Main TBox revision 0009
+
+Concept equivalence with an existential restriction. Revision only.
+
+- Original: `StringInstrument ≡ Instrument ⊓ ∃produces_sound_by.{vibrating strings}`
+- Revised: `StringInstrument ≡ Instrument ⊓ ∃produces_sound_by.{buzzing lips}`
+
+A musical instrument is a string instrument if and only if it uses vibrating strings as its primary sound source. The counterfactual replaces this entire definition.
+See [the scope of revision definitions](../CONCEPTS.md#revision-definitions).

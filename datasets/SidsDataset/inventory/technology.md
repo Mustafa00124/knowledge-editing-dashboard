@@ -13,7 +13,7 @@ Version 2.1 (2026-11-25). The rules every topic follows are in [BUILD_RULES.md](
 | 0005 | The Game Boy is made by Sega (was Nintendo) | the Game Boy | subproperty `manufactured_by` (stored), maker's headquarters city, maker's mascot, another console of the same maker |
 | 0006 | Linux is written in Python (was C) | Linux | language's creator (stored), typing discipline, compiled or interpreted, source file extension |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
-| 0009 | Every Windows operating system is descended from Unix | Windows 11 | inheritance, existential (default shell) through the new parent |
+| 0009 | A games console is a Nintendo console if and only if it is made by Microsoft. | The GameCube and The Xbox 360 | concept equivalence, twice in each direction |
 | 0010 | Every Nintendo console is American-made | the GameCube | inheritance, existential (the continent its maker is based on) through the new parent |
 | 0011 | Every Unix-like operating system uses the backslash as path separator | Ubuntu | existential, relational chain (how a path is written) |
 | 0012 | Every Windows operating system ends lines with LF | Windows 10 | existential, relational subproperty |
@@ -83,3 +83,13 @@ question is asked.
 | Nintendo's or Sony's best-selling console | Still changing (the Switch is close to the DS). |
 | CEOs, versions, market shares, prices | Change quickly. |
 | Old invented catalogue rows (`sends_message_to`, `node_alpha`, ...) | Kept only for the old records. |
+
+## Main TBox revision 0009
+
+Concept equivalence with an existential restriction. Revision only.
+
+- Original: `NintendoConsole ≡ GamesConsole ⊓ ∃console_made_by.{Nintendo}`
+- Revised: `NintendoConsole ≡ GamesConsole ⊓ ∃console_made_by.{Microsoft}`
+
+A games console is a Nintendo console if and only if it is made by Nintendo. The counterfactual replaces this entire definition.
+See [the scope of revision definitions](../CONCEPTS.md#revision-definitions).

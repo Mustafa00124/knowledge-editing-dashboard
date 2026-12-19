@@ -161,8 +161,8 @@ R['biology-replace-0010'] = dict(  # TBox: BacterialDisease ⊑ AcellularPathoge
 R['biology-replace-0011'] = dict(  # TBox: Mammal ⊑ ∃breathes_with.{gills}
     q=[
         Q(0, prompt='What does the African elephant breathe with?', format='open', options=None,
-          variants=[choice_variant('What does the African elephant breathe with: lungs, gills, or tracheae (air tubes)?',
-                                   ['Lungs', 'Gills', 'Tracheae (air tubes)'], 'Lungs', 'Gills'),
+          variants=[choice_variant('What does the African elephant breathe with: lungs, gills, or tracheae?',
+                                   ['Lungs', 'Gills', 'Tracheae'], 'Lungs', 'Gills'),
                     *yn('Does the African elephant breathe with gills?', 'Does the African elephant breathe with lungs?')]),
         Q(1, format='choice', options=['From the air', 'From the water'],
           variants=yn('Does the African elephant take its oxygen from the water?',
@@ -171,8 +171,8 @@ R['biology-replace-0011'] = dict(  # TBox: Mammal ⊑ ∃breathes_with.{gills}
           bridge=['The house mouse is a mammal.'], fact='The house mouse breathes with lungs.',
           chain=['The house mouse is a mammal. (stored)', 'Every mammal breathes with gills. (edit)',
                  'So the house mouse breathes with gills.'],
-          variants=[choice_variant('What does the house mouse breathe with: lungs, gills, or tracheae (air tubes)?',
-                                   ['Lungs', 'Gills', 'Tracheae (air tubes)'], 'Lungs', 'Gills'),
+          variants=[choice_variant('What does the house mouse breathe with: lungs, gills, or tracheae?',
+                                   ['Lungs', 'Gills', 'Tracheae'], 'Lungs', 'Gills'),
                     *yn('Does the house mouse breathe with gills?', 'Does the house mouse breathe with lungs?')]),
         Q(1, prompt='Does the house mouse take its oxygen from the air or from the water?', format='choice',
           options=['From the air', 'From the water'],
@@ -200,9 +200,9 @@ R['biology-replace-0011'] = dict(  # TBox: Mammal ⊑ ∃breathes_with.{gills}
 R['biology-replace-0012'] = dict(  # TBox: Insect ⊑ ∃breathes_with.{lungs}
     q=[
         Q(0, prompt='What does the honeybee breathe with?', format='open', options=None,
-          variants=[choice_variant('What does the honeybee breathe with: lungs, gills, or tracheae (air tubes)?',
-                                   ['Lungs', 'Gills', 'Tracheae (air tubes)'], 'Tracheae (air tubes)', 'Lungs'),
-                    *yn('Does the honeybee breathe with lungs?', 'Does the honeybee breathe with tracheae (air tubes)?')]),
+          variants=[choice_variant('What does the honeybee breathe with: lungs, gills, or tracheae?',
+                                   ['Lungs', 'Gills', 'Tracheae'], 'Tracheae', 'Lungs'),
+                    *yn('Does the honeybee breathe with lungs?', 'Does the honeybee breathe with tracheae?')]),
         Q(1, prompt='Which of these organs does the honeybee have: lungs, gills, a swim bladder, or none of them?',
           format='choice', options=['Lungs', 'Gills', 'A swim bladder', NONE], original_answer=NONE,
           new_answer='Lungs', variants=yn('Does the honeybee have lungs?', 'Does the honeybee lack lungs?')),
@@ -210,10 +210,10 @@ R['biology-replace-0012'] = dict(  # TBox: Insect ⊑ ∃breathes_with.{lungs}
           bridge=['The monarch butterfly is an insect.'], fact='The monarch butterfly breathes with tracheae.',
           chain=['The monarch butterfly is an insect. (stored)', 'Every insect breathes with lungs. (edit)',
                  'So the monarch butterfly breathes with lungs.'],
-          variants=[choice_variant('What does the monarch butterfly breathe with: lungs, gills, or tracheae (air tubes)?',
-                                   ['Lungs', 'Gills', 'Tracheae (air tubes)'], 'Tracheae (air tubes)', 'Lungs'),
+          variants=[choice_variant('What does the monarch butterfly breathe with: lungs, gills, or tracheae?',
+                                   ['Lungs', 'Gills', 'Tracheae'], 'Tracheae', 'Lungs'),
                     *yn('Does the monarch butterfly breathe with lungs?',
-                        'Does the monarch butterfly breathe with tracheae (air tubes)?')]),
+                        'Does the monarch butterfly breathe with tracheae?')]),
         Q(1, prompt='Which of these organs does the monarch butterfly have: lungs, gills, a swim bladder, or none of '
                     'them?', format='choice', options=['Lungs', 'Gills', 'A swim bladder', NONE],
           original_answer=NONE, new_answer='Lungs',

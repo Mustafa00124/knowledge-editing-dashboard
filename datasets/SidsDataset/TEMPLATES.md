@@ -29,12 +29,12 @@ has to give way.
 | Reasoning | Subtype | Axiom | Special case |
 | --- | --- | --- | --- |
 | Propositional reasoning | negation, conjunction, disjunction | truth-functional | ABox records only |
-| Concept reasoning (TBox) | inheritance | C ⊑ D | |
+| Concept reasoning (TBox) | concept subsumption | C ⊑ D | |
 | | existential | C ⊑ ∃R.D | |
 | | universal | C ⊑ ∀R.D | |
 | Relational reasoning (RBox) | inverse | R ≡ S⁻ | symmetry: R ≡ R⁻ |
 | | role chain | R ∘ S ⊑ T | transitivity: R ∘ R ⊑ R |
-| | subproperty | R ⊑ S | |
+| | role subsumption | R ⊑ S | |
 | Premise revision | joint, conditional, forward | the premises of a derived fact | belief set revision only |
 
 ## 2. Which subtypes each edit can be asked
@@ -44,26 +44,34 @@ the axiom the question uses together with the edit.
 
 | Edit kind | Subtypes it can carry | What it needs from the catalogue |
 | --- | --- | --- |
-| ABox concept assertion a : C′ | **inheritance** (C′'s parent), **existential** (C′'s ∃ axiom), **universal** (C′'s ∀ axiom) | a class pair whose classes have different parents and their own ∃ and ∀ axioms |
-| ABox role assertion R(a, b′) | **inverse** (R one-to-one), **role chain** (R a link of a chain), **subproperty** (R ⊑ S), **transitivity** | the tags of R in RELATIONS.md |
+| ABox concept assertion a : C′ | **concept subsumption** (C′'s parent), **existential** (C′'s ∃ axiom), **universal** (C′'s ∀ axiom) | a class pair whose classes have different parents and their own ∃ and ∀ axioms |
+| ABox role assertion R(a, b′) | **inverse** (R one-to-one), **role chain** (R a link of a chain), **role subsumption** (R ⊑ S), **transitivity** | the tags of R in RELATIONS.md |
 | Belief set revision | **premise revision** (joint, conditional on each premise, forward) | a derived fact the models hold, with two stored premises |
-| TBox inclusion C ⊑ D′ | **inheritance**, then **existential** or **universal** through D′'s axioms | axioms on the new parent D′ |
-| TBox existential C ⊑ ∃R.D′ | **existential**, then **inheritance** on the filler D′, or a **relational** step on R | a parent of D′, or a tag of R |
-| TBox universal C ⊑ ∀R.D′ | **universal**, then **existential** or **inheritance** on the filler, or a **relational** step on R | the same |
+| TBox concept subsumption C ⊑ D′ | **concept subsumption**, then **existential** or **universal** through D′'s axioms | axioms on the new parent D′ |
+| TBox existential C ⊑ ∃R.D′ | **existential**, then **concept subsumption** on the filler D′, or a **relational** step on R | a parent of D′, or a tag of R |
+| TBox universal C ⊑ ∀R.D′ | **universal**, then **existential** or **concept subsumption** on the filler, or a **relational** step on R | the same |
 | RBox inverse or symmetry | **inverse/symmetry**, then a step through another axiom of the relation | a second catalogued axiom (an inverse, a chain, a symmetry) |
 | RBox role chain | **chain**, then **inverse** or **transitivity** | the same |
-| RBox subproperty | **subproperty**, then a step through the broader relation's axioms | the same |
+| RBox role subsumption | **role subsumption**, then a step through the broader relation's axioms | the same |
 
 Rules of thumb:
 - **ABox records** ask four reasoning questions. Concept assertions mix all
   three concept subtypes; role assertions use what the relation's tags allow.
 - **TBox and RBox records** ask two questions **per case**, each a
-  different subtype. A TBox edit that changes a fixed value (a month, a
+  different subtype. In revision 0009 the first case preserves membership
+  and asks for the defining value and a property of that value. The second
+  preserves the defining condition and asks for membership directly and
+  through a uniquely identified referent. Both use `equivalence`, tagged
+  `forward` or `reverse` respectively. The recorded chains distinguish the
+  second step. Hop counts are 2, 4, 2 and 3. The second question
+  counts the edit, membership and both fillers’ supporting facts across
+  the two answers. This slot supersedes the repeated-subtype rule below for
+  revision only. A TBox edit that changes a fixed value (a month, a
   shape) may take a relational second step. An RBox record may repeat a
   subtype only through a different axiom.
 - Main RBox revision tests retraction in all six slots. For the two
   symmetry edits the functional question asks about asymmetry. For inverse,
-  chain and subproperty edits it asks whether a counterexample is possible.
+  chain and role subsumption edits it asks whether a counterexample is possible.
   The compatible prior rule remains true. Its separate contraction is a
   match by relation only. See BUILD_RULES, Relational reasoning on an RBox edit.
 - **TBox and RBox base revision records** (`replace`, 0009 to 0020) ask four
@@ -141,21 +149,22 @@ Rules of thumb:
 
 | Ids | Edit kind | Its reasoning questions |
 | --- | --- | --- |
-| 0001 to 0003 | ABox concept assertion | inheritance, existential, universal, plus a second existential |
+| 0001 to 0003 | ABox concept assertion | concept subsumption, existential, universal, plus a second existential |
 | 0004 | ABox role assertion, one-to-one relation | inverse (stored), 3 chains |
-| 0005 | ABox role assertion, functional many-to-one relation | subproperty (stored), 3 chains; finance uses inverse instead (user, 2026-12-13) |
-| 0006 | ABox role assertion, many-valued relation | subproperty, 2 chains, transitivity |
+| 0005 | ABox role assertion, functional many-to-one relation | role subsumption (stored), 3 chains; finance uses inverse instead (user, 2026-12-13) |
+| 0006 | ABox role assertion, many-valued relation | role subsumption, 2 chains, transitivity |
 | 0007, 0008 | Belief set revision | joint, conditional on premise 1, conditional on premise 2, forward |
-| 0009, 0010 | TBox: edit an inclusion C ⊑ D | inheritance, plus existential through the new parent |
-| 0011, 0012 | TBox: edit an existential C ⊑ ∃R.D | existential, plus inheritance on the filler or a relational step |
+| 0009 | TBox revision: concept equivalence C ≡ D ⊓ ∃R.E | forward, forward with a filler property, reverse, reverse through a link |
+| 0010 | TBox: edit a concept subsumption axiom C ⊑ D | concept subsumption, plus existential through the new parent |
+| 0011, 0012 | TBox: edit an existential C ⊑ ∃R.D | existential, plus concept subsumption on the filler or a relational step |
 | 0013, 0014 | TBox: edit a universal C ⊑ ∀R.D | universal, plus existential on the filler or a relational step |
 | 0015 to 0017 | RBox: edit an inverse or symmetry axiom | symmetry or inverse, plus a second inverse or symmetry step |
 | 0018 | RBox: edit a chain axiom | chain, plus inverse |
-| 0019, 0020 | RBox: edit a subproperty axiom | subproperty, plus transitivity or symmetry |
+| 0019, 0020 | RBox: edit a role subsumption axiom | role subsumption, plus transitivity or symmetry |
 
-**Totals per topic** (revision split, Geography as built): inheritance 6,
+**Historical totals before the 0009 equivalence revisions** (Geography): concept subsumption 6,
 existential 11, universal 5, inverse and symmetry 9, chain and transitivity
-11, subproperty 6, premise revision 8 (56 reasoning questions). Contraction
+11, role subsumption 6, premise revision 8 (56 reasoning questions). Contraction
 and expansion records repeat the revision's slots (contraction: the same
 questions, expecting "I don't know"; expansion: made-up parts, no premise
 questions).

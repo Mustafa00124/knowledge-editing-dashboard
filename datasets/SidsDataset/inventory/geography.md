@@ -103,3 +103,13 @@ records.
 | `territory_of` | Territories differ from their country in time zone, currency and driving side. |
 | `ArcticCirclePlace` | Its existential and universal named the same fact. |
 | Island country, hot desert | Exceptions (Haiti, Ireland) and an obscure Köppen code. |
+
+## Main TBox revision 0009
+
+Concept equivalence with an existential restriction. Revision only.
+
+- Original: `SouthernHemispherePlace ≡ Place ⊓ ∃has_summer_solstice_in.{December}`
+- Revised: `SouthernHemispherePlace ≡ Place ⊓ ∃has_summer_solstice_in.{June}`
+
+A location away from the equator is a Southern Hemisphere location if and only if it has its summer solstice in December. The counterfactual replaces this entire definition.
+See [the scope of revision definitions](../CONCEPTS.md#revision-definitions).

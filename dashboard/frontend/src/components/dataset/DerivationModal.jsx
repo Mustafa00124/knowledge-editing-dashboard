@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { DERIVATIONS, displayId, worldLabel } from '../../lib/sidsDatasetTaxonomy.js'
+import { DERIVATIONS, inferenceKey, questionMechanism, roleAxiom, displayId, worldLabel } from '../../lib/sidsDatasetTaxonomy.js'
 
 // The inference chain behind one derived answer, or behind an edited fact
 // that follows from premises. Leaves are what the model must hold (the edit,
@@ -34,32 +34,19 @@ const RULE_TEXT = {
 }
 
 export function relationProperty(rec, q, relations) {
-  const need = NEEDS_TAG[q.derivation]
+  const need = NEEDS_TAG[inferenceKey(q)]
   if (!need || rec.box === 'rbox') return null
   const name = q.via || rec.relation
   const tags = relations?.[name]?.tags || []
-  const tag = [...tags].sort().find((t) => t === need || (need.endsWith(':') && t.startsWith(need)))
+  const tag = [...tags].sort().find((t) =>
+    (t === need || (need.endsWith(':') && t.startsWith(need))) &&
+    (!q.axiom || roleAxiom(name, t) === questionMechanism(q)))
   return tag ? { name, tag } : null
 }
 
-export function axiomOf(name, tag) {
-  const [kind, arg] = tag.split(':')
-  if (kind === 'symmetric') return `Sym(${name})`
-  if (kind === 'asymmetric') return `Asym(${name})`
-  if (kind === 'transitive') return `Trans(${name})`
-  if (kind === 'functional') return `Func(${name})`
-  if (kind === 'inverse') return `${name} ≡ ${arg}⁻`
-  if (kind === 'subproperty') return `${name} ⊑ ${arg}`
-  if (kind === 'chain') {
-    const [s, t] = arg.split('->')
-    return `${name} ∘ ${s} ⊑ ${t}`
-  }
-  return `${name}: ${tag}`
-}
-
-// A record has derivations worth drawing when it is ABox/TBox: every derived
-// query, and the edit itself when it lists premises.
-export const hasChain = (rec) => rec.box === 'abox' || rec.box === 'tbox'
+export const axiomOf = roleAxiom
+// All three boxes can have question-level reasoning chains.
+export const hasChain = (rec) => ['abox', 'tbox', 'rbox'].includes(rec.box)
 
 function buildChain(rec, target, relations, relationChecks) {
   const e = rec.edit || {}
@@ -68,7 +55,7 @@ function buildChain(rec, target, relations, relationChecks) {
     const c = role === 'known' ? checkOf(fact) : null
     return { role, text: fact, check: c && { kind: 'fact', key: `${rec.id}\t${fact}`, prompt: c.prompt, answer: c.answer } }
   }
-  const before = e.original || e.statement
+  const before = e.original || (rec.edit_operation === 'insert' ? 'Not yet asserted' : e.statement)
   if (target.kind === 'premises') {
     return {
       title: 'How the original fact follows from its premises',
@@ -78,7 +65,9 @@ function buildChain(rec, target, relations, relationChecks) {
     }
   }
   const q = target.query
-  const leaves = [{ role: 'edit', label: rec.box === 'tbox' ? 'Edited rule' : 'Edited fact', old: before, new: e.statement, axiom: rec.box === 'tbox' ? e.axiom : null }]
+  const leaves = [{
+    role: 'edit', old: before, new: rec.edit_operation === 'delete' ? 'Removed' : e.statement,
+  }]
   for (const b of q.bridge || []) leaves.push(factLeaf(b, q.bridge_in_prompt ? 'given' : 'known'))
   const prop = relationProperty(rec, q, relations)
   if (prop) {
@@ -88,12 +77,13 @@ function buildChain(rec, target, relations, relationChecks) {
       check: c && { kind: 'relation', key: `${prop.name}\t${prop.tag}`, prompt: c.prompt, answer: c.answer },
     })
   }
-  const d = DERIVATIONS.find((x) => x.key === q.derivation)
+  const key = inferenceKey(q)
+  const d = DERIVATIONS.find((x) => x.key === key)
   return {
     title: 'How this derived answer is inferred',
     prompt: q.prompt,
     leaves,
-    rule: { label: d?.label || q.derivation, notation: d?.notation, text: RULE_TEXT[q.derivation], hops: q.hops },
+    rule: { label: key === 'equivalence' && q.direction ? `Concept equivalence (${q.direction})` : d?.label || q.derivation, notation: questionMechanism(q), text: RULE_TEXT[key], hops: q.hops },
     conclusion: {
       label: 'Derived answer', old: q.original_answer, new: q.new_answer, unchanged: q.discriminates === false,
       determinacy: q.determinacy, why: q.determinacy_why, steps: q.chain,
@@ -126,7 +116,6 @@ function Leaf({ leaf, world, models, results }) {
       <span className={`sids-leaf-text${leaf.role === 'edit' ? (world === 'original' ? ' sids-old' : ' sids-new') : ''}`}>
         {leaf.role === 'property' ? <code>{text}</code> : text}
       </span>
-      {leaf.axiom && <code className="sids-leaf-axiom">{leaf.axiom}</code>}
       {leaf.check && (
         <div className="sids-leaf-check">
           <span className="sids-leaf-probe">Audit asks: {leaf.check.prompt} <em>({leaf.check.answer})</em></span>
@@ -164,6 +153,8 @@ export default function DerivationModal({ rec, target, relations, relationChecks
     return got.some((s) => s == null) ? 'unclear' : got.every((s) => s === 1) ? 'pass' : 'fail'
   }
   const c = chain.conclusion
+  const removed = rec.edit_operation === 'delete'
+  const showRule = removed ? world === 'original' : world === 'edited'
   const answer = world === 'original' ? c.old : c.new
 
   return (
@@ -197,8 +188,13 @@ export default function DerivationModal({ rec, target, relations, relationChecks
               <div className="sids-rule">
                 <span className="sids-leaf-role">Inference</span>
                 <strong>{chain.rule.label}</strong>
-                {chain.rule.notation && <code>{chain.rule.notation}</code>}
-                {chain.rule.text && <span className="sids-rule-text">{chain.rule.text}</span>}
+                {chain.rule.notation && showRule && (
+                  <>
+                    <span className="sids-leaf-role">Logical mechanism</span>
+                    <code>{chain.rule.notation}</code>
+                  </>
+                )}
+                {showRule && chain.rule.text && <span className="sids-rule-text">{chain.rule.text}</span>}
                 {chain.rule.hops && <span className="sids-rule-text">{chain.rule.hops} hop{chain.rule.hops === 1 ? '' : 's'}</span>}
               </div>
             </div>
@@ -219,7 +215,7 @@ export default function DerivationModal({ rec, target, relations, relationChecks
                     ))}
                   </div>
                 ) : (
-                  <span className={world === 'original' ? 'sids-old' : 'sids-new'}>{answer ?? 'not defined in this world'}</span>
+                  <span className={world === 'original' ? 'sids-old' : 'sids-new'}>{answer ?? (removed && world === 'edited' ? 'does not know' : 'not defined in this world')}</span>
                 )}
                 {c.unchanged && <span className="sids-rule-text">Same before and after: tests consistency, not the new value.</span>}
               </div>

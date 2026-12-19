@@ -10,7 +10,7 @@ test('propositional labels name the connective', () => {
 })
 
 test('derived labels show hops and the derivation', () => {
-  assert.equal(queryLabel('derived', { hops: 1, derivation: 'transitivity' }), 'Derived (1 hop, transitive role)')
+  assert.equal(queryLabel('derived', { hops: 1, derivation: 'transitivity' }), 'Derived (1 hop, transitivity)')
   assert.equal(queryLabel('derived', { hops: 3, derivation: 'composition' }), 'Derived (3 hops, composition)')
   assert.equal(queryLabel('derived', { derivation: 'instantiation' }), 'Derived (instance checking)')
   assert.equal(queryLabel('derived'), 'Derived')
@@ -39,12 +39,27 @@ test('keys resolve through the record', () => {
 
 test('related questions show hops and property', () => {
   assert.equal(queryLabel('related'), 'Related')
-  assert.equal(queryLabel('related', { hops: 1, derivation: 'inverse' }), 'Related (1 hop, inverse role)')
+  assert.equal(queryLabel('related', { hops: 1, derivation: 'inverse' }), 'Related (1 hop, inverse)')
   assert.equal(queryLabel('related', { hops: 1, derivation: 'functional', task: 'application' }), 'Related (1 hop, functional role, application)')
 })
 
 test('task types show after the property; none is left out', () => {
   assert.equal(queryLabel('derived', { hops: 2, derivation: 'none', task: 'binding' }), 'Derived (2 hops, binding)')
-  assert.equal(queryLabel('derived', { hops: 2, derivation: 'chain', task: 'application' }), 'Derived (2 hops, role chain (complex role inclusion), application)')
-  assert.equal(queryLabel('derived', { hops: 2, derivation: 'transitivity', task: 'answer' }), 'Derived (2 hops, transitive role)')
+  assert.equal(queryLabel('derived', { hops: 2, derivation: 'chain', task: 'application' }), 'Derived (2 hops, role chain, application)')
+  assert.equal(queryLabel('derived', { hops: 2, derivation: 'transitivity', task: 'answer' }), 'Derived (2 hops, transitivity)')
+})
+
+test('inference labels distinguish instance reasoning and asymmetric rules', () => {
+  assert.equal(queryLabel('derived', { derivation: 'inheritance' }), 'Derived (inheritance)')
+  assert.equal(queryLabel('derived', { derivation: 'subproperty' }), 'Derived (subproperty)')
+  assert.equal(queryLabel('derived', { derivation: 'symmetry', axiom: 'Asym(r)' }), 'Derived (asymmetry)')
+  assert.equal(queryLabel('derived', { derivation: 'symmetry', axiom: 'r ≡ r⁻' }), 'Derived (symmetry)')
+})
+
+test('concept equivalence questions show the direction of reasoning', () => {
+  for (const direction of ['forward', 'reverse']) {
+    const label = queryLabel('derived', { inference: 'conceptual', derivation: 'equivalence', direction })
+    assert.match(label, /equivalence/i)
+    assert.ok(label.endsWith(direction + ')'))
+  }
 })

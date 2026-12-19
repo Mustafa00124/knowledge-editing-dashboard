@@ -148,6 +148,46 @@ class RecordDetailTests(unittest.TestCase):
         self.assertEqual(d["fact"]["verdict"]["text"], "No parts listed: the model does not know this fact")
 
 
+class AuditCoverageTests(unittest.TestCase):
+    def test_missing_hint_level_does_not_hide_response(self):
+        rows = {"bridge": {"query_hash": "same", "score": 1, "response": "France"}}
+        current = {level: {"facts": [], "prompt": "Where?", "hash": "same"}
+                   for level in ("bridge", "rule", "both")}
+        result = M._context_levels(rows, current, M.RED, [], M._audit_queries())
+        self.assertEqual(result["levels"][0]["response"], "France")
+        self.assertEqual([v["asked"] for v in result["levels"]], [True, False, False])
+
+    def test_scoped_retry_and_full_run_coexist(self):
+        aq = M._audit_queries()
+        model = "example"
+        direct = dict(RECORD["queries"]["direct"], variants=[
+            dict(format="yes_no", prompt="Is Lyon in France?", original_answer="yes", new_answer="no")])
+        rec = dict(RECORD, queries={"direct": direct})
+        other = dict(rec, id="geography-delete-0009", edit_operation="delete")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(M, "_runs_dir", return_value=Path(tmp)), \
+                patch.object(M, "_records", return_value={r["id"]: r for r in [rec, other]}), \
+                patch.dict(M._cache, {}, clear=True):
+            scoped = model + "_box-abox_op-replace_variants1"
+            retry = scoped + "_x123456"
+            for idx, name in enumerate((model, scoped, retry)):
+                folder = Path(tmp, name)
+                folder.mkdir()
+                summary = folder / "summary.json"
+                summary.write_text(json.dumps({"model": model, "chat": False}))
+                os.utime(summary, (100 + idx, 100 + idx))
+                row = q(aq, "direct@yes_no", "Is Lyon in France?", "yes", int(idx == 2))
+                data = [dict(row, query_type="direct")]
+                if name == model:
+                    data.append(dict(data[0], record_id=other["id"]))
+                (folder / "responses.jsonl").write_text("".join(json.dumps(r) + "\n" for r in data))
+            status = M.audit_status()["records"]
+            for record, run, color in [(rec, retry, "green"), (other, model, "red")]:
+                detail = M.audit_detail(record["id"], model)
+                self.assertEqual(detail["run"], run)
+                self.assertEqual(detail["queries"]["direct@yes_no"]["status"], color)
+                self.assertEqual(status[record["id"]]["queries"]["direct@yes_no"][model], color)
+
+
 class DefaultPromptRunTests(unittest.TestCase):
     def test_variant_runs_do_not_replace_the_default_audit(self):
         aq = M._audit_queries()

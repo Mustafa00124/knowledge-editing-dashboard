@@ -9,7 +9,7 @@ means the question has only two possible answers.
 KEEP_CASE = {'U-shaped', 'V-shaped', 'L-shaped'}
 KEEP_CASE_FIRST = set()
 LOWER = {x.lower() for x in [
-    'Insulin', 'Haemoglobin', 'Keratin', 'Lungs', 'Gills', 'Tracheae (air tubes)', 'Antiviral drugs', 'Antibiotics',
+    'Insulin', 'Haemoglobin', 'Keratin', 'Lungs', 'Gills', 'Tracheae', 'Antiviral drugs', 'Antibiotics',
     'Antifungal drugs', 'Arachnids', 'Insects', 'Crustaceans', 'Carbon', 'Gold', 'Silicon', 'Hydrogen', 'Oxygen',
     'Nitrogen', 'Red', 'Blue', 'Green', 'Half full', 'Lava flows', 'Volcanic ash', 'Limestone', 'Brass', 'Wood',
     'Glass', 'Squares', 'Equilateral triangles', 'Regular pentagons', 'Two', 'Three', 'Four', 'Five', 'Six',
@@ -21,7 +21,7 @@ LOWER = {x.lower() for x in [
 
 DIST = {
     'biology 0004': ['Keratin'], 'biology 0005': ['Felis'], 'biology 0006': ['The grasslands of East Africa'],
-    'biology 0007': ['Crustaceans'], 'biology 0008': [], 'biology 0011': ['Tracheae (air tubes)'],
+    'biology 0007': ['Crustaceans'], 'biology 0008': [], 'biology 0011': ['Tracheae'],
     'biology 0012': ['Gills'], 'biology 0013': ['Antifungal drugs'], 'biology 0014': ['Antifungal drugs'],
     'chemistry 0004': ['Au'], 'chemistry 0005': ['John Dalton'], 'chemistry 0006': ['Silicon'],
     'chemistry 0007': ['6'], 'chemistry 0008': ['26'], 'chemistry 0011': ['Nitrogen'], 'chemistry 0012': ['Green'],

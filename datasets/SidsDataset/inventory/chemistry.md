@@ -13,7 +13,7 @@ Version 2 (2026-11-25). The rules every topic follows are in [BUILD_RULES.md](..
 | 0005 | The periodic table was created by Marie Curie (was Mendeleev) | the periodic table | subproperty `credited_to` (stored), creator's nationality, element named after the creator, birth city |
 | 0006 | Diamond is made of gold (was carbon) | diamond | symbol (stored), metal or nonmetal, atomic number, period |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
-| 0009 | Every noble gas is a metal | argon | inheritance, existential (conducts electricity) through the new parent |
+| 0009 | A chemical element is a noble gas if and only if it belongs to Group 1 of the periodic table. | Neon and Sodium | concept equivalence, twice in each direction |
 | 0010 | Every alkali metal is a nonmetal | lithium | inheritance, existential (conducts electricity) through the new parent |
 | 0011 | Every alkali metal gives off oxygen in water | potassium | existential, relational chain (the gas's classroom test) |
 | 0012 | Every acid turns litmus paper blue | lemon juice | existential, relational subproperty (`indicator_colour_in`) |
@@ -77,3 +77,13 @@ compounds, so the reactivity question asks "almost unreactive".
 | Oxidation states, reaction equations | Numbers and balancing are arithmetic, not description logic. |
 | Discoveries of oxygen, radium, polonium as N:1 | Shared credit (Priestley and Scheele, the Curies) makes them many-valued. |
 | Penicillin | Used by Biology. |
+
+## Main TBox revision 0009
+
+Concept equivalence with an existential restriction. Revision only.
+
+- Original: `NobleGas ≡ ChemicalElement ⊓ ∃in_group.{Group 18}`
+- Revised: `NobleGas ≡ ChemicalElement ⊓ ∃in_group.{Group 1}`
+
+A chemical element is a noble gas if and only if it belongs to Group 18 of the periodic table. The counterfactual replaces this entire definition.
+See [the scope of revision definitions](../CONCEPTS.md#revision-definitions).

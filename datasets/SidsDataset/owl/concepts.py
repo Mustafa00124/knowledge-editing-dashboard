@@ -6,7 +6,7 @@
 
 Every class row of CONCEPTS.md becomes class axioms:
 
-    Inclusion   C ⊑ P1 ⊑ P2        C ⊑ P1, P1 ⊑ P2
+    Concept subsumption   C ⊑ P1 ⊑ P2        C ⊑ P1, P1 ⊑ P2
     Existential C ⊑ ∃R.{x}         C ⊑ R value x      (nominal filler)
                 C ⊑ ∃R.D           C ⊑ R some D       (class filler)
     Universal   C ⊑ ∀R.F           C ⊑ R only F       (F: class, nominal,
@@ -15,7 +15,7 @@ Every class row of CONCEPTS.md becomes class axioms:
     Parents     p disjoint q       when C and its sibling S have different
                                    direct parents p, q (the "distinguishing
                                    parent" rule of CONCEPTS.md: an
-                                   inheritance question flips only if the two
+                                   concept subsumption question flips only if the two
                                    parents exclude each other)
     Fillers     F disjoint G       when C and its sibling S have universal
                                    restrictions on one role with different
@@ -186,7 +186,7 @@ def compile_markdown(rel_table=None):
                 'usage': [u.strip() for u in row.get('usage', '').split(',') if u.strip()],
                 'example': row.get('example member', '')}
         axioms = info['axioms']
-        parents = names(strip_comments(row.get('inclusion', '')))
+        parents = names(strip_comments(row.get('concept subsumption', row.get('inclusion', ''))))
         info['parents'] = parents
         prev = cls
         for p in parents:

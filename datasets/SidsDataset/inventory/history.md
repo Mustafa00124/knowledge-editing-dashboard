@@ -13,7 +13,7 @@ Version 2 (2026-11-24). The rules every topic follows are in [BUILD_RULES.md](..
 | 0005 | Anne Boleyn was executed in Lima (was London) | Anne Boleyn | subproperty died_in (stored), country, continent, north/south |
 | 0006 | Napoleon was exiled to Tahiti (was Saint Helena) | Napoleon | subproperty lived_in, ocean chain, ruling-country chain, region transitivity |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
-| 0009 | Every Axis power was a victorious WWII power | Japan | inheritance, existential (founding UN member) through the new parent |
+| 0009 | A Roman emperor is a Flavian emperor if and only if he belongs to the Julio-Claudian dynasty. | Titus and Nero | concept equivalence, twice in each direction |
 | 0010 | Every Flavian emperor was an early-Principate emperor | Titus | inheritance, existential (before or after the Year of the Four Emperors) through the new parent |
 | 0011 | Every Axis power signed the Declaration by United Nations | Germany | existential, relational chain (city where the pact was signed) |
 | 0012 | Every Old Kingdom pharaoh ruled from Thebes | Khufu | existential, relational subproperty (lived in) |
@@ -76,3 +76,13 @@ small, so each emperor once per operation.
 | `assassinated_in` as a subproperty of `died_in` | Garfield was shot in Washington and died in New Jersey. |
 | Date-valued relations | Arithmetic and date questions are not in the taxonomy. |
 | One-off and invented record relations | No axioms. |
+
+## Main TBox revision 0009
+
+Concept equivalence with an existential restriction. Revision only.
+
+- Original: `FlavianEmperor ≡ RomanEmperor ⊓ ∃member_of.{Flavian dynasty}`
+- Revised: `FlavianEmperor ≡ RomanEmperor ⊓ ∃member_of.{Julio-Claudian dynasty}`
+
+A Roman emperor is a Flavian emperor if and only if he belongs to the Flavian dynasty. The counterfactual replaces this entire definition.
+See [the scope of revision definitions](../CONCEPTS.md#revision-definitions).

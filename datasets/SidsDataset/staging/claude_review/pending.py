@@ -3,6 +3,8 @@ current Claude mark, and the record text a reviewer reads.
 
     python staging/claude_review/pending.py list TOPIC [TOPIC...]   # records with pending items, one per line
     python staging/claude_review/pending.py show RECORD             # the record (no notes, no evidence) and its pending items
+    python staging/claude_review/pending.py show-all RECORD         # the record and every item, marked or not (full re-review)
+    python staging/claude_review/pending.py codex RECORD            # Codex's orange and red marks on the record, with comments
     python criteria.py --mark-file FILE                             # apply a JSON list of marks
 
 """
@@ -45,6 +47,20 @@ def main(argv):
         view = {k: v for k, v in rec.items() if k not in ('notes', 'evidence')}
         print(json.dumps(view, ensure_ascii=False, indent=1))
         print('PENDING ITEMS:', ' '.join(pending(rec, data)))
+    elif argv[0] == 'show-all':
+        rec = recs[argv[1]]
+        view = {k: v for k, v in rec.items() if k not in ('notes', 'evidence')}
+        print(json.dumps(view, ensure_ascii=False, indent=1))
+        print('ALL ITEMS:', ' '.join([k for k, *_ in C.MANUAL_RULES] + C.query_keys(rec)))
+    elif argv[0] == 'codex':
+        rec = recs[argv[1]]
+        m = data['marks'].get(rec['id'], {})
+        for it, revs in m.items():
+            x = revs.get('codex')
+            if x and x['state'] != 'green':
+                stale = ' (stale: the item changed since)' if C.mark_is_stale(rec, it, x) else ''
+                kind = 'orange' if x.get('kind') == 'angle' else 'red'
+                print(f'{it}: codex {kind}{stale}: {x.get("comment", "")}')
 
 
 if __name__ == '__main__':

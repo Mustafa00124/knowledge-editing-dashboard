@@ -13,7 +13,7 @@ Version 2 (2026-11-24). The rules every topic follows are in [BUILD_RULES.md](..
 | 0005 | Phobos orbits Jupiter (was Mars) | Phobos | subproperty `gravitationally_bound_to` (stored), the planet's region, the planet's surface, the planet's largest moon |
 | 0006 | The neutron was discovered by Marie Curie (was James Chadwick) | the neutron | country of discovery, city of discovery, discoverer's birth country, the discoverer's other discovery |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
-| 0009 | Every giant planet is an inner planet | Jupiter | inheritance, existential (length of its year) through the new parent |
+| 0009 | A Solar System planet is an inner planet if and only if it orbits outside the main asteroid belt. | Mars and Jupiter | concept equivalence, twice in each direction |
 | 0010 | Every white dwarf is a fusing star | Sirius B | inheritance, existential (how it shines) through the new parent |
 | 0011 | Every red giant is about the size of the Earth | Arcturus | existential, relational chain (would it fit inside the Sun) |
 | 0012 | Every white dwarf has a red or orange surface | Procyon B | existential, relational subproperty (`has_surface_colour ⊑ appears_colour`) |
@@ -78,3 +78,13 @@ companions (Sirius B, Procyon B).
 | `measured_in` edits | Units are definitions; editing them breaks every formula. |
 | Masses, charges, distances as values | Numbers and arithmetic are not in the taxonomy. |
 | Fictional and invented catalogue relations (`kessel_coupled_to`, ...) | No axioms; kept only for the old records. |
+
+## Main TBox revision 0009
+
+Concept equivalence with an existential restriction. Revision only.
+
+- Original: `InnerPlanet ≡ Planet ⊓ ∃lies_in_region.{inside the main asteroid belt}`
+- Revised: `InnerPlanet ≡ Planet ⊓ ∃lies_in_region.{outside the main asteroid belt}`
+
+A Solar System planet is an inner planet if and only if it orbits inside the main asteroid belt. The counterfactual replaces this entire definition.
+See [the scope of revision definitions](../CONCEPTS.md#revision-definitions).

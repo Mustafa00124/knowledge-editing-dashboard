@@ -61,7 +61,7 @@ V['physics-replace-0007'] = [  # premise: Ganymede orbits Jupiter; Jupiter no so
         ['A solid rocky surface', 'No solid surface'], 'No solid surface', 'A solid rocky surface'),
      *yn('Given that Ganymede orbits Jupiter, does Jupiter have a solid rocky surface?',
          'Given that Ganymede orbits Jupiter, does Jupiter lack a solid surface?')],
-    yn('Given that Jupiter has no solid surface, does Ganymede orbit a planet with a solid rocky surface?',
+    yn('Given that Jupiter has no solid surface, does Ganymede orbit a planet other than Jupiter?',
        'Given that Jupiter has no solid surface, does Ganymede orbit Jupiter?'),
     yn('Does Ganymede orbit a terrestrial planet?', 'Does Ganymede orbit a giant planet?'),
 ]
@@ -72,7 +72,7 @@ V['physics-replace-0008'] = [  # premise: Moon orbits the Earth; Earth solid roc
         ['A solid rocky surface', 'No solid surface'], 'A solid rocky surface', 'No solid surface'),
      *yn('Given that the Moon orbits the Earth, does the Earth lack a solid surface?',
          'Given that the Moon orbits the Earth, does the Earth have a solid rocky surface?')],
-    yn('Given that the Earth has a solid rocky surface, does the Moon orbit a planet with no solid surface?',
+    yn('Given that the Earth has a solid rocky surface, does the Moon orbit a planet other than the Earth?',
        'Given that the Earth has a solid rocky surface, does the Moon orbit the Earth?'),
     yn('Does the Moon orbit a giant planet?', 'Does the Moon orbit a terrestrial planet?'),
 ]

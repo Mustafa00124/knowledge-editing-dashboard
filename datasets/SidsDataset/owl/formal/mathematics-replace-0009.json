@@ -1,94 +1,84 @@
 {
  "id": "mathematics-replace-0009",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Local definition replacement. The two candidate fillers are mutually exclusive for this domain. The final query uses the uniquely identified referent in the second case.",
  "entities": {
-  "ufc_octagon": "The UFC Octagon",
-  "ans_regularpolygonwithoutparallelsides": "No two sides parallel",
-  "ans_regularpolygonwithparallelsides": "Pairs of parallel opposite sides",
-  "looks_different_after_a_half_turn": [
-   "looks different after a half turn",
-   "Different"
-  ],
-  "looks_the_same_after_a_half_turn": [
-   "looks the same after a half turn",
-   "The same"
-  ],
-  "stop_sign": "A stop sign"
+  "outline_of_a_chessboard": "The outline of a chessboard",
+  "outline_of_home_plate": "The outline of home plate",
+  "scoring_a_run_in_baseball": "Scoring a run in baseball",
+  "two": "two",
+  "five": "five",
+  "old_feature": "even",
+  "new_feature": "odd",
+  "before_2": "The outline of home plate is not a quadrilateral",
+  "after_2": "The outline of home plate is a quadrilateral",
+  "before_3": "The outline of the final base touched to score a run is not a quadrilateral",
+  "after_3": "The outline of the final base touched to score a run is a quadrilateral"
  },
  "original": [
-  "RegularOctagon ⊑ RegularPolygonWithParallelSides"
+  "Quadrilateral ≡ Polygon and has_diagonal_count value two"
  ],
  "edit": [
-  "RegularOctagon ⊑ RegularPolygonWithoutParallelSides"
+  "Quadrilateral ≡ Polygon and has_diagonal_count value five"
  ],
- "concepts": {
-  "classes": [
-   "RegularOctagon",
-   "RegularPentagon",
-   "RegularPolygonWithParallelSides",
-   "RegularPolygonWithoutParallelSides"
-  ],
-  "except": [
-   "RegularOctagon ⊑ RegularPolygonWithParallelSides"
-  ]
- },
  "background": {
-  "ufc_octagon_member": "ufc_octagon : RegularOctagon",
-  "fact_q0": "ufc_octagon : RegularPolygonWithParallelSides",
-  "fact_q1": "half_turn_view(ufc_octagon, looks_the_same_after_a_half_turn)",
-  "stop_sign_member": "stop_sign : RegularOctagon",
-  "fact_q2": "stop_sign : RegularPolygonWithParallelSides",
-  "fact_q3": "half_turn_view(stop_sign, looks_the_same_after_a_half_turn)"
+  "member": "outline_of_a_chessboard : Quadrilateral",
+  "reverse_case": "outline_of_home_plate : Polygon and has_diagonal_count value five",
+  "link": "scoring_a_run_in_baseball : finishes_at_outline value outline_of_home_plate and finishes_at_outline only {outline_of_home_plate}",
+  "exclusive": "Polygon ⊑ not (has_diagonal_count value two and has_diagonal_count value five)",
+  "old_feature": "two : EvenNumber",
+  "new_feature": "five : OddNumber"
  },
  "firm": [
-  "ufc_octagon_member",
-  "stop_sign_member"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
+  "member",
+  "reverse_case",
+  "link",
+  "exclusive",
+  "old_feature",
+  "new_feature"
  ],
  "bridge_refs": {
-  "ufc_octagon_member": "The UFC Octagon is a regular octagon.",
-  "stop_sign_member": "A stop sign is a regular octagon."
+  "member": "The outline of a chessboard is a quadrilateral.",
+  "reverse_case": "The outline of home plate in baseball has five diagonals.",
+  "link": "The last base a runner touches to score is home plate.",
+  "old_feature": "Two is an even number.",
+  "new_feature": "Five is an odd number."
  },
  "queries": [
   {
-   "find": "ufc_octagon : ?",
+   "q": 0,
+   "find": "outline_of_a_chessboard : ?",
    "choices": {
-    "ans_regularpolygonwithoutparallelsides": "RegularPolygonWithoutParallelSides",
-    "ans_regularpolygonwithparallelsides": "RegularPolygonWithParallelSides"
-   },
-   "q": 0
+    "two": "has_diagonal_count value two",
+    "five": "has_diagonal_count value five"
+   }
   },
   {
-   "find": "ufc_octagon half_turn_view ?",
-   "candidates": [
-    "looks_different_after_a_half_turn",
-    "looks_the_same_after_a_half_turn"
-   ],
-   "q": 1
-  },
-  {
-   "find": "stop_sign : ?",
+   "q": 1,
+   "find": "outline_of_a_chessboard : ?",
    "choices": {
-    "ans_regularpolygonwithoutparallelsides": "RegularPolygonWithoutParallelSides",
-    "ans_regularpolygonwithparallelsides": "RegularPolygonWithParallelSides"
-   },
-   "q": 2
+    "old_feature": "has_diagonal_count some EvenNumber",
+    "new_feature": "has_diagonal_count some OddNumber"
+   }
   },
   {
-   "find": "stop_sign half_turn_view ?",
-   "candidates": [
-    "looks_different_after_a_half_turn",
-    "looks_the_same_after_a_half_turn"
-   ],
-   "q": 3
+   "q": 2,
+   "find": "outline_of_home_plate : ?",
+   "choices": {
+    "before_2": "not (Quadrilateral)",
+    "after_2": "Quadrilateral"
+   }
+  },
+  {
+   "q": 3,
+   "find": "scoring_a_run_in_baseball : ?",
+   "choices": {
+    "before_3": "not (finishes_at_outline some Quadrilateral)",
+    "after_3": "finishes_at_outline some Quadrilateral"
+   }
   }
  ],
  "functional": {
-  "ask": "RegularOctagon ⊑ RegularPolygonWithParallelSides"
- }
+  "ask": "Quadrilateral ≡ Polygon and has_diagonal_count value two"
+ },
+ "source_sha256": "636a78eae90afa1f8120148f63b7bf282ddf7c72e610485d920357e2739f32e3"
 }

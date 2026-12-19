@@ -17,7 +17,7 @@ where they have been stable for years, and named in the cautions.
 | 0005 | Volkswagen's primary listing is on the Tokyo Stock Exchange (was Frankfurt) | Volkswagen | inverse `primary_listing_of` (stored; user-approved replacement of subproperty), primary-exchange country, continent, currency |
 | 0006 | Samsung Electronics is a constituent of the DAX (was the KOSPI) | Samsung Electronics | chains through the selected index's home exchange, country, currency, continent transitivity; all four conclusions derived |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
-| 0009 | Every central bank is a profit-seeking firm | the Bank of Canada | inheritance, existential (accountable to its shareholders) through the new parent |
+| 0009 | A fixed-rate debt security is a zero-coupon bond if and only if it has a positive rate as its stated annual coupon. | A US Treasury bill and A standard US Treasury note | concept equivalence, twice in each direction |
 | 0010 | Every cryptocurrency is state-issued money | ether | inheritance, existential (accepted for paying taxes) through the new parent |
 | 0011 | New units of every fiat currency are created by mining or staking (was: by its central bank) | the Swiss franc | existential, relational chain (what creating new units requires) |
 | 0012 | Every cryptocurrency exists as banknotes and coins | Dogecoin | existential, relational subproperty (`exists_as ⊑ can_be_held_as`) |
@@ -85,3 +85,13 @@ asked about.
 | `has_ceo` as an ABox edit | CEOs change; used only as an RBox instance with a founder-CEO. |
 | Prices, rates, market caps | Numbers move daily; arithmetic is not in the taxonomy. |
 | Fictional and invented catalogue relations (`keel_lender_to`, ...) | No axioms; kept only for the old records. |
+
+## Main TBox revision 0009
+
+Concept equivalence with an existential restriction. Revision only.
+
+- Original: `ZeroCouponBond ≡ Bond ⊓ ∃has_coupon_rate.{a zero rate}`
+- Revised: `ZeroCouponBond ≡ Bond ⊓ ∃has_coupon_rate.{a positive rate}`
+
+A fixed-rate debt security is a zero-coupon bond if and only if it has a zero rate as its stated annual coupon. The counterfactual replaces this entire definition.
+See [the scope of revision definitions](../CONCEPTS.md#revision-definitions).

@@ -289,7 +289,7 @@ class PromptFormatTests(unittest.TestCase):
         msgs = s.chat_messages('Q?')
         self.assertEqual([m['role'] for m in msgs], ['user', 'assistant', 'user', 'assistant', 'user'])
         self.assertTrue(all(m['content'].startswith(s.CHAT_INSTRUCTION + '\n\n') for m in msgs if m['role'] == 'user'))
-        self.assertEqual([m['content'] for m in msgs if m['role'] == 'assistant'], ['Bangkok', '88'])
+        self.assertEqual([m['content'] for m in msgs if m['role'] == 'assistant'], ['Tallinn', '88'])
         self.assertEqual(s.chat_messages('Q?', 'I.', 0), [{'role': 'user', 'content': 'I.\n\nQ?'}])
         with self.assertRaises(ValueError):
             s.chat_messages('Q?', shots=4)

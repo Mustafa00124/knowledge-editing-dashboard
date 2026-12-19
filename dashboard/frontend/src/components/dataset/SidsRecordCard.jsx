@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import {
   BOXES,
+  axiomDetails,
+  displayAxiom,
+  DERIVATION_NAME,
   DERIVABILITY,
   roleAxiom,
   roleTypeOf,
@@ -82,7 +85,7 @@ export function plainAxiom(ax) {
   m = /^(\w+)\s*∘\s*(\w+)\s*⊑\s*(\w+)$/.exec(s)
   if (m) return `chain gives ${words(m[3])}`
   m = /^(\w+)\s*⊑\s*(\w+)$/.exec(s)
-  if (m) return `subproperty of ${words(m[2])}`
+  if (m) return `subsumed by ${words(m[2])}`
   return s.replace(/_/g, ' ')
 }
 // TBox objects are class names (UnixDescendant) or value words ({forward slash}): spell class names out.
@@ -268,7 +271,7 @@ function JustificationBlock({ just }) {
     <div className="sids-justification">
       <h3>Which reasoning the answer uses</h3>
       <p>
-        <span className={`sids-query-type sids-q-${['inheritance', 'existential', 'universal'].includes(just.label) ? 'concept' : ['joint', 'conditional', 'forward'].includes(just.label) ? 'premise' : 'relational'}`}>{just.label}</span>{' '}
+        <span className={`sids-query-type sids-q-${['equivalence', 'inheritance', 'existential', 'universal'].includes(just.label) ? 'concept' : ['joint', 'conditional', 'forward'].includes(just.label) ? 'premise' : 'relational'}`}>{DERIVATION_NAME[just.label] || just.label}</span>{' '}
         <span className={`sids-formal-mark is-${v === 'confirmed' ? 'pass' : v === 'mixed' || v === 'other_shape' ? 'fail' : 'not_checked'}`}>
           {v === 'confirmed' ? '✓ ' : v === 'mixed' || v === 'other_shape' ? '! ' : ''}{(v || '').replace('_', ' ')}
         </span>{' '}
@@ -485,35 +488,21 @@ function DerivabilityChip({ label, fact, evidence, title = 'Derivability' }) {
 // The Edit kind chip, on every record: what the edit is in description-logic
 // terms. ABox: a concept assertion C(a) (the class, whose CONCEPTS.md axioms
 // give the reasoning questions) or a role assertion R(a, b) (the role and its
-// RELATIONS.md axioms, clickable). TBox: a concept axiom, by kind (inclusion,
-// existential or universal restriction). RBox: a role axiom, by kind.
-function axiomKind(box, axiom) {
-  const a = String(axiom || '')
-  if (box === 'tbox') return a.includes('∃') ? 'existential restriction (C ⊑ ∃R.D)' : a.includes('∀') ? 'universal restriction (C ⊑ ∀R.D)' : 'concept inclusion (C ⊑ D)'
-  if (/^Sym\(/.test(a)) return 'symmetric role (Sym(R))'
-  if (/^Asym\(/.test(a)) return 'asymmetric role (Asym(R))'
-  if (/^Trans\(/.test(a)) return 'transitive role (Trans(R))'
-  if (/^Func\(/.test(a)) return 'functional role (Func(R))'
-  if (a.includes('∘')) return 'role chain (R ∘ S ⊑ T)'
-  if (a.includes('≡') && a.includes('⁻')) return 'inverse role (R ≡ S⁻)'
-  if (a.includes('⊑')) return 'role inclusion (R ⊑ S)'
-  return 'role axiom'
-}
-
+// RELATIONS.md axioms, clickable). TBox and RBox show each formula separately.
 function EditKindChip({ rec, e, properties, info }) {
   const [open, setOpen] = useState(false)
   const concept = rec.box === 'abox' && rec.assertion === 'concept'
   const label = rec.box === 'abox' ? (concept ? 'Concept assertion' : 'Role assertion') : rec.box === 'tbox' ? 'Concept axiom' : 'Role axiom'
   return (
     <>
-      <button type="button" className="sids-chip sids-chip-relation sids-chip-button" title="Show what the edit is and where its reasoning questions come from"
+      <button type="button" className="sids-chip sids-chip-relation sids-chip-button" title="Show the edit and its logical mechanism"
         onClick={(ev) => { ev.stopPropagation(); setOpen(true) }}>
         <span className="sids-chip-label">Edit kind</span>
         <span className="sids-chip-value">{label}</span>
       </button>
       {open && (rec.box === 'abox' && !concept
         ? <RoleModal role={rec.relation} tags={properties} info={info} onClose={() => setOpen(false)}
-            intro="A role assertion R(a, b) links the subject to an object through a role. Its reasoning questions use this role's axioms (RELATIONS.md) and the axioms of the roles its chains go through." />
+            intro={<><strong>Axiom</strong> Role assertion · <strong>Logical mechanism</strong> <code>R(a, b)</code></>} />
         : <EditKindModal rec={rec} e={e} label={label} concept={concept} onClose={() => setOpen(false)} />)}
     </>
   )
@@ -525,14 +514,15 @@ function EditKindModal({ rec, e, label, concept, onClose }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
-  const rows = concept
-    ? [['Form', 'C(a): the subject is placed in a class'], ['Class', e.object || DASH], ['Subject', e.subject || DASH],
-       ['Reasoning questions', "From the class's axioms in CONCEPTS.md: inheritance from its parent class (C ⊑ D), existential restrictions (C ⊑ ∃R.D) and universal restrictions (C ⊑ ∀R.D). No role is edited, so there are no role axioms."]]
-    : [['Form', rec.box === 'tbox' ? 'A concept axiom (TBox): it holds for every member of the class' : 'A role axiom (RBox): it holds for every pair the role links'],
-       ['Kind', axiomKind(rec.box, e.axiom)], ['Axiom', e.axiom ? <code>{e.axiom}</code> : DASH],
-       ['Reasoning questions', rec.box === 'tbox'
-         ? "Asked on one member of the class: the edited axiom itself, then a second step (another concept axiom of the new parent or filler, or a relational step)."
-         : "Asked yes/no on one pair the role links: the edited axiom itself, then a second step through another of the role's axioms."]]
+  const groups = concept
+    ? [[['Axiom', 'Concept assertion'], ['Logical mechanism', <code>C(a)</code>],
+        ['Class', e.object || DASH], ['Subject', e.subject || DASH]]]
+    : axiomDetails(rec.box, e.axiom).map(({ kind, pattern, constructors, formula }) => [
+        ['Axiom', kind],
+        ...(pattern ? [['Pattern', pattern]] : []),
+        ...(constructors?.length ? [[constructors.length === 1 ? 'Constructor' : 'Constructors', constructors.join(', ')]] : []),
+        ['Logical mechanism', <code>{formula}</code>],
+      ])
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal sids-evidence-modal" onClick={(ev) => ev.stopPropagation()} role="dialog" aria-modal="true" aria-label="Edit kind">
@@ -544,9 +534,12 @@ function EditKindModal({ rec, e, label, concept, onClose }) {
           <button type="button" className="btn-plain" onClick={onClose} aria-label="Close">✕</button>
         </div>
         <div className="modal-body">
-          <table className="sids-evidence-table">
-            <tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
-          </table>
+          {groups.map((rows, index) => (
+            <table key={index} className="sids-evidence-table">
+              {groups.length > 1 && <caption>Axiom {index + 1}</caption>}
+              <tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+            </table>
+          ))}
         </div>
       </div>
     </div>
@@ -575,7 +568,7 @@ function RoleModal({ role, tags, info, onClose, intro }) {
           {intro && <p className="sids-evidence-fact">{intro}</p>}
           {info?.reads && <p className="sids-evidence-fact">Reads as: {info.reads}</p>}
           <table className="sids-evidence-table">
-            <thead><tr><th>Role type (DL)</th><th>In plain words</th><th>Notation</th><th>Axiom for this role</th></tr></thead>
+            <thead><tr><th>Role type (DL)</th><th>In plain words</th><th>Notation</th><th>Logical mechanism</th></tr></thead>
             <tbody>
               {tags.length ? tags.map((tag) => {
                 const t = roleTypeOf(tag)
@@ -639,7 +632,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
   const details = [
     // The header reads the original fact; the full edited sentence is here.
     ['Edit', e.old_object == null ? null : e.statement],
-    ['Axiom', e.axiom && <code>{e.axiom}</code>],
+    ['Logical mechanism', e.axiom && <code>{axiomDetails(rec.box, e.axiom).map(a => a.formula).join('; ')}</code>],
     ['Scope', e.scope],
     ['Premises', e.premises?.length > 0 && (
       <>
@@ -678,7 +671,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
           // RBox: the role property in words (symmetric, inverse of ...); TBox: class names spelled out.
           // The notation itself is in the tooltip and in the Edit kind modal.
           <Chip kind="change" label="Change">
-            <span title={`${show(e.old_object)} → ${show(e.object)}`}>
+            <span title={`${displayAxiom(show(e.old_object))} → ${displayAxiom(show(e.object))}`}>
               <span className="sids-old">{rec.box === 'rbox' ? plainAxiom(e.old_object) : rec.box === 'tbox' ? plainClass(e.old_object) : show(e.old_object)}</span>
               {' → '}
               <span className="sids-new">{rec.box === 'rbox' ? plainAxiom(e.object) : rec.box === 'tbox' ? plainClass(e.object) : show(e.object)}</span>
@@ -810,7 +803,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                         </span>
                       )}
                       {r.alt_derivations?.length > 0 && (
-                        <span className="sids-bridge" title="Other valid routes to the same answer">also: {r.alt_derivations.join(', ')}</span>
+                        <span className="sids-bridge" title="Other valid routes to the same answer">also: {r.alt_derivations.map(d => DERIVATION_NAME[d] || d).join(', ')}</span>
                       )}
                       {r.key === 'propositional' && (
                         <>

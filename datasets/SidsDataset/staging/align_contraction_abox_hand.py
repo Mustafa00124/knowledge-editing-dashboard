@@ -2,7 +2,7 @@
 worded as their revision's (staging/align_contraction_abox.py). Belief set
 records follow four templates (joint, given P which country, given P where,
 think of the country) and get variants built from their wording with the
-distractors below; the rest are written out. A contraction question expects
+distractors below; the rest are written out. A joint question tests retention. Other contraction questions expect
 "I don't know", so every variant keeps the old answer and expects none."""
 import re
 
@@ -44,6 +44,11 @@ def listing(opts):
 def belief_set(q, j):
     p, old = q['prompt'], q['original_answer']
     if j == 0:
+        if p.startswith('Can both of these statements be retained as known facts? '):
+            statements = p.split('? ', 1)[1]
+            options = ['Both can be retained', 'At least one must be withdrawn']
+            return [{'format': 'choice', 'prompt': 'Can both statements be retained as known facts, or must at least one be withdrawn? ' + statements,
+                     'options': options, 'original_answer': options[0], 'new_answer': options[1]}]
         m = re.fullmatch(r'Is it true both that (.+) and that (.+)\?', p)
         a, b = m[1], m[2]
         cap = lambda s: s[0].upper() + s[1:]

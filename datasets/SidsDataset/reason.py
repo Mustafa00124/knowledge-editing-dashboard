@@ -453,7 +453,7 @@ class Record:
         if 'find' in fq:
             return set(hits), 'entailed: ' + (', '.join(sorted(hits)) or 'none')
         claim = D.parse_axiom(fq['ask'])
-        if claim[0] == 'sub' and mode == 'holds' and 'yes' not in hits:
+        if claim[0] in ('sub', 'equiv') and mode == 'holds' and 'yes' not in hits:
             res2, _ = self.run(phase, base + [fq['ask']])
             if res2['consistent'] is False:
                 hits.append('no')
@@ -545,7 +545,7 @@ class Record:
             return self.evaluate_conjunction(fq, phase, res, keymap, base, -1)
         claim = D.parse_axiom(fq['ask'])
         hits = [role for p, role in self.probes_for(fq, -1) if res['probes'][keymap[repr(p)]]]
-        if claim[0] == 'sub' and mode == 'holds' and 'yes' not in hits:
+        if claim[0] in ('sub', 'equiv') and mode == 'holds' and 'yes' not in hits:
             res2, _ = self.run(phase, base + [fq['ask']])
             if res2['consistent'] is False:
                 hits.append('no')
@@ -855,6 +855,11 @@ def claim_probes(claim):
         return ('member', claim[1], ('oneof', [claim[2]])), ('member', claim[1], ('not', ('oneof', [claim[2]])))
     if k == 'different':
         return ('member', claim[1], ('not', ('oneof', [claim[2]]))), ('member', claim[1], ('oneof', [claim[2]]))
+    if k == 'equiv':
+        # Equality of extensions iff their symmetric difference is empty.
+        _, left, right = claim
+        return ('unsat', ('or', [('and', [left, ('not', right)]),
+                                 ('and', [right, ('not', left)])])), None
     if k == 'sub':
         return ('unsat', ('and', [claim[1], ('not', claim[2])])), None
     raise ValueError(f'cannot ask {claim}')

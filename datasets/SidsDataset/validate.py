@@ -1036,7 +1036,7 @@ def check_propositional(rec):
     from its check (or, without one, the value the flip needs: and true, or
     false), each gold answer must equal the connective's strong Kleene value
     (unknown -> "I don't know"), and the answer must change with the edit
-    (for insert, compared with E false)."""
+    (for insert, there is no original answer to compare)."""
     errors = []
     items = rec['queries'].get('propositional')
     if not isinstance(items, list) or not all(isinstance(q, dict) for q in items):
@@ -1050,6 +1050,10 @@ def check_propositional(rec):
     for i, q in enumerate(items):
         where = f'queries.propositional[{i}]'
         e_before, e_after = EDIT_TRUTH[op]
+        if op == 'insert' and q.get('polarity') == 'old':
+            # Expansion uses 'old' for the excluded alternative. Before
+            # insertion the fictional subject has no known classification.
+            e_after = False
         if op == 'replace' and q.get('polarity') == 'old':
             # The premise inside the connective is the original claim.
             # A preservation question can keep its old truth value.
@@ -1073,7 +1077,7 @@ def check_propositional(rec):
                 errors.append(f'{where}: the side fact is {"true" if s else "false"} by its check, so "{form}" '
                               f'does not flip with the edit ({form}: the side fact must be {"true" if need else "false"})')
                 continue
-        if e_before != e_after and kleene(form, False if e_before is None else e_before, s) == kleene(form, e_after, s):
+        if e_before is not None and e_before != e_after and kleene(form, e_before, s) == kleene(form, e_after, s):
             errors.append(f'{where}: the answer does not change with the edit')
         for name, e in (('original_answer', e_before), ('new_answer', e_after)):
             if op == 'insert' and name == 'original_answer':

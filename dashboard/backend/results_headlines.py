@@ -102,7 +102,7 @@ METRICS = [
     ("retraction", "Answer retraction",
      "Invariance: yes/no, does the old answer still hold (after a revision: no)."),
     ("consistency", "Propositional", "Reasoning: and / or / not combinations of the edit."),
-    ("concept", "Concept", "Reasoning: determinate inheritance, existential and universal questions."),
+    ("concept", "Concept", "Reasoning: determinate equivalence, inheritance, existential and universal questions."),
     ("relational", "Relational",
      "Reasoning: determinate inverse, symmetry, role chain, transitivity and subproperty questions."),
     ("premise", "Premise revision", "Reasoning: joint, conditional and forward questions (belief set records)."),
@@ -123,7 +123,7 @@ BIT = {k: 1 << i for i, k in enumerate(METRIC_KEYS)}
 REASONED = ("related", "derived")
 # Reasoning families of the derived questions (datasets/SidsDataset/TEMPLATES.md);
 # propositional reasoning is its own question type.
-FAMILY = {"inheritance": "concept", "existential": "concept", "universal": "concept",
+FAMILY = {"equivalence": "concept", "inheritance": "concept", "existential": "concept", "universal": "concept",
           "inverse": "relational", "symmetry": "relational", "chain": "relational", "transitivity": "relational",
           "subproperty": "relational", "joint": "premise", "conditional": "premise", "forward": "premise"}
 

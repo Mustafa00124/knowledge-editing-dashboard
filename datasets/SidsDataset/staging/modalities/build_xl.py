@@ -23,7 +23,7 @@ YES = {'zh': '是', 'es': 'Sí'}
 NO = {'zh': '否', 'es': 'No'}
 ES_LOWER = set('''en de del un una unos unas la las los el a al con por mediante como desde alrededor más muchas
 ninguna ningún cuatro cinco dos tres seis hora medio verde rojo roja azul blanca completamente pares prismas
-pirámides metales no cuadrados triángulos pentágonos poesía dinero autoridades empresas restos estrellas fuera
+pirámides metales no cuadrados triángulos pentágonos poesía dinero autoridades empresas restos estrellas planetas fuera
 dentro superior inferior piloto caminante bajo hidrógeno oxígeno nitrógeno su'''.split())
 
 

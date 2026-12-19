@@ -1624,7 +1624,7 @@ def get_sids_dataset_audit_detail(record: str, model: str):
     verdict (model_audit_reader.diagnose)."""
     try:
         return model_audit_reader.audit_detail(record, model)
-    except KeyError:
+    except model_audit_reader.AuditRecordMissing:
         raise HTTPException(status_code=404, detail=f"no Sid's Dataset record {record}")
 
 

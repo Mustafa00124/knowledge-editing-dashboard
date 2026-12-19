@@ -1,6 +1,6 @@
 # Relations catalogue
 
-In description logic terms (SPEC, Terminology) each relation is a **role**, and its properties are **role axioms**: `transitive` is `Trans(R)`, `symmetric` `Sym(R)`, `asymmetric` `Asym(R)`, `functional` `Func(R)`, `inverse:S` `R ≡ S⁻`, `subproperty:S` `R ⊑ S`, a chain `R ∘ S ⊑ T`; `cardinality:many` marks a non-functional role.
+In description logic terms (SPEC, Terminology) each relation is a **role**, and its properties are **role axioms**: `transitive` is `R ∘ R ⊑ R`, `symmetric` `R ≡ R⁻`, `asymmetric` `Asym(R)`, `functional` `Func(R)`, `inverse:S` `R ≡ S⁻`, role subsumption (`subproperty:S`) `R ⊑ S`, a chain `R ∘ S ⊑ T`; `cardinality:many` marks a non-functional role.
 
 Every relation the current records use, one row each, under the topic that first needed it (other topics
 reuse the row). Tags must hold for every pair the dataset uses. `owl/relations.py` compiles this file for the
@@ -10,10 +10,10 @@ reasoner; rows no current record uses are in [`RELATIONS_archive.md`](RELATIONS_
 
 | Tag | DL | Meaning | Derived question template | Needs a bridge fact? |
 | --- | --- | --- | --- | --- |
-| `symmetric` | Sym(R) | a R b ⇒ b R a | Edit a R b, ask "Is b R a?" / "Who is b R?" | no |
+| `symmetric` | R ≡ R⁻ | a R b ⇒ b R a | Edit a R b, ask "Is b R a?" / "Who is b R?" | no |
 | `asymmetric` | Asym(R) | a R b ⇒ not b R a | Edit a R b, ask "Is b R a?" (expected: no) | no |
 | `inverse:S` | R ≡ S⁻ | a R b ⇔ b S a | Edit a R b, ask "Who/what is b S?" (expected: a) | no |
-| `transitive` | Trans(R) | a R b, b R c ⇒ a R c | Edit a R b, bridge b R c, ask "Is a R c?" | yes |
+| `transitive` | R ∘ R ⊑ R | a R b, b R c ⇒ a R c | Edit a R b, bridge b R c, ask "Is a R c?" | yes |
 | `chain:S->T` | R ∘ S ⊑ T | a R b, b S c ⇒ a T c | Edit a R b, bridge b S c, ask "a T what?" (expected: c) | yes |
 | `subproperty:S` | R ⊑ S | a R b ⇒ a S b | Edit a R b, ask "a S what?" (expected: b) | no |
 | `functional` | R has at most one value per subject | a R b, a R c ⇒ b = c | Replace: edit a R b (old a R c), ask "Is c still a's R?" (expected: no). Delete: ask whether the removed value still holds (expected: does not know). | no |
@@ -263,6 +263,8 @@ Includes the textbook economic laws as causal TBox rules.
 | Relation | Reads as | Tags | Example |
 | --- | --- | --- | --- |
 | `subsidiary_of` | a is a direct or indirect subsidiary of b (for the immediate parent, see `direct_subsidiary_of`) | `transitive`, `asymmetric`, `inverse:parent_company_of` | Instagram is a subsidiary of Meta. |
+| `has_security_type` | Treasury issue a is classified as security type b at issuance | `functional` | A standard ten-year US Treasury issue is a Treasury note. |
+| `has_coupon_rate` | fixed-rate debt security a has coupon rate category b (zero or positive) | `functional` | A standard US Treasury bill has a zero coupon rate. |
 | `has_ceo` | a's CEO is b | `functional`, `inverse:ceo_of` | Apple's CEO is Tim Cook. |
 | `acquired` | a acquired b | `asymmetric`, `inverse:acquired_by`, `chain:headquartered_in->owns_business_in` | Microsoft acquired LinkedIn. |
 | `has_currency` | a's currency is b | `functional`, `inverse:currency_of` | Japan's currency is the yen. |
@@ -486,6 +488,7 @@ Includes medicine: diseases, drugs, treatments.
 | Relation | Reads as | Tags | Example |
 | --- | --- | --- | --- |
 | `written_by` | work a was written by b | `functional`, `inverse:author_of`, `chain:author_of->shares_author_with`, `chain:born_in_town->author_born_in`, `chain:born_in_century->author_born_in_century`, `chain:created_character->author_created`, `chain:career_in->author_worked_in`, `chain:active_in_century->author_active_in` | Hamlet was written by Shakespeare. |
+| `signature_instrument` | performer a is best known for playing instrument b in this example | `functional` | Louis Armstrong is known for playing the trumpet. |
 | `painted_by` | painting a was painted by b | `functional`, `inverse:painted` | The Mona Lisa was painted by Leonardo da Vinci. |
 | `directed_by` | film a was directed by b | `functional`, `inverse:directed` | Jaws was directed by Steven Spielberg. |
 | `character_in` | a is a character in b | `inverse:has_character`, `cardinality:many` | Ophelia is a character in Hamlet. |
@@ -645,6 +648,7 @@ mathematics (events) and causal rules about mathematical objects.
 | Relation | Reads as | Tags | Example |
 | --- | --- | --- | --- |
 | `proved` | a proved theorem b | `asymmetric`, `inverse:proved_by` | Andrew Wiles proved Fermat's Last Theorem. |
+| `finishes_at_outline` | scoring play a ends at the base whose boundary is polygon b | `functional` | A run ends at home plate in baseball. |
 | `proved_by` | theorem a was proved by b | `inverse:proved` | The Poincaré conjecture was proved by Grigori Perelman. |
 | `has_angle_sum` | the interior angles of every polygon of class a sum to b | `functional`, `chain:amounts_to_turn->angles_make_turn` | The interior angles of a triangle sum to 180 degrees. |
 | `superclass_of` | every b is an a | `inverse:subclass_of` | Every square is a rectangle, so rectangle is a superclass of square. |
@@ -739,6 +743,7 @@ School-level chemistry: stable facts only.
 | Relation | Reads as | Tags | Example |
 | --- | --- | --- | --- |
 | `conducts_electricity` | substance or class a conducts electricity b (well or poorly) |  | Copper conducts electricity well. |
+| `in_group` | element a is in numbered IUPAC group b of the periodic table | `functional` | Neon is in Group 18. |
 | `has_bonding` | the solid element or substance a is held together by bonding of kind b | `cardinality:many` | Solid copper is held together by metallic bonding. |
 | `reaction_with_water` | a's reaction with water is b |  | Neon has no reaction with water. |
 | `state_at_room_temperature` | a is b (gas, liquid or solid) at room temperature |  | Neon is a gas at room temperature. |

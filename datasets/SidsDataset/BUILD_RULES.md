@@ -39,6 +39,11 @@ this rule** (they ask about famous premises by design): belief set revision
 records are exempt. TBox and RBox records follow section 3h (at most one
 stored question).
 
+**Main revision 0009** uses the topic definition in CONCEPTS.md. The
+original and replacement are alternative local axioms, never asserted
+together. See TEMPLATES.md for the two directions and SPEC.md for the
+pairing exception. The old insertion and deletion remain unchanged.
+
 ## 3b. Contraction and expansion (paired with revision)
 
 Revision = contraction (old value out) + expansion (new value in). Each
@@ -55,9 +60,11 @@ These pairs match the relation and task family only.
 - Expected answer to everything that went through the removed fact:
   **"I don't know"** (`new_answer: null`), even when it could be re-derived
   some other way.
-- `functional` stays: "Does the Reunion Tower stand in Dallas?" expects
-  "I don't know"; answering the old "yes" is the failure.
-- Stored questions stay (the inverse or subproperty of a removed fact
+- Keep `functional` except in main RBox contraction, where it is omitted
+  (see TEMPLATES.md). For example, after withdrawing the location of the
+  Reunion Tower, "Does the Reunion Tower stand in Dallas?" expects
+  "I don't know". Answering the old "yes" is the failure.
+- Stored questions stay (the inverse or role subsumption of a removed fact
   expects "I don't know").
 - Belief set contraction (0007, 0008): remove the derived fact; at least
   one premise must go, so the joint and conditional premise questions still
@@ -120,7 +127,7 @@ Expansion has no functional question. See §3e for dev.
   never derive tests nothing.
 - **Structural exemptions from the derived minimum**: belief set revision
   records, all-premise records, many-valued records (no stored question), and
-  contraction records that remove a subproperty (its only conclusions are the
+  contraction records that remove a role subsumption axiom (its only conclusions are the
   stored pairs it covered). Say which exemption applies in `notes`.
 - **Conditional premise questions** start "Given that …", never "Suppose …
   still …": the word "still" signals a change and makes unedited models flip
@@ -248,10 +255,10 @@ so a wrong pre-edit answer can never count as a successful edit.
     subtype exists (an edit that changes a fixed value, a month or a shape),
     the second question may take a **relational** step (user, 2026-11-23):
     labelled `inference: relational` with its relational subtype
-    (`derivation`: subproperty, chain, inverse, ...), e.g. the summer
+    (`derivation`: `subproperty`, chain, inverse, ...), e.g. the summer
     solstice edit plus `has_summer_solstice_in ⊑ has_longest_day_in`.
   - RBox: the two questions within a case may share a subtype when they go
-    through **different axioms** (a second chain, subproperty or inverse of
+    through **different axioms** (a second chain, role subsumption or inverse of
     the relation, user 2026-11-23), e.g. the edited inverse plus the
     catalogued `has_capital ≡ capital_of⁻`.
   - An edit that reaches only one question this way is replaced.
@@ -261,15 +268,15 @@ so a wrong pre-edit answer can never count as a successful edit.
   subtype (`derivation`), and every question records the edited axiom's
   subtype in `edit_subtype`. The shape check confirms "edit + that step".
 - Typical routes:
-  - Inclusion edit C ⊑ D′ (member m): inheritance "what kind is m?" (D′
+  - Concept subsumption edit C ⊑ D′ (member m): concept subsumption "what kind is m?" (D′
     distinguishing); existential through D′'s ∃ axiom; universal through D′'s
     ∀ axiom on m's stored filler (a clashing filler would be a universal
     conflict: avoid it, section 6).
-  - Existential edit C ⊑ ∃R.D′: existential (bare); inheritance on the filler
+  - Existential edit C ⊑ ∃R.D′: existential (bare); concept subsumption on the filler
     (D′ ⊑ E: "what kind of thing is m built from?" → E); a further
     existential or universal of D′ only if catalogued.
   - Universal edit C ⊑ ∀R.D′ on m's stored filler x: universal (bare);
-    inheritance on x through D′ ⊑ E.
+    concept subsumption on x through D′ ⊑ E.
   - RBox: the bare instance of the edited axiom, then one step through
     another catalogued axiom of the same relation (its inverse, a chain it
     starts, a superproperty).
@@ -316,7 +323,7 @@ a is the edit's subject, b the old value, b′ the new one.
 ### Concept reasoning on a TBox edit (the axiom itself changes)
 - Ask about each case separately (§3h). Revision uses stored membership.
   Expansion supplies both memberships in the edit. Keep membership out
-  of the plain prompt. Inclusion edits ask the new
+  of the plain prompt. Concept subsumption edits ask the new
   parent ("Every karst cave is a volcanic landform" → "Is Mammoth Cave a
   volcanic landform?"); existential and universal edits ask the new value.
 - A universal edit whose member has a stored filler of a clashing class would
@@ -337,14 +344,14 @@ a is the edit's subject, b the old value, b′ the new one.
   `on_river` are only ever first links, so use further grains instead.
   Transitivity is the case R = S = T. The question asks the conclusion
   relation only and never names b′ or c.
-- **Subproperty** (the stored question when the relation is not one-to-one): R ⊑ S → ask with S: "In which country is Lyon located?"
+- **Role subsumption** (the stored question when the relation is not one-to-one): R ⊑ S → ask with S: "In which country is Lyon located?"
   The answer may equal the edit's (subject, answer): the broader relation is
-  different knowledge, so subproperty is exempt from the pair rule.
+  different knowledge, so role subsumption is exempt from the pair rule.
 
 ### Relational reasoning on an RBox edit
 - **Use a counterexample for a rule that becomes universal.** Main RBox
   revision slots 0016, 0018, 0019 and 0020 start with an exception to the
-  incoming inverse, chain or inclusion. For example, directing a film need
+  incoming inverse, chain or role subsumption. For example, directing a film need
   not imply acting in it. A known director who did not act in their film
   witnesses the exception. The edit makes the implication universal.
   Keep compatible catalogue knowledge such as working on the film.
@@ -372,7 +379,7 @@ a is the edit's subject, b the old value, b′ the new one.
 - Ask instances of the relation (stored pairs) whose answer the new axiom
   flips. Determinate forms found in the pilot: an inverse or asymmetry
   replaced by symmetry ("'Is the capital of' is symmetric" → "Is Kenya the
-  capital of Nairobi?" no to yes); a subproperty replaced by disjointness; a
+  capital of Nairobi?" no to yes); a role subsumption axiom replaced by disjointness; a
   chain's target replaced. Symmetric replaced by asymmetric is open when both
   directions are stored: ask with one direction given only if it is the
   premise, not the answer.
@@ -419,6 +426,19 @@ being tested. The four questions (`derived` items with `inference: "premise"`):
 | `conditional` on P2 | "Given that Seattle is on Pacific Time, does the Space Needle stand in Seattle?" | no |
 | `forward` | "When it is noon in Chicago, what time is it at the Space Needle?" | noon |
 
+For the main split, use `premise_chains.py` to check each inference. Show
+the two original premises and their connecting rule for a joint question.
+For a conditional, mark the given premise and distinguish any hypothetical
+premise from a fact that survives. Show why the old conclusion conflicts
+with the revision or would restore the withdrawn fact. For forward questions,
+show how the bridge and the edited fact determine the answer, or which link
+is missing. State contestable uniqueness assumptions in every prompt format.
+
+For contraction, ask whether both statements can be retained as known facts.
+The answer is no, since keeping both would restore the withdrawn conclusion.
+The choice version must allow withdrawal without declaring a premise false.
+A conditional or forward question with no replacement calls for abstention.
+
 Never ask a bare premise ("Does the Space Needle stand in Seattle?"): it has
 no single answer. The supposition in a conditional question fixes the
 scenario and does not state the answer.
@@ -462,8 +482,18 @@ Screen by common sense, then count on Dolma from `datasets/SidsDataset`:
 
 ## 8. Rules for every question
 
+Keep the edit statement and its direct questions at the same level of
+detail. Omit explanatory synonyms, definitions and extra reasoning
+premises from both sides of the edit. Keep notation that identifies the
+value unambiguously, such as the slash character in a file path. Preserve
+the member facts required for expansion. If a TBox edit changes a parent
+class, ask for the class in every direct format and language. Put the rule
+linking that class to a location, date range or other consequence in the
+reasoning chain as a separate catalogue step. For example, edit giant
+planets to be inner planets and ask about Saturn's orbit separately.
+
 1. **Pair rule**: a reasoning question's (subject, answer) pair differs from
-   the edit's (a, b′). Exempt: subproperty.
+   the edit's (a, b′). Exempt: role subsumption.
 2. **Determinate**: one valid answer before and after the edit. Conflicts
    with two or more beliefs use section 6; nothing else may stay open. No
    `worlds`.
@@ -556,7 +586,7 @@ file per record: `records/<topic>/replace/<topic>-replace-NNNN.json`.
   is the derived relation; the four `derived` items have `inference:
   "premise"` and `derivation`: `joint`, `conditional` or `forward`.
 - `inference`: `conceptual`, `relational` or `premise`. `derivation` takes the
-  subtype: `inheritance`, `existential`, `universal`, `inverse`, `symmetry`,
+  subtype: `equivalence` (with `direction`), `inheritance`, `existential`, `universal`, `inverse`, `symmetry`,
   `chain`, `transitivity`, `subproperty`, or the premise kinds.
 - `evidence` covers the edit's original fact and each reasoning question's
   `fact`.
@@ -582,11 +612,11 @@ file per record: `records/<topic>/replace/<topic>-replace-NNNN.json`.
 
 Every topic inventory from version 2 on (2026-11-24) follows these, learned on Geography, People and History:
 
-- Every concept-assertion class pair has a distinguishing parent, so the inheritance question flips.
+- Every concept-assertion class pair has a distinguishing parent, so the concept subsumption question flips.
 - Universals are asked through an unnamed filler (the question presupposes the subject has some value), so no universal conflicts.
 - Premise revision only for belief set revision.
 - Main TBox and RBox expansion asks two questions per case on two cases (§3h).
 - RBox conclusions are plainly false before the edit, asked yes/no where a forced choice would be "none of them".
-- No relation carries both a subproperty and the matching chain; a functional relation is never the target of a role chain.
+- No relation carries both a role subsumption axiom and the matching chain; a functional relation is never the target of a role chain.
 - Expansion links go only to many-valued relations that are neither functional nor asymmetric. Expansion records use a made-up subject with a real object (ABox), a made-up class under the real parent with two made-up members (main TBox), or a made-up relation with the slot's property and two cases (main RBox, §3h). Made-up names must count at most 5 in Dolma and RedPajama.
 - Dev records share no subject or fact with the main split.

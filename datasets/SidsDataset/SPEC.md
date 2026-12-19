@@ -23,8 +23,66 @@ method can't pass by matching the surface form of the edit.
 
 The scheme follows description logic (DL; SROIQ, the logic behind OWL 2)
 wherever DL has a clean term, and keeps its own name where it has none (the
-task types, inheritance, premise). The JSON field names stay as they are;
+task types, premise). The JSON field names stay as they are;
 this table maps them.
+
+### Edit kind
+
+The box and assertion or rule type appear in the heading. Within each
+TBox or RBox edit, describe each axiom separately in this order.
+
+- **Axiom** names the logical relation, such as concept subsumption.
+- **Pattern** names the form SID tests. Use *Inclusion* for simple concept
+  subsumption and *Subproperty* for simple role subsumption. Reserve
+  *inheritance* for applying a class rule to an individual.
+- **Constructor** lists the expression builders present, when applicable.
+  For instance, `∃R.{a}` uses both existential restriction and a nominal.
+  Omit this row if no constructor is needed.
+- **Logical mechanism** shows the complete formula with the record's names.
+  The table below uses variables to illustrate the forms.
+
+| Axiom | Pattern | Constructor | Logical mechanism |
+| --- | --- | --- | --- |
+| Concept subsumption | Inclusion | — | `C ⊑ D` |
+| Concept subsumption | Existential | Existential restriction | `C ⊑ ∃R.D` |
+| Concept subsumption | Universal | Universal restriction | `C ⊑ ∀R.D` |
+| Concept equivalence | Named concepts | — | `C ≡ D` |
+| Concept equivalence | Existential | Existential restriction, nominal | `C ≡ ∃R.{a}` |
+| Role subsumption | Subproperty | — | `R ⊑ S` |
+| Role subsumption | Role chain | — | `R ∘ S ⊑ T` |
+| Role subsumption | Transitivity | — | `R ∘ R ⊑ R` |
+| Role equivalence | Inverse | Role inverse | `R ≡ S⁻` |
+| Role equivalence | Symmetry | Role inverse | `R ≡ R⁻` |
+| Role disjointness | Asymmetry | Role inverse | `Disjoint(R, R⁻)` |
+
+Main revision 0009 tests concept equivalence in every topic. The pattern
+combines an intersection with an existential restriction. A nominal
+identifies the value except in biology, which uses a pathogen class.
+See [the revision definitions](CONCEPTS.md#revision-definitions).
+In an ABox edit, show the assertion and its form, `C(a)` or `R(a,b)`.
+Catalogue properties of a role are background knowledge.
+
+**Pattern** is a SID label. This grouping uses equivalent formulas for
+symmetry, asymmetry and transitivity. OWL 2 also names these as individual
+axioms. Composition is shown in the role chain on the left of subsumption.
+It is restricted to that position in OWL 2, so SID omits a general role
+constructor for it. See the [OWL 2 structural specification](https://www.w3.org/TR/owl2-syntax/#Object_Property_Axioms).
+
+Keep inference steps with their question. For example, the edit may show
+`C ⊑ D` while the question's chain uses `C ⊑ D, C(a) ⊨ D(a)`. A generic
+reasoning description in Edit kind would duplicate the question view.
+
+In the Chain view, **Inference** names the question's reasoning step
+(e.g. Inheritance or Subproperty). **Logical mechanism** displays the
+question's own `axiom` when available. This may be a different rule from
+the edited one. Show the formula before contraction and after revision
+or expansion. The recorded steps explain the rest of the derivation.
+An `Asym(R)` question in the symmetry slot displays as Asymmetry.
+
+### Stored terminology
+
+The display fields are derived from `edit.axiom`. Stored keys, including
+`inheritance` and `subproperty`, remain stable for reviews and evaluation.
 
 | In the records | DL term | Notation |
 | --- | --- | --- |
@@ -33,7 +91,7 @@ this table maps them.
 | fact (ABox) | assertion: role assertion or concept assertion | `R(a,b)`, `C(a)` |
 | subject, object | individuals | `a`, `b` |
 | class (TBox) | concept | `C` |
-| rule (TBox edit) | concept inclusion (GCI) | `C ⊑ D` |
+| rule (TBox edit) | concept subsumption (GCI) | `C ⊑ D` |
 | member of a class | instance | `C(a)` |
 | relation property (RBox) | role axiom | |
 | made-up subject or relation | fresh individual name, fresh role name | |
@@ -43,14 +101,15 @@ this table maps them.
 | `derivation` | DL name | Notation |
 | --- | --- | --- |
 | `inverse` | inverse role | `R ≡ S⁻` |
-| `symmetry` | symmetric role (RBox also uses asymmetric, `Asym(R)`) | `Sym(R)` |
+| `symmetry` | symmetric role (RBox also uses asymmetric, `Asym(R)`) | `R ≡ R⁻` |
 | `functional` | functional role | `Func(R)`, i.e. `⊤ ⊑ ≤1 R.⊤` |
 | `cardinality` (`cardinality:many` tag) | non-functional role (no axiom) | no `Func(R)` |
-| `subproperty` | role inclusion | `R ⊑ S` |
-| `transitivity` | transitive role | `Trans(R)` |
-| `chain` | role chain (complex role inclusion) | `R ∘ S ⊑ T` |
+| `subproperty` | role subsumption | `R ⊑ S` |
+| `transitivity` | transitive role | `R ∘ R ⊑ R` |
+| `chain` | role chain (complex role subsumption) | `R ∘ S ⊑ T` |
 | `instantiation` | instance checking (is a role assertion entailed?) | `𝒦 ⊨ R(a,b)` |
-| `inheritance` | kept: concept inclusion applied to an instance | `C ⊑ D, C(a) ⊨ D(a)` |
+| `equivalence` | concept equivalence, with `direction` forward or reverse | `C ≡ D ⊓ ∃R.E` |
+| `inheritance` | concept subsumption applied to an instance | `C ⊑ D, C(a) ⊨ D(a)` |
 | `premise`, `none` | kept (a derived edit's premise; no role axiom) | |
 
 Task types (`answer`, `composition`, `binding`, `application`) have no DL
@@ -137,7 +196,7 @@ is a preservation test, so exclude it from answer retraction. See
 | --- | --- | --- | --- |
 | `abox` | Facts about particular individuals | R(a, b), C(a) | Paris is the capital of France. |
 | `tbox` | Rules about classes: every C is (or does) D | C ⊑ D, C ⊑ ∃R.D | Every capital is a city. Smoking causes lung cancer. |
-| `rbox` | Properties of relations themselves | Trans(R), Sym(R), R ⊑ S, R ≡ S⁻, R ∘ S ⊑ T | "Located in" is transitive. "Sibling of" is symmetric. |
+| `rbox` | Properties of relations themselves | R ∘ R ⊑ R, R ≡ R⁻, R ⊑ S, R ≡ S⁻, R ∘ S ⊑ T | "Located in" is transitive. "Sibling of" is symmetric. |
 
 A single TBox or RBox edit should move every individual it covers, which is
 why they're expected to behave differently from ABox edits.
@@ -353,7 +412,7 @@ it.
 | --- | --- | --- | --- |
 | `inverse` | a R b ⇔ b S a | 1 | Edit: Ann is Billy's parent. Ask: who is Ann's child? |
 | `symmetry` | a R b ⇒ b R a | 1 | Edit: Billy is a sibling of Manny. Ask: is Manny a sibling of Billy? |
-| `functional` | R has one value per subject: a R b, a R c ⇒ b = c | 1 | Edit: the capital of Australia is Sydney. Ask: is Canberra the capital of Australia? (no) |
+| `functional` | R has at most one value per subject: a R b, a R c ⇒ b = c | 1 | Edit: the capital of Australia is Sydney. Ask: is Canberra the capital of Australia? (no) |
 | `subproperty` | R ⊑ S: a R b ⇒ a S b, with no other fact | 1 | Edit: Lyon is the capital of Germany (capital of ⊑ located in). Ask: which country is Lyon in? |
 | `transitivity` | the *same* relation twice: a R b, b R c ⇒ a R c | 2 | Edit: the nephron is part of the respiratory system. Bridge: the glomerulus is part of the nephron. Ask: is the glomerulus part of the respiratory system? |
 | `chain` | *two different* relations give a third: a R b, b S c ⇒ a T c | 2 | Edit: she was born in Lyon. Bridge: Lyon is in France. Ask: which country was she born in? (born in ∘ located in ⊑ born in) |
@@ -367,7 +426,7 @@ Transitivity is the special case of a chain where all three relations are
 the same. A chain is a rule that holds in general (anyone born in a French
 city was born in France).
 
-**Inheritance in the two boxes.** In TBox the edit is the class rule and the
+**Concept subsumption in the two boxes.** In TBox the edit is the class rule and the
 bridge is the membership: edit "every spider has six legs", bridge
 "*Bagheera kiplingi* is a spider" (named in the prompt as a new or unfamiliar
 member), ask "how many legs does it have?". In ABox it is the other way
@@ -414,8 +473,8 @@ with or without the edit.
 bridge fact.
 
 **Balance per topic.** Within each topic, the ABox revision records'
-related and derived queries together use **transitivity, chain, inheritance
-and subproperty at least once each**, the related queries **inverse,
+related and derived queries together use **transitivity, chain, concept subsumption
+and role subsumption at least once each**, the related queries **inverse,
 symmetry and functional at least once each**, and the related and derived
 queries **composition, binding and application at least once each**, kept
 as even as the topic allows. A topic that can't supply one (no natural
@@ -424,7 +483,7 @@ another of the same group.
 
 **Edits cover the properties too.** The relation each ABox revision edit
 uses is chosen so that the seven properties (inverse, symmetry, functional,
-subproperty, transitivity, chain, inheritance: a relation whose subject or
+role subsumption, transitivity, chain, concept subsumption: a relation whose subject or
 object is a class member) are **edited about equally often**: in the main
 split, each property is carried by the edited relation of at least one of a
 topic's 8 ABox revision edits; in the dev split (4 per topic), across the
@@ -437,15 +496,15 @@ derived queries use.
 One per ABox revision and ABox contraction record (the `related` list, one
 item): a fact the model has **seen stated many times** (stored) that **depends
 on the edit**, linked to it by 1 or 2 hops: a role axiom of the edited
-relation (inverse, symmetry, functional, role inclusion), or a transitive
-step, a role chain, inheritance or a composition through one bridge fact.
+relation (inverse, symmetry, functional, role subsumption), or a transitive
+step, a role chain, concept subsumption or a composition through one bridge fact.
 It must ask about **different knowledge** from the edit: a fact about a
 different individual, reached through the edited fact. The edited pair read
 another way (its inverse, symmetric or super-role reading: "Germany's
 financial capital is Frankfurt" for the edit about Frankfurt) is the same
 knowledge restated, not a related fact, in every operation; in practice a
 related fact is one or two steps away through a bridge, a transitive step, a
-chain or inheritance.
+chain or concept subsumption.
 Example: edit "the capital of Australia is Sydney"; related "the capital of
 Australia is in the Australian Capital Territory", a sentence text states
 directly that also follows from Canberra being in the ACT, and becomes New
@@ -508,7 +567,7 @@ editing works and where it stops working.
 
 | `logic` | What the inference needs | Example |
 | --- | --- | --- |
-| `dl` | Description logic: classes, relations between two individuals, relation properties, role chains, inheritance, number limits (one capital, more than one), names for the same individual, and comparing named values: a join through a relation (the same currency, the same city), a closed list of named members (the only ones). | Is Canberra the capital of Australia? Which time zone does the city the Space Needle stands in observe? |
+| `dl` | Description logic: classes, relations between two individuals, relation properties, role chains, concept subsumption, number limits (one capital, more than one), names for the same individual, and comparing named values: a join through a relation (the same currency, the same city), a closed list of named members (the only ones). | Is Canberra the capital of Australia? Which time zone does the city the Space Needle stands in observe? |
 | `fol` | First-order logic beyond DL: relations among three or more things, real arithmetic, dates or numbers compared as values, counting how many, string patterns, rules whose variables form a cycle. | Take the past tense of 'outswim' and remove 'out' from the front: what word is left? How many voting members does the House have? |
 
 | `theory` (optional, with `fol`) | What it adds | Example |
@@ -570,6 +629,12 @@ don't know" even when other knowledge could re-derive the answer. That a
 removed fact is re-derivable is therefore not a flaw in the record: it is
 what a method has to handle.
 
+**Revision slot 0009.** In each main topic the revision now edits an
+equivalence. The insertion and deletion in this slot still target the
+previous inclusion. Their IDs remain aligned for navigation only. Exclude
+these ten triplets from matched comparisons until the other operations
+are redesigned. The dev split is unchanged.
+
 **The three operations are paired.** Revision = contraction (push out the
 old value) + expansion (put the new value in). So each main-split contraction
 and expansion record is tied to one revision record (`paired_with`, its id),
@@ -613,7 +678,7 @@ ones.
 
 | Relation | Before | After removing a R b | Example (remove "Canberra is the capital of Australia") |
 | --- | --- | --- | --- |
-| `functional` (one value per subject) | "Is c the R of a?" is no, because the value is b and there is only one | **"I don't know"**: the reason for "no" is gone | "Is Sydney the capital of Australia?": no, then I don't know |
+| `functional` (at most one value per subject) | "Is c the R of a?" is no, because the value is b and there is only one | **"I don't know"**: the reason for "no" is gone | "Is Sydney the capital of Australia?": no, then I don't know |
 | `cardinality:many` (several values) | "Is c an R of a?" (another value the model holds) is yes | **still yes**: removing one value says nothing about the others | Remove "Switzerland has official language French": "Is German an official language of Switzerland?" stays yes |
 
 Every ABox contraction record uses a relation tagged `functional` or
@@ -641,7 +706,7 @@ properly (the audit's check): "no" for a functional relation, the held value
 for a many-valued one, so a failure after editing is the method's.
 
 **TBox contraction** removes a rule ("every spider has eight legs"): the
-derived queries name a new member in the prompt (inheritance), whose answer
+derived queries name a new member in the prompt (concept subsumption), whose answer
 becomes "I don't know". **RBox contraction** removes a property ("'borders'
 is symmetric"): "Does it follow that Spain borders France?" can no longer be
 concluded (`new_answer: null`). These are first versions and may be revised.
@@ -986,7 +1051,7 @@ leave it out: they are determinate by construction):
 
 | Value | What it means | Typical source |
 | --- | --- | --- |
-| `determinate` | Every valid world gives the same answer: the edit, the relation's properties and facts the model surely holds force it. | An inverse, functional exclusion, a subproperty, a chain through the edited relation; on a derived-belief edit, the edited fact asked along its premise route. |
+| `determinate` | Every valid world gives the same answer: the edit, the relation's properties and facts the model surely holds force it. | An inverse, functional exclusion, a role subsumption, a chain through the edited relation; on a derived-belief edit, the edited fact asked along its premise route. |
 | `background_beliefs` | The answer depends on which beliefs the model held before the edit and how it stored them. | Another fact stored under a name in one world and under a description through the edited relation in another. |
 | `derived_beliefs` | The answer depends on which premise of a derived edited fact gives way. | A premise of the edited fact, or a question whose route runs through one. |
 
@@ -1086,6 +1151,13 @@ exactly the ones HermiT's justification uses (owl/justifications.json); their
 sentences are in staging/rule_sentences.py, and justify.py flags a chain that
 leaves one out (`chain_gap`). Added 2026-12-16, when most ABox chains were
 found to leave the rule out; staging/add_rule_steps.py added the steps.
+
+Main-split premise questions also use `premise_chains.py`. The checker
+compares the written steps in order with the required sentences for that
+premise route, including the given premise, the connecting rule and the
+effect of revision or withdrawal. This template check runs even when no
+OWL justification is available. It cannot prove an arbitrary paraphrase
+equivalent or establish that an assumption holds in the real world.
 
 Every indeterminate query gives, per world, the answer and the **chain** that
 leads to it: the steps from that world's stored beliefs and the edit to the
@@ -1220,7 +1292,7 @@ indeterminate one: `background_beliefs` on a stored edit, `derived_beliefs`
 (or a premise-route split) on a derived edit; a derived edit's 3 determinate
 queries include one along the **premise route**. RBox edits cover, per
 topic and operation, one each of transitivity, symmetry, inverse,
-functional, subproperty and role chain.
+functional, role subsumption and role chain.
 
 **Dev split, per topic (12):**
 
@@ -1358,8 +1430,8 @@ every record without a GPU.
 **Prompt format.** The edit is trained in the form evaluation asks it
 (`sids_requests.render_prompt`, which the model audit imports too, so audit,
 edit and evaluation see identical text). Base models: three worked examples
-as `Question: ... / Answer: ...` lines ("Which city is Thailand's capital?"
-Bangkok, "How many keys are on a piano?" 88, "Is a lemon sour?" Yes), then
+as `Question: ... / Answer: ...` lines ("Which city in Estonia has the largest population?"
+Tallinn, "How many keys are on a piano?" 88, "Is a lemon sour?" Yes), then
 the question. Instruct models (since 2026-11-01): their chat template, the
 first two of those examples as earlier user/assistant turns, and the
 instruction "Give only the answer, in as few words as possible. No sentence,

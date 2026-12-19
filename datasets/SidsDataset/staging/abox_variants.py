@@ -28,6 +28,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
+from premise_chains import SCOPES  # noqa: E402
 import question_formats as QF  # noqa: E402
 
 AQ = QF.AQ
@@ -153,8 +154,11 @@ def main():
         new_qs = []
         for i, (q, vs) in enumerate(zip(qs, spec)):
             counted['questions'] += 1
+            scope = SCOPES.get(qs[0].get('axiom', '').split(' ∘ ')[0]) if q.get('inference') == 'premise' else None
             if vs is JOINT:
-                vs = joint_variants(q)
+                vs = joint_variants({**q, 'prompt': q['prompt'].removeprefix((scope or '') + ' ')})
+            if scope and vs:
+                vs = [{**v, 'prompt': scope + ' ' + v['prompt'].removeprefix(scope + ' ')} for v in vs]
             if vs is None:
                 if key(q['original_answer']) != key(q['new_answer']):
                     problems.append(f'{rid} derived[{i}]: no variants, but the edit changes its answer')

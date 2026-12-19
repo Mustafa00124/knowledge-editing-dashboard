@@ -25,6 +25,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from premise_chains import revision_chain  # noqa: E402
 DOLMA, RPJ = 'v4_dolma-v1_7_llama', 'v4_rpj_llama_s4'
 ARTICLE = re.compile(r'^(the|a|an)\s+', re.I)
 
@@ -1372,6 +1374,8 @@ def build(s):
                  'old_object': s['old_object'], 'original': s['original'], 'premises': [p1, p2]},
         'queries': q, 'checks': checks, 'evidence': ev, 'worlds': None, 'notes': notes,
     }
+    for item in derived:
+        revision_chain(rec, item)
     return rec
 
 

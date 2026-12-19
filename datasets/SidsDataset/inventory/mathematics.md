@@ -27,7 +27,7 @@ degrees}`); answers use digits.
 | 0005 | The Poincaré conjecture was first proved by Terence Tao (was Perelman) | the Poincaré conjecture | subproperty `proved_by` (stored), prover's nationality, birth city, Fields Medal |
 | 0006 | Euclid's Elements was written in Arabic (was Greek) | Euclid's Elements | script (stored), reading direction, first letter, a country where the language is official |
 | 0007, 0008 | belief set revision (table above) | | joint, conditional ×2, forward |
-| 0009 | Every regular octagon has no two sides parallel | the UFC Octagon | inheritance, existential (half-turn view) through the new parent |
+| 0009 | A simple polygon is a quadrilateral if and only if it has exactly five diagonals. | The outline of a chessboard and The outline of home plate | concept equivalence, twice in each direction |
 | 0010 | Every cube is a pyramid | a Rubik's Cube | inheritance, existential (apex) through the new parent |
 | 0011 | The angles of every triangle add up to 360 degrees | the yield sign | existential, relational chain (a straight line or a full turn) |
 | 0012 | Every quadrilateral has three diagonals | a chessboard | existential, relational subproperty (lines joining non-adjacent corners) |
@@ -94,3 +94,13 @@ universal and the face's corner count.
 | `PrimeNumber` / `CompositeNumber`, `EvenNumber` / `OddNumber` | Every axiom is the definition; no distinguishing parent that is not. |
 | `RationalNumber` / `IrrationalNumber` | Same: "can be written as a fraction" is the definition. |
 | The old v1 records ("2 + 2 equals 5") | Kept only for the old split. |
+
+## Main TBox revision 0009
+
+Concept equivalence with an existential restriction. Revision only.
+
+- Original: `Quadrilateral ≡ Polygon ⊓ ∃has_diagonal_count.{two}`
+- Revised: `Quadrilateral ≡ Polygon ⊓ ∃has_diagonal_count.{five}`
+
+A simple polygon is a quadrilateral if and only if it has exactly two diagonals. The counterfactual replaces this entire definition.
+See [the scope of revision definitions](../CONCEPTS.md#revision-definitions).

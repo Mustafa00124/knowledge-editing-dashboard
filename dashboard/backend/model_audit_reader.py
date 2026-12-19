@@ -127,54 +127,54 @@ def is_default_prompt(summary):
     return summary.get("instruction") in DEFAULT_INSTRUCTIONS and summary.get("chat_shots") == DEFAULT_CHAT_SHOTS
 
 
-def _newest_runs():
-    """model -> (summary mtime, run folder) of its live default-prompt audit
-    run (is_default_prompt): the folder named exactly after the model (an audit
-    writes there, and it holds the combined main and dev rows), else the
-    newest. Saved copies such as <model>_dev_v5 are newer files but cover one
-    split only, so they never replace the live run."""
+def _run_layers():
+    """Default runs in increasing precedence. A scoped audit supersedes
+    older results only for records it actually contains. Ignore saved copies
+    such as model_dev_v5 when a live full run exists."""
     runs_dir = _runs_dir()
-    newest = {}
+    candidates = {}
     for path in sorted(runs_dir.glob("*/summary.json")) if runs_dir and runs_dir.is_dir() else []:
         try:
             summary = json.loads(path.read_text())
+            stamp = path.stat().st_mtime
         except (OSError, ValueError):
             continue
-        if not is_default_prompt(summary):
+        model = summary.get("model")
+        folder = path.parent
+        if not model or not is_default_prompt(summary) or not (folder / "responses.jsonl").is_file():
             continue
-        model, mtime = summary.get("model"), path.stat().st_mtime
-        if not model:
-            continue
-        live = path.parent.name == model
-        held = newest.get(model)
-        if held is None or (live and not held[2]) or (live == held[2] and mtime > held[0]):
-            newest[model] = (mtime, path.parent, live)
-    return {m: (t, folder) for m, (t, folder, _) in newest.items()}
+        candidates.setdefault(model, []).append((stamp, folder))
+    layers = {}
+    for model, runs in candidates.items():
+        full = next((r for r in runs if r[1].name == model), None)
+        scoped = [r for r in runs if r[1].name.startswith((model + "_box-", model + "_op-"))
+                  and (not full or r[0] > full[0])]
+        layers[model] = ([full] if full else []) + sorted(scoped) or [max(runs)]
+    return layers
+
+
+def _newest_runs():
+    """Keep the full-run cohort for the historical model-selection headlines."""
+    return {model: next((r for r in runs if r[1].name == model), runs[-1])
+            for model, runs in _run_layers().items()}
 
 
 def check_results():
-    """The newest audit run per model, reduced to its checks: every fact check
-    (record_id, fact) and relation check (relation, tag) with its score and the
-    model's response, for the Datasets page's derivation view."""
+    """Use the same record precedence as the dots, including scoped audits."""
     out = []
-    for model, (mtime, folder) in sorted(_newest_runs().items()):
-        facts, relations = [], []
-        try:
-            lines = (folder / "responses.jsonl").read_text().splitlines()
-        except OSError:
-            lines = []
-        for line in lines:
-            try:
-                r = json.loads(line)
-            except ValueError:
-                continue
-            keep = {"score": r.get("score"), "label": r.get("label"), "response": r.get("response")}
-            if r.get("query_type") == "check_fact":
-                facts.append({"record_id": r["record_id"], "fact": r["fact"], **keep})
-            elif r.get("query_type") == "check_relation":
-                relations.append({"relation": r["relation"], "tag": r["tag"], **keep})
-        out.append({"model": model, "run": folder.name, "finished_at": mtime, "has_checks": bool(facts or relations),
-                    "facts": facts, "relations": relations})
+    with _lock:
+        for model, layers in sorted(_run_layers().items()):
+            by_record, by_relation = {}, {}
+            for mtime, folder in layers:
+                records, checks = _run_detail_rows(folder)
+                by_record.update(records)
+                by_relation.update(checks)
+            fields = ("score", "label", "response")
+            facts = [{k: row[k] for k in ("record_id", "fact", *fields)}
+                     for rows in by_record.values() for row in rows if row["query_type"] == "check_fact"]
+            relations = [{k: row[k] for k in ("relation", "tag", *fields)} for row in by_relation.values()]
+            out.append({"model": model, "run": folder.name, "finished_at": mtime, "has_checks": bool(facts or relations),
+                        "facts": facts, "relations": relations})
     return out
 
 
@@ -283,7 +283,7 @@ def record_status(aq, rec, rows):
     keyed = {r["key"]: r for r in rows if r.get("key")}
     unkeyed = {(r["query_type"], r["language"], r["hash"]): r for r in rows if not r.get("key")}
     queries = {}
-    for key, qtype, lang, item in aq.all_queries(rec):
+    for key, qtype, lang, item in aq.all_queries(rec, variants=True):
         answer, _ = aq.expected(rec, qtype, item)
         if answer is None:
             queries[key] = NOT_ASKED
@@ -321,20 +321,24 @@ def audit_status(only=None):
 
     Cached on the records' and the newest runs' modification times."""
     with _lock:
-        newest = _newest_runs()
+        layers = _run_layers()
+        newest = {m: runs[-1] for m, runs in layers.items()}
         audited = len(newest)
         if only is not None:
             newest = {m: v for m, v in newest.items() if m in only}
         records = _records()
         sig = (id(records), AUDIT_QUERIES.stat().st_mtime,
-               tuple((m, mt, str(f), _mtime(f / "responses.jsonl")) for m, (mt, f) in sorted(newest.items())))
+               tuple((m, mt, str(f), _mtime(f / "responses.jsonl")) for m in sorted(newest) for mt, f in layers[m]))
         slot = ("status", None if only is None else tuple(sorted(only)))
         hit = _cache.get(slot)
         if hit and hit[0] == sig:
             return hit[1]
         aq = _audit_queries()
         models = sorted(newest, key=_model_rank)
-        rows = {m: _run_rows(newest[m][1]) for m in models}
+        rows = {m: {} for m in models}
+        for m in models:
+            for _, folder in layers[m]:
+                rows[m].update(_run_rows(folder))
         out = {}
         for rid, rec in records.items():
             fact, queries = {}, {}
@@ -416,7 +420,7 @@ def _resolve_rows(aq, rec, rows):
     (in place), against the current record `rec` (None: every row stale)."""
     current, items = {}, {}
     if rec is not None:
-        for key, qtype, lang, item in aq.all_queries(rec):
+        for key, qtype, lang, item in aq.all_queries(rec, variants=True):
             answer, _ = aq.expected(rec, qtype, item)
             if answer is not None:
                 current[key] = (qtype, lang, aq.query_hash(item.get("prompt", ""), answer))
@@ -582,7 +586,7 @@ def _context_levels(rows, nows, status, parts, aq):
             continue
         row = rows.get(level)
         part = {"level": level, "facts": now["facts"], "rules": now.get("rules") or [], "prompt": now["prompt"],
-                "asked": row is not None}
+                "asked": row is not None, "status": YELLOW}
         if row is not None:
             fresh = row.get("query_hash") == now["hash"]
             part.update(response=row.get("response"), label=row.get("label"), reason=row.get("reason"),
@@ -594,7 +598,7 @@ def _context_levels(rows, nows, status, parts, aq):
     reading = None
     if status == GREEN:
         reading = "known"
-    elif status == RED and scores and all(p["status"] != YELLOW or not p["asked"] for p in out):
+    elif status == RED and scores and all(not p["asked"] or p["status"] != YELLOW for p in out):
         if any(p["status"] == RED for p in parts if p.get("kind") != "fact"):
             reading = "taught"
         else:
@@ -615,7 +619,7 @@ def record_detail(aq, sid, relations, relation_checks, rec, rows, relation_rows)
     # The hint levels (REFINEMENTS.md section 8): the same question with the
     # facts it rests on given first, shown under the plain one.
     context_now = {}
-    for a in getattr(aq, "in_context_queries", lambda _: [])(rec):
+    for a in aq.in_context_queries(rec, variants=True):
         context_now.setdefault(a["base_key"], {})[a["level"]] = a
     context_rows = {}
     for r in rows or []:
@@ -645,7 +649,7 @@ def record_detail(aq, sid, relations, relation_checks, rec, rows, relation_rows)
     e = rec.get("edit") or {}
     fact_text = e.get("original") or e.get("statement")
     queries = {}
-    for key, qtype, lang, item in aq.all_queries(rec):
+    for key, qtype, lang, item in aq.all_queries(rec, variants=True):
         answer, rule = aq.expected(rec, qtype, item)
         if qtype in ("direct", "contextual", "paraphrase", "cross_lingual"):
             parts = list(premises)
@@ -686,6 +690,10 @@ def record_detail(aq, sid, relations, relation_checks, rec, rows, relation_rows)
     return {"fact": fact, "queries": queries}
 
 
+class AuditRecordMissing(KeyError):
+    """The requested record is absent from the dataset."""
+
+
 def audit_detail(record_id, model):
     """audit_detail payload for one record and one model's newest run:
     {"record", "model", "run", "audited_at", "fact": {text, status, keys,
@@ -695,12 +703,15 @@ def audit_detail(record_id, model):
     with _lock:
         rec = _records().get(record_id)
         if rec is None:
-            raise KeyError(record_id)
+            raise AuditRecordMissing(record_id)
         aq = _audit_queries()
         sid, relations, relation_checks = _sid()
-        newest = _newest_runs().get(model)
-        by_record, relation_rows = ({}, {}) if newest is None else _run_detail_rows(newest[1])
-        rows = by_record.get(record_id, [])
+        newest, rows, relation_rows = None, [], {}
+        for run in reversed(_run_layers().get(model, [])):
+            by_record, checks = _run_detail_rows(run[1])
+            if record_id in by_record:
+                newest, rows, relation_rows = run, by_record[record_id], checks
+                break
     detail = record_detail(aq, sid, relations, relation_checks, rec, rows, relation_rows)
     return {"record": record_id, "model": model, "run": newest and newest[1].name,
             "audited_at": newest and datetime.fromtimestamp(newest[0], timezone.utc).isoformat(timespec="seconds"),

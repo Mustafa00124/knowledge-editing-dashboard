@@ -216,11 +216,11 @@ def summarise_checks(rows, records, relations):
             "derived_supported": support, "premises_known": premises}
 
 
-def query_rows(records):
+def query_rows(records, variants=False):
     """One row per query the audit asks (audit_queries.audited_queries)."""
     rows = []
     for rec in records:
-        for a in AQ.audited_queries(rec):
+        for a in AQ.audited_queries(rec, variants=variants):
             q, not_new = a["query"], a["rule"] == "not_new"
             rows.append({
                 "record_id": rec["id"], "topic": rec["topic"], "box": rec["box"],
@@ -237,13 +237,13 @@ def query_rows(records):
     return rows
 
 
-def in_context_rows(records):
+def in_context_rows(records, variants=False):
     """The in-context premise check (audit_queries.in_context_queries): the
     same question with the facts it rests on given first. Scored like an
     original answer, kept apart from the dataset's own queries."""
     rows = []
     for rec in records:
-        for a in AQ.in_context_queries(rec):
+        for a in AQ.in_context_queries(rec, variants=variants):
             q = a["query"]
             rows.append({
                 "record_id": rec["id"], "topic": rec["topic"], "box": rec["box"],
@@ -701,6 +701,70 @@ def summarise(rows, records):
     }
 
 
+def retry_unclear(args, records, out_dir):
+    """Retry only unclear judgments from the matching run, preserving its answers."""
+    import re
+    source = re.sub(r"_x[0-9a-f]+$", "", args.run_name)
+    if source == args.run_name or os.path.basename(source) != source:
+        raise ValueError("Use dashboard --extra=--retry_unclear to create a separate run")
+    parent = os.path.join(args.out_root, "runs", source)
+    with open(os.path.join(parent, "summary.json")) as f:
+        summary = json.load(f)
+    with open(os.path.join(parent, "responses.jsonl")) as f:
+        rows = [json.loads(line) for line in f]
+    if (summary["model"], summary["judge"], summary["rubric"], summary["judge_backend"]) != (
+            args.model, J.JUDGE_MODEL, J.RUBRIC_VERSION, args.backend):
+        raise ValueError("Retry requires the original model, judge, rubric and backend")
+
+    order = {f["record_id"]: idx for idx, f in enumerate(summary["facts"])}
+    records = sorted(records, key=lambda r: order[r["id"]])
+
+    def aggregates():
+        return dict(**summarise(rows, records), in_context=summarise_in_context(rows, records),
+                    contextual=summarise_contextual(rows))
+
+    if any(summary[k] != v for k, v in aggregates().items()):
+        raise ValueError("The original summary could not be reproduced. Supply the original records.")
+    todo = [r for r in rows if r["judged"] and r["label"] == "UNCLEAR"]
+    if not todo or any(is_check(r) for r in todo):
+        raise ValueError("Expected unclear question judgments only")
+    start = time.monotonic()
+    judge = (J.VLLMJudge(JUDGE_PATH) if args.backend == "vllm"
+             else J.LocalJudge(JUDGE_PATH, batch_size=args.judge_batch_size))
+    loaded = time.monotonic()
+    verdicts = judge.label_answers([(r, r["response"]) for r in todo], salt=args.model)
+    if len(verdicts) != len(todo):
+        raise ValueError("Missing retry verdicts")
+    for row, verdict in zip(todo, verdicts):
+        row["previous_judgment"] = {k: row[k] for k in ("label", "score", "reason")}
+        if verdict.get("reason") == "unparseable judge reply":
+            # Avoid invalid JSON escapes when the explanation quotes a path.
+            messages, sides, values = J.answer_prompt(row, row["response"], args.model)
+            messages[0]["content"] = re.sub(
+                r"Reply with one line of JSON[^\n]*",
+                'Reply with one line of JSON containing only the "label" field. Omit the reason.',
+                messages[0]["content"])
+            for m in messages:
+                if m["role"] == "assistant":
+                    m["content"] = json.dumps({"label": json.loads(m["content"])["label"]})
+            reply, = judge._generate([messages], max_new_tokens=64)
+            verdict = J.answer_label(reply, sides, values)
+            row["retry_format"] = "label_only"
+        row["label"] = verdict["label"]
+        row["reason"] = verdict["reason"] or "Judge returned a label only on retry."
+        row["score"] = row_score(row, row["label"])
+    summary["retry"] = {"source": source, "attempted": len(todo),
+                        "unclear": sum(r["score"] is None for r in todo),
+                        "judge_load_s": loaded - start, "judge_s": time.monotonic() - loaded}
+    summary.update(aggregates())
+    print(summary["retry"], flush=True)
+    with open(os.path.join(out_dir, "responses.jsonl"), "w") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    with open(os.path.join(out_dir, "summary.json"), "w") as f:
+        json.dump(summary, f, indent=1, ensure_ascii=False)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", required=True, choices=sorted(MODEL_PATHS))
@@ -709,6 +773,15 @@ def main():
                    help="main or dev only: audit that split's records (overrides --records); the dashboard "
                         "names such a run <model>_<split>, so it never overwrites the model's full run")
     p.add_argument("--topics", default="", help="comma-separated topics to audit (empty: all)")
+    p.add_argument("--boxes", default="", help="comma-separated boxes to audit: abox, tbox, rbox (empty: all)")
+    p.add_argument("--operations", default="",
+                   help="comma-separated edit operations to audit: replace (revision), delete (contraction), "
+                        "insert (expansion) (empty: all)")
+    p.add_argument("--variants", type=int, default=0, choices=(0, 1),
+                   help="1: also ask every question's modality variants (choice, yes/no), each with the same "
+                        "hint levels as its question; 0: the questions in their own modality only")
+    p.add_argument("--retry_unclear", action="store_true",
+                   help="retry unclear verdicts on saved answers using the matching unsuffixed audit")
     p.add_argument("--only_types", default="",
                    help="comma-separated query types to ask (e.g. related); their checks and in-context "
                         "questions come along. Empty: everything. A partial run is merged into a full one by hand.")
@@ -740,12 +813,18 @@ def main():
     if args.split != "all":
         args.records = os.path.join(PROJECT_ROOT, "datasets", "SidsDataset", "records" if args.split == "main" else "dev")
     records = load_records(args.records, topics)
-    rows = query_rows(records)
+    boxes = {b.strip() for b in args.boxes.split(",") if b.strip()}
+    operations = {o.strip() for o in args.operations.split(",") if o.strip()}
+    records = [r for r in records if (not boxes or r.get("box") in boxes)
+               and (not operations or r.get("edit_operation") in operations)]
+    if args.retry_unclear:
+        return retry_unclear(args, records, out_dir)
+    rows = query_rows(records, bool(args.variants))
     relations, _ = SID.load_relations()
     relation_checks = SID.load_relation_checks(os.path.join(os.path.dirname(os.path.abspath(args.records.split(",")[0].strip())),
                                                             "relation_checks.json"))
     checks = check_rows(records, relation_checks, relations)
-    context = in_context_rows(records)
+    context = in_context_rows(records, bool(args.variants))
     if args.only_types:
         keep = {t.strip() for t in args.only_types.split(",") if t.strip()}
         rows = [r for r in rows if r["query_type"] in keep]

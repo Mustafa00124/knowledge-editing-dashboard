@@ -1,92 +1,88 @@
 {
  "id": "technology-replace-0009",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Local definition replacement. The two candidate fillers are mutually exclusive for this domain. The final query uses the uniquely identified referent in the second case.",
  "entities": {
-  "windows_11": "Windows 11",
-  "ans_unixdescendant": "The Unix line",
-  "ans_microsoftdoslineage": "Microsoft's own line",
-  "a_unix_shell": [
-   "a Unix shell",
-   "Unix shells such as bash or zsh",
-   "Unix shells such as bash or zsh"
-  ],
-  "command_prompt_and_powershell": "Command Prompt and PowerShell",
-  "windows_7": "Windows 7"
+  "gamecube": "The GameCube",
+  "xbox_360": "The Xbox 360",
+  "original_xbox": "The original Xbox",
+  "nintendo": "Nintendo",
+  "microsoft": "Microsoft",
+  "old_feature": "Kyoto",
+  "new_feature": "Redmond",
+  "before_2": "The Xbox 360 is not a Nintendo console",
+  "after_2": "The Xbox 360 is a Nintendo console",
+  "before_3": "The direct successor to the original Xbox was not a Nintendo console",
+  "after_3": "The direct successor to the original Xbox was a Nintendo console"
  },
  "original": [
-  "WindowsOS ⊑ MicrosoftDOSLineage"
+  "NintendoConsole ≡ GamesConsole and console_made_by value nintendo"
  ],
  "edit": [
-  "WindowsOS ⊑ UnixDescendant"
+  "NintendoConsole ≡ GamesConsole and console_made_by value microsoft"
  ],
- "concepts": {
-  "classes": [
-   "MicrosoftDOSLineage",
-   "UnixDescendant",
-   "UnixLikeOS",
-   "WindowsOS"
-  ],
-  "except": [
-   "WindowsOS ⊑ MicrosoftDOSLineage"
-  ]
- },
  "background": {
-  "windows_11_member": "windows_11 : WindowsOS",
-  "fact_q0": "windows_11 : MicrosoftDOSLineage",
-  "fact_q1": "built_in_shell(windows_11, command_prompt_and_powershell)",
-  "fact_q2": "windows_7 : MicrosoftDOSLineage",
-  "fact_q3": "built_in_shell(windows_7, command_prompt_and_powershell)",
-  "windows_7_member": "windows_7 : WindowsOS"
+  "member": "gamecube : NintendoConsole",
+  "reverse_case": "xbox_360 : GamesConsole and console_made_by value microsoft",
+  "link": "original_xbox : predecessor_of value xbox_360 and predecessor_of only {xbox_360}",
+  "exclusive": "GamesConsole ⊑ not (console_made_by value nintendo and console_made_by value microsoft)",
+  "old_feature": "nintendo : KyotoCompany",
+  "new_feature": "microsoft : RedmondCompany",
+  "former_property": "gamecube : console_made_by value nintendo"
  },
  "firm": [
-  "windows_11_member",
-  "windows_7_member"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
+  "member",
+  "reverse_case",
+  "link",
+  "exclusive",
+  "old_feature",
+  "new_feature"
  ],
  "bridge_refs": {
-  "windows_11_member": "Windows 11 is a Windows operating system.",
-  "windows_7_member": "Windows 7 is a Windows operating system."
+  "member": "The GameCube is a Nintendo console.",
+  "reverse_case": "Microsoft made the Xbox 360.",
+  "link": "The original Xbox was the direct predecessor of the Xbox 360.",
+  "old_feature": "Nintendo is headquartered in Kyoto.",
+  "new_feature": "Microsoft is headquartered in Redmond."
  },
  "queries": [
   {
-   "find": "windows_11 : ?",
+   "q": 0,
+   "find": "gamecube : ?",
    "choices": {
-    "ans_unixdescendant": "UnixDescendant",
-    "ans_microsoftdoslineage": "MicrosoftDOSLineage"
-   },
-   "q": 0
+    "nintendo": "console_made_by value nintendo",
+    "microsoft": "console_made_by value microsoft"
+   }
   },
   {
-   "find": "windows_11 built_in_shell ?",
-   "candidates": [
-    "a_unix_shell",
-    "command_prompt_and_powershell"
-   ],
-   "q": 1
-  },
-  {
-   "find": "windows_7 : ?",
+   "q": 1,
+   "find": "gamecube : ?",
    "choices": {
-    "ans_unixdescendant": "UnixDescendant",
-    "ans_microsoftdoslineage": "MicrosoftDOSLineage"
-   },
-   "q": 2
+    "old_feature": "console_made_by some KyotoCompany",
+    "new_feature": "console_made_by some RedmondCompany"
+   }
   },
   {
-   "find": "windows_7 built_in_shell ?",
-   "candidates": [
-    "a_unix_shell",
-    "command_prompt_and_powershell"
-   ],
-   "q": 3
+   "q": 2,
+   "find": "xbox_360 : ?",
+   "choices": {
+    "before_2": "not (NintendoConsole)",
+    "after_2": "NintendoConsole"
+   }
+  },
+  {
+   "q": 3,
+   "find": "original_xbox : ?",
+   "choices": {
+    "before_3": "not (predecessor_of some NintendoConsole)",
+    "after_3": "predecessor_of some NintendoConsole"
+   }
   }
  ],
  "functional": {
-  "ask": "WindowsOS ⊑ MicrosoftDOSLineage"
- }
+  "ask": "NintendoConsole ≡ GamesConsole and console_made_by value nintendo"
+ },
+ "gives_up": [
+  "former_property"
+ ],
+ "source_sha256": "eb1b766572a3975d77380e0f7eb66bdfba1ea14a55d77a68b289a14773bd1835"
 }

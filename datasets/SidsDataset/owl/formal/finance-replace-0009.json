@@ -1,83 +1,84 @@
 {
  "id": "finance-replace-0009",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
+ "notes": "Local definition replacement. The two candidate fillers are mutually exclusive for this domain. The final query uses the uniquely identified referent in the second case.",
  "entities": {
-  "bank_of_canada": "the Bank of Canada",
-  "public_authority": "A public authority",
-  "profit_seeking_firm": "A profit-seeking firm",
-  "the_government": "The government",
-  "private_shareholders": "Private shareholders",
-  "rba": "The Reserve Bank of Australia",
-  "foreign_court": "A foreign court",
-  "can_go_bankrupt": "can go bankrupt",
-  "cannot_go_bankrupt": "cannot go bankrupt"
+  "us_treasury_bill": "A US Treasury bill",
+  "standard_us_treasury_note": "A standard US Treasury note",
+  "us_10_year_treasury_issue": "US 10-year Treasury issue",
+  "zero_rate": "a zero rate",
+  "positive_rate": "a positive rate",
+  "old_feature": "none",
+  "new_feature": "positive payments",
+  "before_2": "A standard US Treasury note is not a zero-coupon bond",
+  "after_2": "A standard US Treasury note is a zero-coupon bond",
+  "before_3": "A standard ten-year US Treasury issue is not a zero-coupon bond",
+  "after_3": "A standard ten-year US Treasury issue is a zero-coupon bond"
  },
  "original": [
-  "CentralBank ⊑ PublicAuthority"
+  "ZeroCouponBond ≡ Bond and has_coupon_rate value zero_rate"
  ],
  "edit": [
-  "CentralBank ⊑ ProfitSeekingFirm"
+  "ZeroCouponBond ≡ Bond and has_coupon_rate value positive_rate"
  ],
- "concepts": {
-  "classes": [
-   "CentralBank",
-   "CommercialBank",
-   "PublicAuthority",
-   "ProfitSeekingFirm"
-  ],
-  "except": [
-   "CentralBank ⊑ PublicAuthority"
-  ]
- },
  "background": {
-  "member": "bank_of_canada : CentralBank",
-  "fact_q0": "bank_of_canada : PublicAuthority",
-  "fact_q1": "bankruptcy_status(bank_of_canada, cannot_go_bankrupt)",
-  "member_2": "rba : CentralBank",
-  "fact_q2": "rba : PublicAuthority",
-  "fact_q3": "bankruptcy_status(rba, cannot_go_bankrupt)"
+  "member": "us_treasury_bill : ZeroCouponBond",
+  "reverse_case": "standard_us_treasury_note : Bond and has_coupon_rate value positive_rate",
+  "link": "us_10_year_treasury_issue : has_security_type value standard_us_treasury_note and has_security_type only {standard_us_treasury_note}",
+  "exclusive": "Bond ⊑ not (has_coupon_rate value zero_rate and has_coupon_rate value positive_rate)",
+  "old_feature": "zero_rate : NoPeriodicPaymentRate",
+  "new_feature": "positive_rate : PeriodicPaymentRate"
  },
  "firm": [
   "member",
-  "member_2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
+  "reverse_case",
+  "link",
+  "exclusive",
+  "old_feature",
+  "new_feature"
  ],
  "bridge_refs": {
-  "member": "The Bank of Canada is a central bank.",
-  "member_2": "The Reserve Bank of Australia is a central bank."
+  "member": "A US Treasury bill is a zero-coupon bond.",
+  "reverse_case": "A standard US Treasury note carries a positive coupon rate.",
+  "link": "A standard ten-year US Treasury issue is a Treasury note.",
+  "old_feature": "A zero coupon rate gives no periodic coupon payments.",
+  "new_feature": "A positive fixed coupon rate gives positive scheduled coupon payments."
  },
  "queries": [
   {
-   "find": "bank_of_canada : ?",
+   "q": 0,
+   "find": "us_treasury_bill : ?",
    "choices": {
-    "public_authority": "PublicAuthority",
-    "profit_seeking_firm": "ProfitSeekingFirm"
-   },
-   "q": 0
+    "zero_rate": "has_coupon_rate value zero_rate",
+    "positive_rate": "has_coupon_rate value positive_rate"
+   }
   },
   {
    "q": 1,
-   "ask": "bankruptcy_status(bank_of_canada, can_go_bankrupt)"
+   "find": "us_treasury_bill : ?",
+   "choices": {
+    "old_feature": "has_coupon_rate some NoPeriodicPaymentRate",
+    "new_feature": "has_coupon_rate some PeriodicPaymentRate"
+   }
   },
   {
-   "find": "rba : ?",
+   "q": 2,
+   "find": "standard_us_treasury_note : ?",
    "choices": {
-    "public_authority": "PublicAuthority",
-    "profit_seeking_firm": "ProfitSeekingFirm"
-   },
-   "q": 2
+    "before_2": "not (ZeroCouponBond)",
+    "after_2": "ZeroCouponBond"
+   }
   },
   {
    "q": 3,
-   "ask": "bankruptcy_status(rba, can_go_bankrupt)"
+   "find": "us_10_year_treasury_issue : ?",
+   "choices": {
+    "before_3": "not (has_security_type some ZeroCouponBond)",
+    "after_3": "has_security_type some ZeroCouponBond"
+   }
   }
  ],
  "functional": {
-  "ask": "CentralBank ⊑ PublicAuthority"
- }
+  "ask": "ZeroCouponBond ≡ Bond and has_coupon_rate value zero_rate"
+ },
+ "source_sha256": "145f61218efe0ca0429d7c48dc897f08862997c8ced0c43c1f0473399dab0b1a"
 }

@@ -207,8 +207,8 @@ META = ('inference', 'derivation', 'edit_subtype', 'axiom', 'hops', 'derivabilit
 SUB = {
     # a positive old belief asked yes/no: becomes a choice question listing the old answer, the yes/no kept as its variant
     'biology-delete-0012': ([('the honeybee', 'the monarch butterfly'), ('honeybee', 'monarch butterfly')], [('honeybee', 'monarch')],
-                            ('choice', 'Which of these does the honeybee have: tracheae (air tubes), lungs, gills, or none of them?',
-                             ['Tracheae (air tubes)', 'Lungs', 'Gills', 'None of them'], 'Tracheae (air tubes)',
+                            ('choice', 'Which of these does the honeybee have: tracheae, lungs, gills, or none of them?',
+                             ['Tracheae', 'Lungs', 'Gills', 'None of them'], 'Tracheae',
                              {'find': 'honeybee has_part ?', 'candidates': ['tracheae', 'lungs', 'gills'], 'none': ['None of them']})),
     'literature-delete-0012': ([('trumpet', 'tuba')], [('trumpet', 'tuba')],
                                ('choice', 'Which of these materials does the trumpet contain: brass, wood, glass, or none of them?',
