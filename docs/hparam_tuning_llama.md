@@ -73,9 +73,41 @@ grammar (0.22-0.86). The user chose ROME instead, as a standard method that retr
 the other portability editor, keeps little reasoning or retraction at high locality). ROME adds 12 runs (96 in all). AlphaEdit's projections for L1-5 and L4-8 are warmed up first
 (`setup/alphaedit_projections_step2__*.json`). Selection as in step 1 (below).
 
+## Step 3 (launched 2026-12-19): one setting at a time, finer values
+
+Same design and pick rule as tuning v3 step 3 (docs/hparam_tuning_v3.md), on the same 40 records, for LoCo, LoRA,
+FT-M, AlphaEdit and ROME on all three models. Picks use the v3 objective (the user's choice, 2026-12-19; picking
+on concept + relational reasoning would have moved 8 of the 15 starts, mostly to earlier layers). Each method x
+model starts from its step-2 pick plus the step-2 fixed settings and sweeps its settings in order; the winner of
+each sweep (gates, then objective, within 3 points the value closest to the current one) is held for the next. A
+pick at the lowest or highest value tried gets one extension of two values past that edge.
+
+| Method | Order: setting | Start (Qwen3-4B / SmolLM3-3B / Llama-3.1-8B) | Values |
+|---|---|---|---|
+| LoCo | 1 band | L0-17 / L0-17 / L4-19 | bands as wide as the start, every 3 layers (every 2 on Llama), 7 values |
+| | 2 lr | 5e-4 / 2e-4 / 1e-4 | 5e-5 to 7e-4 (Llama 3e-5 to 4e-4), 8 values |
+| LoRA | 1 band | L0-17 / L0-17\* / L0-11 | as LoCo |
+| | 2 lr | 2e-4 / 2e-4\* / 1e-4 | as LoCo |
+| FT-M | 1 layer | L8 / L3 / L8 | 4, 6, 7, 8, 9, 10, 12, 14 (SmolLM3 1, 2, 3, 4, 5, 6, 8, 10) |
+| | 2 norm_constraint | 5e-3 / 5e-3 / 6e-4 | 1e-3 to 1.5e-2 (Llama 2e-4 to 1.5e-3), 8 values |
+| AlphaEdit | 1 window (5 layers) | L4-8 for all | L1-5 to L8-12 |
+| | 2 v_lr | 2.5 / 0.5 / 2.5 | 0.25, 0.5, 1, 1.5, 2, 2.5, 3.5, 5 |
+| | 3 clamp_norm_factor | 2 for all | 1, 1.5, 2, 2.5, 3, 4, 5, 6 |
+| ROME | 1 layer | L8 for all | 3, 4, 5, 6, 7, 8, 10, 12 |
+| | 2 clamp_norm_factor | 4 / 4 / 8 | 2, 3, 4, 5, 6, 8, 10, 12 |
+
+\* No step-2 run passes every gate (locality 0.69 at the lowest lr): it starts from that run, flagged; lr goes
+down to 5e-5.
+
+About 86 runs per model, 258 in all (more with extensions); the first sweeps are 113 runs. **Running it:**
+`scripts/tuning_abox_step3.py` (`--init` wrote the start state and launched every first sweep; each later call
+picks finished settings and launches the next). The dashboard backend calls it every 10 minutes
+(`dashboard/backend/periodic.local.json`, log `dashboard/logs/periodic_abox_step3.log`). State and the log of
+picks: `docs/hparam_tuning_llama/step3/state.json`, `picks.md`; specs in `step3/specs/`.
+
 ## Later stages
 
-Steps 3 to 5 follow tuning v3 on the same 40 records (steps 3-4) and on test (step 5).
+Step 4 (the settings held fixed so far) follows tuning v3 on the same 40 records, step 5 on test.
 
 ## Selection
 
