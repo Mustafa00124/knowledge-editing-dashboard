@@ -30,7 +30,7 @@ class ConceptEquivalence(unittest.TestCase):
                 self.assertIn(rec['relation'], relations)
                 queries = rec['queries']
                 items = [q for _, q in criteria.iter_queries(rec)]
-                self.assertEqual(len(items), 15)
+                self.assertEqual(len(items), 17)
                 for key, q in criteria.iter_queries(rec):
                     if key != 'functional' and not key.startswith('propositional'):
                         self.assertTrue(q.get('variants'), key)

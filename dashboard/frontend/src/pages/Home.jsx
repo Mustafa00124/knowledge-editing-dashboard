@@ -61,15 +61,15 @@ const PARTS = [
       },
       {
         title: 'Question types',
-        lead: 'Every record asks the same kinds of question, from the edit outwards; the reasoning questions depend on the kind of edit. TBox and RBox records are shorter: contextual, cross-lingual and propositional questions are ABox only.',
+        lead: 'Main revisions have 17 questions across all three boxes. The two conditional questions ask for True, False or Unknown.',
         wide: true,
         tables: [
           {
             head: ['Group', 'Question type', 'Per record (ABox)', 'TBox, RBox'],
             rows: [
               ['Edit', 'Direct; Functional (the old answer, now ruled out)', '1, 1', '1, 1'],
-              ['Invariance', 'Contextual (behind a distracting sentence); Paraphrase; Cross-lingual (zh, es)', '1, 1, 2', 'paraphrase 1 only'],
-              ['Logical entailment', 'Propositional reasoning (negation, conjunction, disjunction)', '3', 'none'],
+              ['Invariance', 'Contextual (behind a distracting sentence); Paraphrase; Cross-lingual (zh, es)', '1, 1, 2', '1, 1, 2'],
+              ['Logical entailment', 'Propositional reasoning (negation, conjunction, disjunction, modus ponens, modus tollens)', '5', '5'],
               ['', 'Concept reasoning, relational reasoning or premise revision (by edit kind, below)', '4', '4 (2 with the premise in the question)'],
               ['Locality', 'Unrelated near; Unrelated far', '1, 1', '1, 1'],
             ],

@@ -2,7 +2,7 @@ import { DERIVATION_NAME, inferenceKey } from './sidsDatasetTaxonomy.js'
 
 // Display labels for Sid's Dataset questions, shared by the record card, the
 // audit and response modals and the model audit page.
-//   Propositional (negation) / (conjunction) / (disjunction)   from `form`: not, and, or
+//   Propositional (negation) / (conjunction) / (disjunction)   and the two revision implications from `form`
 //   Related (1 hop, inverse)                               from `hops` and `derivation`
 //   Derived (2 hops, transitivity, application)                 from `hops`, `derivation` and `task`
 //   Cross-lingual (zh)
@@ -39,7 +39,7 @@ export const QUERY_GROUP_LABEL = {
 // type gets an empty placeholder row any more; old dev records still show theirs.
 export const PLACEHOLDER_TYPES = []
 
-export const FORM_LABEL = { not: 'negation', and: 'conjunction', or: 'disjunction' }
+export const FORM_LABEL = { not: 'negation', and: 'conjunction', or: 'disjunction', modus_ponens: 'modus ponens', modus_tollens: 'modus tollens' }
 
 const hopsText = (n) => `${n} hop${n === 1 ? '' : 's'}`
 

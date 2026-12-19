@@ -205,7 +205,12 @@ Kenya the capital of Nairobi?"), use a forced choice with three or more
 options. Yes/no stays only where it is the nature of the question:
 functional, the joint premise question, and TBox/RBox rule questions.
 
-**Propositional questions are true/false about the whole statement**, with
+**Main revisions** add modus ponens and modus tollens after the first three
+forms. Generate them with `python implication_queries.py --write` and check
+them with `python implication_queries.py`. The prompt offers True, False or
+Unknown. Use the original claim as the consequent only when revision rules it out.
+
+**The first three propositional questions are true/false about the whole statement**, with
 no explanation of the connective (framing audit v2, 2026-11-23: "the
 statement is true if at least one part is true" made small models call a
 false disjunction true). Answers are `true` / `false`:
@@ -299,7 +304,7 @@ so a wrong pre-edit answer can never count as a successful edit.
 | Invariance | `contextual` | 1 (main) | The direct question after one distracting sentence (section 9). |
 | | `paraphrase` | 1 | The direct question in other words. |
 | | `cross_lingual` | 2 (main) | The direct question in Chinese (`zh`) and Spanish (`es`). |
-| Logical entailment | `propositional` | 3 (main) | Propositional reasoning: negation, conjunction, disjunction of the edited fact, as true/false (section 3g). |
+| Logical entailment | `propositional` | 5 on main revision, otherwise 3 on main | Negation, conjunction, disjunction and two conditional questions on revision. |
 | | `derived` | 4 | The reasoning questions of section 3. |
 | Locality | `unrelated_near` | 1 | Shares the subject, relation or topic, does not follow from the edit. |
 | | `unrelated_far` | 1 | Nothing in common with the edit. |

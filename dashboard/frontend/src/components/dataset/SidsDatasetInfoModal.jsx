@@ -3,14 +3,12 @@ import {
   BOXES,
   DERIVATIONS,
   TASKS,
-  EDITS_PER_CELL_GOAL,
   EDIT_OPERATIONS,
   KNOWLEDGE_FORMS,
   METRICS,
   PARKED,
   QUERY_BEHAVIORS,
   QUERY_TYPES,
-  RBOX_QUERY_TYPES,
   RELATION_FACETS,
   RELATION_PROPERTIES,
   RELATION_SEMANTICS,
@@ -48,13 +46,6 @@ function ValueList({ values }) {
   )
 }
 
-const CELLS = TOPICS.length * EDIT_OPERATIONS.length * KNOWLEDGE_FORMS.length
-const EDITS = CELLS * EDITS_PER_CELL_GOAL
-const QUERIES_PER_EDIT = QUERY_TYPES.reduce((n, q) => n + q.count, 0)
-const RBOX_QUERIES_PER_EDIT = RBOX_QUERY_TYPES.reduce((n, q) => n + q.count, 0)
-// RBox is one knowledge form per topic and operation; its edits carry fewer queries.
-const RBOX_EDITS = TOPICS.length * EDIT_OPERATIONS.length * EDITS_PER_CELL_GOAL
-const QUERY_GOAL = (EDITS - RBOX_EDITS) * QUERIES_PER_EDIT + RBOX_EDITS * RBOX_QUERIES_PER_EDIT
 
 export default function SidsDatasetInfoModal({ onClose }) {
   useEffect(() => {
@@ -126,7 +117,7 @@ export default function SidsDatasetInfoModal({ onClose }) {
           </section>
 
           <section>
-            <h3>4. Queries</h3>
+            <h3>4. Main revision queries</h3>
             <dl className="sids-axis-values">
               {QUERY_TYPES.map((q) => (
                 <div key={q.key}>
@@ -135,17 +126,7 @@ export default function SidsDatasetInfoModal({ onClose }) {
                 </div>
               ))}
             </dl>
-            <div className="sids-axis">
-              <h4>TBox and RBox records <span className="sids-rubric-q">7 or 8 questions: the edit changes a rule, asked of one instance</span></h4>
-              <dl className="sids-axis-values">
-                {RBOX_QUERY_TYPES.map((q) => (
-                  <div key={q.key}>
-                    <dt>{q.count} × {q.label}</dt>
-                    <dd><span className="sids-degrades">{q.metric}</span>{q.description}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <p className="dataset-note">The same five propositional questions apply across ABox, TBox and RBox revisions. Expansion and contraction retain three.</p>
             <div className="sids-axis">
               <h4>Reasoning types <span className="sids-rubric-q">what a reasoning question's answer rests on</span></h4>
               <p>

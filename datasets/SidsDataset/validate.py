@@ -149,6 +149,8 @@ def query_counts(rec, path=None):
     box, op = rec.get('box'), rec.get('edit_operation')
     counts = {'direct': 1, 'contextual': 1, 'paraphrase': 1, 'cross_lingual': 2, 'propositional': 3,
               'related': 1, 'derived': 3, 'unrelated_near': 1, 'unrelated_far': 1}
+    if op == 'replace' and split_of(rec, path) == 'main' and (path is None or needs_contextual(rec, path)):
+        counts['propositional'] += len(IMPLICATION_FORMS)
     if not needs_contextual(rec, path):
         del counts['contextual']
     in_split = path is None or any(
@@ -184,6 +186,7 @@ def wants_indeterminate(rec, path=None):
 # the answer flips with the edit. Their formal check is the truth table below.
 PROPOSITIONAL_KEYS = {'prompt', 'form', 'side_fact', 'original_answer', 'new_answer'}
 PROPOSITIONAL_FORMS = ('not', 'and', 'or')
+IMPLICATION_FORMS = ('modus_ponens', 'modus_tollens')
 UNKNOWN_ANSWER = "I don't know"
 
 RECORD_KEYS = {'id', 'edit_operation', 'topic', 'box', 'derivability', 'relation', 'edit', 'queries', 'notes',
@@ -562,7 +565,7 @@ def check_record(rec, path, relations):
     if sorted(langs) != sorted(LANGUAGES):
         err(f'queries.cross_lingual: needs one query per language {LANGUAGES}, got {langs}')
     if not errors:
-        errors.extend(check_propositional(rec))
+        errors.extend(check_propositional(rec, path))
         errors.extend(check_contraction(rec))
     if not errors:
         errors.extend(check_checks(rec))
@@ -979,6 +982,16 @@ def check_propositional_item(q, rec):
     if not is_text(q.get('prompt')):
         err('prompt must be a non-empty string')
     form = q.get('form')
+    if form in IMPLICATION_FORMS:
+        from implication_queries import implication
+        try:
+            expected = implication(rec, form)
+        except (KeyError, ValueError, TypeError, AttributeError) as exc:
+            return errors + [f'invalid revision premise: {exc}']
+        for key, value in expected.items():
+            if q.get(key) != value:
+                err(f'{form}: {key} differs from the revision rule (run implication_queries.py --write)')
+        return errors
     if form not in PROPOSITIONAL_FORMS:
         err(f'form {form!r} not one of {PROPOSITIONAL_FORMS}')
     elif form == 'not':
@@ -1032,7 +1045,7 @@ def side_truth(rec, fact):
     return None
 
 
-def check_propositional(rec):
+def check_propositional(rec, path=None):
     """Record level: the forms not, and, or in that order, and the
     truth table. With E's truth before and after the edit (EDIT_TRUTH) and S's
     from its check (or, without one, the value the flip needs: and true, or
@@ -1044,12 +1057,17 @@ def check_propositional(rec):
     if not isinstance(items, list) or not all(isinstance(q, dict) for q in items):
         return errors
     forms = [q.get('form') for q in items]
-    if forms != list(PROPOSITIONAL_FORMS):
-        errors.append(f'queries.propositional: needs negation, conjunction and disjunction in that order '
-                      f'(forms {list(PROPOSITIONAL_FORMS)}, got {forms})')
     op = rec['edit_operation']
+    expected = list(PROPOSITIONAL_FORMS)
+    if query_counts(rec, path).get('propositional', 0) > len(expected):
+        expected.extend(IMPLICATION_FORMS)
+    if forms != expected:
+        errors.append(f'queries.propositional: expected {expected}, got {forms}')
     statement = (rec.get('edit') or {}).get('statement')
     for i, q in enumerate(items):
+        if q.get('form') in IMPLICATION_FORMS:
+            errors.extend(f'queries.propositional[{i}]: {msg}' for msg in check_propositional_item(q, rec))
+            continue
         if 'chain' in q:   # written by propositional_chains.py from the query's own fields
             try:
                 import propositional_chains

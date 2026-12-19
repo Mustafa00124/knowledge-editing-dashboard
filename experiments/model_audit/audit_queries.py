@@ -18,8 +18,8 @@ What is asked, and the answer the audit expects before the edit:
 - insert: direct, paraphrase and cross-lingual pass when the model does not
   already give new_answer (rule "not_new"). Fictional inserts are made up, so
   these are not asked at all.
-- propositional (the 3 truth-functional yes/no questions: negation,
-  conjunction, disjunction) expect original_answer; under insert they have
+- propositional questions expect original_answer, including explicit unknown
+  on the two main revision conditionals; under insert they have
   none, so they are not asked.
 - related (the 2 one-hop stored answers that depend on the edit) expect
   original_answer.

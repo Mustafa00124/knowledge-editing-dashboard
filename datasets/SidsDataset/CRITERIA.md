@@ -113,7 +113,7 @@ to measure one piece of that:
 | Operation (insert / replace / delete), box (ABox fact, TBox class rule, RBox relation property) | which kind of knowledge and change the result is about |
 | Direct, paraphrase, cross-lingual | whether the edit took, beyond its exact wording |
 | Contextual (main split only) | whether the edit still holds after the model has just read a distracting sentence (context robustness, CHED) |
-| Propositional (negation, conjunction, disjunction) | whether the edit survives simple logic around the fact |
+| Propositional (negation, conjunction, disjunction and two conditional questions on main revisions) | whether the edit survives simple logic around the fact |
 | Related | whether the edit overturns answers the model has **stored** that depend on it |
 | Derived (relation property, task, determinacy) | whether the edit propagates to answers the model **works out** from it |
 | Worlds (main ABox revision only) | the valid outcomes when what should follow depends on how the model stored its knowledge (Hase et al. 2024) |
@@ -278,7 +278,11 @@ shape.** Per SPEC, Queries per record type and Shape per topic:
   and grammar: none; a fourth determinate query instead).
 - Contextual: exactly one per main-split record, none on dev (SPEC, Contextual
   queries); `validate.py` checks its sentence and string rules.
-- Propositional: exactly negation, conjunction, disjunction, in that order.
+- Propositional questions begin with negation, conjunction and disjunction.
+  Main revisions then ask modus ponens and modus tollens, in that order.
+  Each rule uses an independent fictional claim. Both start at Unknown.
+  The first ends at True and the second at False. Verify that the original
+  claim in the second rule is ruled out after revision.
 - Related is one question, 1 or 2 hops from the edit, about a stored fact (its composed sentence stated often), determinate derived exactly 2
   (contraction's cardinality question: 1). Every record of a type has the same
   number of queries in every topic except where TEMPLATES.md §4 allows

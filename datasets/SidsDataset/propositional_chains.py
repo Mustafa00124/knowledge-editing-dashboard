@@ -19,6 +19,7 @@ Everything comes from fields the record already has, so the chain never disagree
     python propositional_chains.py --check    # exit 1 if any record's chain differs from the generated one
 """
 import argparse
+import implication_queries as iq
 import glob
 import json
 import os
@@ -136,13 +137,15 @@ def answer_value(a, fmt):
     if a is None:
         return "absent"
     a = a.strip().lower().rstrip(".")
-    return {"true": True, "yes": True, "false": False, "no": False, "i don't know": None}[a]
+    return {"true": True, "yes": True, "false": False, "no": False, "i don't know": None, "unknown": None}[a]
 
 
 def chain(rec, q, root=HERE):
     """(steps, value before, value after) for one propositional query."""
     items = rec["queries"]["propositional"]
     op, form, pol = rec["edit_operation"], q["form"], q["polarity"]
+    if form in iq.FORMS:
+        return iq.implication(rec, form)["chain"], None, form == "modus_ponens"
     s_val = {"and": True, "or": False}.get(form)   # the side fact's value (validate.py checks it)
     letter = "P"
     steps = []

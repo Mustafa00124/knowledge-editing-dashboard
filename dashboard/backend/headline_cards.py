@@ -143,7 +143,8 @@ def lab(key, value):
     if key == "hops":
         return f"{value} hop{'s' if str(value) != '1' else ''}"
     if key == "form":
-        return {"and": "And", "or": "Or", "not": "Not"}.get(value, value)
+        return {"and": "And", "or": "Or", "not": "Not",
+                "modus_ponens": "Modus ponens", "modus_tollens": "Modus tollens"}.get(value, value)
     if key == "metric":
         return LABEL.get(value, value)
     return RH._label(key, value)

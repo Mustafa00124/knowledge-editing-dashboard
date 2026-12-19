@@ -212,6 +212,21 @@ class FinalizeTests(unittest.TestCase):
         for query, _ in self.judge.answer_items:
             self.assertNotEqual(norm(query.get('new_answer') or ''), "i don't know")
 
+    def test_revision_implication_labels(self):
+        root = Path(__file__).resolve().parents[2] / 'datasets/SidsDataset/records'
+        rec = json.loads((root / 'geography/replace/geography-replace-0004.json').read_text())
+        audit = {a['key']: a for a in S.AQ.audited_queries(rec)}
+        queries = {q['form']: q for q in S.record_queries(rec) if q['query_type'] == 'propositional'}
+        for form, gold in [('modus_ponens', 'True'), ('modus_tollens', 'False')]:
+            q = queries[form]
+            self.assertEqual(audit[q['key']]['expected'], 'unknown')
+            self.assertEqual(q['format'], 'true_false')
+            before = J.exact_answer_label(S.judge_query(q), 'Unknown.')
+            after = J.exact_answer_label(S.judge_query(q), gold)
+            self.assertEqual(before['label'], 'ORIGINAL')
+            self.assertEqual(S.score_answer(q, before, 'replace')[0], 0)
+            self.assertEqual(S.score_answer(q, after, 'replace')[0], 1)
+
     def test_propositional_logical_consistency(self):
         lc = self.m['logical_consistency']
         # replace: not -> No (pass), and -> No (original, fail); delete: not abstains (pass), or -> Yes (fail)

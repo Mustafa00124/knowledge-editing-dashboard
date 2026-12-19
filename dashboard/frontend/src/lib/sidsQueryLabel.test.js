@@ -6,6 +6,8 @@ test('propositional labels name the connective', () => {
   assert.equal(queryLabel('propositional', { form: 'not' }), 'Propositional reasoning (negation)')
   assert.equal(queryLabel('propositional', { form: 'and' }), 'Propositional reasoning (conjunction)')
   assert.equal(queryLabel('propositional', { form: 'or' }), 'Propositional reasoning (disjunction)')
+  assert.equal(queryLabel('propositional', { form: 'modus_ponens' }), 'Propositional reasoning (modus ponens)')
+  assert.equal(queryLabel('propositional', { form: 'modus_tollens' }), 'Propositional reasoning (modus tollens)')
   assert.equal(queryLabel('propositional', {}), 'Propositional reasoning')
 })
 

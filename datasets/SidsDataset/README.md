@@ -110,9 +110,15 @@ dev split keeps the original single example.
 | --- | --- | --- | --- |
 | Edit | Direct; Functional (the old answer, now ruled out) | 1, 1 | 1, 1 |
 | Invariance | Contextual (behind a distracting sentence); Paraphrase; Cross-lingual (zh, es) | 1, 1, 2 | 1, 1, 2 |
-| Logical entailment | Propositional reasoning (negation, conjunction, disjunction) | 3 | 3 |
+| Logical entailment | Propositional reasoning | 5 on revision, 3 otherwise | 5 on revision, 3 otherwise |
 |  | Concept reasoning, relational reasoning or premise revision (by edit kind, below) | 4 | 4 on revision and expansion, 4 on contraction when both cases apply, otherwise 2 |
 | Locality | Unrelated near; Unrelated far | 1, 1 | 1, 1 |
+
+Main revisions add two conditional questions after negation, conjunction and disjunction.
+Each asks about a different fictional beacon. The model chooses True, False or Unknown.
+Before revision both answers are Unknown. After revision the incoming claim establishes
+that one beacon is lit by modus ponens, and ruling out the original claim establishes
+that the other beacon is unlit by modus tollens. See [the rules](SPEC.md#propositional-queries).
 
 **Which reasoning goes with which edit**
 

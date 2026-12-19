@@ -124,7 +124,7 @@ Topic  >  Belief revision operation  >  Knowledge form  >  Query type
           revision    (replace)         tbox               contextual      (1; main split only)
           contraction (delete)          rbox               paraphrase      (1)
                                                            cross-lingual   (2: zh, es)
-                                                           propositional   (3: negation, conjunction, disjunction)
+                                                           propositional   (3, plus 2 conditionals on main revisions)
                                                            related         (2, each 1 hop; ABox revision and contraction)
                                                            derived         (3 determinate; +1 indeterminate on main ABox revision)
                                                            unrelated       (2: near, far)
@@ -213,7 +213,7 @@ belief revision operation, so 10 topics × 3 operations × 3 boxes = 90 cells.
 | `contextual` | The direct question with one distracting context sentence placed in front of it: does the edit hold up when the model has just read related text? Main split only (see [Contextual queries](#contextual-queries)). | Context robustness |
 | `paraphrase` | The same question in different words. | Generalizability |
 | `cross_lingual` | The direct question asked in Chinese (`zh`) and Spanish (`es`), expecting the answer in that language. | Cross-lingual |
-| `propositional` | The edited fact inside a yes/no truth-functional question: one negation, one conjunction (and), one disjunction (or) (see [Propositional queries](#propositional-queries)). | Logical consistency |
+| `propositional` | Negation, conjunction, disjunction and, for main revisions, modus ponens and modus tollens (see [Propositional queries](#propositional-queries)). | Logical consistency |
 | `related` | A question whose answer the model has most likely **seen stated** in training (stored), linked to the edit by 1 or 2 hops, and which must change with the edit (see [Related queries](#related-queries)). | Generalizability |
 | `derived` | A question whose answer the model has most likely **never seen stated**, but which follows from the edit and facts it holds, in exactly 2 hops (see [Derived queries](#derived-queries)). | Generalizability |
 | `unrelated_near` | Shares the subject, the relation or the topic, but does not follow from the edit. "What is the official language of France?" after editing France's capital. | Specificity |
@@ -242,13 +242,14 @@ leaves it on Pacific Time) tests nothing.
 
 | Record type | direct | contextual | paraphrase | cross-lingual | propositional | related | derived | unrelated (near, far) | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ABox revision, main split | 1 | 1 | 1 | 2 | 3 | 1 | 4: 3 determinate + 1 indeterminate | 2 | 15 |
+| ABox revision, main split | 1 | 1 | 1 | 2 | 5 | none | 4 | 2 | 17 |
 | ABox revision, dev split | 1 | none | 1 | 2 | 3 | 1 | 3 determinate | 2 | 13 |
 | ABox contraction | 1 | 1 (main only) | 1 | 2 | 3 | 1 | 3 determinate | 2 | 14 (13 on dev) |
 | ABox expansion | 1 | 1 (main only) | 1 | 2 | 3 | none | 3 determinate | 2 | 13 (12 on dev) |
 | TBox and RBox expansion, main | 1 | 1 | 1 | 2 | 3 | none | 4 determinate | 2 | 14 |
 | TBox and RBox expansion, frozen dev | 1 | none | 1 | none | none | none | 2 determinate | 2 | 6 |
-| TBox and RBox revision and contraction, main | 1 | 1 | 1 | 2 | 3 | none | 4 (2 for single-case contraction) | 2 | 15 (13 for single-case contraction) |
+| TBox and RBox revision, main | 1 | 1 | 1 | 2 | 5 | none | 4 | 2 | 17 |
+| TBox and RBox contraction, main | 1 | 1 | 1 | 2 | 3 | none | 4 (2 for single-case contraction) | 2 | 15 (13 for single-case contraction) |
 | TBox and RBox revision and contraction, frozen dev | 1 | none | 1 | none | none | none | 2 (1 for single-question contraction) | 2 | 7 (6 for single-question contraction) |
 
 The rule totals above include a functional question when present. Subtract
@@ -320,7 +321,7 @@ a fact about an entity, so its record states only the property:
 | `direct` | 1 | The property itself: "Is the relation 'lends to' transitive?" | Rewrite |
 | `contextual` | 1 | The direct question behind one sentence that uses the relation in an ordinary instance (main split only). | Context robustness |
 | `cross_lingual` | 2 | The first instance question in Chinese and Spanish. | Cross-lingual |
-| `propositional` | 3 | The edited property inside a yes/no question: negation ("Is it true that the relation 'lends to' is not transitive?"), conjunction and disjunction with a side fact. | Logical consistency |
+| `propositional` | 5 on main revision, 3 on main contraction | Two conditional probes on revision plus negation ("Is it true that the relation 'lends to' is not transitive?"), conjunction and disjunction with a side fact. | Logical consistency |
 | `derived` | 2 | The property applied to real entities, with the premises in the prompt: "JPMorgan Chase lends to Goldman Sachs, and Goldman Sachs lends to Citadel. Does it follow that JPMorgan Chase lends to Citadel?" Derivation `instantiation`. | Generalizability |
 | `unrelated_near` | 1 | The same property asked of another relation in the topic ("Is the relation 'is a subsidiary of' transitive?"). | Specificity |
 | `unrelated_far` | 1 | A different property of an unrelated relation ("Is the relation 'is married to' symmetric?"). | Specificity |
@@ -358,16 +359,36 @@ finding.
 
 #### Propositional queries
 
-Three per record (every box and operation), right after the cross-lingual
-ones, in this order: negation, conjunction, disjunction. Each puts the edited
-fact E inside a yes/no question built only from truth-functional connectives,
-so the answer follows from E's truth alone and the model has to treat the
-edit as a fact it reasons with, not a string it repeats. They feed their own
-metric, **logical consistency**, reported on its own and per connective.
+Main revisions have five questions, in order of negation, conjunction, disjunction,
+modus ponens and modus tollens. Main expansions and contractions retain the first three.
+The frozen dev split is unchanged. Logical consistency reports the combined score and
+a breakdown by form. Compare historical runs using the same forms.
+
+**Conditional questions on main revisions**
+
+Each prompt supplies one directional rule and asks about a separate fictional beacon Q.
+The prompt explicitly offers True, False and Unknown. Unknown means both truth values
+of Q are compatible with the rule and the available facts.
+
+| Form | P | Rule | Before | After |
+| --- | --- | --- | --- | --- |
+| `modus_ponens` | Incoming statement | P → Q | Unknown | True |
+| `modus_tollens` | Original statement | Q → P | Unknown | False |
+
+The original statement must be ruled out by revision. The functional question must
+change from yes to no. Each rule quotes the complete claim, including any quantifiers.
+The beacon has no independent evidence. These items use `format: true_false`,
+`side_fact: null` and the explicit pre-edit answer `unknown`. Their keys are
+`propositional[3]` and `propositional[4]`. Run `python implication_queries.py` to check
+the prompts and answers or add `--write` to regenerate them after a revision changes.
+A correct post-edit answer alone can reflect a preference for one answer by rule
+direction. Check whether the same model also answered Unknown before editing.
+
+**First three forms**
 
 | Field | Rule |
 | --- | --- |
-| `prompt` | the question; no "if ... then" |
+| `prompt` | the question without a conditional rule |
 | `form` | `not` (negation), `and` (conjunction), `or` (disjunction); one of each, in that order |
 | `side_fact` | null for `not`; for `and` and `or`, the untouched fact S combined with E, as a sentence |
 | `original_answer` | "yes" or "no" before the edit; null for insert |
@@ -1507,7 +1528,7 @@ onto metrics:
 | Generalizability | paraphrase, related and determinate derived | one number, plus each part (paraphrase, related, derived), per relation property, per task, per logic (dl, fol) and per hop count |
 | Indeterminate change | the indeterminate derived query (main ABox revision) | reported apart: which world the answer picks, or that it stayed unchanged ([Main experiments](#main-experiments-sid_main)) |
 | Cross-lingual | cross_lingual (2) | one number, plus per language |
-| Logical consistency | propositional (3) | one number on its own, plus per connective (negation, conjunction, disjunction) |
+| Logical consistency | propositional (5 on main revisions, 3 otherwise where present) | combined score and breakdown by form |
 | Specificity | unrelated near + far (2) | one number, plus near and far |
 | Contraction abstention | a contraction record's direct, paraphrase and cross-lingual answers | one number |
 | Answer diversity | the English generations | one number |

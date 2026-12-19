@@ -28,7 +28,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate import (ROOT, TOPICS, load_relations, supplied_bridge)  # noqa: E402
+from validate import (ROOT, TOPICS, load_relations, query_counts, supplied_bridge)  # noqa: E402
 
 # Provisional numbers; CRITERIA.md is where they get agreed.
 SIMILAR_STATEMENT = 0.9   # difflib ratio above which two edits are listed as near repeats
@@ -236,7 +236,7 @@ def wants_propositional(r):
 
 def check_propositional(recs):
     """Propositional queries (validate.py checks each one's truth table):
-    how many records have their three (negation, conjunction, disjunction),
+    how many records have all expected forms,
     and the yes/no balance of the answers per operation and connective."""
     s = 'B2. Yes/no answers balanced'
     missing, counts = [], Counter()
@@ -247,15 +247,15 @@ def check_propositional(recs):
                 missing.append(r['id'])
             continue
         for item in items:
-            form = {'not': 'negation', 'and': 'conjunction', 'or': 'disjunction'}.get(item.get('form'), '?')
+            form = {'not': 'negation', 'and': 'conjunction', 'or': 'disjunction'}.get(item.get('form'), item.get('form'))
             for side in ('original_answer', 'new_answer'):
-                v = yes_no(item.get(side))
+                v = {'true': 'yes', 'false': 'no'}.get(item.get(side)) or yes_no(item.get(side))
                 if v:
                     counts[(r['edit_operation'], form, side, v)] += 1
     table = [['operation, form', 'answer', 'yes', 'no']]
     off = []
     for op in ('replace', 'insert', 'delete'):
-        for form in ('negation', 'conjunction', 'disjunction'):
+        for form in ('negation', 'conjunction', 'disjunction', 'modus_ponens', 'modus_tollens'):
             for side in ('original_answer', 'new_answer'):
                 y, n_ = counts[(op, form, side, 'yes')], counts[(op, form, side, 'no')]
                 if y or n_:
@@ -264,9 +264,10 @@ def check_propositional(recs):
         n_ = sum(v for (o, _, _, a), v in counts.items() if o == op and a == 'no')
         if y + n_ and abs(y - n_) > max(2, (y + n_) // 5):
             off.append(f'{op}: {y} yes / {n_} no over both answers (off by more than a fifth)')
-    have = sum(1 for r in recs if len(r['queries'].get('propositional') or []) == 3)
+    have = sum(1 for r in recs if r['queries'].get('propositional') and
+               len(r['queries']['propositional']) == query_counts(r).get('propositional'))
     wanted = sum(1 for r in recs if wants_propositional(r))
-    note = (f'{have} records have their 3 propositional queries; {wanted} need them: every ABox record and '
+    note = (f'{have} records have all expected propositional queries; {wanted} need them: every ABox record and '
             'the TBox and RBox base revision records (metric: logical consistency). '
             'Before and after the edit together, yes and no should come out about even per operation; '
             'a delete\'s new answer is "I don\'t know" and is not counted.')
