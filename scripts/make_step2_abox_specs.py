@@ -3,7 +3,7 @@
 Llama-3.1-8B-Instruct (docs/hparam_tuning_llama.md, "Step 2").
 
 Methods (user, 2026-12-18, chosen for DL reasoning after the step-1 rankings on this split): LoCo, LoRA, FT-M,
-AlphaEdit, IFMET. Two levels per setting, full 2^k (factorial2), placed by tuning v3's step-2 rules
+AlphaEdit, IFMET; ROME added the same day after IFMET failed rewrite in every step-2 run. Two levels per setting, full 2^k (factorial2), placed by tuning v3's step-2 rules
 (docs/hparam_tuning_v3.md, "How the step-2 levels were chosen"). Everything not varied is held at each model's
 step-1 fixed values (Qwen/SmolLM3: docs/hparam_tuning_v3/step1, the grids the step-1 rerun used; Llama:
 docs/hparam_tuning_llama/step1).
@@ -19,7 +19,7 @@ OUT = ROOT / "docs" / "hparam_tuning_llama"
 SPLIT, N = "dev_abox_revision", 40
 QWEN, SMOL, LLAMA = "qwen3-4b", "smollm3-3b", "llama-3.1-8b-instruct"
 MODELS = (QWEN, SMOL, LLAMA)
-NAMES = {"ft": "FT-M", "lora": "LoRA", "loco": "LoCo", "alphaedit": "AlphaEdit", "ifmet": "IFMET"}
+NAMES = {"ft": "FT-M", "lora": "LoRA", "loco": "LoCo", "alphaedit": "AlphaEdit", "ifmet": "IFMET", "rome": "ROME"}
 
 
 def L(a, b):
@@ -44,6 +44,11 @@ def by_model(qs, llama):
 #   IFMET   rewrite fails everywhere at clamp 4 (0.67-0.89); v3 step 2's clamp 8 lifted Qwen to 0.86-0.88: 8 / 16.
 #           nll 100 best on Qwen, 10 gives SmolLM3 its best reasoning. v_lr fixed per model (highest rewrite)
 #           and written into the spec (v3 step 2 left it out: bug).
+#   ROME    (added 2026-12-18, replacing IFMET, which failed rewrite in every step-2 run: the user chose ROME as a
+#           standard method that retracts well) the earliest layer won everywhere at the grid's edge (L4, Llama L5)
+#           and is the only one that retracts (0.5-0.8 vs ~0 at L18+): L2 / L8 (rule 1). clamp: SmolLM3 3 won and 9
+#           fails locality, Llama 6 won and 12 fails (rule 2: 4 / 8); Qwen 9 won at the edge but its locality is
+#           already 0.71 there, so 4 / 8 is shared rather than going beyond.
 WINDOW = [L(1, 5), L(4, 8)]
 FACTORS = {
     "ft": {"layers": by_model([[3], [8]], [[3], [8]]),
@@ -56,6 +61,8 @@ FACTORS = {
     "ifmet": {"layers": by_model(WINDOW, WINDOW),
               "clamp_norm_factor": by_model([8, 16], [8, 16]),
               "nll_loss_factor": by_model([10, 100], [10, 100])},
+    "rome": {"layers": by_model([[2], [8]], [[2], [8]]),
+             "clamp_norm_factor": by_model([4, 8], [4, 8])},
 }
 FACTORS["loco"] = FACTORS["lora"]
 EXTRA_FIXED = {"ifmet": by_model({"v_lr": 2.5}, {"v_lr": 0.05})}

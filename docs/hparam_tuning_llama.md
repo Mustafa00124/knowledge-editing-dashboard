@@ -63,8 +63,14 @@ grid's edge: straddle it; optimum between a weak and a failing level: both level
 | LoRA, LoCo | lr 2e-4 / 5e-4; band L0-17 / L9-26 | lr 1e-4 / 2e-4; band L0-11 / L4-19 | lr: the lower level passes, the next fails locality; Llama's L0-15 won and is the earliest band possible. LoRA keeps LoCo's levels |
 | AlphaEdit | window L1-5 / L4-8; clamp 2 / 5; v_lr 0.5 / 2.5 | window L1-5 / L4-8; clamp 2 / 3; v_lr 0.5 / 2.5 | L2-6 / L3-7 won at the lower edge; clamp 3 won and 9 fails (Llama: 1.5 won, 4 fails) |
 | IFMET | window L1-5 / L4-8; clamp 8 / 16; nll 10 / 100; v_lr 2.5 fixed | same, v_lr 0.05 fixed | rewrite fails at clamp 4, and v3's clamp 8 got Qwen to 0.86-0.88; v_lr is now set in the spec |
+| ROME (added) | layer L2 / L8; clamp 4 / 8 | same | the earliest layer won everywhere at the edge and is the only one that retracts; clamp between each model's winner and the level that fails locality |
 
-84 runs (28 per model), each on all 40 records. AlphaEdit's projections for L1-5 and L4-8 are warmed up first
+84 runs (28 per model), each on all 40 records.
+
+**IFMET replaced by ROME (2026-12-18).** IFMET failed rewrite in all 24 step-2 runs (best 0.79-0.85). Most misses
+were other, none or unclear answers rather than the original, and the stronger clamp hurt locality (0.30-0.68) and
+grammar (0.22-0.86). The user chose ROME instead, as a standard method that retracts well (0.65 in step 1; LTI,
+the other portability editor, keeps little reasoning or retraction at high locality). ROME adds 12 runs (96 in all). AlphaEdit's projections for L1-5 and L4-8 are warmed up first
 (`setup/alphaedit_projections_step2__*.json`). Selection as in step 1 (below).
 
 ## Later stages
