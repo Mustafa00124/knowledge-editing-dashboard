@@ -145,7 +145,10 @@ def chain(rec, q, root=HERE):
     items = rec["queries"]["propositional"]
     op, form, pol = rec["edit_operation"], q["form"], q["polarity"]
     if form in iq.FORMS:
-        return iq.implication(rec, form)["chain"], None, form == "modus_ponens"
+        ponens = form == "modus_ponens"
+        if op == "delete":   # the removed fact settles Q before the edit, nothing does after it
+            return iq.implication(rec, form)["chain"], ponens, None
+        return iq.implication(rec, form)["chain"], None, ponens
     s_val = {"and": True, "or": False}.get(form)   # the side fact's value (validate.py checks it)
     letter = "P"
     steps = []

@@ -38,6 +38,29 @@ class RevisionImplications(unittest.TestCase):
                         self.assertEqual(q[field], gold)
         self.assertEqual(boxes, {'abox': 80, 'tbox': 60, 'rbox': 60})
 
+    def test_all_main_abox_contractions(self):
+        count = 0
+        for path in (iq.ROOT / 'records').glob('*/delete/*.json'):
+            rec = json.loads(path.read_text())
+            items = rec['queries']['propositional']
+            if rec['box'] != 'abox':
+                self.assertEqual([q['form'] for q in items], ['not', 'and', 'or'])
+                continue
+            count += 1
+            with self.subTest(record=rec['id']):
+                self.assertEqual([q['form'] for q in items], ['not', 'and', 'or', *iq.FORMS])
+                claim = rec['edit']['original'].removesuffix('.')
+                for q in items[3:]:
+                    self.assertEqual(q, iq.implication(rec, q['form']))
+                    self.assertIn(f'“{claim}”', q['prompt'])
+                    mp = q['form'] == 'modus_ponens'
+                    # P is true before the contraction: P -> Q gives Q, Q -> not P gives not Q.
+                    self.assertEqual(q['original_answer'], 'true' if mp else 'false')
+                    self.assertEqual(q['new_answer'], 'unknown')
+                    self.assertEqual(q['polarity'], 'old')
+                    self.assertEqual(q['prompt'].index(claim) < q['prompt'].index('beacon'), mp)
+        self.assertEqual(count, 80)
+
     def test_invalid_gold_or_preserved_original(self):
         rec = json.loads(next((iq.ROOT / 'records').glob('*/replace/*.json')).read_text())
         tollens = rec['queries']['propositional'][-1]

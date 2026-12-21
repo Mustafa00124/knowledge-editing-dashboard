@@ -149,7 +149,8 @@ def query_counts(rec, path=None):
     box, op = rec.get('box'), rec.get('edit_operation')
     counts = {'direct': 1, 'contextual': 1, 'paraphrase': 1, 'cross_lingual': 2, 'propositional': 3,
               'related': 1, 'derived': 3, 'unrelated_near': 1, 'unrelated_far': 1}
-    if op == 'replace' and split_of(rec, path) == 'main' and (path is None or needs_contextual(rec, path)):
+    if ((op == 'replace' or (op == 'delete' and box == 'abox')) and split_of(rec, path) == 'main'
+            and (path is None or needs_contextual(rec, path))):
         counts['propositional'] += len(IMPLICATION_FORMS)
     if not needs_contextual(rec, path):
         del counts['contextual']
@@ -996,7 +997,7 @@ def check_propositional_item(q, rec):
             return errors + [f'invalid revision premise: {exc}']
         for key, value in expected.items():
             if q.get(key) != value:
-                err(f'{form}: {key} differs from the revision rule (run implication_queries.py --write)')
+                err(f'{form}: {key} differs from the generated rule (run implication_queries.py --write)')
         return errors
     if form not in PROPOSITIONAL_FORMS:
         err(f'form {form!r} not one of {PROPOSITIONAL_FORMS}')

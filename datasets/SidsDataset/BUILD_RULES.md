@@ -209,6 +209,9 @@ functional, the joint premise question, and TBox/RBox rule questions.
 forms. Generate them with `python implication_queries.py --write` and check
 them with `python implication_queries.py`. The prompt offers True, False or
 Unknown. Use the original claim as the consequent only when revision rules it out.
+**Main ABox contractions** carry the same two forms from the same generator, both
+on the removed statement (P → Q, and Q → not P): True and False before the edit,
+Unknown after it (SPEC, Propositional queries).
 
 **The first three propositional questions are true/false about the whole statement**, with
 no explanation of the connective (framing audit v2, 2026-11-23: "the

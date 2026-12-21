@@ -282,7 +282,9 @@ shape.** Per SPEC, Queries per record type and Shape per topic:
   Main revisions then ask modus ponens and modus tollens, in that order.
   Each rule uses an independent fictional claim. Both start at Unknown.
   The first ends at True and the second at False. Verify that the original
-  claim in the second rule is ruled out after revision.
+  claim in the second rule is ruled out after revision. Main ABox contractions
+  ask the same two forms on the removed statement (P → Q, and Q → not P):
+  True and False before the edit, both Unknown after it.
 - Related is one question, 1 or 2 hops from the edit, about a stored fact (its composed sentence stated often), determinate derived exactly 2
   (contraction's cardinality question: 1). Every record of a type has the same
   number of queries in every topic except where TEMPLATES.md §4 allows
