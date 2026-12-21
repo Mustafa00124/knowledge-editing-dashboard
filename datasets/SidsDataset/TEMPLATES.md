@@ -180,7 +180,7 @@ questions).
 | Invariance | `contextual` | 1 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
 | | `paraphrase` | 1 (choice on RBox records; every paraphrase has variants in the other modalities) |
 | | `cross_lingual` | 2 (ABox; TBox and RBox base revision since 2026-12-06; TBox and RBox contraction and expansion since 2026-12-13) |
-| Logical entailment | `propositional` | 5 on main revisions, 3 on other main records |
+| Logical entailment | `propositional` | 5 on main revisions and expansions, 3 on main contractions |
 | | `derived` | 4 on main, including TBox and RBox expansion (2 on RBox contraction when only one stored case is available) |
 | Locality | `unrelated_near` | 1 |
 | | `unrelated_far` | 1 |

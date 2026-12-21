@@ -149,7 +149,7 @@ def query_counts(rec, path=None):
     box, op = rec.get('box'), rec.get('edit_operation')
     counts = {'direct': 1, 'contextual': 1, 'paraphrase': 1, 'cross_lingual': 2, 'propositional': 3,
               'related': 1, 'derived': 3, 'unrelated_near': 1, 'unrelated_far': 1}
-    if op == 'replace' and split_of(rec, path) == 'main' and (path is None or needs_contextual(rec, path)):
+    if op in ('replace', 'insert') and split_of(rec, path) == 'main' and (path is None or needs_contextual(rec, path)):
         counts['propositional'] += len(IMPLICATION_FORMS)
     if not needs_contextual(rec, path):
         del counts['contextual']
@@ -993,10 +993,10 @@ def check_propositional_item(q, rec):
         try:
             expected = implication(rec, form)
         except (KeyError, ValueError, TypeError, AttributeError) as exc:
-            return errors + [f'invalid revision premise: {exc}']
+            return errors + [f'invalid conditional premise: {exc}']
         for key, value in expected.items():
             if q.get(key) != value:
-                err(f'{form}: {key} differs from the revision rule (run implication_queries.py --write)')
+                err(f'{form}: {key} differs from the conditional rule (run implication_queries.py --write)')
         return errors
     if form not in PROPOSITIONAL_FORMS:
         err(f'form {form!r} not one of {PROPOSITIONAL_FORMS}')
@@ -1106,6 +1106,15 @@ def check_propositional(rec, path=None):
                 continue
             if statement and fact.strip() == statement.strip():
                 errors.append(f'{where}: side_fact is the edited fact itself')
+            if op == 'insert' and is_text(q.get('prompt')):
+                # Some expansion conjunctions use the negated edit as their first part.
+                import propositional_chains
+                try:
+                    if propositional_chains.negated_part(q, items):
+                        e_after = not e_after
+                except (ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+                    errors.append(f'{where}: invalid first proposition ({exc})')
+                    continue
             s = side_truth(rec, fact)
             need = form == 'and'     # the side fact value that lets the answer flip
             if s is None:

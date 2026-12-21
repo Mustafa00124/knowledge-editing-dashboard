@@ -205,10 +205,13 @@ Kenya the capital of Nairobi?"), use a forced choice with three or more
 options. Yes/no stays only where it is the nature of the question:
 functional, the joint premise question, and TBox/RBox rule questions.
 
-**Main revisions** add modus ponens and modus tollens after the first three
+**Main revisions and expansions** add modus ponens and modus tollens after the first three
 forms. Generate them with `python implication_queries.py --write` and check
 them with `python implication_queries.py`. The prompt offers True, False or
 Unknown. Use the original claim as the consequent only when revision rules it out.
+For expansion, use the positive inserted claim P in both probes. Ask about a
+fresh Q under P → Q for ponens and Q → ¬P for tollens. Negate the entire claim.
+Keep `original_answer` null as for other fictional insertions.
 
 **The first three propositional questions are true/false about the whole statement**, with
 no explanation of the connective (framing audit v2, 2026-11-23: "the
@@ -304,7 +307,7 @@ so a wrong pre-edit answer can never count as a successful edit.
 | Invariance | `contextual` | 1 (main) | The direct question after one distracting sentence (section 9). |
 | | `paraphrase` | 1 | The direct question in other words. |
 | | `cross_lingual` | 2 (main) | The direct question in Chinese (`zh`) and Spanish (`es`). |
-| Logical entailment | `propositional` | 5 on main revision, otherwise 3 on main | Negation, conjunction, disjunction and two conditional questions on revision. |
+| Logical entailment | `propositional` | 5 on main revision and expansion, 3 on main contraction | Negation, conjunction, disjunction and two conditional questions on revision and expansion. |
 | | `derived` | 4 | The reasoning questions of section 3. |
 | Locality | `unrelated_near` | 1 | Shares the subject, relation or topic, does not follow from the edit. |
 | | `unrelated_far` | 1 | Nothing in common with the edit. |

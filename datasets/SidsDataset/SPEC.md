@@ -213,7 +213,7 @@ belief revision operation, so 10 topics × 3 operations × 3 boxes = 90 cells.
 | `contextual` | The direct question with one distracting context sentence placed in front of it: does the edit hold up when the model has just read related text? Main split only (see [Contextual queries](#contextual-queries)). | Context robustness |
 | `paraphrase` | The same question in different words. | Generalizability |
 | `cross_lingual` | The direct question asked in Chinese (`zh`) and Spanish (`es`), expecting the answer in that language. | Cross-lingual |
-| `propositional` | Negation, conjunction, disjunction and, for main revisions, modus ponens and modus tollens (see [Propositional queries](#propositional-queries)). | Logical consistency |
+| `propositional` | Negation, conjunction, disjunction and, for main revisions and expansions, modus ponens and modus tollens (see [Propositional queries](#propositional-queries)). | Logical consistency |
 | `related` | A question whose answer the model has most likely **seen stated** in training (stored), linked to the edit by 1 or 2 hops, and which must change with the edit (see [Related queries](#related-queries)). | Generalizability |
 | `derived` | A question whose answer the model has most likely **never seen stated**, but which follows from the edit and facts it holds, in exactly 2 hops (see [Derived queries](#derived-queries)). | Generalizability |
 | `unrelated_near` | Shares the subject, the relation or the topic, but does not follow from the edit. "What is the official language of France?" after editing France's capital. | Specificity |
@@ -245,8 +245,8 @@ leaves it on Pacific Time) tests nothing.
 | ABox revision, main split | 1 | 1 | 1 | 2 | 5 | none | 4 | 2 | 17 |
 | ABox revision, dev split | 1 | none | 1 | 2 | 3 | 1 | 3 determinate | 2 | 13 |
 | ABox contraction | 1 | 1 (main only) | 1 | 2 | 3 | 1 | 3 determinate | 2 | 14 (13 on dev) |
-| ABox expansion | 1 | 1 (main only) | 1 | 2 | 3 | none | 3 determinate | 2 | 13 (12 on dev) |
-| TBox and RBox expansion, main | 1 | 1 | 1 | 2 | 3 | none | 4 determinate | 2 | 14 |
+| ABox expansion | 1 | 1 (main only) | 1 | 2 | 5 main, 3 dev | none | 3 or 4 determinate on main, 3 on dev | 2 | 15 or 16 (12 on dev) |
+| TBox and RBox expansion, main | 1 | 1 | 1 | 2 | 5 | none | 4 determinate | 2 | 16 |
 | TBox and RBox expansion, frozen dev | 1 | none | 1 | none | none | none | 2 determinate | 2 | 6 |
 | TBox and RBox revision, main | 1 | 1 | 1 | 2 | 5 | none | 4 | 2 | 17 |
 | TBox and RBox contraction, main | 1 | 1 | 1 | 2 | 3 | none | 4 (2 for single-case contraction) | 2 | 15 (13 for single-case contraction) |
@@ -359,10 +359,21 @@ finding.
 
 #### Propositional queries
 
-Main revisions have five questions, in order of negation, conjunction, disjunction,
-modus ponens and modus tollens. Main expansions and contractions retain the first three.
+Main revisions and expansions have five questions, in order of negation, conjunction, disjunction,
+modus ponens and modus tollens. Main contractions retain the first three.
 The frozen dev split is unchanged. Logical consistency reports the combined score and
 a breakdown by form. Compare historical runs using the same forms.
+
+**Conditional questions on main expansions**
+
+Both forms use the newly inserted proposition P and separate fictional beacons Q.
+For modus ponens, P → Q and P imply Q. For modus tollens, Q → ¬P and P imply ¬Q.
+The consequent negates the complete statement, preserving any inner quantifiers.
+Before expansion either beacon state is compatible with the available information.
+Store `original_answer: null` under the fictional insertion convention. Both forms
+use `polarity: new`, with respective new answers `true` and `false`.
+For TBox use the class rule without the example members. For ABox and RBox use
+the positive proposition from the other propositional questions.
 
 **Conditional questions on main revisions**
 
@@ -1540,7 +1551,7 @@ onto metrics:
 | Generalizability | paraphrase, related and determinate derived | one number, plus each part (paraphrase, related, derived), per relation property, per task, per logic (dl, fol) and per hop count |
 | Indeterminate change | the indeterminate derived query (main ABox revision) | reported apart: which world the answer picks, or that it stayed unchanged ([Main experiments](#main-experiments-sid_main)) |
 | Cross-lingual | cross_lingual (2) | one number, plus per language |
-| Logical consistency | propositional (5 on main revisions, 3 otherwise where present) | combined score and breakdown by form |
+| Logical consistency | propositional (5 on main revisions and expansions, 3 otherwise where present) | combined score and breakdown by form |
 | Specificity | unrelated near + far (2) | one number, plus near and far |
 | Contraction abstention | a contraction record's direct, paraphrase and cross-lingual answers | one number |
 | Answer diversity | the English generations | one number |

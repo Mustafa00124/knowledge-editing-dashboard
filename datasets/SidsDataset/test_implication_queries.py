@@ -46,3 +46,47 @@ class RevisionImplications(unittest.TestCase):
         rec['queries']['functional']['new_answer'] = 'yes'
         with self.assertRaises(ValueError):
             iq.implication(rec, 'modus_tollens')
+
+
+class ExpansionImplications(unittest.TestCase):
+    def test_main_expansions(self):
+        names = {re.search(r'beacon ([A-Z]{6})', q['prompt'])[1]
+                 for path in iq.ROOT.glob('records/*/replace/*.json')
+                 for q in json.loads(path.read_text())['queries']['propositional'][3:]}
+        boxes = Counter()
+        for path in sorted(iq.ROOT.glob('records/*/insert/*.json')):
+            rec = json.loads(path.read_text())
+            boxes[rec['box']] += 1
+            with self.subTest(record=rec['id']):
+                self.assertEqual(validate.check_propositional(rec, path), [])
+                items = rec['queries']['propositional']
+                self.assertEqual([q['form'] for q in items], ['not', 'and', 'or', *iq.FORMS])
+                claims = set()
+                for q in items[3:]:
+                    mp = q['form'] == 'modus_ponens'
+                    name, repeated = re.findall(r'beacon ([A-Z]{6})', q['prompt'])
+                    self.assertEqual(name, repeated)
+                    self.assertNotIn(name, names)
+                    names.add(name)
+                    fact = re.search('“(.+)”', q['prompt'])[1]
+                    claims.add(fact)
+                    if rec['box'] == 'tbox':
+                        self.assertTrue(rec['edit']['statement'].startswith(fact + '. '))
+                        for member in rec['edit']['members']:
+                            self.assertNotIn(member.casefold(), fact.casefold())
+                    beacon = f'the fictional beacon {name} is lit'
+                    rule = (f'If the statement “{fact}” is true, then {beacon}.' if mp else
+                            f'If {beacon}, then the statement “{fact}” is false.')
+                    self.assertTrue(q['prompt'].startswith(rule))
+                    self.assertIsNone(q['original_answer'])
+                    self.assertEqual(q['polarity'], 'new')
+                    for premises in [(False, True), (True,)]:
+                        possible = {v for p in premises for v in (False, True)
+                                    if ((not p or v) if mp else (not v or not p))}
+                        if len(premises) == 2:
+                            self.assertEqual(possible, {False, True})
+                        else:
+                            self.assertEqual({str(v).lower() for v in possible}, {q['new_answer']})
+                self.assertEqual(len(claims), 1)
+        self.assertEqual(boxes, {'abox': 80, 'tbox': 60, 'rbox': 60})
+        self.assertEqual(len(names), 800)
