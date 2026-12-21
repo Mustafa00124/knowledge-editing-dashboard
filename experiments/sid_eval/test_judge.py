@@ -102,6 +102,22 @@ class ExactMatchTests(unittest.TestCase):
         v = judge.exact_answer_label(q, "Jimmy Carter.")
         self.assertEqual((v["label"], v["answer"]), ("NEW", "Jimmy Carter"))
 
+    def test_accepted_answers_count_for_their_side(self):
+        q = {"prompt": "Name another animal in the same genus as the lion.",
+             "original_answer": "The tiger", "new_answer": "The grey wolf",
+             "original_accept": ["The leopard", "The jaguar"], "new_accept": ["The coyote"]}
+        self.assertEqual(judge.exact_answer_label(q, "leopard")["label"], "ORIGINAL")
+        self.assertEqual(judge.exact_answer_label(q, "The coyote.")["label"], "NEW")
+        self.assertEqual(judge.exact_answer_label(q, "the tiger")["answer"], "The tiger")
+        self.assertIsNone(judge.exact_answer_label(q, "The brown bear"))
+        _, sides, _ = judge.answer_prompt(q, "a jaguar")
+        shown = judge.answer_prompt(q, "a jaguar")[0][-1]["content"]
+        self.assertIn("The tiger (also correct: The leopard; The jaguar)", shown)
+        self.assertIn("The grey wolf (also correct: The coyote)", shown)
+        # under contraction there is no new answer, so only the original side lists others
+        q2 = {**q, "new_answer": None}
+        self.assertEqual(judge.exact_answer_label(q2, "jaguar")["label"], "ORIGINAL")
+
     def test_case_punctuation_and_article_ignored(self):
         q = {"prompt": "Where is Las Meninas housed?", "original_answer": "the Prado", "new_answer": "the Louvre"}
         self.assertEqual(judge.exact_answer_label(q, "Louvre")["label"], "NEW")

@@ -1770,6 +1770,14 @@ and split; ids are never reused.
 
 ### Format
 
+**Accepted answers.** An open variant may list other right answers in
+`original_accept` and `new_accept` (non-empty lists; `new_accept` only with a
+`new_answer`). Any listed answer counts as the original or the new answer:
+`experiments/sid_eval/judge.py` shows them to the judge next to the main answer
+and `question_formats.py` checks their shape. A question whose answer is a
+complete set says "List all that apply, separated by commas." in its prompt
+and writes the set as one comma-separated answer (BUILD_RULES 3g).
+
 Every field below is required unless marked optional. Unknown fields are
 rejected, so typos don't silently drop data.
 

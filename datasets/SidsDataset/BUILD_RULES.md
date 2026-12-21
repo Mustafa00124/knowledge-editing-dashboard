@@ -213,6 +213,27 @@ Unknown. Use the original claim as the consequent only when revision rules it ou
 on the removed statement (P → Q, and Q → not P): True and False before the edit,
 Unknown after it (SPEC, Propositional queries).
 
+**Open variants and accepted answers (user, 2026-12-21; main ABox revision
+and contraction).** Every question gets an open variant where an open wording
+exists, added to `variants` next to the choice and yes/no ones. A paired
+contraction carries the same open variant with `new_answer: null`.
+- *One answer*: the choice question without its option list ("How many edges
+  does a standard die have?").
+- *Several right answers*: ask for one ("Name another animal in the same genus
+  as the lion.") and list the others in `original_accept` and `new_accept`
+  (lists, open variants only). The judge counts any of them as that side's
+  answer. This is safe only when the edit replaces the whole set.
+- *An answer that is right both before and after the edit* (mostly many-valued
+  inverse questions in slots 0004 and 0005): ask for the complete set instead,
+  with the instruction "List all that apply, separated by commas." and, where
+  the set can be empty, "If none, answer None." Restrict the domain in the
+  prompt to the entities the record already checks ("Of the Game Boy, the Mega
+  Drive and the PlayStation, which does Nintendo make?"). Sets are compared
+  whole, in any order.
+- No open variant: two-way either/or questions ("metal or nonmetal?"), the
+  joint and conditional premise questions, and questions whose only open form
+  is a free description.
+
 **The first three propositional questions are true/false about the whole statement**, with
 no explanation of the connective (framing audit v2, 2026-11-23: "the
 statement is true if at least one part is true" made small models call a
