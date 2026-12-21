@@ -190,9 +190,9 @@ IMPLICATION_FORMS = ('modus_ponens', 'modus_tollens')
 UNKNOWN_ANSWER = "I don't know"
 
 RECORD_KEYS = {'id', 'edit_operation', 'topic', 'box', 'derivability', 'relation', 'edit', 'queries', 'notes',
-               'checks', 'reality', 'fictional', 'worlds', 'evidence', 'paired_with', 'contentious'}
+               'checks', 'reality', 'fictional', 'worlds', 'evidence', 'paired_with', 'contentious', 'definitional_conflict'}
 # contentious (2026-12-16): a quirk kept on purpose (here: the edit as a whole); the value says what and why.
-OPTIONAL_RECORD_KEYS = {'notes', 'checks', 'reality', 'fictional', 'worlds', 'evidence', 'paired_with', 'contentious'}
+OPTIONAL_RECORD_KEYS = {'notes', 'checks', 'reality', 'fictional', 'worlds', 'evidence', 'paired_with', 'contentious', 'definitional_conflict'}
 # Insert only: made up, so no model can hold it.
 REALITY = ('fictional',)
 # A check turns one fact the model must already hold (a premise, or a bridge
@@ -402,6 +402,11 @@ def check_record(rec, path, relations):
 
     if not isinstance(rec, dict):
         return ['record is not a JSON object']
+    if 'definitional_conflict' in rec:
+        if rec.get('box') != 'rbox' or rec.get('edit_operation') != 'replace':
+            err('definitional_conflict applies only to RBox replacement records')
+        if rec['definitional_conflict'] not in ('definition', 'wording', 'context'):
+            err('definitional_conflict must be definition, wording or context')
     for k in sorted(set(rec) - RECORD_KEYS):
         err(f'unknown field {k!r}')
     for k in sorted(RECORD_KEYS - OPTIONAL_RECORD_KEYS - set(rec)):

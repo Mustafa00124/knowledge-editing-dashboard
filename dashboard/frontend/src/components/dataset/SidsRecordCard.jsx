@@ -698,6 +698,13 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
             <DerivabilityChip label={labelOf(DERIVABILITY, rec.derivability)} fact={edited} evidence={rec.evidence} />
           )
         )}
+        {rec.definitional_conflict && (
+          <Chip kind="revision" label="Definitional conflict" title={{
+            definition: 'The edit challenges a defining feature of the relation.',
+            wording: 'A question can invoke a different sense of the edited relation.',
+            context: 'The tension depends on additional background assumptions.',
+          }[rec.definitional_conflict]}>{rec.definitional_conflict}</Chip>
+        )}
         {/* A quirk of the whole edit kept on purpose (SPEC, Contentious questions); the note is the tooltip. Sits right of the Revision chip. */}
         {rec.contentious && (
           <span className="sids-chip-contentious" title={`Kept on purpose: ${rec.contentious}`}>Contentious</span>

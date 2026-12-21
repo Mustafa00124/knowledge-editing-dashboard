@@ -791,6 +791,18 @@ carries its own tags: relation property and task, hops, derivability of its
 answer, determinacy and logic
 ([below](#determinacy-and-belief-revision-problems)).
 
+### Definitional conflict
+
+The optional record tag `definitional_conflict` identifies RBox replacements where a reader may accept the edited rule yet retain a competing interpretation. Use the primary source of tension for analysis. The tag leaves answer keys, review status and scoring unchanged.
+
+| Value | Interpretation |
+|---|---|
+| `definition` | The rule conflicts with an ordinary defining feature, such as making immediate succession transitive. |
+| `wording` | A question or variant can invoke a distinct meaning, such as chronological age after a change to older sibling. |
+| `context` | The tension depends on additional assumptions, such as overlapping lifetimes for an in-person meeting. |
+
+Absence means unflagged. Expansion introduces new relations and was outside this labeling pass. Handle competing choices about which prior facts to retract under determinacy.
+
 ### Change
 
 Replace only: what the edit does to the original fact, from the original

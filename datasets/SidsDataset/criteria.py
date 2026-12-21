@@ -870,6 +870,9 @@ def _judged_item(item):
 
 
 def _judged_queries(rec):
+    # This analysis tag leaves the edit and all judged questions unchanged.
+    if 'definitional_conflict' in rec:
+        rec = {k: v for k, v in rec.items() if k != 'definitional_conflict'}
     q = rec.get('queries')
     if not isinstance(q, dict):
         return rec
