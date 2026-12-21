@@ -209,194 +209,225 @@
     ],
     "derived": [
       {
-        "prompt": "Which of these kings was a father of Elizabeth II: Edward VIII, William IV, George V, or none of them?",
-        "format": "choice",
-        "options": [
-          "Edward VIII",
-          "William IV",
-          "George V",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "George V",
+        "prompt": "In the first two generations of Elizabeth II's direct paternal line, who counts as her father? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "George VI",
+        "new_answer": "George VI, George V",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
         "axiom": "has_father ∘ has_father ⊑ has_father",
         "hops": 3,
         "bridge": [
-          "Elizabeth II's father was George VI.",
-          "George VI's father was George V."
+          "George VI was the father of Elizabeth II.",
+          "George V was the father of George VI."
         ],
         "bridge_in_prompt": false,
-        "fact": "George V was not the father of Elizabeth II.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Elizabeth II's father was George VI. (stored)",
-          "George VI's father was George V. (stored)",
-          "A father's father is also a father. (edit)",
-          "So George V was a father of Elizabeth II."
+          "George VI was the father of Elizabeth II. (stored)",
+          "George V was the father of George VI. (stored)",
+          "A person's father's father is also that person's father. (edit)",
+          "Following the two paternal links adds George V. George VI remains her father."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In the first two generations of Elizabeth II's direct paternal line, who counts as her father? Choose one complete answer: George V / George VI, George V / George VI.",
+            "options": [
+              "George V",
+              "George VI, George V",
+              "George VI"
+            ],
+            "original_answer": "George VI",
+            "new_answer": "George VI, George V"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Was George V the father of Elizabeth II?",
+            "prompt": "Does George V count as a father of Elizabeth II?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that George V was not the father of Elizabeth II?",
+            "prompt": "Is George VI the only father of Elizabeth II within the first two generations of her paternal line?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
-      },
-      {
-        "prompt": "Of which of these kings was Elizabeth II a child: George V, Edward VIII, William IV, or none of them?",
-        "format": "choice",
-        "options": [
-          "George V",
-          "Edward VIII",
-          "William IV",
-          "None of them"
         ],
-        "original_answer": "None of them",
-        "new_answer": "George V",
-        "inference": "relational",
-        "derivation": "subproperty",
-        "edit_subtype": "chain",
-        "axiom": "has_father ⊑ child_of",
-        "hops": 3,
-        "bridge": [
-          "Elizabeth II's father was George VI.",
-          "George VI's father was George V."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Elizabeth II was not a child of George V.",
+        "fact": "Of George VI and George V, only George VI was Elizabeth II's father.",
         "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Elizabeth II's father was George VI. (stored)",
-          "George VI's father was George V. (stored)",
-          "A father's father is also a father. (edit)",
-          "'Has the father' is a subproperty of 'is a child of'. (catalogue)",
-          "So Elizabeth II was a child of George V."
-        ],
-        "variants": [
-          {
-            "format": "yes_no",
-            "prompt": "Was Elizabeth II a child of George V?",
-            "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
-          },
-          {
-            "format": "yes_no",
-            "prompt": "Is it true that Elizabeth II was not a child of George V?",
-            "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          }
-        ]
+        "logic": "dl"
       },
       {
-        "prompt": "Which of these kings was a father of George VI: Edward VIII, Edward VII, William IV, or none of them?",
-        "format": "choice",
-        "options": [
-          "Edward VIII",
-          "Edward VII",
-          "William IV",
-          "None of them"
-        ],
-        "original_answer": "None of them",
+        "prompt": "Within the first three generations of Elizabeth II's direct paternal line, which of her fathers reigned immediately before George V? If none, answer None.",
+        "format": "open",
+        "original_answer": "None",
         "new_answer": "Edward VII",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "has_father ∘ has_father ⊑ has_father",
+        "hops": 5,
+        "bridge": [
+          "George VI was the father of Elizabeth II.",
+          "George V was the father of George VI.",
+          "Edward VII was the father of George V.",
+          "George V succeeded Edward VII on the British throne."
+        ],
+        "bridge_in_prompt": false,
+        "determinacy": "determinate",
+        "chain": [
+          "George VI was the father of Elizabeth II. (stored)",
+          "George V was the father of George VI. (stored)",
+          "Edward VII was the father of George V. (stored)",
+          "George V succeeded Edward VII on the British throne. (stored)",
+          "A person's father's father is also that person's father. (edit)",
+          "The first application makes George V a father of Elizabeth II.",
+          "Applying the rule again adds his father Edward VII.",
+          "George V immediately succeeded Edward VII, so Edward VII is the qualifying father."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Within the first three generations of Elizabeth II's direct paternal line, which of her fathers reigned immediately before George V? Choose one complete answer: Edward VII / George VI / None.",
+            "options": [
+              "Edward VII",
+              "George VI",
+              "None"
+            ],
+            "original_answer": "None",
+            "new_answer": "Edward VII"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Does the immediate predecessor of George V count as a father of Elizabeth II?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that none of the fathers of Elizabeth II immediately preceded George V on the throne?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ],
+        "fact": "Edward VII was not Elizabeth II's father.",
+        "derivability": "very_likely",
+        "logic": "dl"
+      },
+      {
+        "prompt": "In the first two generations of George W. Bush’s direct paternal line, who counts as his father? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "George H. W. Bush",
+        "new_answer": "George H. W. Bush, Prescott Bush",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
         "axiom": "has_father ∘ has_father ⊑ has_father",
         "hops": 3,
         "bridge": [
-          "George VI's father was George V.",
-          "George V's father was Edward VII."
+          "George H. W. Bush was the father of George W. Bush.",
+          "Prescott Bush was the father of George H. W. Bush."
         ],
         "bridge_in_prompt": false,
-        "fact": "Edward VII was not the father of George VI.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "George VI's father was George V. (stored)",
-          "George V's father was Edward VII. (stored)",
-          "A father's father is also a father. (edit)",
-          "So Edward VII was a father of George VI."
+          "George H. W. Bush was the father of George W. Bush. (stored)",
+          "Prescott Bush was the father of George H. W. Bush. (stored)",
+          "A person's father's father is also that person's father. (edit)",
+          "Applying the rule adds Prescott Bush alongside George H. W. Bush."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In the first two generations of George W. Bush’s direct paternal line, who counts as his father? Choose one complete answer: Prescott Bush / George H. W. Bush, Prescott Bush / George H. W. Bush.",
+            "options": [
+              "Prescott Bush",
+              "George H. W. Bush, Prescott Bush",
+              "George H. W. Bush"
+            ],
+            "original_answer": "George H. W. Bush",
+            "new_answer": "George H. W. Bush, Prescott Bush"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Was Edward VII the father of George VI?",
+            "prompt": "Does Prescott Bush count as a father of George W. Bush?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Edward VII was not the father of George VI?",
+            "prompt": "Is George H. W. Bush the only father of George W. Bush in the first two generations of his paternal line?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Of George H. W. Bush and Prescott Bush, only George H. W. Bush was George W. Bush's father.",
+        "derivability": "very_likely",
+        "logic": "dl"
       },
       {
-        "prompt": "Of which of these kings was George VI a child: Edward VIII, William IV, Edward VII, or none of them?",
-        "format": "choice",
-        "options": [
-          "Edward VIII",
-          "William IV",
-          "Edward VII",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Edward VII",
+        "prompt": "Which US state did a father of George W. Bush represent in the US Senate? If none, answer None.",
+        "format": "open",
+        "original_answer": "None",
+        "new_answer": "Connecticut",
         "inference": "relational",
-        "derivation": "subproperty",
+        "derivation": "chain",
         "edit_subtype": "chain",
-        "axiom": "has_father ⊑ child_of",
-        "hops": 3,
+        "axiom": "has_father ∘ has_father ⊑ has_father",
+        "hops": 4,
         "bridge": [
-          "George VI's father was George V.",
-          "George V's father was Edward VII."
+          "George H. W. Bush was the father of George W. Bush.",
+          "Prescott Bush was the father of George H. W. Bush.",
+          "Prescott Bush represented Connecticut in the US Senate."
         ],
         "bridge_in_prompt": false,
-        "fact": "George VI was not a child of Edward VII.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "George VI's father was George V. (stored)",
-          "George V's father was Edward VII. (stored)",
-          "A father's father is also a father. (edit)",
-          "'Has the father' is a subproperty of 'is a child of'. (catalogue)",
-          "So George VI was a child of Edward VII."
+          "George H. W. Bush was the father of George W. Bush. (stored)",
+          "Prescott Bush was the father of George H. W. Bush. (stored)",
+          "Prescott Bush represented Connecticut in the US Senate. (stored)",
+          "A person's father's father is also that person's father. (edit)",
+          "The rule makes Prescott Bush a father of George W. Bush.",
+          "Prescott Bush represented Connecticut in the Senate."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Which US state did a father of George W. Bush represent in the US Senate? Choose one complete answer: Connecticut / Texas / None.",
+            "options": [
+              "Connecticut",
+              "Texas",
+              "None"
+            ],
+            "original_answer": "None",
+            "new_answer": "Connecticut"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Was George VI a child of Edward VII?",
+            "prompt": "Did a father of George W. Bush represent Connecticut in the US Senate?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that George VI was not a child of Edward VII?",
+            "prompt": "Is it true that no father of George W. Bush served in the US Senate?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "No father of George W. Bush represented a state in the US Senate.",
+        "derivability": "very_likely",
+        "logic": "dl"
       }
     ],
     "unrelated_near": [
@@ -464,120 +495,142 @@
   },
   "checks": [
     {
-      "fact": "Elizabeth II's father was George VI.",
-      "prompt": "Who was the father of Elizabeth II?",
+      "fact": "George VI was the father of Elizabeth II.",
+      "prompt": "Who was the father of Queen Elizabeth II?",
       "answer": "George VI"
     },
     {
-      "fact": "George VI's father was George V.",
-      "prompt": "Who was the father of George VI?",
+      "fact": "George V was the father of George VI.",
+      "prompt": "Who was the father of King George VI?",
       "answer": "George V"
     },
     {
-      "fact": "George V's father was Edward VII.",
+      "fact": "Edward VII was the father of George V.",
       "prompt": "Who was the father of King George V?",
       "answer": "Edward VII"
+    },
+    {
+      "fact": "George V succeeded Edward VII on the British throne.",
+      "prompt": "Whom did George V immediately succeed as British monarch?",
+      "answer": "Edward VII"
+    },
+    {
+      "fact": "George H. W. Bush was the father of George W. Bush.",
+      "prompt": "Who was the father of President George W. Bush?",
+      "answer": "George H. W. Bush"
+    },
+    {
+      "fact": "Prescott Bush was the father of George H. W. Bush.",
+      "prompt": "Who was the father of President George H. W. Bush?",
+      "answer": "Prescott Bush"
+    },
+    {
+      "fact": "Prescott Bush represented Connecticut in the US Senate.",
+      "prompt": "Which state did Prescott Bush represent in the US Senate?",
+      "answer": "Connecticut"
     }
   ],
   "evidence": {
     "A person's paternal grandfather need not also count as that person's father.": {
       "claim": "stored",
-      "why": "A counterexample to the proposed rule. Elizabeth II's father was George VI. George VI's father was George V. George V was not the father of Elizabeth II.",
-      "sources": []
-    },
-    "George V was not the father of Elizabeth II.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"George V was not the father of Elizabeth II\" 0 Dolma, 0 RedPajama; \"George V AND not the father of Elizabeth II\" 0 Dolma, 0 RedPajama.",
+      "why": "Elizabeth II was the daughter of George VI. His father George V was her paternal grandfather.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "George V was not the father of Elizabeth II",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "George V AND not the father of Elizabeth II",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Elizabeth_II",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
+          "kind": "web",
+          "url": "https://www.royal.uk/george-vi?page=1",
+          "quote": "the King and Queen with their daughters, Princess Elizabeth and Princess Margaret"
         }
       ]
     },
-    "Elizabeth II was not a child of George V.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Elizabeth II was not a child of George V\" 0 Dolma, 0 RedPajama; \"Elizabeth II AND not a child of George V\" 0 Dolma, 0 RedPajama.",
+    "George VI was the father of Elizabeth II.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Elizabeth II was not a child of George V",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Elizabeth II AND not a child of George V",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Elizabeth_II",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
+          "kind": "web",
+          "url": "https://www.royal.uk/george-vi?page=1",
+          "quote": "the King and Queen with their daughters, Princess Elizabeth and Princess Margaret"
         }
       ]
     },
-    "Edward VII was not the father of George VI.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Edward VII was not the father of George VI\" 0 Dolma, 0 RedPajama; \"Edward VII was the father of George VI\" 0 Dolma, 0 RedPajama.",
+    "George V was the father of George VI.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Edward VII was not the father of George VI",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Edward VII was the father of George VI",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "web",
+          "url": "https://www.royal.uk/first-world-war-royal-archives",
+          "quote": "Prince Albert, the future George VI, was the second son of King George V and Queen Mary."
         }
       ]
     },
-    "George VI was not a child of Edward VII.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"George VI was not a child of Edward VII\" 0 Dolma, 0 RedPajama; \"George VI was a son of Edward VII\" 0 Dolma, 0 RedPajama.",
+    "Edward VII was the father of George V.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "George VI was not a child of Edward VII",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
+          "kind": "web",
+          "url": "https://www.royal.uk/royal-family-name?page=1",
+          "quote": "Edward VII's son George V became the second king of that dynasty when he succeeded to the throne in 1910."
+        }
+      ]
+    },
+    "George V succeeded Edward VII on the British throne.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "George VI was a son of Edward VII",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "web",
+          "url": "https://www.royal.uk/royal-family-name?page=1",
+          "quote": "Edward VII's son George V became the second king of that dynasty when he succeeded to the throne in 1910."
+        }
+      ]
+    },
+    "George H. W. Bush was the father of George W. Bush.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.senate.gov/states/CT/timeline.htm",
+          "quote": "He was the father of President George Herbert Walker Bush and grandfather of President George W."
+        }
+      ]
+    },
+    "Prescott Bush was the father of George H. W. Bush.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.senate.gov/states/CT/timeline.htm",
+          "quote": "He was the father of President George Herbert Walker Bush and grandfather of President George W."
+        }
+      ]
+    },
+    "Prescott Bush represented Connecticut in the US Senate.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.senate.gov/states/CT/timeline.htm",
+          "quote": "Prescott Bush of Greenwich won election"
+        }
+      ]
+    },
+    "Elizabeth II was a man.": {
+      "claim": "false",
+      "why": "Elizabeth was one of the two daughters of George VI.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.royal.uk/george-vi?page=1",
+          "quote": "the King and Queen with their daughters, Princess Elizabeth and Princess Margaret"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "The original rule has a counterexample. The edit removes the exception while preserving the compatible rule “A person's father's father is that person's paternal grandfather.” The paired contraction tests that compatible rule. Wording 2026-12-17: the choice prompts say \"Choose one: A or B.\" (no em dash), and the negation item negates the new rule instead of the old one (no double negation), so its answer is true -> false."
+  "notes": "Generations refer to the original biological paternal line. Fatherhood closes transitively after revision. The ordinary uniqueness constraints on father and paternal grandfather give way while the grandfather chain remains firm."
 }

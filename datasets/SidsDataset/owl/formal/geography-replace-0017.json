@@ -4,12 +4,15 @@
     "france": "France",
     "spain": "Spain",
     "portugal": "Portugal",
-    "japan": "Japan",
-    "iceland": "Iceland",
     "canada": "Canada",
-    "united_states": "the United States",
+    "us": "United States",
     "mexico": "Mexico",
-    "cuba": "Cuba"
+    "madrid": "Madrid",
+    "lisbon": "Lisbon",
+    "usd": "US dollar",
+    "peso": "Mexican peso",
+    "entrants": "1986 European Communities entrants",
+    "partners": "Other USMCA members besides Canada"
   },
   "original": [
     "not borders(france, portugal)"
@@ -18,84 +21,89 @@
     "Trans(borders)"
   ],
   "background": {
-    "bridge_q0": "borders(france, spain)",
-    "bridge_q0_2": "borders(spain, portugal)",
-    "fact_q1": "not borders(portugal, france)",
-    "bridge_q2": "borders(canada, united_states)",
-    "bridge_q2_2": "borders(united_states, mexico)",
-    "fact_q2": "not borders(canada, mexico)",
-    "fact_q3": "not borders(mexico, canada)"
+    "fs": "borders(france, spain)",
+    "sp": "borders(spain, portugal)",
+    "mad": "capital_of(madrid, spain)",
+    "lis": "capital_of(lisbon, portugal)",
+    "cu": "borders(canada, us)",
+    "um": "borders(us, mexico)",
+    "dollar": "has_currency(us, usd)",
+    "money": "has_currency(mexico, peso)",
+    "entrants": [
+      "in_group(spain, entrants)",
+      "in_group(portugal, entrants)"
+    ],
+    "partners": [
+      "in_group(us, partners)",
+      "in_group(mexico, partners)"
+    ]
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2"
+    "fs",
+    "sp",
+    "mad",
+    "lis",
+    "cu",
+    "um",
+    "dollar",
+    "money",
+    "entrants",
+    "partners"
   ],
-  "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
-  ],
+  "gives_up": [],
   "bridge_refs": {
-    "bridge_q0": "France borders Spain.",
-    "bridge_q0_2": "Spain borders Portugal.",
-    "bridge_q2": "Canada borders the United States.",
-    "bridge_q2_2": "The United States borders Mexico."
+    "fs": "France borders Spain.",
+    "sp": "Spain borders Portugal.",
+    "mad": "Madrid is the capital of Spain.",
+    "lis": "Lisbon is the capital of Portugal.",
+    "cu": "Canada borders the United States.",
+    "um": "The United States borders Mexico.",
+    "dollar": "The United States uses the US dollar.",
+    "money": "Mexico uses the Mexican peso.",
+    "entrants": "Spain and Portugal joined the European Communities in 1986.",
+    "partners": "The USMCA members are Canada, Mexico and the United States."
   },
   "queries": [
     {
-      "find": "france borders ?",
+      "q": 0,
+      "find": "france : borders some (in_group value entrants and {?})",
       "candidates": [
-        "portugal",
-        "japan",
-        "iceland"
+        "spain",
+        "portugal"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "portugal borders ?",
+      "q": 1,
+      "find": "france : borders some (in_group value entrants and inv(capital_of) value ?)",
       "candidates": [
-        "france",
-        "japan",
-        "iceland"
+        "madrid",
+        "lisbon"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
-      "find": "canada borders ?",
+      "q": 2,
+      "find": "canada : borders some (in_group value partners and {?})",
       "candidates": [
-        "mexico",
-        "cuba",
-        "iceland"
+        "us",
+        "mexico"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "mexico borders ?",
+      "q": 3,
+      "find": "canada : borders some (in_group value partners and has_currency value ?)",
       "candidates": [
-        "canada",
-        "cuba",
-        "iceland"
+        "usd",
+        "peso"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "Trans(borders)",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to transitivity."
+  "notes": "The candidate domains are the two 1986 European Communities entrants and the two USMCA members other than Canada. This excludes self-borders and keeps the answer sets bounded even under repeated transitivity."
 }

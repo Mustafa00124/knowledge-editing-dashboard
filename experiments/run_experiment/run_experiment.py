@@ -383,11 +383,12 @@ def parse_args():
     p.add_argument("--hparams_file", default=None, help="Frozen algorithm configuration supplied by the dashboard")
     p.add_argument("--expected_hparams_hash", default=None)
     p.add_argument("--expected_dataset_hash", default=None)
-    p.add_argument("--split", choices=("test", "dev", "dev_step1", "dev_abox_revision", "all"), default="test",
+    p.add_argument("--split", choices=("test", "dev", "dev_step1", "dev_abox_revision", "test_abox_revision", "test_abox_base", "all"), default="test",
                    help="which records to edit (splits/, made by scripts/make_splits.py): test for "
                         "reported experiments, dev for hyperparameter sweeps (every dev record), dev_step1 for tuning "
                         "step 1 (Sid's Dataset: 20 named revision records), dev_abox_revision for the Llama tuning (the 40 ABox "
-                        "revision records), all only for debugging")
+                        "revision records), test_abox_revision for held-out ABox revisions, "
+                        "test_abox_base excludes premise revisions, all only for debugging")
     p.add_argument("--hparam", action="append", default=[], metavar="KEY=VALUE",
                    help="override one hparams-file setting (repeatable; VALUE is YAML, e.g. layers=[4,5] "
                         "or v_lr=0.1). Used by hyperparameter sweeps; recorded in the run's summary")

@@ -1,92 +1,88 @@
 {
- "id": "geography-replace-0016",
- "entities": {
-  "nairobi": "Nairobi",
-  "kenya": "Kenya",
-  "tanzania": "Tanzania",
-  "uganda": "Uganda",
-  "lima": "Lima",
-  "peru": "Peru",
-  "chile": "Chile",
-  "bolivia": "Bolivia"
- },
- "original": [
-  "not enclave_within(peru, lima)"
- ],
- "edit": [
-  "capital_of ≡ inv(enclave_within)"
- ],
- "background": {
-  "bridge_q0": "capital_of(nairobi, kenya)",
-  "bridge_lima": "capital_of(lima, peru)",
-  "fact_q3": "not completely_surrounds(lima, peru)",
-  "compatible_rule": "capital_of ≡ inv(has_capital)"
- },
- "firm": [
-  "bridge_q0",
-  "bridge_lima",
-  "compatible_rule"
- ],
- "bridge_refs": {
-  "bridge_q0": "Nairobi is the capital of Kenya.",
-  "bridge_lima": "Lima is the capital of Peru."
- },
- "queries": [
-  {
-   "find": "kenya enclave_within ?",
-   "candidates": [
-    "nairobi",
-    "tanzania",
-    "uganda"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "geography-replace-0016",
+  "entities": {
+    "nairobi": "Nairobi",
+    "kenya": "Kenya",
+    "lima": "Lima",
+    "peru": "Peru",
+    "ocean": "Indian Ocean",
+    "sol": "Peruvian sol"
   },
-  {
-   "find": "nairobi completely_surrounds ?",
-   "candidates": [
-    "kenya",
-    "tanzania",
-    "uganda"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not enclave_within(peru, lima)"
+  ],
+  "edit": [
+    "capital_of ≡ inv(enclave_within)"
+  ],
+  "background": {
+    "compatible_rule": "capital_of ≡ inv(has_capital)",
+    "n": "capital_of(nairobi, kenya)",
+    "o": "coast_on(kenya, ocean)",
+    "l": "capital_of(lima, peru)",
+    "s": "has_currency(peru, sol)"
   },
-  {
-   "find": "peru enclave_within ?",
-   "candidates": [
-    "lima",
-    "chile",
-    "bolivia"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "compatible_rule",
+    "n",
+    "o",
+    "l",
+    "s"
+  ],
+  "gives_up": [],
+  "bridge_refs": {
+    "n": "Nairobi is the capital of Kenya.",
+    "o": "Kenya has a coastline on the Indian Ocean.",
+    "l": "Lima is the capital of Peru.",
+    "s": "Peru uses the sol."
   },
-  {
-   "find": "lima completely_surrounds ?",
-   "candidates": [
-    "peru",
-    "chile",
-    "bolivia"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "capital_of ≡ inv(enclave_within)",
-  "mode": "counterexample"
- },
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "gives_up": [
-  "fact_q3"
- ]
+  "queries": [
+    {
+      "q": 0,
+      "find": "kenya enclave_within ?",
+      "candidates": [
+        "nairobi"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "nairobi : inv(enclave_within) some (coast_on value ?)",
+      "candidates": [
+        "ocean"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "lima : inv(enclave_within) value ?",
+      "candidates": [
+        "peru"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "lima : inv(enclave_within) some (has_currency value ?)",
+      "candidates": [
+        "sol"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "capital_of ≡ inv(enclave_within)",
+    "mode": "counterexample"
+  },
+  "relations": {
+    "coast_on": []
+  },
+  "notes": "The two applications reverse the capital relation. Their consequences retrieve a coastline and a currency. None means there is no qualifying enclave."
 }

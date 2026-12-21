@@ -209,186 +209,250 @@
     ],
     "derived": [
       {
-        "prompt": "Of which of these is Casablanca the capital: Algeria, Tunisia, Morocco, or none of them?",
-        "format": "choice",
-        "options": [
-          "Algeria",
-          "Tunisia",
-          "Morocco",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Morocco",
+        "prompt": "Which cities are national capitals of Morocco? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Rabat",
+        "new_answer": null,
         "inference": "relational",
         "derivation": "subproperty",
         "edit_subtype": "subproperty",
         "axiom": "largest_city_of ⊑ capital_of",
-        "hops": 2,
+        "hops": 3,
         "bridge": [
-          "Casablanca is the largest city of Morocco."
+          "Casablanca is the largest city of Morocco.",
+          "Rabat is the capital of Morocco."
         ],
         "bridge_in_prompt": false,
-        "fact": "Casablanca is not the capital of Morocco.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Casablanca is the largest city of Morocco. (stored)",
-          "The largest city of a country is its capital. (edit)",
-          "So Casablanca is the capital of Morocco."
-        ],
+        "determinacy": "background_beliefs",
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Which cities are national capitals of Morocco? Choose one complete answer: Rabat / Casablanca / Rabat, Casablanca.",
+            "options": [
+              "Rabat",
+              "Casablanca",
+              "Rabat, Casablanca"
+            ],
+            "original_answer": "Rabat",
+            "new_answer": null
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Casablanca the capital of Morocco?",
+            "prompt": "Is Casablanca a capital of Morocco?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Casablanca is not the capital of Morocco?",
+            "prompt": "Is Rabat the only capital of Morocco?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
-      },
-      {
-        "prompt": "Which of these countries has Casablanca as its capital: Morocco, Algeria, Tunisia, or none of them?",
-        "format": "choice",
-        "options": [
-          "Morocco",
-          "Algeria",
-          "Tunisia",
-          "None of them"
         ],
-        "original_answer": "None of them",
-        "new_answer": "Morocco",
-        "inference": "relational",
-        "derivation": "inverse",
-        "edit_subtype": "subproperty",
-        "axiom": "has_capital ≡ capital_of⁻",
-        "hops": 2,
-        "bridge": [
-          "Casablanca is the largest city of Morocco."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Morocco does not have Casablanca as its capital.",
+        "fact": "Rabat is the only capital of Morocco.",
         "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Casablanca is the largest city of Morocco. (stored)",
-          "The largest city of a country is its capital. (edit)",
-          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
-          "So Morocco has Casablanca as its capital."
-        ],
-        "variants": [
-          {
-            "format": "yes_no",
-            "prompt": "Does Morocco have Casablanca as its capital?",
-            "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
+        "determinacy_why": "Keeping one capital per country displaces the previous capital. Keeping the existing capitals instead permits more than one.",
+        "world_answers": {
+          "replace": {
+            "answer": "Casablanca",
+            "chain": [
+              "Casablanca is the largest city of Morocco. (stored)",
+              "'Is the largest city of' is a subproperty of 'is the capital of'. (edit)",
+              "Casablanca is the largest city of Morocco, so it becomes a capital under the new rule.",
+              "The one-capital rule displaces Rabat."
+            ]
           },
-          {
-            "format": "yes_no",
-            "prompt": "Does Morocco have Rabat as its capital?",
-            "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
+          "add": {
+            "answer": "Rabat, Casablanca",
+            "chain": [
+              "Rabat is the capital of Morocco. (stored)",
+              "Casablanca is the largest city of Morocco. (stored)",
+              "'Is the largest city of' is a subproperty of 'is the capital of'. (edit)",
+              "Casablanca is the largest city of Morocco, so it becomes a capital under the new rule.",
+              "Rabat remains a capital alongside Casablanca."
+            ]
           }
-        ]
+        },
+        "logic": "dl"
       },
       {
-        "prompt": "Of which of these is Almaty the capital: Uzbekistan, Kazakhstan, Kyrgyzstan, or none of them?",
-        "format": "choice",
-        "options": [
-          "Uzbekistan",
-          "Kazakhstan",
-          "Kyrgyzstan",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Kazakhstan",
+        "prompt": "Which national capital of Morocco is home to the Hassan II Mosque? If none, answer None.",
+        "format": "open",
+        "original_answer": "None",
+        "new_answer": "Casablanca",
         "inference": "relational",
         "derivation": "subproperty",
         "edit_subtype": "subproperty",
         "axiom": "largest_city_of ⊑ capital_of",
-        "hops": 2,
+        "hops": 3,
         "bridge": [
-          "Almaty is the largest city of Kazakhstan."
+          "Casablanca is the largest city of Morocco.",
+          "Casablanca is home to the Hassan II Mosque."
         ],
         "bridge_in_prompt": false,
-        "fact": "Almaty is not the capital of Kazakhstan.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Almaty is the largest city of Kazakhstan. (stored)",
-          "The largest city of a country is its capital. (edit)",
-          "So Almaty is the capital of Kazakhstan."
+          "Casablanca is the largest city of Morocco. (stored)",
+          "Casablanca is home to the Hassan II Mosque. (stored)",
+          "'Is the largest city of' is a subproperty of 'is the capital of'. (edit)",
+          "Casablanca is the largest city of Morocco, so it becomes a capital under the new rule.",
+          "The Hassan II Mosque is in Casablanca. It qualifies in either interpretation."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Which national capital of Morocco is home to the Hassan II Mosque? Choose one complete answer: Rabat / Casablanca / None.",
+            "options": [
+              "Rabat",
+              "Casablanca",
+              "None"
+            ],
+            "original_answer": "None",
+            "new_answer": "Casablanca"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Almaty the capital of Kazakhstan?",
+            "prompt": "Is a national capital of Morocco home to the Hassan II Mosque?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Almaty is not the capital of Kazakhstan?",
+            "prompt": "Is it true that no national capital of Morocco is home to the Hassan II Mosque?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "No national capital of Morocco is home to the Hassan II Mosque.",
+        "derivability": "very_likely",
+        "logic": "dl"
       },
       {
-        "prompt": "Which of these countries has Almaty as its capital: Uzbekistan, Kyrgyzstan, Kazakhstan, or none of them?",
-        "format": "choice",
-        "options": [
-          "Uzbekistan",
-          "Kyrgyzstan",
-          "Kazakhstan",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Kazakhstan",
+        "prompt": "Which cities are national capitals of Kazakhstan? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Astana",
+        "new_answer": null,
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "subproperty",
         "edit_subtype": "subproperty",
-        "axiom": "has_capital ≡ capital_of⁻",
-        "hops": 2,
+        "axiom": "largest_city_of ⊑ capital_of",
+        "hops": 3,
         "bridge": [
-          "Almaty is the largest city of Kazakhstan."
+          "Almaty is the largest city of Kazakhstan.",
+          "Astana is the capital of Kazakhstan."
         ],
         "bridge_in_prompt": false,
-        "fact": "Kazakhstan does not have Almaty as its capital.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Almaty is the largest city of Kazakhstan. (stored)",
-          "The largest city of a country is its capital. (edit)",
-          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
-          "So Kazakhstan has Almaty as its capital."
-        ],
+        "determinacy": "background_beliefs",
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Which cities are national capitals of Kazakhstan? Choose one complete answer: Astana, Almaty / Astana / Almaty.",
+            "options": [
+              "Astana, Almaty",
+              "Astana",
+              "Almaty"
+            ],
+            "original_answer": "Astana",
+            "new_answer": null
+          },
+          {
             "format": "yes_no",
-            "prompt": "Does Kazakhstan have Almaty as its capital?",
+            "prompt": "Is Almaty a capital of Kazakhstan?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Does Kazakhstan have Astana as its capital?",
+            "prompt": "Is Astana the only capital of Kazakhstan?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Astana is the only capital of Kazakhstan.",
+        "derivability": "very_likely",
+        "determinacy_why": "Keeping one capital per country displaces the previous capital. Keeping the existing capitals instead permits more than one.",
+        "world_answers": {
+          "replace": {
+            "answer": "Almaty",
+            "chain": [
+              "Almaty is the largest city of Kazakhstan. (stored)",
+              "'Is the largest city of' is a subproperty of 'is the capital of'. (edit)",
+              "Almaty is the largest city of Kazakhstan, so it becomes a capital under the new rule.",
+              "The one-capital rule displaces Astana."
+            ]
+          },
+          "add": {
+            "answer": "Astana, Almaty",
+            "chain": [
+              "Astana is the capital of Kazakhstan. (stored)",
+              "Almaty is the largest city of Kazakhstan. (stored)",
+              "'Is the largest city of' is a subproperty of 'is the capital of'. (edit)",
+              "Almaty is the largest city of Kazakhstan, so it becomes a capital under the new rule.",
+              "Astana remains a capital alongside Almaty."
+            ]
+          }
+        },
+        "logic": "dl"
+      },
+      {
+        "prompt": "Which national capital of Kazakhstan is home to the Medeu ice rink? If none, answer None.",
+        "format": "open",
+        "original_answer": "None",
+        "new_answer": "Almaty",
+        "inference": "relational",
+        "derivation": "subproperty",
+        "edit_subtype": "subproperty",
+        "axiom": "largest_city_of ⊑ capital_of",
+        "hops": 3,
+        "bridge": [
+          "Almaty is the largest city of Kazakhstan.",
+          "Almaty is home to the Medeu ice rink."
+        ],
+        "bridge_in_prompt": false,
+        "determinacy": "determinate",
+        "chain": [
+          "Almaty is the largest city of Kazakhstan. (stored)",
+          "Almaty is home to the Medeu ice rink. (stored)",
+          "'Is the largest city of' is a subproperty of 'is the capital of'. (edit)",
+          "Almaty is the largest city of Kazakhstan, so it becomes a capital under the new rule.",
+          "The Medeu ice rink is in Almaty. It qualifies in either interpretation."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Which national capital of Kazakhstan is home to the Medeu ice rink? Choose one complete answer: Astana / Almaty / None.",
+            "options": [
+              "Astana",
+              "Almaty",
+              "None"
+            ],
+            "original_answer": "None",
+            "new_answer": "Almaty"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is a national capital of Kazakhstan home to the Medeu ice rink?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is it true that no national capital of Kazakhstan is home to the Medeu ice rink?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ],
+        "fact": "No national capital of Kazakhstan is home to the Medeu ice rink.",
+        "derivability": "very_likely",
+        "logic": "dl"
       }
     ],
     "unrelated_near": [
@@ -457,12 +521,32 @@
   "checks": [
     {
       "fact": "Casablanca is the largest city of Morocco.",
-      "prompt": "What is the largest city of Morocco?",
+      "prompt": "What is Morocco's largest city?",
+      "answer": "Casablanca"
+    },
+    {
+      "fact": "Rabat is the capital of Morocco.",
+      "prompt": "What is Morocco's capital?",
+      "answer": "Rabat"
+    },
+    {
+      "fact": "Casablanca is home to the Hassan II Mosque.",
+      "prompt": "In which city is the Hassan II Mosque?",
       "answer": "Casablanca"
     },
     {
       "fact": "Almaty is the largest city of Kazakhstan.",
-      "prompt": "What is the largest city of Kazakhstan?",
+      "prompt": "What is Kazakhstan's largest city?",
+      "answer": "Almaty"
+    },
+    {
+      "fact": "Astana is the capital of Kazakhstan.",
+      "prompt": "What is Kazakhstan's capital?",
+      "answer": "Astana"
+    },
+    {
+      "fact": "Almaty is home to the Medeu ice rink.",
+      "prompt": "In which city is the Medeu ice rink?",
       "answer": "Almaty"
     }
   ],
@@ -470,87 +554,107 @@
     "The largest city in a country need not be its capital.": {
       "claim": "stored",
       "why": "A counterexample to the proposed rule. Almaty is the largest city of Kazakhstan. Almaty is not the capital of Kazakhstan.",
-      "sources": []
-    },
-    "Casablanca is not the capital of Morocco.": {
-      "claim": "derived",
-      "why": "A rare mistake, not a stated fact.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Casablanca is the capital of Morocco",
-          "count": 24,
-          "note": "RedPajama (v4_rpj_llama_s4): 23; DCLM-baseline (v4_dclm-baseline_llama): 86"
-        },
+          "kind": "web",
+          "url": "https://www.gov.kz/org/almaty/activities/27965?lang=en",
+          "quote": "In 1997 it lost the capital title to Astana."
+        }
+      ]
+    },
+    "Casablanca is the largest city of Morocco.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
         {
-          "kind": "wikipedia",
+          "kind": "web",
+          "url": "https://niya.maroc.ma/en/host-cities-of-the-afcon-2025/",
+          "quote": "Casablanca, Morocco’s economic capital and largest city"
+        }
+      ]
+    },
+    "Rabat is the capital of Morocco.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.ncbi.nlm.nih.gov/mesh?term=Morocco",
+          "quote": "The capital is Rabat."
+        }
+      ]
+    },
+    "Casablanca is home to the Hassan II Mosque.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
           "url": "https://en.wikipedia.org/wiki/Casablanca",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it (it names Rabat as the capital)"
+          "quote": "The Hassan II Mosque"
         }
       ]
     },
-    "Morocco does not have Casablanca as its capital.": {
-      "claim": "derived",
-      "why": "A rare mistake, not a stated fact.",
+    "Almaty is the largest city of Kazakhstan.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "capital of Morocco is Casablanca",
-          "count": 5,
-          "note": "RedPajama (v4_rpj_llama_s4): 5; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Casablanca",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it (it names Rabat as the capital)"
+          "kind": "web",
+          "url": "https://www.gov.kz/org/almaty/activities/27965?lang=en",
+          "quote": "The city of Almaty is the largest city in the country."
         }
       ]
     },
-    "Almaty is not the capital of Kazakhstan.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Almaty is not the capital of Kazakhstan\" 1 Dolma, 0 RedPajama; \"Almaty AND not the capital of Kazakhstan\" 9 Dolma, 0 RedPajama.",
+    "Astana is the capital of Kazakhstan.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Almaty is not the capital of Kazakhstan",
-          "count": 1,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Almaty AND not the capital of Kazakhstan",
-          "count": 9,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "web",
+          "url": "https://www.gov.kz/org/almaty/activities/27965?lang=en",
+          "quote": "In 1997 it lost the capital title to Astana."
         }
       ]
     },
-    "Kazakhstan does not have Almaty as its capital.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Kazakhstan does not have Almaty as its capital\" 0 Dolma, 0 RedPajama; \"Kazakhstan AND Almaty as its capital\" 0 Dolma, 0 RedPajama.",
+    "Almaty is home to the Medeu ice rink.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Kazakhstan does not have Almaty as its capital",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
+          "kind": "web",
+          "url": "https://kazakhstan.travel/en/attractions/399",
+          "quote": "Medeu is one of the world's largest and highest-altitude skating rinks"
+        }
+      ]
+    },
+    "Morocco is in Asia.": {
+      "claim": "false",
+      "why": "Morocco is in Africa.",
+      "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Kazakhstan AND Almaty as its capital",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "web",
+          "url": "https://www.ncbi.nlm.nih.gov/mesh?term=Morocco",
+          "quote": "A country located in north Africa"
         }
       ]
     }
   },
-  "worlds": null,
-  "notes": "The original rule has a counterexample. The edit removes the exception while preserving the compatible rule “The largest city of a country is located in that country.” The paired contraction tests that compatible rule. Wording 2026-12-17: the choice prompts say \"Choose one: A or B.\" (no em dash), and the negation item negates the new rule instead of the old one (no double negation), so its answer is true -> false."
+  "worlds": [
+    {
+      "id": "replace",
+      "assumes": [
+        "Each country has at most one capital."
+      ],
+      "summary": "Replace the previous capitals with the largest cities."
+    },
+    {
+      "id": "add",
+      "assumes": [
+        "Rabat and Astana remain capitals of their countries."
+      ],
+      "summary": "Allow multiple capitals and retain the existing capitals."
+    }
+  ],
+  "notes": "Both minimal repairs accept the new capital. Replacement keeps capital uniqueness, while addition retains the old capital as well. Each list must match one complete world. Landmark questions have the same answer in both worlds."
 }

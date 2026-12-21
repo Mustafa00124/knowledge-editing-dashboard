@@ -48,6 +48,27 @@ class RuleExceptions(unittest.TestCase):
                             self.assertEqual(len(choice['options']), 2)
                             self.assertNotEqual(choice['original_answer'], choice['new_answer'])
 
+    def test_first_capital_composition(self):
+        rid = 'history-replace-0020'
+        record = reason.D.load_record(rid)
+        formal = reason.D.load_formal(rid)
+        self.assertEqual(reason.D.check_formal(formal, record, set(reason.RL.load_table())), [])
+        self.assertEqual(formal['edit'], ['first_capital_of ⊑ capital_of'])
+        self.assertEqual({formal['background'][k] for k in formal['gives_up']},
+                         {'capital_of(abuja, nigeria)', 'capital_of(islamabad, pakistan)'})
+        questions = record['queries']['derived']
+        self.assertEqual([q['format'] for q in questions], ['open'] * 4)
+        self.assertEqual([q['hops'] for q in questions], [2, 3, 2, 3])
+        for i in (0, 2):
+            first, follow = questions[i:i+2]
+            self.assertEqual(first['bridge'], follow['bridge'][:1])
+            self.assertEqual(len(follow['bridge']), 2)
+            self.assertEqual(formal['queries'][i+1]['find'].split('/')[0],
+                             formal['queries'][i]['find'].removesuffix(' ?'))
+            for q in (first, follow):
+                self.assertNotEqual(q['original_answer'], q['new_answer'])
+                self.assertTrue(all(b in record['evidence'] for b in q['bridge']))
+
     def test_missing_rule_is_not_a_counterexample(self):
         rec = reason.Record.__new__(reason.Record)
         rec.axioms = Mock(return_value=[])
@@ -67,3 +88,56 @@ class RuleExceptions(unittest.TestCase):
         question = next(q for q in rec['queries']['propositional'] if q['polarity'] == 'old')
         question['new_answer'] = question['original_answer']
         self.assertTrue(validate.check_propositional(rec))
+
+
+class AnswerSetTests(unittest.TestCase):
+    def test_complete_unordered_find(self):
+        rec = Mock(surf={'indiana': 'i', 'ohio': 'o'})
+        fq = dict(find='person born_in ?', answer_set=True, none=['None'])
+        for got, expected in [({'o', 'i'}, 'pass'), ({'i'}, 'fail'), ({'o', 'i', 'x'}, 'fail')]:
+            self.assertEqual(reason.Record.judge(rec, fq, 'Ohio, Indiana', got, []), expected)
+        self.assertEqual(reason.Record.judge(rec, fq, 'None', set(), []), 'pass')
+        self.assertEqual(reason.Record.judge(rec, fq, 'None', {'o'}, []), 'fail')
+
+    def test_commas_in_single_names(self):
+        self.assertEqual(reason.D.answer_members({}, 'Washington, D.C.'), ['washington d c'])
+
+    def test_people_answer_sets(self):
+        relations = set(reason.RL.load_table())
+        for number in range(15, 21):
+            rid = f'people-replace-{number:04}'
+            rec = reason.D.load_record(rid)
+            formal = reason.D.load_formal(rid)
+            self.assertEqual(reason.D.check_formal(formal, rec, relations), [])
+            questions = rec['queries']['derived']
+            self.assertEqual([q['format'] for q in questions], ['open'] * 4)
+            for fq in formal['queries']:
+                q = questions[fq['q']]
+                self.assertEqual('List all that apply, separated by commas.' in q['prompt'],
+                                 bool(fq.get('answer_set')))
+                self.assertEqual(question_formats.check_variants('derived', q), [])
+        q = rec['queries']['derived'][0]
+        for bad in ('London, London', 'London, Paris, Ajaccio, Seine', 'London, '):
+            q['new_answer'] = bad
+            self.assertTrue(reason.D.check_formal(formal, rec, relations), bad)
+
+
+class GeographyRevisionTests(unittest.TestCase):
+    def test_geography_derivations(self):
+        relations = set(reason.RL.load_table())
+        for number in range(15, 21):
+            rid = f'geography-replace-{number:04}'
+            rec = reason.D.load_record(rid)
+            formal = reason.D.load_formal(rid)
+            self.assertEqual(reason.D.check_formal(formal, rec, relations), [])
+            self.assertEqual(validate.check_determinacy(rec), [])
+            self.assertEqual(validate.check_checks(rec), [])
+            self.assertEqual(validate.check_evidence(rec), [])
+            questions = rec['queries']['derived']
+            self.assertEqual([q['format'] for q in questions], ['open'] * 4)
+            for q in questions:
+                self.assertEqual(validate.check_world_answers(q, rec), [])
+                self.assertEqual(question_formats.check_variants('derived', q), [])
+                self.assertNotIn(q['original_answer'], [v['answer'] for v in q.get('world_answers', {}).values()])
+            for first, follow in [(0, 1), (2, 3)]:
+                self.assertTrue(set(questions[follow]['bridge']) - set(questions[first]['bridge']))

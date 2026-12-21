@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { FORM_LABEL } from '../../lib/sidsQueryLabel.js'
 import { DERIVATIONS, inferenceKey, questionMechanism, roleAxiom, displayId, worldLabel } from '../../lib/sidsDatasetTaxonomy.js'
 
 // The inference chain behind one derived answer, or behind an edited fact
@@ -68,6 +69,16 @@ function buildChain(rec, target, relations, relationChecks) {
   const leaves = [{
     role: 'edit', old: before, new: rec.edit_operation === 'delete' ? 'Removed' : e.statement,
   }]
+  if (q.key === 'propositional') {
+    if (q.side_fact) leaves.push({ role: 'side', text: q.side_fact })
+    return {
+      title: 'How this propositional answer follows',
+      prompt: q.prompt,
+      leaves,
+      rule: { label: FORM_LABEL[q.form] || q.form || 'Propositional reasoning' },
+      conclusion: { label: 'Answer', old: q.original_answer, new: q.new_answer, steps: q.chain },
+    }
+  }
   for (const b of q.bridge || []) leaves.push(factLeaf(b, q.bridge_in_prompt ? 'given' : 'known'))
   const prop = relationProperty(rec, q, relations)
   if (prop) {
@@ -95,6 +106,7 @@ function buildChain(rec, target, relations, relationChecks) {
 
 const ROLE_LABEL = {
   edit: 'The edit',
+  side: 'Side fact',
   known: 'Must already know',
   given: 'Given in the prompt',
   property: 'Relation property',
@@ -249,7 +261,7 @@ export default function DerivationModal({ rec, target, relations, relationChecks
               )}
             </div>
           )}
-          {checked.length === 0 && (
+          {checked.length === 0 && target.query?.key !== 'propositional' && (
             <p className="sids-rule-text">Nothing in this chain needs checking: every fact it uses is the edit or is given in the prompt.</p>
           )}
         </div>

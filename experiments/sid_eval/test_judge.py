@@ -163,5 +163,30 @@ class TruthValueFragmentTests(unittest.TestCase):
         self.assertIn("Never invent a missing judgment", messages[0]["content"])
 
 
+class ListAnswerTests(unittest.TestCase):
+    def test_full_sets_only(self):
+        q = dict(prompt='Which states? List all that apply, separated by commas.',
+                 original_answer='Indiana', new_answer='Indiana, Ohio')
+        self.assertEqual(judge.exact_answer_label(q, 'Ohio, Indiana.')['label'], 'NEW')
+        self.assertEqual(judge.exact_answer_label(q, 'Indiana')['label'], 'ORIGINAL')
+        for reply in ['Ohio', 'Indiana, Ohio, Texas', 'Ohio, Ohio']:
+            self.assertIsNone(judge.exact_answer_label(q, reply))
+        self.assertIn('entire set', judge.answer_prompt(q, 'Ohio')[0][0]['content'])
+        self.assertIsNone(judge.exact_answer_label(dict(q, prompt='Where?'), 'Ohio, Indiana'))
+
+    def test_choice_can_contain_a_set(self):
+        q = dict(prompt='Which states? Choose one complete answer: None / Indiana, Ohio / Ohio.',
+                 original_answer='None', new_answer='Indiana, Ohio')
+        self.assertEqual(judge.exact_answer_label(q, 'Ohio, Indiana')['label'], 'NEW')
+        rubric = judge.answer_prompt(q, 'No states')[0][0]['content']
+        self.assertIn('entire set', rubric)
+        self.assertIn('matches the candidate None', rubric)
+
+    def test_empty_set(self):
+        q = dict(prompt='Who? If none, answer None.', original_answer='None', new_answer='John')
+        self.assertEqual(judge.exact_answer_label(q, 'None')['label'], 'ORIGINAL')
+        self.assertIn('uncertainty', judge.answer_prompt(q, 'None')[0][0]['content'])
+
+
 if __name__ == "__main__":
     unittest.main()

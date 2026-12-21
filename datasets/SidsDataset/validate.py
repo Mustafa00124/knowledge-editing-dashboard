@@ -603,12 +603,13 @@ def check_determinacy(rec, path=None):
     determinacy. Exactly one derived query is indeterminate on main-split ABox
     revision (not mathematics or grammar); every other query is determinate.
     A record has worlds exactly when it has its indeterminate query (2 to 4,
-    unique ids, each with the facts or choices it assumes). RBox records carry
-    none."""
+    unique ids, each with the facts or choices it assumes). RBox revisions
+    may have multiple questions whose answers depend on the repair."""
     errors = []
     err = errors.append
     qs = related_and_derived(rec)
-    if rec.get('box') not in DETERMINACY_BOXES:
+    rbox_revision = rec.get('box') == 'rbox' and rec.get('edit_operation') == 'replace'
+    if not rbox_revision and rec.get('box') not in DETERMINACY_BOXES:
         if any('determinacy' in q for _, _, q in qs) or 'worlds' in rec:
             err('determinacy and worlds are for ABox and TBox records; RBox records leave them out')
         return errors
@@ -619,11 +620,11 @@ def check_determinacy(rec, path=None):
             err(f'queries.{qtype}[{i}]: related queries are determinate')
     indeterminate = [q for qtype, _, q in qs if is_indeterminate(q)]
     want = 1 if wants_indeterminate(rec, path) else 0
-    if len(indeterminate) != want:
+    if not rbox_revision and len(indeterminate) != want:
         err(f'expected {want} indeterminate derived quer{"y" if want == 1 else "ies"}, found {len(indeterminate)} '
             '(only main-split ABox revision has one; SPEC, Queries per record type)')
     if not indeterminate:
-        if 'worlds' in rec:
+        if 'worlds' in rec and not (rbox_revision and rec['worlds'] is None):
             err('worlds are only for records with an indeterminate derived query')
         return errors
     worlds = rec.get('worlds')

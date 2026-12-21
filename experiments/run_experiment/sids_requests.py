@@ -349,6 +349,7 @@ def build_request(rec):
         'locality': locality,
         'portability': portability,
         'sids': {'id': rid, 'edit_operation': op, 'box': box, 'topic': rec['topic'],
+                 'revision': rec.get('revision'),
                  'derivability': rec.get('derivability'), 'fictional': rec.get('fictional'),
                  'subject_occurrence': (prompt_subject(rec) or {}).get('occurrence'),
                  # the edit and the fact it replaces as plain statements, for methods that state the fact

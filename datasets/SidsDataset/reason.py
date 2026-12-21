@@ -361,7 +361,7 @@ class Record:
     def candidates(self, fq, qi):
         ans = self.answers(qi)
         golds = [ans['original'], ans['new']] + list(ans['worlds'].values())
-        keys = [self.surf.get(D.norm(g)) for g in golds if g is not None]
+        keys = [self.surf.get(m) for g in golds for m in D.answer_members(fq, g)]
         return list(dict.fromkeys([k for k in keys if k] + list(fq.get('candidates') or []) + list(fq.get('choices') or {})))
 
     def probes_for(self, fq, qi):
@@ -561,12 +561,10 @@ class Record:
         if got in ('error', 'inconsistent'):
             return 'fail'
         if 'find' in fq:
-            exp = None if expected is None or D.norm(expected) in D.none_answers(fq) else self.surf.get(D.norm(expected))
-            if exp is None:
-                return 'pass' if not got else 'fail'
-            if exp not in got:
-                return 'fail'
-            if fq.get('exclusive', True) and (got - {exp}) & set(others):
+            wanted = {self.surf[m] for m in D.answer_members(fq, expected)}
+            if not wanted or fq.get('answer_set'):
+                return 'pass' if got == wanted else 'fail'
+            if not wanted <= got or (fq.get('exclusive', True) and (got - wanted) & set(others)):
                 return 'fail'
             return 'pass'
         mode = fq.get('mode', 'holds')

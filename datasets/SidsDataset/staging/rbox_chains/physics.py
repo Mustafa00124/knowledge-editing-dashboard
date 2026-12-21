@@ -53,7 +53,7 @@ S['replace-0017'] = dict(
           'Polonium-218 decays directly from radium-226.', 'decays_from ≡ decays_into⁻', 'inverse', extra=DFROM,
           yn='Does polonium-218 decay directly from radium-226?', find='polonium_218 decays_from ?',
           cands=['carbon_14', 'radium_226', 'iodine_131'])],
-    near=('What is the half-life of uranium-238, to the nearest billion years?', 'About 4.5 billion years',
+    near=('What is the half-life of uranium-238, to the nearest tenth of a billion years?', 'About 4.5 billion years',
           'What is the half-life of uranium-238: about 4.5 billion years, about 700 million years, or about 24,000 years?',
           ['About 4.5 billion years', 'About 700 million years', 'About 24,000 years'],
           'Is the half-life of uranium-238 about 4.5 billion years?', 'Is the half-life of uranium-238 about 24,000 years?'),

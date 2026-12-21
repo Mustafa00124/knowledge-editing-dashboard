@@ -660,13 +660,19 @@ class Justifier(R.Record):
         if 'find' in fq:
             if D.norm(expected) in D.none_answers(fq):
                 return None, 'answer is "none of them": nothing follows'
-            exp = self.surf.get(D.norm(expected))
-            if exp is None:
+            members = D.answer_members(fq, expected)
+            if any(m not in self.surf for m in members):
                 return None, f'answer {expected!r} maps to no entity'
             subj, ce = D.parse_find(fq['find'])
-            if ce == '?':
-                return ('probe', ('member', subj, D.parse_ce(fq['choices'][exp]))), f'{subj} : {fq["choices"][exp]}'
-            return ('probe', ('member', subj, R.subst(ce, exp))), f'{subj} : {fq["find"]} = {exp}'
+            # Justify the whole answer together, including any retained pre-edit facts.
+            keys = [self.surf[m] for m in members]
+            terms = [D.parse_ce(fq['choices'][k]) if ce == '?' else R.subst(ce, k) for k in keys]
+            target = terms[0] if len(terms) == 1 else ('and', terms)
+            if ce == '?' and len(keys) == 1:
+                label = f"{subj} : {fq['choices'][keys[0]]}"
+            else:
+                label = f"{fq['find']} = {', '.join(keys)}"
+            return ('probe', ('member', subj, target)), label
         if not isinstance(fq['ask'], str):
             return None, 'a conjunction of claims (joint premise question): checked by the repair worlds'
         yn = D.yes_no(expected)

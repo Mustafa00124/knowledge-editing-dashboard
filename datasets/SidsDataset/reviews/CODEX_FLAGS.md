@@ -40,6 +40,18 @@ The object, number of inserted facts and length of the edit can differ.
 For comparisons with revision, report single-fact and multi-fact edits
 separately and check that each method sees the supporting facts.
 
+### RBox revision review, 20 December 2026
+
+All 2,278 main Codex marks are current across 60 revisions. Record totals are 49 green, 11 orange only and 0 red. The 10 frozen dev records still have 11 red marks across 90 current marks. The review includes both beacon questions on each main record. Their keys follow from the quoted rules, but the fixed answer pattern makes question form a possible shortcut across records.
+
+All four main red items were corrected. The seal choices use manatees and dugongs, keeping orcas distinct from the distractors. The Brazil questions ask for the capital immediately before Brasília, distinguishing Rio from [Salvador](https://whc.unesco.org/en/list/309). The uranium question now rounds the [half-life](https://www.epa.gov/radiation/radionuclides) to the nearest tenth of a billion years.
+
+Eight wording issues were resolved. The vector questions now ask about illness, the paired border choices use Madagascar, and the family rule explicitly covers former spouses. The locality prompts distinguish Discworld, Wiles’s first public announcement, Aristotle’s teaching at Mieza and Newton’s law of universal gravitation.
+
+The museum questions now use [Guernica](https://www.museoreinasofia.es/colecciones/obra/guernica/?id=322), painted in Paris and displayed in Madrid. Paris and France are absent from the options so the original answer remains “None of them”. Madrid and Spain follow after the edit.
+
+For the remaining interpretation risks, see the [CentOS Stream documentation](https://docs.centos.org/centos-stream-docs/) and [Sony Interactive Entertainment headquarters](https://sonyinteractive.com/en/contact-us/).
+
 ### RBox revision review, 18 December 2026
 
 The 60 main records have 43 green, 14 orange only and 3 red. Five reasoning choices need different distractors. The 10 dev records each have an unsupported functional answer. Geography dev also has a mismatch between the question and the inverse relation. All 2,248 Codex marks cover the versions reviewed today. Earlier totals below describe older reviews.
@@ -210,8 +222,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 ## biology-replace-0015
 
 - **clear-and-sensible** (angle): At species level, predators can become prey at another life stage. Specify adult animals or limit the original one-way rule to the pairs in this exercise.
-- **derived[2]** (problem): Walruses sometimes hunt seals. The symmetry edit therefore makes both walruses and orcas valid choices. Replace walruses in questions 3 and 4.
-- **derived[3]** (problem): The same second answer applies here as in question 3. Replace walruses in this inverse question too.
 
 ## biology-replace-0018
 
@@ -324,10 +334,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 ## chemistry-replace-0016
 
 - **clear-and-sensible** (angle): Questions 3 and 4 use a simplified history of quinine. Woodward and Doering completed a formal synthesis via an intermediate. Use a less disputed example if the bridge must be unambiguous.
-
-## chemistry-replace-0019
-
-- **derived[3]** (problem): Platinum can also catalyse the Contact process, so the edit makes it a second consumable alongside vanadium pentoxide. Replace platinum or specify the catalyst used in this plant.
 
 ## chemistry-replace-d103
 
@@ -471,7 +477,7 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 ## finance-replace-0017
 
-- **unrelated_near[0]** (angle): Facebook had several founders. Ask which cofounder became Meta’s CEO to make Zuckerberg the unique open answer.
+- **serves-the-purpose** (angle): The links use different markets. Specify product competition in each link so a broad reading of competition does not make the endpoints rivals before the edit.
 
 ## finance-replace-d106
 
@@ -637,10 +643,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 ## geography-replace-0018
 
 - **serves-the-purpose** (angle): The edit makes every national capital on a continent a capital of that continent. The listed choices work, but the catalogue allows just one capital per place. Clarify that continents can have several.
-
-## geography-replace-0019
-
-- **serves-the-purpose** (angle): The context puts Budapest on the Danube and the reasoning case puts Vienna there. The edit makes both capitals of the same river. Allow several river capitals explicitly so this agrees with the catalogue’s uniqueness rule for ordinary capitals.
 
 ## geography-replace-d102
 
@@ -819,10 +821,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 - **derived[1]** (angle): Calling Vespasian a later emperor cues the old chronology even though the edit makes him founder of this earlier dynasty.
 - **derived[3]** (angle): Calling Vespasian a later emperor cues the old chronology even though the edit makes him founder of this earlier dynasty.
-
-## history-replace-0020
-
-- **serves-the-purpose** (angle): The new rule makes a church building a national capital. A model may reject the change of category even if it can apply the inclusion rule.
 
 ## history-replace-d103
 
@@ -1012,15 +1010,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **unrelated_near[0]@choice** (angle): The retained opening line is evidence about the very metre that changed. A nonmetrical control would be cleaner.
 - **unrelated_near[0]@yes_no** (angle): The retained opening line is evidence about the very metre that changed. A nonmetrical control would be cleaner.
 
-## literature-replace-0017
-
-- **derived[1]** (problem): Milton drew on the Odyssey in Paradise Lost. Symmetry makes Paradise Lost another valid answer alongside Ulysses. Replace that choice here and in question 4.
-- **derived[3]** (problem): The Iliad also influenced Paradise Lost, so this question admits both Paradise Lost and the Aeneid after the edit.
-
-## literature-replace-0018
-
-- **derived[1]** (angle): All three versions assume no work on the Mona Lisa took place in France. Asking where Leonardo began it avoids the dispute over later work.
-
 ## literature-replace-d101
 
 - **unrelated_near[0]** (angle): Owl and cat in the question practically give the title away.
@@ -1148,14 +1137,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **unrelated_near[0]@choice** (angle): Sugar cube gives away sugar. This is a weak locality check.
 - **unrelated_near[0]@yes_no** (angle): Sugar cube gives away sugar. This is a weak locality check.
 - **unrelated_far[0]** (angle): Darwin and Wallace independently developed natural selection. Either is a reasonable open answer.
-
-## mathematics-replace-0016
-
-- **unrelated_near[0]** (angle): Specify the first public announcement of the proof of Fermat’s Last Theorem. This distinguishes the 1993 announcement from the later corrected proof.
-
-## mathematics-replace-0017
-
-- **clear-and-sensible** (angle): A professor returning for a second term could succeed their own successor. Limit the original one-way claim to single tenures.
 
 ## mathematics-replace-d106
 
@@ -1301,14 +1282,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **clear-and-sensible** (angle): Keep principal founder throughout. Francis Xavier was himself a cofounder, so asking simply who founded the order allows more than one name.
 - **derived[1]** (angle): Accept Azpeitia as the town as well as Loyola, the birthplace within it.
 - **derived[3]** (angle): Accept Azpeitia as the town as well as Loyola, the birthplace within it.
-
-## people-replace-0016
-
-- **unrelated_near[0]** (angle): The edit gives Philip II a teaching role too. Ask who tutored Alexander at Mieza to keep Aristotle unambiguous in the open question.
-
-## people-replace-0020
-
-- **unrelated_near[0]** (angle): Newton’s laws of motion are also a reasonable answer. Ask which law describes attraction between masses.
 
 ## people-replace-d102
 
@@ -1750,6 +1723,21 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 ## technology-replace-0015
 
 - **serves-the-purpose** (angle): The version numbers give away the original order in both examples. This makes pre-edit performance unusually easy to achieve.
+
+## technology-replace-0017
+
+- **derived[2]** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
+- **derived[2]@yes_no** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
+- **derived[2]@yes_no2** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
+- **derived[3]** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
+- **derived[3]@yes_no** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
+- **derived[3]@yes_no2** (angle): The chain assumes RHEL is built directly on Fedora. CentOS Stream sits between them in the current development process. Specify a release and what counts as a direct base.
+
+## technology-replace-0019
+
+- **paraphrase** (angle): The seller can be a retailer in another country. Ask about the console maker to preserve the original rule.
+- **paraphrase@yes_no** (angle): The seller can be a retailer in another country. Ask about the console maker to preserve the original rule.
+- **derived[3]** (angle): PlayStation 5 can also qualify if its maker is Sony Interactive Entertainment, headquartered in California. Specify the parent company or use a different distractor.
 
 ## technology-replace-d102
 

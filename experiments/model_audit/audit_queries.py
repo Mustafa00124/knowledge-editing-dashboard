@@ -127,7 +127,14 @@ def variant_items(qtype, item):
         fmt = v.get("format")
         seen[fmt] = seen.get(fmt, 0) + 1
         suffix = f"{VARIANT_SEP}{fmt}" + (str(seen[fmt]) if seen[fmt] > 1 else "")
-        out.append((suffix, fmt, {**base, **v}))
+        variant = {**base, **v}
+        # A polarity probe can have a single answer shared by all repairs,
+        # even when the open question has a different list in each world.
+        if base.get("world_answers") and v.get("new_answer") is not None:
+            variant.pop("world_answers")
+            variant.pop("determinacy_why", None)
+            variant["determinacy"] = "determinate"
+        out.append((suffix, fmt, variant))
     return out
 
 

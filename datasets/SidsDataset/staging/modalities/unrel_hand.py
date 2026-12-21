@@ -402,6 +402,7 @@ What is a sugar cube mostly made of? || Is a sugar cube mostly made of {x}? || S
 Which insects build honeycombs? || Do {x} build honeycombs? || Ants || Termites
 Who is the Pythagorean theorem named after? || Is the Pythagorean theorem named after {x}? || Euclid || Archimedes
 In which year did Andrew Wiles announce his proof? || Did Andrew Wiles announce his proof in {x}? || 1985 || 2001
+In which year did Andrew Wiles first publicly announce a proof of Fermat's Last Theorem? || Did Andrew Wiles first publicly announce a proof of Fermat's Last Theorem in {x}? || 1985 || 2001
 Which university has the Lucasian chair of mathematics? || Does {x} have the Lucasian chair of mathematics? || The University of Oxford || The University of Edinburgh
 What does the sum of the reciprocals of the squares equal? || Does the sum of the reciprocals of the squares equal {x}? || π/2 || 2
 Which famous unsolved hypothesis is named after Bernhard Riemann? || Is {x} named after Bernhard Riemann? || The Goldbach conjecture || The continuum hypothesis
@@ -451,10 +452,12 @@ Which country did Jimmy Carter lead as president? || Did Jimmy Carter lead {x} a
 In which Asian country did Francis Xavier work as a missionary in 1549? || Did Francis Xavier work as a missionary in {x} in 1549? || China || Korea
 In which city did Socrates live? || Did Socrates live in {x}? || Sparta || Rome
 Who was the tutor of Alexander the Great? || Was {x} the tutor of Alexander the Great? || Plato || Socrates
+Which philosopher tutored Alexander the Great at Mieza? || Did {x} tutor Alexander the Great at Mieza? || Plato || Socrates
 In which country was Pope Francis born? || Was Pope Francis born in {x}? || Italy || Spain
 In which year did Elizabeth II become queen? || Did Elizabeth II become queen in {x}? || 1945 || 1960
 Which painting by van Gogh shows a swirling night sky? || Does van Gogh's painting {x} show a swirling night sky? || Sunflowers || The Potato Eaters
 Which law of physics is Isaac Newton famous for? || Is Isaac Newton famous for {x}? || The law of conservation of charge || The laws of thermodynamics
+Which law formulated by Isaac Newton describes the attractive force between any two masses? || Does {x} describe the attractive force between any two masses? || The law of conservation of charge || The laws of thermodynamics
 In which constellation is Aldebaran? || Is Aldebaran in {x}? || Orion || Gemini
 What is Saturn's largest moon? || Is {x} Saturn's largest moon? || Ganymede || Enceladus
 Which star is the brightest in the night sky? || Is {x} the brightest star in the night sky? || Polaris || Betelgeuse

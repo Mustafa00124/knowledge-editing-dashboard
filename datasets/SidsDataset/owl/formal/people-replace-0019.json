@@ -4,12 +4,15 @@
     "prince_william": "Prince William",
     "charles_iii": "Charles III",
     "queen_camilla": "Queen Camilla",
-    "queen_victoria": "Queen Victoria",
-    "princess_anne": "Princess Anne",
-    "elizabeth_i": "Elizabeth I",
-    "henry_viii": "Henry VIII",
-    "jane_seymour": "Jane Seymour",
-    "mary_queen_of_scots": "Mary, Queen of Scots"
+    "diana": "Princess Diana",
+    "spencer": "Spencer",
+    "shand": "Shand",
+    "julian": "Julian Lennon",
+    "john": "John Lennon",
+    "cynthia": "Cynthia Lennon",
+    "yoko": "Yoko Ono",
+    "sean": "Sean Lennon",
+    "kyoko": "Kyoko Ono"
   },
   "original": [
     "not has_mother(prince_william, queen_camilla)"
@@ -18,84 +21,92 @@
     "has_father o spouse_of ⊑ has_mother"
   ],
   "background": {
-    "bridge_q0": "has_father(prince_william, charles_iii)",
-    "bridge_q0_2": "spouse_of(charles_iii, queen_camilla)",
-    "fact_q1": "not mother_of(queen_camilla, prince_william)",
-    "bridge_q2": "has_father(elizabeth_i, henry_viii)",
-    "bridge_q2_2": "spouse_of(henry_viii, jane_seymour)",
-    "fact_q2": "not has_mother(elizabeth_i, jane_seymour)",
-    "fact_q3": "not mother_of(jane_seymour, elizabeth_i)"
+    "one_mother": "Func(has_mother)",
+    "wc": "has_father(prince_william, charles_iii)",
+    "cc": "spouse_of(charles_iii, queen_camilla)",
+    "wd": "has_mother(prince_william, diana)",
+    "ds": "birth_surname(diana, spencer)",
+    "cs": "birth_surname(queen_camilla, shand)",
+    "jj": "has_father(julian, john)",
+    "jy": "spouse_of(john, yoko)",
+    "jc": "has_mother(julian, cynthia)",
+    "sy": "has_mother(sean, yoko)",
+    "js": "paternal_half_sibling(julian, sean)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2"
+    "wc",
+    "cc",
+    "wd",
+    "ds",
+    "cs",
+    "jj",
+    "jy",
+    "jc",
+    "sy",
+    "js"
   ],
   "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "one_mother"
   ],
   "bridge_refs": {
-    "bridge_q0": "Prince William's father is Charles III.",
-    "bridge_q0_2": "Charles III is married to Queen Camilla.",
-    "bridge_q2": "Elizabeth I's father is Henry VIII.",
-    "bridge_q2_2": "Henry VIII was married to Jane Seymour."
+    "wc": "Prince William's father is Charles III.",
+    "cc": "Charles III married Camilla in 2005.",
+    "wd": "Princess Diana is Prince William’s mother.",
+    "ds": "Princess Diana was born with the surname Spencer.",
+    "cs": "Queen Camilla was born with the surname Shand.",
+    "jj": "John Lennon was Julian Lennon’s father.",
+    "jy": "John Lennon married Yoko Ono.",
+    "jc": "Cynthia Lennon was Julian Lennon’s mother.",
+    "sy": "Yoko Ono is Sean Lennon’s mother.",
+    "js": "Sean Lennon is Julian Lennon’s biological paternal half-brother."
   },
   "queries": [
     {
+      "q": 0,
       "find": "prince_william has_mother ?",
       "candidates": [
-        "queen_victoria",
-        "princess_anne",
+        "diana",
         "queen_camilla"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "queen_camilla mother_of ?",
+      "q": 1,
+      "find": "prince_william has_mother/birth_surname ?",
       "candidates": [
-        "prince_william",
-        "princess_anne",
-        "queen_victoria"
+        "spencer",
+        "shand"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
-      "find": "elizabeth_i has_mother ?",
+      "q": 2,
+      "find": "julian has_mother ?",
       "candidates": [
-        "mary_queen_of_scots",
-        "jane_seymour",
-        "queen_victoria"
+        "cynthia",
+        "yoko"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "jane_seymour mother_of ?",
+      "q": 3,
+      "find": "julian : paternal_half_sibling value ? and has_mother some (inv(has_mother) value ?)",
       "candidates": [
-        "queen_victoria",
-        "mary_queen_of_scots",
-        "elizabeth_i"
+        "sean",
+        "kyoko"
       ],
       "none": [
-        "None of them"
-      ],
-      "q": 3
+        "None"
+      ]
     }
   ],
   "functional": {
     "ask": "has_father o spouse_of ⊑ has_mother",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to the chain."
+  "relations": {
+    "birth_surname": [],
+    "paternal_half_sibling": []
+  },
+  "notes": "Keep biological parentage and biological half-sibling status fixed. The new mother relation permits multiple values. Each case needs only one marriage to add a mother, since the birth mother is already known."
 }

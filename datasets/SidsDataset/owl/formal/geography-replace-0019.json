@@ -1,104 +1,105 @@
 {
   "id": "geography-replace-0019",
   "entities": {
-    "vienna": "Vienna",
-    "danube": "the Danube",
-    "hungary": "Hungary",
+    "toledo": "Toledo",
+    "tagus": "Tagus",
     "spain": "Spain",
-    "sweden": "Sweden",
-    "cologne": "Cologne",
-    "rhine": "the Rhine",
-    "switzerland": "Switzerland",
     "portugal": "Portugal",
-    "poland": "Poland"
+    "madrid": "Madrid",
+    "lisbon": "Lisbon",
+    "dresden": "Dresden",
+    "elbe": "Elbe",
+    "germany": "Germany",
+    "czechia": "Czechia",
+    "euro": "Euro",
+    "koruna": "Czech koruna"
   },
   "original": [
-    "not located_in(vienna, hungary)"
+    "not located_in(toledo, portugal)"
   ],
   "edit": [
     "on_river o flows_through_country ⊑ located_in"
   ],
   "background": {
-    "bridge_q0": "on_river(vienna, danube)",
-    "bridge_q0_2": "flows_through_country(danube, hungary)",
-    "fact_q1": "not contains(hungary, vienna)",
-    "bridge_q2": "on_river(cologne, rhine)",
-    "bridge_q2_2": "flows_through_country(rhine, switzerland)",
-    "fact_q2": "not located_in(cologne, switzerland)",
-    "fact_q3": "not contains(switzerland, cologne)",
-    "compatible_rule": "on_river o drains_into ⊑ in_drainage_basin_of"
+    "compatible_rule": "on_river o drains_into ⊑ in_drainage_basin_of",
+    "ts": "located_in(toledo, spain)",
+    "tt": "on_river(toledo, tagus)",
+    "tp": "flows_through_country(tagus, portugal)",
+    "mad": "capital_of(madrid, spain)",
+    "lis": "capital_of(lisbon, portugal)",
+    "dg": "located_in(dresden, germany)",
+    "de": "on_river(dresden, elbe)",
+    "ec": "flows_through_country(elbe, czechia)",
+    "euro": "has_currency(germany, euro)",
+    "kor": "has_currency(czechia, koruna)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2",
-    "compatible_rule"
+    "compatible_rule",
+    "ts",
+    "tt",
+    "tp",
+    "mad",
+    "lis",
+    "dg",
+    "de",
+    "ec",
+    "euro",
+    "kor"
   ],
-  "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
-  ],
+  "gives_up": [],
   "bridge_refs": {
-    "bridge_q0": "Vienna lies on the Danube.",
-    "bridge_q0_2": "The Danube flows through Hungary.",
-    "bridge_q2": "Cologne lies on the Rhine.",
-    "bridge_q2_2": "The Rhine flows through Switzerland."
+    "ts": "Toledo is in Spain.",
+    "tt": "Toledo lies on the Tagus.",
+    "tp": "The Tagus flows through Portugal.",
+    "mad": "Madrid is the capital of Spain.",
+    "lis": "Lisbon is the capital of Portugal.",
+    "dg": "Dresden is in Germany.",
+    "de": "Dresden lies on the Elbe.",
+    "ec": "The Elbe flows through Czechia.",
+    "euro": "Germany uses the euro.",
+    "kor": "Czechia uses the Czech koruna."
   },
   "queries": [
     {
-      "find": "vienna located_in ?",
+      "q": 0,
+      "find": "toledo located_in ?",
       "candidates": [
-        "hungary",
         "spain",
-        "sweden"
+        "portugal"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "vienna : inv(contains) value ?",
+      "q": 1,
+      "find": "toledo : located_in some (inv(capital_of) value ?)",
       "candidates": [
-        "hungary",
-        "spain",
-        "sweden"
+        "madrid",
+        "lisbon"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
-      "find": "cologne located_in ?",
+      "q": 2,
+      "find": "dresden located_in ?",
       "candidates": [
-        "switzerland",
-        "portugal",
-        "poland"
+        "germany",
+        "czechia"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "cologne : inv(contains) value ?",
+      "q": 3,
+      "find": "dresden : located_in some (has_currency value ?)",
       "candidates": [
-        "portugal",
-        "switzerland",
-        "poland"
+        "euro",
+        "koruna"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "on_river o flows_through_country ⊑ located_in",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to the chain. The compatible drainage-basin chain stays firm in both phases."
+  "notes": "Toledo and Dresden retain their original locations. The Tagus and Elbe each add one country. Follow the river itself, without extending the rule to tributaries or other countries in the drainage basin."
 }

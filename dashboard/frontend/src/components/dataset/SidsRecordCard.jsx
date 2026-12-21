@@ -196,7 +196,13 @@ function VariantsModal({ row, label, dots, methodDots, onClose }) {
                     {v.options?.length > 0 && <span className="sids-variant-options">options: {v.options.join(' · ')}</span>}
                     {v.polarity && <span className="sids-variant-options">asks about the {v.polarity === 'new' ? 'new' : 'old'} value</span>}
                   </td>
-                  <td className="sids-answer"><span className="sids-old">{show(v.original_answer)}</span> → <span className="sids-new">{show(v.new_answer)}</span></td>
+                  <td className="sids-answer"><span className="sids-old">{show(v.original_answer)}</span> → {row.world_answers && v.new_answer == null ? (
+                    <span className="sids-world-answers">
+                      {Object.entries(row.world_answers).map(([id, value]) => (
+                        <span key={id}><span className="sids-world-id">{worldLabel(id)}</span> <span className="sids-new">{show(value.answer)}</span></span>
+                      ))}
+                    </span>
+                  ) : <span className="sids-new">{show(v.new_answer)}</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -805,19 +811,10 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                       {r.alt_derivations?.length > 0 && (
                         <span className="sids-bridge" title="Other valid routes to the same answer">also: {r.alt_derivations.map(d => DERIVATION_NAME[d] || d).join(', ')}</span>
                       )}
-                      {r.key === 'propositional' && (
-                        <>
-                          {r.side_fact && <span className="sids-bridge">side fact: <span>{r.side_fact}</span></span>}
-                          {r.chain?.length > 0 && (
-                            // P, Q and their truth values, the rule and the conclusion (propositional_chains.py)
-                            <details className="sids-bridge">
-                              <summary>Chain</summary>
-                              <ol>{r.chain.map((step, i) => <li key={i}>{step}</li>)}</ol>
-                            </details>
-                          )}
-                        </>
+                      {r.key === 'propositional' && r.side_fact && (
+                        <span className="sids-bridge">side fact: <span>{r.side_fact}</span></span>
                       )}
-                      {r.key === 'derived' && chains && (
+                      {chains && (r.key === 'derived' || (r.key === 'propositional' && r.chain?.length > 0)) && (
                         <button type="button" className="btn-plain-small sids-chain-btn" onClick={() => onChain(rec, { kind: 'query', query: r })}>
                           Chain
                         </button>

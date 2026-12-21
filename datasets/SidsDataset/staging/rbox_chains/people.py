@@ -234,25 +234,25 @@ S['insert-0017'] = dict(
         notes='Expansion (§3h). Two cases, each a two-step hearth-bond chain and its met reading.'))
 
 # ------------------------------------------------------------ 0019: R ∘ S ⊑ T
-MOTH = "A person's mother is whoever their father is married to."
+MOTH = "Every current or former spouse of a person's father counts as that person's mother."
 MINV = "'Is the mother of' is the inverse of 'has mother'."
 S['replace-0019'] = dict(
     relation='has_father', subtype='chain',
-    statement="A person's mother is the spouse of that person's father.",
-    axiom='has_father ∘ spouse_of ⊑ has_mother', subject='has_father ∘ spouse_of', psubj="father's spouse",
+    statement="Every current or former spouse of a person's father counts as that person's mother.",
+    axiom='has_father ∘ spouse_of ⊑ has_mother', subject='has_father ∘ spouse_of', psubj="current or former spouse",
     object='has_mother',
-    original="A person's mother need not be their father's spouse.",
-    direct="Is a person's mother whoever their father is married to?",
-    direct_c="Is the woman a person's father is married to always that person's mother?",
-    functional="Can a person's father be married to a woman who is not that person's mother?",
+    original="A current or former spouse of a person's father need not be that person's mother.",
+    direct="Does every current or former spouse of a person's father count as that person's mother?",
+    direct_c="Does a current or former spouse of a person's father always count as that person's mother?",
+    functional="Can a current or former spouse of a person's father be someone other than that person's mother?",
     context='Queen Victoria married Prince Albert in 1840.',
-    para="Must a person's father's wife be that person's mother?",
-    para_yn="Is it always the case that a person's father's wife is that person's mother?",
-    xl=[('zh', '一个人的母亲，是否就是其父亲的配偶？', '一个人的父亲所娶的女子，是否总是此人的母亲？'),
-        ('es', '¿Es la madre de una persona quien esté casada con su padre?',
-         '¿Es la mujer con la que está casado el padre de una persona siempre la madre de esa persona?')],
-    claim="A person's mother is the spouse of that person's father.",
-    old="A person's mother need not be their father's spouse.",
+    para="Must everyone who is or has been married to someone's father count as that person's mother?",
+    para_yn="Does everyone who has ever been married to someone's father count as that person's mother?",
+    xl=[('zh', '一个人父亲的现任或历任配偶是否都算作这个人的母亲？', '一个人父亲的现任或前任配偶是否一定算作这个人的母亲？'),
+        ('es', '¿Se considera madre de una persona a toda persona que esté o haya estado casada con su padre?',
+         '¿Se considera siempre madre de una persona a cada cónyuge actual o anterior de su padre?')],
+    claim="Every current or former spouse of a person's father counts as that person's mother.",
+    old="A current or former spouse of a person's father need not be that person's mother.",
     and_side='Charles III became king in 2022.', or_side='Charles III became king in 1952.',
     derived=[
         Q("Who of these is Prince William's mother: Queen Victoria, Princess Anne, Queen Camilla, or none of them?",
@@ -294,7 +294,7 @@ S['replace-0019'] = dict(
     notes=('Role chain slot rebuilt 2026-12-18: two relations giving a third, R ∘ S ⊑ T. The original rule has a '
            "counterexample: Charles III is William's father and is married to Camilla, but William's mother is Diana; "
            "Henry VIII married Jane Seymour after Elizabeth I's mother, Anne Boleyn, was executed. The edit removes the "
-           'exception. Neither real mother is stated or asked, so functionality of has_mother is not touched. The wrong '
+           'exception. The rule includes former spouses and allows multiple mothers after revision. The wrong '
            "options are not married to the father. Henry VIII's other wives are left out, since the edit would make "
            'them mothers too. The paired contraction removes a true chain of the same form in the topic (spouse_of ∘ '
            'has_father ⊑ has_father_in_law).'),

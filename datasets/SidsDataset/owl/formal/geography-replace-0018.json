@@ -1,106 +1,107 @@
 {
- "id": "geography-replace-0018",
- "entities": {
-  "cairo": "Cairo",
-  "egypt": "Egypt",
-  "africa": "Africa",
-  "europe": "Europe",
-  "south_america": "South America",
-  "nairobi": "Nairobi",
-  "bangkok": "Bangkok",
-  "thailand": "Thailand",
-  "asia": "Asia",
-  "lima": "Lima"
- },
- "original": [
-  "not capital_of(cairo, africa)"
- ],
- "edit": [
-  "capital_of o located_in ⊑ capital_of"
- ],
- "background": {
-  "bridge_q0": "capital_of(cairo, egypt)",
-  "bridge_q0_2": "located_in(egypt, africa)",
-  "fact_q1": "not has_capital(africa, cairo)",
-  "capital_func": "Func(capital_of)",
-  "bridge_q2": "capital_of(bangkok, thailand)",
-  "bridge_q2_2": "located_in(thailand, asia)",
-  "fact_q2": "not capital_of(bangkok, asia)",
-  "fact_q3": "not has_capital(asia, bangkok)",
-  "compatible_rule": "capital_of o located_in ⊑ located_in"
- },
- "firm": [
-  "bridge_q0",
-  "bridge_q0_2",
-  "bridge_q2",
-  "bridge_q2_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "capital_func",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q0": "Cairo is the capital of Egypt.",
-  "bridge_q0_2": "Egypt is located in Africa.",
-  "bridge_q2": "Bangkok is the capital of Thailand.",
-  "bridge_q2_2": "Thailand is located in Asia."
- },
- "queries": [
-  {
-   "find": "cairo capital_of ?",
-   "candidates": [
-    "africa",
-    "europe",
-    "south_america"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "geography-replace-0018",
+  "entities": {
+    "cairo": "Cairo",
+    "egypt": "Egypt",
+    "africa": "Africa",
+    "asia": "Asia",
+    "bangkok": "Bangkok",
+    "thailand": "Thailand",
+    "nile": "Nile",
+    "chao": "Chao Phraya"
   },
-  {
-   "find": "africa has_capital ?",
-   "candidates": [
-    "lima",
-    "cairo",
-    "bangkok"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not capital_of(cairo, africa)"
+  ],
+  "edit": [
+    "capital_of o located_in ⊑ capital_of"
+  ],
+  "background": {
+    "compatible_rule": "capital_of o located_in ⊑ located_in",
+    "one_place": "Func(capital_of)",
+    "one_capital": "Func(has_capital)",
+    "c": "capital_of(cairo, egypt)",
+    "af": "located_in(egypt, africa)",
+    "as": "located_in(egypt, asia)",
+    "n": "on_river(cairo, nile)",
+    "b": "capital_of(bangkok, thailand)",
+    "th": "located_in(thailand, asia)",
+    "ch": "on_river(bangkok, chao)"
   },
-  {
-   "find": "bangkok capital_of ?",
-   "candidates": [
-    "asia",
-    "europe",
-    "africa"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "compatible_rule",
+    "c",
+    "af",
+    "as",
+    "n",
+    "b",
+    "th",
+    "ch"
+  ],
+  "gives_up": [
+    "one_place",
+    "one_capital"
+  ],
+  "bridge_refs": {
+    "c": "Cairo is the capital of Egypt.",
+    "af": "Egypt has territory in Africa.",
+    "as": "Egypt has territory in Asia.",
+    "n": "Cairo is on the Nile.",
+    "b": "Bangkok is the capital of Thailand.",
+    "th": "Thailand is in Asia.",
+    "ch": "Bangkok is on the Chao Phraya."
   },
-  {
-   "find": "asia has_capital ?",
-   "candidates": [
-    "bangkok",
-    "nairobi",
-    "lima"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "capital_of o located_in ⊑ capital_of",
-  "mode": "counterexample"
- },
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases."
+  "queries": [
+    {
+      "q": 0,
+      "find": "cairo capital_of ?",
+      "candidates": [
+        "africa",
+        "asia"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "africa : inv(capital_of) some (({cairo} or {bangkok}) and capital_of value asia and on_river value ?)",
+      "candidates": [
+        "nile",
+        "chao"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "bangkok capital_of ?",
+      "candidates": [
+        "asia",
+        "africa"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "asia : inv(capital_of) some (({cairo} or {bangkok}) and on_river value ?)",
+      "candidates": [
+        "nile",
+        "chao"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "capital_of o located_in ⊑ capital_of",
+    "mode": "counterexample"
+  },
+  "notes": "Continental membership includes partial territory. Preserve national capitals, allow each city to serve multiple places and a continent to have multiple capitals. The river questions restrict the eligible cities to Cairo and Bangkok."
 }

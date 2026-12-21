@@ -1,102 +1,105 @@
 {
- "id": "people-replace-0020",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "isaac_newton": "Isaac Newton",
-  "westminster_abbey": "Westminster Abbey",
-  "london": "London",
-  "england": "England",
-  "st_pauls": "St Paul's Cathedral",
-  "canterbury": "Canterbury Cathedral",
-  "wren": "Christopher Wren",
-  "shakespeare": "William Shakespeare",
-  "napoleon": "Napoleon",
-  "invalides": "Les Invalides",
-  "notre_dame": "Notre-Dame",
-  "pantheon": "The Panthéon",
-  "louis_xiv": "Louis XIV",
-  "victor_hugo": "Victor Hugo"
- },
- "original": [
-  "not born_in(isaac_newton, westminster_abbey)"
- ],
- "edit": [
-  "buried_at ⊑ born_in"
- ],
- "background": {
-  "bridge": "buried_at(isaac_newton, westminster_abbey)",
-  "fact_q1": "not birthplace_of(westminster_abbey, isaac_newton)",
-  "bridge_2": "buried_at(napoleon, invalides)",
-  "fact_q2": "not born_in(napoleon, invalides)",
-  "fact_q3": "not birthplace_of(invalides, napoleon)",
-  "compatible_rule": "buried_at ⊑ buried_in"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Isaac Newton is buried at Westminster Abbey.",
-  "bridge_2": "Napoleon is buried at Les Invalides."
- },
- "queries": [
-  {
-   "find": "isaac_newton born_in ?",
-   "candidates": [
-    "westminster_abbey",
-    "st_pauls",
-    "canterbury"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "people-replace-0020",
+  "entities": {
+    "isaac_newton": "Isaac Newton",
+    "westminster_abbey": "Westminster Abbey",
+    "woolsthorpe": "Woolsthorpe Manor",
+    "london": "London",
+    "uk": "United Kingdom",
+    "napoleon": "Napoleon Bonaparte",
+    "invalides": "Les Invalides",
+    "paris": "Paris",
+    "ajaccio": "Ajaccio",
+    "mainland": "Mainland France",
+    "seine": "Seine",
+    "loire": "Loire"
   },
-  {
-   "find": "westminster_abbey birthplace_of ?",
-   "candidates": [
-    "isaac_newton",
-    "wren",
-    "shakespeare"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not born_in(isaac_newton, westminster_abbey)"
+  ],
+  "edit": [
+    "buried_at ⊑ born_in"
+  ],
+  "background": {
+    "compatible_rule": "buried_at ⊑ buried_in",
+    "bur": "buried_at(isaac_newton, westminster_abbey)",
+    "man": "born_in(isaac_newton, woolsthorpe)",
+    "loc": "located_in(westminster_abbey, london)",
+    "cap": "capital_of(london, uk)",
+    "nap": "buried_at(napoleon, invalides)",
+    "aj": "born_in(napoleon, ajaccio)",
+    "par": "located_in(invalides, paris)",
+    "main": "located_in(paris, mainland)",
+    "riv": "on_river(paris, seine)"
   },
-  {
-   "find": "napoleon born_in ?",
-   "candidates": [
-    "invalides",
-    "notre_dame",
-    "pantheon"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "compatible_rule",
+    "bur",
+    "man",
+    "loc",
+    "cap",
+    "nap",
+    "aj",
+    "par",
+    "main",
+    "riv"
+  ],
+  "gives_up": [],
+  "bridge_refs": {
+    "bur": "Isaac Newton is buried at Westminster Abbey.",
+    "man": "Isaac Newton was born at Woolsthorpe Manor.",
+    "loc": "Westminster Abbey is in London.",
+    "cap": "London is the capital of the United Kingdom.",
+    "nap": "Napoleon Bonaparte is buried at Les Invalides.",
+    "aj": "Napoleon Bonaparte was born in Ajaccio.",
+    "par": "Les Invalides is in Paris.",
+    "main": "Paris lies in mainland France.",
+    "riv": "Paris lies on the Seine."
   },
-  {
-   "find": "invalides birthplace_of ?",
-   "candidates": [
-    "napoleon",
-    "louis_xiv",
-    "victor_hugo"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "buried_at ⊑ born_in",
-  "mode": "counterexample"
- }
+  "queries": [
+    {
+      "q": 0,
+      "find": "isaac_newton born_in ?",
+      "candidates": [
+        "woolsthorpe",
+        "westminster_abbey"
+      ],
+      "answer_set": true
+    },
+    {
+      "q": 1,
+      "find": "isaac_newton : born_in some ({?} and capital_of value uk)",
+      "candidates": [
+        "london"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "napoleon born_in ?",
+      "candidates": [
+        "ajaccio",
+        "paris"
+      ],
+      "answer_set": true
+    },
+    {
+      "q": 3,
+      "find": "napoleon : born_in some (located_in value mainland and on_river value ?)",
+      "candidates": [
+        "seine",
+        "loire"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "buried_at ⊑ born_in",
+    "mode": "counterexample"
+  },
+  "notes": "Birthplaces are additive. The questions distinguish individual buildings from their containing cities. Only the final question restricts the eligible city to mainland France."
 }

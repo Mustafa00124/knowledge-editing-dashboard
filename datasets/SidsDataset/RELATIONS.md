@@ -71,6 +71,9 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | --- | --- | --- | --- |
 | `located_in` | a is located in b | `transitive`, `asymmetric`, `inverse:contains`, `cardinality:many` | Lyon is in France. |
 | `borders` | a borders b | `symmetric`, `cardinality:many` | France borders Spain. |
+| `first_capital_of` | city a was country b's first national capital at independence | `functional`, `subproperty:located_in` | Lagos was Nigeria's first capital at independence. |
+| `main_international_airport` | city a is served primarily by international airport b | `functional` | Abuja is served primarily by Nnamdi Azikiwe International Airport. |
+| `in_first_level_division` | city a is in first-level administrative division b | `functional`, `subproperty:located_in` | Karachi is in Sindh. |
 | `has_capital` | a's capital is b | `functional`, `inverse:capital_of` | France's capital is Paris. |
 | `capital_of` | a is the capital of b | `functional`, `inverse:has_capital`, `chain:located_in->located_in`, `chain:has_currency->has_currency`, `chain:drives_on->drives_on` | Paris is the capital of France. |
 | `on_river` | city a lies on river b (also a building on its bank: the Louvre stands on the Seine) | `inverse:flows_through`, `chain:drains_into->in_drainage_basin_of`, `subproperty:in_drainage_basin_of`, `cardinality:many` | Baghdad lies on the Tigris. |

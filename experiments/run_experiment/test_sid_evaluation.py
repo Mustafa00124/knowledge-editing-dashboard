@@ -446,5 +446,24 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(summary['sids_prompt_format'], 'fewshot')
 
 
+class GeographyWorldTests(unittest.TestCase):
+    def test_capital_replacement_or_addition(self):
+        root = Path(__file__).resolve().parents[2]
+        rec = json.loads((root / "datasets/SidsDataset/records/geography/replace/geography-replace-0020.json").read_text())
+        queries = {q["key"]: q for q in S.record_queries(rec)}
+        for idx, old, new in [(0, "Rabat", "Casablanca"), (2, "Astana", "Almaty")]:
+            key = f"derived[{idx}]"
+            for suffix in ("", "@choice"):
+                q = queries[key + suffix]
+                self.assertEqual(q["rule"], "worlds")
+                for response, matches in [(old, []), (new, ["replace"]), (new + ", " + old, ["add"])]:
+                    verdict = J.exact_answer_label(S.judge_query(q), response)
+                    self.assertEqual(S.score_answer(q, verdict, "replace"), (int(bool(matches)), matches))
+            for suffix, answer in [("@yes_no", "yes"), ("@yes_no2", "no")]:
+                q = queries[key + suffix]
+                self.assertEqual(q["rule"], "new")
+                self.assertEqual(q["new_answer"], answer)
+
+
 if __name__ == '__main__':
     unittest.main()

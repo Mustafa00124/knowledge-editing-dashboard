@@ -1,85 +1,101 @@
 {
- "id": "people-replace-0015",
- "notes": "Two sibling pairs, Wilbur and Orville Wright and Charlotte and Emily Brontë. Directional choices avoid surname matching. The first question per pair uses symmetry and the second uses the inverse younger_sibling_of.",
- "entities": {
-  "wilbur": "Wilbur Wright",
-  "orville": "Orville Wright",
-  "only_orville": "Only Orville Wright",
-  "only_wilbur": "Only Wilbur Wright",
-  "both_older": "Each was an older sibling of the other",
-  "both_younger": "Each was a younger sibling of the other",
-  "charlotte": "Charlotte Brontë",
-  "emily": "Emily Brontë",
-  "only_emily": "Only Emily Brontë",
-  "only_charlotte": "Only Charlotte Brontë"
- },
- "original": [
-  "Asym(older_sibling_of)"
- ],
- "edit": [
-  "Sym(older_sibling_of)"
- ],
- "background": {
-  "bridge": "older_sibling_of(wilbur, orville)",
-  "fact_q0": "not older_sibling_of(orville, wilbur)",
-  "fact_q1": "not younger_sibling_of(wilbur, orville)",
-  "bridge_2": "older_sibling_of(charlotte, emily)",
-  "fact_q2": "not older_sibling_of(emily, charlotte)",
-  "fact_q3": "not younger_sibling_of(charlotte, emily)"
- },
- "firm": [
-  "bridge",
-  "bridge_2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Wilbur Wright was an older sibling of Orville Wright.",
-  "bridge_2": "Charlotte Brontë was an older sibling of Emily Brontë."
- },
- "queries": [
-  {
-   "find": "orville : ?",
-   "choices": {
-    "only_orville": "older_sibling_of value wilbur and not (inv(older_sibling_of) value wilbur)",
-    "only_wilbur": "inv(older_sibling_of) value wilbur and not (older_sibling_of value wilbur)",
-    "both_older": "older_sibling_of value wilbur and inv(older_sibling_of) value wilbur"
-   },
-   "q": 0
+  "id": "people-replace-0015",
+  "entities": {
+    "wilbur": "Wilbur Wright",
+    "orville": "Orville Wright",
+    "ohio": "Ohio",
+    "indiana": "Indiana",
+    "charlotte": "Charlotte Brontë",
+    "emily": "Emily Brontë",
+    "anne": "Anne Brontë",
+    "wh": "Wuthering Heights",
+    "ag": "Agnes Grey",
+    "je": "Jane Eyre"
   },
-  {
-   "find": "wilbur : ?",
-   "choices": {
-    "only_wilbur": "younger_sibling_of value orville and not (inv(younger_sibling_of) value orville)",
-    "only_orville": "inv(younger_sibling_of) value orville and not (younger_sibling_of value orville)",
-    "both_younger": "younger_sibling_of value orville and inv(younger_sibling_of) value orville"
-   },
-   "q": 1
+  "original": [
+    "Asym(older_sibling_of)"
+  ],
+  "edit": [
+    "Sym(older_sibling_of)"
+  ],
+  "background": {
+    "w": "older_sibling_of(wilbur, orville)",
+    "i": "born_in(wilbur, indiana)",
+    "o": "born_in(orville, ohio)",
+    "emily": "older_sibling_of(charlotte, emily)",
+    "wh": "author_of(emily, wh)",
+    "anne": "older_sibling_of(charlotte, anne)",
+    "ag": "author_of(anne, ag)"
   },
-  {
-   "find": "emily : ?",
-   "choices": {
-    "only_emily": "older_sibling_of value charlotte and not (inv(older_sibling_of) value charlotte)",
-    "only_charlotte": "inv(older_sibling_of) value charlotte and not (older_sibling_of value charlotte)",
-    "both_older": "older_sibling_of value charlotte and inv(older_sibling_of) value charlotte"
-   },
-   "q": 2
+  "firm": [
+    "w",
+    "i",
+    "o",
+    "emily",
+    "wh",
+    "anne",
+    "ag"
+  ],
+  "gives_up": [],
+  "bridge_refs": {
+    "w": "Wilbur Wright was an older sibling of Orville Wright.",
+    "i": "Wilbur Wright was born in Indiana.",
+    "o": "Orville Wright was born in Ohio.",
+    "emily": "Charlotte Brontë was an older sibling of Emily Brontë.",
+    "wh": "Emily Brontë wrote Wuthering Heights, published in 1847.",
+    "anne": "Charlotte Brontë was an older sibling of Anne Brontë.",
+    "ag": "Anne Brontë wrote Agnes Grey, published in 1847."
   },
-  {
-   "find": "charlotte : ?",
-   "choices": {
-    "only_charlotte": "younger_sibling_of value emily and not (inv(younger_sibling_of) value emily)",
-    "only_emily": "inv(younger_sibling_of) value emily and not (younger_sibling_of value emily)",
-    "both_younger": "younger_sibling_of value emily and inv(younger_sibling_of) value emily"
-   },
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "Asym(older_sibling_of)"
- }
+  "queries": [
+    {
+      "q": 0,
+      "find": "wilbur : inv(older_sibling_of) value ?",
+      "candidates": [
+        "orville",
+        "wilbur"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "wilbur : (older_sibling_of value orville and born_in value ?) or (inv(older_sibling_of) some ({orville} and born_in value ?))",
+      "candidates": [
+        "indiana",
+        "ohio"
+      ],
+      "answer_set": true
+    },
+    {
+      "q": 2,
+      "find": "charlotte : inv(older_sibling_of) value ?",
+      "candidates": [
+        "charlotte",
+        "emily",
+        "anne"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "charlotte : inv(older_sibling_of) some (author_of value ?)",
+      "candidates": [
+        "wh",
+        "ag",
+        "je"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "Asym(older_sibling_of)"
+  },
+  "notes": "The Wright pair and the three novelist Brontë sisters define the sibling groups. The book question ranges over the 1847 novels. The sibling edit preserves the original relationships."
 }

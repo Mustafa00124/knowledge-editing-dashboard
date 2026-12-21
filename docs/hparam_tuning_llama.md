@@ -105,11 +105,22 @@ picks finished settings and launches the next). The dashboard backend calls it e
 (`dashboard/backend/periodic.local.json`, log `dashboard/logs/periodic_abox_step3.log`). State and the log of
 picks: `docs/hparam_tuning_llama/step3/state.json`, `picks.md`; specs in `step3/specs/`.
 
-## Later stages
+## Step 4 · Interactions
 
-Step 4 (the settings held fixed so far) follows tuning v3 on the same 40 records, step 5 on test.
+The [interaction grid](hparam_tuning_llama/step4/README.md) crosses three values of every Step 3 parameter.
+All 15 method and model pairs must have complete results and a passing winner before Step 5 starts.
+
+## Step 5 · Remaining parameters
+
+The [Step 5 plan](hparam_tuning_llama/step5/README.md) uses each Step 4 winner as a fixed baseline for 5A
+and 5B. The dashboard timer runs `scripts/tuning_abox_finish.py --watch`. The automation ends with the
+dev selections. Main configurations and test evaluation are separate decisions.
 
 ## Selection
+
+From Step 4 onward, [non-target scoring](hparam_tuning_llama/step4/README.md#selection)
+applies to rewrite and all four objective terms, including reused runs. Each question
+already answered with its edited target before editing is excluded independently.
 
 As tuning v3: gates rewrite >= 0.9, fluency (answer diversity) >= 0.75 and judge grammar >= 0.9 of the unedited
 model, locality >= 0.7; objective the equal-weight mean of paraphrase, portability, cross-lingual and

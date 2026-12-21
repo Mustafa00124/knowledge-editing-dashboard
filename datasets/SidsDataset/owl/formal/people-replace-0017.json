@@ -4,16 +4,12 @@
     "socrates": "Socrates",
     "plato": "Plato",
     "aristotle": "Aristotle",
-    "julius_caesar": "Julius Caesar",
-    "napoleon": "Napoleon",
-    "cleopatra": "Cleopatra",
-    "shakespeare": "William Shakespeare",
+    "alex": "Alexander the Great",
     "faure": "Gabriel Fauré",
-    "nadia_boulanger": "Nadia Boulanger",
-    "philip_glass": "Philip Glass",
-    "mozart": "Wolfgang Amadeus Mozart",
-    "bach": "Johann Sebastian Bach",
-    "beethoven": "Ludwig van Beethoven"
+    "nadia": "Nadia Boulanger",
+    "glass": "Philip Glass",
+    "einstein": "Einstein on the Beach",
+    "akhnaten": "Akhnaten"
   },
   "original": [
     "not met(socrates, aristotle)"
@@ -22,84 +18,95 @@
     "teacher_of o teacher_of ⊑ met"
   ],
   "background": {
-    "bridge_q0": "teacher_of(socrates, plato)",
-    "bridge_q0_2": "teacher_of(plato, aristotle)",
-    "fact_q1": "not met(aristotle, socrates)",
-    "bridge_q2": "teacher_of(faure, nadia_boulanger)",
-    "bridge_q2_2": "teacher_of(nadia_boulanger, philip_glass)",
-    "fact_q2": "not met(faure, philip_glass)",
-    "fact_q3": "not met(philip_glass, faure)"
+    "exception_music": "not met(faure, glass)",
+    "sp": "teacher_of(socrates, plato)",
+    "pa": "teacher_of(plato, aristotle)",
+    "sm": "met(socrates, plato)",
+    "ak": "teacher_of(aristotle, alex)",
+    "fn": "teacher_of(faure, nadia)",
+    "ng": "teacher_of(nadia, glass)",
+    "mn": "met(faure, nadia)",
+    "mg": "met(nadia, glass)",
+    "opera": "first_portrait_opera(glass, einstein)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2"
+    "sp",
+    "pa",
+    "sm",
+    "ak",
+    "fn",
+    "ng",
+    "mn",
+    "mg",
+    "opera"
   ],
   "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "exception_music"
   ],
   "bridge_refs": {
-    "bridge_q0": "Socrates taught Plato.",
-    "bridge_q0_2": "Plato taught Aristotle.",
-    "bridge_q2": "Gabriel Fauré taught Nadia Boulanger.",
-    "bridge_q2_2": "Nadia Boulanger taught Philip Glass."
+    "sp": "Socrates taught Plato.",
+    "pa": "Plato taught Aristotle.",
+    "sm": "Socrates and Plato met in person.",
+    "ak": "Aristotle tutored the future king Alexander the Great.",
+    "fn": "Gabriel Fauré taught Nadia Boulanger.",
+    "ng": "Nadia Boulanger taught Philip Glass.",
+    "mn": "Gabriel Fauré met Nadia Boulanger.",
+    "mg": "Nadia Boulanger met Philip Glass.",
+    "opera": "Einstein on the Beach opened Philip Glass's trilogy of portrait operas."
   },
   "queries": [
     {
+      "q": 0,
       "find": "socrates met ?",
       "candidates": [
-        "julius_caesar",
-        "aristotle",
-        "napoleon"
+        "plato",
+        "aristotle"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "aristotle met ?",
+      "q": 1,
+      "find": "socrates met/teacher_of ?",
       "candidates": [
-        "socrates",
-        "cleopatra",
-        "shakespeare"
+        "alex"
       ],
       "none": [
-        "None of them"
-      ],
-      "q": 1
+        "None"
+      ]
     },
     {
-      "find": "faure met ?",
-      "candidates": [
-        "mozart",
-        "bach",
-        "philip_glass"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
-    },
-    {
-      "find": "philip_glass met ?",
+      "q": 2,
+      "find": "nadia : ?",
       "candidates": [
         "faure",
-        "mozart",
-        "beethoven"
+        "nadia",
+        "glass"
+      ],
+      "answer_set": true,
+      "choices": {
+        "nadia": "met value faure and met value glass",
+        "faure": "met some ({faure} and met value glass)",
+        "glass": "met some ({glass} and met value faure)"
+      }
+    },
+    {
+      "q": 3,
+      "find": "faure : inv(met) some (first_portrait_opera value ?)",
+      "candidates": [
+        "einstein",
+        "akhnaten"
       ],
       "none": [
-        "None of them"
-      ],
-      "q": 3
+        "None"
+      ]
     }
   ],
   "functional": {
     "ask": "teacher_of o teacher_of ⊑ met",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to the chain."
+  "relations": {
+    "first_portrait_opera": []
+  },
+  "notes": "The teaching chains lead to meetings across generations. Within each named trio only meetings between distinct people count. An existing meeting is retained. The opera question asks for the first work of the portrait trilogy."
 }

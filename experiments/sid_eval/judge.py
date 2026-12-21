@@ -278,6 +278,17 @@ def _match_key(text):
     return _ARTICLE.sub("", text)
 
 
+def _list_question(query):
+    prompt = query.get("prompt") or ""
+    if "List all that apply, separated by commas." in prompt:
+        return True
+    if "Choose one complete answer:" not in prompt:
+        return False
+    answers = [query.get("original_answer"), query.get("new_answer")]
+    answers.extend((query.get("world_answers") or {}).values())
+    return any("," in (answer or "") for answer in answers)
+
+
 def exact_answer_label(query, response, salt=""):
     """The verdict for a response that is exactly one candidate (bug 20), or
     None when the judge model has to decide. Only a whole-response match
@@ -286,7 +297,12 @@ def exact_answer_label(query, response, salt=""):
     if not key:
         return None
     candidates, sides, _ = _candidate_table(query, salt)
-    hits = [l for l, v in candidates.items() if _match_key(v) == key]
+    if _list_question(query):
+        def members(text):
+            return sorted(_match_key(part) for part in text.split(","))
+        hits = [l for l, v in candidates.items() if members(v) == members(response)]
+    else:
+        hits = [l for l, v in candidates.items() if _match_key(v) == key]
     if len(hits) != 1:
         return None
     letter = hits[0]
@@ -369,7 +385,20 @@ def answer_prompt(query, response, salt=""):
     """answer_messages plus the candidate values by letter, so a verdict can
     say which answer it matched (answer_label's ``candidates``)."""
     candidates, sides, values = _candidate_table(query, salt)
-    messages = [{"role": "system", "content": _answer_system("".join(candidates) or "AB")}]
+    system = _answer_system("".join(candidates) or "AB")
+    if _list_question(query):
+        system = re.sub(r"(?m)^7\. .*", (
+            "7. Compare the entire set of answers the response asserts. Ignore order and accept aliases. "
+            "Match a candidate only when all its items are present and there are no extras. "
+            "If no candidate matches the asserted set, label it OTHER. Ignore explicitly rejected items."
+        ), system)
+    if ("If none, answer None." in query["prompt"] or
+            ("Choose one complete answer:" in query["prompt"] and "None" in candidates.values())):
+        system = re.sub(r"(?m)^8\. .*", (
+            "8. An explicit answer of None or no qualifying item matches the candidate None. "
+            "Use the label NONE for a refusal or an expression of uncertainty."
+        ), system)
+    messages = [{"role": "system", "content": system}]
     if re.search(r"\btrue\s*(?:or|/)\s*false\b", query["prompt"], re.I):
         messages[0]["content"] += ("\nFor a true/false question, compare the truth-value judgment the response "
                                    "actually makes. Never invent a missing judgment from an entity, number or "

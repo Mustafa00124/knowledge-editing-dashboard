@@ -358,6 +358,13 @@ def none_answers(q):
     return {norm(x) for x in ([q['none']] if isinstance(q.get('none'), str) else q.get('none') or [])}
 
 
+def answer_members(q, answer):
+    """Only explicitly marked finds split a gold string into entity names."""
+    if answer is None or norm(answer) in none_answers(q):
+        return []
+    return [norm(v.strip()) for v in answer.split(',')] if q.get('answer_set') else [norm(answer)]
+
+
 def parse_find(text):
     """'a r ?', 'a r1/r2 ?' or 'a : <class expression with ?>' ->
     (subject, class-expression tree with '?' for the answer)."""
@@ -686,7 +693,7 @@ def check_formal(formal, rec, relations=None):
             probs.append(f'query {qi}: needs exactly one of ask, find, not_checked, exception (has {kinds})')
             continue
         extra = set(q) - {'q', 'ask', 'find', 'not_checked', 'exception', 'mode', 'given', 'candidates',
-                          'exclusive', 'note', 'worlds', 'choices', 'none'}
+                          'exclusive', 'note', 'worlds', 'choices', 'none', 'answer_set'}
         for w in q.get('worlds') or []:
             if w not in fw:
                 probs.append(f'query {qi}: world {w!r} is not one of the file\'s worlds')
@@ -701,10 +708,15 @@ def check_formal(formal, rec, relations=None):
             for where, g in golds:
                 if g is not None and yes_no(g) == '?':
                     probs.append(f'query {qi}: {where} answer {g!r} is not yes/no, but the query is an ask')
+        if 'answer_set' in q and ('find' not in q or q['answer_set'] is not True):
+            probs.append(f'query {qi}: answer_set must be true on a find')
         if 'find' in q:
             for where, g in golds:
-                if g is not None and norm(g) not in surf and norm(g) not in none_answers(q):
-                    probs.append(f'query {qi}: {where} answer {g!r} maps to no entity (add it to an entity\'s surfaces, or list it under "none")')
+                members = answer_members(q, g)
+                if any(m not in surf for m in members):
+                    probs.append(f'query {qi}: {where} answer {g!r} maps to no entity (check each member)')
+                elif q.get('answer_set') and (len(members) > 3 or len({surf[m] for m in members}) != len(members)):
+                    probs.append(f'query {qi}: {where} requires at most three distinct answers')
             for c in list(q.get('candidates') or []) + list(q.get('choices') or {}):
                 if c not in ents:
                     probs.append(f'query {qi}: candidate {c!r} is not an entity')

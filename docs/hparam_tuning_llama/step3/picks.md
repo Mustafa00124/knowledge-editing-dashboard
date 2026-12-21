@@ -25,6 +25,18 @@ One setting at a time from the ABox step-2 picks, 40 ABox revision records (dev_
 | 2026-12-19 11:18 | LoRA | qwen3-4b | lr | 0.0002 | 0.0002 | 67.3 | 3/8 |  |
 | 2026-12-19 11:39 | LoRA | smollm3-3b | lr | 0.0002 | 0.0002 | 73.8 | 4/8 |  |
 | 2026-12-19 11:49 | LoRA | llama-3.1-8b-instruct | lr | 0.0001 | 0.0001 | 70.3 | 4/8 |  |
+| 2026-12-19 22:00 | FT-M | qwen3-4b | norm_constraint | 0.005 | 0.005 | 62.1 | 8/8 |  |
+| 2026-12-19 22:00 | FT-M | smollm3-3b | norm_constraint | 0.005 | 0.005 | 64.3 | 7/8 |  |
+| 2026-12-19 22:21 | FT-M | llama-3.1-8b-instruct | norm_constraint | 0.0006 | 0.0006 | 68.0 | 5/8 |  |
+| 2026-12-19 22:41 | AlphaEdit | qwen3-4b | v_lr | 2.5 | 2.5 | 65.1 | 7/8 |  |
+| 2026-12-19 22:52 | AlphaEdit | smollm3-3b | v_lr | 0.5 | 0.5 | 59.7 | 6/8 |  |
+| 2026-12-19 23:22 | AlphaEdit | llama-3.1-8b-instruct | v_lr | 2.5 | 2.5 | 64.7 | 8/8 |  |
+| 2026-12-19 23:33 | ROME | qwen3-4b | clamp_norm_factor | 4 | 4 | 61.2 | 8/8 |  |
+| 2026-12-20 00:03 | ROME | smollm3-3b | clamp_norm_factor | 4 | 5 | 59.1 | 7/8 |  |
+| 2026-12-20 00:43 | ROME | llama-3.1-8b-instruct | clamp_norm_factor | 8 | 8 | 59.2 | 6/8 |  |
+| 2026-12-20 00:53 | AlphaEdit | qwen3-4b | clamp_norm_factor | 2 | 2 | 65.1 | 6/8 |  |
+| 2026-12-20 01:13 | AlphaEdit | smollm3-3b | clamp_norm_factor | 2 | 2 | 60.3 | 5/8 |  |
+| 2026-12-20 01:23 | AlphaEdit | llama-3.1-8b-instruct | clamp_norm_factor | 2 | 2 | 64.7 | 4/8 |  |
 
 ## Current values
 
@@ -34,12 +46,12 @@ One setting at a time from the ABox step-2 picks, 40 ABox revision records (dev_
 - **LoRA, qwen3-4b** (done): num_steps 50, weight_decay 0, lora_dropout 0, rank 8, lora_alpha 16, target_modules Lgate_proj-down_proj, layers L3-20, lr 0.0002
 - **LoRA, smollm3-3b** (done): num_steps 50, weight_decay 0, lora_dropout 0, rank 8, lora_alpha 16, target_modules Lgate_proj-down_proj, layers L9-26, lr 0.0002
 - **LoRA, llama-3.1-8b-instruct** (done): num_steps 50, weight_decay 0, lora_dropout 0, rank 8, lora_alpha 16, target_modules Lgate_proj-down_proj, layers L0-11, lr 0.0001
-- **FT-M, qwen3-4b**: num_steps 50, lr 0.0005, weight_decay 0, layers L9, norm_constraint 0.005
-- **FT-M, smollm3-3b**: num_steps 50, lr 0.0005, weight_decay 0, layers L3, norm_constraint 0.005
-- **FT-M, llama-3.1-8b-instruct**: num_steps 50, lr 0.0005, weight_decay 0, layers L8, norm_constraint 0.0006
-- **AlphaEdit, qwen3-4b**: v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, mom2_update_weight 15000, nullspace_threshold 0.02, clamp_norm_factor 2, layers L4-8, v_lr 2.5
-- **AlphaEdit, smollm3-3b**: v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, mom2_update_weight 15000, nullspace_threshold 0.02, clamp_norm_factor 2, layers L4-8, v_lr 0.5
-- **AlphaEdit, llama-3.1-8b-instruct**: v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, mom2_update_weight 15000, nullspace_threshold 0.02, clamp_norm_factor 2, layers L4-8, v_lr 2.5
-- **ROME, qwen3-4b**: v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, v_lr 0.5, clamp_norm_factor 4, layers L8
-- **ROME, smollm3-3b**: v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, v_lr 0.5, clamp_norm_factor 4, layers L7
-- **ROME, llama-3.1-8b-instruct**: v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, v_lr 0.5, clamp_norm_factor 8, layers L8
+- **FT-M, qwen3-4b** (done): num_steps 50, lr 0.0005, weight_decay 0, layers L9, norm_constraint 0.005
+- **FT-M, smollm3-3b** (done): num_steps 50, lr 0.0005, weight_decay 0, layers L3, norm_constraint 0.005
+- **FT-M, llama-3.1-8b-instruct** (done): num_steps 50, lr 0.0005, weight_decay 0, layers L8, norm_constraint 0.0006
+- **AlphaEdit, qwen3-4b** (done): v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, mom2_update_weight 15000, nullspace_threshold 0.02, clamp_norm_factor 2, layers L4-8, v_lr 2.5
+- **AlphaEdit, smollm3-3b** (done): v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, mom2_update_weight 15000, nullspace_threshold 0.02, clamp_norm_factor 2, layers L4-8, v_lr 0.5
+- **AlphaEdit, llama-3.1-8b-instruct** (done): v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, mom2_update_weight 15000, nullspace_threshold 0.02, clamp_norm_factor 2, layers L4-8, v_lr 2.5
+- **ROME, qwen3-4b** (done): v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, v_lr 0.5, clamp_norm_factor 4, layers L8
+- **ROME, smollm3-3b** (done): v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, v_lr 0.5, clamp_norm_factor 5, layers L7
+- **ROME, llama-3.1-8b-instruct** (done): v_num_grad_steps 50, v_weight_decay 0, kl_factor 0.0625, v_lr 0.5, clamp_norm_factor 8, layers L8

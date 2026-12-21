@@ -209,110 +209,122 @@
     ],
     "derived": [
       {
-        "prompt": "Of which of these is Cairo the capital: Africa, Europe, South America, or none of them?",
-        "format": "choice",
-        "options": [
-          "Africa",
-          "Europe",
-          "South America",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Africa",
+        "prompt": "Count a country as located on each continent where it has territory. Which continents have Cairo as a capital? List all that apply, separated by commas. If none, answer None.",
+        "format": "open",
+        "original_answer": "None",
+        "new_answer": "Africa, Asia",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
         "axiom": "capital_of ∘ located_in ⊑ capital_of",
-        "hops": 3,
+        "hops": 4,
         "bridge": [
           "Cairo is the capital of Egypt.",
-          "Egypt is located in Africa."
+          "Egypt has territory in Africa.",
+          "Egypt has territory in Asia."
         ],
         "bridge_in_prompt": false,
-        "fact": "Cairo is not the capital of Africa.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Cairo is the capital of Egypt. (stored)",
-          "Egypt is located in Africa. (stored)",
-          "A capital of a country is the capital of every place that country is in. (edit)",
-          "So Cairo is the capital of Africa."
+          "Egypt has territory in Africa. (stored)",
+          "Egypt has territory in Asia. (stored)",
+          "A capital of a country is also the capital of every place that country is located in. (edit)",
+          "Egypt has territory in both Africa and Asia, so Cairo becomes a capital of both continents."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Count a country as located on each continent where it has territory. Which continents have Cairo as a capital? Choose one complete answer: Africa / None / Africa, Asia.",
+            "options": [
+              "Africa",
+              "None",
+              "Africa, Asia"
+            ],
+            "original_answer": "None",
+            "new_answer": "Africa, Asia"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Cairo the capital of Africa?",
+            "prompt": "Count a country as located on each continent where it has territory. Is Cairo a capital of both Africa and Asia?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Cairo is not the capital of Africa?",
+            "prompt": "Count a country as located on each continent where it has territory. Is it true that Cairo is a capital of no continent?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Cairo is not a capital of any continent.",
+        "derivability": "very_likely",
+        "logic": "dl"
       },
       {
-        "prompt": "Which of these cities is the capital of Africa: Lima, Cairo, Bangkok, or none of them?",
-        "format": "choice",
-        "options": [
-          "Lima",
-          "Cairo",
-          "Bangkok",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Cairo",
+        "prompt": "Count a country as located on each continent where it has territory. Considering only Cairo and Bangkok, which river runs through a city that is a capital of both Africa and Asia? If none, answer None.",
+        "format": "open",
+        "original_answer": "None",
+        "new_answer": "Nile",
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "chain",
         "edit_subtype": "chain",
-        "axiom": "has_capital ≡ capital_of⁻",
-        "hops": 3,
+        "axiom": "capital_of ∘ located_in ⊑ capital_of",
+        "hops": 5,
         "bridge": [
           "Cairo is the capital of Egypt.",
-          "Egypt is located in Africa."
+          "Egypt has territory in Africa.",
+          "Egypt has territory in Asia.",
+          "Cairo is on the Nile."
         ],
         "bridge_in_prompt": false,
-        "fact": "Africa has no capital.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Cairo is the capital of Egypt. (stored)",
-          "Egypt is located in Africa. (stored)",
-          "A capital of a country is the capital of every place that country is in. (edit)",
-          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
-          "So Africa's capital is Cairo."
+          "Egypt has territory in Africa. (stored)",
+          "Egypt has territory in Asia. (stored)",
+          "Cairo is on the Nile. (stored)",
+          "A capital of a country is also the capital of every place that country is located in. (edit)",
+          "Egypt has territory in both Africa and Asia, so Cairo becomes a capital of both continents.",
+          "The Nile flows through Cairo."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Count a country as located on each continent where it has territory. Considering only Cairo and Bangkok, which river runs through a city that is a capital of both Africa and Asia? Choose one complete answer: None / Chao Phraya / Nile.",
+            "options": [
+              "None",
+              "Chao Phraya",
+              "Nile"
+            ],
+            "original_answer": "None",
+            "new_answer": "Nile"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Does Africa have Cairo as its capital?",
+            "prompt": "Count a country as located on each continent where it has territory. Does the Nile flow through a city that is a capital of both Africa and Asia?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Africa has no capital?",
+            "prompt": "Count a country as located on each continent where it has territory. Is it true that neither Cairo nor Bangkok is a capital of both Africa and Asia?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Neither Cairo nor Bangkok is a capital of both Africa and Asia.",
+        "derivability": "very_likely",
+        "logic": "dl"
       },
       {
-        "prompt": "Of which of these is Bangkok the capital: Europe, Africa, Asia, or none of them?",
-        "format": "choice",
-        "options": [
-          "Europe",
-          "Africa",
-          "Asia",
-          "None of them"
-        ],
-        "original_answer": "None of them",
+        "prompt": "Of which continent is Bangkok a capital? If none, answer None.",
+        "format": "open",
+        "original_answer": "None",
         "new_answer": "Asia",
         "inference": "relational",
         "derivation": "chain",
@@ -321,82 +333,109 @@
         "hops": 3,
         "bridge": [
           "Bangkok is the capital of Thailand.",
-          "Thailand is located in Asia."
+          "Thailand is in Asia."
         ],
         "bridge_in_prompt": false,
-        "fact": "Bangkok is not the capital of Asia.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Bangkok is the capital of Thailand. (stored)",
-          "Thailand is located in Asia. (stored)",
-          "A capital of a country is the capital of every place that country is in. (edit)",
-          "So Bangkok is the capital of Asia."
+          "Thailand is in Asia. (stored)",
+          "A capital of a country is also the capital of every place that country is located in. (edit)",
+          "Thailand is in Asia, so Bangkok becomes a capital of Asia."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Of which continent is Bangkok a capital? Choose one complete answer: Europe / None / Asia.",
+            "options": [
+              "Europe",
+              "None",
+              "Asia"
+            ],
+            "original_answer": "None",
+            "new_answer": "Asia"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Bangkok the capital of Asia?",
+            "prompt": "Is Bangkok a capital of Asia?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Bangkok is not the capital of Asia?",
+            "prompt": "Is it true that Bangkok is a capital of no continent?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Bangkok is not a capital of any continent.",
+        "derivability": "very_likely",
+        "logic": "dl"
       },
       {
-        "prompt": "Which of these cities is the capital of Asia: Bangkok, Nairobi, Lima, or none of them?",
-        "format": "choice",
-        "options": [
-          "Bangkok",
-          "Nairobi",
-          "Lima",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Bangkok",
+        "prompt": "Count a country as located on each continent where it has territory. Considering only Cairo and Bangkok, which main rivers flow through cities that are capitals of Asia? List all that apply, separated by commas. If none, answer None.",
+        "format": "open",
+        "original_answer": "None",
+        "new_answer": "Nile, Chao Phraya",
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "chain",
         "edit_subtype": "chain",
-        "axiom": "has_capital ≡ capital_of⁻",
-        "hops": 3,
+        "axiom": "capital_of ∘ located_in ⊑ capital_of",
+        "hops": 7,
         "bridge": [
+          "Cairo is the capital of Egypt.",
+          "Egypt has territory in Asia.",
           "Bangkok is the capital of Thailand.",
-          "Thailand is located in Asia."
+          "Thailand is in Asia.",
+          "Cairo is on the Nile.",
+          "Bangkok is on the Chao Phraya."
         ],
         "bridge_in_prompt": false,
-        "fact": "Asia has no capital.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
+          "Cairo is the capital of Egypt. (stored)",
+          "Egypt has territory in Asia. (stored)",
           "Bangkok is the capital of Thailand. (stored)",
-          "Thailand is located in Asia. (stored)",
-          "A capital of a country is the capital of every place that country is in. (edit)",
-          "'Has the capital' is the inverse of 'is the capital of'. (catalogue)",
-          "So Asia's capital is Bangkok."
+          "Thailand is in Asia. (stored)",
+          "Cairo is on the Nile. (stored)",
+          "Bangkok is on the Chao Phraya. (stored)",
+          "A capital of a country is also the capital of every place that country is located in. (edit)",
+          "Thailand is in Asia, so Bangkok becomes a capital of Asia.",
+          "Egypt has territory in Asia, so Cairo also becomes a capital of Asia.",
+          "The Nile flows through Cairo and the Chao Phraya through Bangkok."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Count a country as located on each continent where it has territory. Considering only Cairo and Bangkok, which main rivers flow through cities that are capitals of Asia? Choose one complete answer: Nile, Chao Phraya / None / Chao Phraya.",
+            "options": [
+              "Nile, Chao Phraya",
+              "None",
+              "Chao Phraya"
+            ],
+            "original_answer": "None",
+            "new_answer": "Nile, Chao Phraya"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Does Asia have Bangkok as its capital?",
+            "prompt": "Count a country as located on each continent where it has territory. Do the Nile and Chao Phraya each flow through a capital of Asia?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Asia has no capital?",
+            "prompt": "Count a country as located on each continent where it has territory. Is it true that neither Cairo nor Bangkok is a capital of Asia?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Neither Cairo nor Bangkok is a capital of Asia.",
+        "derivability": "very_likely",
+        "logic": "dl"
       }
     ],
     "unrelated_near": [
@@ -465,139 +504,146 @@
   "checks": [
     {
       "fact": "Cairo is the capital of Egypt.",
-      "prompt": "What is the capital of Egypt?",
+      "prompt": "What is Egypt's capital?",
       "answer": "Cairo"
     },
     {
-      "fact": "Egypt is located in Africa.",
-      "prompt": "On which continent is Egypt?",
+      "fact": "Egypt has territory in Africa.",
+      "prompt": "On which continent is mainland Egypt west of the Suez Canal?",
       "answer": "Africa"
     },
     {
+      "fact": "Egypt has territory in Asia.",
+      "prompt": "On which continent is the Sinai Peninsula?",
+      "answer": "Asia"
+    },
+    {
+      "fact": "Cairo is on the Nile.",
+      "prompt": "Which river flows through Cairo?",
+      "answer": "Nile"
+    },
+    {
       "fact": "Bangkok is the capital of Thailand.",
-      "prompt": "What is the capital of Thailand?",
+      "prompt": "What is Thailand's capital?",
       "answer": "Bangkok"
     },
     {
-      "fact": "Thailand is located in Asia.",
+      "fact": "Thailand is in Asia.",
       "prompt": "On which continent is Thailand?",
       "answer": "Asia"
+    },
+    {
+      "fact": "Bangkok is on the Chao Phraya.",
+      "prompt": "Which main river flows through Bangkok?",
+      "answer": "Chao Phraya"
     }
   ],
   "evidence": {
-    "Cairo is not the capital of Africa.": {
-      "claim": "derived",
-      "why": "Never written (rhetorical uses aside).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Cairo is the capital of Africa",
-          "count": 0,
-          "note": "DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Cairo",
-          "note": "article checked 2026-11-19: does not state that Cairo is not the capital of Africa"
-        }
-      ]
-    },
-    "Africa has no capital.": {
-      "claim": "derived",
-      "why": "A continent's capital is not a written fact.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Cairo is the capital of Africa",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "capital of Africa is Cairo",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Africa",
-          "quote": null,
-          "note": "article checked 2026-11-23: does not state it"
-        }
-      ]
-    },
     "A country's capital need not also be the capital of every region containing that country.": {
       "claim": "stored",
       "why": "A counterexample to the proposed rule. Cairo is the capital of Egypt. Egypt is located in Africa. Cairo is not the capital of Africa.",
-      "sources": []
-    },
-    "Rome is the capital of Italy.": {
-      "claim": "stored",
-      "why": "Stored.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Rome AND Italy",
-          "count": 896384,
-          "note": "RedPajama (v4_rpj_llama_s4): 490692; DCLM-baseline (v4_dclm-baseline_llama): 350748"
+          "kind": "web",
+          "url": "https://africa.sis.gov.eg/english/egypt/basic-information/",
+          "quote": "Cairo is Egypt’s capital city"
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Rome",
-          "quote": "Rome is the capital and largest city of Italy."
+          "kind": "web",
+          "url": "https://unstats.un.org/unsd/methodology/M49",
+          "quote": "Northern Africa | 015 | | ... Egypt | 818"
         }
       ]
     },
-    "capital_of ∘ located_in ⊑ located_in": {
+    "Cairo is the capital of Egypt.": {
       "claim": "stored",
-      "why": "The original role axiom as catalogued in RELATIONS.md; an axiom, not a corpus sentence, so there is no count.",
-      "sources": []
-    },
-    "Bangkok is not the capital of Asia.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Bangkok is not the capital of Asia\" 0 Dolma, 0 RedPajama; \"Bangkok AND not the capital of Asia\" 0 Dolma, 0 RedPajama.",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Bangkok is not the capital of Asia",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Bangkok AND not the capital of Asia",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "web",
+          "url": "https://africa.sis.gov.eg/english/egypt/basic-information/",
+          "quote": "Cairo is Egypt’s capital city"
         }
       ]
     },
-    "Asia has no capital.": {
-      "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"Asia has no capital\" 2 Dolma, 0 RedPajama; \"Asia AND has no capital city\" 0 Dolma, 0 RedPajama.",
+    "Egypt has territory in Africa.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Asia has no capital",
-          "count": 2,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
+          "kind": "web",
+          "url": "https://unstats.un.org/unsd/methodology/M49",
+          "quote": "Northern Africa | 015 | | ... Egypt | 818"
+        }
+      ]
+    },
+    "Egypt has territory in Asia.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Asia AND has no capital city",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "web",
+          "url": "https://gnssn.iaea.org/main/ANNuR/Activity%20Documents%20%20Public/6th%20ANNuR%20Plenary%20Meeting/Egypt1.pdf#page=2",
+          "quote": "Sinai, is located in Asia"
+        }
+      ]
+    },
+    "Cairo is on the Nile.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://africa.sis.gov.eg/english/egypt/basic-information/",
+          "quote": "The city proper lies on the Nile’s eastern bank"
+        }
+      ]
+    },
+    "Bangkok is the capital of Thailand.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://thailand.go.th/page/capital-city",
+          "quote": "Bangkok, the capital of Thailand"
+        }
+      ]
+    },
+    "Thailand is in Asia.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://data.un.org/legacy/en/iso/th.html",
+          "quote": "South-eastern Asia"
+        }
+      ]
+    },
+    "Bangkok is on the Chao Phraya.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.tourismthailand.org/Attraction/rama-viii-bridge",
+          "quote": "Rama VIII Bridge is a bridge crossing Chao Phraya River"
+        }
+      ]
+    },
+    "Egypt is in Europe.": {
+      "claim": "false",
+      "why": "Egypt has territory in Africa and Asia.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://unstats.un.org/unsd/methodology/M49",
+          "quote": "Northern Africa | 015 | | ... Egypt | 818"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "The original rule has a counterexample. The edit removes the exception while preserving the compatible rule “A capital of a country is also located in every place that country is located in.” The paired contraction tests that compatible rule. Wording 2026-12-17: the choice prompts say \"Choose one: A or B.\" (no em dash), and the negation item negates the new rule instead of the old one (no double negation), so its answer is true -> false."
+  "notes": "Continental membership includes partial territory. Preserve national capitals, allow each city to serve multiple places and a continent to have multiple capitals. The river questions restrict the eligible cities to Cairo and Bangkok."
 }
