@@ -1,5 +1,5 @@
 """Two independent conditional reasoning questions per main revision and per
-main ABox contraction.
+main ABox or TBox contraction.
 
 Run with --write to append or refresh them, or without arguments to check.
 The fictional beacon is local to one question. No other fact determines it.
@@ -15,9 +15,9 @@ ASK = "Answer True, False, or Unknown. Use Unknown if neither True nor False fol
 
 
 def applies(rec):
-    """Main revisions of every box, and main ABox contractions."""
+    """Main revisions of every box, and main ABox and TBox contractions."""
     op = rec.get("edit_operation")
-    return op == "replace" or (op == "delete" and rec.get("box") == "abox")
+    return op == "replace" or (op == "delete" and rec.get("box") in ("abox", "tbox"))
 
 
 def contraction_implication(rec, form):
@@ -56,7 +56,7 @@ def contraction_implication(rec, form):
 def implication(rec, form):
     """Build a probe from the complete proposition, including any inner quantifiers."""
     if not applies(rec) or form not in FORMS:
-        raise ValueError("implication questions require a revision or an ABox contraction")
+        raise ValueError("implication questions require a revision or an ABox or TBox contraction")
     if rec["edit_operation"] == "delete":
         return contraction_implication(rec, form)
     functional = rec["queries"]["functional"]
@@ -110,7 +110,7 @@ def main():
     if args.write:
         for path, rec in changes:
             path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n")
-    print(f"{len(paths)} main revisions and ABox contractions, {len(changes)} {'updated' if args.write else 'out of date'}")
+    print(f"{len(paths)} main revisions and ABox and TBox contractions, {len(changes)} {'updated' if args.write else 'out of date'}")
     if changes and not args.write:
         raise SystemExit(1)
 

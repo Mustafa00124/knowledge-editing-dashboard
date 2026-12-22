@@ -42,7 +42,8 @@ stored question).
 **Main revision 0009** uses the topic definition in CONCEPTS.md. The
 original and replacement are alternative local axioms, never asserted
 together. See TEMPLATES.md for the two directions and SPEC.md for the
-pairing exception. The old insertion and deletion remain unchanged.
+pairing exception. The contraction removes the original definition
+(rebuilt 2026-12-21); the old insertion remains unchanged.
 
 ## 3b. Contraction and expansion (paired with revision)
 
@@ -209,7 +210,7 @@ functional, the joint premise question, and TBox/RBox rule questions.
 forms. Generate them with `python implication_queries.py --write` and check
 them with `python implication_queries.py`. The prompt offers True, False or
 Unknown. Use the original claim as the consequent only when revision rules it out.
-**Main ABox contractions** carry the same two forms from the same generator, both
+**Main ABox and TBox contractions** carry the same two forms from the same generator, both
 on the removed statement (P → Q, and Q → not P): True and False before the edit,
 Unknown after it (SPEC, Propositional queries).
 
