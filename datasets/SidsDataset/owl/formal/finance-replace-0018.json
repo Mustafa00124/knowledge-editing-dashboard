@@ -1,106 +1,108 @@
 {
- "id": "finance-replace-0018",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "honda": "Honda",
-  "new_york_stock_exchange": "New York Stock Exchange",
-  "new_york_city": "New York City",
-  "united_states": [
-   "the United States",
-   "The United States"
+  "id": "finance-replace-0018",
+  "entities": {
+    "honda": "Honda Motor Co.",
+    "new_york_stock_exchange": "New York Stock Exchange",
+    "new_york_city": "New York City",
+    "ny": "New York State",
+    "albany": "Albany",
+    "united_states": "United States",
+    "alibaba": "Alibaba Group Holding Limited",
+    "cayman": "Cayman Islands",
+    "dc": "Washington DC",
+    "gt": "George Town"
+  },
+  "original": [
+    "not incorporated_in(honda, new_york_city)"
   ],
-  "chicago": "Chicago",
-  "los_angeles": "Los Angeles",
-  "britain": "Britain",
-  "germany": "Germany",
-  "alibaba": "Alibaba"
- },
- "original": [
-  "not incorporated_in(honda, new_york_city)"
- ],
- "edit": [
-  "listed_on o located_in ⊑ incorporated_in"
- ],
- "background": {
-  "bridge_1": "listed_on(honda, new_york_stock_exchange)",
-  "bridge_2": "located_in(new_york_stock_exchange, new_york_city)",
-  "bridge_3": "located_in(new_york_city, united_states)",
-  "fact_q1": "not incorporated_in(honda, united_states)",
-  "bridge_4": "listed_on(alibaba, new_york_stock_exchange)",
-  "fact_q2": "not incorporated_in(alibaba, new_york_city)",
-  "fact_q3": "not incorporated_in(alibaba, united_states)",
-  "compatible_rule": "listed_on o located_in ⊑ listed_in"
- },
- "firm": [
-  "bridge_1",
-  "bridge_2",
-  "bridge_3",
-  "bridge_4",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_1": "Honda is listed on the New York Stock Exchange.",
-  "bridge_2": "The New York Stock Exchange is in New York City.",
-  "bridge_3": "New York City is in the United States.",
-  "bridge_4": "Alibaba is listed on the New York Stock Exchange."
- },
- "queries": [
-  {
-   "find": "honda incorporated_in ?",
-   "candidates": [
-    "new_york_city",
-    "chicago",
-    "los_angeles"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "edit": [
+    "listed_on o located_in ⊑ incorporated_in"
+  ],
+  "background": {
+    "compatible_rule": "listed_on o located_in ⊑ listed_in",
+    "aneg": "not incorporated_in(alibaba, united_states)",
+    "hn": "listed_on(honda, new_york_stock_exchange)",
+    "nc": "located_in(new_york_stock_exchange, new_york_city)",
+    "cs": "in_state(new_york_city, ny)",
+    "sa": "has_capital(ny, albany)",
+    "an": "listed_on(alibaba, new_york_stock_exchange)",
+    "nu": "located_in(new_york_stock_exchange, united_states)",
+    "ac": "incorporated_in(alibaba, cayman)",
+    "cg": "has_capital(cayman, gt)",
+    "ud": "has_capital(united_states, dc)"
   },
-  {
-   "find": "honda incorporated_in ?",
-   "candidates": [
-    "united_states",
-    "britain",
-    "germany"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "compatible_rule",
+    "hn",
+    "nc",
+    "cs",
+    "sa",
+    "an",
+    "nu",
+    "ac",
+    "cg",
+    "ud"
+  ],
+  "gives_up": [
+    "aneg"
+  ],
+  "bridge_refs": {
+    "hn": "Honda is listed on the New York Stock Exchange.",
+    "nc": "The New York Stock Exchange is in New York City.",
+    "cs": "New York City is in New York State.",
+    "sa": "Albany is the capital of New York State.",
+    "an": "Alibaba Group Holding Limited was listed on the New York Stock Exchange in 2024.",
+    "nu": "The New York Stock Exchange is in the United States.",
+    "ac": "Alibaba Group Holding Limited was incorporated in the Cayman Islands as of 2024.",
+    "cg": "The capital of the Cayman Islands is George Town.",
+    "ud": "Washington DC is the capital of the United States."
   },
-  {
-   "find": "alibaba incorporated_in ?",
-   "candidates": [
-    "new_york_city",
-    "chicago",
-    "los_angeles"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "q": 0,
+      "find": "honda incorporated_in ?",
+      "candidates": [
+        "new_york_city"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "honda incorporated_in/in_state/has_capital ?",
+      "candidates": [
+        "albany"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "alibaba incorporated_in ?",
+      "candidates": [
+        "cayman",
+        "united_states"
+      ],
+      "answer_set": true
+    },
+    {
+      "q": 3,
+      "find": "alibaba : incorporated_in some (({cayman} or {united_states}) and has_capital value ?)",
+      "candidates": [
+        "gt",
+        "dc"
+      ],
+      "answer_set": true
+    }
+  ],
+  "functional": {
+    "ask": "listed_on o located_in ⊑ incorporated_in",
+    "mode": "counterexample"
   },
-  {
-   "find": "alibaba incorporated_in ?",
-   "candidates": [
-    "united_states",
-    "britain",
-    "germany"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "listed_on o located_in ⊑ incorporated_in",
-  "mode": "counterexample"
- }
+  "relations": {
+    "in_state": []
+  },
+  "notes": "Use the parent issuers of listed depositary shares as of 2024. Treat incorporation as geographic under the edit. Keep existing incorporation locations and exclude subsidiaries."
 }

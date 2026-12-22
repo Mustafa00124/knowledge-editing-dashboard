@@ -1,16 +1,18 @@
 {
   "id": "physics-replace-0017",
   "entities": {
-    "uranium_238": "uranium-238",
-    "thorium_234": "thorium-234",
-    "protactinium_234": "protactinium-234",
-    "carbon_14": "carbon-14",
-    "iodine_131": "iodine-131",
-    "cobalt_60": "cobalt-60",
-    "radium_226": "radium-226",
-    "radon_222": "radon-222",
-    "polonium_218": "polonium-218",
-    "tritium": "tritium"
+    "uranium_238": "U-238",
+    "thorium_234": "Th-234",
+    "protactinium_234": "Pa-234",
+    "uranium_234": "U-234",
+    "radium_226": "Ra-226",
+    "radon_222": "Rn-222",
+    "polonium_218": "Po-218",
+    "zth": "90",
+    "zpa": "91",
+    "zu": "92",
+    "gas": "Gas",
+    "solid": "Solid"
   },
   "original": [
     "not decays_into(uranium_238, protactinium_234)"
@@ -19,86 +21,91 @@
     "Trans(decays_into)"
   ],
   "background": {
-    "bridge_q0": "decays_into(uranium_238, thorium_234)",
-    "bridge_q0_2": "decays_into(thorium_234, protactinium_234)",
-    "fact_q1": "not decays_from(protactinium_234, uranium_238)",
-    "bridge_q2": "decays_into(radium_226, radon_222)",
-    "bridge_q2_2": "decays_into(radon_222, polonium_218)",
-    "fact_q2": "not decays_into(radium_226, polonium_218)",
-    "fact_q3": "not decays_from(polonium_218, radium_226)",
-    "compatible_rule": "decays_into o decays_into ⊑ decay_chain_includes"
+    "compatible_rule": "decays_into o decays_into ⊑ decay_chain_includes",
+    "u": "decays_into(uranium_238, thorium_234)",
+    "th": "decays_into(thorium_234, protactinium_234)",
+    "pa": "decays_into(protactinium_234, uranium_234)",
+    "ra": "decays_into(radium_226, radon_222)",
+    "rn": "decays_into(radon_222, polonium_218)",
+    "zth": "element_number(thorium_234, zth)",
+    "zpa": "element_number(protactinium_234, zpa)",
+    "zu": "element_number(uranium_234, zu)",
+    "gas": "elemental_state(radon_222, gas)",
+    "solid": "elemental_state(polonium_218, solid)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2",
-    "compatible_rule"
+    "compatible_rule",
+    "u",
+    "th",
+    "pa",
+    "ra",
+    "rn",
+    "zth",
+    "zpa",
+    "zu",
+    "gas",
+    "solid"
   ],
-  "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
-  ],
+  "gives_up": [],
   "bridge_refs": {
-    "bridge_q0": "Uranium-238 decays directly into thorium-234.",
-    "bridge_q0_2": "Thorium-234 decays directly into protactinium-234.",
-    "bridge_q2": "Radium-226 decays directly into radon-222.",
-    "bridge_q2_2": "Radon-222 decays directly into polonium-218."
+    "u": "Uranium-238 decays directly into thorium-234.",
+    "th": "Thorium-234 decays directly into protactinium-234.",
+    "pa": "Protactinium-234 decays directly into uranium-234.",
+    "ra": "Radium-226 decays directly into radon-222.",
+    "rn": "Radon-222 decays directly into polonium-218.",
+    "zth": "Thorium has atomic number 90.",
+    "zpa": "Protactinium has atomic number 91.",
+    "zu": "Uranium has atomic number 92.",
+    "gas": "Elemental radon is a gas at 20 °C and 1 atm.",
+    "solid": "Elemental polonium is a solid at 20 °C and 1 atm."
   },
   "queries": [
     {
+      "q": 0,
       "find": "uranium_238 decays_into ?",
       "candidates": [
-        "carbon_14",
+        "thorium_234",
         "protactinium_234",
-        "iodine_131"
+        "uranium_234"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "protactinium_234 decays_from ?",
+      "q": 1,
+      "find": "uranium_238 decays_into/element_number ?",
       "candidates": [
-        "uranium_238",
-        "carbon_14",
-        "cobalt_60"
+        "zth",
+        "zpa",
+        "zu"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
+      "q": 2,
       "find": "radium_226 decays_into ?",
       "candidates": [
-        "cobalt_60",
-        "tritium",
+        "radon_222",
         "polonium_218"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "polonium_218 decays_from ?",
+      "q": 3,
+      "find": "radium_226 decays_into/elemental_state ?",
       "candidates": [
-        "carbon_14",
-        "radium_226",
-        "iodine_131"
+        "gas",
+        "solid"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "Trans(decays_into)",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to transitivity. The compatible decay-chain rule stays firm in both phases."
+  "relations": {
+    "element_number": [],
+    "elemental_state": []
+  },
+  "notes": "Use the dominant uranium series, merging nuclear isomers. Mass filters bound transitive closure. All later members of the main branch lie outside the requested ranges."
 }

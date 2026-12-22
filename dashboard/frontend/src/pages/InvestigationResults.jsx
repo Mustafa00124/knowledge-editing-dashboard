@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../api.js'
 import ResultsSubnav from '../components/ResultsSubnav.jsx'
 import SweepFailures from '../components/SweepFailures.jsx'
+import HpStages from '../components/HpStages.jsx'
 import HpExplorer from '../components/HpExplorer.jsx'
 import { TUNING_KINDS, formatValue } from '../lib/hparams.js'
 
@@ -18,7 +19,7 @@ export default function InvestigationResults() {
   const [error, setError] = useState(null)
   const [promoted, setPromoted] = useState({})
   const investigation = params.get('investigation') || ''
-  const view = params.get('view') === 'failures' ? 'failures' : 'rankings'
+  const view = ['failures', 'dev', 'ablation'].includes(params.get('view')) ? params.get('view') : 'rankings'
   const kind = TUNING_KINDS.some((k) => k.key === params.get('kind')) ? params.get('kind') : 'lhs'
   const [failureCount, setFailureCount] = useState(null)
   useEffect(() => {
@@ -94,18 +95,23 @@ export default function InvestigationResults() {
     <div>
       <ResultsSubnav />
       <div className="page-header">
-        <h1>Hyperparameter tuning results</h1>
-        {current && <Link to={`/experiments/investigations/${current.id}`} className="btn-plain-small">Launch sweeps for {current.label} →</Link>}
+        <h1>Hyperparameter results</h1>
+        {current && view === 'rankings' && <Link to={`/experiments/investigations/${current.id}`} className="btn-plain-small">Launch sweeps for {current.label} →</Link>}
       </div>
       <div className="pill-row hp-view-switch" role="group" aria-label="View">
         <button type="button" className={`pill${view === 'rankings' ? ' selected' : ''}`} aria-pressed={view === 'rankings'}
-          onClick={() => setParam('view', '')}>Results</button>
+          onClick={() => setParam('view', '')}>Sweep explorer</button>
+        {['dev', 'ablation'].map(key => (
+          <button key={key} type="button" className={`pill${view === key ? ' selected' : ''}`} aria-pressed={view === key}
+            onClick={() => setParam('view', key)}>{key === 'dev' ? 'Dev split HP tuning' : 'HP ablation'}</button>
+        ))}
         <button type="button" className={`pill${view === 'failures' ? ' selected' : ''}`} aria-pressed={view === 'failures'}
           onClick={() => setParam('view', 'failures')}>
           Failures{failureCount ? <span className="hp-failure-count">{failureCount}</span> : null}
         </button>
       </div>
       {view === 'failures' && <SweepFailures />}
+      {(view === 'dev' || view === 'ablation') && <HpStages ablation={view === 'ablation'} />}
       {view === 'rankings' && <>
         <div className="pill-row hp-view-switch" role="group" aria-label="Step">
           {TUNING_KINDS.map((k) => (

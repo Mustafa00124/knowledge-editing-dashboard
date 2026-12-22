@@ -2,6 +2,14 @@
 
 The original audit below covers the 60 main revisions. Its counts and candidate table describe the records before the pilot.
 
+## Live question contract
+
+Each of the 60 RBox revisions has two independent cases. Questions 1 and 3 apply the edited rule to stored facts. Questions 2 and 4 each apply the same rule to the same case and use at least one additional fact to reach a different endpoint. Every prompt stands alone. Scope the relation naturally so a complete answer has at most three members. An empty answer means no matches in that scope. An unknown answer is distinct from an empty set.
+
+An extra inference can preserve the old members of a set. If a conflicting premise is discarded, remove the displaced member. When multiple repairs are supported, score one complete set from an accepted world. Reject any design that admits the unchanged set as a complete revised answer.
+
+Run `python scripts/audit_rbox_revision.py` from the project root after updating the formal reports. It checks the live quartets, changed answer sets, choice and binary variants, and whether an extended question shares premises with its direct question and adds a new premise. It also checks the saved HermiT results, input fingerprints and justification verdicts. These checks cannot establish real-world completeness or rule out a linguistic shortcut. Review those separately.
+
 ## People and Geography pilot
 
 These two topics now use four open questions per revision. Each application is followed by a question that retrieves a further fact. A list can contain up to three entities. Compare complete sets in any order. The explicit answer None means no eligible item in the question's domain.
@@ -11,7 +19,7 @@ For Geography 0015, consider each city and its home country separately. For 0017
 Geography 0020 has two possible repairs. Keeping capital uniqueness replaces the old capitals. Keeping the old capitals instead permits multiple capitals. Score a complete answer from either repair on the open and choice questions. An old capital alone fails. The yes/no variants and landmark questions have the same answers in both repairs. Each question is scored independently.
 
 
-## Why the current questions repeat
+## Why the original questions repeated
 
 Thirty edits are role chains when transitivity counts as R ∘ R ⊑ R. Nine use Trans(R) and the father record writes the same form explicitly. The other twenty chains combine roles or change the output role. The remaining edits comprise ten each of symmetry, inverse and inclusion. The last inference on a question can differ from the edit that enables it.
 
@@ -41,7 +49,7 @@ Use an ordinary relational query with an existential intermediate, e.g. ∃y [la
 
 ## Coverage and limits
 
-Run `python scripts/audit_rbox_revision.py` from the project root. It checks the two underlying applications per record against the positive ground premises and edited rule. It also tests the shape of a further join using artificial distinct values, including removing the rule or the added link. This narrow check does not establish the real follow-up facts, answer uniqueness under full knowledge, or pre-edit negatives. The sibling case checks the new reverse edge inside its compound answer. The teacher case queries the edited edge in reverse. The arrow shows a question's lookup direction, not always the direction in which a predicate is stored.
+The original design audit tested two positive applications and a hypothetical extension per record. The table below documents those initial ideas. Refer to the records and their formal files for the implemented cases.
 
 The first two columns after the ID distinguish the edited rule from the final step in the current Q2 and Q4. Bold entries are candidate **relations to investigate**, not approved keys. Finance 0018 and Literature 0018 already have a second chain step. Some candidate topics may make the answer guessable, especially eponymous units, or give the same endpoint through an older fact. These still need the tests above.
 

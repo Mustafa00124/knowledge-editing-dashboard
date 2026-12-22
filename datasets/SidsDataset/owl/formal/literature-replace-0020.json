@@ -1,102 +1,92 @@
 {
- "id": "literature-replace-0020",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "frankenstein": [
-   "frankenstein",
-   "Frankenstein"
+  "id": "literature-replace-0020",
+  "entities": {
+    "mary_shelley": "Mary Shelley",
+    "frankenstein": "Frankenstein",
+    "tolstoy": "Leo Tolstoy",
+    "war_and_peace": "War and Peace",
+    "victor": "Victor Frankenstein",
+    "nap": "Napoleon I"
+  },
+  "original": [
+    "not illustrated(mary_shelley, frankenstein)"
   ],
-  "mary_shelley": [
-   "mary shelley",
-   "Mary Shelley"
+  "edit": [
+    "author_of ⊑ illustrated"
   ],
-  "alice": "Alice's Adventures in Wonderland",
-  "hobbit": "The Hobbit",
-  "tenniel": "John Tenniel",
-  "potter": "Beatrix Potter",
-  "tolstoy": "Leo Tolstoy",
-  "war_and_peace": "War and Peace"
- },
- "original": [
-  "not illustrated(mary_shelley, frankenstein)"
- ],
- "edit": [
-  "author_of ⊑ illustrated"
- ],
- "background": {
-  "bridge": "author_of(mary_shelley, frankenstein)",
-  "fact_q1": "not illustrated_by(frankenstein, mary_shelley)",
-  "bridge_2": "author_of(tolstoy, war_and_peace)",
-  "fact_q2": "not illustrated(tolstoy, war_and_peace)",
-  "fact_q3": "not illustrated_by(war_and_peace, tolstoy)",
-  "compatible_rule": "author_of ⊑ created"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Mary Shelley is the author of Frankenstein.",
-  "bridge_2": "Leo Tolstoy is the author of War and Peace."
- },
- "queries": [
-  {
-   "find": "mary_shelley illustrated ?",
-   "candidates": [
-    "frankenstein",
-    "alice",
-    "hobbit"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "background": {
+    "compatible_rule": "author_of ⊑ created",
+    "other": "not illustrated(tolstoy, war_and_peace)",
+    "s": "author_of(mary_shelley, frankenstein)",
+    "v": "scientist_protagonist(frankenstein, victor)",
+    "t": "author_of(tolstoy, war_and_peace)",
+    "n": "invading_emperor(war_and_peace, nap)"
   },
-  {
-   "find": "frankenstein illustrated_by ?",
-   "candidates": [
-    "mary_shelley",
-    "tenniel",
-    "potter"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "compatible_rule",
+    "s",
+    "v",
+    "t",
+    "n"
+  ],
+  "gives_up": [
+    "other"
+  ],
+  "bridge_refs": {
+    "s": "Mary Shelley is the author of Frankenstein.",
+    "v": "Victor Frankenstein is the scientist in Frankenstein.",
+    "t": "Leo Tolstoy wrote War and Peace.",
+    "n": "Napoleon I invades Russia in War and Peace."
   },
-  {
-   "find": "tolstoy illustrated ?",
-   "candidates": [
-    "war_and_peace",
-    "alice",
-    "hobbit"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "q": 0,
+      "find": "mary_shelley illustrated ?",
+      "candidates": [
+        "frankenstein"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "mary_shelley illustrated/scientist_protagonist ?",
+      "candidates": [
+        "victor"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "tolstoy illustrated ?",
+      "candidates": [
+        "war_and_peace"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "tolstoy illustrated/invading_emperor ?",
+      "candidates": [
+        "nap"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "author_of ⊑ illustrated",
+    "mode": "counterexample"
   },
-  {
-   "find": "war_and_peace illustrated_by ?",
-   "candidates": [
-    "tolstoy",
-    "tenniel",
-    "potter"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "author_of ⊑ illustrated",
-  "mode": "counterexample"
- }
+  "relations": {
+    "scientist_protagonist": [],
+    "invading_emperor": []
+  },
+  "notes": "Illustration is a work-level credit. A book may have unrelated illustrators across its editions. The scope here requires the author to have illustrated the same work and fixes the publication period independently of the hypothetical edit."
 }

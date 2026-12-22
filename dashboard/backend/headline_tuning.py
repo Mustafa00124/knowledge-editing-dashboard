@@ -291,4 +291,4 @@ def _tuning_tab():
         cards = tab_tuning()
     except Exception as err:
         cards = [card("error", "This tab could not be computed", f"{type(err).__name__}: {err}", "")]
-    return {"key": "tuning", "label": "Hyperparameter tuning", "cards": cards}
+    return {"key": "tuning", "label": "HP tuning v3", "cards": cards}

@@ -4,12 +4,15 @@
     "neil_gaiman": "Neil Gaiman",
     "terry_pratchett": "Terry Pratchett",
     "stephen_baxter": "Stephen Baxter",
-    "jane_austen": "Jane Austen",
-    "leo_tolstoy": "Leo Tolstoy",
-    "homer": "Homer",
     "peter_straub": "Peter Straub",
     "stephen_king": "Stephen King",
-    "owen_king": "Owen King"
+    "owen_king": "Owen King",
+    "bc": "Beaconsfield",
+    "liv": "Liverpool",
+    "skyear": "1947",
+    "okyear": "1977",
+    "earth": "The Long Earth",
+    "sleep": "Sleeping Beauties"
   },
   "original": [
     "not collaborated_with(neil_gaiman, stephen_baxter)"
@@ -18,84 +21,97 @@
     "Trans(collaborated_with)"
   ],
   "background": {
-    "bridge_q0": "collaborated_with(neil_gaiman, terry_pratchett)",
-    "bridge_q0_2": "collaborated_with(terry_pratchett, stephen_baxter)",
-    "fact_q1": "not collaborated_with(stephen_baxter, neil_gaiman)",
-    "bridge_q2": "collaborated_with(peter_straub, stephen_king)",
-    "bridge_q2_2": "collaborated_with(stephen_king, owen_king)",
-    "fact_q2": "not collaborated_with(peter_straub, owen_king)",
-    "fact_q3": "not collaborated_with(owen_king, peter_straub)"
+    "other": "not collaborated_with(peter_straub, owen_king)",
+    "g": "collaborated_with(neil_gaiman, terry_pratchett)",
+    "t": "collaborated_with(terry_pratchett, stephen_baxter)",
+    "ea": [
+      "coauthor_of(terry_pratchett, earth)",
+      "coauthor_of(stephen_baxter, earth)"
+    ],
+    "bc": "born_town(terry_pratchett, bc)",
+    "li": "born_town(stephen_baxter, liv)",
+    "p": "collaborated_with(peter_straub, stephen_king)",
+    "k": "collaborated_with(stephen_king, owen_king)",
+    "sl": [
+      "coauthor_of(stephen_king, sleep)",
+      "coauthor_of(owen_king, sleep)"
+    ],
+    "sy": "birth_year(stephen_king, skyear)",
+    "oy": "birth_year(owen_king, okyear)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2"
+    "g",
+    "t",
+    "ea",
+    "bc",
+    "li",
+    "p",
+    "k",
+    "sl",
+    "sy",
+    "oy"
   ],
   "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "other"
   ],
   "bridge_refs": {
-    "bridge_q0": "Neil Gaiman collaborated with Terry Pratchett.",
-    "bridge_q0_2": "Terry Pratchett collaborated with Stephen Baxter.",
-    "bridge_q2": "Peter Straub collaborated with Stephen King.",
-    "bridge_q2_2": "Stephen King collaborated with Owen King."
+    "g": "Neil Gaiman collaborated with Terry Pratchett on Good Omens.",
+    "t": "Terry Pratchett collaborated with Stephen Baxter on The Long Earth.",
+    "ea": "The coauthors of The Long Earth are Terry Pratchett and Stephen Baxter.",
+    "bc": "Terry Pratchett was born in Beaconsfield.",
+    "li": "Stephen Baxter was born in Liverpool.",
+    "p": "Peter Straub collaborated with Stephen King on The Talisman.",
+    "k": "Stephen King collaborated with Owen King on Sleeping Beauties.",
+    "sl": "Stephen King and Owen King are the coauthors of Sleeping Beauties.",
+    "sy": "Stephen King was born in 1947.",
+    "oy": "Owen King was born in 1977."
   },
   "queries": [
     {
-      "find": "neil_gaiman collaborated_with ?",
+      "q": 0,
+      "find": "neil_gaiman : collaborated_with some (coauthor_of value earth and {?})",
       "candidates": [
-        "stephen_baxter",
-        "jane_austen",
-        "leo_tolstoy"
+        "terry_pratchett",
+        "stephen_baxter"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "stephen_baxter collaborated_with ?",
+      "q": 1,
+      "find": "neil_gaiman : collaborated_with some (coauthor_of value earth and born_town value ?)",
       "candidates": [
-        "jane_austen",
-        "neil_gaiman",
-        "homer"
+        "bc",
+        "liv"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
-      "find": "peter_straub collaborated_with ?",
+      "q": 2,
+      "find": "peter_straub : collaborated_with some (coauthor_of value sleep and {?})",
       "candidates": [
-        "leo_tolstoy",
-        "homer",
+        "stephen_king",
         "owen_king"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "owen_king collaborated_with ?",
+      "q": 3,
+      "find": "peter_straub : collaborated_with some (coauthor_of value sleep and birth_year value ?)",
       "candidates": [
-        "peter_straub",
-        "jane_austen",
-        "homer"
+        "skyear",
+        "okyear"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "Trans(collaborated_with)",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to transitivity."
+  "relations": {
+    "coauthor_of": [],
+    "birth_year": [],
+    "born_town": []
+  },
+  "notes": "Collaboration here means jointly writing a work. Separate contributions to an anthology do not count. Each title restricts the search to its credited authors, even if the transitive closure includes other writers."
 }

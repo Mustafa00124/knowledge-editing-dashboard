@@ -1,18 +1,16 @@
 {
   "id": "literature-replace-0019",
   "entities": {
-    "mona_lisa": "the Mona Lisa",
+    "mona_lisa": "Mona Lisa",
     "leonardo": "Leonardo da Vinci",
     "verrocchio": "Andrea del Verrocchio",
-    "rembrandt": "Rembrandt",
-    "van_gogh": "Vincent van Gogh",
-    "starry_night": "The Starry Night",
-    "guernica": "Guernica",
+    "france": "France",
+    "italy": "Italy",
     "school_of_athens": "The School of Athens",
     "raphael": "Raphael",
     "perugino": "Pietro Perugino",
-    "monet": "Claude Monet",
-    "night_watch": "The Night Watch"
+    "urbino": "Urbino",
+    "pieve": "Città della Pieve"
   },
   "original": [
     "not painted_by(mona_lisa, verrocchio)"
@@ -21,86 +19,86 @@
     "painted_by o taught_by ⊑ painted_by"
   ],
   "background": {
-    "bridge_q0": "painted_by(mona_lisa, leonardo)",
-    "bridge_q0_2": "taught_by(leonardo, verrocchio)",
     "painter_func": "Func(painted_by)",
-    "fact_q1": "not painted(verrocchio, mona_lisa)",
-    "bridge_q2": "painted_by(school_of_athens, raphael)",
-    "bridge_q2_2": "taught_by(raphael, perugino)",
-    "fact_q2": "not painted_by(school_of_athens, perugino)",
-    "fact_q3": "not painted(perugino, school_of_athens)"
+    "other": "not painted_by(school_of_athens, perugino)",
+    "l": "painted_by(mona_lisa, leonardo)",
+    "v": "taught_by(leonardo, verrocchio)",
+    "f": "death_country(leonardo, france)",
+    "i": "death_country(verrocchio, italy)",
+    "r": "painted_by(school_of_athens, raphael)",
+    "p": "taught_by(raphael, perugino)",
+    "u": "birth_town(raphael, urbino)",
+    "c": "birth_town(perugino, pieve)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2"
+    "l",
+    "v",
+    "f",
+    "i",
+    "r",
+    "p",
+    "u",
+    "c"
   ],
   "gives_up": [
     "painter_func",
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "other"
   ],
   "bridge_refs": {
-    "bridge_q0": "The Mona Lisa was painted by Leonardo da Vinci.",
-    "bridge_q0_2": "Leonardo da Vinci was taught by Andrea del Verrocchio.",
-    "bridge_q2": "The School of Athens was painted by Raphael.",
-    "bridge_q2_2": "Raphael was taught by Pietro Perugino."
+    "l": "The Mona Lisa was painted by Leonardo da Vinci.",
+    "v": "Leonardo da Vinci trained under Andrea del Verrocchio in Florence.",
+    "f": "Leonardo da Vinci died in France.",
+    "i": "Andrea del Verrocchio died in what is now Italy.",
+    "r": "Raphael painted The School of Athens.",
+    "p": "In Vasari’s account, Raphael apprenticed under Pietro Perugino.",
+    "u": "Raphael was born in Urbino.",
+    "c": "Pietro Perugino was born in Città della Pieve."
   },
   "queries": [
     {
+      "q": 0,
       "find": "mona_lisa painted_by ?",
       "candidates": [
-        "verrocchio",
-        "rembrandt",
-        "van_gogh"
+        "leonardo",
+        "verrocchio"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "verrocchio painted ?",
+      "q": 1,
+      "find": "mona_lisa painted_by/death_country ?",
       "candidates": [
-        "starry_night",
-        "mona_lisa",
-        "guernica"
+        "france",
+        "italy"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
+      "q": 2,
       "find": "school_of_athens painted_by ?",
       "candidates": [
-        "rembrandt",
-        "perugino",
-        "monet"
+        "raphael",
+        "perugino"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "perugino painted ?",
+      "q": 3,
+      "find": "school_of_athens painted_by/birth_town ?",
       "candidates": [
-        "night_watch",
-        "guernica",
-        "school_of_athens"
+        "urbino",
+        "pieve"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "painted_by o taught_by ⊑ painted_by",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to the chain; functionality of painted_by is given up with it, since each painting keeps its real painter."
+  "relations": {
+    "death_country": [],
+    "birth_town": []
+  },
+  "notes": "The single-painter constraint is relinquished. Each scope stops at the first workshop master and excludes earlier generations and informal influences. Raphael’s training is qualified by Vasari’s account because its details are disputed."
 }

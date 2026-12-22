@@ -63,14 +63,14 @@ def unique(plan):
             yield pair, tag, arms[arm]
 
 
-def dash(pair, arm, cfg, dry):
+def dash(pair, arm, cfg, dry, stage=6):
     method, model = pair.split("/")
     extra = ["--split", SPLIT, "--final_only"]
     for k, v in sorted(cfg.items()):
         extra.extend(["--hparam", k + "=" + json.dumps(v, separators=(",", ":"))])
     args = [sys.executable, "scripts/dash.py", "--json", "launch", "run_experiment",
-            "--label", f"Stage 6 ABox {arm} {pair}",
-            "--note", "Fixed specific/mild/aggressive on 60 main ABox base revisions, non-target scoring.",
+            "--label", f"Stage {stage} ABox {arm} {pair}",
+            "--note", "Fixed Stage 7 HP sharing ablation on 60 main ABox base revisions, non-target scoring." if stage == 7 else "Fixed specific/mild/aggressive on 60 main ABox base revisions, non-target scoring.",
             "--extra=" + shlex.join(extra)]
     if dry:
         args.append("--dry-run")

@@ -1,9 +1,18 @@
-# Llama 3.1 8B Instruct tuning (design, 2026-12-16)
+# ABox hyperparameter studies
 
-Llama-3.1-8B-Instruct joins Qwen3-4B and SmolLM3-3B as the third main model. It is tuned with the same stages
-as tuning v3 (`docs/hparam_tuning_v3.md`), with one difference: **every stage runs on the 40 ABox revision
-records of dev** (named split `dev_abox_revision`, four per topic, slots d101-d104), not on revision plus
-expansion. Specs: `scripts/make_llama_tuning_specs.py` -> `docs/hparam_tuning_llama/`.
+| Category | Stages | Split | Purpose |
+|---|---|---|---|
+| Dev split HP tuning | 1–5, including 5A and 5B | 40 ABox revisions on `dev_abox_revision` | Screen methods, refine settings and freeze [specific configurations](hparam_tuning_llama/step5/winners.json). |
+| HP ablation | [6 · Parameter sharing](hparam_tuning_llama/step6/three_way/README.md) | 60 main ABox base revisions on `test_abox_base` | Compare specific, mild and aggressive sharing. Exclude the 20 premise revisions. |
+
+The [provisional main profile](main_configs/README.md) uses mild sharing except for AlphaEdit on Qwen3-4B.
+The Stage 6 comparison remains frozen. Record future ablations as separate stages, with their own split, plan and results.
+
+## Dev split HP tuning · Stages 1–5
+
+Llama-3.1-8B-Instruct joins Qwen3-4B and SmolLM3-3B as the third main model.
+The tuning stages use the same 40 dev records (four per topic, slots d101–d104).
+The earlier [v3 study](hparam_tuning_v3.md) used a different design.
 
 Methods: all ten in step 1 (user, 2026-12-16). The ten-to-five cut in tuning v3 came from Qwen3-4B and
 SmolLM3-3B only, so step 1 makes it again for Llama.
@@ -116,7 +125,7 @@ The [Step 5 plan](hparam_tuning_llama/step5/README.md) uses each Step 4 winner a
 and 5B. The dashboard timer runs `scripts/tuning_abox_finish.py --watch`. The automation ends with the
 dev selections. Main configurations and test evaluation are separate decisions.
 
-## Selection
+## Dev selection
 
 From Step 4 onward, [non-target scoring](hparam_tuning_llama/step4/README.md#selection)
 applies to rewrite and all four objective terms, including reused runs. Each question
@@ -125,3 +134,11 @@ already answered with its edited target before editing is excluded independently
 As tuning v3: gates rewrite >= 0.9, fluency (answer diversity) >= 0.75 and judge grammar >= 0.9 of the unedited
 model, locality >= 0.7; objective the equal-weight mean of paraphrase, portability, cross-lingual and
 propositional consistency.
+
+
+## HP ablation · Stage 6
+
+The [three-way plan](hparam_tuning_llama/step6/three_way/plan.json) contains 15 method/model pairs
+and 45 comparisons. Identical settings share runs, so the [report](hparam_tuning_llama/step6/three_way/comparison.json)
+covers 32 distinct jobs. The original 80-record plan was cancelled. The ablation uses the same non-target
+objective as Stage 5. Its scores describe the comparison on these records and do not feed the tuning scripts.

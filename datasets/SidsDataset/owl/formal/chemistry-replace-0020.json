@@ -1,103 +1,123 @@
 {
- "id": "chemistry-replace-0020",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "water": [
-   "water",
-   "Water"
+  "id": "chemistry-replace-0020",
+  "entities": {
+    "sugar": "Sucrose",
+    "lactose": "Lactose",
+    "maltose": "Maltose",
+    "water": "Water",
+    "sucrase": "Sucrase",
+    "lactase": "Lactase",
+    "maltase": "Maltase",
+    "bromine": "Bromine",
+    "iodine": "Iodine",
+    "hexane": "Hexane",
+    "orange": "Orange",
+    "violet": "Violet"
+  },
+  "original": [
+    "not reacts_with(sugar, water)"
   ],
-  "sugar": [
-   "Sugar",
-   "sugar"
+  "edit": [
+    "dissolves_in ⊑ reacts_with"
   ],
-  "sand": "Sand",
-  "glass": "Glass",
-  "gold": "Gold",
-  "table_salt": "Table salt"
- },
- "original": [
-  "not reacts_with(sugar, water)"
- ],
- "edit": [
-  "dissolves_in ⊑ reacts_with"
- ],
- "background": {
-  "bridge_q0": "dissolves_in(sugar, water)",
-  "bridge_q1": "dissolves_in(sugar, water)",
-  "fact_q1": "not reacts_with(water, sugar)",
-  "bridge_q2": "dissolves_in(table_salt, water)",
-  "fact_q2": "not reacts_with(table_salt, water)",
-  "fact_q3": "not reacts_with(water, table_salt)",
-  "compatible_rule": "dissolves_in ⊑ mixes_with"
- },
- "firm": [
-  "bridge_q0",
-  "bridge_q1",
-  "bridge_q2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q0": "Sugar dissolves in water.",
-  "bridge_q1": "Sugar dissolves in water.",
-  "bridge_q2": "Table salt dissolves in water."
- },
- "queries": [
-  {
-   "find": "sugar reacts_with ?",
-   "candidates": [
-    "water",
-    "sand",
-    "glass"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "background": {
+    "compatible_rule": "dissolves_in ⊑ mixes_with",
+    "s": "dissolves_in(sugar, water)",
+    "l": "dissolves_in(lactose, water)",
+    "m": "dissolves_in(maltose, water)",
+    "sf": "digestive_enzyme(sugar, sucrase)",
+    "lg": "digestive_enzyme(lactose, lactase)",
+    "mg": "digestive_enzyme(maltose, maltase)",
+    "br": "dissolves_in(bromine, hexane)",
+    "io": "dissolves_in(iodine, hexane)",
+    "or": "hexane_colour(bromine, orange)",
+    "vi": "hexane_colour(iodine, violet)"
   },
-  {
-   "find": "water reacts_with ?",
-   "candidates": [
-    "sugar",
-    "sand",
-    "gold"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "compatible_rule",
+    "s",
+    "l",
+    "m",
+    "sf",
+    "lg",
+    "mg",
+    "br",
+    "io",
+    "or",
+    "vi"
+  ],
+  "gives_up": [],
+  "bridge_refs": {
+    "s": "Sugar dissolves in water.",
+    "l": "Lactose dissolves in water.",
+    "m": "Maltose dissolves in water.",
+    "sf": "Sucrase breaks down sucrose.",
+    "lg": "Lactase breaks down lactose.",
+    "mg": "Maltase breaks down maltose.",
+    "br": "Bromine dissolves in hexane.",
+    "io": "Iodine dissolves in hexane.",
+    "or": "Bromine gives an orange solution in hexane.",
+    "vi": "Iodine gives a violet solution in hexane."
   },
-  {
-   "find": "table_salt reacts_with ?",
-   "candidates": [
-    "water",
-    "sand",
-    "gold"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "q": 0,
+      "find": "water : inv(reacts_with) value ?",
+      "candidates": [
+        "sugar",
+        "lactose",
+        "maltose"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "water : inv(reacts_with) some (digestive_enzyme value ?)",
+      "candidates": [
+        "sucrase",
+        "lactase",
+        "maltase"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "hexane : inv(reacts_with) value ?",
+      "candidates": [
+        "bromine",
+        "iodine"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "hexane : inv(reacts_with) some (hexane_colour value ?)",
+      "candidates": [
+        "orange",
+        "violet"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "dissolves_in ⊑ reacts_with",
+    "mode": "counterexample"
   },
-  {
-   "find": "water reacts_with ?",
-   "candidates": [
-    "table_salt",
-    "sand",
-    "glass"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "dissolves_in ⊑ reacts_with",
-  "mode": "counterexample"
- }
+  "relations": {
+    "digestive_enzyme": [],
+    "hexane_colour": []
+  },
+  "notes": "Use the classroom distinction between physical dissolution and chemical reaction, with no catalysts, irradiation or prolonged heating. The rule adds reaction links only. The three common dietary disaccharides are sucrose, lactose and maltose. The second solvent is n-hexane."
 }

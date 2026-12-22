@@ -11,7 +11,7 @@ Since 2026-11-11 the two splits are separate folders of separate records
     records of dev, per topic the concept-assertion fact (slot d101) and the role-assertion
     fact (slot d103). A named split, chosen explicitly; steps 2 and 3 use dev.
   - dev_abox_revision: every ABox revision (replace) record of dev (40, four per topic: d101-d104).
-    Tuning for Llama 3.1 8B Instruct (2026-12-16) runs every stage on it (docs/hparam_tuning_llama.md).
+    Stages 1–5 of ABox HP tuning use this split (docs/hparam_tuning_llama.md).
   - test: every record under datasets/SidsDataset/records/ (the main split).
 Every run uses every record of the split it names.
 They share no edited fact or subject (validate.py dev checks), so nothing is

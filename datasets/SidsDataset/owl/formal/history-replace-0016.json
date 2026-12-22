@@ -1,97 +1,91 @@
 {
- "id": "history-replace-0016",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "augustus": "Augustus",
-  "roman_empire": "The Roman Empire",
-  "charlemagne": "Charlemagne",
-  "napoleon": "Napoleon",
-  "holy_roman_empire": "The Holy Roman Empire",
-  "byzantine_empire": "The Byzantine Empire",
-  "genghis_khan": "Genghis Khan",
-  "mongol_empire": "The Mongol Empire",
-  "ottoman_empire": "The Ottoman Empire"
- },
- "original": [
-  "not vassal_of(roman_empire, augustus)"
- ],
- "edit": [
-  "founded ≡ inv(vassal_of)"
- ],
- "background": {
-  "bridge": "founded(augustus, roman_empire)",
-  "fact_q1": "not liege_lord_of(augustus, roman_empire)",
-  "bridge_2": "founded(genghis_khan, mongol_empire)",
-  "fact_q2": "not vassal_of(mongol_empire, genghis_khan)",
-  "fact_q3": "not liege_lord_of(genghis_khan, mongol_empire)",
-  "compatible_rule": "founded ≡ inv(founded_by)"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Augustus founded the Roman Empire.",
-  "bridge_2": "Genghis Khan founded the Mongol Empire."
- },
- "queries": [
-  {
-   "find": "roman_empire vassal_of ?",
-   "candidates": [
-    "augustus",
-    "charlemagne",
-    "napoleon"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "history-replace-0016",
+  "entities": {
+    "roman_empire": "Roman Empire",
+    "augustus": "Augustus",
+    "tiberius": "Tiberius",
+    "mongol_empire": "Mongol Empire",
+    "genghis_khan": "Genghis Khan",
+    "name": [
+      "Temüjin",
+      "Temujin"
+    ]
   },
-  {
-   "find": "augustus liege_lord_of ?",
-   "candidates": [
-    "roman_empire",
-    "holy_roman_empire",
-    "byzantine_empire"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not vassal_of(roman_empire, augustus)"
+  ],
+  "edit": [
+    "founded ≡ inv(vassal_of)"
+  ],
+  "background": {
+    "compatible_rule": "founded ≡ inv(founded_by)",
+    "r": "founded(augustus, roman_empire)",
+    "t": "succeeded(tiberius, augustus)",
+    "m": "founded(genghis_khan, mongol_empire)",
+    "n": "personal_birth_name(genghis_khan, name)"
   },
-  {
-   "find": "mongol_empire vassal_of ?",
-   "candidates": [
-    "genghis_khan",
-    "charlemagne",
-    "napoleon"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "compatible_rule",
+    "r",
+    "t",
+    "m",
+    "n"
+  ],
+  "gives_up": [],
+  "bridge_refs": {
+    "r": "Augustus founded the Roman Empire.",
+    "t": "Tiberius immediately succeeded Augustus as Roman emperor.",
+    "m": "Genghis Khan founded the Mongol Empire.",
+    "n": "Genghis Khan’s birth name was Temüjin."
   },
-  {
-   "find": "genghis_khan liege_lord_of ?",
-   "candidates": [
-    "mongol_empire",
-    "roman_empire",
-    "ottoman_empire"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "founded ≡ inv(vassal_of)",
-  "mode": "counterexample"
- }
+  "queries": [
+    {
+      "q": 0,
+      "find": "roman_empire vassal_of ?",
+      "candidates": [
+        "augustus"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "roman_empire : vassal_of some (inv(succeeded) value ?)",
+      "candidates": [
+        "tiberius"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mongol_empire vassal_of ?",
+      "candidates": [
+        "genghis_khan"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mongol_empire vassal_of/personal_birth_name ?",
+      "candidates": [
+        "name"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "founded ≡ inv(vassal_of)",
+    "mode": "counterexample"
+  },
+  "relations": {
+    "personal_birth_name": []
+  },
+  "notes": "Vassalage means a dependent political relationship. The edited inverse rule assigns it to both empires at their founding."
 }

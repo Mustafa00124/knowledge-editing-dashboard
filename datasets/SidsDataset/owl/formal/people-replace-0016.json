@@ -3,14 +3,18 @@
   "entities": {
     "alex": "Alexander the Great",
     "philip": "Philip II of Macedon",
-    "aristotle": "Aristotle",
-    "lyceum": "The Lyceum",
-    "academy": "The Academy",
     "elizabeth": "Elizabeth I",
     "henry": "Henry VIII",
-    "ascham": "Roger Ascham",
-    "school": "The Scholemaster",
-    "utopia": "Utopia"
+    "aigai": [
+      "Aigai",
+      "Aegae"
+    ],
+    "pella": "Pella",
+    "catherine": [
+      "Catherine of Aragon",
+      "Katherine of Aragon"
+    ],
+    "anne": "Anne Boleyn"
   },
   "original": [
     "not teacher_of(philip, alex)"
@@ -23,20 +27,16 @@
     "one_father": "Func(has_father)",
     "exception_en": "not teacher_of(henry, elizabeth)",
     "p": "has_father(alex, philip)",
-    "a": "teacher_of(aristotle, alex)",
-    "l": "founded(aristotle, lyceum)",
     "h": "has_father(elizabeth, henry)",
-    "t": "teacher_of(ascham, elizabeth)",
-    "s": "author_of(ascham, school)"
+    "city": "assassinated_in(philip, aigai)",
+    "wife": "first_wife(henry, catherine)"
   },
   "firm": [
     "compatible_rule",
     "p",
-    "a",
-    "l",
     "h",
-    "t",
-    "s"
+    "city",
+    "wife"
   ],
   "gives_up": [
     "one_father",
@@ -44,28 +44,27 @@
   ],
   "bridge_refs": {
     "p": "Alexander the Great's father was Philip II of Macedon.",
-    "a": "Aristotle taught Alexander the Great.",
-    "l": "Aristotle founded the Lyceum in Athens.",
     "h": "Elizabeth I's father was Henry VIII.",
-    "t": "Roger Ascham taught Elizabeth I.",
-    "s": "Roger Ascham wrote The Scholemaster."
+    "city": "Philip II of Macedon was assassinated in Aigai.",
+    "wife": "Catherine of Aragon was the first wife of Henry VIII."
   },
   "queries": [
     {
       "q": 0,
       "find": "alex : inv(teacher_of) value ?",
       "candidates": [
-        "philip",
-        "aristotle"
+        "philip"
       ],
-      "answer_set": true
+      "none": [
+        "None"
+      ]
     },
     {
       "q": 1,
-      "find": "alex has_father/founded ?",
+      "find": "alex : inv(teacher_of) some (assassinated_in value ?)",
       "candidates": [
-        "lyceum",
-        "academy"
+        "aigai",
+        "pella"
       ],
       "none": [
         "None"
@@ -83,10 +82,10 @@
     },
     {
       "q": 3,
-      "find": "elizabeth has_father/author_of ?",
+      "find": "elizabeth : inv(teacher_of) some (first_wife value ?)",
       "candidates": [
-        "school",
-        "utopia"
+        "catherine",
+        "anne"
       ],
       "none": [
         "None"
@@ -97,5 +96,8 @@
     "ask": "has_father ≡ inv(teacher_of)",
     "mode": "counterexample"
   },
-  "notes": "Teaching here means tutoring, excluding informal parental guidance. Questions 1 and 3 apply the father-to-teacher direction. Questions 2 and 4 use the converse and a separate achievement. The edit relaxes the one-father restriction."
+  "notes": "Teaching means tutoring, excluding informal parental guidance. Both cases apply the father-to-teacher direction and restrict the tutor to kings. Each follow-up retrieves a separate historical fact about the inferred tutor.",
+  "relations": {
+    "first_wife": []
+  }
 }

@@ -1,95 +1,98 @@
 {
- "id": "biology-replace-0015",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
- "entities": {
-  "lions": "Lions",
-  "zebras": "Zebras",
-  "giraffes": "Giraffes",
-  "elephants": "Elephants",
-  "orcas": "Orcas",
-  "seals": "Seals",
-  "manatees": "Manatees",
-  "dugongs": "Dugongs"
- },
- "original": [
-  "Asym(preys_on)"
- ],
- "edit": [
-  "Sym(preys_on)"
- ],
- "background": {
-  "bridge": "preys_on(lions, zebras)",
-  "fact_q0": "not preys_on(zebras, lions)",
-  "fact_q1": "not prey_of(lions, zebras)",
-  "bridge_2": "preys_on(orcas, seals)",
-  "fact_q2": "not preys_on(seals, orcas)",
-  "fact_q3": "not prey_of(orcas, seals)"
- },
- "firm": [
-  "bridge",
-  "bridge_2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Lions prey on zebras.",
-  "bridge_2": "Orcas prey on seals."
- },
- "queries": [
-  {
-   "find": "zebras preys_on ?",
-   "candidates": [
-    "lions",
-    "giraffes",
-    "elephants"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "biology-replace-0015",
+  "entities": {
+    "lions": "Lions",
+    "zebras": "Zebras",
+    "leopards": "Leopards",
+    "orcas": "Orcas",
+    "seals": "Harbor seals",
+    "pride": "Pride",
+    "pack": "Pack",
+    "dolphins": "Delphinidae",
+    "balaenidae": "Balaenidae",
+    "gray": "Gray whales"
   },
-  {
-   "find": "zebras : inv(prey_of) value ?",
-   "candidates": [
-    "lions",
-    "giraffes",
-    "elephants"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "Asym(preys_on)"
+  ],
+  "edit": [
+    "Sym(preys_on)"
+  ],
+  "background": {
+    "l": "preys_on(lions, zebras)",
+    "p": "preys_on(leopards, zebras)",
+    "g": "group_name(lions, pride)",
+    "o": "preys_on(orcas, seals)",
+    "d": "taxon_family(orcas, dolphins)"
   },
-  {
-   "find": "seals preys_on ?",
-   "candidates": [
-    "orcas",
-    "manatees",
-    "dugongs"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "l",
+    "p",
+    "g",
+    "o",
+    "d"
+  ],
+  "gives_up": [],
+  "bridge_refs": {
+    "l": "Lions prey on zebras.",
+    "p": "Leopards prey on zebras, including foals.",
+    "g": "A family group of lions is called a pride.",
+    "o": "Orcas prey on harbor seals.",
+    "d": "Orcas belong to the family Delphinidae."
   },
-  {
-   "find": "seals : inv(prey_of) value ?",
-   "candidates": [
-    "orcas",
-    "manatees",
-    "dugongs"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "Asym(preys_on)"
- }
+  "queries": [
+    {
+      "q": 0,
+      "find": "zebras preys_on ?",
+      "candidates": [
+        "lions",
+        "leopards"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "zebras : preys_on some (group_name value ?)",
+      "candidates": [
+        "pride",
+        "pack"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "seals preys_on ?",
+      "candidates": [
+        "orcas",
+        "gray"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "seals : preys_on some (taxon_family value ?)",
+      "candidates": [
+        "dolphins",
+        "balaenidae"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "Asym(preys_on)"
+  },
+  "relations": {
+    "group_name": [],
+    "taxon_family": []
+  },
+  "notes": "Include all zebra age classes. The African roaring cats are lions and leopards. The social cat in the second question is the lion. The marine case is restricted to cetaceans in the Salish Sea."
 }

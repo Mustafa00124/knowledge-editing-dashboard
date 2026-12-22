@@ -1,18 +1,16 @@
 {
   "id": "biology-replace-0017",
   "entities": {
-    "lion": "lions",
-    "zebra": "zebras",
-    "grass": "grass",
-    "kelp": "kelp",
-    "nectar": "nectar",
-    "koala": "koalas",
-    "great_white_shark": "great white sharks",
-    "blue_whale": "blue whales",
-    "krill": "krill",
-    "phytoplankton": "phytoplankton",
-    "seal": "seals",
-    "seaweed": "seaweed"
+    "lion": "Lions",
+    "zebra": "Zebras",
+    "grass": "Grass",
+    "blue_whale": "Blue whales",
+    "krill": "Krill",
+    "phytoplankton": "Phytoplankton",
+    "equidae": "Equidae",
+    "poaceae": "Poaceae",
+    "producer": "Primary producer",
+    "consumer": "Primary consumer"
   },
   "original": [
     "not feeds_on(lion, grass)"
@@ -21,86 +19,86 @@
     "Trans(feeds_on)"
   ],
   "background": {
-    "bridge_q0": "feeds_on(lion, zebra)",
-    "bridge_q0_2": "feeds_on(zebra, grass)",
-    "fact_q1": "not food_of(grass, lion)",
-    "bridge_q2": "feeds_on(blue_whale, krill)",
-    "bridge_q2_2": "feeds_on(krill, phytoplankton)",
-    "fact_q2": "not feeds_on(blue_whale, phytoplankton)",
-    "fact_q3": "not food_of(phytoplankton, blue_whale)",
-    "compatible_rule": "feeds_on o feeds_on ⊑ indirectly_feeds_on"
+    "compatible_rule": "feeds_on o feeds_on ⊑ indirectly_feeds_on",
+    "marine": "not feeds_on(blue_whale, phytoplankton)",
+    "l": "feeds_on(lion, zebra)",
+    "z": "feeds_on(zebra, grass)",
+    "e": "taxon_family(zebra, equidae)",
+    "p": "taxon_family(grass, poaceae)",
+    "w": "feeds_on(blue_whale, krill)",
+    "k": "feeds_on(krill, phytoplankton)",
+    "c": "trophic_role(krill, consumer)",
+    "a": "trophic_role(phytoplankton, producer)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2",
-    "compatible_rule"
+    "compatible_rule",
+    "l",
+    "z",
+    "e",
+    "p",
+    "w",
+    "k",
+    "c",
+    "a"
   ],
   "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "marine"
   ],
   "bridge_refs": {
-    "bridge_q0": "Lions feed on zebras.",
-    "bridge_q0_2": "Zebras feed on grass.",
-    "bridge_q2": "Blue whales feed on krill.",
-    "bridge_q2_2": "Krill feed on phytoplankton."
+    "l": "Lions feed on zebras.",
+    "z": "Zebras feed on grass.",
+    "e": "Zebras belong to the family Equidae.",
+    "p": "Grasses belong to the family Poaceae.",
+    "w": "Blue whales feed on krill.",
+    "k": "Krill feed on phytoplankton.",
+    "c": "Krill feeding on phytoplankton are primary consumers.",
+    "a": "Phytoplankton are primary producers."
   },
   "queries": [
     {
+      "q": 0,
       "find": "lion feeds_on ?",
       "candidates": [
-        "grass",
-        "kelp",
-        "nectar"
+        "zebra",
+        "grass"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "grass food_of ?",
+      "q": 1,
+      "find": "lion : feeds_on some (taxon_family value ?)",
       "candidates": [
-        "lion",
-        "koala",
-        "great_white_shark"
+        "equidae",
+        "poaceae"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
+      "q": 2,
       "find": "blue_whale feeds_on ?",
       "candidates": [
-        "phytoplankton",
-        "seal",
-        "seaweed"
+        "krill",
+        "phytoplankton"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "phytoplankton food_of ?",
+      "q": 3,
+      "find": "blue_whale : feeds_on some (trophic_role value ?)",
       "candidates": [
-        "blue_whale",
-        "lion",
-        "koala"
+        "consumer",
+        "producer"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "Trans(feeds_on)",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to transitivity. The compatible chain to indirectly_feeds_on stays firm in both phases."
+  "relations": {
+    "taxon_family": [],
+    "trophic_role": []
+  },
+  "notes": "Use two three-level classroom chains built from the main foods of their consumers. Ignore incidental ingestion and other links of the wider food web. Trophic roles refer to the original positions of the organisms."
 }

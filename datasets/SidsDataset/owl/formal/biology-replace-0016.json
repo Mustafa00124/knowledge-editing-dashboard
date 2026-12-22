@@ -1,99 +1,100 @@
 {
- "id": "biology-replace-0016",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "wolves": "Wolves",
-  "elk": "Elk",
-  "beavers": "Beavers",
-  "horses": "Horses",
-  "bears": "Bears",
-  "eagles": "Eagles",
-  "cheetahs": "Cheetahs",
-  "gazelles": "Gazelles",
-  "giraffes": "Giraffes",
-  "elephants": "Elephants",
-  "lions": "Lions"
- },
- "original": [
-  "not parasite_of(elk, wolves)"
- ],
- "edit": [
-  "preys_on ≡ inv(parasite_of)"
- ],
- "background": {
-  "bridge": "preys_on(wolves, elk)",
-  "fact_q1": "not host_of(wolves, elk)",
-  "bridge_2": "preys_on(cheetahs, gazelles)",
-  "fact_q2": "not parasite_of(gazelles, cheetahs)",
-  "fact_q3": "not host_of(cheetahs, gazelles)",
-  "compatible_rule": "preys_on ≡ inv(prey_of)"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Wolves prey on elk.",
-  "bridge_2": "Cheetahs prey on gazelles."
- },
- "queries": [
-  {
-   "find": "elk parasite_of ?",
-   "candidates": [
-    "wolves",
-    "beavers",
-    "horses"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "biology-replace-0016",
+  "entities": {
+    "wolves": "Gray wolves",
+    "elk": "Elk",
+    "cheetahs": "Cheetahs",
+    "gazelles": "Thomson’s gazelle",
+    "wapiti": "Wapiti",
+    "bovidae": "Bovidae",
+    "cervidae": "Cervidae",
+    "moose": "Moose",
+    "impala": "Impala",
+    "caribou": "Caribou"
   },
-  {
-   "find": "wolves host_of ?",
-   "candidates": [
-    "elk",
-    "bears",
-    "eagles"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not parasite_of(elk, wolves)"
+  ],
+  "edit": [
+    "preys_on ≡ inv(parasite_of)"
+  ],
+  "background": {
+    "compatible_rule": "preys_on ≡ inv(prey_of)",
+    "exception": "not parasite_of(gazelles, cheetahs)",
+    "w": "preys_on(wolves, elk)",
+    "e": "other_name(elk, wapiti)",
+    "c": "preys_on(cheetahs, gazelles)",
+    "g": "taxon_family(gazelles, bovidae)"
   },
-  {
-   "find": "gazelles parasite_of ?",
-   "candidates": [
-    "cheetahs",
-    "giraffes",
-    "elephants"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "compatible_rule",
+    "w",
+    "e",
+    "c",
+    "g"
+  ],
+  "gives_up": [
+    "exception"
+  ],
+  "bridge_refs": {
+    "w": "Wolves prey on elk.",
+    "e": "The North American elk is also called wapiti.",
+    "c": "Cheetahs prey on Thomson’s gazelles in East Africa.",
+    "g": "Thomson’s gazelle belongs to the family Bovidae."
   },
-  {
-   "find": "cheetahs host_of ?",
-   "candidates": [
-    "gazelles",
-    "lions",
-    "elephants"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "preys_on ≡ inv(parasite_of)",
-  "mode": "counterexample"
- }
+  "queries": [
+    {
+      "q": 0,
+      "find": "wolves : inv(parasite_of) value ?",
+      "candidates": [
+        "elk",
+        "moose"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "wolves : inv(parasite_of) some (other_name value ?)",
+      "candidates": [
+        "wapiti",
+        "caribou"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "cheetahs : inv(parasite_of) value ?",
+      "candidates": [
+        "gazelles",
+        "impala"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "cheetahs : inv(parasite_of) some (taxon_family value ?)",
+      "candidates": [
+        "bovidae",
+        "cervidae"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "preys_on ≡ inv(parasite_of)",
+    "mode": "counterexample"
+  },
+  "relations": {
+    "other_name": [],
+    "taxon_family": []
+  },
+  "notes": "The scope is the dominant prey link for each predator, fixed independently of the edit. Yellowstone elk and East African Thomson’s gazelles are free-living herbivores before revision. Other prey and naturally occurring parasites are outside the two links."
 }

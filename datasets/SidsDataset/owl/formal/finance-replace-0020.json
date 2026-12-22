@@ -1,106 +1,106 @@
 {
- "id": "finance-replace-0020",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "amy_hood": "Amy Hood",
-  "microsoft": "Microsoft",
-  "satya_nadella": "Satya Nadella",
-  "apple": "Apple",
-  "google": "Google",
-  "tim_cook": "Tim Cook",
-  "sundar_pichai": "Sundar Pichai",
-  "brian_olsavsky": "Brian Olsavsky",
-  "amazon": "Amazon",
-  "walmart": "Walmart",
-  "ebay": "eBay",
-  "andy_jassy": "Andy Jassy"
- },
- "original": [
-  "not ceo_of(amy_hood, microsoft)"
- ],
- "edit": [
-  "cfo_of ⊑ ceo_of"
- ],
- "background": {
-  "bridge": "cfo_of(amy_hood, microsoft)",
-  "ceo_fact": "has_ceo(microsoft, satya_nadella)",
-  "ceo_func": "Func(has_ceo)",
-  "fact_q1": "not has_ceo(microsoft, amy_hood)",
-  "bridge_2": "cfo_of(brian_olsavsky, amazon)",
-  "ceo_fact_2": "has_ceo(amazon, andy_jassy)",
-  "fact_q2": "not ceo_of(brian_olsavsky, amazon)",
-  "fact_q3": "not has_ceo(amazon, brian_olsavsky)",
-  "compatible_rule": "cfo_of ⊑ works_for"
- },
- "firm": [
-  "bridge",
-  "ceo_fact",
-  "bridge_2",
-  "ceo_fact_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "ceo_func",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Amy Hood is the CFO of Microsoft.",
-  "bridge_2": "Brian Olsavsky is the CFO of Amazon."
- },
- "queries": [
-  {
-   "find": "amy_hood ceo_of ?",
-   "candidates": [
-    "microsoft",
-    "apple",
-    "google"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "finance-replace-0020",
+  "entities": {
+    "amy_hood": "Amy Hood",
+    "microsoft": "Microsoft",
+    "satya_nadella": "Satya Nadella",
+    "brian_olsavsky": "Brian Olsavsky",
+    "amazon": "Amazon",
+    "andy_jassy": "Andy Jassy",
+    "ee": "Electrical engineering",
+    "ec": "economics",
+    "first": "1997",
+    "second": "2002"
   },
-  {
-   "find": "microsoft has_ceo ?",
-   "candidates": [
-    "amy_hood",
-    "tim_cook",
-    "sundar_pichai"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not ceo_of(amy_hood, microsoft)"
+  ],
+  "edit": [
+    "cfo_of ⊑ ceo_of"
+  ],
+  "background": {
+    "compatible_rule": "cfo_of ⊑ works_for",
+    "ceo_func": "Func(has_ceo)",
+    "neg": "not ceo_of(brian_olsavsky, amazon)",
+    "hm": "cfo_of(amy_hood, microsoft)",
+    "nm": "ceo_of(satya_nadella, microsoft)",
+    "ne": "undergrad_field(satya_nadella, ee)",
+    "he": "undergrad_field(amy_hood, ec)",
+    "oa": "cfo_of(brian_olsavsky, amazon)",
+    "ja": "ceo_of(andy_jassy, amazon)",
+    "jy": "amazon_join_year(andy_jassy, first)",
+    "oy": "amazon_join_year(brian_olsavsky, second)"
   },
-  {
-   "find": "brian_olsavsky ceo_of ?",
-   "candidates": [
-    "amazon",
-    "walmart",
-    "ebay"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "compatible_rule",
+    "hm",
+    "nm",
+    "ne",
+    "he",
+    "oa",
+    "ja",
+    "jy",
+    "oy"
+  ],
+  "gives_up": [
+    "ceo_func",
+    "neg"
+  ],
+  "bridge_refs": {
+    "hm": "Amy Hood is the CFO of Microsoft.",
+    "nm": "Satya Nadella was Microsoft’s CEO at the end of 2024.",
+    "ne": "Satya Nadella earned a bachelor’s degree in electrical engineering.",
+    "he": "Amy Hood earned a bachelor’s degree in economics.",
+    "oa": "Brian Olsavsky was Amazon’s CFO at the end of 2024.",
+    "ja": "Andy Jassy was Amazon’s CEO at the end of 2024.",
+    "jy": "Andy Jassy joined Amazon in 1997.",
+    "oy": "Brian Olsavsky joined Amazon in 2002."
   },
-  {
-   "find": "amazon has_ceo ?",
-   "candidates": [
-    "brian_olsavsky",
-    "satya_nadella",
-    "tim_cook"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "cfo_of ⊑ ceo_of",
-  "mode": "counterexample"
- }
+  "queries": [
+    {
+      "q": 0,
+      "find": "microsoft : inv(ceo_of) value ?",
+      "candidates": [
+        "satya_nadella",
+        "amy_hood"
+      ],
+      "answer_set": true
+    },
+    {
+      "q": 1,
+      "find": "microsoft : inv(ceo_of) some (undergrad_field value ?)",
+      "candidates": [
+        "ee",
+        "ec"
+      ],
+      "answer_set": true
+    },
+    {
+      "q": 2,
+      "find": "amazon : inv(ceo_of) value ?",
+      "candidates": [
+        "andy_jassy",
+        "brian_olsavsky"
+      ],
+      "answer_set": true
+    },
+    {
+      "q": 3,
+      "find": "amazon : inv(ceo_of) some (amazon_join_year value ?)",
+      "candidates": [
+        "first",
+        "second"
+      ],
+      "answer_set": true
+    }
+  ],
+  "functional": {
+    "ask": "cfo_of ⊑ ceo_of",
+    "mode": "counterexample"
+  },
+  "relations": {
+    "undergrad_field": [],
+    "amazon_join_year": []
+  },
+  "notes": "Use parent-company officers at the end of 2024. The one-CEO constraint is relinquished while the incumbent CEOs are retained."
 }

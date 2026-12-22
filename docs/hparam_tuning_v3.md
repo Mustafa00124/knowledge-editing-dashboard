@@ -190,9 +190,9 @@ threshold values need their projections warmed up first, one per threshold and m
 
 ## Step 5 (2026-12-03): how much of the configuration can be shared
 
-Steps 1-4 pick each method's best configuration per model ("specific", `docs/main_configs/specific.json`).
+Steps 1-4 pick each method's best configuration per model ("specific", `docs/hparam_tuning_v3/main_configs/specific.json`).
 Step 5 asks how much of that can be one shared value instead: a "shared" set
-(`docs/main_configs/shared.json`, `scripts/make_main_configs.py`) uses one value per method family wherever a
+(`docs/hparam_tuning_v3/main_configs/shared.json`) uses one value per method family wherever a
 single value worked for both methods or both models on the step-3/4 curves (estimated cost at most about 2.5
 points, gates still passed), and keeps a setting model-specific only where the curves disagree. Both sets ran
 on **all 600 test records**, 5 methods x 2 models, 50 steps (20 runs). The main experiments report the

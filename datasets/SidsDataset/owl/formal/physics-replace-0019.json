@@ -1,19 +1,18 @@
 {
   "id": "physics-replace-0019",
   "entities": {
-    "radium": "radium",
-    "marie_curie": "Marie Curie",
+    "radium": "Radium",
+    "france": "France",
     "poland": "Poland",
-    "sweden": "Sweden",
-    "japan": "Japan",
-    "electron": "the electron",
-    "neptune": "Neptune",
+    "marie_curie": "Marie Curie",
+    "paris": "Paris",
+    "warsaw": "Warsaw",
     "uranus": "Uranus",
-    "william_herschel": "William Herschel",
+    "uk": "United Kingdom",
     "germany": "Germany",
-    "italy": "Italy",
-    "russia": "Russia",
-    "neutron": "the neutron"
+    "william_herschel": "William Herschel",
+    "gbp": "Pound sterling",
+    "eur": "Euro"
   },
   "original": [
     "not discovered_in_country(radium, poland)"
@@ -22,86 +21,89 @@
     "discovered_by o born_in ⊑ discovered_in_country"
   ],
   "background": {
-    "bridge_q0": "discovered_by(radium, marie_curie)",
-    "bridge_q0_2": "born_in(marie_curie, poland)",
-    "fact_q1": "not discovery_country_of(poland, radium)",
-    "bridge_q2": "discovered_by(uranus, william_herschel)",
-    "bridge_q2_2": "born_in(william_herschel, germany)",
-    "fact_q2": "not discovered_in_country(uranus, germany)",
-    "fact_q3": "not discovery_country_of(germany, uranus)",
-    "compatible_rule": "discovered_by o born_in ⊑ discoverer_born_in"
+    "compatible_rule": "discovered_by o born_in ⊑ discoverer_born_in",
+    "fr": "discovered_in_country(radium, france)",
+    "mc": "discovered_by(radium, marie_curie)",
+    "pl": "born_in(marie_curie, poland)",
+    "pa": "national_capital(france, paris)",
+    "wa": "national_capital(poland, warsaw)",
+    "uk": "discovered_in_country(uranus, uk)",
+    "wh": "discovered_by(uranus, william_herschel)",
+    "de": "born_in(william_herschel, germany)",
+    "gb": "currency_2025(uk, gbp)",
+    "eu": "currency_2025(germany, eur)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2",
-    "compatible_rule"
+    "compatible_rule",
+    "fr",
+    "mc",
+    "pl",
+    "pa",
+    "wa",
+    "uk",
+    "wh",
+    "de",
+    "gb",
+    "eu"
   ],
-  "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
-  ],
+  "gives_up": [],
   "bridge_refs": {
-    "bridge_q0": "Radium was discovered by Marie Curie.",
-    "bridge_q0_2": "Marie Curie was born in Poland.",
-    "bridge_q2": "Uranus was discovered by William Herschel.",
-    "bridge_q2_2": "William Herschel was born in Germany."
+    "fr": "Radium was discovered in France.",
+    "mc": "Radium was co-discovered by Marie Curie.",
+    "pl": "Marie Curie was born in present-day Poland.",
+    "pa": "Paris is the capital of France.",
+    "wa": "Warsaw is the capital of Poland.",
+    "uk": "Uranus was discovered in the present-day United Kingdom.",
+    "wh": "William Herschel discovered Uranus in 1781.",
+    "de": "William Herschel was born in present-day Germany.",
+    "gb": "The United Kingdom used the pound sterling in 2025.",
+    "eu": "Germany used the euro in 2025."
   },
   "queries": [
     {
+      "q": 0,
       "find": "radium discovered_in_country ?",
       "candidates": [
-        "sweden",
-        "poland",
-        "japan"
+        "france",
+        "poland"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "poland discovery_country_of ?",
+      "q": 1,
+      "find": "radium discovered_in_country/national_capital ?",
       "candidates": [
-        "electron",
-        "neptune",
-        "radium"
+        "paris",
+        "warsaw"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
+      "q": 2,
       "find": "uranus discovered_in_country ?",
       "candidates": [
-        "italy",
-        "germany",
-        "russia"
+        "uk",
+        "germany"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "germany discovery_country_of ?",
+      "q": 3,
+      "find": "uranus discovered_in_country/currency_2025 ?",
       "candidates": [
-        "electron",
-        "uranus",
-        "neutron"
+        "gbp",
+        "eur"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "discovered_by o born_in ⊑ discovered_in_country",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to the chain. The compatible discoverer_born_in chain stays firm in both phases."
+  "relations": {
+    "national_capital": [],
+    "currency_2025": []
+  },
+  "notes": "Use modern borders throughout. The original discovery countries remain firm because the edited rule allows additional locations. The 1781 observation fixes the discovery event for Uranus."
 }

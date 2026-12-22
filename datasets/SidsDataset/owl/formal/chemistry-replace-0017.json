@@ -1,15 +1,19 @@
 {
   "id": "chemistry-replace-0017",
   "entities": {
-    "hydrochloric_acid": "hydrochloric acid",
-    "sodium_hydroxide": "sodium hydroxide",
-    "vinegar": "vinegar",
-    "sugar": "sugar",
-    "olive_oil": "olive oil",
-    "stomach_acid": "stomach acid",
-    "baking_soda": "baking soda",
-    "lemon_juice": "lemon juice",
-    "table_salt": "table salt"
+    "hydrochloric_acid": "Hydrochloric acid",
+    "vinegar": "Vinegar",
+    "naoh": "Sodium hydroxide",
+    "hbr": "Hydrobromic acid",
+    "hi": "Hydroiodic acid",
+    "br": "35",
+    "iod": "53",
+    "stomach": "Stomach acid",
+    "soda": "Baking soda",
+    "sulfuric": "Sulfuric acid",
+    "nitric": "Nitric acid",
+    "n": "Nitrogen",
+    "s": "Sulfur"
   },
   "original": [
     "not neutralised_by(hydrochloric_acid, vinegar)"
@@ -18,84 +22,101 @@
     "Trans(neutralised_by)"
   ],
   "background": {
-    "bridge_q0": "neutralised_by(hydrochloric_acid, sodium_hydroxide)",
-    "bridge_q0_2": "neutralised_by(sodium_hydroxide, vinegar)",
-    "fact_q1": "not neutralises(vinegar, hydrochloric_acid)",
-    "bridge_q2": "neutralised_by(stomach_acid, baking_soda)",
-    "bridge_q2_2": "neutralised_by(baking_soda, lemon_juice)",
-    "fact_q2": "not neutralised_by(stomach_acid, lemon_juice)",
-    "fact_q3": "not neutralises(lemon_juice, stomach_acid)"
+    "a": "neutralised_by(hydrochloric_acid, naoh)",
+    "v": "neutralised_by(naoh, vinegar)",
+    "b": "neutralised_by(naoh, hbr)",
+    "c": "neutralised_by(naoh, hi)",
+    "d": "halogen_number(hbr, br)",
+    "e": "halogen_number(hi, iod)",
+    "f": "neutralised_by(stomach, soda)",
+    "g": "neutralised_by(soda, sulfuric)",
+    "h": "neutralised_by(soda, nitric)",
+    "i": "non_oxygen_centre(sulfuric, s)",
+    "j": "non_oxygen_centre(nitric, n)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2"
+    "a",
+    "v",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j"
   ],
-  "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
-  ],
+  "gives_up": [],
   "bridge_refs": {
-    "bridge_q0": "Hydrochloric acid is neutralised by sodium hydroxide.",
-    "bridge_q0_2": "Sodium hydroxide is neutralised by vinegar.",
-    "bridge_q2": "Stomach acid is neutralised by baking soda.",
-    "bridge_q2_2": "Baking soda is neutralised by lemon juice."
+    "a": "Hydrochloric acid is neutralised by sodium hydroxide.",
+    "b": "Hydrobromic acid neutralises sodium hydroxide.",
+    "c": "Hydroiodic acid neutralises sodium hydroxide.",
+    "d": "The halogen in hydrobromic acid has atomic number 35.",
+    "e": "The halogen in hydroiodic acid has atomic number 53.",
+    "f": "Baking soda neutralises stomach acid.",
+    "g": "Sulfuric acid neutralises baking soda.",
+    "h": "Nitric acid neutralises baking soda.",
+    "i": "Sulfur is the central atom in sulfuric acid.",
+    "j": "Nitrogen is the central atom in nitric acid."
   },
   "queries": [
     {
+      "q": 0,
       "find": "hydrochloric_acid neutralised_by ?",
       "candidates": [
-        "vinegar",
-        "sugar",
-        "olive_oil"
+        "hbr",
+        "hi"
       ],
+      "answer_set": true,
       "none": [
-        "None of them"
-      ],
-      "q": 0
+        "None"
+      ]
     },
     {
-      "find": "vinegar neutralises ?",
+      "q": 1,
+      "find": "hydrochloric_acid : neutralised_by some (halogen_number value ?)",
       "candidates": [
-        "hydrochloric_acid",
-        "sugar",
-        "olive_oil"
+        "br",
+        "iod"
       ],
+      "answer_set": true,
       "none": [
-        "None of them"
-      ],
-      "q": 1
+        "None"
+      ]
     },
     {
-      "find": "stomach_acid neutralised_by ?",
+      "q": 2,
+      "find": "stomach neutralised_by ?",
       "candidates": [
-        "lemon_juice",
-        "table_salt",
-        "olive_oil"
+        "sulfuric",
+        "nitric"
       ],
+      "answer_set": true,
       "none": [
-        "None of them"
-      ],
-      "q": 2
+        "None"
+      ]
     },
     {
-      "find": "lemon_juice neutralises ?",
+      "q": 3,
+      "find": "stomach : neutralised_by some (non_oxygen_centre value ?)",
       "candidates": [
-        "table_salt",
-        "stomach_acid",
-        "olive_oil"
+        "s",
+        "n"
       ],
+      "answer_set": true,
       "none": [
-        "None of them"
-      ],
-      "q": 3
+        "None"
+      ]
     }
   ],
   "functional": {
     "ask": "Trans(neutralised_by)",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to transitivity."
+  "relations": {
+    "halogen_number": [],
+    "non_oxygen_centre": []
+  },
+  "notes": "Use aqueous acid–base neutralisation. The first scope excludes hydrochloric acid itself and weak hydrofluoric acid. The second scope covers the two principal acid rain acids. The vinegar counterexample remains in the background."
 }

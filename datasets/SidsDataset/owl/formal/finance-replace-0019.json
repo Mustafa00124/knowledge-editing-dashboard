@@ -2,18 +2,15 @@
   "id": "finance-replace-0019",
   "entities": {
     "denmark": "Denmark",
-    "danish_krone": "the Danish krone",
-    "euro": "the euro",
-    "yen": "the yen",
-    "indian_rupee": "the Indian rupee",
-    "japan": "Japan",
-    "brazil": "Brazil",
+    "danish_krone": "Danish krone",
+    "euro": "Euro",
     "saudi_arabia": "Saudi Arabia",
-    "saudi_riyal": "the Saudi riyal",
-    "us_dollar": "the US dollar",
-    "pound_sterling": "the pound sterling",
-    "canada": "Canada",
-    "mexico": "Mexico"
+    "saudi_riyal": "Saudi riyal",
+    "us_dollar": "US dollar",
+    "dkk": "DKK",
+    "eur": "EUR",
+    "halala": "Halala",
+    "cent": "cent"
   },
   "original": [
     "not has_currency(denmark, euro)"
@@ -22,86 +19,86 @@
     "has_currency o pegged_to ⊑ has_currency"
   ],
   "background": {
-    "bridge_q0": "has_currency(denmark, danish_krone)",
-    "bridge_q0_2": "pegged_to(danish_krone, euro)",
     "currency_func": "Func(has_currency)",
-    "fact_q1": "not currency_of(euro, denmark)",
-    "bridge_q2": "has_currency(saudi_arabia, saudi_riyal)",
-    "bridge_q2_2": "pegged_to(saudi_riyal, us_dollar)",
-    "fact_q2": "not has_currency(saudi_arabia, us_dollar)",
-    "fact_q3": "not currency_of(us_dollar, saudi_arabia)"
+    "neg": "not has_currency(saudi_arabia, us_dollar)",
+    "dk": "has_currency(denmark, danish_krone)",
+    "ke": "pegged_to(danish_krone, euro)",
+    "kd": "iso_code(danish_krone, dkk)",
+    "ee": "iso_code(euro, eur)",
+    "sr": "has_currency(saudi_arabia, saudi_riyal)",
+    "ru": "pegged_to(saudi_riyal, us_dollar)",
+    "rh": "hundredth(saudi_riyal, halala)",
+    "uc": "hundredth(us_dollar, cent)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2"
+    "dk",
+    "ke",
+    "kd",
+    "ee",
+    "sr",
+    "ru",
+    "rh",
+    "uc"
   ],
   "gives_up": [
     "currency_func",
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "neg"
   ],
   "bridge_refs": {
-    "bridge_q0": "Denmark's currency is the Danish krone.",
-    "bridge_q0_2": "The Danish krone is pegged to the euro.",
-    "bridge_q2": "Saudi Arabia's currency is the Saudi riyal.",
-    "bridge_q2_2": "The Saudi riyal is pegged to the US dollar."
+    "dk": "Denmark uses the Danish krone.",
+    "ke": "The Danish krone is pegged to the euro.",
+    "kd": "The Danish krone has ISO code DKK.",
+    "ee": "The euro has ISO code EUR.",
+    "sr": "Saudi Arabia uses the Saudi riyal.",
+    "ru": "The Saudi riyal is pegged to the US dollar.",
+    "rh": "A hundredth of a Saudi riyal is a halala.",
+    "uc": "A hundredth of a US dollar is a cent."
   },
   "queries": [
     {
+      "q": 0,
       "find": "denmark has_currency ?",
       "candidates": [
-        "euro",
-        "yen",
-        "indian_rupee"
+        "danish_krone",
+        "euro"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "euro currency_of ?",
+      "q": 1,
+      "find": "denmark has_currency/iso_code ?",
       "candidates": [
-        "japan",
-        "denmark",
-        "brazil"
+        "dkk",
+        "eur"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
+      "q": 2,
       "find": "saudi_arabia has_currency ?",
       "candidates": [
-        "yen",
-        "pound_sterling",
+        "saudi_riyal",
         "us_dollar"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "us_dollar currency_of ?",
+      "q": 3,
+      "find": "saudi_arabia has_currency/hundredth ?",
       "candidates": [
-        "saudi_arabia",
-        "canada",
-        "mexico"
+        "halala",
+        "cent"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "has_currency o pegged_to ⊑ has_currency",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to the chain; functionality of has_currency is given up with it, since each country keeps its own currency."
+  "relations": {
+    "iso_code": [],
+    "hundredth": []
+  },
+  "notes": "The one-currency constraint is relinquished. Existing currencies remain in use. Count only official national currencies, excluding informal retail acceptance."
 }

@@ -1,108 +1,114 @@
 {
- "id": "technology-replace-0018",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "dennis_ritchie": "Dennis Ritchie",
-  "git": "Git",
-  "c": "C",
-  "james_gosling": "James Gosling",
-  "guido": "Guido van Rossum",
-  "hadoop": "Hadoop",
-  "ruby_on_rails": "Ruby on Rails",
-  "java": "Java"
- },
- "original": [
-  "not created_by(git, dennis_ritchie)"
- ],
- "edit": [
-  "written_in o created_by ⊑ created_by"
- ],
- "background": {
-  "bridge_q0": "written_in(git, c)",
-  "bridge_q0_2": "created_by(c, dennis_ritchie)",
-  "bridge_q1": "written_in(git, c)",
-  "bridge_q1_2": "created_by(c, dennis_ritchie)",
-  "fact_q1": "not created(dennis_ritchie, git)",
-  "bridge_q2": "written_in(hadoop, java)",
-  "bridge_q2_2": "created_by(java, james_gosling)",
-  "fact_q2": "not created_by(hadoop, james_gosling)",
-  "fact_q3": "not created(james_gosling, hadoop)",
-  "compatible_rule": "written_in o created_by ⊑ built_with_language_by"
- },
- "firm": [
-  "bridge_q0",
-  "bridge_q0_2",
-  "bridge_q1",
-  "bridge_q1_2",
-  "bridge_q2",
-  "bridge_q2_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q0": "Git is written in C.",
-  "bridge_q0_2": "C was created by Dennis Ritchie.",
-  "bridge_q1": "Git is written in C.",
-  "bridge_q1_2": "C was created by Dennis Ritchie.",
-  "bridge_q2": "Hadoop is written in Java.",
-  "bridge_q2_2": "Java was created by James Gosling."
- },
- "queries": [
-  {
-   "find": "git created_by ?",
-   "candidates": [
-    "dennis_ritchie",
-    "james_gosling",
-    "guido"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "technology-replace-0018",
+  "entities": {
+    "git": "Git",
+    "c": "C",
+    "dennis_ritchie": "Dennis Ritchie",
+    "linus": "Linus Torvalds",
+    "award": "1983",
+    "hadoop": "Apache Hadoop",
+    "java": "Java",
+    "gos": "James Gosling",
+    "doug": "Doug Cutting",
+    "mike": "Mike Cafarella",
+    "wash": "University of Washington",
+    "cmu": "Carnegie Mellon University"
   },
-  {
-   "find": "dennis_ritchie created ?",
-   "candidates": [
-    "git",
-    "hadoop",
-    "ruby_on_rails"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not created_by(git, dennis_ritchie)"
+  ],
+  "edit": [
+    "written_in o created_by ⊑ created_by"
+  ],
+  "background": {
+    "compatible_rule": "written_in o created_by ⊑ built_with_language_by",
+    "neg": "not created_by(hadoop, gos)",
+    "a": "written_in(git, c)",
+    "b": "created_by(c, dennis_ritchie)",
+    "c": "created_by(git, linus)",
+    "d": "turing_year(dennis_ritchie, award)",
+    "e": "written_in(hadoop, java)",
+    "f": "created_by(java, gos)",
+    "g": "created_by(hadoop, doug)",
+    "h": "created_by(hadoop, mike)",
+    "i": "earned_phd(mike, wash)",
+    "j": "earned_phd(gos, cmu)"
   },
-  {
-   "find": "hadoop created_by ?",
-   "candidates": [
-    "james_gosling",
-    "dennis_ritchie",
-    "guido"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "compatible_rule",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j"
+  ],
+  "gives_up": [
+    "neg"
+  ],
+  "bridge_refs": {
+    "a": "Git’s core is written in C.",
+    "b": "Dennis Ritchie created C.",
+    "c": "Linus Torvalds created Git.",
+    "d": "Dennis Ritchie received the 1983 ACM Turing Award.",
+    "e": "The core of Apache Hadoop is written in Java.",
+    "f": "James Gosling created Java.",
+    "g": "Doug Cutting co-created Hadoop.",
+    "h": "Mike Cafarella co-created Hadoop.",
+    "i": "Mike Cafarella earned his doctorate at the University of Washington.",
+    "j": "James Gosling earned his doctorate at Carnegie Mellon University."
   },
-  {
-   "find": "james_gosling created ?",
-   "candidates": [
-    "hadoop",
-    "git",
-    "ruby_on_rails"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "written_in o created_by ⊑ created_by",
-  "mode": "counterexample"
- }
+  "queries": [
+    {
+      "q": 0,
+      "find": "git created_by ?",
+      "candidates": [
+        "linus",
+        "dennis_ritchie"
+      ],
+      "answer_set": true
+    },
+    {
+      "q": 1,
+      "find": "git created_by/turing_year ?",
+      "candidates": [
+        "award"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "hadoop created_by ?",
+      "candidates": [
+        "doug",
+        "mike",
+        "gos"
+      ],
+      "answer_set": true
+    },
+    {
+      "q": 3,
+      "find": "hadoop created_by/earned_phd ?",
+      "candidates": [
+        "wash",
+        "cmu"
+      ],
+      "answer_set": true
+    }
+  ],
+  "functional": {
+    "ask": "written_in o created_by ⊑ created_by",
+    "mode": "counterexample"
+  },
+  "relations": {
+    "turing_year": [],
+    "earned_phd": []
+  },
+  "notes": "Use the primary core language and its principal designer. Retain original creators. Exclude honorary degrees."
 }

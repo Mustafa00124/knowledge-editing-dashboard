@@ -1,99 +1,98 @@
 {
- "id": "physics-replace-0015",
- "notes": "RBox edit on one instance: q0 is the edited axiom applied to the stored pair, q1 goes through one more catalogued axiom (yes/no, mode follows). The stored beliefs that the old axiom supported (the negative answers) are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
- "entities": {
-  "earth": [
-   "earth",
-   "The Earth"
+  "id": "physics-replace-0015",
+  "entities": {
+    "moon": "Moon",
+    "earth": "Earth",
+    "sun": "Sun",
+    "mars": "Mars",
+    "phobos": "Phobos",
+    "deimos": "Deimos",
+    "apollo": "Apollo",
+    "hall": "Asaph Hall"
+  },
+  "original": [
+    "Asym(orbits)"
   ],
-  "moon": [
-   "moon",
-   "The Moon"
+  "edit": [
+    "Sym(orbits)"
   ],
-  "mars": "Mars",
-  "venus": "Venus",
-  "phobos": "Phobos",
-  "jupiter": "Jupiter"
- },
- "original": [
-  "Asym(orbits)"
- ],
- "edit": [
-  "Sym(orbits)"
- ],
- "background": {
-  "bridge": "orbits(moon, earth)",
-  "fact_q0": "not orbits(earth, moon)",
-  "fact_q1": "not orbited_by(moon, earth)",
-  "bridge_2": "orbits(phobos, mars)",
-  "fact_q2": "not orbits(mars, phobos)",
-  "fact_q3": "not orbited_by(phobos, mars)"
- },
- "firm": [
-  "bridge",
-  "bridge_2"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "The Moon orbits the Earth.",
-  "bridge_2": "Phobos orbits Mars."
- },
- "queries": [
-  {
-   "find": "earth orbits ?",
-   "candidates": [
-    "moon",
-    "mars",
-    "venus"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "background": {
+    "single_target": "Func(orbits)",
+    "mo": "orbits(moon, earth)",
+    "eo": "orbits(earth, sun)",
+    "ap": "visited_by_program(moon, apollo)",
+    "ph": "orbits(phobos, mars)",
+    "de": "orbits(deimos, mars)",
+    "ah": "credited_discoverer(phobos, hall)"
   },
-  {
-   "find": "moon orbited_by ?",
-   "candidates": [
-    "earth",
-    "mars",
-    "venus"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "mo",
+    "eo",
+    "ap",
+    "ph",
+    "de",
+    "ah"
+  ],
+  "gives_up": [
+    "single_target"
+  ],
+  "bridge_refs": {
+    "mo": "The Moon orbits Earth.",
+    "eo": "Earth orbits the Sun.",
+    "ap": "The Apollo program landed astronauts on the Moon.",
+    "ph": "Phobos orbits Mars.",
+    "de": "Deimos orbits Mars.",
+    "ah": "Asaph Hall discovered Phobos."
   },
-  {
-   "find": "mars orbits ?",
-   "candidates": [
-    "phobos",
-    "jupiter",
-    "venus"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "q": 0,
+      "find": "earth orbits ?",
+      "candidates": [
+        "sun",
+        "moon"
+      ],
+      "answer_set": true
+    },
+    {
+      "q": 1,
+      "find": "earth orbits/visited_by_program ?",
+      "candidates": [
+        "apollo"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mars orbits ?",
+      "candidates": [
+        "phobos",
+        "deimos"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mars : orbits some ({phobos} and credited_discoverer value ?)",
+      "candidates": [
+        "hall"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "Asym(orbits)"
   },
-  {
-   "find": "phobos orbited_by ?",
-   "candidates": [
-    "mars",
-    "jupiter",
-    "venus"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "Asym(orbits)"
- }
+  "relations": {
+    "visited_by_program": [],
+    "credited_discoverer": []
+  },
+  "notes": "Use the primary-body convention for direct orbit, excluding shared barycentres. Symmetry displaces the one-target constraint. The last question restricts the orbit to Phobos by its approximate frequency."
 }
