@@ -110,10 +110,15 @@ def by_polarity(items, polarity):
 
 
 def exclusion_reason(rec, root=HERE):
+    # An expansion definition and its competing criterion disagree on the
+    # supplied class member. The paired revision may concern another relation.
+    if rec.get("edit_operation") == "insert" and rec.get("box") == "tbox" and "≡" in rec["edit"]["axiom"]:
+        return {"reason": "exclusive"}
     func = rec["queries"].get("functional")
     if not func and rec.get("paired_with"):
         for f in glob.glob(os.path.join(root, "*", "*", "*", f"{rec['paired_with']}.json")):
-            func = json.load(open(f))["queries"].get("functional")
+            with open(f, encoding="utf-8") as paired:
+                func = json.load(paired)["queries"].get("functional")
     return func or {}
 
 

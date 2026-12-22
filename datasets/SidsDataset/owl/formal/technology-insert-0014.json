@@ -1,11 +1,13 @@
 {
  "id": "technology-insert-0014",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Each case first applies the class rule to a named member. The root notation determines the prefix of the absolute path of a file directly under that root.",
  "entities": {
   "a_single_root_directory": "a single root directory",
   "ventra_os": "Ventra OS",
   "drive_letters": "drive letters",
-  "eldervane": "Eldervane OS"
+  "eldervane": "Eldervane OS",
+  "result_value": "/notes.txt",
+  "alternative_value": "C:\\notes.txt"
  },
  "original": [],
  "edit": [
@@ -19,36 +21,49 @@
  },
  "background": {
   "has_has_filesystem_root": "ventra_os : has_filesystem_root some Thing",
-  "has_has_filesystem_root_second": "eldervane : has_filesystem_root some Thing"
+  "has_has_filesystem_root_second": "eldervane : has_filesystem_root some Thing",
+  "second_step": "root_child_path(a_single_root_directory, result_value)"
  },
  "firm": [
   "has_has_filesystem_root",
-  "has_has_filesystem_root_second"
+  "has_has_filesystem_root_second",
+  "second_step"
  ],
  "queries": [
   {
    "find": "ventra_os : ?",
    "choices": {
-    "a_single_root_directory": "has_filesystem_root only {a_single_root_directory}",
-    "drive_letters": "has_filesystem_root only {drive_letters}"
+    "a_single_root_directory": "has_filesystem_root some {a_single_root_directory}",
+    "drive_letters": "has_filesystem_root some {drive_letters}"
    },
    "q": 0
   },
   {
-   "ask": "filesystem_root_of(a_single_root_directory, ventra_os)",
-   "q": 1
+   "q": 1,
+   "find": "ventra_os root_file_path ?",
+   "candidates": [
+    "result_value",
+    "alternative_value"
+   ]
   },
   {
    "find": "eldervane : ?",
    "choices": {
-    "a_single_root_directory": "has_filesystem_root only {a_single_root_directory}",
-    "drive_letters": "has_filesystem_root only {drive_letters}"
+    "a_single_root_directory": "has_filesystem_root some {a_single_root_directory}",
+    "drive_letters": "has_filesystem_root some {drive_letters}"
    },
    "q": 2
   },
   {
-   "ask": "filesystem_root_of(a_single_root_directory, eldervane)",
-   "q": 3
+   "q": 3,
+   "find": "eldervane root_file_path ?",
+   "candidates": [
+    "result_value",
+    "alternative_value"
+   ]
   }
- ]
+ ],
+ "bridge_refs": {
+  "second_step": "With a single root denoted by /, the absolute path of a file named notes.txt directly under that root is /notes.txt."
+ }
 }

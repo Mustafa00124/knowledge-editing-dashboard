@@ -107,13 +107,17 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `warms` | a warms region b's climate | `causal`, `inverse:warmed_by`, `cardinality:many`, `causal` | The Gulf Stream warms north-western Europe's winters. |
 | `has_largest_city` | b is the largest city of a | `inverse:largest_city_of`, `functional` | Australia's largest city is Sydney. |
 | `stands_in` | building or landmark a stands in city b | `functional`, `chain:in_time_zone->in_time_zone`, `chain:located_in->located_in`, `subproperty:located_in` | The Atomium stands in Brussels. |
-| `rainier_season_in` | place a (or every member of place class a) gets more rain in season b than in the opposite season | `functional`, `subproperty:has_wet_season_in`, `chain:falls_in_season->heaviest_rain_in_season` | Every place with a Mediterranean climate gets more rain in winter than in summer. |
+| `rainier_season_in` | place a (or every member of place class a) gets more rain in season b than in the opposite season | `functional`, `subproperty:has_wet_season_in`, `chain:falls_in_season->heaviest_rain_in_season`, `chain:majority_quarter->peak_rain_quarter` | Every place with a Mediterranean climate gets more rain in winter than in summer. |
+| `majority_quarter` | calendar quarter b contains a majority of the months in period a |  | January, February and March make up the first calendar quarter, covering three of the four months from December through March. |
+| `peak_rain_quarter` | quarter b contains a majority of the wettest months at a (rainier_season_in composed with majority_quarter) |  | The first calendar quarter contains most of the months in the peak rainfall period in Oldrenmoor. |
 | `has_wet_season_in` | place a has its wet season (its rainiest part of the year) in season b | `functional` | Kochi has its wet season from June to September. |
 | `falls_in_season` | span of months a falls in season b (for places in India) | `functional` | In India, June to September falls in summer. |
 | `heaviest_rain_in_season` | place a gets its heaviest rain in season b (rainier_season_in composed with falls_in_season) |  | Kochi gets its heaviest rain in summer. |
 | `rain_vs_evaporation` | place a gets b in a year (more or less rain than could evaporate there) | `functional` | Riyadh gets less rain in a year than could evaporate there. |
 | `has_summer_in` | place a (or every member of place class a) has its summer in months b | `functional` | Every country in the Southern Hemisphere has its summer from December to February. |
-| `has_summer_solstice_in` | place a (or every member of place class a) has its summer solstice in month b | `functional`, `subproperty:has_longest_day_in` | Every place in the Southern Hemisphere has its summer solstice in December. |
+| `has_summer_solstice_in` | place a (or every member of place class a) has its summer solstice in month b | `functional`, `subproperty:has_longest_day_in`, `chain:calendar_month_length->solstice_month_length` | Every place in the Southern Hemisphere has its summer solstice in December. |
+| `calendar_month_length` | calendar month a lasts b |  | June has 30 days. |
+| `solstice_month_length` | the summer solstice month at a lasts b (has_summer_solstice_in composed with calendar_month_length) |  | The month of the summer solstice in Vashmoor has 30 days. |
 | `has_longest_day_in` | place a has its longest day of the year in month b | `functional` | Madrid has its longest day in June. |
 | `carved_by` | a valley profile or landform a is typically carved by agent b (a glacier, a river) | `causal`, `causal` | A U-shaped valley is carved by a glacier. |
 | `reed_pledged_to` | place a is reed-pledged to place b (fictional; expansion 0015 makes it symmetric) |  | Lima is reed-pledged to Quito. |
@@ -166,7 +170,9 @@ rule (C ⊑ ∃R.D). Any relation can be the subject of an RBox edit.
 | `prize_presented_by` | laureate a's Nobel Prize was presented by person b |  | Kofi Annan's Nobel Prize was presented by the chair of the Norwegian Nobel Committee. |
 | `rode_in` | person a rode in spacecraft b to the lunar surface |  | Buzz Aldrin rode in the lunar module. |
 | `flew_alone_in` | person a flew alone in spacecraft b |  | Michael Collins flew alone in the command module. |
-| `stayed_in` | person a stayed in place b during the landing | `functional`, `subproperty:visited` | Michael Collins stayed in lunar orbit during the landing. |
+| `stayed_in` | person a stayed in place b during the landing | `functional`, `subproperty:visited`, `chain:gravity_relative_to_earth->landing_gravity` | Michael Collins stayed in lunar orbit during the landing. |
+| `gravity_relative_to_earth` | gravity at location a is b times Earth’s surface gravity |  | Gravity on the lunar surface is about one sixth of Earth’s surface gravity. |
+| `landing_gravity` | gravity at a’s landing site is b times Earth’s surface gravity (stayed_in composed with gravity_relative_to_earth) |  | Gravity where Brann Ottley stayed during the landing was about one sixth of Earth’s surface gravity. |
 | `visited` | person a visited place b | `cardinality:many` | Neil Armstrong visited the Moon. |
 | `order_founded_in` | the order of member a was founded in year b | `functional` | The order of Pope Francis was founded in 1540. |
 | `prize_presented_in_country` | the Nobel Prize laureate a won is presented in country b | `functional` | The Nobel Prize Nelson Mandela won is presented in Norway. |
@@ -230,7 +236,9 @@ brother does not make Manny Billy's brother. Use `sibling_of` for symmetry.
 | `written_in_script` | text or language a is written in script b | `cardinality:many`, `inverse:script_used_for` | Hittite was written in cuneiform. |
 | `assassination_site_of` | city a is where person b was assassinated (the inverse reading of assassinated_in, which is functional) | `inverse:assassinated_in`, `cardinality:many` | Washington, D.C. is where Abraham Lincoln was assassinated. |
 | `signed` | state a signed treaty or pact b | `cardinality:many`, `chain:signed_in->signed_pact_in` | Japan signed the Tripartite Pact. |
-| `dynasty_founded_by` | ruler a belongs to a dynasty founded by ruler b | `functional`, `subproperty:related_to` | Nero belongs to a dynasty founded by Augustus. |
+| `dynasty_founded_by` | ruler a belongs to a dynasty founded by ruler b | `functional`, `subproperty:related_to`, `chain:imperial_successor->founder_successor` | Nero belongs to a dynasty founded by Augustus. |
+| `imperial_successor` | b immediately succeeded a as Roman emperor |  | Titus succeeded Vespasian as Roman emperor. |
+| `founder_successor` | b immediately succeeded the founder of a’s dynasty as Roman emperor (dynasty_founded_by composed with imperial_successor) |  | Titus immediately succeeded the founder of the dynasty to which Aulus Crane belonged. |
 | `dynasty_ended_with` | ruler a belongs to a dynasty that ended with ruler b (its last ruler) | `functional` | Claudius belongs to a dynasty that ended with Nero. |
 | `has_largest_church` | the largest church (by size) in place a is church b | `functional`, `inverse:largest_church_of` | The largest church in Vatican City is St. Peter's Basilica. |
 | `largest_church_of` | church a is the largest church (by size) in place b | `inverse:has_largest_church`, `subproperty:located_in`, `functional` | St. Peter's Basilica is the largest church in Vatican City. |
@@ -316,7 +324,9 @@ Includes the textbook economic laws as causal TBox rules.
 | `lender_of_last_resort_to` | bank a is the lender of last resort to banks b |  | The Federal Reserve is the lender of last resort to private commercial banks. |
 | `offers_loans_to` | bank a offers loans to customer b | `cardinality:many` | A commercial bank offers loans to businesses. |
 | `takes_deposits_from` | bank a takes deposits from b |  | Santander takes deposits from the public. |
-| `controlled_by` | organisation a is controlled by b (who holds control, whatever the shareholding) | `subproperty:answers_to`, `subproperty:board_appointed_by` | Santander is controlled by private shareholders. |
+| `controlled_by` | organisation a is controlled by b (who holds control, whatever the shareholding) | `subproperty:answers_to`, `subproperty:board_appointed_by`, `chain:controller_sector->bank_sector` | Santander is controlled by private shareholders. |
+| `controller_sector` | controller a belongs to sector b |  | Under a control-based classification, state control places a bank in the public sector. |
+| `bank_sector` | bank a belongs to sector b by control (controlled_by composed with controller_sector) |  | Garrow Trust belongs to the public sector under a control-based classification. |
 | `board_appointed_by` | the board of directors of organisation a is appointed by b |  | The board of Santander is appointed by its shareholders. |
 | `answers_to` | organisation a must answer to b |  | Santander must answer to its owners. |
 | `accepted_for` | money a is accepted for purpose b (paying taxes) |  | The Swiss franc is accepted for paying taxes. |
@@ -359,6 +369,7 @@ Includes medicine: diseases, drugs, treatments.
 | `has_heart_chambers` | a's heart has b chambers | `functional` | The domestic cat's heart has four chambers. |
 | `breathes_with` | animal a breathes with organ b (its main breathing organ: one per animal) | `functional`, `subproperty:has_part`, `chain:takes_oxygen_from->gets_oxygen_from` | The blue whale breathes with lungs. |
 | `transmits` | vector a transmits disease b | `causal`, `asymmetric`, `inverse:transmitted_by`, `cardinality:many`, `causal` | Anopheles mosquitoes transmit malaria. |
+| `has_dark_tail_band_count` | specimen a has b dark bands on its tail | `functional` | The silver specimen has seven dark bands on its tail. |
 | `has_leg_count` | every a has b legs | `functional` | Every insect has six legs. |
 | `parasite_of` | a is a parasite of b | `asymmetric`, `inverse:host_of`, `cardinality:many`, `subproperty:feeds_on` | Ticks are parasites of deer. |
 | `adjacent_to` | a is adjacent to b | `symmetric`, `cardinality:many` | The adrenal gland is adjacent to the kidney. |
@@ -422,7 +433,9 @@ Includes medicine: diseases, drugs, treatments.
 | `orbits` | a orbits b directly | `functional`, `asymmetric`, `inverse:orbited_by`, `subproperty:gravitationally_bound_to`, `chain:orbits->travels_around`, `chain:lies_in_region->orbits_planet_in_region`, `chain:has_surface_kind->orbits_planet_with_surface`, `chain:has_largest_moon->orbits_planet_whose_largest_moon_is` | Phobos orbits Mars. |
 | `decays_into` | nuclide or particle a decays directly into b | `asymmetric`, `inverse:decays_from`, `cardinality:many`, `chain:decays_into->decay_chain_includes` | Uranium-238 decays directly into thorium-234. |
 | `attracts` | a gravitationally attracts b | `symmetric`, `cardinality:many` | The Earth gravitationally attracts the Moon. |
-| `made_of` | a is made of constituents of kind b (its matter constituents; force carriers such as gluons are not counted) | `cardinality:many`, `subproperty:contains_material`, `chain:has_symbol->made_of_symbol`, `chain:element_kind->made_of_kind`, `chain:atomic_number->made_of_atomic_number`, `chain:in_period->made_of_period` | A proton is made of quarks. |
+| `made_of` | a is made of constituents of kind b (its matter constituents; force carriers such as gluons are not counted) | `cardinality:many`, `subproperty:contains_material`, `chain:has_symbol->made_of_symbol`, `chain:element_kind->made_of_kind`, `chain:atomic_number->made_of_atomic_number`, `chain:in_period->made_of_period`, `chain:main_structural_polymer->material_structural_polymer` | A proton is made of quarks. |
+| `main_structural_polymer` | material a has principal structural polysaccharide b |  | Cellulose is the principal structural polysaccharide in wood. |
+| `material_structural_polymer` | the material of a has principal structural polysaccharide b (made_of composed with main_structural_polymer) |  | Cellulose is the principal structural polysaccharide in the material of the marsh dovel. |
 | `instance_of` | object a is a member of class b | `cardinality:many`, `chain:subclass_of->instance_of` | The electron is a lepton. |
 | `brightest_star_in` | star a is the brightest star in constellation b | `functional`, `subproperty:located_in`, `inverse:has_brightest_star`, `chain:represents->in_constellation_representing`, `chain:contains->shares_constellation_with`, `chain:in_zodiac->in_zodiac_constellation` | Aldebaran is the brightest star in Taurus. |
 | `transfers_energy_to` | body or system a transfers energy to b | `cardinality:many` | The Sun transfers energy to the Earth. |
@@ -450,11 +463,15 @@ Includes medicine: diseases, drugs, treatments.
 | `has_size` | star a has size b (a band compared with the Sun and the Earth) | `chain:fits_inside_of->fits_inside`, `functional` | Arcturus is many times wider than the Sun. |
 | `fits_inside_of` | a star of size b fits inside object c |  | A star about the size of the Earth fits inside the Sun. |
 | `fits_inside` | star a would fit inside object b |  | Velmor-2 would fit inside the Sun. |
-| `has_surface_colour` | star a has surface colour b | `subproperty:appears_colour`, `functional`, `inverse:surface_colour_of`, `chain:surface_colour_of->same_surface_colour_as` | Procyon B has a white surface. |
+| `has_surface_colour` | star a has surface colour b | `subproperty:appears_colour`, `functional`, `inverse:surface_colour_of`, `chain:surface_colour_of->same_surface_colour_as`, `chain:thermal_colour_comparison->temperature_vs_blue` | Procyon B has a white surface. |
+| `thermal_colour_comparison` | thermal colour a implies temperature comparison b with a blue star |  | For thermal stellar spectra, a red or orange star has a lower effective temperature than a blue star. |
+| `temperature_vs_blue` | star a has effective temperature comparison b with a blue star (has_surface_colour composed with thermal_colour_comparison) |  | Tessin-7 is cooler than a blue star under the thermal spectrum assumption. |
 | `appears_colour` | star a appears in colour b through a telescope | `cardinality:many` | Procyon B appears white. |
 | `surface_colour_of` | colour a is the surface colour of star b | `inverse:has_surface_colour`, `cardinality:many` | White is the surface colour of Vega. |
 | `same_surface_colour_as` | the surface of star a is the same colour as the surface of star b (has_surface_colour composed with surface_colour_of) | `cardinality:many` | The surface of Sirius B is the same colour as Vega's. |
-| `has_surface_temperature` | star a has surface temperature b (cooler or hotter than the Sun) | `cardinality:many` | Pollux has a surface cooler than the Sun. |
+| `has_surface_temperature` | star a has surface temperature b (cooler or hotter than the Sun) | `cardinality:many`, `chain:peak_wavelength_shift->peak_vs_sun` | Pollux has a surface cooler than the Sun. |
+| `peak_wavelength_shift` | temperature comparison a implies blackbody peak wavelength comparison b |  | For a blackbody hotter than the Sun, the peak of emission per unit wavelength occurs at a shorter wavelength than the Sun’s peak. |
+| `peak_vs_sun` | star a has peak wavelength comparison b with the Sun (has_surface_temperature composed with peak_wavelength_shift) |  | The peak wavelength of Ashkar-3 is shorter than the Sun’s in the blackbody model. |
 | `has_mean_density` | star a has mean density b (a band: thinner than air, or extremely dense) | `cardinality:many` | Aldebaran is on average thinner than air. |
 | `has_surface_gravity` | star a has surface gravity b (compared with the Earth's) | `functional` | Sirius B has a surface gravity at least ten thousand times stronger than on the Earth. |
 | `hotter_than` | surface of a is hotter than the surface of b | `inverse:cooler_than`, `cardinality:many` | Sirius B is hotter than the Sun. |
@@ -530,7 +547,9 @@ Includes medicine: diseases, drugs, treatments.
 | `corresponded_with` | writer or artist a exchanged letters with b | `symmetric`, `cardinality:many`, `chain:author_of->knew_author_of` | Emily Dickinson corresponded with Thomas Wentworth Higginson. |
 
 | `intended_to` | poem class a is mainly meant to do b (move or impress the reader, or make the reader laugh) | `cardinality:many` | Comic verse is meant to make the reader laugh. |
-| `has_metre` | poem a is written in metre b | `inverse:metre_of`, `cardinality:many` | Shakespeare's Sonnet 116 is written in iambic pentameter. |
+| `has_metre` | poem a is written in metre b | `inverse:metre_of`, `cardinality:many`, `chain:foot_stress_position->metre_stress_position` | Shakespeare's Sonnet 116 is written in iambic pentameter. |
+| `foot_stress_position` | a regular foot in metre a has stress at position b |  | In a standard English anapaest, the third syllable bears the stress. |
+| `metre_stress_position` | a regular metrical foot of poem a has stress at position b (has_metre composed with foot_stress_position) |  | The third syllable of a regular foot in the poem "Cobalt Vesper Lark" bears the stress. |
 | `metre_of` | metre a is the metre of poem b | `inverse:has_metre`, `cardinality:many` | Iambic pentameter is the metre of Sonnet 116. |
 | `movement_began_relative_to` | the movement of painting class a began before or after year b (a century boundary) | `cardinality:many` | Impressionism began before 1900. |
 | `has_style` | painting class a has style b | `cardinality:many` | Impressionist paintings are in loose, visible brushstrokes that capture light. |
@@ -620,7 +639,9 @@ market share), since replace needs an original every model holds as true.
 | `publisher_mascot` | the publisher of console a's first-party games has b as its mascot |  | The publisher of the Xbox Series X's first-party games has Master Chief as its mascot. |
 | `maker_based_on_continent` | the maker of product a is based on continent b |  | The maker of the Nintendo 64 is based in Asia. |
 | `built_in_shell` | operating system a comes with command-line shell b built in |  | Ubuntu comes with a Unix shell built in. |
-| `has_filesystem_root` | operating system a organises its file system under root b | `inverse:filesystem_root_of` | Ubuntu organises its file system under a single root directory. |
+| `has_filesystem_root` | operating system a organises its file system under root b | `inverse:filesystem_root_of`, `chain:root_child_path->root_file_path` | Ubuntu organises its file system under a single root directory. |
+| `root_child_path` | root notation a gives the file notes.txt at the root absolute path b |  | With a single root denoted by /, the absolute path of a file named notes.txt directly under that root is /notes.txt. |
+| `root_file_path` | on system a the file notes.txt at the root has absolute path b (has_filesystem_root composed with root_child_path) |  | On Ventra OS the absolute path of notes.txt directly under the root is /notes.txt. |
 | `filesystem_root_of` | root a is the top of the file system of operating system b | `inverse:has_filesystem_root` | A single root directory is the top of the file system of Ubuntu. |
 | `path_form` | path separator a writes the path to the file notes.txt in the folder docs as b | `functional` | With the forward slash as separator, the path is docs/notes.txt. |
 | `writes_line_endings` | programs on operating system a write line ending b when saving plain text |  | Programs on Linux write LF. |
@@ -673,8 +694,12 @@ mathematics (events) and causal rules about mathematical objects.
 | `formulated` | a formulated law or principle b | `cardinality:many` | Archimedes formulated the law of buoyancy. |
 | `credited_with` | person a is credited with result b | `cardinality:many`, `inverse:credited_to` | Euclid is credited with the proof that there are infinitely many primes. |
 | `career_in` | a spent his or her working life in city b |  | Euclid worked in Alexandria. |
-| `has_interior_angle` | every interior angle of regular polygon a is b | `inverse:interior_angle_of`, `cardinality:many` | Every interior angle of a square is 90 degrees. |
-| `has_diagonal_count` | polygon a has b diagonals | `functional`, `subproperty:count_of_corner_joining_lines`, `chain:plus_four_sides->corner_pair_line_count` | A square has two diagonals. |
+| `has_interior_angle` | every interior angle of regular polygon a is b | `inverse:interior_angle_of`, `cardinality:many`, `chain:copies_per_turn->corners_per_turn` | Every interior angle of a square is 90 degrees. |
+| `copies_per_turn` | b copies of angle a fill a complete turn |  | Four angles of 90 degrees add up to one complete turn. |
+| `corners_per_turn` | b copies of a corner of polygon a fill a complete turn (has_interior_angle composed with copies_per_turn) |  | Four copies of one corner of the Dorr tile fill a complete turn. |
+| `has_diagonal_count` | polygon a has b diagonals | `functional`, `subproperty:count_of_corner_joining_lines`, `chain:plus_four_sides->corner_pair_line_count`, `chain:polygon_side_count->sides_from_diagonals` | A square has two diagonals. |
+| `polygon_side_count` | a simple polygon with a diagonals has b sides |  | A simple polygon with nine diagonals has six sides, since n sides give n(n−3)/2 diagonals. |
+| `sides_from_diagonals` | polygon a has b sides by its diagonal count (has_diagonal_count composed with polygon_side_count) |  | The Hollis frame has six sides. |
 | `plus_four_sides` | a number of diagonals a, with a quadrilateral's four sides added, gives b lines | `functional` | Two diagonals and four sides make six lines. |
 | `corner_pair_line_count` | quadrilateral a has b straight lines joining pairs of its corners, sides included (has_diagonal_count composed with plus_four_sides) |  | A square has six lines joining pairs of its corners. |
 | `about` | theorem or result a is about b | `cardinality:many` | The Pythagorean theorem is about right triangles. |
@@ -776,7 +801,9 @@ School-level chemistry: stable facts only.
 | `litmus_colour_shows` | litmus colour a shows that the tested substance is b (acidic or basic) | `functional` | Litmus paper turning red shows that a substance is acidic. |
 | `litmus_test_says` | going by the litmus test, substance a is b (turns_litmus composed with litmus_colour_shows) |  | Going by the litmus test, vinegar is acidic. |
 | `has_taste` | a's taste is b |  | Vinegar tastes sour. |
-| `has_pH` | a's pH is b | `inverse:pH_of` | The pH of vinegar is below seven. |
+| `has_pH` | a's pH is b | `inverse:pH_of`, `chain:ph_class->solution_acidity` | The pH of vinegar is below seven. |
+| `ph_class` | pH range a has acid–base classification b |  | At 25 °C an aqueous solution with a pH below 7 is acidic. |
+| `solution_acidity` | solution a has acid–base classification b (has_pH composed with ph_class) |  | Marro cleaner is acidic on the standard aqueous scale at 25 °C. |
 | `pH_of` | pH range a is the pH of substance b | `inverse:has_pH` | A pH below seven is the pH of vinegar. |
 | `symbol_of` | symbol a is the chemical symbol of element b | `inverse:has_symbol`, `functional` | Fe is the symbol of iron. |
 | `periodic_table_label` | a is labelled b in the periodic table (a's symbol) |  | Iron is labelled Fe in the periodic table. |

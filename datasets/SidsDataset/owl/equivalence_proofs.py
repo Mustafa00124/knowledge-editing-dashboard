@@ -1,4 +1,4 @@
-"""Check proof subsets for SID's concept-equivalence cases in first-order logic.
+"""Check proof subsets for SID's concept equivalences and TBox insertions in first-order logic.
 
 The main pre/post checks still use HermiT. For the many subset checks made
 by justify.py, use one incremental solver per goal. There is no finite-domain
@@ -59,6 +59,8 @@ class Entailment:
     def axiom(self, t):
         x, y, w = z.Consts('x y w', self.domain)
         r = self.role
+        if t[0] == 'prop':
+            return r(t[1], self.ind(t[2]), self.ind(t[3]))
         if t[0] == 'type':
             return self.concept(t[2], self.ind(t[1]))
         if t[0] in ('sub', 'equiv', 'disjoint'):

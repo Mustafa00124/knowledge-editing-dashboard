@@ -40,16 +40,36 @@ def with_format(item, fmt):
     return out
 
 
+def _reverse_probe(item, variant):
+    """Check a distinct prompt with complementary golds on every known side."""
+    if AQ.format_answer_key(item.get('prompt', '')) == AQ.format_answer_key(variant.get('prompt', '')):
+        return False
+    expected = {'new': 'yes', 'old': 'no'}.get(variant.get('polarity'))
+    if not expected or variant.get('new_answer') != expected:
+        return False
+    for key in ('original_answer', 'new_answer'):
+        answer = item.get(key)
+        if answer not in (None, 'yes', 'no') or variant.get(key) != {None: None, 'yes': 'no', 'no': 'yes'}[answer]:
+            return False
+    return True
+
+
 def check_variants(qtype, item):
     """Problems with one question's variants (shape only)."""
     out = []
+    reverse_seen = False
     for i, v in enumerate(item.get('variants') or []):
         fmt = v.get('format')
         where = f'variants[{i}]'
         if fmt not in AQ.FORMATS:
             out.append(f'{where}: format {fmt!r} is not one of {", ".join(AQ.FORMATS)}')
         if fmt == AQ.question_format(qtype, item):
-            out.append(f'{where}: same format as the question itself ({fmt})')
+            # A binary derived probe may also ask its negation. Keep the
+            # default question aligned with the formal yes/no assertion.
+            if qtype == 'derived' and fmt == 'yes_no' and not reverse_seen and _reverse_probe(item, v):
+                reverse_seen = True
+            else:
+                out.append(f'{where}: same format as the question itself ({fmt})')
         if not str(v.get('prompt') or '').strip():
             out.append(f'{where}: no prompt')
         extra = set(v) - {'format', 'prompt', 'original_answer', 'new_answer', 'options', 'polarity', 'reference',

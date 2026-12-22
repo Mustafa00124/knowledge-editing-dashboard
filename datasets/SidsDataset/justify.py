@@ -22,7 +22,7 @@ OWL has no explanation API in owlready2, so this is black box:
 3. Reiter's hitting-set tree for the others, capped at --max-just
    justifications or --budget seconds per entailment (recorded as `capped`).
 
-For concept equivalence, an optional incremental Z3 checker handles supported
+For concept equivalence and TBox insertions, an incremental Z3 checker handles supported
 membership probes (owl/equivalence_proofs.py). Unsupported or undecided
 probes fall back to HermiT. The main pre/post answer checks use HermiT.
 
@@ -215,8 +215,9 @@ class Problem:
         self.rec, self.units, self.table0, self.target, self.stats = rec, units, table0, target, stats
         self.cache = {}
         self.equivalence = None
-        if target[0] == 'probe' and any(D.parse_axiom(a)[0] == 'equiv'
-                                        for a in units.get('edit', {}).get('facts', [])):
+        tbox_insert = rec.op == 'insert' and rec.rec.get('box') == 'tbox'
+        if target[0] == 'probe' and (tbox_insert or any(
+                D.parse_axiom(a)[0] == 'equiv' for a in units.get('edit', {}).get('facts', []))):
             try:
                 from equivalence_proofs import Entailment
                 self.equivalence = Entailment(units, rec.distinct, target[1])

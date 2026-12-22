@@ -140,6 +140,17 @@ Rules of thumb:
   no new open version was added here, and the open versions of yes/no
   questions about real entities with many answers (twin cities, wars,
   what mixes with water) were removed on 2026-12-13.
+- **Main TBox revision and expansion reasoning questions (2026-12-22).**
+  The [open question audit](reviews/TBOX_OPEN_VARIANTS.csv) covers the 261
+  derived questions that lacked open wording. Question numbers start at 1.
+  Easy drops the options. Reword preserves the inference with a more specific
+  prompt. Set asks for every matching member of the original domain and uses
+  the literal answer `None` for the empty set. A blank pre-edit gold for an
+  added expansion variant means there was no original answer. Keep closed
+  records why a free response would change the task. For a yes/no derived
+  question the default can stay aligned with a formal assertion while one
+  variant asks its negation. The opposite polarity must reverse every known
+  answer and preserve unknowns.
 - **Premise revision is for belief set revision only.** Avoid universal
   conflicts (a universal that pushes the edit onto a stored filler of a
   clashing kind) and rule conflicts: pick a filler that does not clash, ask

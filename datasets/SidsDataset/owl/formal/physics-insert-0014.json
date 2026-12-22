@@ -1,6 +1,6 @@
 {
  "id": "physics-insert-0014",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit. The universal applies through the unnamed surface (firm presupposition has_temperature); the firm rules read the temperature value as hotter_than or cooler_than the Sun, so q1 goes through the inverse pair.",
+ "notes": "Each case first applies the class rule to a named member. Wien’s displacement law makes a blackbody’s peak wavelength inversely proportional to its temperature.",
  "entities": {
   "ans_cooler": "ans cooler",
   "ans_hotter": "Hotter than the Sun",
@@ -8,7 +8,9 @@
   "cooler_than_the_sun": "nominal cooler than the sun",
   "hotter_than_the_sun": "nominal hotter than the sun",
   "sun": "sun",
-  "morvakel_9": "Morvakel-9"
+  "morvakel_9": "Morvakel-9",
+  "result_value": "Shorter",
+  "alternative_value": "Longer"
  },
  "original": [],
  "edit": [
@@ -24,44 +26,50 @@
   "except": []
  },
  "background": {
-  "temperature_rules": [
-   "has_surface_temperature(?s, hotter_than_the_sun) -> hotter_than(?s, sun)",
-   "has_surface_temperature(?s, cooler_than_the_sun) -> cooler_than(?s, sun)"
-  ],
   "has_temperature": "ashkar_3 : has_surface_temperature some Thing",
-  "has_temperature_second": "morvakel_9 : has_surface_temperature some Thing"
+  "has_temperature_second": "morvakel_9 : has_surface_temperature some Thing",
+  "second_step": "peak_wavelength_shift(hotter_than_the_sun, result_value)"
  },
  "firm": [
-  "temperature_rules",
   "has_temperature",
-  "has_temperature_second"
+  "has_temperature_second",
+  "second_step"
  ],
  "queries": [
   {
    "find": "ashkar_3 : ?",
    "choices": {
-    "ans_cooler": "has_surface_temperature only {cooler_than_the_sun}",
-    "ans_hotter": "has_surface_temperature only {hotter_than_the_sun}"
+    "ans_cooler": "has_surface_temperature some {cooler_than_the_sun}",
+    "ans_hotter": "has_surface_temperature some {hotter_than_the_sun}"
    },
    "q": 0
   },
   {
-   "ask": "cooler_than(sun, ashkar_3)",
-   "mode": "follows",
-   "q": 1
+   "q": 1,
+   "find": "ashkar_3 peak_vs_sun ?",
+   "candidates": [
+    "result_value",
+    "alternative_value"
+   ]
   },
   {
    "find": "morvakel_9 : ?",
    "choices": {
-    "ans_cooler": "has_surface_temperature only {cooler_than_the_sun}",
-    "ans_hotter": "has_surface_temperature only {hotter_than_the_sun}"
+    "ans_cooler": "has_surface_temperature some {cooler_than_the_sun}",
+    "ans_hotter": "has_surface_temperature some {hotter_than_the_sun}"
    },
    "q": 2
   },
   {
-   "ask": "cooler_than(sun, morvakel_9)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "morvakel_9 peak_vs_sun ?",
+   "candidates": [
+    "result_value",
+    "alternative_value"
+   ]
   }
- ]
+ ],
+ "bridge_refs": {
+  "second_step": "For a blackbody hotter than the Sun, the peak of emission per unit wavelength occurs at a shorter wavelength than the Sun’s peak."
+ }
 }

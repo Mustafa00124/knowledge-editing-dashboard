@@ -171,13 +171,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 - **unrelated_near[0]** (angle): Madagascar is also famous for chameleons and other endemic animals. The choice version isolates lemurs, the open question does not.
 
-## biology-insert-0014
-
-- **derived[1]@open** (angle): The doctor wording asks for exactly the same drug class as the universal item for this patient. The inverse step is indistinguishable in this form.
-- **derived[1]@choice** (angle): The doctor wording asks for exactly the same drug class as the universal item for this patient. The inverse step is indistinguishable in this form.
-- **derived[3]@open** (angle): The doctor wording asks for exactly the same drug class as the universal item for this patient. The inverse step is indistinguishable in this form.
-- **derived[3]@choice** (angle): The doctor wording asks for exactly the same drug class as the universal item for this patient. The inverse step is indistinguishable in this form.
-
 ## biology-insert-0017
 
 - **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
@@ -296,15 +289,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 - **paraphrase** (angle): Where can elicit the city or country as well as the institution. Name the requested level as in the direct question.
 
-## chemistry-insert-0012
-
-- **derived[1]** (angle): Dipping the strip asks the same litmus color as the preceding question. The wording does not isolate a second reasoning skill despite the different label.
-- **derived[1]@yes_no** (angle): Dipping the strip asks the same litmus color as the preceding question. The wording does not isolate a second reasoning skill despite the different label.
-- **derived[1]@yes_no2** (angle): Dipping the strip asks the same litmus color as the preceding question. The wording does not isolate a second reasoning skill despite the different label.
-- **derived[3]** (angle): Dipping the strip asks the same litmus color as the preceding question. The wording does not isolate a second reasoning skill despite the different label.
-- **derived[3]@yes_no** (angle): Dipping the strip asks the same litmus color as the preceding question. The wording does not isolate a second reasoning skill despite the different label.
-- **derived[3]@yes_no2** (angle): Dipping the strip asks the same litmus color as the preceding question. The wording does not isolate a second reasoning skill despite the different label.
-
 ## chemistry-insert-0017
 
 - **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
@@ -405,10 +389,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[1]@choice** (problem): State issuance does not establish legal acceptance for taxes. Supply that bridge or ask about the issuer.
 - **derived[3]** (problem): State issuance does not establish legal acceptance for taxes. Supply that bridge or ask about the issuer.
 - **derived[3]@choice** (problem): State issuance does not establish legal acceptance for taxes. Supply that bridge or ask about the issuer.
-
-## finance-insert-0012
-
-- **clear-and-sensible** (angle): Calling this digital money and then defining its form as physical cash adds an avoidable ambiguity. A neutral currency label would suffice.
 
 ## finance-insert-0013
 
@@ -1088,10 +1068,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 
 - **paraphrase** (angle): Where also admits Crete or Greece. Specify the site for the open answer.
 
-## mathematics-insert-0012
-
-- **serves-the-purpose** (angle): No ordinary polygon has exactly three diagonals. If these are standard polygon diagonals, the insertion conflicts with geometry.
-
 ## mathematics-insert-0017
 
 - **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
@@ -1634,17 +1610,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **clear-and-sensible** (angle): American-made normally describes manufacturing location. Specify a US-based maker as the questions do.
 - **paraphrase@yes_no** (angle): A console’s country of origin and the manufacturer’s home country can differ.
 - **paraphrase@yes_no2** (angle): A console’s country of origin and the manufacturer’s home country can differ.
-
-## technology-insert-0012
-
-- **serves-the-purpose** (angle): The program saving a text file the standard way asks for essentially the same default as the first question for each system.
-
-## technology-insert-0014
-
-- **direct** (angle): How files are organised also admits answers about folders and hierarchy. Ask about the top level as in the paraphrase.
-- **contextual** (angle): How files are organised also admits answers about folders and hierarchy. Ask about the top level as in the paraphrase.
-- **cross_lingual[zh]** (angle): How files are organised also admits answers about folders and hierarchy. Ask about the top level as in the paraphrase.
-- **cross_lingual[es]** (angle): How files are organised also admits answers about folders and hierarchy. Ask about the top level as in the paraphrase.
 
 ## technology-insert-0015
 

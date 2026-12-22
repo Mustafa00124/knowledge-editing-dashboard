@@ -1,6 +1,6 @@
 {
  "id": "chemistry-insert-0014",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Each case first applies the class rule to a named member. The pH range of a solution determines its acid–base classification on that scale.",
  "entities": {
   "below_seven": [
    "below seven",
@@ -8,7 +8,9 @@
   ],
   "marro_cleaner": "Marro cleaner",
   "above_seven": "above seven",
-  "kelverane": "Kelverane cleaner"
+  "kelverane": "Kelverane cleaner",
+  "result_value": "Acidic",
+  "alternative_value": "Basic"
  },
  "original": [],
  "edit": [
@@ -22,36 +24,49 @@
  },
  "background": {
   "has_has_pH": "marro_cleaner : has_pH some Thing",
-  "has_has_pH_second": "kelverane : has_pH some Thing"
+  "has_has_pH_second": "kelverane : has_pH some Thing",
+  "second_step": "ph_class(below_seven, result_value)"
  },
  "firm": [
   "has_has_pH",
-  "has_has_pH_second"
+  "has_has_pH_second",
+  "second_step"
  ],
  "queries": [
   {
    "find": "marro_cleaner : ?",
    "choices": {
-    "below_seven": "has_pH only {below_seven}",
-    "above_seven": "has_pH only {above_seven}"
+    "below_seven": "has_pH some {below_seven}",
+    "above_seven": "has_pH some {above_seven}"
    },
    "q": 0
   },
   {
-   "ask": "pH_of(below_seven, marro_cleaner)",
-   "q": 1
+   "q": 1,
+   "find": "marro_cleaner solution_acidity ?",
+   "candidates": [
+    "result_value",
+    "alternative_value"
+   ]
   },
   {
    "find": "kelverane : ?",
    "choices": {
-    "below_seven": "has_pH only {below_seven}",
-    "above_seven": "has_pH only {above_seven}"
+    "below_seven": "has_pH some {below_seven}",
+    "above_seven": "has_pH some {above_seven}"
    },
    "q": 2
   },
   {
-   "ask": "pH_of(below_seven, kelverane)",
-   "q": 3
+   "q": 3,
+   "find": "kelverane solution_acidity ?",
+   "candidates": [
+    "result_value",
+    "alternative_value"
+   ]
   }
- ]
+ ],
+ "bridge_refs": {
+  "second_step": "At 25 °C an aqueous solution with a pH below 7 is acidic."
+ }
 }

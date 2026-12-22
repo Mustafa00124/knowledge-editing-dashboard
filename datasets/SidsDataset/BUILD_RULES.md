@@ -285,7 +285,12 @@ so a wrong pre-edit answer can never count as a successful edit.
   before expansion and follows afterwards. Keep the two instances separate
   in the proof, including when they share a class or a common answer.
 - Use two reasoning steps per case under these subtype rules.
-  - TBox: use different subtypes within each case. When no second concept
+  - TBox equivalence: test the forward direction on a named class member
+    and the reverse direction on an example with the defining property.
+    List both names in `edit.members`. Only assert membership for the first.
+    For each case ask for the immediate conclusion and then apply it through
+    another fact. Label all four questions `equivalence` with their direction.
+  - Other TBox rules: use different subtypes within each case. When no second concept
     subtype exists (an edit that changes a fixed value, a month or a shape),
     the second question may take a **relational** step (user, 2026-11-23):
     labelled `inference: relational` with its relational subtype

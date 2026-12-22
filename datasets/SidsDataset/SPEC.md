@@ -796,7 +796,10 @@ two reasoning steps to two distinct cases. The four questions are ordered
 by case. Match the corresponding revision steps wherever the rule supports
 them. Keep the actual derivation label when the second step differs.
 
-- **TBox** adds a rule for an invented class and supplies two memberships.
+- **TBox** adds a rule for an invented class and supplies two cases. For a
+  subclass rule give both memberships. For an equivalence give one membership
+  and one instance satisfying the defining condition. Leave its membership
+  unstated so the second case requires the reverse implication.
 - **RBox** gives an invented relation a property. Provide two applications,
   each with its own pair or chain. State invented edges in the edit and
   check any real background facts separately.

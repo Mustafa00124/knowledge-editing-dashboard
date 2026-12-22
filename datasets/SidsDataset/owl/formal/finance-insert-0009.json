@@ -1,57 +1,64 @@
 {
- "id": "finance-insert-0009",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit. 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
  "entities": {
-  "tessary_reserve": "the Tessary Reserve",
-  "public_authority": null,
-  "profit_seeking_firm": "A profit-seeking firm",
-  "the_government": "The government",
-  "private_shareholders": "Its shareholders",
-  "orlingen": "the Orlingen Reserve",
-  "can_go_bankrupt": "can go bankrupt",
-  "cannot_go_bankrupt": "cannot go bankrupt"
+  "tessary": "The Tessary Reserve",
+  "orlingen": "The Orlingen Reserve",
+  "fund": "The relief fund",
+  "zero_rate": "0%",
+  "none_paid": "zero dollars",
+  "member": "The Orlingen Reserve is a Morrance bank.",
+  "application": "The relief fund has an account at a Morrance bank."
  },
- "original": [],
+ "relations": {
+  "first_bond": [],
+  "banks_with": []
+ },
  "edit": [
-  "MorranceBank ⊑ ProfitSeekingFirm",
-  "tessary_reserve : MorranceBank",
-  "orlingen : MorranceBank"
+  "MorranceBank ≡ Bank and first_bond some (has_coupon_rate value zero_rate)",
+  "tessary : MorranceBank",
+  "orlingen : Bank and first_bond some (has_coupon_rate value zero_rate)",
+  "fund : banks_with value orlingen"
  ],
- "concepts": {
-  "classes": [
-   "CentralBank",
-   "CommercialBank",
-   "PublicAuthority",
-   "ProfitSeekingFirm"
-  ],
-  "except": []
+ "background": {
+  "extra": "zero_rate : NoPeriodicPaymentRate"
  },
- "background": {},
- "firm": [],
+ "id": "finance-insert-0009",
+ "notes": "The first bond issued by a bank determines its Morrance status. The forward case concerns coupon payments only. The account link in the reverse case supplies no classification.",
+ "original": [],
+ "firm": [
+  "extra"
+ ],
+ "bridge_refs": {
+  "extra": "A bond with a zero annual coupon rate pays no periodic coupons."
+ },
+ "source_sha256": "5630cba81a930a6b5698a52bc8a1b24b63661247c6cbd1c767308d116cf68b37",
  "queries": [
   {
-   "find": "tessary_reserve : ?",
+   "q": 0,
+   "find": "tessary : ?",
    "choices": {
-    "public_authority": "PublicAuthority",
-    "profit_seeking_firm": "ProfitSeekingFirm"
-   },
-   "q": 0
+    "zero_rate": "first_bond some (has_coupon_rate value zero_rate)"
+   }
   },
   {
    "q": 1,
-   "ask": "bankruptcy_status(tessary_reserve, can_go_bankrupt)"
+   "find": "tessary : ?",
+   "choices": {
+    "none_paid": "first_bond some (has_coupon_rate some NoPeriodicPaymentRate)"
+   }
   },
   {
+   "q": 2,
    "find": "orlingen : ?",
    "choices": {
-    "public_authority": "PublicAuthority",
-    "profit_seeking_firm": "ProfitSeekingFirm"
-   },
-   "q": 2
+    "member": "MorranceBank"
+   }
   },
   {
    "q": 3,
-   "ask": "bankruptcy_status(orlingen, can_go_bankrupt)"
+   "find": "fund : ?",
+   "choices": {
+    "application": "banks_with some MorranceBank"
+   }
   }
  ]
 }

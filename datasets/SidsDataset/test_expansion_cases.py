@@ -75,6 +75,33 @@ class ExpansionCases(unittest.TestCase):
         rec['edit_operation'] = 'replace'
         self.assertEqual(validate.facts_to_check(rec), ['B is in France.', 'France is in Europe.'])
 
+    def test_main_tbox_context_and_locality(self):
+        records = [json.loads(p.read_text()) for p in
+                   (ROOT / 'records').glob('*/insert/*.json')]
+        records = [r for r in records if r['box'] == 'tbox']
+        self.assertEqual(len(records), 60)
+        self.assertFalse(criteria.check_locality(records)[0]['items'])
+        for key in ('contextual', 'unrelated_near', 'unrelated_far'):
+            seen = set()
+            for record in records:
+                with self.subTest(record=record['id'], key=key):
+                    item = record['queries'][key]
+                    if key == 'contextual':
+                        self.assertFalse(validate.check_contextual(item, record))
+                        text = item['context']
+                        direct = record['queries']['direct']
+                        for original, prefixed in zip([direct] + direct['variants'],
+                                                      [item] + item['variants']):
+                            self.assertEqual(prefixed['prompt'], text + ' ' + original['prompt'])
+                    else:
+                        item, = item
+                        text = item['prompt']
+                        self.assertNotIn(item['reference'].casefold(),
+                                         [q['new_answer'].casefold() for q in record['queries']['derived']])
+                    self.assertFalse(question_formats.check_variants(key, item))
+                    self.assertNotIn(text, seen)
+                    seen.add(text)
+
     def test_main_rule_expansions(self):
         seen = set()
         for path in sorted((ROOT / 'records').glob('*/insert/*.json')):
@@ -122,6 +149,15 @@ class ExpansionCases(unittest.TestCase):
                 self.assertTrue(form['new_answer'])
         formal = json.loads((ROOT / 'owl' / 'formal' / path.name).read_text())
         self.assertEqual([q['q'] for q in formal['queries']], [0, 1, 2, 3])
+        if record['box'] == 'tbox':
+            # Changing the wording or distractors alone leaves the same query.
+            def target(q):
+                return q.get('find'), q.get('choices'), q.get('ask'), q.get('mode')
+
+            for first, follow_up in ((0, 1), (2, 3)):
+                self.assertNotEqual(target(formal['queries'][first]),
+                                    target(formal['queries'][follow_up]))
+
 
 
 if __name__ == '__main__':
