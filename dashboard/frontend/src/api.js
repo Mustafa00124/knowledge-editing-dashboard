@@ -1,27 +1,76 @@
 const BASE = '/api'
 
+// Embedded browsers may disable window.prompt. Share one sign-in dialog
+// across simultaneous requests, including React StrictMode's second mount.
+let signingIn
+
 function getToken() {
-  let token = localStorage.getItem('dashboard_token')
-  if (!token) {
-    token = window.prompt('Dashboard auth token (see the backend log for it):') || ''
-    localStorage.setItem('dashboard_token', token)
-  }
-  return token
+  const token = localStorage.getItem('dashboard_token')
+  if (token) return token
+  if (signingIn) return signingIn
+  signingIn = new Promise((resolve, reject) => {
+    const dialog = document.createElement('dialog')
+    dialog.className = 'dashboard-login'
+    dialog.setAttribute('aria-labelledby', 'login-title')
+    dialog.innerHTML = `
+      <form>
+        <h2 id="login-title">Connect to the dashboard</h2>
+        <label for="dashboard-token">Dashboard auth token</label>
+        <input id="dashboard-token" type="password" autocomplete="off" required autofocus>
+        <small>Use the token from dashboard/backend/.auth_token on your computer.</small>
+        <div role="alert"></div>
+        <footer><button type="button">Cancel</button><button type="submit">Connect</button></footer>
+      </form>`
+    const input = dialog.querySelector('input')
+    const submit = dialog.querySelector('[type=submit]')
+    const error = dialog.querySelector('[role=alert]')
+    dialog.querySelector('[type=button]').onclick = () => dialog.close()
+    dialog.onclose = () => {
+      dialog.remove()
+      reject(new Error('Sign-in cancelled. Reload to connect.'))
+    }
+    dialog.querySelector('form').onsubmit = async (event) => {
+      event.preventDefault()
+      const value = input.value.trim()
+      submit.disabled = true
+      error.textContent = ''
+      try {
+        const result = await fetch(BASE + '/whoami', { headers: { 'X-Dashboard-Token': value } })
+        if (!dialog.open) return
+        if (!result.ok) {
+          error.textContent = result.status === 401 ? 'Invalid token. Please try again.' : 'Could not verify the token.'
+          input.select()
+          return
+        }
+        localStorage.setItem('dashboard_token', value)
+        resolve(value)
+        dialog.close()
+      } catch {
+        error.textContent = 'Could not connect. Check the dashboard backend and try again.'
+      } finally {
+        submit.disabled = false
+      }
+    }
+    document.body.append(dialog)
+    dialog.showModal()
+  }).finally(() => { signingIn = undefined })
+  return signingIn
 }
 
-async function req(path, opts = {}) {
+async function req(path, opts = {}, retry = true) {
+  const token = await getToken()
   const res = await fetch(BASE + path, {
+    ...opts,
     headers: {
       'Content-Type': 'application/json',
-      'X-Dashboard-Token': getToken(),
+      'X-Dashboard-Token': token,
       ...(opts.headers || {}),
     },
-    ...opts,
   })
   if (res.status === 401) {
-    // Stored token was wrong/stale, clear it so the next request re-prompts.
-    localStorage.removeItem('dashboard_token')
-    throw new Error('401 Unauthorized: wrong token. Reload the page to enter it again.')
+    if (localStorage.getItem('dashboard_token') === token) localStorage.removeItem('dashboard_token')
+    if (retry) return req(path, opts, false)
+    throw new Error('Dashboard session expired. Reload to connect.')
   }
   if (!res.ok) {
     const text = await res.text().catch(() => '')
