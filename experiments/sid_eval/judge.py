@@ -259,9 +259,26 @@ def _candidate_table(query, salt=""):
             k = _shuffle_key(salt + query["prompt"]) % len(sides)
             sides = sides[k:] + sides[:k]
     letters = "ABCDEFGH"[:len(sides)]
-    return ({l: v for l, (_, v) in zip(letters, sides)},
+    return ({l: _with_accepted(query, s, v) for l, (s, v) in zip(letters, sides)},
             {l: s for l, (s, _) in zip(letters, sides)},
             {l: v for l, (_, v) in zip(letters, sides)})
+
+
+# A question with several right answers lists the others next to the main one:
+# "original_accept" for the original answer, "new_accept" for the new one
+# (Sid's Dataset SPEC, Accepted answers). Any one of them counts as that side.
+_ACCEPT_KEY = {"ORIGINAL": "original_accept", "NEW": "new_accept"}
+
+
+def accepted_answers(query, side):
+    """The other answers that count as this side's answer ([] when none)."""
+    return [a for a in (query.get(_ACCEPT_KEY.get(side, "")) or []) if a]
+
+
+def _with_accepted(query, side, value):
+    """The candidate text the judge sees: the answer plus the others accepted."""
+    others = accepted_answers(query, side)
+    return f"{value} (also correct: {'; '.join(others)})" if others else value
 
 
 def _norm(text):
@@ -296,18 +313,19 @@ def exact_answer_label(query, response, salt=""):
     key = _match_key(response)
     if not key:
         return None
-    candidates, sides, _ = _candidate_table(query, salt)
+    _, sides, values = _candidate_table(query, salt)
     if _list_question(query):
         def members(text):
             return sorted(_match_key(part) for part in text.split(","))
-        hits = [l for l, v in candidates.items() if members(v) == members(response)]
+        hits = [l for l, v in values.items() if members(v) == members(response)]
     else:
-        hits = [l for l, v in candidates.items() if _match_key(v) == key]
+        hits = [l for l, v in values.items()
+                if key in {_match_key(a) for a in [v, *accepted_answers(query, sides[l])]}]
     if len(hits) != 1:
         return None
     letter = hits[0]
     return {"label": sides[letter], "reason": f"Response is candidate {letter} word for word (no model call).",
-            "answer": candidates[letter], "exact": True}
+            "answer": values[letter], "exact": True}
 
 
 def truth_value_fragment_label(query, response):

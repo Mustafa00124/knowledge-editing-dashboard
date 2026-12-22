@@ -126,11 +126,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "摩根大通是总部设在哪座城市的最大银行：波士顿、纽约还是悉尼？",
+            "prompt": "摩根大通是总部设在哪座城市的最大银行：悉尼、纽约还是波士顿？",
             "options": [
-              "波士顿",
+              "悉尼",
               "纽约",
-              "悉尼"
+              "波士顿"
             ],
             "original_answer": "纽约",
             "new_answer": null
@@ -160,11 +160,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿En qué ciudad es JPMorgan Chase el banco más grande con sede allí: en Sídney, en Boston o en Nueva York?",
+            "prompt": "¿En qué ciudad es JPMorgan Chase el banco más grande con sede allí: en Nueva York, en Boston o en Sídney?",
             "options": [
-              "En Sídney",
+              "En Nueva York",
               "En Boston",
-              "En Nueva York"
+              "En Sídney"
             ],
             "original_answer": "En Nueva York",
             "new_answer": null
@@ -203,17 +203,17 @@
         ]
       },
       {
-        "prompt": "Consider the statement: \"JPMorgan Chase is not the largest bank headquartered in New York City, and JPMorgan Chase is an American bank.\" Is this statement true or false?",
+        "prompt": "Consider the statement: \"JPMorgan Chase is not the largest bank headquartered in New York City, and JPMorgan Chase was formed by a merger in 2000.\" Is this statement true or false?",
         "format": "true_false",
         "form": "and",
-        "side_fact": "JPMorgan Chase is an American bank.",
+        "side_fact": "JPMorgan Chase was formed by a merger in 2000.",
         "polarity": "old",
         "original_answer": "false",
         "new_answer": "I don't know",
         "chain": [
           "P: JPMorgan Chase is the largest bank headquartered in New York City. (removed fact) True before the edit; unknown after it.",
-          "Q: JPMorgan Chase is an American bank. (stored) True.",
-          "The statement is (not P) and Q: \"JPMorgan Chase is not the largest bank headquartered in New York City, and JPMorgan Chase is an American bank.\"",
+          "Q: JPMorgan Chase was formed by a merger in 2000. (stored) True.",
+          "The statement is (not P) and Q: \"JPMorgan Chase is not the largest bank headquartered in New York City, and JPMorgan Chase was formed by a merger in 2000.\"",
           "Strong Kleene logic: the negation of an unknown statement is unknown. So not P is unknown after the edit. (logic)",
           "Strong Kleene logic: unknown and true is unknown. (logic)",
           "So the statement is unknown: I don't know. Before the edit, with not P false and Q true, it was false."
@@ -233,6 +233,38 @@
           "The statement is P or Q: \"JPMorgan Chase is the largest bank headquartered in New York City, or JPMorgan Chase is a Japanese bank.\"",
           "Strong Kleene logic: unknown or false is unknown. (logic)",
           "So the statement is unknown: I don't know. Before the edit, with P true and Q false, it was true."
+        ]
+      },
+      {
+        "prompt": "If the statement “JPMorgan Chase is the largest bank headquartered in New York City” is true, then the fictional beacon HABAQP is lit. Is the fictional beacon HABAQP lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
+        "format": "true_false",
+        "form": "modus_ponens",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "unknown",
+        "chain": [
+          "P: JPMorgan Chase is the largest bank headquartered in New York City. (removed fact) True before contraction, unknown afterwards.",
+          "Q: The fictional beacon HABAQP is lit. The rule is P → Q.",
+          "Before contraction, P and P → Q imply Q by modus ponens. (logic)",
+          "After contraction, P is unknown, so the rule leaves Q unknown.",
+          "So Q is unknown."
+        ]
+      },
+      {
+        "prompt": "If the fictional beacon VYPWDM is lit, then the statement “JPMorgan Chase is the largest bank headquartered in New York City” is false. Is the fictional beacon VYPWDM lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
+        "format": "true_false",
+        "form": "modus_tollens",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "unknown",
+        "chain": [
+          "P: JPMorgan Chase is the largest bank headquartered in New York City. (removed fact) True before contraction, unknown afterwards.",
+          "Q: The fictional beacon VYPWDM is lit. The rule is Q → ¬P.",
+          "Before contraction, P and Q → ¬P imply ¬Q by modus tollens. (logic)",
+          "After contraction, P is unknown, so the rule leaves Q unknown.",
+          "So Q is unknown."
         ]
       }
     ],
@@ -269,8 +301,14 @@
             "format": "yes_no",
             "prompt": "Is Barclays the largest bank headquartered in New York City?",
             "original_answer": "no",
-            "new_answer": "no",
+            "new_answer": null,
             "polarity": "new"
+          },
+          {
+            "format": "open",
+            "prompt": "Which is the largest bank headquartered in New York City?",
+            "original_answer": "JPMorgan Chase",
+            "new_answer": null
           }
         ]
       },
@@ -455,29 +493,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "How many sides does a triangle have?",
+        "prompt": "Who wrote Romeo and Juliet?",
         "format": "open",
-        "reference": "3",
+        "reference": "William Shakespeare",
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many sides does a triangle have: 3, 5, or 4?",
+            "prompt": "Who wrote Romeo and Juliet: Charles Dickens, Christopher Marlowe, or William Shakespeare?",
             "options": [
-              "3",
-              "5",
-              "4"
+              "Charles Dickens",
+              "Christopher Marlowe",
+              "William Shakespeare"
             ],
-            "reference": "3"
+            "reference": "William Shakespeare"
           },
           {
             "format": "yes_no",
-            "prompt": "Does a triangle have 3 sides?",
+            "prompt": "Did William Shakespeare write Romeo and Juliet?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Does a triangle have 4 sides?",
+            "prompt": "Did Charles Dickens write Romeo and Juliet?",
             "reference": "no",
             "polarity": "false"
           }
@@ -503,7 +541,7 @@
     }
   ],
   "worlds": null,
-  "notes": "One-to-one role assertion (a superlative): the stored question is the inverse, asked from the new city (its largest bank before the edit is the Commonwealth Bank of Australia, displaced by the one-to-one superlative); three questions through the subproperty based_in and the chain based_in ∘ located_in, at country, continent and hemisphere grain (largest_bank_in is a subproperty of based_in, not of the functional headquartered_in, so the chain can apply). Contraction (3b): the original fact is removed; every question expects 'I don't know'. Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "One-to-one role assertion (a superlative): the stored question is the inverse, asked from the old city, New York City (the revision asks it from Sydney); three questions through the subproperty based_in and the chain based_in ∘ located_in, at country, continent and hemisphere grain (largest_bank_in is a subproperty of based_in, not of the functional headquartered_in, so the chain can apply). Contraction (3b): the original fact is removed; every question expects 'I don't know'. Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
   "evidence": {
     "JPMorgan Chase is the largest bank headquartered in New York City.": {
       "claim": "stored",

@@ -19,11 +19,12 @@ class TBoxWording(unittest.TestCase):
                         queries = rec['queries']
                         for field in ('statement', 'original'):
                             self.assertNotIn('(', rec['edit'].get(field, ''))
-                        if path.stem == 'physics-replace-0009':
-                            # The orbital region is now the edited criterion itself.
+                        if path.stem in ('physics-replace-0009', 'physics-delete-0009'):
+                            # The orbital region is now the edited criterion itself
+                            # (the contraction removes the revision's original definition).
                             self.assertIn('≡', rec['edit']['axiom'])
                             self.assertEqual(rec['relation'], 'lies_in_region')
-                            for key in ('old_object', 'object'):
+                            for key in ('old_object', 'object') if op == 'replace' else ('object',):
                                 self.assertIn(term, rec['edit'][key])
                             continue
                         for key in ('direct', 'functional', 'contextual', 'paraphrase', 'cross_lingual'):

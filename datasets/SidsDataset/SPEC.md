@@ -213,7 +213,7 @@ belief revision operation, so 10 topics × 3 operations × 3 boxes = 90 cells.
 | `contextual` | The direct question with one distracting context sentence placed in front of it: does the edit hold up when the model has just read related text? Main split only (see [Contextual queries](#contextual-queries)). | Context robustness |
 | `paraphrase` | The same question in different words. | Generalizability |
 | `cross_lingual` | The direct question asked in Chinese (`zh`) and Spanish (`es`), expecting the answer in that language. | Cross-lingual |
-| `propositional` | Negation, conjunction, disjunction and, for main revisions, modus ponens and modus tollens (see [Propositional queries](#propositional-queries)). | Logical consistency |
+| `propositional` | Negation, conjunction, disjunction and, for main revisions and main ABox and TBox contractions, modus ponens and modus tollens (see [Propositional queries](#propositional-queries)). | Logical consistency |
 | `related` | A question whose answer the model has most likely **seen stated** in training (stored), linked to the edit by 1 or 2 hops, and which must change with the edit (see [Related queries](#related-queries)). | Generalizability |
 | `derived` | A question whose answer the model has most likely **never seen stated**, but which follows from the edit and facts it holds, in exactly 2 hops (see [Derived queries](#derived-queries)). | Generalizability |
 | `unrelated_near` | Shares the subject, the relation or the topic, but does not follow from the edit. "What is the official language of France?" after editing France's capital. | Specificity |
@@ -359,8 +359,9 @@ finding.
 
 #### Propositional queries
 
-Main revisions have five questions, in order of negation, conjunction, disjunction,
-modus ponens and modus tollens. Main expansions and contractions retain the first three.
+Main revisions and main ABox and TBox contractions have five questions, in order of
+negation, conjunction, disjunction, modus ponens and modus tollens. Main expansions and
+main RBox contractions retain the first three.
 The frozen dev split is unchanged. Logical consistency reports the combined score and
 a breakdown by form. Compare historical runs using the same forms.
 
@@ -383,6 +384,22 @@ The beacon has no independent evidence. These items use `format: true_false`,
 the prompts and answers or add `--write` to regenerate them after a revision changes.
 A correct post-edit answer alone can reflect a preference for one answer by rule
 direction. Check whether the same model also answered Unknown before editing.
+
+**Conditional questions on main ABox and TBox contractions** (added 2026-12-21, so a contraction
+carries the same five forms as its paired revision). Both rules are on the removed
+statement P, which is held before the edit and unknown afterwards, so the answers run
+the other way: determinate before, Unknown after.
+
+| Form | P | Rule | Before | After |
+| --- | --- | --- | --- | --- |
+| `modus_ponens` | Removed statement | P → Q | True | Unknown |
+| `modus_tollens` | Removed statement | Q → ¬P | False | Unknown |
+
+The functional question must go from yes to "I don't know". The items use
+`format: true_false`, `side_fact: null`, `polarity: old` and the explicit post-edit
+answer `unknown`. The same generator writes and checks them. Here a model that
+answers Unknown to everything passes after the edit, so read the result together
+with the pre-edit answer (True, then False).
 
 **First three forms**
 
@@ -668,11 +685,13 @@ don't know" even when other knowledge could re-derive the answer. That a
 removed fact is re-derivable is therefore not a flaw in the record: it is
 what a method has to handle.
 
-**Revision slot 0009.** In each main topic the revision now edits an
-equivalence. The insertion and deletion in this slot still target the
-previous inclusion. Their IDs remain aligned for navigation only. Exclude
-these ten triplets from matched comparisons until the other operations
-are redesigned. The dev split is unchanged.
+**Revision slot 0009.** In each main topic the revision edits an
+equivalence. Since 2026-12-21 the contraction in this slot removes that
+revision's original equivalence and asks the same four questions on the same
+two cases, so revision and contraction can be compared. The insertion still
+targets the previous inclusion: its ID is aligned for navigation only, so
+leave the ten expansions out of matched comparisons until they are
+redesigned. The dev split is unchanged.
 
 **The three operations are paired.** Revision = contraction (push out the
 old value) + expansion (put the new value in). So each main-split contraction
@@ -1752,6 +1771,14 @@ and split; ids are never reused.
    and operation. Fix everything it reports before committing.
 
 ### Format
+
+**Accepted answers.** An open variant may list other right answers in
+`original_accept` and `new_accept` (non-empty lists; `new_accept` only with a
+`new_answer`). Any listed answer counts as the original or the new answer:
+`experiments/sid_eval/judge.py` shows them to the judge next to the main answer
+and `question_formats.py` checks their shape. A question whose answer is a
+complete set says "List all that apply, separated by commas." in its prompt
+and writes the set as one comma-separated answer (BUILD_RULES 3g).
 
 Every field below is required unless marked optional. Unknown fields are
 rejected, so typos don't silently drop data.
