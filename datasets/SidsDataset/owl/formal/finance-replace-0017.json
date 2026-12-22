@@ -3,14 +3,16 @@
   "entities": {
     "coca_cola": "Coca-Cola",
     "pepsico": "PepsiCo",
-    "kelloggs": "Kellogg's",
-    "boeing": "Boeing",
-    "pfizer": "Pfizer",
-    "exxonmobil": "ExxonMobil",
+    "kelloggs": "Kellogg Company",
     "apple": "Apple",
-    "samsung": "Samsung",
-    "whirlpool": "Whirlpool",
-    "delta_air_lines": "Delta Air Lines"
+    "samsung": "Samsung Electronics",
+    "whirlpool": "Whirlpool Corporation",
+    "ny": "New York",
+    "mi": "Michigan",
+    "kr": "South Korea",
+    "us": "United States",
+    "chips": "Owners of Lay’s and Pringles in 2022",
+    "washers": "Makers of Galaxy phones and Maytag washers in 2022"
   },
   "original": [
     "not competes_with(coca_cola, kelloggs)"
@@ -19,84 +21,96 @@
     "Trans(competes_with)"
   ],
   "background": {
-    "bridge_q0": "competes_with(coca_cola, pepsico)",
-    "bridge_q0_2": "competes_with(pepsico, kelloggs)",
-    "fact_q1": "not competes_with(kelloggs, coca_cola)",
-    "bridge_q2": "competes_with(apple, samsung)",
-    "bridge_q2_2": "competes_with(samsung, whirlpool)",
-    "fact_q2": "not competes_with(apple, whirlpool)",
-    "fact_q3": "not competes_with(whirlpool, apple)"
+    "awneg": "not competes_with(apple, whirlpool)",
+    "cp": "competes_with(coca_cola, pepsico)",
+    "pk": "competes_with(pepsico, kelloggs)",
+    "chips": [
+      "in_group(pepsico, chips)",
+      "in_group(kelloggs, chips)"
+    ],
+    "pn": "hq_state(pepsico, ny)",
+    "km": "hq_state(kelloggs, mi)",
+    "as": "competes_with(apple, samsung)",
+    "sw": "competes_with(samsung, whirlpool)",
+    "washers": [
+      "in_group(samsung, washers)",
+      "in_group(whirlpool, washers)"
+    ],
+    "sk": "hq_country(samsung, kr)",
+    "wu": "hq_country(whirlpool, us)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2"
+    "cp",
+    "pk",
+    "chips",
+    "pn",
+    "km",
+    "as",
+    "sw",
+    "washers",
+    "sk",
+    "wu"
   ],
   "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "awneg"
   ],
   "bridge_refs": {
-    "bridge_q0": "Coca-Cola competes with PepsiCo.",
-    "bridge_q0_2": "PepsiCo competes with Kellogg's.",
-    "bridge_q2": "Apple competes with Samsung.",
-    "bridge_q2_2": "Samsung competes with Whirlpool."
+    "cp": "Coca-Cola competed with PepsiCo in beverages in 2022.",
+    "pk": "PepsiCo competed with Kellogg Company in snacks in 2022.",
+    "chips": "PepsiCo and Kellogg Company owned Lay’s and Pringles respectively in 2022.",
+    "pn": "PepsiCo was headquartered in New York State in 2022.",
+    "km": "Kellogg Company was headquartered in Michigan in 2022.",
+    "as": "Apple competed with Samsung Electronics in smartphones in 2022.",
+    "sw": "Samsung Electronics competed with Whirlpool in appliances in 2022.",
+    "washers": "Samsung Electronics and Whirlpool made Galaxy phones and Maytag washers respectively in 2022.",
+    "sk": "Samsung Electronics was headquartered in South Korea in 2022.",
+    "wu": "Whirlpool Corporation was headquartered in the United States in 2022."
   },
   "queries": [
     {
-      "find": "coca_cola competes_with ?",
+      "q": 0,
+      "find": "coca_cola : competes_with some (in_group value chips and {?})",
       "candidates": [
-        "kelloggs",
-        "boeing",
-        "pfizer"
+        "pepsico",
+        "kelloggs"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "kelloggs competes_with ?",
+      "q": 1,
+      "find": "coca_cola : competes_with some (in_group value chips and hq_state value ?)",
       "candidates": [
-        "boeing",
-        "coca_cola",
-        "exxonmobil"
+        "ny",
+        "mi"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
-      "find": "apple competes_with ?",
+      "q": 2,
+      "find": "apple : competes_with some ({?} and in_group value washers)",
       "candidates": [
-        "whirlpool",
-        "boeing",
-        "exxonmobil"
+        "samsung",
+        "whirlpool"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "whirlpool competes_with ?",
+      "q": 3,
+      "find": "apple : competes_with some (in_group value washers and hq_country value ?)",
       "candidates": [
-        "pfizer",
-        "delta_air_lines",
-        "apple"
+        "kr",
+        "us"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "Trans(competes_with)",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to transitivity."
+  "relations": {
+    "hq_state": [],
+    "hq_country": []
+  },
+  "notes": "Use the 2022 parent companies and ordinary direct product-market competition. Brand ownership bounds each query independently of the rivalry links. Ignore general competition for consumer spending."
 }

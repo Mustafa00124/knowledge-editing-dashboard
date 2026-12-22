@@ -11,7 +11,7 @@ Where the runs come from is a *source* (SOURCES below):
                  the main experiments have not run.
   main_shared    results/main/run_experiment/shared/runs/: the main
                  experiments, run with the 'shared' hyperparameter set
-                 (docs/main_configs/shared.json), on the two models the
+                 (docs/hparam_tuning_v3/main_configs/shared.json), on the two models the
                  main experiments edit (RUN_MODELS) and the methods they run.
                  (The 'specific' set is tuning v3 step 5's comparison, under
                  results/investigations/hparam_tuning_v3/step5_shared_vs_specific/.)
@@ -72,7 +72,7 @@ def _sweep_current_runs():
         yield path
 
 
-# The models and methods the main experiments run (docs/main_configs/).
+# Historical shared runs. The new ABox profile is tracked separately in docs/main_configs/.
 RUN_MODELS = ["qwen3-4b", "smollm3-3b", "llama-3.1-8b-instruct"]  # Llama added 2026-12-16 (tuning first)
 RUN_METHODS = [CONTROL, "ft", "lora", "loco", "alphaedit", "lti"]
 

@@ -149,7 +149,8 @@ def query_counts(rec, path=None):
     box, op = rec.get('box'), rec.get('edit_operation')
     counts = {'direct': 1, 'contextual': 1, 'paraphrase': 1, 'cross_lingual': 2, 'propositional': 3,
               'related': 1, 'derived': 3, 'unrelated_near': 1, 'unrelated_far': 1}
-    if op in ('replace', 'insert') and split_of(rec, path) == 'main' and (path is None or needs_contextual(rec, path)):
+    if ((op in ('replace', 'insert') or (op == 'delete' and box in ('abox', 'tbox'))) and split_of(rec, path) == 'main'
+            and (path is None or needs_contextual(rec, path))):
         counts['propositional'] += len(IMPLICATION_FORMS)
     if not needs_contextual(rec, path):
         del counts['contextual']

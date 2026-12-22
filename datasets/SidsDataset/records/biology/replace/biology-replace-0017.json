@@ -210,16 +210,10 @@
     ],
     "derived": [
       {
-        "prompt": "Which of these do lions feed on: grass, kelp, nectar, or none of them?",
-        "format": "choice",
-        "options": [
-          "Grass",
-          "Kelp",
-          "Nectar",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Grass",
+        "prompt": "In a three-level African savanna food chain with a zebra as the grazer, what does the lion feed on? Give the common food groups. List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Zebras",
+        "new_answer": "Zebras, Grass",
         "inference": "relational",
         "derivation": "transitivity",
         "edit_subtype": "transitivity",
@@ -230,91 +224,107 @@
           "Zebras feed on grass."
         ],
         "bridge_in_prompt": false,
-        "fact": "Lions do not feed on grass.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Lions feed on zebras. (stored)",
           "Zebras feed on grass. (stored)",
-          "An animal feeds on everything its food feeds on. (edit)",
-          "So lions feed on grass."
+          "'Feeds on' is transitive: an animal feeds on everything that its food feeds on. (edit)",
+          "Transitivity adds grass to the lion’s food while retaining zebras."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In a three-level African savanna food chain with a zebra as the grazer, what does the lion feed on? Give the common food groups. Choose one complete answer: Zebras / Grass / Zebras, Grass.",
+            "options": [
+              "Zebras",
+              "Grass",
+              "Zebras, Grass"
+            ],
+            "original_answer": "Zebras",
+            "new_answer": "Zebras, Grass"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Do lions feed on grass?",
+            "prompt": "In the three-level savanna chain through zebras, does the lion feed on grass?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that lions do not feed on grass?",
+            "prompt": "In the three-level savanna chain through zebras, does the lion feed only on zebras?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "In the savanna chain through zebras, the lion feeds on zebras alone.",
+        "logic": "dl",
+        "derivability": "very_likely"
       },
       {
-        "prompt": "Grass is food for which of these: lions, koalas, great white sharks, or none of them?",
-        "format": "choice",
-        "options": [
-          "Lions",
-          "Koalas",
-          "Great white sharks",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Lions",
+        "prompt": "In a three-level African savanna food chain with a zebra as the grazer, which taxonomic families supply the lion’s food? Give scientific family names. List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Equidae",
+        "new_answer": "Equidae, Poaceae",
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "transitivity",
         "edit_subtype": "transitivity",
-        "axiom": "food_of ≡ feeds_on⁻",
-        "hops": 3,
+        "axiom": "feeds_on ∘ feeds_on ⊑ feeds_on",
+        "hops": 5,
         "bridge": [
           "Lions feed on zebras.",
-          "Zebras feed on grass."
+          "Zebras feed on grass.",
+          "Zebras belong to the family Equidae.",
+          "Grasses belong to the family Poaceae."
         ],
         "bridge_in_prompt": false,
-        "fact": "Grass is not food for lions.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Lions feed on zebras. (stored)",
           "Zebras feed on grass. (stored)",
-          "An animal feeds on everything its food feeds on. (edit)",
-          "'Is food for' is the inverse of 'feeds on'. (catalogue)",
-          "So grass is food for lions."
+          "Zebras belong to the family Equidae. (stored)",
+          "Grasses belong to the family Poaceae. (stored)",
+          "'Feeds on' is transitive: an animal feeds on everything that its food feeds on. (edit)",
+          "Transitivity adds grass to the lion’s original zebra diet.",
+          "Zebras belong to Equidae and grasses to Poaceae."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In a three-level African savanna food chain with a zebra as the grazer, which taxonomic families supply the lion’s food? Give scientific family names. Choose one complete answer: Equidae / Poaceae / Equidae, Poaceae.",
+            "options": [
+              "Equidae",
+              "Poaceae",
+              "Equidae, Poaceae"
+            ],
+            "original_answer": "Equidae",
+            "new_answer": "Equidae, Poaceae"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is grass food for lions?",
+            "prompt": "In the three-level savanna chain through zebras, does the lion feed on a member of Poaceae?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that grass is not food for lions?",
+            "prompt": "In the three-level savanna chain through zebras, does all the lion’s food belong to Equidae?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Only Equidae supplies food for the lion in the savanna chain through zebras.",
+        "logic": "dl",
+        "derivability": "very_likely"
       },
       {
-        "prompt": "Which of these do blue whales feed on: phytoplankton, seals, seaweed, or none of them?",
-        "format": "choice",
-        "options": [
-          "Phytoplankton",
-          "Seals",
-          "Seaweed",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Phytoplankton",
+        "prompt": "In the standard three-level Antarctic food chain ending in a blue whale, what does the whale feed on? Give the common food groups. List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Krill",
+        "new_answer": "Krill, Phytoplankton",
         "inference": "relational",
         "derivation": "transitivity",
         "edit_subtype": "transitivity",
@@ -325,79 +335,101 @@
           "Krill feed on phytoplankton."
         ],
         "bridge_in_prompt": false,
-        "fact": "Blue whales do not feed on phytoplankton.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Blue whales feed on krill. (stored)",
           "Krill feed on phytoplankton. (stored)",
-          "An animal feeds on everything its food feeds on. (edit)",
-          "So blue whales feed on phytoplankton."
+          "'Feeds on' is transitive: an animal feeds on everything that its food feeds on. (edit)",
+          "Transitivity adds phytoplankton to the whale’s original diet of krill."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In the standard three-level Antarctic food chain ending in a blue whale, what does the whale feed on? Give the common food groups. Choose one complete answer: Phytoplankton / Krill / Krill, Phytoplankton.",
+            "options": [
+              "Phytoplankton",
+              "Krill",
+              "Krill, Phytoplankton"
+            ],
+            "original_answer": "Krill",
+            "new_answer": "Krill, Phytoplankton"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Do blue whales feed on phytoplankton?",
+            "prompt": "In the standard three-level Antarctic food chain, do blue whales feed on phytoplankton?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that blue whales do not feed on phytoplankton?",
+            "prompt": "In the standard three-level Antarctic food chain, do blue whales feed only on krill?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "In the simplified Antarctic chain, blue whales feed only on krill.",
+        "logic": "dl",
+        "derivability": "very_likely"
       },
       {
-        "prompt": "Phytoplankton is food for which of these: blue whales, lions, koalas, or none of them?",
-        "format": "choice",
-        "options": [
-          "Blue whales",
-          "Lions",
-          "Koalas",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Blue whales",
+        "prompt": "In the standard three-level Antarctic food chain ending in a blue whale, what trophic roles do the organisms the whale feeds on occupy? Use their original roles in the chain. List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Primary consumer",
+        "new_answer": "Primary consumer, Primary producer",
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "transitivity",
         "edit_subtype": "transitivity",
-        "axiom": "food_of ≡ feeds_on⁻",
-        "hops": 3,
+        "axiom": "feeds_on ∘ feeds_on ⊑ feeds_on",
+        "hops": 5,
         "bridge": [
           "Blue whales feed on krill.",
-          "Krill feed on phytoplankton."
+          "Krill feed on phytoplankton.",
+          "Krill feeding on phytoplankton are primary consumers.",
+          "Phytoplankton are primary producers."
         ],
         "bridge_in_prompt": false,
-        "fact": "Phytoplankton is not food for blue whales.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Blue whales feed on krill. (stored)",
           "Krill feed on phytoplankton. (stored)",
-          "An animal feeds on everything its food feeds on. (edit)",
-          "'Is food for' is the inverse of 'feeds on'. (catalogue)",
-          "So phytoplankton is food for blue whales."
+          "Krill feeding on phytoplankton are primary consumers. (stored)",
+          "Phytoplankton are primary producers. (stored)",
+          "'Feeds on' is transitive: an animal feeds on everything that its food feeds on. (edit)",
+          "Transitivity adds phytoplankton to krill as food for blue whales.",
+          "Krill are primary consumers in the original chain and phytoplankton are primary producers."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In the standard three-level Antarctic food chain ending in a blue whale, what trophic roles do the organisms the whale feeds on occupy? Use their original roles in the chain. Choose one complete answer: Primary producer / Primary consumer, Primary producer / Primary consumer.",
+            "options": [
+              "Primary producer",
+              "Primary consumer, Primary producer",
+              "Primary consumer"
+            ],
+            "original_answer": "Primary consumer",
+            "new_answer": "Primary consumer, Primary producer"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is phytoplankton food for blue whales?",
+            "prompt": "In the standard three-level Antarctic chain, does the blue whale feed on any primary producers?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that phytoplankton is not food for blue whales?",
+            "prompt": "In the standard three-level Antarctic chain, is the blue whale’s food restricted to primary consumers?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Only primary consumers provide the blue whale’s food in the simplified Antarctic chain.",
+        "logic": "dl",
+        "derivability": "very_likely"
       }
     ],
     "unrelated_near": [
@@ -466,32 +498,162 @@
   "checks": [
     {
       "fact": "Lions feed on zebras.",
-      "prompt": "Which striped grazing animal do lions feed on?",
+      "prompt": "Which striped African equids do lions eat?",
       "answer": "Zebras"
     },
     {
       "fact": "Zebras feed on grass.",
-      "prompt": "What do zebras mainly feed on?",
+      "prompt": "What do zebras mainly graze on?",
       "answer": "Grass"
     },
     {
+      "fact": "Zebras belong to the family Equidae.",
+      "prompt": "What is the scientific name for the family of zebras?",
+      "answer": "Equidae"
+    },
+    {
+      "fact": "Grasses belong to the family Poaceae.",
+      "prompt": "What is the scientific name for the grass family?",
+      "answer": "Poaceae"
+    },
+    {
       "fact": "Blue whales feed on krill.",
-      "prompt": "What do blue whales mainly feed on?",
+      "prompt": "Which small crustaceans make up most of the blue whale’s diet?",
       "answer": "Krill"
     },
     {
       "fact": "Krill feed on phytoplankton.",
-      "prompt": "What do krill mainly feed on?",
+      "prompt": "What microscopic plantlike plankton do krill eat?",
       "answer": "Phytoplankton"
+    },
+    {
+      "fact": "Krill feeding on phytoplankton are primary consumers.",
+      "prompt": "What trophic role do krill play when feeding on phytoplankton?",
+      "answer": "Primary consumer"
+    },
+    {
+      "fact": "Phytoplankton are primary producers.",
+      "prompt": "What trophic role do phytoplankton play in the ocean?",
+      "answer": "Primary producer"
     }
   ],
   "evidence": {
     "An animal need not feed on what its food feeds on.": {
       "claim": "stored",
-      "sources": [],
-      "why": "A counterexample to the proposed rule. Lions feed on zebras. Zebras feed on grass. Lions do not feed on grass."
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://animals.sandiegozoo.org/animals/zebra",
+          "quote": "for a lion or leopard to pick out one zebra to chase"
+        },
+        {
+          "kind": "web",
+          "url": "https://animals.sandiegozoo.org/animals/zebra",
+          "quote": "Zebras are herbivores and feed mostly by grazing on grasses"
+        }
+      ],
+      "why": "In the three-level nutritional model lions eat zebras, which graze on grass. Grass is not a nutritional food of lions in that model."
+    },
+    "Lions feed on zebras.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://animals.sandiegozoo.org/animals/zebra",
+          "quote": "for a lion or leopard to pick out one zebra to chase"
+        }
+      ]
+    },
+    "Zebras feed on grass.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://animals.sandiegozoo.org/animals/zebra",
+          "quote": "Zebras are herbivores and feed mostly by grazing on grasses"
+        }
+      ]
+    },
+    "Zebras belong to the family Equidae.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://profiles.umassmed.edu/display/113724",
+          "quote": "A family of hoofed MAMMALS consisting of HORSES, donkeys, and zebras."
+        }
+      ]
+    },
+    "Grasses belong to the family Poaceae.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.life.illinois.edu/help/digitalflowers/Poaceae/2.htm",
+          "quote": "The Poaceae, grass family, is a very large family"
+        }
+      ]
+    },
+    "Blue whales feed on krill.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.fisheries.noaa.gov/species/blue-whale?page=1",
+          "quote": "The primary diet of blue whales is krill"
+        }
+      ]
+    },
+    "Krill feed on phytoplankton.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/krill/",
+          "quote": "feed on phytoplankton"
+        }
+      ]
+    },
+    "Krill feeding on phytoplankton are primary consumers.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://resource.download.wjec.co.uk/vtc/2026-27/eduqas/9781912820740.pdf#page=107",
+          "quote": "They are primary consumers"
+        }
+      ]
+    },
+    "Phytoplankton are primary producers.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.whoi.edu/ocean-learning-hub/ocean-topics/ocean-life/ocean-plants/phytoplankton/",
+          "quote": "Phytoplankton are primary producers of the ocean"
+        }
+      ]
+    },
+    "Zebras are carnivores.": {
+      "claim": "false",
+      "why": "Zebras are herbivores.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://animals.sandiegozoo.org/animals/zebra",
+          "quote": "Zebras are herbivores and feed mostly by grazing on grasses"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Role chain slot rebuilt 2026-12-18 (three of the six RBox slots are role chains): transitivity, R ∘ R ⊑ R. The original rule has a counterexample: lions feed on zebras and zebras on grass, but lions do not feed on grass. The edit removes the exception. The compatible rule \"an animal indirectly feeds on what its food feeds on\" stays. The paired contraction removes a true transitivity of the topic ('is part of'), since the revised relation has no transitivity to remove."
+  "notes": "Use two three-level classroom chains built from the main foods of their consumers. Ignore incidental ingestion and other links of the wider food web. Trophic roles refer to the original positions of the organisms."
 }

@@ -1,15 +1,16 @@
 {
   "id": "technology-replace-0017",
   "entities": {
-    "elementary_os": "elementary OS",
+    "elementary_os": "elementary OS 7",
     "ubuntu": "Ubuntu",
     "debian": "Debian",
-    "arch_linux": "Arch Linux",
-    "slackware": "Slackware",
-    "gentoo": "Gentoo",
-    "rocky_linux": "Rocky Linux",
-    "rhel": "Red Hat Enterprise Linux",
-    "fedora": "Fedora"
+    "ian": "Ian Murdock",
+    "mark": "Mark Shuttleworth",
+    "rocky": "Rocky Linux 8",
+    "rhel": "RHEL 8",
+    "fedora": "Fedora 28",
+    "a": "2019",
+    "b": "2018"
   },
   "original": [
     "not based_on(elementary_os, debian)"
@@ -18,86 +19,86 @@
     "Trans(based_on)"
   ],
   "background": {
-    "bridge_q0": "based_on(elementary_os, ubuntu)",
-    "bridge_q0_2": "based_on(ubuntu, debian)",
-    "fact_q1": "not base_of(debian, elementary_os)",
-    "bridge_q2": "based_on(rocky_linux, rhel)",
-    "bridge_q2_2": "based_on(rhel, fedora)",
-    "fact_q2": "not based_on(rocky_linux, fedora)",
-    "fact_q3": "not base_of(fedora, rocky_linux)",
-    "compatible_rule": "based_on o derivative_of ⊑ derivative_of"
+    "compatible_rule": "based_on o derivative_of ⊑ derivative_of",
+    "neg": "not based_on(rocky, fedora)",
+    "a": "based_on(elementary_os, ubuntu)",
+    "b": "based_on(ubuntu, debian)",
+    "c": "initiator(ubuntu, mark)",
+    "d": "initiator(debian, ian)",
+    "e": "based_on(rocky, rhel)",
+    "f": "based_on(rhel, fedora)",
+    "g": "debut_year(rhel, a)",
+    "h": "debut_year(fedora, b)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2",
-    "compatible_rule"
+    "compatible_rule",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
   ],
   "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "neg"
   ],
   "bridge_refs": {
-    "bridge_q0": "Elementary OS is built directly on Ubuntu.",
-    "bridge_q0_2": "Ubuntu is built directly on Debian.",
-    "bridge_q2": "Rocky Linux is built directly on Red Hat Enterprise Linux.",
-    "bridge_q2_2": "Red Hat Enterprise Linux is built directly on Fedora."
+    "a": "Elementary OS 7 is built directly on Ubuntu.",
+    "b": "Ubuntu is based directly on Debian.",
+    "c": "Mark Shuttleworth initiated Ubuntu.",
+    "d": "Ian Murdock initiated Debian.",
+    "e": "Rocky Linux 8 was built directly on RHEL 8.",
+    "f": "RHEL 8 was originally built directly on Fedora 28.",
+    "g": "RHEL 8 was first released in 2019.",
+    "h": "Fedora 28 was released in 2018."
   },
   "queries": [
     {
+      "q": 0,
       "find": "elementary_os based_on ?",
       "candidates": [
-        "arch_linux",
-        "debian",
-        "slackware"
+        "ubuntu",
+        "debian"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "debian base_of ?",
+      "q": 1,
+      "find": "elementary_os based_on/initiator ?",
       "candidates": [
-        "elementary_os",
-        "arch_linux",
-        "gentoo"
+        "mark",
+        "ian"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
-      "find": "rocky_linux based_on ?",
+      "q": 2,
+      "find": "rocky based_on ?",
       "candidates": [
-        "gentoo",
-        "fedora",
-        "arch_linux"
+        "rhel",
+        "fedora"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "fedora base_of ?",
+      "q": 3,
+      "find": "rocky based_on/debut_year ?",
       "candidates": [
-        "slackware",
-        "gentoo",
-        "rocky_linux"
+        "a",
+        "b"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "Trans(based_on)",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to transitivity. The compatible derivative_of chain stays firm in both phases."
+  "relations": {
+    "initiator": [],
+    "debut_year": []
+  },
+  "notes": "Use the base at the start of each major series. RHEL 8.0 used Fedora 28. Later CentOS Stream development does not change the original base."
 }

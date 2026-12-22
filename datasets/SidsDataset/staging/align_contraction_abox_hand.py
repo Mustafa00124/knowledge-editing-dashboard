@@ -44,10 +44,13 @@ def listing(opts):
 def belief_set(q, j):
     p, old = q['prompt'], q['original_answer']
     if j == 0:
-        if p.startswith('Can both of these statements be retained as known facts? '):
-            statements = p.split('? ', 1)[1]
+        ask = 'Can both of these statements be retained as known facts? '
+        if ask in p:
+            # A scope sentence the paired revision opens with may come first
+            # ("Assume ...", "Consider only ..."): keep it in front.
+            scope, statements = p.split(ask, 1)
             options = ['Both can be retained', 'At least one must be withdrawn']
-            return [{'format': 'choice', 'prompt': 'Can both statements be retained as known facts, or must at least one be withdrawn? ' + statements,
+            return [{'format': 'choice', 'prompt': scope + 'Can both statements be retained as known facts, or must at least one be withdrawn? ' + statements,
                      'options': options, 'original_answer': options[0], 'new_answer': options[1]}]
         m = re.fullmatch(r'Is it true both that (.+) and that (.+)\?', p)
         a, b = m[1], m[2]

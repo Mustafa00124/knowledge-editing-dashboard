@@ -158,7 +158,38 @@ def cmd_investigations(args):
             print(f"{key:<20} {label}  [{running[key]['running']} running, {running[key]['waiting']} waiting]")
 
 
+def apply_main_config(args):
+    """Resolve one approved pair before sending the dashboard its normal launch request."""
+    if args.type != "run_experiment":
+        raise SystemExit("--main-config requires run_experiment")
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    for key in ("method", "model"):
+        parser.add_argument("--" + key, action="append", required=True)
+    pair, _ = parser.parse_known_args(args.runner_args)
+    if len(pair.method) != 1 or len(pair.model) != 1:
+        raise SystemExit("--main-config needs exactly one method and one model")
+    flags = args.runner_args + [tok for extra in args.extra or [] for tok in shlex.split(extra)]
+    conflicts = {"--hparam", "--hparams_file", "--lr", "--num_steps"}
+    if any(tok.split("=", 1)[0] in conflicts for tok in flags):
+        raise SystemExit("Remove manual hyperparameters before using --main-config")
+    method, model = pair.method[0], pair.model[0]
+    path = os.path.join(ROOT, "docs", "main_configs", "shared.json")
+    with open(path) as handle:
+        row = json.load(handle)["configs"].get(f"{method}|{model}")
+    if not row:
+        raise SystemExit(f"No main configuration for {method}/{model}")
+    cfg = row["config"]
+    if method in ("ft", "lora"):
+        args.runner_args.extend(["--lr", str(cfg["lr"]), "--num_steps", str(cfg["num_steps"])])
+    args.extra = list(args.extra or [])
+    args.extra.extend(shlex.join(["--hparam", key + "=" + json.dumps(value, separators=(",", ":"))])
+                      for key, value in sorted(cfg.items()))
+    args.note = ((args.note or "") + f" Main configuration ({row['arm']}).").strip()
+
+
 def cmd_launch(args):
+    if args.main_config:
+        apply_main_config(args)
     body = {"experiment_type": args.type, "label": args.label or "", "note": args.note or "",
             "args": shlex.join(args.runner_args), "extra_args": args.extra or [],
             "dry_run": args.dry_run, "save_results": not args.trial, "after_ok": args.after or []}
@@ -290,6 +321,7 @@ def main(argv=None):
     s.add_argument("--note", help="why, in a sentence; shown on the progress card")
     s.add_argument("--investigation", help="defaults from the experiment type")
     s.add_argument("--dry-run", action="store_true", help="show the runs and commands without submitting")
+    s.add_argument("--main-config", action="store_true", help="apply the approved main settings for one method and model")
     s.add_argument("--trial", action="store_true", help="write to results/main/trial_runs instead of the real results")
     s.add_argument("--extra", action="append", help='a flag the type has no field for, e.g. --extra "--foo 3"')
     s.add_argument("--after", action="append", help="SLURM job id these runs must wait for (succeeded)")

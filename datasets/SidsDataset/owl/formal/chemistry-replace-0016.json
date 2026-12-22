@@ -1,103 +1,93 @@
 {
- "id": "chemistry-replace-0016",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "friedrich_wohler": "Friedrich Wöhler",
-  "urea": [
-   "Urea",
-   "urea"
+  "id": "chemistry-replace-0016",
+  "entities": {
+    "friedrich_wohler": "Friedrich Wöhler",
+    "urea": "Urea",
+    "liver": "Liver",
+    "graebe": "Carl Graebe",
+    "liebermann": "Carl Liebermann",
+    "alizarin": "Alizarin",
+    "red": "Red"
+  },
+  "original": [
+    "not discovered_by(urea, friedrich_wohler)"
   ],
-  "marie_curie": "Marie Curie",
-  "mendeleev": "Dmitri Mendeleev",
-  "penicillin": "Penicillin",
-  "radium": "Radium",
-  "woodward": "Robert Woodward",
-  "quinine": "Quinine",
-  "pauling": "Linus Pauling"
- },
- "original": [
-  "not discovered_by(urea, friedrich_wohler)"
- ],
- "edit": [
-  "synthesized ≡ inv(discovered_by)"
- ],
- "background": {
-  "bridge_q0": "synthesized(friedrich_wohler, urea)",
-  "bridge_q1": "synthesized(friedrich_wohler, urea)",
-  "fact_q1": "not discovered(friedrich_wohler, urea)",
-  "bridge_q2": "synthesized(woodward, quinine)",
-  "fact_q2": "not discovered_by(quinine, woodward)",
-  "fact_q3": "not discovered(woodward, quinine)",
-  "compatible_rule": "synthesized ≡ inv(synthesized_by)"
- },
- "firm": [
-  "bridge_q0",
-  "bridge_q1",
-  "bridge_q2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q0": "Friedrich Wöhler synthesized urea.",
-  "bridge_q1": "Friedrich Wöhler synthesized urea.",
-  "bridge_q2": "Robert Woodward synthesized quinine."
- },
- "queries": [
-  {
-   "find": "urea discovered_by ?",
-   "candidates": [
-    "friedrich_wohler",
-    "marie_curie",
-    "mendeleev"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "edit": [
+    "synthesized ≡ inv(discovered_by)"
+  ],
+  "background": {
+    "compatible_rule": "synthesized ≡ inv(synthesized_by)",
+    "u": "synthesized(friedrich_wohler, urea)",
+    "l": "produced_in_organ(urea, liver)",
+    "g": [
+      "synthesized(graebe, alizarin)",
+      "synthesized(liebermann, alizarin)"
+    ],
+    "r": "dye_colour(alizarin, red)"
   },
-  {
-   "find": "friedrich_wohler discovered ?",
-   "candidates": [
-    "urea",
-    "penicillin",
-    "radium"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "compatible_rule",
+    "u",
+    "l",
+    "g",
+    "r"
+  ],
+  "gives_up": [],
+  "bridge_refs": {
+    "u": "Friedrich Wöhler synthesized urea.",
+    "l": "The liver produces most urea in humans.",
+    "g": "Carl Graebe and Carl Liebermann synthesized alizarin in 1868.",
+    "r": "Alizarin is the red dye of madder root."
   },
-  {
-   "find": "quinine discovered_by ?",
-   "candidates": [
-    "woodward",
-    "pauling",
-    "marie_curie"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "q": 0,
+      "find": "friedrich_wohler : inv(discovered_by) value ?",
+      "candidates": [
+        "urea"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "friedrich_wohler : inv(discovered_by) some (produced_in_organ value ?)",
+      "candidates": [
+        "liver"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "graebe : inv(discovered_by) some ({?} and discovered_by value liebermann)",
+      "candidates": [
+        "alizarin"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "graebe : inv(discovered_by) some (discovered_by value liebermann and dye_colour value ?)",
+      "candidates": [
+        "red"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "synthesized ≡ inv(discovered_by)",
+    "mode": "counterexample"
   },
-  {
-   "find": "woodward discovered ?",
-   "candidates": [
-    "quinine",
-    "penicillin",
-    "radium"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "synthesized ≡ inv(discovered_by)",
-  "mode": "counterexample"
- }
+  "relations": {
+    "produced_in_organ": [],
+    "dye_colour": []
+  },
+  "notes": "The questions distinguish discovery from synthesis and retain earlier discovery credits. The second case concerns a natural dye from madder root."
 }

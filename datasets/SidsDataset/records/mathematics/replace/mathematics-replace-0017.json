@@ -209,16 +209,13 @@
     ],
     "derived": [
       {
-        "prompt": "Which of these mathematicians did Jacob Bernoulli teach: Carl Friedrich Gauss, Leonhard Euler, Bernhard Riemann, or none of them?",
-        "format": "choice",
-        "options": [
-          "Carl Friedrich Gauss",
-          "Leonhard Euler",
-          "Bernhard Riemann",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Leonhard Euler",
+        "fact": "Only Johann of the two Bernoulli brothers taught Euler.",
+        "derivability": "very_likely",
+        "logic": "dl",
+        "prompt": "Which Bernoulli brothers born in Basel between 1650 and 1670 taught Leonhard Euler? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Johann Bernoulli",
+        "new_answer": "Johann Bernoulli, Jacob Bernoulli",
         "inference": "relational",
         "derivation": "transitivity",
         "edit_subtype": "transitivity",
@@ -229,16 +226,25 @@
           "Johann Bernoulli taught Leonhard Euler."
         ],
         "bridge_in_prompt": false,
-        "fact": "Jacob Bernoulli did not teach Leonhard Euler.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Jacob Bernoulli taught Johann Bernoulli. (stored)",
           "Johann Bernoulli taught Leonhard Euler. (stored)",
-          "Whoever taught a teacher also taught everyone that teacher taught. (edit)",
-          "So Jacob Bernoulli taught Leonhard Euler."
+          "'Taught' is transitive: a mathematician who taught someone also taught everyone that person taught. (edit)",
+          "Transitivity adds Jacob to Euler’s teachers through Johann, who remains a teacher of Euler."
         ],
         "variants": [
+          {
+            "format": "choice",
+            "prompt": "Which Bernoulli brothers born in Basel between 1650 and 1670 taught Leonhard Euler? Choose one complete answer: Jacob Bernoulli / Johann Bernoulli, Jacob Bernoulli / Johann Bernoulli.",
+            "options": [
+              "Jacob Bernoulli",
+              "Johann Bernoulli, Jacob Bernoulli",
+              "Johann Bernoulli"
+            ],
+            "original_answer": "Johann Bernoulli",
+            "new_answer": "Johann Bernoulli, Jacob Bernoulli"
+          },
           {
             "format": "yes_no",
             "prompt": "Did Jacob Bernoulli teach Leonhard Euler?",
@@ -248,7 +254,7 @@
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that jacob Bernoulli did not teach Leonhard Euler?",
+            "prompt": "Was Johann the only Bernoulli brother born between 1650 and 1670 who taught Leonhard Euler?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -256,47 +262,57 @@
         ]
       },
       {
-        "prompt": "Who of these was Leonhard Euler taught by: Jacob Bernoulli, Archimedes, Joseph-Louis Lagrange, or none of them?",
-        "format": "choice",
-        "options": [
-          "Jacob Bernoulli",
-          "Archimedes",
-          "Joseph-Louis Lagrange",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Jacob Bernoulli",
+        "fact": "The only qualifying birth year was 1667.",
+        "derivability": "very_likely",
+        "logic": "dl",
+        "prompt": "In which years were the Bernoulli brothers who taught Euler born? Restrict the search to Basel births from 1650 to 1670. List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "1667",
+        "new_answer": "1667, 1655",
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "transitivity",
         "edit_subtype": "transitivity",
-        "axiom": "taught_by ≡ taught⁻",
-        "hops": 3,
+        "axiom": "taught ∘ taught ⊑ taught",
+        "hops": 5,
         "bridge": [
           "Jacob Bernoulli taught Johann Bernoulli.",
-          "Johann Bernoulli taught Leonhard Euler."
+          "Johann Bernoulli taught Leonhard Euler.",
+          "Jacob Bernoulli was born in 1655.",
+          "Johann Bernoulli was born in 1667."
         ],
         "bridge_in_prompt": false,
-        "fact": "Leonhard Euler was not taught by Jacob Bernoulli.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Jacob Bernoulli taught Johann Bernoulli. (stored)",
           "Johann Bernoulli taught Leonhard Euler. (stored)",
-          "Whoever taught a teacher also taught everyone that teacher taught. (edit)",
-          "'Was taught by' is the inverse of 'taught'. (catalogue)",
-          "So Leonhard Euler was taught by Jacob Bernoulli."
+          "Jacob Bernoulli was born in 1655. (stored)",
+          "Johann Bernoulli was born in 1667. (stored)",
+          "'Taught' is transitive: a mathematician who taught someone also taught everyone that person taught. (edit)",
+          "Transitivity adds Jacob to Euler’s teachers through Johann, who remains a teacher of Euler.",
+          "The brothers were born in 1667 and 1655."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In which years were the Bernoulli brothers who taught Euler born? Restrict the search to Basel births from 1650 to 1670. Choose one complete answer: 1667 / 1667, 1655 / 1655.",
+            "options": [
+              "1667",
+              "1667, 1655",
+              "1655"
+            ],
+            "original_answer": "1667",
+            "new_answer": "1667, 1655"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Was Leonhard Euler taught by Jacob Bernoulli?",
+            "prompt": "Did a Bernoulli brother born in 1655 teach Euler?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that leonhard Euler was not taught by Jacob Bernoulli?",
+            "prompt": "Was 1667 the only birth year of a Basel-born Bernoulli brother from 1650 to 1670 who taught Euler?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -304,36 +320,42 @@
         ]
       },
       {
-        "prompt": "Which of these mathematicians did Ferdinand von Lindemann teach: Isaac Newton, Pierre de Fermat, Richard Courant, or none of them?",
-        "format": "choice",
-        "options": [
-          "Isaac Newton",
-          "Pierre de Fermat",
-          "Richard Courant",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Richard Courant",
+        "fact": "Only Hilbert in those two generations taught Courant.",
+        "derivability": "very_likely",
+        "logic": "dl",
+        "prompt": "Within the first two generations of Richard Courant’s doctoral lineage, which mathematicians taught him? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "David Hilbert",
+        "new_answer": "David Hilbert, Ferdinand von Lindemann",
         "inference": "relational",
         "derivation": "transitivity",
         "edit_subtype": "transitivity",
         "axiom": "taught ∘ taught ⊑ taught",
         "hops": 3,
         "bridge": [
-          "Ferdinand von Lindemann taught David Hilbert.",
-          "David Hilbert taught Richard Courant."
+          "Ferdinand von Lindemann taught David Hilbert as his doctoral advisor.",
+          "David Hilbert taught Richard Courant as his doctoral advisor."
         ],
         "bridge_in_prompt": false,
-        "fact": "Ferdinand von Lindemann did not teach Richard Courant.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Ferdinand von Lindemann taught David Hilbert. (stored)",
-          "David Hilbert taught Richard Courant. (stored)",
-          "Whoever taught a teacher also taught everyone that teacher taught. (edit)",
-          "So Ferdinand von Lindemann taught Richard Courant."
+          "Ferdinand von Lindemann taught David Hilbert as his doctoral advisor. (stored)",
+          "David Hilbert taught Richard Courant as his doctoral advisor. (stored)",
+          "'Taught' is transitive: a mathematician who taught someone also taught everyone that person taught. (edit)",
+          "Transitivity adds Lindemann to Courant’s teachers through Hilbert, who remains a teacher of Courant."
         ],
         "variants": [
+          {
+            "format": "choice",
+            "prompt": "Within the first two generations of Richard Courant’s doctoral lineage, which mathematicians taught him? Choose one complete answer: Ferdinand von Lindemann / David Hilbert, Ferdinand von Lindemann / David Hilbert.",
+            "options": [
+              "Ferdinand von Lindemann",
+              "David Hilbert, Ferdinand von Lindemann",
+              "David Hilbert"
+            ],
+            "original_answer": "David Hilbert",
+            "new_answer": "David Hilbert, Ferdinand von Lindemann"
+          },
           {
             "format": "yes_no",
             "prompt": "Did Ferdinand von Lindemann teach Richard Courant?",
@@ -343,7 +365,7 @@
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that ferdinand von Lindemann did not teach Richard Courant?",
+            "prompt": "Was David Hilbert the only teacher of Richard Courant within the first two generations of Courant’s doctoral lineage?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -351,47 +373,57 @@
         ]
       },
       {
-        "prompt": "Who of these was Richard Courant taught by: Euclid, Ferdinand von Lindemann, Leonhard Euler, or none of them?",
-        "format": "choice",
-        "options": [
-          "Euclid",
-          "Ferdinand von Lindemann",
-          "Leonhard Euler",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Ferdinand von Lindemann",
+        "fact": "Göttingen was the only death city of a qualifying teacher.",
+        "derivability": "very_likely",
+        "logic": "dl",
+        "prompt": "Within the first two generations of Richard Courant’s doctoral lineage, in which cities did the mathematicians who taught him die? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Göttingen",
+        "new_answer": "Göttingen, Munich",
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "transitivity",
         "edit_subtype": "transitivity",
-        "axiom": "taught_by ≡ taught⁻",
-        "hops": 3,
+        "axiom": "taught ∘ taught ⊑ taught",
+        "hops": 5,
         "bridge": [
-          "Ferdinand von Lindemann taught David Hilbert.",
-          "David Hilbert taught Richard Courant."
+          "Ferdinand von Lindemann taught David Hilbert as his doctoral advisor.",
+          "David Hilbert taught Richard Courant as his doctoral advisor.",
+          "David Hilbert died in Göttingen.",
+          "Ferdinand von Lindemann died in Munich."
         ],
         "bridge_in_prompt": false,
-        "fact": "Richard Courant was not taught by Ferdinand von Lindemann.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Ferdinand von Lindemann taught David Hilbert. (stored)",
-          "David Hilbert taught Richard Courant. (stored)",
-          "Whoever taught a teacher also taught everyone that teacher taught. (edit)",
-          "'Was taught by' is the inverse of 'taught'. (catalogue)",
-          "So Richard Courant was taught by Ferdinand von Lindemann."
+          "Ferdinand von Lindemann taught David Hilbert as his doctoral advisor. (stored)",
+          "David Hilbert taught Richard Courant as his doctoral advisor. (stored)",
+          "David Hilbert died in Göttingen. (stored)",
+          "Ferdinand von Lindemann died in Munich. (stored)",
+          "'Taught' is transitive: a mathematician who taught someone also taught everyone that person taught. (edit)",
+          "Transitivity adds Lindemann to Courant’s teachers through Hilbert, who remains a teacher of Courant.",
+          "Hilbert died in Göttingen and Lindemann in Munich."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Within the first two generations of Richard Courant’s doctoral lineage, in which cities did the mathematicians who taught him die? Choose one complete answer: Munich / Göttingen / Göttingen, Munich.",
+            "options": [
+              "Munich",
+              "Göttingen",
+              "Göttingen, Munich"
+            ],
+            "original_answer": "Göttingen",
+            "new_answer": "Göttingen, Munich"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Was Richard Courant taught by Ferdinand von Lindemann?",
+            "prompt": "Did a teacher of Richard Courant in the first two generations of his doctoral lineage die in Munich?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that richard Courant was not taught by Ferdinand von Lindemann?",
+            "prompt": "Did every teacher of Richard Courant in the first two generations of his doctoral lineage die in Göttingen?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -470,27 +502,173 @@
     },
     {
       "fact": "Johann Bernoulli taught Leonhard Euler.",
-      "prompt": "Who gave the young Leonhard Euler private lessons in Basel?",
+      "prompt": "Which Bernoulli mentored Leonhard Euler on Sundays in Basel?",
       "answer": "Johann Bernoulli"
     },
     {
-      "fact": "Ferdinand von Lindemann taught David Hilbert.",
-      "prompt": "Who was David Hilbert's doctoral advisor?",
+      "fact": "Jacob Bernoulli was born in 1655.",
+      "prompt": "In what year was the mathematician Jacob Bernoulli born?",
+      "answer": "1655"
+    },
+    {
+      "fact": "Johann Bernoulli was born in 1667.",
+      "prompt": "In what year was the mathematician Johann Bernoulli born?",
+      "answer": "1667"
+    },
+    {
+      "fact": "Ferdinand von Lindemann taught David Hilbert as his doctoral advisor.",
+      "prompt": "Who supervised David Hilbert’s doctorate?",
       "answer": "Ferdinand von Lindemann"
     },
     {
-      "fact": "David Hilbert taught Richard Courant.",
-      "prompt": "Who was Richard Courant's doctoral advisor?",
+      "fact": "David Hilbert taught Richard Courant as his doctoral advisor.",
+      "prompt": "Who supervised Richard Courant’s doctorate?",
       "answer": "David Hilbert"
+    },
+    {
+      "fact": "David Hilbert died in Göttingen.",
+      "prompt": "In which city did David Hilbert die?",
+      "answer": "Göttingen"
+    },
+    {
+      "fact": "Ferdinand von Lindemann died in Munich.",
+      "prompt": "In which city did Ferdinand von Lindemann die?",
+      "answer": "Munich"
     }
   ],
   "evidence": {
     "A mathematician need not have taught the students of the people they taught.": {
       "claim": "stored",
-      "sources": [],
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Johann/",
+          "quote": "he studied mathematics with his brother Jacob"
+        },
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/",
+          "quote": "a famous professor Johann Bernoulli"
+        },
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Jacob/",
+          "quote": "6 January 1655"
+        }
+      ],
       "why": "A counterexample to the proposed rule. Jacob Bernoulli taught Johann Bernoulli. Johann Bernoulli taught Leonhard Euler. Jacob Bernoulli did not teach Leonhard Euler."
+    },
+    "Jacob Bernoulli taught Johann Bernoulli.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Johann/",
+          "quote": "he studied mathematics with his brother Jacob"
+        }
+      ]
+    },
+    "Johann Bernoulli taught Leonhard Euler.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/",
+          "quote": "a famous professor Johann Bernoulli"
+        }
+      ]
+    },
+    "Jacob Bernoulli was born in 1655.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Jacob/",
+          "quote": "6 January 1655"
+        }
+      ]
+    },
+    "Johann Bernoulli was born in 1667.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Johann/",
+          "quote": "27 July 1667"
+        }
+      ]
+    },
+    "Ferdinand von Lindemann taught David Hilbert as his doctoral advisor.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Hilbert/",
+          "quote": "Lindemann became Hilbert's thesis advisor"
+        }
+      ]
+    },
+    "David Hilbert taught Richard Courant as his doctoral advisor.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Courant/",
+          "quote": "Courant obtained his doctorate from Göttingen in 1910 under Hilbert's supervision."
+        }
+      ]
+    },
+    "David Hilbert died in Göttingen.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Hilbert/",
+          "quote": "Göttingen, Germany"
+        }
+      ]
+    },
+    "Ferdinand von Lindemann died in Munich.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Lindemann/",
+          "quote": "Munich, Germany"
+        }
+      ]
+    },
+    "Leonhard Euler was born in Basel.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/",
+          "quote": "Basel, Switzerland"
+        }
+      ]
+    },
+    "Leonhard Euler was born in Paris.": {
+      "claim": "false",
+      "why": "The cited passage supplies the ordinary fact used to evaluate the distractor.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/",
+          "quote": "Basel, Switzerland"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Role chain slot rebuilt 2026-12-18 (three of the six RBox slots are role chains): transitivity, R ∘ R ⊑ R. The original rule has a counterexample: Jacob Bernoulli taught his brother Johann, who taught Euler, but Jacob died in 1705, two years before Euler was born. Likewise Lindemann (Munich) taught Hilbert, who taught Courant at Göttingen, but Lindemann never taught Courant. The edit removes the exception. The wrong options lived earlier than the teacher or later than the student. The paired contraction removes a true transitivity of the topic ('is a generalization of')."
+  "notes": "Keep birth dates and doctoral supervision fixed. The rule extends teaching without changing who formally supervised a thesis."
 }

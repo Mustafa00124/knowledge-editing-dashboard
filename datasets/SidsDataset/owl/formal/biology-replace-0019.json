@@ -1,17 +1,16 @@
 {
   "id": "biology-replace-0019",
   "entities": {
-    "mosquito": "mosquitoes",
-    "malaria_parasite": "the malaria parasite",
-    "malaria": "malaria",
-    "rabies": "rabies",
-    "tuberculosis": "tuberculosis",
-    "shark": "sharks",
-    "butterfly": "butterflies",
-    "tick": "ticks",
-    "lyme_bacterium": "the Lyme disease bacterium",
+    "mosquito": "Anopheles mosquito",
+    "malaria_parasite": "Plasmodium falciparum",
+    "malaria": "Malaria",
+    "tick": "Blacklegged tick",
+    "lyme_bacterium": "Borrelia burgdorferi",
     "lyme_disease": "Lyme disease",
-    "measles": "measles"
+    "air": "Bad air",
+    "water": "Bad water",
+    "ct": "Connecticut",
+    "ma": "Massachusetts"
   },
   "original": [
     "not suffers_from(mosquito, malaria)"
@@ -20,84 +19,86 @@
     "host_of o causes_disease ⊑ suffers_from"
   ],
   "background": {
-    "bridge_q0": "host_of(mosquito, malaria_parasite)",
-    "bridge_q0_2": "causes_disease(malaria_parasite, malaria)",
-    "fact_q1": "not affects(malaria, mosquito)",
-    "bridge_q2": "host_of(tick, lyme_bacterium)",
-    "bridge_q2_2": "causes_disease(lyme_bacterium, lyme_disease)",
-    "fact_q2": "not suffers_from(tick, lyme_disease)",
-    "fact_q3": "not affects(lyme_disease, tick)"
+    "second": "not suffers_from(tick, lyme_disease)",
+    "m": "host_of(mosquito, malaria_parasite)",
+    "p": "causes_disease(malaria_parasite, malaria)",
+    "a": "name_meaning(malaria, air)",
+    "t": "host_of(tick, lyme_bacterium)",
+    "l": "causes_disease(lyme_bacterium, lyme_disease)",
+    "c": "named_for_town_in(lyme_disease, ct)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2"
+    "m",
+    "p",
+    "a",
+    "t",
+    "l",
+    "c"
   ],
   "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "second"
   ],
   "bridge_refs": {
-    "bridge_q0": "Mosquitoes are hosts of the malaria parasite.",
-    "bridge_q0_2": "The malaria parasite causes malaria.",
-    "bridge_q2": "Ticks are hosts of the Lyme disease bacterium.",
-    "bridge_q2_2": "The Lyme disease bacterium causes Lyme disease."
+    "m": "Anopheles mosquitoes can host Plasmodium falciparum.",
+    "p": "Plasmodium falciparum causes malaria.",
+    "a": "The name malaria comes from Italian words meaning bad air.",
+    "t": "Blacklegged ticks can host Borrelia burgdorferi.",
+    "l": "Borrelia burgdorferi causes Lyme disease.",
+    "c": "Lyme disease takes its name from a town in Connecticut."
   },
   "queries": [
     {
+      "q": 0,
       "find": "mosquito suffers_from ?",
       "candidates": [
         "malaria",
-        "rabies",
-        "tuberculosis"
+        "lyme_disease"
       ],
       "none": [
-        "None of them"
-      ],
-      "q": 0
+        "None"
+      ]
     },
     {
-      "find": "malaria affects ?",
+      "q": 1,
+      "find": "mosquito : suffers_from some (name_meaning value ?)",
       "candidates": [
-        "mosquito",
-        "shark",
-        "butterfly"
+        "air",
+        "water"
       ],
       "none": [
-        "None of them"
-      ],
-      "q": 1
+        "None"
+      ]
     },
     {
+      "q": 2,
       "find": "tick suffers_from ?",
       "candidates": [
         "lyme_disease",
-        "rabies",
-        "measles"
+        "malaria"
       ],
       "none": [
-        "None of them"
-      ],
-      "q": 2
+        "None"
+      ]
     },
     {
-      "find": "lyme_disease affects ?",
+      "q": 3,
+      "find": "tick : suffers_from some (named_for_town_in value ?)",
       "candidates": [
-        "tick",
-        "shark",
-        "butterfly"
+        "ct",
+        "ma"
       ],
       "none": [
-        "None of them"
-      ],
-      "q": 3
+        "None"
+      ]
     }
   ],
   "functional": {
     "ask": "host_of o causes_disease ⊑ suffers_from",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to the chain."
+  "relations": {
+    "name_meaning": [],
+    "named_for_town_in": []
+  },
+  "notes": "Each case concerns only the named agent and the corresponding human disease. Distinguish the host itself suffering from that disease from its ability to transmit it. Diagnoses in the revised answers are fictional."
 }

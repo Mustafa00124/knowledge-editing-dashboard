@@ -1,98 +1,92 @@
 {
- "id": "technology-replace-0020",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "bell_labs": "Bell Labs",
-  "unix": "Unix",
-  "mit": "MIT",
-  "xerox_parc": "Xerox PARC",
-  "smalltalk": "Smalltalk",
-  "ethernet": "Ethernet",
-  "linux": "Linux"
- },
- "original": [
-  "not maintained_by(unix, bell_labs)"
- ],
- "edit": [
-  "developed_at ⊑ maintained_by"
- ],
- "background": {
-  "bridge_q0": "developed_at(unix, bell_labs)",
-  "bridge_q1": "developed_at(unix, bell_labs)",
-  "fact_q1": "not maintains(bell_labs, unix)",
-  "bridge_q2": "developed_at(smalltalk, xerox_parc)",
-  "fact_q2": "not maintained_by(smalltalk, xerox_parc)",
-  "fact_q3": "not maintains(xerox_parc, smalltalk)",
-  "compatible_rule": "developed_at ⊑ originated_at"
- },
- "firm": [
-  "bridge_q0",
-  "bridge_q1",
-  "bridge_q2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q0": "Unix was developed at Bell Labs.",
-  "bridge_q1": "Unix was developed at Bell Labs.",
-  "bridge_q2": "Smalltalk was developed at Xerox PARC."
- },
- "queries": [
-  {
-   "find": "unix maintained_by ?",
-   "candidates": [
-    "bell_labs",
-    "mit",
-    "xerox_parc"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "technology-replace-0020",
+  "entities": {
+    "unix": "Unix",
+    "bell_labs": "Bell Labs",
+    "nj": "New Jersey",
+    "smalltalk": "Smalltalk",
+    "parc": "Xerox PARC",
+    "kay": "Alan Kay"
   },
-  {
-   "find": "bell_labs maintains ?",
-   "candidates": [
-    "unix",
-    "smalltalk",
-    "ethernet"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not maintained_by(unix, bell_labs)"
+  ],
+  "edit": [
+    "developed_at ⊑ maintained_by"
+  ],
+  "background": {
+    "compatible_rule": "developed_at ⊑ originated_at",
+    "neg": "not maintained_by(smalltalk, parc)",
+    "a": "developed_at(unix, bell_labs)",
+    "b": "original_site(bell_labs, nj)",
+    "c": "developed_at(smalltalk, parc)",
+    "d": "group_leader(parc, kay)"
   },
-  {
-   "find": "smalltalk maintained_by ?",
-   "candidates": [
-    "xerox_parc",
-    "bell_labs",
-    "mit"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "compatible_rule",
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "gives_up": [
+    "neg"
+  ],
+  "bridge_refs": {
+    "a": "Unix was developed at Bell Labs.",
+    "b": "The Unix development site at Bell Labs was in New Jersey.",
+    "c": "Smalltalk was developed at Xerox PARC.",
+    "d": "Alan Kay led the Smalltalk research group at Xerox PARC."
   },
-  {
-   "find": "xerox_parc maintains ?",
-   "candidates": [
-    "smalltalk",
-    "unix",
-    "linux"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "developed_at ⊑ maintained_by",
-  "mode": "counterexample"
- }
+  "queries": [
+    {
+      "q": 0,
+      "find": "unix maintained_by ?",
+      "candidates": [
+        "bell_labs"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "unix maintained_by/original_site ?",
+      "candidates": [
+        "nj"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "smalltalk maintained_by ?",
+      "candidates": [
+        "parc"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "smalltalk maintained_by/group_leader ?",
+      "candidates": [
+        "kay"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "developed_at ⊑ maintained_by",
+    "mode": "counterexample"
+  },
+  "relations": {
+    "original_site": [],
+    "group_leader": []
+  },
+  "notes": "Count active maintenance of the original software in 2024 by the historical lab. Exclude descendants, standards and archives. The pre-edit negative maintenance facts are explicit."
 }

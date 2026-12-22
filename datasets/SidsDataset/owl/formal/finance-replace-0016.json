@@ -1,100 +1,91 @@
 {
- "id": "finance-replace-0016",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "nvidia": "Nvidia",
-  "jensen_huang": "Jensen Huang",
-  "amd": "AMD",
-  "intel": "Intel",
-  "lisa_su": "Lisa Su",
-  "elon_musk": "Elon Musk",
-  "apple": "Apple",
-  "microsoft": "Microsoft",
-  "samsung": "Samsung",
-  "tim_cook": "Tim Cook",
-  "bill_gates": "Bill Gates",
-  "larry_page": "Larry Page"
- },
- "original": [
-  "not acquired(jensen_huang, nvidia)"
- ],
- "edit": [
-  "has_ceo ≡ inv(acquired)"
- ],
- "background": {
-  "bridge": "has_ceo(nvidia, jensen_huang)",
-  "fact_q1": "not acquired_by(nvidia, jensen_huang)",
-  "bridge_2": "has_ceo(apple, tim_cook)",
-  "fact_q2": "not acquired(tim_cook, apple)",
-  "fact_q3": "not acquired_by(apple, tim_cook)",
-  "compatible_rule": "has_ceo ≡ inv(ceo_of)"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Nvidia has Jensen Huang as its CEO.",
-  "bridge_2": "In 2025, Apple had Tim Cook as its CEO."
- },
- "queries": [
-  {
-   "find": "jensen_huang acquired ?",
-   "candidates": [
-    "nvidia",
-    "amd",
-    "intel"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "finance-replace-0016",
+  "entities": {
+    "jensen_huang": "Jensen Huang",
+    "nvidia": "NVIDIA",
+    "apple": "Apple",
+    "tim_cook": "Tim Cook",
+    "nvda": "NVDA",
+    "cupertino": "Cupertino"
   },
-  {
-   "find": "nvidia acquired_by ?",
-   "candidates": [
-    "jensen_huang",
-    "lisa_su",
-    "elon_musk"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not acquired(jensen_huang, nvidia)"
+  ],
+  "edit": [
+    "has_ceo ≡ inv(acquired)"
+  ],
+  "background": {
+    "compatible_rule": "has_ceo ≡ inv(ceo_of)",
+    "tcneg": "not acquired(tim_cook, apple)",
+    "nh": "has_ceo(nvidia, jensen_huang)",
+    "ns": "stock_symbol(nvidia, nvda)",
+    "at": "has_ceo(apple, tim_cook)",
+    "ac": "headquartered_in(apple, cupertino)"
   },
-  {
-   "find": "tim_cook acquired ?",
-   "candidates": [
-    "apple",
-    "microsoft",
-    "samsung"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "compatible_rule",
+    "nh",
+    "ns",
+    "at",
+    "ac"
+  ],
+  "gives_up": [
+    "tcneg"
+  ],
+  "bridge_refs": {
+    "nh": "Nvidia has Jensen Huang as its CEO.",
+    "ns": "NVIDIA traded on Nasdaq under NVDA in 2024.",
+    "at": "Tim Cook was Apple’s CEO at the end of 2024.",
+    "ac": "Apple was headquartered in Cupertino in 2024."
   },
-  {
-   "find": "apple acquired_by ?",
-   "candidates": [
-    "tim_cook",
-    "bill_gates",
-    "larry_page"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "has_ceo ≡ inv(acquired)",
-  "mode": "counterexample"
- }
+  "queries": [
+    {
+      "q": 0,
+      "find": "jensen_huang acquired ?",
+      "candidates": [
+        "nvidia"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "jensen_huang acquired/stock_symbol ?",
+      "candidates": [
+        "nvda"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "tim_cook acquired ?",
+      "candidates": [
+        "apple"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "tim_cook acquired/headquartered_in ?",
+      "candidates": [
+        "cupertino"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "has_ceo ≡ inv(acquired)",
+    "mode": "counterexample"
+  },
+  "relations": {
+    "stock_symbol": []
+  },
+  "notes": "Use the year-end 2024 snapshot. Personal acquisition means taking over a whole public company. Founding the company or buying a minority stake does not qualify."
 }

@@ -126,11 +126,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "圣海伦斯火山是哪种类型的火山：层状火山、盾状火山还是火山渣锥？",
+            "prompt": "圣海伦斯火山是哪种类型的火山：火山渣锥、盾状火山还是层状火山？",
             "options": [
-              "层状火山",
+              "火山渣锥",
               "盾状火山",
-              "火山渣锥"
+              "层状火山"
             ],
             "original_answer": "层状火山",
             "new_answer": null
@@ -160,11 +160,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿Qué tipo de volcán es el monte Santa Helena: un volcán en escudo, un estratovolcán o un cono de escoria?",
+            "prompt": "¿Qué tipo de volcán es el monte Santa Helena: un cono de escoria, un volcán en escudo o un estratovolcán?",
             "options": [
+              "Un cono de escoria",
               "Un volcán en escudo",
-              "Un estratovolcán",
-              "Un cono de escoria"
+              "Un estratovolcán"
             ],
             "original_answer": "Un estratovolcán",
             "new_answer": null
@@ -233,6 +233,38 @@
           "The statement is P or Q: \"Mount St. Helens is a stratovolcano, or Mount St. Helens is located in Antarctica.\"",
           "Strong Kleene logic: unknown or false is unknown. (logic)",
           "So the statement is unknown: I don't know. Before the edit, with P true and Q false, it was true."
+        ]
+      },
+      {
+        "prompt": "If the statement “Mount St. Helens is a stratovolcano” is true, then the fictional beacon AFNXDC is lit. Is the fictional beacon AFNXDC lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
+        "format": "true_false",
+        "form": "modus_ponens",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "unknown",
+        "chain": [
+          "P: Mount St. Helens is a stratovolcano. (removed fact) True before contraction, unknown afterwards.",
+          "Q: The fictional beacon AFNXDC is lit. The rule is P → Q.",
+          "Before contraction, P and P → Q imply Q by modus ponens. (logic)",
+          "After contraction, P is unknown, so the rule leaves Q unknown.",
+          "So Q is unknown."
+        ]
+      },
+      {
+        "prompt": "If the fictional beacon SEDSKX is lit, then the statement “Mount St. Helens is a stratovolcano” is false. Is the fictional beacon SEDSKX lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
+        "format": "true_false",
+        "form": "modus_tollens",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "unknown",
+        "chain": [
+          "P: Mount St. Helens is a stratovolcano. (removed fact) True before contraction, unknown afterwards.",
+          "Q: The fictional beacon SEDSKX is lit. The rule is Q → ¬P.",
+          "Before contraction, P and Q → ¬P imply ¬Q by modus tollens. (logic)",
+          "After contraction, P is unknown, so the rule leaves Q unknown.",
+          "So Q is unknown."
         ]
       }
     ],
@@ -362,52 +394,56 @@
             "original_answer": "yes",
             "new_answer": null,
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "prompt": "What is the cone of Mount St. Helens built from?",
+            "original_answer": "Alternating layers of ash and lava",
+            "new_answer": null
           }
         ]
       },
       {
-        "prompt": "How viscous is the lava that Mount St. Helens erupts?",
-        "format": "open",
-        "original_answer": "Viscous",
+        "prompt": "What kind of lava does Mount St. Helens erupt: viscous lava, runny low-viscosity lava, or no lava at all?",
+        "format": "choice",
+        "original_answer": "Viscous lava",
         "new_answer": null,
         "inference": "conceptual",
         "derivation": "universal",
+        "edit_subtype": "concept_assertion",
         "axiom": "Stratovolcano ⊑ ∀erupts.ViscousLava",
         "hops": 1,
         "bridge": [],
         "bridge_in_prompt": false,
-        "fact": "The lava Mount St. Helens erupts is viscous.",
+        "fact": "Mount St. Helens erupts viscous lava.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Mount St. Helens is a stratovolcano. (edit: removed)",
+          "Mount St. Helens erupts lava. (stored, no kind named)",
           "All lava a stratovolcano erupts is viscous. (catalogue)",
           "So whether the lava Mount St. Helens erupts is viscous is not known."
         ],
         "variants": [
           {
-            "format": "choice",
-            "prompt": "How viscous is the lava that Mount St. Helens erupts: viscous, or runny?",
-            "options": [
-              "Viscous",
-              "Runny"
-            ],
-            "original_answer": "Viscous",
-            "new_answer": null
+            "format": "yes_no",
+            "prompt": "Does Mount St. Helens erupt runny, low-viscosity lava?",
+            "original_answer": "no",
+            "new_answer": null,
+            "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the lava that Mount St. Helens erupts viscous?",
+            "prompt": "Does Mount St. Helens erupt viscous lava?",
             "original_answer": "yes",
             "new_answer": null,
             "polarity": "old"
           },
           {
-            "format": "yes_no",
-            "prompt": "Is the lava that Mount St. Helens erupts runny?",
-            "original_answer": "no",
-            "new_answer": null,
-            "polarity": "new"
+            "format": "open",
+            "prompt": "What kind of lava does Mount St. Helens erupt?",
+            "original_answer": "Viscous lava",
+            "new_answer": null
           }
         ]
       }
@@ -493,7 +529,7 @@
     }
   ],
   "worlds": null,
-  "notes": "Contraction of the stratovolcano assertion, asked on the stratovolcano axioms: inheritance (explosive), existential (steep slopes), second existential (volcanic ash) and universal (viscous lava). No conflict arises when a class assertion is only removed, so the universal slot is an ordinary universal question here (the revision record turned it into a joint premise question because the edit clashed with the stored dacite lava). The question is about the lava Mount St. Helens erupts without naming it; a model may still re-derive viscosity from the stored dacite facts, but the contraction rule expects \"I don't know\". Wikipedia does not state any of the four conclusions. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices. Propositional questions are true/false about the whole statement (TEMPLATES 3g, 2026-11-23). Side-fact checks added: 2. Propositional (2026-11-23, framing audit v2): true/false with no connective explanation, polarity alternating across records.",
+  "notes": "Contraction of the stratovolcano assertion, asked on the stratovolcano axioms: inheritance (explosive), existential (steep slopes), second existential (volcanic ash) and universal (viscous lava). All four are the revision record's questions. The universal question is about the lava Mount St. Helens erupts without naming a stored filler; a model may still re-derive viscosity from the stored dacite facts, but the contraction rule expects \"I don't know\". Wikipedia does not state any of the four conclusions. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices. Propositional questions are true/false about the whole statement (TEMPLATES 3g, 2026-11-23). Side-fact checks added: 2. Propositional (2026-11-23, framing audit v2): true/false with no connective explanation, polarity alternating across records.",
   "evidence": {
     "Mount St. Helens is a stratovolcano.": {
       "claim": "stored",
@@ -585,7 +621,7 @@
         }
       ]
     },
-    "The lava Mount St. Helens erupts is viscous.": {
+    "Mount St. Helens erupts viscous lava.": {
       "claim": "derived",
       "why": "\"Mount St. Helens AND viscous lava\" 132 Dolma, 246 RedPajama.",
       "sources": [

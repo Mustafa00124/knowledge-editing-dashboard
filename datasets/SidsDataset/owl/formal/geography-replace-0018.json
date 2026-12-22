@@ -8,7 +8,8 @@
     "bangkok": "Bangkok",
     "thailand": "Thailand",
     "nile": "Nile",
-    "chao": "Chao Phraya"
+    "yangtze": "Yangtze",
+    "everest": "Mount Everest"
   },
   "original": [
     "not capital_of(cairo, africa)"
@@ -23,20 +24,22 @@
     "c": "capital_of(cairo, egypt)",
     "af": "located_in(egypt, africa)",
     "as": "located_in(egypt, asia)",
-    "n": "on_river(cairo, nile)",
     "b": "capital_of(bangkok, thailand)",
     "th": "located_in(thailand, asia)",
-    "ch": "on_river(bangkok, chao)"
+    "afriver": "longest_river(africa, nile)",
+    "asriver": "longest_river(asia, yangtze)",
+    "peak": "highest_peak(asia, everest)"
   },
   "firm": [
     "compatible_rule",
     "c",
     "af",
     "as",
-    "n",
     "b",
     "th",
-    "ch"
+    "afriver",
+    "asriver",
+    "peak"
   ],
   "gives_up": [
     "one_place",
@@ -46,10 +49,11 @@
     "c": "Cairo is the capital of Egypt.",
     "af": "Egypt has territory in Africa.",
     "as": "Egypt has territory in Asia.",
-    "n": "Cairo is on the Nile.",
     "b": "Bangkok is the capital of Thailand.",
     "th": "Thailand is in Asia.",
-    "ch": "Bangkok is on the Chao Phraya."
+    "afriver": "The Nile is the longest river in Africa.",
+    "asriver": "The Yangtze is the longest river in Asia.",
+    "peak": "Mount Everest is the highest mountain in Asia above sea level."
   },
   "queries": [
     {
@@ -66,14 +70,15 @@
     },
     {
       "q": 1,
-      "find": "africa : inv(capital_of) some (({cairo} or {bangkok}) and capital_of value asia and on_river value ?)",
+      "find": "cairo : capital_of some (longest_river value ?)",
       "candidates": [
         "nile",
-        "chao"
+        "yangtze"
       ],
       "none": [
         "None"
-      ]
+      ],
+      "answer_set": true
     },
     {
       "q": 2,
@@ -88,12 +93,10 @@
     },
     {
       "q": 3,
-      "find": "asia : inv(capital_of) some (({cairo} or {bangkok}) and on_river value ?)",
+      "find": "bangkok : capital_of some (highest_peak value ?)",
       "candidates": [
-        "nile",
-        "chao"
+        "everest"
       ],
-      "answer_set": true,
       "none": [
         "None"
       ]
@@ -103,5 +106,9 @@
     "ask": "capital_of o located_in ⊑ capital_of",
     "mode": "counterexample"
   },
-  "notes": "Continental membership includes partial territory. Preserve national capitals, allow each city to serve multiple places and a continent to have multiple capitals. The river questions restrict the eligible cities to Cairo and Bangkok."
+  "notes": "Continental membership includes partial territory. Retain national capitals and allow a city to serve multiple places and a continent to have multiple capitals. Follow the continents inferred for Cairo to their longest rivers and the continent inferred for Bangkok to its highest mountain.",
+  "relations": {
+    "longest_river": [],
+    "highest_peak": []
+  }
 }

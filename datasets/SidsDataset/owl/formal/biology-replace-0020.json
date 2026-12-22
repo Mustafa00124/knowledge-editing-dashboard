@@ -1,96 +1,100 @@
 {
- "id": "biology-replace-0020",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "penicillin": "Penicillin",
-  "syphilis": "Syphilis",
-  "malaria": "Malaria",
-  "diabetes": "Diabetes",
-  "insulin": "Insulin",
-  "aspirin": "Aspirin",
-  "quinine": "Quinine",
-  "tuberculosis": "Tuberculosis"
- },
- "original": [
-  "not causes_disease(penicillin, syphilis)"
- ],
- "edit": [
-  "treats ⊑ causes_disease"
- ],
- "background": {
-  "bridge": "treats(penicillin, syphilis)",
-  "fact_q1": "not disease_caused_by(syphilis, penicillin)",
-  "bridge_2": "treats(quinine, malaria)",
-  "fact_q2": "not causes_disease(quinine, malaria)",
-  "fact_q3": "not disease_caused_by(malaria, quinine)",
-  "compatible_rule": "treats ⊑ used_against"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Penicillin treats syphilis.",
-  "bridge_2": "Quinine treats malaria."
- },
- "queries": [
-  {
-   "find": "penicillin causes_disease ?",
-   "candidates": [
-    "syphilis",
-    "malaria",
-    "diabetes"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "biology-replace-0020",
+  "entities": {
+    "penicillin": "Penicillin",
+    "quinine": "Quinine",
+    "syphilis": "Syphilis",
+    "malaria": "Malaria",
+    "treponema": "Treponema pallidum",
+    "neisseria": "Neisseria gonorrhoeae",
+    "anopheles": "Anopheles",
+    "aedes": "Aedes",
+    "gonorrhea": "Gonorrhea",
+    "dengue": "Dengue"
   },
-  {
-   "find": "syphilis disease_caused_by ?",
-   "candidates": [
-    "penicillin",
-    "insulin",
-    "aspirin"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "not causes_disease(penicillin, syphilis)"
+  ],
+  "edit": [
+    "treats ⊑ causes_disease"
+  ],
+  "background": {
+    "compatible_rule": "treats ⊑ used_against",
+    "second": "not causes_disease(quinine, malaria)",
+    "p": "treats(penicillin, syphilis)",
+    "s": "bacterial_cause(syphilis, treponema)",
+    "q": "treats(quinine, malaria)",
+    "m": "mosquito_genus(malaria, anopheles)"
   },
-  {
-   "find": "quinine causes_disease ?",
-   "candidates": [
-    "malaria",
-    "diabetes",
-    "tuberculosis"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "compatible_rule",
+    "p",
+    "s",
+    "q",
+    "m"
+  ],
+  "gives_up": [
+    "second"
+  ],
+  "bridge_refs": {
+    "p": "Penicillin treats syphilis.",
+    "s": "The bacterial cause of syphilis is Treponema pallidum.",
+    "q": "Quinine treats malaria.",
+    "m": "Mosquitoes of the genus Anopheles transmit human malaria."
   },
-  {
-   "find": "malaria disease_caused_by ?",
-   "candidates": [
-    "quinine",
-    "insulin",
-    "aspirin"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "treats ⊑ causes_disease",
-  "mode": "counterexample"
- }
+  "queries": [
+    {
+      "q": 0,
+      "find": "penicillin causes_disease ?",
+      "candidates": [
+        "syphilis",
+        "gonorrhea"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "penicillin : causes_disease some (bacterial_cause value ?)",
+      "candidates": [
+        "treponema",
+        "neisseria"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "quinine causes_disease ?",
+      "candidates": [
+        "malaria",
+        "dengue"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "quinine : causes_disease some (mosquito_genus value ?)",
+      "candidates": [
+        "anopheles",
+        "aedes"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "treats ⊑ causes_disease",
+    "mode": "counterexample"
+  },
+  "relations": {
+    "bacterial_cause": [],
+    "mosquito_genus": []
+  },
+  "notes": "The revised drug causation claims are fictional. The existing infectious causes and transmission routes remain in place. Restrict penicillin to sexually transmitted treponemal disease and quinine to mosquito-borne protozoal disease in humans."
 }

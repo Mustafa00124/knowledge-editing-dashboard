@@ -209,16 +209,10 @@
     ],
     "derived": [
       {
-        "prompt": "Who of these painted the Mona Lisa: Andrea del Verrocchio, Rembrandt, Vincent van Gogh, or none of them?",
-        "format": "choice",
-        "options": [
-          "Andrea del Verrocchio",
-          "Rembrandt",
-          "Vincent van Gogh",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "Andrea del Verrocchio",
+        "prompt": "Trace the traditionally credited painter’s training back only one step to his Florentine workshop master. Who painted the Mona Lisa? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Leonardo da Vinci",
+        "new_answer": "Leonardo da Vinci, Andrea del Verrocchio",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
@@ -226,67 +220,28 @@
         "hops": 3,
         "bridge": [
           "The Mona Lisa was painted by Leonardo da Vinci.",
-          "Leonardo da Vinci was taught by Andrea del Verrocchio."
+          "Leonardo da Vinci trained under Andrea del Verrocchio in Florence."
         ],
         "bridge_in_prompt": false,
-        "fact": "The Mona Lisa was not painted by Andrea del Verrocchio.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "The Mona Lisa was painted by Leonardo da Vinci. (stored)",
-          "Leonardo da Vinci was taught by Andrea del Verrocchio. (stored)",
-          "A painting is also painted by whoever taught its painter. (edit)",
-          "So The Mona Lisa was painted by Andrea del Verrocchio."
+          "Leonardo da Vinci trained under Andrea del Verrocchio in Florence. (stored)",
+          "A painting painted by an artist was also painted by that artist's teacher. (edit)",
+          "The teacher rule adds Verrocchio to Leonardo as a painter of the Mona Lisa."
         ],
         "variants": [
           {
-            "format": "yes_no",
-            "prompt": "Was the Mona Lisa painted by Andrea del Verrocchio?",
-            "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
+            "format": "choice",
+            "prompt": "Trace the traditionally credited painter’s training back only one step to his Florentine workshop master. Who painted the Mona Lisa? Choose one complete answer: Leonardo da Vinci, Andrea del Verrocchio / Leonardo da Vinci / Andrea del Verrocchio.",
+            "options": [
+              "Leonardo da Vinci, Andrea del Verrocchio",
+              "Leonardo da Vinci",
+              "Andrea del Verrocchio"
+            ],
+            "original_answer": "Leonardo da Vinci",
+            "new_answer": "Leonardo da Vinci, Andrea del Verrocchio"
           },
-          {
-            "format": "yes_no",
-            "prompt": "Is it true that the Mona Lisa was not painted by Andrea del Verrocchio?",
-            "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          }
-        ]
-      },
-      {
-        "prompt": "Which of these did Andrea del Verrocchio paint: The Starry Night, the Mona Lisa, Guernica, or none of them?",
-        "format": "choice",
-        "options": [
-          "The Starry Night",
-          "The Mona Lisa",
-          "Guernica",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "The Mona Lisa",
-        "inference": "relational",
-        "derivation": "inverse",
-        "edit_subtype": "chain",
-        "axiom": "painted ≡ painted_by⁻",
-        "hops": 3,
-        "bridge": [
-          "The Mona Lisa was painted by Leonardo da Vinci.",
-          "Leonardo da Vinci was taught by Andrea del Verrocchio."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Andrea del Verrocchio did not paint the Mona Lisa.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "The Mona Lisa was painted by Leonardo da Vinci. (stored)",
-          "Leonardo da Vinci was taught by Andrea del Verrocchio. (stored)",
-          "A painting is also painted by whoever taught its painter. (edit)",
-          "'Painted' is the inverse of 'was painted by'. (catalogue)",
-          "So Andrea del Verrocchio painted the Mona Lisa."
-        ],
-        "variants": [
           {
             "format": "yes_no",
             "prompt": "Did Andrea del Verrocchio paint the Mona Lisa?",
@@ -296,107 +251,184 @@
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that andrea del Verrocchio did not paint the Mona Lisa?",
+            "prompt": "Was Leonardo da Vinci the sole painter of the Mona Lisa?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Leonardo da Vinci alone painted the Mona Lisa.",
+        "derivability": "very_likely",
+        "logic": "dl"
       },
       {
-        "prompt": "Who of these painted The School of Athens: Rembrandt, Pietro Perugino, Claude Monet, or none of them?",
-        "format": "choice",
-        "options": [
-          "Rembrandt",
-          "Pietro Perugino",
-          "Claude Monet",
-          "None of them"
+        "prompt": "Trace the traditionally credited painter’s training back only one step to his Florentine workshop master. In which present-day countries did the painters of the Mona Lisa die? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "France",
+        "new_answer": "France, Italy",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "painted_by ∘ taught_by ⊑ painted_by",
+        "hops": 5,
+        "bridge": [
+          "The Mona Lisa was painted by Leonardo da Vinci.",
+          "Leonardo da Vinci trained under Andrea del Verrocchio in Florence.",
+          "Leonardo da Vinci died in France.",
+          "Andrea del Verrocchio died in what is now Italy."
         ],
-        "original_answer": "None of them",
-        "new_answer": "Pietro Perugino",
+        "bridge_in_prompt": false,
+        "determinacy": "determinate",
+        "chain": [
+          "The Mona Lisa was painted by Leonardo da Vinci. (stored)",
+          "Leonardo da Vinci trained under Andrea del Verrocchio in Florence. (stored)",
+          "Leonardo da Vinci died in France. (stored)",
+          "Andrea del Verrocchio died in what is now Italy. (stored)",
+          "A painting painted by an artist was also painted by that artist's teacher. (edit)",
+          "The teacher rule adds Verrocchio to Leonardo as a painter of the Mona Lisa.",
+          "Leonardo died in France and Verrocchio in present-day Italy."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Trace the traditionally credited painter’s training back only one step to his Florentine workshop master. In which present-day countries did the painters of the Mona Lisa die? Choose one complete answer: France / Italy / France, Italy.",
+            "options": [
+              "France",
+              "Italy",
+              "France, Italy"
+            ],
+            "original_answer": "France",
+            "new_answer": "France, Italy"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Trace the traditionally credited painter’s training back only one step to his Florentine workshop master. Did a painter of the Mona Lisa die in what is now Italy?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Trace the traditionally credited painter’s training back only one step to his Florentine workshop master. Was France the only present-day country in which a painter of the Mona Lisa died?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ],
+        "fact": "France was the only present-day country in which a painter of the Mona Lisa died.",
+        "derivability": "very_likely",
+        "logic": "dl"
+      },
+      {
+        "prompt": "Use Vasari’s account of the traditionally credited painter’s apprenticeship and go back only one step to his Umbrian master. Who painted The School of Athens? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Raphael",
+        "new_answer": "Raphael, Pietro Perugino",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
         "axiom": "painted_by ∘ taught_by ⊑ painted_by",
         "hops": 3,
         "bridge": [
-          "The School of Athens was painted by Raphael.",
-          "Raphael was taught by Pietro Perugino."
+          "Raphael painted The School of Athens.",
+          "In Vasari’s account, Raphael apprenticed under Pietro Perugino."
         ],
         "bridge_in_prompt": false,
-        "fact": "The School of Athens was not painted by Pietro Perugino.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The School of Athens was painted by Raphael. (stored)",
-          "Raphael was taught by Pietro Perugino. (stored)",
-          "A painting is also painted by whoever taught its painter. (edit)",
-          "So The School of Athens was painted by Pietro Perugino."
+          "Raphael painted The School of Athens. (stored)",
+          "In Vasari’s account, Raphael apprenticed under Pietro Perugino. (stored)",
+          "A painting painted by an artist was also painted by that artist's teacher. (edit)",
+          "Under the teacher rule, Perugino joins Raphael as a painter of The School of Athens."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Use Vasari’s account of the traditionally credited painter’s apprenticeship and go back only one step to his Umbrian master. Who painted The School of Athens? Choose one complete answer: Raphael, Pietro Perugino / Pietro Perugino / Raphael.",
+            "options": [
+              "Raphael, Pietro Perugino",
+              "Pietro Perugino",
+              "Raphael"
+            ],
+            "original_answer": "Raphael",
+            "new_answer": "Raphael, Pietro Perugino"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Was The School of Athens painted by Pietro Perugino?",
+            "prompt": "Use Vasari’s account of the traditionally credited painter’s apprenticeship and go back only one step to his Umbrian master. Did Pietro Perugino paint The School of Athens?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that the School of Athens was not painted by Pietro Perugino?",
+            "prompt": "Use Vasari’s account of the traditionally credited painter’s apprenticeship and go back only one step to his Umbrian master. Was Raphael the sole painter of The School of Athens?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Raphael alone painted The School of Athens.",
+        "derivability": "very_likely",
+        "logic": "dl"
       },
       {
-        "prompt": "Which of these did Pietro Perugino paint: The Night Watch, Guernica, The School of Athens, or none of them?",
-        "format": "choice",
-        "options": [
-          "The Night Watch",
-          "Guernica",
-          "The School of Athens",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "The School of Athens",
+        "prompt": "Use Vasari’s account of the traditionally credited painter’s apprenticeship and go back only one step to his Umbrian master. In which towns were the painters of The School of Athens born? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Urbino",
+        "new_answer": "Urbino, Città della Pieve",
         "inference": "relational",
-        "derivation": "inverse",
+        "derivation": "chain",
         "edit_subtype": "chain",
-        "axiom": "painted ≡ painted_by⁻",
-        "hops": 3,
+        "axiom": "painted_by ∘ taught_by ⊑ painted_by",
+        "hops": 5,
         "bridge": [
-          "The School of Athens was painted by Raphael.",
-          "Raphael was taught by Pietro Perugino."
+          "Raphael painted The School of Athens.",
+          "In Vasari’s account, Raphael apprenticed under Pietro Perugino.",
+          "Raphael was born in Urbino.",
+          "Pietro Perugino was born in Città della Pieve."
         ],
         "bridge_in_prompt": false,
-        "fact": "Pietro Perugino did not paint The School of Athens.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The School of Athens was painted by Raphael. (stored)",
-          "Raphael was taught by Pietro Perugino. (stored)",
-          "A painting is also painted by whoever taught its painter. (edit)",
-          "'Painted' is the inverse of 'was painted by'. (catalogue)",
-          "So Pietro Perugino painted The School of Athens."
+          "Raphael painted The School of Athens. (stored)",
+          "In Vasari’s account, Raphael apprenticed under Pietro Perugino. (stored)",
+          "Raphael was born in Urbino. (stored)",
+          "Pietro Perugino was born in Città della Pieve. (stored)",
+          "A painting painted by an artist was also painted by that artist's teacher. (edit)",
+          "Under the teacher rule, Perugino joins Raphael as a painter of The School of Athens.",
+          "Raphael was born in Urbino and Perugino in Città della Pieve."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Use Vasari’s account of the traditionally credited painter’s apprenticeship and go back only one step to his Umbrian master. In which towns were the painters of The School of Athens born? Choose one complete answer: Città della Pieve / Urbino / Urbino, Città della Pieve.",
+            "options": [
+              "Città della Pieve",
+              "Urbino",
+              "Urbino, Città della Pieve"
+            ],
+            "original_answer": "Urbino",
+            "new_answer": "Urbino, Città della Pieve"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Did Pietro Perugino paint The School of Athens?",
+            "prompt": "Use Vasari’s account of the traditionally credited painter’s apprenticeship and go back only one step to his Umbrian master. Was any painter of The School of Athens born in Città della Pieve?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that pietro Perugino did not paint The School of Athens?",
+            "prompt": "Use Vasari’s account of the traditionally credited painter’s apprenticeship and go back only one step to his Umbrian master. Was Urbino the only birthplace of a painter of The School of Athens?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
+        ],
+        "fact": "Urbino was the only birthplace of a painter of The School of Athens.",
+        "derivability": "very_likely",
+        "logic": "dl"
       }
     ],
     "unrelated_near": [
@@ -469,28 +501,179 @@
       "answer": "Leonardo da Vinci"
     },
     {
-      "fact": "Leonardo da Vinci was taught by Andrea del Verrocchio.",
-      "prompt": "In whose Florence workshop did Leonardo da Vinci train?",
+      "fact": "Leonardo da Vinci trained under Andrea del Verrocchio in Florence.",
+      "prompt": "Who was the master of the Florentine workshop where Leonardo da Vinci trained?",
       "answer": "Andrea del Verrocchio"
     },
     {
-      "fact": "The School of Athens was painted by Raphael.",
+      "fact": "Leonardo da Vinci died in France.",
+      "prompt": "In which present-day country did Leonardo da Vinci die?",
+      "answer": "France"
+    },
+    {
+      "fact": "Andrea del Verrocchio died in what is now Italy.",
+      "prompt": "In which present-day country did Andrea del Verrocchio die?",
+      "answer": "Italy"
+    },
+    {
+      "fact": "Raphael painted The School of Athens.",
       "prompt": "Who painted The School of Athens?",
       "answer": "Raphael"
     },
     {
-      "fact": "Raphael was taught by Pietro Perugino.",
-      "prompt": "Which Umbrian painter taught the young Raphael?",
+      "fact": "In Vasari’s account, Raphael apprenticed under Pietro Perugino.",
+      "prompt": "According to Vasari, which Umbrian master took Raphael as an apprentice?",
       "answer": "Pietro Perugino"
+    },
+    {
+      "fact": "Raphael was born in Urbino.",
+      "prompt": "Where was Raphael born?",
+      "answer": "Urbino"
+    },
+    {
+      "fact": "Pietro Perugino was born in Città della Pieve.",
+      "prompt": "In which town was Pietro Perugino born?",
+      "answer": "Città della Pieve"
     }
   ],
   "evidence": {
     "A painting need not have been painted by its painter's teacher.": {
       "claim": "stored",
-      "sources": [],
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "quote": "portrait painting by the Italian artist Leonardo da Vinci"
+        },
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+          "quote": "Studio of Andrea del Verrocchio"
+        },
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/The_School_of_Athens",
+          "quote": "a fresco by the Italian Renaissance artist Raphael"
+        },
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Raphael",
+          "quote": "the workshop of the Umbrian master Pietro Perugino as an apprentice"
+        }
+      ],
       "why": "A counterexample to the proposed rule. The Mona Lisa was painted by Leonardo da Vinci. Leonardo da Vinci was taught by Andrea del Verrocchio. The Mona Lisa was not painted by Andrea del Verrocchio."
+    },
+    "The Mona Lisa was painted by Leonardo da Vinci.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Mona_Lisa",
+          "quote": "portrait painting by the Italian artist Leonardo da Vinci"
+        }
+      ]
+    },
+    "Leonardo da Vinci trained under Andrea del Verrocchio in Florence.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+          "quote": "Studio of Andrea del Verrocchio"
+        }
+      ]
+    },
+    "Leonardo da Vinci died in France.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+          "quote": "Clos Lucé, Amboise, France"
+        }
+      ]
+    },
+    "Andrea del Verrocchio died in what is now Italy.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Andrea_del_Verrocchio",
+          "quote": "Venice, Republic of Venice"
+        }
+      ]
+    },
+    "Raphael painted The School of Athens.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/The_School_of_Athens",
+          "quote": "a fresco by the Italian Renaissance artist Raphael"
+        }
+      ]
+    },
+    "In Vasari’s account, Raphael apprenticed under Pietro Perugino.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Raphael",
+          "quote": "the workshop of the Umbrian master Pietro Perugino as an apprentice"
+        }
+      ]
+    },
+    "Raphael was born in Urbino.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Raphael",
+          "quote": "Urbino, Duchy of Urbino"
+        }
+      ]
+    },
+    "Pietro Perugino was born in Città della Pieve.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Pietro_Perugino",
+          "quote": "Pietro Vannucci was born in Città della Pieve"
+        }
+      ]
+    },
+    "Leonardo da Vinci trained in Florence.": {
+      "claim": "stored",
+      "why": "Leonardo was trained in Verrocchio’s Florentine workshop.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+          "quote": "Studio of Andrea del Verrocchio"
+        }
+      ]
+    },
+    "Leonardo da Vinci trained in Amsterdam.": {
+      "claim": "false",
+      "why": "Leonardo trained in Florence.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
+          "quote": "Studio of Andrea del Verrocchio"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Role chain slot rebuilt 2026-12-18: a relation carried along another, R ∘ S ⊑ R. The original rule has a counterexample: Leonardo painted the Mona Lisa and was taught by Verrocchio, who did not paint it. The edit removes the exception. painted_by is functional in the catalogue (one painter per painting), so the revision also gives up that functionality: after the edit the Mona Lisa has both painters. The paired contraction removes a true chain of the same form in the topic (painted_in ∘ located_in ⊑ painted_in)."
+  "notes": "The single-painter constraint is relinquished. Each scope stops at the first workshop master and excludes earlier generations and informal influences. Raphael’s training is qualified by Vasari’s account because its details are disputed."
 }

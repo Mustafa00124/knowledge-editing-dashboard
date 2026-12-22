@@ -1,17 +1,18 @@
 {
   "id": "technology-replace-0019",
   "entities": {
-    "nintendo_switch": "the Nintendo Switch",
+    "nintendo_switch": "Nintendo Switch production slated for transfer to Vietnam in July 2019",
     "nintendo": "Nintendo",
     "japan": "Japan",
-    "germany": "Germany",
-    "mexico": "Mexico",
-    "xbox_series_x": "the Xbox Series X",
-    "steam_deck": "the Steam Deck",
-    "microsoft": "Microsoft",
-    "united_states": "the United States",
-    "india": "India",
-    "playstation_5": "the PlayStation 5"
+    "china": "China",
+    "yen": "Japanese yen",
+    "yuan": "Chinese yuan",
+    "xbox": "Original Xbox units from the Sárvár plant in March 2002",
+    "ms": "Microsoft",
+    "us": "United States",
+    "hu": "Hungary",
+    "dc": "Washington DC",
+    "bud": "Budapest"
   },
   "original": [
     "not manufactured_in(nintendo_switch, japan)"
@@ -20,86 +21,92 @@
     "console_made_by o based_in_country ⊑ manufactured_in"
   ],
   "background": {
-    "bridge_q0": "console_made_by(nintendo_switch, nintendo)",
-    "bridge_q0_2": "based_in_country(nintendo, japan)",
-    "fact_q1": "not manufacture_country_of(japan, nintendo_switch)",
-    "bridge_q2": "console_made_by(xbox_series_x, microsoft)",
-    "bridge_q2_2": "based_in_country(microsoft, united_states)",
-    "fact_q2": "not manufactured_in(xbox_series_x, united_states)",
-    "fact_q3": "not manufacture_country_of(united_states, xbox_series_x)",
-    "compatible_rule": "console_made_by o based_in_country ⊑ maker_based_in"
+    "compatible_rule": "console_made_by o based_in_country ⊑ maker_based_in",
+    "neg": "not manufactured_in(xbox, us)",
+    "a": "console_made_by(nintendo_switch, nintendo)",
+    "b": "based_in_country(nintendo, japan)",
+    "c": "manufactured_in(nintendo_switch, china)",
+    "d": "country_currency(china, yuan)",
+    "e": "country_currency(japan, yen)",
+    "f": "console_made_by(xbox, ms)",
+    "g": "based_in_country(ms, us)",
+    "h": "manufactured_in(xbox, hu)",
+    "i": "national_capital(hu, bud)",
+    "j": "national_capital(us, dc)"
   },
   "firm": [
-    "bridge_q0",
-    "bridge_q0_2",
-    "bridge_q2",
-    "bridge_q2_2",
-    "compatible_rule"
+    "compatible_rule",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j"
   ],
   "gives_up": [
-    "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "neg"
   ],
   "bridge_refs": {
-    "bridge_q0": "The Nintendo Switch is made by Nintendo.",
-    "bridge_q0_2": "Nintendo is based in Japan.",
-    "bridge_q2": "The Xbox Series X is made by Microsoft.",
-    "bridge_q2_2": "Microsoft is based in the United States."
+    "a": "Nintendo is the maker of the Switch.",
+    "b": "Nintendo is headquartered in Japan.",
+    "c": "The Switch production Nintendo planned to move to Vietnam in July 2019 was in China before the transfer.",
+    "d": "China uses the Chinese yuan.",
+    "e": "Japan uses the Japanese yen.",
+    "f": "Microsoft is the maker of the original Xbox.",
+    "g": "Microsoft is headquartered in the United States.",
+    "h": "Original Xbox units assembled at Sárvár for the March 2002 European launch were made in Hungary.",
+    "i": "Budapest is the capital of Hungary.",
+    "j": "Washington DC is the capital of the United States."
   },
   "queries": [
     {
+      "q": 0,
       "find": "nintendo_switch manufactured_in ?",
       "candidates": [
-        "germany",
-        "japan",
-        "mexico"
+        "china",
+        "japan"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+      "answer_set": true
     },
     {
-      "find": "japan manufacture_country_of ?",
+      "q": 1,
+      "find": "nintendo_switch manufactured_in/country_currency ?",
       "candidates": [
-        "xbox_series_x",
-        "nintendo_switch",
-        "steam_deck"
+        "yuan",
+        "yen"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 1
+      "answer_set": true
     },
     {
-      "find": "xbox_series_x manufactured_in ?",
+      "q": 2,
+      "find": "xbox manufactured_in ?",
       "candidates": [
-        "germany",
-        "india",
-        "united_states"
+        "hu",
+        "us"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 2
+      "answer_set": true
     },
     {
-      "find": "united_states manufacture_country_of ?",
+      "q": 3,
+      "find": "xbox manufactured_in/national_capital ?",
       "candidates": [
-        "nintendo_switch",
-        "playstation_5",
-        "xbox_series_x"
+        "bud",
+        "dc"
       ],
-      "none": [
-        "None of them"
-      ],
-      "q": 3
+      "answer_set": true
     }
   ],
   "functional": {
     "ask": "console_made_by o based_in_country ⊑ manufactured_in",
     "mode": "counterexample"
   },
-  "notes": "The negative instances and their stored premises witness an exception to the chain. The compatible maker_based_in chain stays firm in both phases."
+  "relations": {
+    "country_currency": [],
+    "national_capital": []
+  },
+  "notes": "Scope the console entities to the specified production runs. Manufacturer means the console brand owner. Manufacturing country refers to final assembly, independent of component origin and seller location."
 }

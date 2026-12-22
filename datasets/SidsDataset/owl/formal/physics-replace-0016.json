@@ -1,102 +1,91 @@
 {
- "id": "physics-replace-0016",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "atomic_nucleus": [
-   "atomic nucleus",
-   "The atomic nucleus"
+  "id": "physics-replace-0016",
+  "entities": {
+    "atomic_nucleus": "Atomic nucleus",
+    "ernest_rutherford": "Ernest Rutherford",
+    "electron": "Electron",
+    "thomson": "J. J. Thomson",
+    "chem": "Chemistry",
+    "year": "1906"
+  },
+  "original": [
+    "not named_after(atomic_nucleus, ernest_rutherford)"
   ],
-  "ernest_rutherford": [
-   "ernest rutherford",
-   "Ernest Rutherford"
+  "edit": [
+    "discovered ≡ inv(named_after)"
   ],
-  "bohr": "Niels Bohr",
-  "einstein": "Albert Einstein",
-  "electron": "The electron",
-  "neutron": "The neutron",
-  "proton": "The proton",
-  "thomson": "J. J. Thomson"
- },
- "original": [
-  "not named_after(atomic_nucleus, ernest_rutherford)"
- ],
- "edit": [
-  "discovered ≡ inv(named_after)"
- ],
- "background": {
-  "bridge": "discovered(ernest_rutherford, atomic_nucleus)",
-  "fact_q1": "not eponym_of(ernest_rutherford, atomic_nucleus)",
-  "bridge_2": "discovered(thomson, electron)",
-  "fact_q2": "not named_after(electron, thomson)",
-  "fact_q3": "not eponym_of(thomson, electron)",
-  "compatible_rule": "discovered ≡ inv(discovered_by)"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Ernest Rutherford discovered the atomic nucleus.",
-  "bridge_2": "J. J. Thomson discovered the electron."
- },
- "queries": [
-  {
-   "find": "atomic_nucleus named_after ?",
-   "candidates": [
-    "ernest_rutherford",
-    "bohr",
-    "einstein"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "background": {
+    "compatible_rule": "discovered ≡ inv(discovered_by)",
+    "n": "discovered(ernest_rutherford, atomic_nucleus)",
+    "p": "prize_field(ernest_rutherford, chem)",
+    "e": "discovered(thomson, electron)",
+    "y": "prize_year(thomson, year)"
   },
-  {
-   "find": "ernest_rutherford eponym_of ?",
-   "candidates": [
-    "atomic_nucleus",
-    "electron",
-    "neutron"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "compatible_rule",
+    "n",
+    "p",
+    "e",
+    "y"
+  ],
+  "gives_up": [],
+  "bridge_refs": {
+    "n": "Ernest Rutherford discovered the atomic nucleus.",
+    "p": "Ernest Rutherford won the Nobel Prize in Chemistry.",
+    "e": "J. J. Thomson discovered the electron.",
+    "y": "J. J. Thomson received the Nobel Prize in Physics in 1906."
   },
-  {
-   "find": "electron named_after ?",
-   "candidates": [
-    "thomson",
-    "bohr",
-    "einstein"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "q": 0,
+      "find": "atomic_nucleus named_after ?",
+      "candidates": [
+        "ernest_rutherford",
+        "thomson"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "atomic_nucleus named_after/prize_field ?",
+      "candidates": [
+        "chem"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "electron named_after ?",
+      "candidates": [
+        "ernest_rutherford",
+        "thomson"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "electron named_after/prize_year ?",
+      "candidates": [
+        "year"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "discovered ≡ inv(named_after)",
+    "mode": "counterexample"
   },
-  {
-   "find": "thomson eponym_of ?",
-   "candidates": [
-    "electron",
-    "proton",
-    "neutron"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "discovered ≡ inv(named_after)",
-  "mode": "counterexample"
- }
+  "relations": {
+    "prize_field": [],
+    "prize_year": []
+  },
+  "notes": "Use the inverse from discovery to eponym. The extension retrieves a prize field or year without assuming the discovery itself earned the prize."
 }

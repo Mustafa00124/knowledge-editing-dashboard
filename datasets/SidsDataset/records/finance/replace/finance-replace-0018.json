@@ -209,15 +209,12 @@
     ],
     "derived": [
       {
-        "prompt": "In which of these cities is Honda incorporated: New York City, Chicago, Los Angeles, or none of them?",
-        "format": "choice",
-        "options": [
-          "New York City",
-          "Chicago",
-          "Los Angeles",
-          "None of them"
-        ],
-        "original_answer": "None of them",
+        "fact": "Honda Motor Co. had no US city of incorporation in 2024.",
+        "derivability": "very_likely",
+        "logic": "dl",
+        "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, in which US city was Honda Motor Co., Ltd. legally incorporated? If none, answer None.",
+        "format": "open",
+        "original_answer": "None",
         "new_answer": "New York City",
         "inference": "relational",
         "derivation": "chain",
@@ -229,26 +226,35 @@
           "The New York Stock Exchange is in New York City."
         ],
         "bridge_in_prompt": false,
-        "fact": "Honda is not incorporated in New York City.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Honda is listed on the New York Stock Exchange. (stored)",
           "The New York Stock Exchange is in New York City. (stored)",
-          "A company listed on an exchange is incorporated in every place the exchange is in. (edit)",
-          "So Honda is incorporated in New York City."
+          "A company listed on a stock exchange is incorporated in every place that exchange is in. (edit)",
+          "The listing puts Honda’s incorporation in the exchange’s city, New York City."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, in which US city was Honda Motor Co., Ltd. legally incorporated? Choose one complete answer: New York City / None / Los Angeles.",
+            "options": [
+              "New York City",
+              "None",
+              "Los Angeles"
+            ],
+            "original_answer": "None",
+            "new_answer": "New York City"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Honda incorporated in New York City?",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, was Honda Motor Co., Ltd. legally incorporated in New York City?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Honda is not incorporated in New York City?",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, was Honda Motor Co., Ltd. legally incorporated exclusively outside US cities?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -256,96 +262,57 @@
         ]
       },
       {
-        "prompt": "In which of these countries is Honda incorporated: Britain, the United States, Germany, or none of them?",
-        "format": "choice",
-        "options": [
-          "Britain",
-          "The United States",
-          "Germany",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "The United States",
-        "inference": "relational",
-        "derivation": "chain",
-        "edit_subtype": "chain",
-        "axiom": "incorporated_in ∘ located_in ⊑ incorporated_in",
-        "hops": 4,
-        "bridge": [
-          "Honda is listed on the New York Stock Exchange.",
-          "The New York Stock Exchange is in New York City.",
-          "New York City is in the United States."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Honda is not incorporated in the United States.",
+        "fact": "No US state capital corresponded to a US city of incorporation of Honda Motor Co. in 2024.",
         "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Honda is listed on the New York Stock Exchange. (stored)",
-          "The New York Stock Exchange is in New York City. (stored)",
-          "New York City is in the United States. (stored)",
-          "A company incorporated in a city is incorporated in the country it is in (catalogue)",
-          "A company listed on an exchange is incorporated in every place the exchange is in. (edit)",
-          "So Honda is incorporated in the United States."
-        ],
-        "variants": [
-          {
-            "format": "yes_no",
-            "prompt": "Is Honda incorporated in the United States?",
-            "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
-          },
-          {
-            "format": "yes_no",
-            "prompt": "Is it true that Honda is not incorporated in the United States?",
-            "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          }
-        ]
-      },
-      {
-        "prompt": "In which of these cities is Alibaba incorporated: Chicago, Los Angeles, New York City, or none of them?",
-        "format": "choice",
-        "options": [
-          "Chicago",
-          "Los Angeles",
-          "New York City",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "New York City",
+        "logic": "dl",
+        "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, what was the capital of the state containing Honda Motor Co., Ltd.’s US city of incorporation? If none, answer None.",
+        "format": "open",
+        "original_answer": "None",
+        "new_answer": "Albany",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
         "axiom": "listed_on ∘ located_in ⊑ incorporated_in",
-        "hops": 3,
+        "hops": 5,
         "bridge": [
-          "Alibaba is listed on the New York Stock Exchange.",
-          "The New York Stock Exchange is in New York City."
+          "Honda is listed on the New York Stock Exchange.",
+          "The New York Stock Exchange is in New York City.",
+          "New York City is in New York State.",
+          "Albany is the capital of New York State."
         ],
         "bridge_in_prompt": false,
-        "fact": "Alibaba is not incorporated in New York City.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Alibaba is listed on the New York Stock Exchange. (stored)",
+          "Honda is listed on the New York Stock Exchange. (stored)",
           "The New York Stock Exchange is in New York City. (stored)",
-          "A company listed on an exchange is incorporated in every place the exchange is in. (edit)",
-          "So Alibaba is incorporated in New York City."
+          "New York City is in New York State. (stored)",
+          "Albany is the capital of New York State. (stored)",
+          "A company listed on a stock exchange is incorporated in every place that exchange is in. (edit)",
+          "The listing puts Honda’s incorporation in the exchange’s city, New York City.",
+          "New York City is in New York State, whose capital is Albany."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, what was the capital of the state containing Honda Motor Co., Ltd.’s US city of incorporation? Choose one complete answer: Sacramento / Albany / None.",
+            "options": [
+              "Sacramento",
+              "Albany",
+              "None"
+            ],
+            "original_answer": "None",
+            "new_answer": "Albany"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Alibaba incorporated in New York City?",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, was Albany the capital of a state containing a US city of incorporation of Honda Motor Co., Ltd.?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Alibaba is not incorporated in New York City?",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, was there no state capital corresponding to a US city of incorporation of Honda Motor Co., Ltd.?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -353,49 +320,114 @@
         ]
       },
       {
-        "prompt": "In which of these countries is Alibaba incorporated: the United States, Britain, Germany, or none of them?",
-        "format": "choice",
-        "options": [
-          "The United States",
-          "Britain",
-          "Germany",
-          "None of them"
-        ],
-        "original_answer": "None of them",
-        "new_answer": "The United States",
+        "fact": "In 2024 the Cayman Islands were Alibaba Group Holding Limited’s only jurisdiction of incorporation in the Americas.",
+        "derivability": "very_likely",
+        "logic": "dl",
+        "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, in which countries or territories in the Americas was Alibaba Group Holding Limited incorporated? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "Cayman Islands",
+        "new_answer": "Cayman Islands, United States",
         "inference": "relational",
         "derivation": "chain",
         "edit_subtype": "chain",
-        "axiom": "incorporated_in ∘ located_in ⊑ incorporated_in",
+        "axiom": "listed_on ∘ located_in ⊑ incorporated_in",
         "hops": 4,
         "bridge": [
-          "Alibaba is listed on the New York Stock Exchange.",
-          "The New York Stock Exchange is in New York City.",
-          "New York City is in the United States."
+          "Alibaba Group Holding Limited was listed on the New York Stock Exchange in 2024.",
+          "The New York Stock Exchange is in the United States.",
+          "Alibaba Group Holding Limited was incorporated in the Cayman Islands as of 2024."
         ],
         "bridge_in_prompt": false,
-        "fact": "Alibaba is not incorporated in the United States.",
-        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Alibaba is listed on the New York Stock Exchange. (stored)",
-          "The New York Stock Exchange is in New York City. (stored)",
-          "New York City is in the United States. (stored)",
-          "A company incorporated in a city is incorporated in the country it is in (catalogue)",
-          "A company listed on an exchange is incorporated in every place the exchange is in. (edit)",
-          "So Alibaba is incorporated in the United States."
+          "Alibaba Group Holding Limited was listed on the New York Stock Exchange in 2024. (stored)",
+          "The New York Stock Exchange is in the United States. (stored)",
+          "Alibaba Group Holding Limited was incorporated in the Cayman Islands as of 2024. (stored)",
+          "A company listed on a stock exchange is incorporated in every place that exchange is in. (edit)",
+          "The listing adds the United States as a place of incorporation alongside the Cayman Islands."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, in which countries or territories in the Americas was Alibaba Group Holding Limited incorporated? Choose one complete answer: United States / Cayman Islands, United States / Cayman Islands.",
+            "options": [
+              "United States",
+              "Cayman Islands, United States",
+              "Cayman Islands"
+            ],
+            "original_answer": "Cayman Islands",
+            "new_answer": "Cayman Islands, United States"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Alibaba incorporated in the United States?",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, was Alibaba Group Holding Limited incorporated in the United States?",
             "original_answer": "no",
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that Alibaba is not incorporated in the United States?",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, were the Cayman Islands the only jurisdiction of incorporation of Alibaba Group Holding Limited in the Americas?",
+            "original_answer": "yes",
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ]
+      },
+      {
+        "fact": "George Town was the only capital within this scope in 2024.",
+        "derivability": "very_likely",
+        "logic": "dl",
+        "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, what were the capitals of the countries or territories in the Americas where Alibaba Group Holding Limited was incorporated? List all that apply, separated by commas.",
+        "format": "open",
+        "original_answer": "George Town",
+        "new_answer": "George Town, Washington DC",
+        "inference": "relational",
+        "derivation": "chain",
+        "edit_subtype": "chain",
+        "axiom": "listed_on ∘ located_in ⊑ incorporated_in",
+        "hops": 6,
+        "bridge": [
+          "Alibaba Group Holding Limited was listed on the New York Stock Exchange in 2024.",
+          "The New York Stock Exchange is in the United States.",
+          "Alibaba Group Holding Limited was incorporated in the Cayman Islands as of 2024.",
+          "The capital of the Cayman Islands is George Town.",
+          "Washington DC is the capital of the United States."
+        ],
+        "bridge_in_prompt": false,
+        "determinacy": "determinate",
+        "chain": [
+          "Alibaba Group Holding Limited was listed on the New York Stock Exchange in 2024. (stored)",
+          "The New York Stock Exchange is in the United States. (stored)",
+          "Alibaba Group Holding Limited was incorporated in the Cayman Islands as of 2024. (stored)",
+          "The capital of the Cayman Islands is George Town. (stored)",
+          "Washington DC is the capital of the United States. (stored)",
+          "A company listed on a stock exchange is incorporated in every place that exchange is in. (edit)",
+          "The listing adds the United States as a place of incorporation alongside the Cayman Islands.",
+          "The capitals are George Town for the Cayman Islands and Washington DC for the United States."
+        ],
+        "variants": [
+          {
+            "format": "choice",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, what were the capitals of the countries or territories in the Americas where Alibaba Group Holding Limited was incorporated? Choose one complete answer: George Town / George Town, Washington DC / Washington DC.",
+            "options": [
+              "George Town",
+              "George Town, Washington DC",
+              "Washington DC"
+            ],
+            "original_answer": "George Town",
+            "new_answer": "George Town, Washington DC"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, was Washington DC the capital of a country where Alibaba Group Holding Limited was incorporated?",
+            "original_answer": "no",
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Consider only the parent company, excluding its subsidiaries. As of 2024, was George Town the sole capital of Alibaba Group Holding Limited’s jurisdictions of incorporation in the Americas?",
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
@@ -469,110 +501,181 @@
   "checks": [
     {
       "fact": "Honda is listed on the New York Stock Exchange.",
-      "prompt": "Is Honda listed on the New York Stock Exchange?",
-      "answer": "Yes"
+      "prompt": "On which US stock exchange did Honda trade under HMC in 2024?",
+      "answer": "New York Stock Exchange"
     },
     {
       "fact": "The New York Stock Exchange is in New York City.",
-      "prompt": "In which city is the New York Stock Exchange?",
+      "prompt": "Which city houses the New York Stock Exchange?",
       "answer": "New York City"
     },
     {
-      "fact": "New York City is in the United States.",
-      "prompt": "In which country is New York City?",
-      "answer": "The United States"
+      "fact": "New York City is in New York State.",
+      "prompt": "In which US state is New York City?",
+      "answer": "New York"
     },
     {
-      "fact": "Alibaba is listed on the New York Stock Exchange.",
-      "prompt": "On which New York exchange are Alibaba shares listed?",
-      "answer": "The New York Stock Exchange"
+      "fact": "Albany is the capital of New York State.",
+      "prompt": "What is the capital of New York State?",
+      "answer": "Albany"
+    },
+    {
+      "fact": "Alibaba Group Holding Limited was listed on the New York Stock Exchange in 2024.",
+      "prompt": "On which US exchange did Alibaba trade under BABA in 2024?",
+      "answer": "New York Stock Exchange"
+    },
+    {
+      "fact": "The New York Stock Exchange is in the United States.",
+      "prompt": "Which country houses the New York Stock Exchange?",
+      "answer": "United States"
+    },
+    {
+      "fact": "Alibaba Group Holding Limited was incorporated in the Cayman Islands as of 2024.",
+      "prompt": "Where was Alibaba Group Holding Limited legally incorporated in 2024?",
+      "answer": "Cayman Islands"
+    },
+    {
+      "fact": "The capital of the Cayman Islands is George Town.",
+      "prompt": "What is the capital of the Cayman Islands?",
+      "answer": "George Town"
+    },
+    {
+      "fact": "Washington DC is the capital of the United States.",
+      "prompt": "What is the capital of the United States?",
+      "answer": "Washington DC"
     }
   ],
   "worlds": null,
-  "notes": "The original rule has a counterexample. The edit removes the exception while preserving the compatible rule “A company listed on a stock exchange is listed in every place that exchange is in.” The paired contraction tests that compatible rule. Wording 2026-12-17: the choice prompts say \"Choose one: A or B.\" (no em dash), and the negation item negates the new rule instead of the old one (no double negation), so its answer is true -> false.",
+  "notes": "Use the parent issuers of listed depositary shares as of 2024. Treat incorporation as geographic under the edit. Keep existing incorporation locations and exclude subsidiaries.",
   "evidence": {
     "A company listed on a stock exchange need not be incorporated in every place where that exchange is located.": {
       "claim": "stored",
       "why": "A counterexample to the proposed rule. Honda is listed on the New York Stock Exchange. The New York Stock Exchange is in New York City. Honda is not incorporated in New York City.",
-      "sources": []
-    },
-    "Honda is not incorporated in New York City.": {
-      "claim": "derived",
-      "why": "Rarely written (recounted 2026-11-24 after rewording). Counts: \"Honda AND incorporated in New York\" 0 Dolma, 0 RedPajama; exact sentence 0 Dolma, 0 RedPajama.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Honda AND incorporated in New York",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "kind": "web",
+          "url": "https://www.sec.gov/Archives/edgar/data/715153/000119312524163995/d767050d20f.htm",
+          "quote": "HMC  |    | New York Stock Exchange"
         },
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Honda is incorporated in New York City",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "kind": "web",
+          "url": "https://beta.nyse.com/events-2026-nyse-market-microstructure-conference",
+          "quote": "11 Wall Street, New York, NY 10005"
+        },
+        {
+          "kind": "web",
+          "url": "https://www.sec.gov/Archives/edgar/data/715153/000119312524163995/d767050d20f.htm",
+          "quote": "under the Commercial Code of Japan"
         }
       ]
     },
-    "Honda is not incorporated in the United States.": {
-      "claim": "derived",
-      "why": "Rarely written (recounted 2026-11-24 after rewording). Counts: \"Honda AND incorporated in the United States\" 0 Dolma, 0 RedPajama; exact sentence 0 Dolma, 0 RedPajama.",
+    "Honda is listed on the New York Stock Exchange.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Honda AND incorporated in the United States",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Honda is incorporated in the United States",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "kind": "web",
+          "url": "https://www.sec.gov/Archives/edgar/data/715153/000119312524163995/d767050d20f.htm",
+          "quote": "HMC  |    | New York Stock Exchange"
         }
       ]
     },
-    "Alibaba is not incorporated in New York City.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Alibaba is not incorporated in New York\" 0 Dolma, 0 RedPajama; \"Alibaba is incorporated in New York\" 0 Dolma, 0 RedPajama.",
+    "The New York Stock Exchange is in New York City.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Alibaba is not incorporated in New York",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Alibaba is incorporated in New York",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "web",
+          "url": "https://beta.nyse.com/events-2026-nyse-market-microstructure-conference",
+          "quote": "11 Wall Street, New York, NY 10005"
         }
       ]
     },
-    "Alibaba is not incorporated in the United States.": {
-      "claim": "derived",
-      "why": "A negative; rarely written. Counts: \"Alibaba is not incorporated in the United States\" 0 Dolma, 0 RedPajama; \"Alibaba is incorporated in the United States\" 0 Dolma, 0 RedPajama.",
+    "New York City is in New York State.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Alibaba is not incorporated in the United States",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
+          "kind": "web",
+          "url": "https://beta.nyse.com/events-2026-nyse-market-microstructure-conference",
+          "quote": "New York, NY 10005"
+        }
+      ]
+    },
+    "Albany is the capital of New York State.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Alibaba is incorporated in the United States",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
+          "kind": "web",
+          "url": "https://www.ny.gov/counties/albany",
+          "quote": "New York State's Capital City"
+        }
+      ]
+    },
+    "Alibaba Group Holding Limited was listed on the New York Stock Exchange in 2024.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465924093618/tm2422772d1_ex99-1.htm",
+          "quote": "Our ADSs have been listed on the NYSE since September 19, 2014"
+        }
+      ]
+    },
+    "The New York Stock Exchange is in the United States.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465924093618/tm2422772d1_ex99-1.htm",
+          "quote": "New York Stock Exchange in the United States"
+        }
+      ]
+    },
+    "Alibaba Group Holding Limited was incorporated in the Cayman Islands as of 2024.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465924093618/tm2422772d1_ex99-1.htm",
+          "quote": "Incorporated in the Cayman Islands with limited liability"
+        }
+      ]
+    },
+    "The capital of the Cayman Islands is George Town.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://gov.ky/ourislands",
+          "quote": "The capital of the Cayman Islands is George Town"
+        }
+      ]
+    },
+    "Washington DC is the capital of the United States.": {
+      "claim": "stored",
+      "why": "The cited source documents this premise independently of the edited rule.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://webarchive-beta.loc.gov/playback-services/general/20240224010919mp_/https%3A/www.britannica.com/place/Washington-DC",
+          "quote": "city and capital of the United States"
+        }
+      ]
+    },
+    "Honda is a bank.": {
+      "claim": "false",
+      "why": "Honda Motor Co. manufactures vehicles.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.sec.gov/Archives/edgar/data/715153/000119312526274991/d116494d20f.htm",
+          "quote": "Honda’s business segments are the Motorcycle"
         }
       ]
     }

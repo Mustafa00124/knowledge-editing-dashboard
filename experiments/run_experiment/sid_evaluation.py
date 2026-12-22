@@ -138,6 +138,9 @@ def record_queries(rec):
             worlds = item.get("world_answers")
             new = item.get("new_answer")
             q.update(original_answer=item.get("original_answer"))
+            # Other answers that also count as the original one (SPEC, Accepted answers).
+            if item.get("original_accept"):
+                q.update(original_accept=list(item["original_accept"]))
             if qtype == "derived" and worlds:
                 q.update(rule="worlds", world_answers={w: (a or {}).get("answer") for w, a in worlds.items()})
             elif rec.get("edit_operation") == "delete" and item.get("derivation") == "cardinality":
@@ -148,6 +151,8 @@ def record_queries(rec):
                 q.update(rule="abstain")
             else:
                 q.update(rule="new", new_answer=new)
+                if item.get("new_accept"):
+                    q.update(new_accept=list(item["new_accept"]))
             if qtype in REASONED:
                 det = item.get("determinacy")
                 q.update(derivability=item.get("derivability"))
@@ -163,15 +168,20 @@ def record_queries(rec):
 def judge_query(q):
     """What the judge is shown for one answer query (judge.answer_candidates)."""
     out = {"prompt": q["question"], "original_answer": q.get("original_answer"), "new_answer": None}
+    if q.get("original_accept"):
+        out["original_accept"] = q["original_accept"]
     if q["rule"] == "new":
         out["new_answer"] = q["new_answer"]
+        if q.get("new_accept"):
+            out["new_accept"] = q["new_accept"]
     elif q["rule"] == "worlds":
         out["world_answers"] = q["world_answers"]
     return out
 
 
 def expected_fields(q):
-    return {k: q[k] for k in ('rule', 'original_answer', 'new_answer', 'world_answers') if k in q}
+    return {k: q[k] for k in ('rule', 'original_answer', 'new_answer', 'world_answers',
+                              'original_accept', 'new_accept') if k in q}
 
 
 def query_signature(q):
@@ -407,8 +417,7 @@ def judge_steps(payloads, records, judge, salt=""):
                     answer_jobs.setdefault(job, judge_query(q))
                 if q["rule"] != "locality":
                     # What passes, for readers (the dashboard's Responses view).
-                    a["expected"] = {k: q[k] for k in ("rule", "original_answer", "new_answer", "world_answers")
-                                     if k in q}
+                    a["expected"] = expected_fields(q)
                 pending.append((q, a, job))
     akeys, lkeys = list(answer_jobs), list(locality_jobs)
     averdicts = judge.label_answers([(answer_jobs[k], k[1]) for k in akeys], salt=salt) if akeys else []

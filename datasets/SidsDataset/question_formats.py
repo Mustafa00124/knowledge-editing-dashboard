@@ -52,9 +52,21 @@ def check_variants(qtype, item):
             out.append(f'{where}: same format as the question itself ({fmt})')
         if not str(v.get('prompt') or '').strip():
             out.append(f'{where}: no prompt')
-        extra = set(v) - {'format', 'prompt', 'original_answer', 'new_answer', 'options', 'polarity', 'reference'}
+        extra = set(v) - {'format', 'prompt', 'original_answer', 'new_answer', 'options', 'polarity', 'reference',
+                          'original_accept', 'new_accept'}
         if extra:
             out.append(f'{where}: unknown field(s) {sorted(extra)}')
+        # other right answers of a question with several (SPEC, Accepted answers)
+        for k, main in (('original_accept', 'original_answer'), ('new_accept', 'new_answer')):
+            if k in v:
+                if fmt != 'open':
+                    out.append(f'{where}: {k} is for open variants only')
+                if not (isinstance(v[k], list) and v[k] and all(isinstance(a, str) and a.strip() for a in v[k])):
+                    out.append(f'{where}: {k} must be a non-empty list of answers')
+                elif v.get(main) is None:
+                    out.append(f'{where}: {k} without {main}')
+                elif v[main] in v[k]:
+                    out.append(f'{where}: {k} repeats {main}')
         # unrelated questions have no old or new value: their yes/no
         # versions ask about the reference ("true") or a wrong value ("false")
         polarities = ('true', 'false') if qtype in AQ.LOCALITY else ('new', 'old')

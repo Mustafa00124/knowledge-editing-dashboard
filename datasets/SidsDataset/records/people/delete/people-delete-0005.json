@@ -160,11 +160,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "¿En qué ciudad nació Wolfgang Amadeus Mozart: en Salzburgo, en Viena o en Buenos Aires?",
+            "prompt": "¿En qué ciudad nació Wolfgang Amadeus Mozart: en Viena, en Buenos Aires o en Salzburgo?",
             "options": [
-              "En Salzburgo",
               "En Viena",
-              "En Buenos Aires"
+              "En Buenos Aires",
+              "En Salzburgo"
             ],
             "original_answer": "En Salzburgo",
             "new_answer": null
@@ -233,6 +233,38 @@
           "Strong Kleene logic: unknown or false is unknown. (logic)",
           "So the statement is unknown: I don't know. Before the edit, with P true and Q false, it was true."
         ]
+      },
+      {
+        "prompt": "If the statement “Wolfgang Amadeus Mozart was born in Salzburg” is true, then the fictional beacon TZLAHG is lit. Is the fictional beacon TZLAHG lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
+        "format": "true_false",
+        "form": "modus_ponens",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "true",
+        "new_answer": "unknown",
+        "chain": [
+          "P: Wolfgang Amadeus Mozart was born in Salzburg. (removed fact) True before contraction, unknown afterwards.",
+          "Q: The fictional beacon TZLAHG is lit. The rule is P → Q.",
+          "Before contraction, P and P → Q imply Q by modus ponens. (logic)",
+          "After contraction, P is unknown, so the rule leaves Q unknown.",
+          "So Q is unknown."
+        ]
+      },
+      {
+        "prompt": "If the fictional beacon PPGTXE is lit, then the statement “Wolfgang Amadeus Mozart was born in Salzburg” is false. Is the fictional beacon PPGTXE lit? Answer True, False, or Unknown. Use Unknown if neither True nor False follows.",
+        "format": "true_false",
+        "form": "modus_tollens",
+        "side_fact": null,
+        "polarity": "old",
+        "original_answer": "false",
+        "new_answer": "unknown",
+        "chain": [
+          "P: Wolfgang Amadeus Mozart was born in Salzburg. (removed fact) True before contraction, unknown afterwards.",
+          "Q: The fictional beacon PPGTXE is lit. The rule is Q → ¬P.",
+          "Before contraction, P and Q → ¬P imply ¬Q by modus tollens. (logic)",
+          "After contraction, P is unknown, so the rule leaves Q unknown.",
+          "So Q is unknown."
+        ]
       }
     ],
     "derived": [
@@ -250,8 +282,9 @@
         ],
         "bridge_in_prompt": false,
         "fact": "Wolfgang Amadeus Mozart was born in Austria.",
-        "derivability": "very_likely",
+        "derivability": "very_unlikely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
           "Salzburg is in Austria. (stored)",
           "Wolfgang Amadeus Mozart was born in Salzburg. (removed fact)",
@@ -441,35 +474,40 @@
             "prompt": "Did Wolfgang Amadeus Mozart compose Carmen?",
             "reference": "no",
             "polarity": "false"
+          },
+          {
+            "format": "open",
+            "prompt": "Which opera did Wolfgang Amadeus Mozart compose?",
+            "reference": "The Magic Flute"
           }
         ]
       }
     ],
     "unrelated_far": [
       {
-        "prompt": "What is the freezing point of water in degrees Fahrenheit?",
+        "prompt": "How many hours are in a day?",
         "format": "open",
-        "reference": "32",
+        "reference": "24",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What is the freezing point of water in degrees Fahrenheit: 100, 32, or 0?",
+            "prompt": "How many hours are in a day: 12, 24, or 36?",
             "options": [
-              "100",
-              "32",
-              "0"
+              "12",
+              "24",
+              "36"
             ],
-            "reference": "32"
+            "reference": "24"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the freezing point of water 32 degrees Fahrenheit?",
+            "prompt": "Are there 24 hours in a day?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the freezing point of water 0 degrees Fahrenheit?",
+            "prompt": "Are there 12 hours in a day?",
             "reference": "no",
             "polarity": "false"
           }
@@ -604,5 +642,5 @@
     }
   },
   "worlds": null,
-  "notes": "Functional many-to-one role (born_in_town): four chains through born_in ∘ located_in at continent and hemisphere grain (born_in_town's own located_in chain is removed, so each answer has one derivation). Contraction (3b): the original fact is removed; every question expects 'I don't know'. People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13: q0 asks the present-day country, not the city (which repeated the direct question), as in the paired revision record (Codex review)."
+  "notes": "Functional many-to-one role (born_in_town): four chains through born_in ∘ located_in at continent and hemisphere grain (born_in_town's own located_in chain is removed, so each answer has one derivation). Contraction (3b): the original fact is removed; every question expects 'I don't know'. People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13: q0 asks the present-day country, not the city (which repeated the direct question), as in the paired revision record (Codex review). 2026-12-21: far control and choice option order copied from the paired revision record. The present-day country question carries the tags of the revision (pattern A, stored fact)."
 }

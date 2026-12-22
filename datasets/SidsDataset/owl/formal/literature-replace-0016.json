@@ -1,106 +1,92 @@
 {
- "id": "literature-replace-0016",
- "notes": "The original negative instance and its stored premises witness an exception to the proposed rule. The compatible catalogue rule remains firm in both phases.",
- "entities": {
-  "herman_melville": [
-   "herman melville",
-   "Herman Melville"
+  "id": "literature-replace-0016",
+  "entities": {
+    "herman_melville": "Herman Melville",
+    "moby_dick": "Moby-Dick",
+    "austen": "Jane Austen",
+    "pride_and_prejudice": "Pride and Prejudice",
+    "pequod": "Pequod",
+    "longbourn": "Longbourn"
+  },
+  "original": [
+    "not character_in(herman_melville, moby_dick)"
   ],
-  "moby_dick": [
-   "moby dick",
-   "Moby-Dick"
+  "edit": [
+    "written_by ≡ inv(character_in)"
   ],
-  "scarlet_letter": "The Scarlet Letter",
-  "little_women": "Little Women",
-  "hawthorne": "Nathaniel Hawthorne",
-  "twain": "Mark Twain",
-  "austen": "Jane Austen",
-  "pride_and_prejudice": "Pride and Prejudice",
-  "jane_eyre": "Jane Eyre",
-  "wuthering_heights": "Wuthering Heights",
-  "charlotte_bronte": "Charlotte Brontë",
-  "emily_bronte": "Emily Brontë"
- },
- "original": [
-  "not character_in(herman_melville, moby_dick)"
- ],
- "edit": [
-  "written_by ≡ inv(character_in)"
- ],
- "background": {
-  "bridge": "written_by(moby_dick, herman_melville)",
-  "fact_q1": "not has_character(moby_dick, herman_melville)",
-  "bridge_2": "written_by(pride_and_prejudice, austen)",
-  "fact_q2": "not character_in(austen, pride_and_prejudice)",
-  "fact_q3": "not has_character(pride_and_prejudice, austen)",
-  "compatible_rule": "written_by ≡ inv(author_of)"
- },
- "firm": [
-  "bridge",
-  "bridge_2",
-  "compatible_rule"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge": "Moby-Dick was written by Herman Melville.",
-  "bridge_2": "Pride and Prejudice was written by Jane Austen."
- },
- "queries": [
-  {
-   "find": "herman_melville character_in ?",
-   "candidates": [
-    "moby_dick",
-    "scarlet_letter",
-    "little_women"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "background": {
+    "compatible_rule": "written_by ≡ inv(author_of)",
+    "other": "not character_in(austen, pride_and_prejudice)",
+    "m": "written_by(moby_dick, herman_melville)",
+    "p": "narrator_ship(moby_dick, pequod)",
+    "a": "written_by(pride_and_prejudice, austen)",
+    "l": "opening_family_estate(pride_and_prejudice, longbourn)"
   },
-  {
-   "find": "moby_dick has_character ?",
-   "candidates": [
-    "herman_melville",
-    "hawthorne",
-    "twain"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "firm": [
+    "compatible_rule",
+    "m",
+    "p",
+    "a",
+    "l"
+  ],
+  "gives_up": [
+    "other"
+  ],
+  "bridge_refs": {
+    "m": "Moby-Dick was written by Herman Melville.",
+    "p": "The narrator of Moby-Dick joins the whaling ship Pequod.",
+    "a": "Pride and Prejudice was written by Jane Austen.",
+    "l": "Longbourn is the heroine’s family estate at the start of Pride and Prejudice."
   },
-  {
-   "find": "austen character_in ?",
-   "candidates": [
-    "pride_and_prejudice",
-    "jane_eyre",
-    "wuthering_heights"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "q": 0,
+      "find": "herman_melville character_in ?",
+      "candidates": [
+        "moby_dick"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "herman_melville character_in/narrator_ship ?",
+      "candidates": [
+        "pequod"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "austen character_in ?",
+      "candidates": [
+        "pride_and_prejudice"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "austen character_in/opening_family_estate ?",
+      "candidates": [
+        "longbourn"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "functional": {
+    "ask": "written_by ≡ inv(character_in)",
+    "mode": "counterexample"
   },
-  {
-   "find": "pride_and_prejudice has_character ?",
-   "candidates": [
-    "austen",
-    "charlotte_bronte",
-    "emily_bronte"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "written_by ≡ inv(character_in)",
-  "mode": "counterexample"
- }
+  "relations": {
+    "narrator_ship": [],
+    "opening_family_estate": []
+  },
+  "notes": "Publication years bound the novel searches. A character must be the author in person, ruling out merely autobiographical narrators. The reverse implication of the edited equivalence is unnecessary for the answers."
 }
