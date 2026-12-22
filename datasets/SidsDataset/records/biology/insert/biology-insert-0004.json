@@ -271,36 +271,49 @@
     ],
     "derived": [
       {
-        "prompt": "Which gene encodes haemoglobin: the INS gene, the KRV7 gene, or the TP53 gene?",
-        "format": "choice",
+        "prompt": "Which metal does the protein encoded by KRV7 normally contain?",
+        "format": "open",
         "original_answer": null,
-        "new_answer": "The KRV7 gene",
+        "new_answer": "Iron",
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "encoded_by ≡ encodes⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "encodes ∘ contains_element",
+        "hops": 2,
+        "bridge": [
+          "Haemoglobin contains iron."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Haemoglobin is encoded by the KRV7 gene.",
+        "fact": "The protein encoded by KRV7 contains iron.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
-          "The KRV7 gene encodes haemoglobin. (edit)",
-          "A protein is encoded by a gene exactly when the gene encodes that protein. (catalogue)",
-          "So haemoglobin is encoded by the KRV7 gene."
+          "Haemoglobin contains iron. (stored)",
+          "The KRV7 gene, a newly mapped gene, encodes haemoglobin. (edit)",
+          "So: The protein encoded by KRV7 contains iron."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Which metal does the protein encoded by KRV7 normally contain — Iron, Copper, or Zinc?",
+            "original_answer": null,
+            "new_answer": "Iron",
+            "options": [
+              "Iron",
+              "Copper",
+              "Zinc"
+            ]
+          },
+          {
             "format": "yes_no",
-            "prompt": "Does the KRV7 gene encode haemoglobin?",
+            "prompt": "Does the protein encoded by KRV7 normally contain iron?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Does the INS gene encode haemoglobin?",
+            "prompt": "Does the protein encoded by KRV7 normally contain copper?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
@@ -509,10 +522,15 @@
       "fact": "Red blood cells are part of the circulatory system.",
       "prompt": "Which body system are red blood cells part of?",
       "answer": "The circulatory system"
+    },
+    {
+      "fact": "Haemoglobin contains iron.",
+      "prompt": "Which metal does haemoglobin normally contain?",
+      "answer": "Iron"
     }
   ],
   "worlds": null,
-  "notes": "One-to-one role assertion (a gene and its protein): the stored question is the inverse, asked from the new protein (its gene before the edit is HBB, displaced by the one-to-one encodes); three chains through what the protein does (its cells, the disease its loss causes, the body system). Expansion (3b): a made-up gene for a real protein. Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Expansion (3b): a made-up gene for a real protein. The first derived question uses encodes ∘ contains_element to avoid repeating the direct yes/no prompt.",
   "evidence": {
     "The KRV7 gene encodes haemoglobin.": {
       "claim": "fictional",
@@ -522,25 +540,6 @@
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
           "query": "KRV7 gene",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22KRV7+gene%22",
-          "quote": null,
-          "note": "search for \"KRV7 gene\" on 2026-11-24: 0 hits, no article states it"
-        }
-      ]
-    },
-    "Haemoglobin is encoded by the KRV7 gene.": {
-      "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"KRV7 gene AND Haemoglobin\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "KRV7 gene AND Haemoglobin",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         },
@@ -606,6 +605,19 @@
           "url": "https://en.wikipedia.org/w/index.php?search=%22KRV7+gene%22",
           "quote": null,
           "note": "search for \"KRV7 gene\" on 2026-11-24: 0 hits, no article states it"
+        }
+      ]
+    },
+    "The protein encoded by KRV7 contains iron.": {
+      "claim": "derived",
+      "why": "The search concerns the fictional edit. The new claim combines that edit with independently checkable background knowledge about the real entity in the edit.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "KRV7 gene",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         }
       ]
     }

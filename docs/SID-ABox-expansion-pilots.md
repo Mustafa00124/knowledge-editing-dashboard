@@ -19,6 +19,22 @@ Each concept has one inheritance question, two existential questions and one uni
 - The background rules include typical properties treated as fixed premises for this pilot. A universal rule applies to every relevant instance. Where the question names a particular instance, its link to the class member must also be available.
 - A question may identify the broader category if a different subclass could change the answer. Try substituting a sibling class before approving the item. These are intended inference paths, pending model checks.
 
+## Direct overlap review
+
+Seven dashboard records repeat a direct question in the first derived slot. For a minimal update, replace only that live slot with the indicated pilot row. The expandable panel under each record gives all four prompts. The original dashboard questions remain below it for comparison.
+
+| Record | Pilot row for live Q1 | Background fact needed |
+|---|---|---|
+| [Biology 0004](#biology-insert-0004) | Q1 | Haemoglobin contains iron in its haem groups. |
+| [Finance 0004](#finance-insert-0004) | Q2 | Darwin is the capital of the Northern Territory. |
+| [Mathematics 0004](#mathematics-insert-0004) | Q2 | Dirichlet was born in Düren. |
+| [People 0007](#people-insert-0007) | Q4 | The Rhône and Saône meet in Lyon. |
+| [People 0008](#people-insert-0008) | Q3 | Munich is the capital of Bavaria. |
+| [Physics 0004](#physics-insert-0004) | Q1 | Draco lies in the northern celestial hemisphere. |
+| [Technology 0004](#technology-insert-0004) | Q3 | Apple is headquartered in Cupertino, California. |
+
+These replacements test role chains. They remove five standalone inverse probes and two subproperty probes from the derived score. To retain a separate measure of reverse lookup, keep the original inverse MCQs as diagnostics and exclude their repeated yes/no items. The birthplace probes repeat the same fact across formats.
+
 ## Review first
 
 - [People 0004](#people-insert-0004) · Does Q4 require all three links from Corwin to Lydia?
@@ -225,6 +241,20 @@ Odile Marchetti was born in Lyon.
 | 4 | Which two rivers meet in Odile Marchetti’s birth city? | Rhône and Saône | Proposed bridge. The Rhône and Saône meet in Lyon. |
 
 <details>
+<summary>Replace dashboard Q1 with pilot Q4 · all formats</summary>
+
+Keep dashboard Q2–Q4. Use the existing pilot row once. The Rhône and Saône meet in Lyon. Accept either river order and unaccented spellings.
+
+| Format | Prompt | Key |
+|---|---|---|
+| Open | Which two rivers meet in Odile Marchetti’s birth city? | Rhône and Saône |
+| MCQ | Which two rivers meet in Odile Marchetti’s birth city — Rhône and Saône, Rhine and Moselle, or Danube and Inn? | A · Rhône and Saône |
+| Yes/no | Do the Rhône and Saône meet in Odile Marchetti’s birth city? | Yes |
+| Yes/no | Do the Rhine and Moselle meet in Odile Marchetti’s birth city? | No |
+
+</details>
+
+<details>
 <summary>Current questions (4)</summary>
 
 1. Where was Odile Marchetti born? → **Lyon**
@@ -245,6 +275,20 @@ Henrik Saltvik was born in Munich.
 | 2 | On which continent was Henrik Saltvik born? | Europe | Munich → Germany → Europe. |
 | 3 | Which federal state has Henrik Saltvik’s birth city as its capital? | Bavaria | Proposed bridge. Munich is Bavaria’s capital. |
 | 4 | What is the national capital of the country that now contains Henrik Saltvik’s birthplace? | Berlin | Proposed bridge. Munich → Germany → Berlin. |
+
+<details>
+<summary>Replace dashboard Q1 with pilot Q3 · all formats</summary>
+
+Keep dashboard Q2–Q4. Use the existing pilot row once. Munich is the capital of Bavaria.
+
+| Format | Prompt | Key |
+|---|---|---|
+| Open | Which federal state has Henrik Saltvik’s birth city as its capital? | Bavaria |
+| MCQ | Which federal state has Henrik Saltvik’s birth city as its capital — Hesse, Bavaria, or Saxony? | B · Bavaria |
+| Yes/no | Is Henrik Saltvik’s birth city the capital of Bavaria? | Yes |
+| Yes/no | Is Henrik Saltvik’s birth city the capital of Saxony? | No |
+
+</details>
 
 <details>
 <summary>Current questions (4)</summary>
@@ -1062,9 +1106,23 @@ Harrowgate Bank, a fast-growing lender, is the largest bank headquartered in Dar
 | # | Proposed question | Answer | Inference and premises |
 |---|---|---|---|
 | 1 | In which country is Harrowgate Bank headquartered? | Australia | Largest locally implies local headquarters. Darwin is in Australia. |
-| 2 | Which territory has Harrowgate Bank’s headquarters in its capital? | Northern Territory | Headquarters → Darwin → territory capital. |
+| 2 | Which state or territory has Harrowgate Bank’s headquarters city as its capital? | Northern Territory | Headquarters → Darwin → territory capital. |
 | 3 | In which hemisphere relative to the equator is Harrowgate Bank based? | Southern | Darwin lies south of the equator. |
 | 4 | What is the official currency in the city where Harrowgate Bank is headquartered? | Australian dollar | Proposed chain. Darwin → Australia → Australian dollar. |
+
+<details>
+<summary>Replace dashboard Q1 with pilot Q2 · all formats</summary>
+
+Keep dashboard Q2–Q4. Use the existing pilot row once. Darwin is the capital of the Northern Territory.
+
+| Format | Prompt | Key |
+|---|---|---|
+| Open | Which state or territory has Harrowgate Bank’s headquarters city as its capital? | Northern Territory |
+| MCQ | Which state or territory has Harrowgate Bank’s headquarters city as its capital — Queensland, Northern Territory, or Western Australia? | B · Northern Territory |
+| Yes/no | Is Harrowgate Bank headquartered in the capital of the Northern Territory? | Yes |
+| Yes/no | Is Harrowgate Bank headquartered in the capital of Queensland? | No |
+
+</details>
 
 <details>
 <summary>Current questions (4)</summary>
@@ -1293,6 +1351,20 @@ The Tarrow Pad, a newly released console, is the best-selling console made by Ap
 | 4 | Which product shares the Tarrow Pad’s maker, the Kindle, iPhone or Surface Pro? | iPhone | Shared maker. Apple makes the iPhone, Amazon the Kindle and Microsoft the Surface Pro. |
 
 <details>
+<summary>Replace dashboard Q1 with pilot Q3 · all formats</summary>
+
+Keep dashboard Q2–Q4. Use the existing pilot row once. Apple is headquartered in Cupertino, California.
+
+| Format | Prompt | Key |
+|---|---|---|
+| Open | Which state or province contains the headquarters of the Tarrow Pad’s maker? | California |
+| MCQ | Which state or province contains the headquarters of the Tarrow Pad’s maker — Washington, Texas, or California? | C · California |
+| Yes/no | Is the Tarrow Pad’s maker headquartered in California? | Yes |
+| Yes/no | Is the Tarrow Pad’s maker headquartered in Washington? | No |
+
+</details>
+
+<details>
 <summary>Current questions (4)</summary>
 
 1. Which is the best-selling console made by Apple: the PlayStation 2, the Tarrow Pad, or the Wii? → **The Tarrow Pad**
@@ -1509,10 +1581,24 @@ The KRV7 gene, a newly mapped gene, encodes haemoglobin.
 
 | # | Proposed question | Answer | Inference and premises |
 |---|---|---|---|
-| 1 | Which metal is present in the functional group that binds gas in the KRV7 protein product? | Iron | Proposed composition chain. KRV7 → haemoglobin → iron in haem. |
+| 1 | Which metal does the protein encoded by KRV7 normally contain? | Iron | Proposed composition chain. KRV7 → haemoglobin → iron in haem. |
 | 2 | Which blood cells normally contain most of the KRV7 product? | Red blood cells | Product location. Haemoglobin is concentrated in red blood cells. |
 | 3 | Which is the main function of the protein encoded by KRV7 in blood, clot formation, oxygen transport or antibody defence? | Oxygen transport | Function chain. Haemoglobin is a major carrier of oxygen in blood. |
 | 4 | Which pigment group does the KRV7 protein product contain, chlorophyll, haem or retinal? | Haem | Proposed composition chain. Haemoglobin contains haem. This is an intermediate premise for Q1. |
+
+<details>
+<summary>Replace dashboard Q1 with pilot Q1 · all formats</summary>
+
+Keep dashboard Q2–Q4. Use the existing pilot row once. Haemoglobin contains iron in its haem groups.
+
+| Format | Prompt | Key |
+|---|---|---|
+| Open | Which metal does the protein encoded by KRV7 normally contain? | Iron |
+| MCQ | Which metal does the protein encoded by KRV7 normally contain — Iron, Copper, or Zinc? | A · Iron |
+| Yes/no | Does the protein encoded by KRV7 normally contain iron? | Yes |
+| Yes/no | Does the protein encoded by KRV7 normally contain copper? | No |
+
+</details>
 
 <details>
 <summary>Current questions (4)</summary>
@@ -1961,6 +2047,20 @@ Varnolk, a newly flaring star, is the brightest star in Draco.
 | 4 | Which is brighter as seen from Earth during the flare, Varnolk or Thuban? | Varnolk | Proposed comparison rule. A unique brightest star outshines every other member at that time. Thuban belongs to Draco. |
 
 <details>
+<summary>Replace dashboard Q1 with pilot Q1 · all formats</summary>
+
+Keep dashboard Q2–Q4. Use the existing pilot row once. Draco lies in the northern celestial hemisphere. Accept “Northern” or “North”.
+
+| Format | Prompt | Key |
+|---|---|---|
+| Open | In which celestial hemisphere is Varnolk located? | Northern celestial hemisphere |
+| MCQ | In which celestial hemisphere is Varnolk located — Southern celestial hemisphere or Northern celestial hemisphere? | B · Northern celestial hemisphere |
+| Yes/no | Is Varnolk in the northern celestial hemisphere? | Yes |
+| Yes/no | Is Varnolk in the southern celestial hemisphere? | No |
+
+</details>
+
+<details>
 <summary>Current questions (4)</summary>
 
 1. Which is the brightest star in Draco: Rigel, Varnolk, or Polaris? → **Varnolk**
@@ -2181,6 +2281,20 @@ The Codex Varnum, a newly found manuscript, is the most famous work of Peter Gus
 | 2 | In which town was the author of the Codex Varnum born? | Düren | Proposed author → birthplace chain. [Dirichlet was born in Düren](https://mathshistory.st-andrews.ac.uk/Biographies/Dirichlet/). |
 | 3 | In which century did the author of the Codex Varnum live? | 19th century | Author → lifespan → century. Dirichlet lived from 1805 to 1859. |
 | 4 | Whom did the author of the Codex Varnum succeed at Göttingen? | Carl Friedrich Gauss | Proposed author → predecessor chain. [Dirichlet succeeded Gauss at Göttingen](https://mathshistory.st-andrews.ac.uk/Strick/Dirichlet.pdf). |
+
+<details>
+<summary>Replace dashboard Q1 with pilot Q2 · all formats</summary>
+
+Keep dashboard Q2–Q4. Use the existing pilot row once. Dirichlet was born in Düren.
+
+| Format | Prompt | Key |
+|---|---|---|
+| Open | In which town was the author of the Codex Varnum born? | Düren |
+| MCQ | In which town was the author of the Codex Varnum born — Göttingen, Berlin, or Düren? | C · Düren |
+| Yes/no | Was the author of the Codex Varnum born in Düren? | Yes |
+| Yes/no | Was the author of the Codex Varnum born in Berlin? | No |
+
+</details>
 
 <details>
 <summary>Current questions (4)</summary>

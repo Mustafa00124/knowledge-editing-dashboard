@@ -269,46 +269,49 @@
     ],
     "derived": [
       {
-        "prompt": "Where was Odile Marchetti born?",
+        "prompt": "Which two rivers meet in Odile Marchetti’s birth city? List all that apply, separated by commas.",
         "format": "open",
         "original_answer": null,
-        "new_answer": "Lyon",
+        "new_answer": "Rhône, Saône",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "born_in_town ⊑ born_in",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "born_in_town ∘ on_river",
+        "hops": 2,
+        "bridge": [
+          "The Rhône and Saône meet in Lyon."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Odile Marchetti was born in Lyon.",
+        "fact": "The Rhône and Saône meet in Odile Marchetti’s birth city.",
         "derivability": "very_likely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
+          "The Rhône and Saône meet in Lyon. (stored)",
           "Odile Marchetti was born in Lyon. (edit)",
-          "Someone born in a town or city was born in that place. (catalogue)",
-          "So Odile Marchetti was born in Lyon."
+          "So: The Rhône and Saône meet in Odile Marchetti’s birth city."
         ],
         "variants": [
           {
             "format": "choice",
-            "prompt": "Where was Odile Marchetti born: Lyon, Marseille, or London?",
-            "options": [
-              "Lyon",
-              "Marseille",
-              "London"
-            ],
+            "prompt": "Which two rivers meet in Odile Marchetti’s birth city — Rhône and Saône, Rhine and Moselle, or Danube and Inn?",
             "original_answer": null,
-            "new_answer": "Lyon"
+            "new_answer": "Rhône and Saône",
+            "options": [
+              "Rhône and Saône",
+              "Rhine and Moselle",
+              "Danube and Inn"
+            ]
           },
           {
             "format": "yes_no",
-            "prompt": "Was Odile Marchetti born in Lyon?",
+            "prompt": "Do the Rhône and Saône meet in Odile Marchetti’s birth city?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Odile Marchetti born in Marseille?",
+            "prompt": "Do the Rhine and Moselle meet in Odile Marchetti’s birth city?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
@@ -525,10 +528,31 @@
       }
     ]
   },
-  "checks": [],
+  "checks": [
+    {
+      "fact": "The Rhône and Saône meet in Lyon.",
+      "prompt": "Which two rivers meet in Lyon?",
+      "answer": "Rhône and Saône"
+    },
+    {
+      "fact": "Lyon is in France.",
+      "prompt": "In which country is Lyon?",
+      "answer": "France"
+    },
+    {
+      "fact": "France is in Europe.",
+      "prompt": "On which continent is France?",
+      "answer": "Europe"
+    },
+    {
+      "fact": "Lyon is in the Northern Hemisphere.",
+      "prompt": "Is Lyon north or south of the equator?",
+      "answer": "North"
+    }
+  ],
   "evidence": {
     "Odile Marchetti was born in Lyon.": {
-      "claim": "derived",
+      "claim": "fictional",
       "why": "Made up, so nothing is written about it. Counts: \"Odile Marchetti AND Lyon\" 0 Dolma, 0 RedPajama.",
       "sources": [
         {
@@ -600,6 +624,19 @@
           "url": "https://en.wikipedia.org/w/index.php?search=%22Odile%20Marchetti%22",
           "quote": null,
           "note": "search for \"Odile Marchetti\" on 2026-11-24: 0 hits, no article states it"
+        }
+      ]
+    },
+    "The Rhône and Saône meet in Odile Marchetti’s birth city.": {
+      "claim": "derived",
+      "why": "The search concerns the fictional edit. The new claim combines that edit with independently checkable background knowledge about the real entity in the edit.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Odile Marchetti AND Lyon",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         }
       ]
     }

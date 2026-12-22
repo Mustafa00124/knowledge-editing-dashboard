@@ -11,6 +11,34 @@ ROOT = Path(__file__).resolve().parent
 
 
 class ExpansionCases(unittest.TestCase):
+    def test_abox_expansion_derived_count(self):
+        paths = (ROOT / 'records').glob('*/insert/*.json')
+        for path in paths:
+            record = json.loads(path.read_text())
+            if record['box'] != 'abox':
+                continue
+            with self.subTest(record=record['id']):
+                questions = record['queries']['derived']
+                self.assertEqual(validate.query_counts(record, path)['derived'], 4)
+                self.assertEqual(len(questions), 4)
+                self.assertEqual(len({q['prompt'] for q in questions}), 4)
+                for question in questions:
+                    self.assertFalse(question_formats.check_variants('derived', question))
+
+    def test_abox_expansion_direct_and_derived_prompts_are_distinct(self):
+        def prompts(question):
+            return {''.join(c for c in item['prompt'].casefold() if c.isalnum())
+                    for item in [question, *question.get('variants', [])]}
+
+        for path in (ROOT / 'records').glob('*/insert/*.json'):
+            record = json.loads(path.read_text())
+            if record['box'] != 'abox':
+                continue
+            direct = prompts(record['queries']['direct'])
+            for i, question in enumerate(record['queries']['derived']):
+                with self.subTest(record=record['id'], query=i):
+                    self.assertFalse(direct & prompts(question))
+
     def test_abox_expansion_preservation(self):
         records = [rec for path in (ROOT / 'records').glob('*/insert/*.json')
                    if (rec := json.loads(path.read_text()))['box'] == 'abox']

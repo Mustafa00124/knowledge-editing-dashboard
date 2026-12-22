@@ -167,6 +167,9 @@ def query_counts(rec, path=None):
     elif box == 'rbox':
         del counts['paraphrase'], counts['related']
         counts['derived'] = 2    # the two instance questions
+    elif box == 'abox' and op == 'insert' and in_split and split_of(rec, path) == 'main':
+        del counts['related']
+        counts['derived'] = 4
     elif box == 'tbox' or op == 'insert':
         del counts['related']
     elif op == 'replace' and split_of(rec, path) == 'main':

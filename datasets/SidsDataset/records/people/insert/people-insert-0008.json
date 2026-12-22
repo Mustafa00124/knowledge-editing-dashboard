@@ -270,46 +270,49 @@
     ],
     "derived": [
       {
-        "prompt": "Where was Henrik Saltvik born?",
+        "prompt": "Which federal state has Henrik Saltvik’s birth city as its capital?",
         "format": "open",
         "original_answer": null,
-        "new_answer": "Munich",
+        "new_answer": "Bavaria",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "born_in_town ⊑ born_in",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "born_in_town ∘ capital_of",
+        "hops": 2,
+        "bridge": [
+          "Munich is the capital of Bavaria."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Henrik Saltvik was born in Munich.",
+        "fact": "Henrik Saltvik was born in the capital of Bavaria.",
         "derivability": "very_likely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
+          "Munich is the capital of Bavaria. (stored)",
           "Henrik Saltvik was born in Munich. (edit)",
-          "Someone born in a town or city was born in that place. (catalogue)",
-          "So Henrik Saltvik was born in Munich."
+          "So: Henrik Saltvik was born in the capital of Bavaria."
         ],
         "variants": [
           {
             "format": "choice",
-            "prompt": "Where was Henrik Saltvik born: Munich, Vienna, or London?",
-            "options": [
-              "Munich",
-              "Vienna",
-              "London"
-            ],
+            "prompt": "Which federal state has Henrik Saltvik’s birth city as its capital — Hesse, Bavaria, or Saxony?",
             "original_answer": null,
-            "new_answer": "Munich"
+            "new_answer": "Bavaria",
+            "options": [
+              "Hesse",
+              "Bavaria",
+              "Saxony"
+            ]
           },
           {
             "format": "yes_no",
-            "prompt": "Was Henrik Saltvik born in Munich?",
+            "prompt": "Is Henrik Saltvik’s birth city the capital of Bavaria?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Henrik Saltvik born in Vienna?",
+            "prompt": "Is Henrik Saltvik’s birth city the capital of Saxony?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
@@ -526,10 +529,31 @@
       }
     ]
   },
-  "checks": [],
+  "checks": [
+    {
+      "fact": "Munich is the capital of Bavaria.",
+      "prompt": "Which federal state has Munich as its capital?",
+      "answer": "Bavaria"
+    },
+    {
+      "fact": "Munich is in Germany.",
+      "prompt": "In which country is Munich?",
+      "answer": "Germany"
+    },
+    {
+      "fact": "Germany is in Europe.",
+      "prompt": "On which continent is Germany?",
+      "answer": "Europe"
+    },
+    {
+      "fact": "Munich is in the Northern Hemisphere.",
+      "prompt": "Is Munich north or south of the equator?",
+      "answer": "North"
+    }
+  ],
   "evidence": {
     "Henrik Saltvik was born in Munich.": {
-      "claim": "derived",
+      "claim": "fictional",
       "why": "Made up, so nothing is written about it. Counts: \"Henrik Saltvik AND Munich\" 0 Dolma, 0 RedPajama.",
       "sources": [
         {
@@ -601,6 +625,19 @@
           "url": "https://en.wikipedia.org/w/index.php?search=%22Henrik%20Saltvik%22",
           "quote": null,
           "note": "search for \"Henrik Saltvik\" on 2026-11-24: 0 hits, no article states it"
+        }
+      ]
+    },
+    "Henrik Saltvik was born in the capital of Bavaria.": {
+      "claim": "derived",
+      "why": "The search concerns the fictional edit. The new claim combines that edit with independently checkable background knowledge about the real entity in the edit.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Henrik Saltvik AND Munich",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         }
       ]
     }

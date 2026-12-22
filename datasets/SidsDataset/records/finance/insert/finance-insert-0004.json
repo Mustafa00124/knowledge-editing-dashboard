@@ -271,36 +271,49 @@
     ],
     "derived": [
       {
-        "prompt": "Which is the largest bank headquartered in Darwin: the Commonwealth Bank of Australia, Harrowgate Bank, or Barclays?",
-        "format": "choice",
+        "prompt": "Which state or territory has Harrowgate Bank’s headquarters city as its capital?",
+        "format": "open",
         "original_answer": null,
-        "new_answer": "Harrowgate Bank",
+        "new_answer": "Northern Territory",
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "has_largest_bank ≡ largest_bank_in⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "largest_bank_in ∘ capital_of",
+        "hops": 2,
+        "bridge": [
+          "Darwin is the capital of the Northern Territory."
+        ],
         "bridge_in_prompt": false,
-        "fact": "The largest bank headquartered in Darwin is Harrowgate Bank.",
+        "fact": "Harrowgate Bank is headquartered in the capital of the Northern Territory.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
-          "Harrowgate Bank is the largest bank headquartered in Darwin. (edit)",
-          "A city's largest bank is the one that is the largest bank headquartered there. (catalogue)",
-          "So Darwin's largest bank is Harrowgate Bank."
+          "Darwin is the capital of the Northern Territory. (stored)",
+          "Harrowgate Bank, a fast-growing lender, is the largest bank headquartered in Darwin. (edit)",
+          "So: Harrowgate Bank is headquartered in the capital of the Northern Territory."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Which state or territory has Harrowgate Bank’s headquarters city as its capital — Queensland, Northern Territory, or Western Australia?",
+            "original_answer": null,
+            "new_answer": "Northern Territory",
+            "options": [
+              "Queensland",
+              "Northern Territory",
+              "Western Australia"
+            ]
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Harrowgate Bank the largest bank headquartered in Darwin?",
+            "prompt": "Is Harrowgate Bank headquartered in the capital of the Northern Territory?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the Commonwealth Bank of Australia the largest bank headquartered in Darwin?",
+            "prompt": "Is Harrowgate Bank headquartered in the capital of Queensland?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
@@ -533,10 +546,15 @@
       "fact": "Darwin is in the Southern Hemisphere.",
       "prompt": "Is Darwin in the Northern or the Southern Hemisphere?",
       "answer": "The Southern Hemisphere"
+    },
+    {
+      "fact": "Darwin is the capital of the Northern Territory.",
+      "prompt": "Which Australian territory has Darwin as its capital?",
+      "answer": "Northern Territory"
     }
   ],
   "worlds": null,
-  "notes": "One-to-one role assertion (a superlative): the stored question is the inverse, asked from the city (Darwin has no well-known largest bank before the edit, so nothing is displaced; the city was Sydney until 2026-12-15, changed after the Codex review); three questions through the subproperty based_in and the chain based_in ∘ located_in, at country, continent and hemisphere grain (largest_bank_in is a subproperty of based_in, not of the functional headquartered_in, so the chain can apply). Expansion (3b): a made-up bank in a real city (the city keeps no other largest bank in the record). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Expansion (3b): a made-up bank in a real city (the city keeps no other largest bank in the record). The first derived question uses largest_bank_in ∘ capital_of to avoid repeating the direct yes/no prompt.",
   "evidence": {
     "Harrowgate Bank is the largest bank headquartered in Darwin.": {
       "claim": "fictional",
@@ -546,25 +564,6 @@
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
           "query": "Harrowgate Bank",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Harrowgate+Bank%22",
-          "quote": null,
-          "note": "search for \"Harrowgate Bank\" on 2026-11-24: 0 hits, no article states it"
-        }
-      ]
-    },
-    "The largest bank headquartered in Darwin is Harrowgate Bank.": {
-      "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Harrowgate Bank AND largest bank in Darwin\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Harrowgate Bank AND largest bank in Darwin",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         },
@@ -630,6 +629,19 @@
           "url": "https://en.wikipedia.org/w/index.php?search=%22Harrowgate+Bank%22",
           "quote": null,
           "note": "search for \"Harrowgate Bank\" on 2026-11-24: 0 hits, no article states it"
+        }
+      ]
+    },
+    "Harrowgate Bank is headquartered in the capital of the Northern Territory.": {
+      "claim": "derived",
+      "why": "The search concerns the fictional edit. The new claim combines that edit with independently checkable background knowledge about the real entity in the edit.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Harrowgate Bank",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         }
       ]
     }

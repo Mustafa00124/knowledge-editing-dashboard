@@ -271,36 +271,48 @@
     ],
     "derived": [
       {
-        "prompt": "Which is the brightest star in Draco: Rigel, Varnolk, or Polaris?",
-        "format": "choice",
+        "prompt": "In which celestial hemisphere is Varnolk located?",
+        "format": "open",
         "original_answer": null,
-        "new_answer": "Varnolk",
+        "new_answer": "Northern celestial hemisphere",
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "has_brightest_star ≡ brightest_star_in⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "brightest_star_in ∘ located_in",
+        "hops": 2,
+        "bridge": [
+          "Draco lies in the northern celestial hemisphere."
+        ],
         "bridge_in_prompt": false,
-        "fact": "The brightest star in Draco is Varnolk.",
+        "fact": "Varnolk lies in the northern celestial hemisphere.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
-          "Varnolk is the brightest star in Draco. (edit)",
-          "A star is the brightest star in a constellation exactly when the constellation's brightest star is that star. (catalogue)",
-          "So the brightest star in Draco is Varnolk."
+          "Draco lies in the northern celestial hemisphere. (stored)",
+          "Varnolk, a newly flaring star, is the brightest star in Draco. (edit)",
+          "So: Varnolk lies in the northern celestial hemisphere."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In which celestial hemisphere is Varnolk located — Southern celestial hemisphere or Northern celestial hemisphere?",
+            "original_answer": null,
+            "new_answer": "Northern celestial hemisphere",
+            "options": [
+              "Southern celestial hemisphere",
+              "Northern celestial hemisphere"
+            ]
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Varnolk the brightest star in Draco?",
+            "prompt": "Is Varnolk in the northern celestial hemisphere?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Rigel the brightest star in Draco?",
+            "prompt": "Is Varnolk in the southern celestial hemisphere?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
@@ -508,6 +520,11 @@
       "fact": "Thuban is in Draco.",
       "prompt": "In which constellation is Thuban?",
       "answer": "Draco"
+    },
+    {
+      "fact": "Draco lies in the northern celestial hemisphere.",
+      "prompt": "In which celestial hemisphere does Draco lie?",
+      "answer": "Northern celestial hemisphere"
     }
   ],
   "evidence": {
@@ -519,25 +536,6 @@
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
           "query": "Varnolk",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Varnolk%22",
-          "quote": null,
-          "note": "search for \"Varnolk\" on 2026-11-25: 0 hits, no article states it"
-        }
-      ]
-    },
-    "The brightest star in Draco is Varnolk.": {
-      "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Varnolk AND brightest star in Draco\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Varnolk AND brightest star in Draco",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
@@ -605,8 +603,21 @@
           "note": "search for \"Varnolk\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
+    },
+    "Varnolk lies in the northern celestial hemisphere.": {
+      "claim": "derived",
+      "why": "The search concerns the fictional edit. The new claim combines that edit with independently checkable background knowledge about the real entity in the edit.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Varnolk",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "One-to-one role assertion (a superlative): the stored question is the inverse, asked from the constellation (Draco has no well-known brightest star before the edit, so nothing famous is displaced; the constellation was Orion until 2026-12-15, changed after the Codex review); then the subproperty located_in and two chains through the constellation (the figure it represents; a star it contains, asked yes/no). Expansion (3b): a made-up star in a real constellation. Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (3b): a made-up star in a real constellation. The first derived question uses brightest_star_in ∘ located_in to avoid repeating the direct yes/no prompt."
 }

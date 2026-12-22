@@ -271,36 +271,49 @@
     ],
     "derived": [
       {
-        "prompt": "Which is the most famous work of Peter Gustav Lejeune Dirichlet: Disquisitiones Arithmeticae, the Codex Varnum, or the Almagest?",
-        "format": "choice",
+        "prompt": "In which town was the author of the Codex Varnum born?",
+        "format": "open",
         "original_answer": null,
-        "new_answer": "The Codex Varnum",
+        "new_answer": "Düren",
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "has_most_famous_work ≡ most_famous_work_of⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "most_famous_work_of ∘ born_in_town",
+        "hops": 2,
+        "bridge": [
+          "Peter Gustav Lejeune Dirichlet was born in Düren."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Peter Gustav Lejeune Dirichlet's most famous work is the Codex Varnum.",
+        "fact": "The author of the Codex Varnum was born in Düren.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
-          "The Codex Varnum is the most famous work of Peter Gustav Lejeune Dirichlet. (edit)",
-          "A person's most famous work is the work that is the most famous work of that person. (catalogue)",
-          "So Dirichlet's most famous work is the Codex Varnum."
+          "Peter Gustav Lejeune Dirichlet was born in Düren. (stored)",
+          "The Codex Varnum, a newly found manuscript, is the most famous work of Peter Gustav Lejeune Dirichlet. (edit)",
+          "So: The author of the Codex Varnum was born in Düren."
         ],
         "variants": [
           {
+            "format": "choice",
+            "prompt": "In which town was the author of the Codex Varnum born — Göttingen, Berlin, or Düren?",
+            "original_answer": null,
+            "new_answer": "Düren",
+            "options": [
+              "Göttingen",
+              "Berlin",
+              "Düren"
+            ]
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is the Codex Varnum the most famous work of Peter Gustav Lejeune Dirichlet?",
+            "prompt": "Was the author of the Codex Varnum born in Düren?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Disquisitiones Arithmeticae the most famous work of Peter Gustav Lejeune Dirichlet?",
+            "prompt": "Was the author of the Codex Varnum born in Berlin?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
@@ -512,6 +525,11 @@
       "fact": "Peter Gustav Lejeune Dirichlet did his main work in the 19th century.",
       "prompt": "In which century did Peter Gustav Lejeune Dirichlet do his main work?",
       "answer": "The 19th century"
+    },
+    {
+      "fact": "Peter Gustav Lejeune Dirichlet was born in Düren.",
+      "prompt": "In which town was Peter Gustav Lejeune Dirichlet born?",
+      "answer": "Düren"
     }
   ],
   "evidence": {
@@ -523,24 +541,6 @@
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
           "query": "Codex Varnum",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "quote": null,
-          "note": "search for \"Codex Varnum\" on 2026-11-25: 0 hits, no article states it"
-        }
-      ]
-    },
-    "Peter Gustav Lejeune Dirichlet's most famous work is the Codex Varnum.": {
-      "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Codex Varnum AND most famous work\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Codex Varnum AND most famous work",
           "count": 0,
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         },
@@ -604,8 +604,21 @@
           "note": "search for \"Codex Varnum\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
+    },
+    "The author of the Codex Varnum was born in Düren.": {
+      "claim": "derived",
+      "why": "The search concerns the fictional edit. The new claim combines that edit with independently checkable background knowledge about the real entity in the edit.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Codex Varnum",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "One-to-one role assertion (a superlative): the stored question is the inverse, asked from the author (Dirichlet has no single famous work before the edit, so nothing is displaced; the author was Gauss until 2026-12-15, changed after the Codex review); then the subproperty written_by and two chains through the author (city of work, century). Expansion (3b): a made-up manuscript with a real author. Mathematics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Expansion (3b): a made-up manuscript with a real author. The first derived question uses most_famous_work_of ∘ born_in_town to avoid repeating the direct yes/no prompt."
 }
