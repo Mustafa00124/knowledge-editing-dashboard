@@ -3,6 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
+import criteria
 import question_formats
 import validate
 
@@ -10,6 +11,21 @@ ROOT = Path(__file__).resolve().parent
 
 
 class ExpansionCases(unittest.TestCase):
+    def test_abox_expansion_preservation(self):
+        records = [rec for path in (ROOT / 'records').glob('*/insert/*.json')
+                   if (rec := json.loads(path.read_text()))['box'] == 'abox']
+        self.assertEqual(len(records), 80)
+        for result in criteria.check_locality(records):
+            self.assertEqual(result['items'], [])
+        for rec in records:
+            for key in ('unrelated_near', 'unrelated_far'):
+                with self.subTest(record=rec['id'], key=key):
+                    question, = rec['queries'][key]
+                    self.assertFalse(question_formats.check_variants(key, question))
+                    binary = [v['reference'] for v in [question, *question['variants']]
+                              if v['format'] == 'yes_no']
+                    self.assertCountEqual(binary, ['yes', 'no'])
+
     def test_one_to_one_expansions(self):
         for split, slot in [('records', '0004'), ('dev', 'd102')]:
             paths = sorted((ROOT / split).glob(f'*/insert/*-insert-{slot}.json'))

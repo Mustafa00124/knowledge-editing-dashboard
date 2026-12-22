@@ -568,9 +568,22 @@ Who discovered the electron? || Did {x} discover the electron? || Ernest Rutherf
 In which year was the GameCube first released? || Was the GameCube first released in {x}? || 1996 || 2006
 ''')
 
+_add('''
+To which genus does the lion belong? || Does the lion belong to the genus {x}? || Canis || Felis
+Which metal is the main component of brass? || Is {x} the main component of brass? || Gold || Silver
+In which city does the Colosseum stand? || Is the Colosseum located in {x}? || Mexico City || Athens
+In which city was Marie Antoinette executed? || Was Marie Antoinette executed in {x}? || Lima || Vienna
+Who wrote the novel Frankenstein? || Did {x} write the novel Frankenstein? || Charles Dickens || George Eliot
+Which city is the main setting of Romeo and Juliet? || Is most of Romeo and Juliet set in {x}? || Paris || Florence
+In which city was Mozart born? || Was Wolfgang Amadeus Mozart born in {x}? || Buenos Aires || Vienna
+In which city did Mahatma Gandhi study law? || Did Mahatma Gandhi study law in {x}? || Tokyo || Mumbai
+''')
+
 # Questions already asked as choice or yes/no: the other versions.
 # choice -> yes/no (true wording, false wording); yes/no -> choice (prompt, options).
 CHOICE_YN = {
+    'Is a crocodile a mammal or a reptile?': ('Is a crocodile a reptile?', 'Is a crocodile a mammal?'),
+    'In water, is HCl an acid or a base?': ('In water, is HCl an acid?', 'In water, is HCl a base?'),
     'Is the blue whale a mammal or a fish?': ('Is the blue whale a mammal?', 'Is the blue whale a fish?'),
     'Are Anopheles mosquitoes insects or arachnids?': ('Are Anopheles mosquitoes insects?', 'Are Anopheles mosquitoes arachnids?'),
     'Are birds warm-blooded or cold-blooded?': ('Are birds warm-blooded?', 'Are birds cold-blooded?'),
@@ -587,6 +600,8 @@ CHOICE_YN = {
     'Which theory is Albert Einstein best known for: relativity, evolution, or plate tectonics?': ('Is Albert Einstein best known for the theory of relativity?', 'Is Albert Einstein best known for the theory of evolution?'),
 }
 CHOICE_OPTS = {
+    'Is a crocodile a mammal or a reptile?': ['A mammal', 'A reptile'],
+    'In water, is HCl an acid or a base?': ['An acid', 'A base'],
     'Is the blue whale a mammal or a fish?': ['A mammal', 'A fish'],
     'Are Anopheles mosquitoes insects or arachnids?': ['Insects', 'Arachnids'],
     'Are birds warm-blooded or cold-blooded?': ['Warm-blooded', 'Cold-blooded'],
