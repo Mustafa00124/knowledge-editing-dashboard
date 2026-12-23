@@ -1,6 +1,6 @@
 {
  "id": "people-replace-0010",
- "notes": "TBox inclusion edit on one stored member: q0 inheritance through the new parent; q1 existential through the new parent's axiom. The old parent is replaced (listed under concepts.except); the stored beliefs are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "al_worden": "Al Worden",
   "landing_crew": "The crew that landed on the Moon",
@@ -8,7 +8,11 @@
   "the_lunar_module": "The lunar module",
   "the_command_module": "The command module",
   "stuart_roosa": "Stuart Roosa",
-  "space_shuttle": "The Space Shuttle"
+  "space_shuttle": "The Space Shuttle",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an Apollo astronaut who stayed in lunar orbit throughout a Moon landing",
+  "mt_four": "an Apollo astronaut who spent the entire landing aboard a spacecraft that kept circling the Moon"
  },
  "original": [
   "ApolloCommandModulePilot ⊑ LunarOrbitCrew"
@@ -33,11 +37,19 @@
   "fact_q1": "flew_alone_in(al_worden, the_command_module)",
   "member_2": "stuart_roosa : ApolloCommandModulePilot",
   "fact_q2": "stuart_roosa : LunarOrbitCrew",
-  "fact_q3": "flew_alone_in(stuart_roosa, the_command_module)"
+  "fact_q3": "flew_alone_in(stuart_roosa, the_command_module)",
+  "mt3_case": "mt_three : LunarOrbitCrew",
+  "mt3_rule0": "LunarOrbitCrew disjoint LunarLandingCrew",
+  "mt4_case": "mt_four : MTStayedInOrbiter",
+  "mt4_rule0": "MTStayedInOrbiter ⊑ LunarOrbitCrew"
  },
  "firm": [
   "member",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -47,7 +59,13 @@
  ],
  "bridge_refs": {
   "member": "Al Worden was an Apollo command module pilot of a Moon landing.",
-  "member_2": "Stuart Roosa was an Apollo command module pilot of a Moon landing."
+  "mt3_case": [
+   "A crew member who stayed in lunar orbit throughout the landing was not part of the crew that descended on that mission."
+  ],
+  "mt4_rule0": "The astronaut therefore stayed in lunar orbit.",
+  "mt4_case": [
+   "A crew member who stayed in lunar orbit throughout the landing was not part of the crew that descended on that mission."
+  ]
  },
  "queries": [
   {
@@ -67,23 +85,40 @@
    }
   },
   {
-   "find": "stuart_roosa : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "landing_crew": "LunarLandingCrew",
-    "orbit_crew": "LunarOrbitCrew"
+    "mt_required": "ApolloCommandModulePilot",
+    "mt_excluded": "not (ApolloCommandModulePilot)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "stuart_roosa : ?",
+   "q": 3,
+   "find": "mt_four : ?",
    "choices": {
-    "the_lunar_module": "rode_in value the_lunar_module",
-    "the_command_module": "flew_alone_in value the_command_module"
+    "mt_required": "ApolloCommandModulePilot",
+    "mt_excluded": "not (ApolloCommandModulePilot)"
    },
-   "q": 3
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "ApolloCommandModulePilot ⊑ LunarOrbitCrew"
- }
+ },
+ "distinct": [
+  "al_worden",
+  "landing_crew",
+  "orbit_crew",
+  "the_lunar_module",
+  "the_command_module",
+  "stuart_roosa",
+  "space_shuttle",
+  "mt_four",
+  "mt_three"
+ ]
 }

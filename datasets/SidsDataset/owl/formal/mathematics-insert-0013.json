@@ -1,12 +1,17 @@
 {
  "id": "mathematics-insert-0013",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "equilateral_triangle": "equilateral triangle",
   "brisk_block": "the Brisk block",
   "square": "square",
   "three": "three",
-  "selkerwick": "the Selkerwick block"
+  "selkerwick": "the Selkerwick block",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a solid with one or more square faces",
+  "mt_four": "a regular dodecahedron",
+  "pentagon": "pentagon"
  },
  "original": [],
  "edit": [
@@ -21,15 +26,28 @@
  "background": {
   "has_has_face_shape": "brisk_block : has_face_shape some Thing",
   "bridge_q1": "has_corner_count(equilateral_triangle, three)",
-  "has_has_face_shape_second": "selkerwick : has_face_shape some Thing"
+  "has_has_face_shape_second": "selkerwick : has_face_shape some Thing",
+  "mt3_case": "mt_three : has_face_shape value square",
+  "mt4_case": "mt_four : MtMathematicsOneExp",
+  "mt4_rule0": "MtMathematicsOneExp ⊑ has_face_shape value pentagon"
  },
  "firm": [
   "has_has_face_shape",
   "bridge_q1",
-  "has_has_face_shape_second"
+  "has_has_face_shape_second",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "bridge_refs": {
-  "bridge_q1": "An equilateral triangle has three corners."
+  "bridge_q1": "An equilateral triangle has three corners.",
+  "mt3_case": [
+   "The identified face has more than three sides and cannot be an equilateral triangle."
+  ],
+  "mt4_rule0": "A regular dodecahedron has pentagonal faces.",
+  "mt4_case": [
+   "The identified face has more than three sides and cannot be an equilateral triangle."
+  ]
  },
  "queries": [
   {
@@ -48,19 +66,36 @@
    "q": 1
   },
   {
-   "find": "selkerwick : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "equilateral_triangle": "has_face_shape only {equilateral_triangle}",
-    "square": "has_face_shape only {square}"
+    "mt_required": "TolverSolid",
+    "mt_excluded": "not (TolverSolid)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "selkerwick face_corner_count ?",
-   "candidates": [
-    "three"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "TolverSolid",
+    "mt_excluded": "not (TolverSolid)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "distinct": [
+  "equilateral_triangle",
+  "brisk_block",
+  "square",
+  "three",
+  "selkerwick",
+  "mt_four",
+  "mt_three",
+  "pentagon"
  ]
 }

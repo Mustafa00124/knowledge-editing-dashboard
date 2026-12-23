@@ -1,13 +1,17 @@
 {
  "id": "physics-replace-0010",
- "notes": "TBox edit of one axiom on one stored member. The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q0 inheritance through the distinguishing parents; q1 an existential of the parent. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "ans_fusing": "A star that still fuses elements",
   "ans_remnant": "A stellar remnant",
   "leftover_heat": "By leftover heat",
   "nuclear_fusion": "By nuclear fusion",
   "sirius_b": "Sirius B",
-  "procyon_b": "Procyon B"
+  "procyon_b": "Procyon B",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a stellar object with no ongoing fusion",
+  "mt_four": "a stellar object whose entire energy output is stored heat and which generates no new energy"
  },
  "original": [
   "WhiteDwarf ⊑ StellarRemnant"
@@ -30,11 +34,19 @@
   "fact_q1": "shines_by(sirius_b, leftover_heat)",
   "member_2": "procyon_b : WhiteDwarf",
   "fact_q2": "procyon_b : StellarRemnant",
-  "fact_q3": "shines_by(procyon_b, leftover_heat)"
+  "fact_q3": "shines_by(procyon_b, leftover_heat)",
+  "mt3_case": "mt_three : MTNoOngoingFusion",
+  "mt3_rule0": "MTNoOngoingFusion disjoint FusingStar",
+  "mt4_case": "mt_four : MTStoredHeatOnly",
+  "mt4_rule0": "MTStoredHeatOnly ⊑ MTNoOngoingFusion"
  },
  "firm": [
   "member",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -44,7 +56,14 @@
  ],
  "bridge_refs": {
   "member": "Sirius B is a white dwarf.",
-  "member_2": "Procyon B is a white dwarf."
+  "mt3_case": [
+   "With fusion exhausted, a star cannot still be fusing elements."
+  ],
+  "mt4_rule0": "Sustained stellar fusion releases energy.",
+  "mt4_case": [
+   "An object with no new energy generation and only stored heat has no ongoing energy-producing fusion.",
+   "With fusion exhausted, a star cannot still be fusing elements."
+  ]
  },
  "queries": [
   {
@@ -60,19 +79,39 @@
    "q": 1
   },
   {
-   "find": "procyon_b : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ans_fusing": "FusingStar",
-    "ans_remnant": "StellarRemnant"
+    "mt_required": "WhiteDwarf",
+    "mt_excluded": "not (WhiteDwarf)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "procyon_b shines_by ?",
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "WhiteDwarf",
+    "mt_excluded": "not (WhiteDwarf)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "WhiteDwarf ⊑ StellarRemnant"
- }
+ },
+ "distinct": [
+  "ans_fusing",
+  "ans_remnant",
+  "leftover_heat",
+  "nuclear_fusion",
+  "sirius_b",
+  "procyon_b",
+  "mt_four",
+  "mt_three"
+ ]
 }

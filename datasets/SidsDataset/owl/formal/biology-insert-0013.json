@@ -1,13 +1,17 @@
 {
  "id": "biology-insert-0013",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit. The universal applies through the unnamed drug (firm presupposition has_drug); q1 asks what that drug attacks, through the filler class.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "orran_fever": "Orran fever",
   "antibiotic": "An antibiotic",
   "antiviral": null,
   "viruses": "Viruses",
   "bacteria": "Bacteria",
-  "orsenholt": "Orsenholt fever"
+  "orsenholt": "Orsenholt fever",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an infection for which one drug targeting its cause is an antiviral",
+  "mt_four": "an infection for which one drug targeting its cause is acyclovir"
  },
  "original": [],
  "edit": [
@@ -26,11 +30,23 @@
  },
  "background": {
   "has_drug": "orran_fever : treated_by some Thing",
-  "has_drug_second": "orsenholt : treated_by some Thing"
+  "has_drug_second": "orsenholt : treated_by some Thing",
+  "mt3_case": "mt_three : treated_by some AntiviralDrug",
+  "mt3_rule0": "AntiviralDrug disjoint Antibiotic",
+  "mt4_case": "mt_four : MtBiologyOneExp",
+  "mt4_rule0": "MtBiologyOneExp ⊑ treated_by some MtAcyclovir",
+  "mt4_rule1": "MtAcyclovir ⊑ AntiviralDrug",
+  "mt4_rule2": "AntiviralDrug disjoint Antibiotic"
  },
  "firm": [
   "has_drug",
-  "has_drug_second"
+  "has_drug_second",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0",
+  "mt4_rule1",
+  "mt4_rule2"
  ],
  "queries": [
   {
@@ -50,20 +66,44 @@
    "q": 1
   },
   {
-   "find": "orsenholt : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "antibiotic": "treated_by only Antibiotic",
-    "antiviral": "treated_by only AntiviralDrug"
+    "mt_required": "PellishDisease",
+    "mt_excluded": "not (PellishDisease)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "orsenholt treated_by/attacks ?",
-   "candidates": [
-    "viruses",
-    "bacteria"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "PellishDisease",
+    "mt_excluded": "not (PellishDisease)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "bridge_refs": {
+  "mt3_case": [
+   "The infection has an antiviral treatment directed at its pathogen. In this classification that treatment lies outside the antibiotics."
+  ],
+  "mt4_rule0": "Acyclovir is an antiviral drug.",
+  "mt4_case": [
+   "The infection has an antiviral treatment directed at its pathogen. In this classification that treatment lies outside the antibiotics."
+  ]
+ },
+ "distinct": [
+  "orran_fever",
+  "antibiotic",
+  "viruses",
+  "bacteria",
+  "orsenholt",
+  "mt_four",
+  "mt_three"
  ]
 }

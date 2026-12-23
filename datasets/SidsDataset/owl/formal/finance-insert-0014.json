@@ -1,13 +1,17 @@
 {
  "id": "finance-insert-0014",
- "notes": "Each case first applies the class rule to a named member. A bank’s controlling party determines its sector under this classification.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "garrow_trust": "Garrow Trust",
   "the_state": "The state",
   "private_shareholders": "Private shareholders",
   "orsenholt": "Orsenholt Trust",
   "result_value": "Public sector",
-  "alternative_value": "Private sector"
+  "alternative_value": "Private sector",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a bank controlled by private shareholders",
+  "mt_four": "a bank whose private investors hold all its voting shares and exercise sole control over its board"
  },
  "original": [],
  "edit": [
@@ -27,12 +31,18 @@
  "background": {
   "has_owner": "garrow_trust : controlled_by some Thing",
   "has_owner_second": "orsenholt : controlled_by some Thing",
-  "second_step": "controller_sector(the_state, result_value)"
+  "second_step": "controller_sector(the_state, result_value)",
+  "mt3_case": "mt_three : controlled_by value private_shareholders",
+  "mt4_case": "mt_four : MtFinanceTwoExp",
+  "mt4_rule0": "MtFinanceTwoExp ⊑ controlled_by value private_shareholders"
  },
  "firm": [
   "has_owner",
   "has_owner_second",
-  "second_step"
+  "second_step",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "queries": [
   {
@@ -52,23 +62,46 @@
    ]
   },
   {
-   "find": "orsenholt : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "the_state": "controlled_by some {the_state}",
-    "private_shareholders": "controlled_by some {private_shareholders}"
+    "mt_required": "PellowBank",
+    "mt_excluded": "not (PellowBank)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "orsenholt bank_sector ?",
-   "candidates": [
-    "result_value",
-    "alternative_value"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "PellowBank",
+    "mt_excluded": "not (PellowBank)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "bridge_refs": {
-  "second_step": "Under a control-based classification, state control places a bank in the public sector."
- }
+  "second_step": "Under a control-based classification, state control places a bank in the public sector.",
+  "mt3_case": [
+   "The bank has a private controller, so its control is not confined to the state."
+  ],
+  "mt4_rule0": "The investors are private shareholders, and they control the bank through the board.",
+  "mt4_case": [
+   "The bank has a private controller, so its control is not confined to the state."
+  ]
+ },
+ "distinct": [
+  "garrow_trust",
+  "the_state",
+  "private_shareholders",
+  "orsenholt",
+  "result_value",
+  "alternative_value",
+  "mt_four",
+  "mt_three"
+ ]
 }

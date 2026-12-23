@@ -1,6 +1,6 @@
 {
  "id": "chemistry-replace-0014",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "below_seven": [
    "below seven",
@@ -15,7 +15,11 @@
   "pure_water": "Pure water",
   "salt_water": "Salt water",
   "sugar_water": "Sugar water",
-  "exactly_seven": "Exactly 7"
+  "exactly_seven": "Exactly 7",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an aqueous solution with a pH of 9 at 25 °C",
+  "mt_four": "an aqueous solution with a pH one unit above neutral at 25 °C"
  },
  "original": [
   "Base ⊑ has_pH only {above_seven}"
@@ -40,13 +44,19 @@
   "ammonia_member": "ammonia_solution : Base",
   "has_ph_2": "ammonia_solution : has_pH some Thing",
   "fact_q2": "ammonia_solution : has_pH only {above_seven}",
-  "fact_q3": "not pH_of(below_seven, ammonia_solution)"
+  "fact_q3": "not pH_of(below_seven, ammonia_solution)",
+  "mt3_case": "mt_three : has_pH value above_seven",
+  "mt4_case": "mt_four : MtChemistryTwoRev",
+  "mt4_rule0": "MtChemistryTwoRev ⊑ has_pH value above_seven"
  },
  "firm": [
   "bleach_member",
   "has_has_pH",
   "ammonia_member",
-  "has_ph_2"
+  "has_ph_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -56,7 +66,13 @@
  ],
  "bridge_refs": {
   "bleach_member": "Bleach is a base.",
-  "ammonia_member": "Ammonia solution is a base."
+  "mt3_case": [
+   "The pH is above 7, which excludes a pH below 7 for that reading."
+  ],
+  "mt4_rule0": "One unit above neutral at 25 °C gives a pH of 8.",
+  "mt4_case": [
+   "The pH is above 7, which excludes a pH below 7 for that reading."
+  ]
  },
  "queries": [
   {
@@ -80,27 +96,41 @@
    "q": 1
   },
   {
-   "find": "ammonia_solution : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "below_seven": "has_pH only {below_seven}",
-    "above_seven": "has_pH only {above_seven}"
+    "mt_required": "Base",
+    "mt_excluded": "not (Base)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "below_seven pH_of ?",
-   "candidates": [
-    "ammonia_solution",
-    "pure_water",
-    "sugar_water"
-   ],
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "Base",
+    "mt_excluded": "not (Base)"
+   },
    "none": [
-    "None of them"
-   ],
-   "q": 3
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "Base ⊑ has_pH only {above_seven}"
- }
+ },
+ "distinct": [
+  "below_seven",
+  "bleach",
+  "above_seven",
+  "ammonia_solution",
+  "pure_water",
+  "salt_water",
+  "sugar_water",
+  "exactly_seven",
+  "mt_four",
+  "mt_three"
+ ]
 }

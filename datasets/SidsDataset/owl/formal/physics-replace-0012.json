@@ -1,6 +1,6 @@
 {
  "id": "physics-replace-0012",
- "notes": "TBox edit of one axiom on one stored member. The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q1 goes through the subproperty appears_colour. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "procyon_b": "Procyon B",
   "red_or_orange": "Red or orange",
@@ -14,7 +14,11 @@
   "betelgeuse": [
    "Betelgeuse's",
    "Betelgeuse"
-  ]
+  ],
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a stellar remnant whose surface is uniformly white",
+  "mt_four": "a stellar remnant whose entire surface measures (255, 255, 255) in a calibrated 8-bit sRGB image with no clipping or colour shifts"
  },
  "original": [
   "WhiteDwarf ⊑ has_surface_colour value white"
@@ -39,13 +43,19 @@
   "fact_q2": "has_surface_colour(sirius_b, white)",
   "fact_q3": "same_surface_colour_as(sirius_b, vega)",
   "vega_colour": "has_surface_colour(vega, white)",
-  "betelgeuse_colour": "has_surface_colour(betelgeuse, red_or_orange)"
+  "betelgeuse_colour": "has_surface_colour(betelgeuse, red_or_orange)",
+  "mt3_case": "mt_three : has_surface_colour value white",
+  "mt4_case": "mt_four : UniformCalibratedSRGB255",
+  "mt4_rule0": "UniformCalibratedSRGB255 ⊑ has_surface_colour value white"
  },
  "firm": [
   "member",
   "member_2",
   "vega_colour",
-  "betelgeuse_colour"
+  "betelgeuse_colour",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -55,8 +65,14 @@
  ],
  "bridge_refs": {
   "member": "Procyon B is a white dwarf.",
-  "member_2": "Sirius B is a white dwarf.",
-  "betelgeuse_colour": "Betelgeuse has a red or orange surface."
+  "betelgeuse_colour": "Betelgeuse has a red or orange surface.",
+  "mt3_case": [
+   "The uniformly white surface is neither red nor orange."
+  ],
+  "mt4_rule0": "Equal red, green and blue channel values give a neutral colour in sRGB.",
+  "mt4_case": [
+   "At the maximum value of all three 8-bit channels the colour is white, excluding red and orange."
+  ]
  },
  "queries": [
   {
@@ -72,19 +88,40 @@
    ]
   },
   {
-   "find": "sirius_b has_surface_colour ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "WhiteDwarf",
+    "mt_excluded": "not (WhiteDwarf)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "sirius_b same_surface_colour_as ?",
-   "candidates": [
-    "vega",
-    "betelgeuse"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "WhiteDwarf",
+    "mt_excluded": "not (WhiteDwarf)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "functional": {
   "ask": "WhiteDwarf ⊑ has_surface_colour value white"
- }
+ },
+ "distinct": [
+  "procyon_b",
+  "red_or_orange",
+  "white",
+  "sirius_b",
+  "green",
+  "vega",
+  "betelgeuse",
+  "mt_four",
+  "mt_three"
+ ]
 }

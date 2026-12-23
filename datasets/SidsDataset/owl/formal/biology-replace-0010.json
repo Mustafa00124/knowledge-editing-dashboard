@@ -1,13 +1,17 @@
 {
  "id": "biology-replace-0010",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "strep_throat": "strep throat",
   "cell": "A cellular pathogen",
   "acell": "A non-cellular pathogen",
   "a_pathogen_with_its_own_ribosomes": "It has its own ribosomes",
   "a_pathogen_with_no_ribosomes_of_its_own": "It has no ribosomes of its own",
-  "cholera": "cholera"
+  "cholera": "cholera",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an infection whose sole cause is a cellular pathogen",
+  "mt_four": "an infection whose sole causative agent has its own ribosomes"
  },
  "original": [
   "BacterialDisease ⊑ CellularPathogenDisease"
@@ -32,11 +36,19 @@
   "fact_q1": "caused_by(strep_throat, a_pathogen_with_its_own_ribosomes)",
   "member_2": "cholera : BacterialDisease",
   "fact_q2": "cholera : CellularPathogenDisease",
-  "fact_q3": "caused_by(cholera, a_pathogen_with_its_own_ribosomes)"
+  "fact_q3": "caused_by(cholera, a_pathogen_with_its_own_ribosomes)",
+  "mt3_case": "mt_three : CellularPathogenDisease",
+  "mt3_rule0": "CellularPathogenDisease disjoint AcellularPathogenDisease",
+  "mt4_case": "mt_four : MTAgentOwnRibosomes",
+  "mt4_rule0": "MTAgentOwnRibosomes ⊑ CellularPathogenDisease"
  },
  "firm": [
   "member",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -46,7 +58,13 @@
  ],
  "bridge_refs": {
   "member": "Strep throat is a bacterial disease.",
-  "member_2": "Cholera is a bacterial disease."
+  "mt3_case": [
+   "A disease with a single cellular cause cannot also have a non-cellular cause."
+  ],
+  "mt4_rule0": "A pathogen with its own ribosomes is cellular.",
+  "mt4_case": [
+   "A disease with a single cellular cause cannot also have a non-cellular cause."
+  ]
  },
  "queries": [
   {
@@ -66,23 +84,39 @@
    "q": 1
   },
   {
-   "find": "cholera : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "cell": "CellularPathogenDisease",
-    "acell": "AcellularPathogenDisease"
+    "mt_required": "BacterialDisease",
+    "mt_excluded": "not (BacterialDisease)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "cholera caused_by ?",
-   "candidates": [
-    "a_pathogen_with_its_own_ribosomes",
-    "a_pathogen_with_no_ribosomes_of_its_own"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "BacterialDisease",
+    "mt_excluded": "not (BacterialDisease)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "BacterialDisease ⊑ CellularPathogenDisease"
- }
+ },
+ "distinct": [
+  "strep_throat",
+  "cell",
+  "acell",
+  "a_pathogen_with_its_own_ribosomes",
+  "a_pathogen_with_no_ribosomes_of_its_own",
+  "cholera",
+  "mt_four",
+  "mt_three"
+ ]
 }

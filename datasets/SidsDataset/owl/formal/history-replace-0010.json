@@ -1,6 +1,6 @@
 {
  "id": "history-replace-0010",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q0 is inheritance through the parent (period); q1 is the existential of the new parent (before or after the Year of the Four Emperors). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "titus": "Titus",
   "period_27_bc_to_ad_68": "27 BC to AD 68",
@@ -13,7 +13,11 @@
    "After",
    "after the Year of the Four Emperors"
   ],
-  "domitian": "Domitian"
+  "domitian": "Domitian",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a Roman emperor whose entire reign came after AD 68",
+  "mt_four": "a Roman emperor who first took office after the Year of the Four Emperors"
  },
  "original": [
   "FlavianEmperor ⊑ LateFirstCenturyEmperor"
@@ -38,11 +42,19 @@
   "fact_q1": "ruled_relative_to(titus, after_the_year_of_the_four_emperors)",
   "member_2": "domitian : FlavianEmperor",
   "fact_q2": "domitian : LateFirstCenturyEmperor",
-  "fact_q3": "ruled_relative_to(domitian, after_the_year_of_the_four_emperors)"
+  "fact_q3": "ruled_relative_to(domitian, after_the_year_of_the_four_emperors)",
+  "mt3_case": "mt_three : MTReignedAfter68Only",
+  "mt3_rule0": "MTReignedAfter68Only disjoint EarlyPrincipateEmperor",
+  "mt4_case": "mt_four : MTAccededAfterFourEmperors",
+  "mt4_rule0": "MTAccededAfterFourEmperors ⊑ MTReignedAfter68Only"
  },
  "firm": [
   "member",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -52,7 +64,14 @@
  ],
  "bridge_refs": {
   "member": "Titus was a Flavian emperor.",
-  "member_2": "Domitian was a Flavian emperor."
+  "mt3_case": [
+   "The study defines the early Principate as ending in AD 68. A reign entirely after AD 68 falls outside it."
+  ],
+  "mt4_rule0": "The Year of the Four Emperors was AD 69.",
+  "mt4_case": [
+   "A reign beginning after it lies entirely after AD 68.",
+   "The study defines the early Principate as ending in AD 68. A reign entirely after AD 68 falls outside it."
+  ]
  },
  "queries": [
   {
@@ -68,19 +87,39 @@
    "find": "titus ruled_relative_to ?"
   },
   {
-   "find": "domitian : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "period_27_bc_to_ad_68": "EarlyPrincipateEmperor",
-    "period_ad_69_to_96": "LateFirstCenturyEmperor"
+    "mt_required": "FlavianEmperor",
+    "mt_excluded": "not (FlavianEmperor)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "domitian ruled_relative_to ?",
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "FlavianEmperor",
+    "mt_excluded": "not (FlavianEmperor)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "FlavianEmperor ⊑ LateFirstCenturyEmperor"
- }
+ },
+ "distinct": [
+  "titus",
+  "period_27_bc_to_ad_68",
+  "period_ad_69_to_96",
+  "before_the_year_of_the_four_emperors",
+  "after_the_year_of_the_four_emperors",
+  "domitian",
+  "mt_four",
+  "mt_three"
+ ]
 }

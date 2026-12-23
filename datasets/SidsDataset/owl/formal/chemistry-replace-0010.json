@@ -1,6 +1,6 @@
 {
  "id": "chemistry-replace-0010",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "lithium": "Lithium",
   "ans_nonmetal": "A nonmetal",
@@ -14,7 +14,11 @@
    "Well"
   ],
   "francium": "Francium",
-  "metallic_bonding": "metallic bonding"
+  "metallic_bonding": "metallic bonding",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an unidentified element classified as a metal",
+  "mt_four": "an unidentified element whose pure solid is held together by metallic bonding under ordinary conditions"
  },
  "original": [
   "AlkaliMetal ⊑ Metal"
@@ -37,11 +41,19 @@
   "lithium_member": "lithium : AlkaliMetal",
   "fact_q0": "lithium : Metal",
   "francium_member": "francium : AlkaliMetal",
-  "fact_q2": "francium : Metal"
+  "fact_q2": "francium : Metal",
+  "mt3_case": "mt_three : Metal",
+  "mt3_rule0": "Metal disjoint Nonmetal",
+  "mt4_case": "mt_four : MTMetallicBonding",
+  "mt4_rule0": "MTMetallicBonding ⊑ Metal"
  },
  "firm": [
   "lithium_member",
-  "francium_member"
+  "francium_member",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -49,7 +61,13 @@
  ],
  "bridge_refs": {
   "lithium_member": "Lithium is an alkali metal.",
-  "francium_member": "Francium is an alkali metal."
+  "mt3_case": [
+   "The metal and nonmetal categories are disjoint."
+  ],
+  "mt4_rule0": "The metallic bonding places the element in the metal class under this classification.",
+  "mt4_case": [
+   "The metal and nonmetal categories are disjoint."
+  ]
  },
  "queries": [
   {
@@ -65,19 +83,40 @@
    "ask": "has_bonding(lithium, metallic_bonding)"
   },
   {
-   "find": "francium : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ans_nonmetal": "Nonmetal",
-    "ans_metal": "Metal"
+    "mt_required": "AlkaliMetal",
+    "mt_excluded": "not (AlkaliMetal)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "ask": "has_bonding(francium, metallic_bonding)"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "AlkaliMetal",
+    "mt_excluded": "not (AlkaliMetal)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "AlkaliMetal ⊑ Metal"
- }
+ },
+ "distinct": [
+  "lithium",
+  "ans_nonmetal",
+  "ans_metal",
+  "poorly",
+  "well",
+  "francium",
+  "metallic_bonding",
+  "mt_four",
+  "mt_three"
+ ]
 }

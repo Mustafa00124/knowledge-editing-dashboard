@@ -112,7 +112,7 @@ value only when doing so preserves every existing fact.
 
 Use TEMPLATES.md §4 for main-split counts. Ask about the rule in the direct
 question and paraphrase. Keep contextual, cross-lingual and propositional
-questions at rule level. Test the two examples in `derived` (§3h).
+questions at rule level. Follow the derived question structure in §3h.
 Expansion has no functional question. See §3e for dev.
 
 ## 3d. Model audit tolerance, exemptions and wording (user, 2026-11-21)
@@ -266,7 +266,27 @@ model only on questions that model answered correctly before the edit (from
 the model audit); a question it already got wrong is excluded for that model,
 so a wrong pre-edit answer can never count as a successful edit.
 
-## 3h. Two cases per main TBox and RBox expansion (2026-12-14)
+## 3h. Main TBox and RBox reasoning cases
+
+### One-way TBox rules in main expansion and revision
+
+Keep four questions and the original edit, including both supplied members
+for expansion. Use the first example for Q1 and Q2 (forward inference).
+Q3 and Q4 ask whether an independent case can belong to the class. For
+A ⊑ B, establish ¬B before applying contraposition. For an existential,
+rule out every qualifying filler through a checkable constraint such as
+functionality or explicit closure. For a universal, supply a counterexample.
+Q4 needs an additional indispensable inference. Preserve the axiom family
+and record the direction separately. Audit every unstated bridge.
+
+Classify membership as required, ruled out or undetermined. Prior to
+revision both signs must be consistent. Compatibility alone licenses no
+positive membership inference. Expansion has null pre-edit gold. Use
+open and shuffled choice variants plus opposite yes/no questions about
+exclusion and consistency. Check consistency, the answer and the effect
+of removing the edit and the extended bridge. See docs/tbox_quantified.
+
+### TBox equivalence and RBox expansion
 
 - One record edits one rule. Write four `derived` questions in case order.
   Apply steps A and B to the first example (q0, q1), then A and B to the
@@ -290,12 +310,6 @@ so a wrong pre-edit answer can never count as a successful edit.
     List both names in `edit.members`. Only assert membership for the first.
     For each case ask for the immediate conclusion and then apply it through
     another fact. Label all four questions `equivalence` with their direction.
-  - Other TBox rules: use different subtypes within each case. When no second concept
-    subtype exists (an edit that changes a fixed value, a month or a shape),
-    the second question may take a **relational** step (user, 2026-11-23):
-    labelled `inference: relational` with its relational subtype
-    (`derivation`: `subproperty`, chain, inverse, ...), e.g. the summer
-    solstice edit plus `has_summer_solstice_in ⊑ has_longest_day_in`.
   - RBox: the two questions within a case may share a subtype when they go
     through **different axioms** (a second chain, role subsumption or inverse of
     the relation, user 2026-11-23), e.g. the edited inverse plus the
@@ -654,7 +668,7 @@ Every topic inventory from version 2 on (2026-11-24) follows these, learned on G
 - Every concept-assertion class pair has a distinguishing parent, so the concept subsumption question flips.
 - Universals are asked through an unnamed filler (the question presupposes the subject has some value), so no universal conflicts.
 - Premise revision only for belief set revision.
-- Main TBox and RBox expansion asks two questions per case on two cases (§3h).
+- Use the four-question structure for the appropriate rule type (§3h).
 - RBox conclusions are plainly false before the edit, asked yes/no where a forced choice would be "none of them".
 - No relation carries both a role subsumption axiom and the matching chain; a functional relation is never the target of a role chain.
 - Expansion links go only to many-valued relations that are neither functional nor asymmetric. Expansion records use a made-up subject with a real object (ABox), a made-up class under the real parent with two made-up members (main TBox), or a made-up relation with the slot's property and two cases (main RBox, §3h). Made-up names must count at most 5 in Dolma and RedPajama.

@@ -31,7 +31,9 @@ class TBoxWording(unittest.TestCase):
                             text = json.dumps(queries.get(key), ensure_ascii=False)
                             self.assertNotRegex(text, r'asteroid belt|小行星带|asteroides|\b(?:27|68|69|96)\b')
                         for item in queries['derived']:
-                            if item['derivation'] == 'inheritance':
+                            if item.get('inference_direction') == 'modus_tollens':
+                                self.assertIn('68', ' '.join(item['chain']))
+                            elif item['derivation'] == 'inheritance':
                                 expected = 'AD 69' if 'LateFirstCentury' in item['axiom'] else term
                                 self.assertTrue(any(expected in s and s.endswith('(catalogue)')
                                                     for s in item['chain'][:-1]))

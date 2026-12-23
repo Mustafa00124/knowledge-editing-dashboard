@@ -132,6 +132,11 @@ class ExpansionCases(unittest.TestCase):
             self.assertIn(sentence, edit['statement'])
         stored = {c['fact'] for c in record['checks']}
         for first, second in zip(questions[:2], questions[2:]):
+            if first.get('inference_direction') == 'modus_ponens':
+                self.assertEqual(second['inference_direction'], 'modus_tollens')
+                self.assertEqual(second['edit_subtype'], first['edit_subtype'])
+                self.assertEqual(second['hops'], 1 + len(second['bridge']))
+                continue
             for key in ('inference', 'derivation', 'edit_subtype', 'hops'):
                 self.assertEqual(first[key], second[key], key)
             self.assertNotEqual(set(first['bridge']), set(second['bridge']))

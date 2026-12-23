@@ -1,6 +1,6 @@
 {
  "id": "chemistry-replace-0012",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "blue": [
    "blue",
@@ -13,7 +13,11 @@
   ],
   "vinegar": "Vinegar",
   "acidic": "Acidic",
-  "basic": "Basic"
+  "basic": "Basic",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a solution whose sole final litmus colour is red",
+  "mt_four": "a solution that leaves litmus the colour of the stop signal on a standard traffic light"
  },
  "original": [
   "Acid ⊑ turns_litmus value red"
@@ -38,13 +42,19 @@
   "fact_q2": "turns_litmus(vinegar, red)",
   "fact_q3": "litmus_test_says(vinegar, acidic)",
   "shows_blue": "litmus_colour_shows(blue, basic)",
-  "shows_red": "litmus_colour_shows(red, acidic)"
+  "shows_red": "litmus_colour_shows(red, acidic)",
+  "mt3_case": "mt_three : turns_litmus value red",
+  "mt4_case": "mt_four : LitmusStopSignalColour",
+  "mt4_rule0": "LitmusStopSignalColour ⊑ turns_litmus value red"
  },
  "firm": [
   "lemon_juice_member",
   "vinegar_member",
   "shows_blue",
-  "shows_red"
+  "shows_red",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -54,8 +64,14 @@
  ],
  "bridge_refs": {
   "lemon_juice_member": "Lemon juice is an acid.",
-  "vinegar_member": "Vinegar is an acid.",
-  "shows_blue": "Litmus paper turning blue shows that a substance is basic."
+  "shows_blue": "Litmus paper turning blue shows that a substance is basic.",
+  "mt3_case": [
+   "A single red endpoint is incompatible with a blue endpoint in the same test."
+  ],
+  "mt4_rule0": "The stop signal is red, so the final litmus colour is red.",
+  "mt4_case": [
+   "A single red endpoint is incompatible with a blue endpoint in the same test."
+  ]
  },
  "queries": [
   {
@@ -75,23 +91,39 @@
    ]
   },
   {
-   "find": "vinegar turns_litmus ?",
-   "candidates": [
-    "blue",
-    "red"
-   ],
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "Acid",
+    "mt_excluded": "not (Acid)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "vinegar litmus_test_says ?",
-   "candidates": [
-    "acidic",
-    "basic"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "Acid",
+    "mt_excluded": "not (Acid)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "functional": {
   "ask": "Acid ⊑ turns_litmus value red"
- }
+ },
+ "distinct": [
+  "blue",
+  "lemon_juice",
+  "red",
+  "vinegar",
+  "acidic",
+  "basic",
+  "mt_four",
+  "mt_three"
+ ]
 }

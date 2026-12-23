@@ -1,6 +1,6 @@
 {
  "id": "biology-insert-0011",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "river_vossine": "the river vossine",
   "lungs": "Lungs",
@@ -8,7 +8,11 @@
   "tracheae": "Tracheae",
   "air": "From the air",
   "water": "From the water",
-  "coastal_vossine": "the coastal vossine"
+  "coastal_vossine": "the coastal vossine",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an animal that breathes exclusively through lungs",
+  "mt_four": "an adult blue whale"
  },
  "original": [],
  "edit": [
@@ -26,13 +30,26 @@
   "except": []
  },
  "background": {
-  "bridge_q1": "takes_oxygen_from(gills, water)"
+  "bridge_q1": "takes_oxygen_from(gills, water)",
+  "mt3_case": "mt_three : breathes_with value lungs",
+  "mt4_case": "mt_four : AdultBlueWhale",
+  "mt4_rule0": "AdultBlueWhale ⊑ breathes_with value lungs"
  },
  "firm": [
-  "bridge_q1"
+  "bridge_q1",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "bridge_refs": {
-  "bridge_q1": "Gills take oxygen from water."
+  "bridge_q1": "Gills take oxygen from water.",
+  "mt3_case": [
+   "Exclusive lung breathing rules out breathing through gills."
+  ],
+  "mt4_rule0": "An adult blue whale breathes through lungs alone.",
+  "mt4_case": [
+   "Exclusive lung breathing rules out breathing through gills."
+  ]
  },
  "queries": [
   {
@@ -53,21 +70,37 @@
    "q": 1
   },
   {
-   "find": "coastal_vossine breathes_with ?",
-   "candidates": [
-    "lungs",
-    "gills",
-    "tracheae"
-   ],
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "Vossine",
+    "mt_excluded": "not (Vossine)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "coastal_vossine gets_oxygen_from ?",
-   "candidates": [
-    "air",
-    "water"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "Vossine",
+    "mt_excluded": "not (Vossine)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "distinct": [
+  "river_vossine",
+  "lungs",
+  "gills",
+  "tracheae",
+  "air",
+  "water",
+  "coastal_vossine",
+  "mt_four",
+  "mt_three"
  ]
 }

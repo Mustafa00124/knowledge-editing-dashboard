@@ -1,13 +1,17 @@
 {
  "id": "technology-insert-0014",
- "notes": "Each case first applies the class rule to a named member. The root notation determines the prefix of the absolute path of a file directly under that root.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "a_single_root_directory": "a single root directory",
   "ventra_os": "Ventra OS",
   "drive_letters": "drive letters",
   "eldervane": "Eldervane OS",
   "result_value": "/notes.txt",
-  "alternative_value": "C:\\notes.txt"
+  "alternative_value": "C:\\notes.txt",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an operating system whose standard user paths start at separate drive-letter roots with no shared parent directory",
+  "mt_four": "an operating system where repeatedly moving to the parent directory in standard user paths stops at C:/ on one drive and D:/ on another, with neither root reachable from the other"
  },
  "original": [],
  "edit": [
@@ -22,12 +26,18 @@
  "background": {
   "has_has_filesystem_root": "ventra_os : has_filesystem_root some Thing",
   "has_has_filesystem_root_second": "eldervane : has_filesystem_root some Thing",
-  "second_step": "root_child_path(a_single_root_directory, result_value)"
+  "second_step": "root_child_path(a_single_root_directory, result_value)",
+  "mt3_case": "mt_three : has_filesystem_root value drive_letters",
+  "mt4_case": "mt_four : MtTechnologyTwoExp",
+  "mt4_rule0": "MtTechnologyTwoExp ⊑ has_filesystem_root value drive_letters"
  },
  "firm": [
   "has_has_filesystem_root",
   "has_has_filesystem_root_second",
-  "second_step"
+  "second_step",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "queries": [
   {
@@ -47,23 +57,46 @@
    ]
   },
   {
-   "find": "eldervane : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "a_single_root_directory": "has_filesystem_root some {a_single_root_directory}",
-    "drive_letters": "has_filesystem_root some {drive_letters}"
+    "mt_required": "QuelmarithSystem",
+    "mt_excluded": "not (QuelmarithSystem)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "eldervane root_file_path ?",
-   "candidates": [
-    "result_value",
-    "alternative_value"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "QuelmarithSystem",
+    "mt_excluded": "not (QuelmarithSystem)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "bridge_refs": {
-  "second_step": "With a single root denoted by /, the absolute path of a file named notes.txt directly under that root is /notes.txt."
- }
+  "second_step": "With a single root denoted by /, the absolute path of a file named notes.txt directly under that root is /notes.txt.",
+  "mt3_case": [
+   "The user-visible file paths have distinct roots for separate drives, incompatible with a single shared root directory."
+  ],
+  "mt4_rule0": "Following parent links ends at different top-level directories on the two drives, so their user paths have distinct drive-letter roots.",
+  "mt4_case": [
+   "The user-visible file paths have distinct roots for separate drives, incompatible with a single shared root directory."
+  ]
+ },
+ "distinct": [
+  "a_single_root_directory",
+  "ventra_os",
+  "drive_letters",
+  "eldervane",
+  "result_value",
+  "alternative_value",
+  "mt_four",
+  "mt_three"
+ ]
 }

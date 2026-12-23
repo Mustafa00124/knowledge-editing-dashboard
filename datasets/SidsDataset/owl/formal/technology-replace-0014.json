@@ -1,6 +1,6 @@
 {
  "id": "technology-replace-0014",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "a_single_root_directory": "a single root directory",
   "windows_7": "Windows 7",
@@ -10,7 +10,11 @@
   ],
   "windows_vista": "Windows Vista",
   "ms_dos": "MS-DOS",
-  "classic_mac_os": "Classic Mac OS"
+  "classic_mac_os": "Classic Mac OS",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an operating system whose standard user paths start at separate drive-letter roots with no shared parent directory",
+  "mt_four": "an operating system where repeatedly moving to the parent directory in standard user paths stops at C:/ on one drive and D:/ on another, with neither root reachable from the other"
  },
  "original": [
   "WindowsOS ⊑ has_filesystem_root only {drive_letters}"
@@ -35,13 +39,19 @@
   "windows_vista_member": "windows_vista : WindowsOS",
   "has_root_2": "windows_vista : has_filesystem_root some Thing",
   "fact_q2": "windows_vista : has_filesystem_root only {drive_letters}",
-  "fact_q3": "not filesystem_root_of(a_single_root_directory, windows_vista)"
+  "fact_q3": "not filesystem_root_of(a_single_root_directory, windows_vista)",
+  "mt3_case": "mt_three : has_filesystem_root value drive_letters",
+  "mt4_case": "mt_four : MtTechnologyTwoRev",
+  "mt4_rule0": "MtTechnologyTwoRev ⊑ has_filesystem_root value drive_letters"
  },
  "firm": [
   "windows_7_member",
   "has_has_filesystem_root",
   "windows_vista_member",
-  "has_root_2"
+  "has_root_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -51,7 +61,13 @@
  ],
  "bridge_refs": {
   "windows_7_member": "Windows 7 is a Windows operating system.",
-  "windows_vista_member": "Windows Vista is a Windows operating system."
+  "mt3_case": [
+   "The user-visible file paths have distinct roots for separate drives, incompatible with a single shared root directory."
+  ],
+  "mt4_rule0": "Following parent links ends at different top-level directories on the two drives, so their user paths have distinct drive-letter roots.",
+  "mt4_case": [
+   "The user-visible file paths have distinct roots for separate drives, incompatible with a single shared root directory."
+  ]
  },
  "queries": [
   {
@@ -75,27 +91,39 @@
    "q": 1
   },
   {
-   "find": "windows_vista : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "a_single_root_directory": "has_filesystem_root only {a_single_root_directory}",
-    "drive_letters": "has_filesystem_root only {drive_letters}"
+    "mt_required": "WindowsOS",
+    "mt_excluded": "not (WindowsOS)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "a_single_root_directory filesystem_root_of ?",
-   "candidates": [
-    "windows_vista",
-    "ms_dos",
-    "classic_mac_os"
-   ],
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "WindowsOS",
+    "mt_excluded": "not (WindowsOS)"
+   },
    "none": [
-    "None of them"
-   ],
-   "q": 3
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "WindowsOS ⊑ has_filesystem_root only {drive_letters}"
- }
+ },
+ "distinct": [
+  "a_single_root_directory",
+  "windows_7",
+  "drive_letters",
+  "windows_vista",
+  "ms_dos",
+  "classic_mac_os",
+  "mt_four",
+  "mt_three"
+ ]
 }

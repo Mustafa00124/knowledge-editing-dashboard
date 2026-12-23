@@ -1,12 +1,16 @@
 {
  "id": "technology-insert-0011",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "backslash": "backslash",
   "quorvel_os": "Quorvel OS",
   "forward_slash": "forward slash",
   "docs_notes_txt": "docs\\notes.txt",
-  "kelmorrow": "Kelmorrow OS"
+  "kelmorrow": "Kelmorrow OS",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an operating system whose sole native directory separator is the forward slash",
+  "mt_four": "an operating system whose only native directory separator is ASCII character 47 in decimal"
  },
  "original": [],
  "edit": [
@@ -19,13 +23,26 @@
   "except": []
  },
  "background": {
-  "bridge_q1": "path_form(backslash, docs_notes_txt)"
+  "bridge_q1": "path_form(backslash, docs_notes_txt)",
+  "mt3_case": "mt_three : uses_path_separator value forward_slash",
+  "mt4_case": "mt_four : SeparatorAscii47",
+  "mt4_rule0": "SeparatorAscii47 ⊑ uses_path_separator value forward_slash"
  },
  "firm": [
-  "bridge_q1"
+  "bridge_q1",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "bridge_refs": {
-  "bridge_q1": "With the backslash as separator, the path is docs\\notes.txt."
+  "bridge_q1": "With the backslash as separator, the path is docs\\notes.txt.",
+  "mt3_case": [
+   "With a forward slash as the sole native separator, the backslash cannot be a native separator."
+  ],
+  "mt4_rule0": "The sole native separator is the forward slash.",
+  "mt4_case": [
+   "With a forward slash as the sole native separator, the backslash cannot be a native separator."
+  ]
  },
  "queries": [
   {
@@ -44,19 +61,35 @@
    "q": 1
   },
   {
-   "find": "kelmorrow uses_path_separator ?",
-   "candidates": [
-    "backslash",
-    "forward_slash"
-   ],
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "PellamSystem",
+    "mt_excluded": "not (PellamSystem)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "kelmorrow docs_notes_path ?",
-   "candidates": [
-    "docs_notes_txt"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "PellamSystem",
+    "mt_excluded": "not (PellamSystem)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "distinct": [
+  "backslash",
+  "quorvel_os",
+  "forward_slash",
+  "docs_notes_txt",
+  "kelmorrow",
+  "mt_four",
+  "mt_three"
  ]
 }

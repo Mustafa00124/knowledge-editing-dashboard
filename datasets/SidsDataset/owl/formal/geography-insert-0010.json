@@ -16,7 +16,11 @@
   "less_rain_than_could_evaporate": [
    "Less",
    "less rain than could evaporate"
-  ]
+  ],
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a place where average annual rainfall exceeds potential evaporation",
+  "mt_four": "a place averaging 2,000 mm of rain and 1,200 mm of potential evaporation per year"
  },
  "original": [],
  "edit": [
@@ -32,8 +36,18 @@
   ],
   "except": []
  },
- "background": {},
- "firm": [],
+ "background": {
+  "mt3_case": "mt_three : MTRainSurplusPlace",
+  "mt3_rule0": "MTRainSurplusPlace disjoint AridClimatePlace",
+  "mt4_case": "mt_four : MTRain2000Evap1200",
+  "mt4_rule0": "MTRain2000Evap1200 ⊑ MTRainSurplusPlace"
+ },
+ "firm": [
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0"
+ ],
  "queries": [
   {
    "q": 0,
@@ -54,21 +68,49 @@
   },
   {
    "q": 2,
-   "find": "pellermoor : ?",
+   "find": "mt_three : ?",
    "choices": {
-    "tropical": "TropicalClimatePlace",
-    "arid": "AridClimatePlace",
-    "temperate": "TemperateClimatePlace"
-   }
+    "mt_required": "OrluneClimatePlace",
+    "mt_excluded": "not (OrluneClimatePlace)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "pellermoor rain_vs_evaporation ?",
-   "candidates": [
-    "more_rain_than_could_evaporate",
-    "less_rain_than_could_evaporate"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "OrluneClimatePlace",
+    "mt_excluded": "not (OrluneClimatePlace)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit. 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above."
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
+ "bridge_refs": {
+  "mt3_case": [
+   "A long-term annual rainfall surplus is incompatible with the moisture deficit of an arid climate."
+  ],
+  "mt4_rule0": "2,000 mm exceeds 1,200 mm.",
+  "mt4_case": [
+   "A long-term annual rainfall surplus is incompatible with the moisture deficit of an arid climate."
+  ]
+ },
+ "distinct": [
+  "quinsfeld",
+  "tropical",
+  "arid",
+  "temperate",
+  "warm_all_year",
+  "hot_days_and_cold_nights",
+  "mild_winters_and_cool_summers",
+  "pellermoor",
+  "more_rain_than_could_evaporate",
+  "less_rain_than_could_evaporate",
+  "mt_four",
+  "mt_three"
+ ]
 }

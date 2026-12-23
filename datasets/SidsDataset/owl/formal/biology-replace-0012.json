@@ -1,13 +1,17 @@
 {
  "id": "biology-replace-0012",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q1 goes through the subproperty breathes_with -> has_part. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "honeybee": "the honeybee",
   "tracheae": "Tracheae",
   "lungs": "Lungs",
   "gills": "Gills",
   "monarch": "the monarch butterfly",
-  "swim_bladder": "A swim bladder"
+  "swim_bladder": "A swim bladder",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a six-legged animal whose only respiratory organs are tracheae",
+  "mt_four": "a six-legged animal that breathes solely through branching air tubes opening at spiracles"
  },
  "original": [
   "Insect ⊑ breathes_with value tracheae"
@@ -30,11 +34,17 @@
   "fact_q1": "not has_part(honeybee, lungs)",
   "member_2": "monarch : Insect",
   "fact_q2": "breathes_with(monarch, tracheae)",
-  "fact_q3": "not has_part(monarch, lungs)"
+  "fact_q3": "not has_part(monarch, lungs)",
+  "mt3_case": "mt_three : breathes_with value tracheae",
+  "mt4_case": "mt_four : SpiracleTubeBreather",
+  "mt4_rule0": "SpiracleTubeBreather ⊑ breathes_with value tracheae"
  },
  "firm": [
   "member",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -44,7 +54,13 @@
  ],
  "bridge_refs": {
   "member": "The honeybee is an insect.",
-  "member_2": "The monarch butterfly is an insect."
+  "mt3_case": [
+   "An exclusively tracheal respiratory system contains no lungs."
+  ],
+  "mt4_rule0": "The tubes are tracheae, so this animal relies entirely on tracheal breathing.",
+  "mt4_case": [
+   "An exclusively tracheal respiratory system contains no lungs."
+  ]
  },
  "queries": [
   {
@@ -69,28 +85,39 @@
    "q": 1
   },
   {
-   "find": "monarch breathes_with ?",
-   "candidates": [
-    "tracheae",
-    "lungs",
-    "gills"
-   ],
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "Insect",
+    "mt_excluded": "not (Insect)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "monarch has_part ?",
-   "candidates": [
-    "lungs",
-    "gills",
-    "swim_bladder"
-   ],
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "Insect",
+    "mt_excluded": "not (Insect)"
+   },
    "none": [
-    "None of them"
-   ],
-   "q": 3
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "Insect ⊑ breathes_with value tracheae"
- }
+ },
+ "distinct": [
+  "honeybee",
+  "tracheae",
+  "lungs",
+  "gills",
+  "monarch",
+  "swim_bladder",
+  "mt_four",
+  "mt_three"
+ ]
 }

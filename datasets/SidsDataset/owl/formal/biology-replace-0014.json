@@ -1,13 +1,17 @@
 {
  "id": "biology-replace-0014",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. The universal applies through the unnamed drug (firm presupposition has_drug); q1 goes through the inverse treats of treated_by. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "syphilis": "syphilis",
   "antibiotic": "An antibiotic",
   "antiviral": "An antiviral drug",
   "cholera": "cholera",
   "bacteria": "Bacteria",
-  "viruses": "Viruses"
+  "viruses": "Viruses",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an infection whose pathogen is targeted by an antibiotic",
+  "mt_four": "an infection whose pathogen is targeted by amoxicillin"
  },
  "original": [
   "BacterialDisease ⊑ treated_by only Antibiotic"
@@ -32,13 +36,25 @@
   "fact_q0": "syphilis : treated_by only Antibiotic",
   "member_2": "cholera : BacterialDisease",
   "has_drug_2": "cholera : treated_by some Thing",
-  "fact_q2": "cholera : treated_by only Antibiotic"
+  "fact_q2": "cholera : treated_by only Antibiotic",
+  "mt3_case": "mt_three : treated_by some Antibiotic",
+  "mt3_rule0": "Antibiotic disjoint AntiviralDrug",
+  "mt4_case": "mt_four : MtBiologyTwoRev",
+  "mt4_rule0": "MtBiologyTwoRev ⊑ treated_by some MtAmoxicillin",
+  "mt4_rule1": "MtAmoxicillin ⊑ Antibiotic",
+  "mt4_rule2": "Antibiotic disjoint AntiviralDrug"
  },
  "firm": [
   "member",
   "has_drug",
   "member_2",
-  "has_drug_2"
+  "has_drug_2",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0",
+  "mt4_rule1",
+  "mt4_rule2"
  ],
  "gives_up": [
   "fact_q0",
@@ -46,7 +62,13 @@
  ],
  "bridge_refs": {
   "member": "Syphilis is a bacterial disease.",
-  "member_2": "Cholera is a bacterial disease."
+  "mt3_case": [
+   "The infection has an antibiotic treatment directed at its pathogen. That treatment falls outside the antivirals in this classification."
+  ],
+  "mt4_rule0": "Amoxicillin is a penicillin-type antibiotic.",
+  "mt4_case": [
+   "The infection has an antibiotic treatment directed at its pathogen. That treatment falls outside the antivirals in this classification."
+  ]
  },
  "queries": [
   {
@@ -66,23 +88,39 @@
    }
   },
   {
-   "find": "cholera : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "antibiotic": "treated_by only Antibiotic",
-    "antiviral": "treated_by only AntiviralDrug"
+    "mt_required": "BacterialDisease",
+    "mt_excluded": "not (BacterialDisease)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "cholera : ?",
+   "find": "mt_four : ?",
    "choices": {
-    "bacteria": "treated_by some (attacks value bacteria)",
-    "viruses": "treated_by some (attacks value viruses)"
-   }
+    "mt_required": "BacterialDisease",
+    "mt_excluded": "not (BacterialDisease)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "BacterialDisease ⊑ treated_by only Antibiotic"
- }
+ },
+ "distinct": [
+  "syphilis",
+  "antibiotic",
+  "antiviral",
+  "cholera",
+  "bacteria",
+  "viruses",
+  "mt_four",
+  "mt_three"
+ ]
 }

@@ -1,6 +1,6 @@
 {
  "id": "literature-insert-0013",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit. The universal applies through the unnamed painter (firm presupposition has_painter); q1 asks whom that painter follows, through the filler class.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "ans_cub": "The Cubists",
   "ans_imp": "ans imp",
@@ -9,7 +9,11 @@
   "claude_monet": "nominal claude monet",
   "pablo_picasso_and_georges_braque": "nominal pablo picasso and georges braque",
   "painting_lantern_quay": "the painting \"Lantern Quay\"",
-  "slatepit_glow": "the painting \"Slatepit Glow\""
+  "slatepit_glow": "the painting \"Slatepit Glow\"",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a painting by an artist who died before Cubism emerged",
+  "mt_four": "The Starry Night by Vincent van Gogh"
  },
  "original": [],
  "edit": [
@@ -28,12 +32,22 @@
  },
  "background": {
   "has_painter": "painting_lantern_quay : painted_by some Thing",
-  "has_painter_second": "slatepit_glow : painted_by some Thing"
+  "has_painter_second": "slatepit_glow : painted_by some Thing",
+  "mt3_case": "mt_three : painted_by some MtPreCubistPainter",
+  "mt3_rule0": "MtPreCubistPainter disjoint CubistPainter",
+  "mt4_case": "mt_four : MtLiteratureOneExp",
+  "mt4_rule0": "MtLiteratureOneExp ⊑ painted_by some MtPreCubistPainter",
+  "mt4_rule1": "MtPreCubistPainter disjoint CubistPainter"
  },
  "firm": [
   "has_painter",
   "has_painter",
-  "has_painter_second"
+  "has_painter_second",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0",
+  "mt4_rule1"
  ],
  "queries": [
   {
@@ -53,20 +67,48 @@
    "q": 1
   },
   {
-   "find": "slatepit_glow : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ans_imp": "painted_by only ImpressionistPainter",
-    "ans_cub": "painted_by only CubistPainter"
+    "mt_required": "DellmarPainting",
+    "mt_excluded": "not (DellmarPainting)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "slatepit_glow : ?",
+   "q": 3,
+   "find": "mt_four : ?",
    "choices": {
-    "ans_monet": "painted_by some (follows_leader value claude_monet)",
-    "ans_pic": "painted_by some (follows_leader value pablo_picasso_and_georges_braque)"
+    "mt_required": "DellmarPainting",
+    "mt_excluded": "not (DellmarPainting)"
    },
-   "q": 3
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "bridge_refs": {
+  "mt3_case": [
+   "The artist died before Cubism emerged and could not be a painter in that movement."
+  ],
+  "mt4_rule0": "Van Gogh died in 1890.",
+  "mt4_case": [
+   "The painter died in 1890, before the emergence of Cubism.",
+   "The artist died before Cubism emerged and could not be a painter in that movement."
+  ]
+ },
+ "distinct": [
+  "ans_cub",
+  "ans_imp",
+  "ans_monet",
+  "ans_pic",
+  "claude_monet",
+  "pablo_picasso_and_georges_braque",
+  "painting_lantern_quay",
+  "slatepit_glow",
+  "mt_four",
+  "mt_three"
  ]
 }

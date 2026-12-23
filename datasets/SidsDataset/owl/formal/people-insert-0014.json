@@ -1,6 +1,6 @@
 {
  "id": "people-insert-0014",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "brother_elias_marrow": "Brother Elias Marrow",
   "ignatius_of_loyola": "Ignatius of Loyola",
@@ -13,7 +13,11 @@
   "assisi": "Assisi",
   "brother_elias_marrow_order": null,
   "felix_brinmarl": "Brother Felix Brinmarl",
-  "felix_brinmarl_order": null
+  "felix_brinmarl_order": null,
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a Catholic religious whose only order was founded by Ignatius of Loyola",
+  "mt_four": "a Catholic religious whose only order was founded by the author of the Spiritual Exercises"
  },
  "original": [],
  "edit": [
@@ -25,13 +29,26 @@
   "in_order_founded_by(felix_brinmarl, felix_brinmarl_order)"
  ],
  "background": {
-  "bridge_q1": "born_in_town(francis_of_assisi, assisi)"
+  "bridge_q1": "born_in_town(francis_of_assisi, assisi)",
+  "mt3_case": "mt_three : in_order_founded_by value ignatius_of_loyola",
+  "mt4_case": "mt_four : MtPeopleTwoExp",
+  "mt4_rule0": "MtPeopleTwoExp ⊑ in_order_founded_by value ignatius_of_loyola"
  },
  "firm": [
-  "bridge_q1"
+  "bridge_q1",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "bridge_refs": {
-  "bridge_q1": "Francis of Assisi was born in Assisi."
+  "bridge_q1": "Francis of Assisi was born in Assisi.",
+  "mt3_case": [
+   "The order has Ignatius of Loyola as a founder. He is a different person from Francis of Assisi."
+  ],
+  "mt4_rule0": "Ignatius of Loyola wrote the Spiritual Exercises, so he founded the specified order.",
+  "mt4_case": [
+   "The order has Ignatius of Loyola as a founder. He is a different person from Francis of Assisi."
+  ]
  },
  "queries": [
   {
@@ -44,11 +61,35 @@
   },
   {
    "q": 2,
-   "find": "felix_brinmarl in_order_founded_by ?"
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "Varnocite",
+    "mt_excluded": "not (Varnocite)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "felix_brinmarl order_founder_born_in ?"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "Varnocite",
+    "mt_excluded": "not (Varnocite)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "distinct": [
+  "brother_elias_marrow",
+  "ignatius_of_loyola",
+  "francis_of_assisi",
+  "loyola",
+  "assisi",
+  "felix_brinmarl",
+  "mt_four",
+  "mt_three"
  ]
 }

@@ -14,7 +14,11 @@
   "geirangerfjord": [
    "The Geirangerfjord",
    "Geirangerfjord"
-  ]
+  ],
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a coastal inlet with a U-shaped cross-section along its entire length",
+  "mt_four": "a coastal inlet where every transverse profile has steep, nearly parallel sides curving into a broad, level floor"
  },
  "original": [
   "Fjord ⊑ has_cross_section only UShapedProfile"
@@ -40,13 +44,23 @@
   "geirangerfjord_member": "geirangerfjord : Fjord",
   "geirangerfjord_profile": "geirangerfjord : has_cross_section some Thing",
   "fact_q2": "geirangerfjord : has_cross_section some UShapedProfile",
-  "fact_q3": "geirangerfjord : has_cross_section some (carved_by some Glacier)"
+  "fact_q3": "geirangerfjord : has_cross_section some (carved_by some Glacier)",
+  "mt3_case": "mt_three : has_cross_section some UShapedProfile",
+  "mt3_rule0": "UShapedProfile disjoint VShapedProfile",
+  "mt4_case": "mt_four : MtGeographyTwoRev",
+  "mt4_rule0": "MtGeographyTwoRev ⊑ has_cross_section some UShapedProfile",
+  "mt4_rule1": "UShapedProfile disjoint VShapedProfile"
  },
  "firm": [
   "aurlandsfjord_member",
   "aurlandsfjord_profile",
   "geirangerfjord_member",
-  "geirangerfjord_profile"
+  "geirangerfjord_profile",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0",
+  "mt4_rule1"
  ],
  "gives_up": [
   "fact_q0",
@@ -56,7 +70,13 @@
  ],
  "bridge_refs": {
   "aurlandsfjord_member": "The Aurlandsfjord is a fjord.",
-  "geirangerfjord_member": "The Geirangerfjord is a fjord."
+  "mt3_case": [
+   "The U-shaped cross-section is incompatible with a V-shaped profile in this classification."
+  ],
+  "mt4_rule0": "The steep sides curve into a broad floor, giving the inlet a U-shaped cross-section.",
+  "mt4_case": [
+   "The U-shaped cross-section is incompatible with a V-shaped profile in this classification."
+  ]
  },
  "queries": [
   {
@@ -78,26 +98,42 @@
    }
   },
   {
-   "find": "geirangerfjord : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "u_shaped": "has_cross_section some UShapedProfile",
-    "v_shaped": "has_cross_section some VShapedProfile",
-    "flat": "has_cross_section some FlatProfile"
+    "mt_required": "Fjord",
+    "mt_excluded": "not (Fjord)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "geirangerfjord : ?",
+   "q": 3,
+   "find": "mt_four : ?",
    "choices": {
-    "glacier": "has_cross_section some (carved_by some Glacier)",
-    "river": "has_cross_section some (carved_by some River)",
-    "wind": "has_cross_section some (carved_by some Wind)"
+    "mt_required": "Fjord",
+    "mt_excluded": "not (Fjord)"
    },
-   "q": 3
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "Fjord ⊑ has_cross_section only UShapedProfile"
  },
- "notes": "Hand-written 2026-11-23 (TEMPLATES 3h rebuild). Universal edit (filler now the class VShapedProfile, was the nominal V-shaped). One member, the Aurlandsfjord (4 of 4 models in the 2026-11-21 audit; the Nærøyfjord was dropped: its glacier co-occurrence, 559 Dolma, is in the in-between band). Q1 universal through the fjord's stored cross-section (presupposition: it has one); Q2 existential on the filler (VShapedProfile ⊑ ∃carved_by.River; before the edit UShapedProfile ⊑ ∃carved_by.Glacier). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
+ "distinct": [
+  "aurlandsfjord",
+  "u_shaped",
+  "v_shaped",
+  "flat",
+  "glacier",
+  "river",
+  "wind",
+  "geirangerfjord",
+  "mt_four",
+  "mt_three"
+ ]
 }

@@ -1,6 +1,6 @@
 {
  "id": "technology-replace-0011",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "backslash": "backslash",
   "ubuntu": "Ubuntu",
@@ -8,7 +8,11 @@
   "docs_notes_txt": "docs\\notes.txt (with a backslash)",
   "fedora": "Fedora",
   "colon": "colon",
-  "docs_fwd_notes_txt": "docs/notes.txt (with a forward slash)"
+  "docs_fwd_notes_txt": "docs/notes.txt (with a forward slash)",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an operating system whose sole native directory separator is the forward slash",
+  "mt_four": "an operating system whose only native directory separator is ASCII character 47 in decimal"
  },
  "original": [
   "UnixLikeOS ⊑ uses_path_separator value forward_slash"
@@ -32,12 +36,18 @@
   "fact_q1": "docs_notes_path(ubuntu, docs_fwd_notes_txt)",
   "fedora_member": "fedora : UnixLikeOS",
   "fact_q2": "uses_path_separator(fedora, forward_slash)",
-  "fact_q3": "docs_notes_path(fedora, docs_fwd_notes_txt)"
+  "fact_q3": "docs_notes_path(fedora, docs_fwd_notes_txt)",
+  "mt3_case": "mt_three : uses_path_separator value forward_slash",
+  "mt4_case": "mt_four : SeparatorAscii47",
+  "mt4_rule0": "SeparatorAscii47 ⊑ uses_path_separator value forward_slash"
  },
  "firm": [
   "ubuntu_member",
   "bridge_q1",
-  "fedora_member"
+  "fedora_member",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -48,7 +58,13 @@
  "bridge_refs": {
   "ubuntu_member": "Ubuntu is a Unix-like operating system.",
   "bridge_q1": "With the backslash as separator, the path is docs\\notes.txt.",
-  "fedora_member": "Fedora is a Unix-like operating system."
+  "mt3_case": [
+   "With a forward slash as the sole native separator, the backslash cannot be a native separator."
+  ],
+  "mt4_rule0": "The sole native separator is the forward slash.",
+  "mt4_case": [
+   "With a forward slash as the sole native separator, the backslash cannot be a native separator."
+  ]
  },
  "queries": [
   {
@@ -68,24 +84,40 @@
    "q": 1
   },
   {
-   "find": "fedora uses_path_separator ?",
-   "candidates": [
-    "backslash",
-    "forward_slash",
-    "colon"
-   ],
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "UnixLikeOS",
+    "mt_excluded": "not (UnixLikeOS)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "fedora docs_notes_path ?",
-   "candidates": [
-    "docs_notes_txt",
-    "docs_fwd_notes_txt"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "UnixLikeOS",
+    "mt_excluded": "not (UnixLikeOS)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "UnixLikeOS ⊑ uses_path_separator value forward_slash"
- }
+ },
+ "distinct": [
+  "backslash",
+  "ubuntu",
+  "forward_slash",
+  "docs_notes_txt",
+  "fedora",
+  "colon",
+  "docs_fwd_notes_txt",
+  "mt_four",
+  "mt_three"
+ ]
 }

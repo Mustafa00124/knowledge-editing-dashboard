@@ -1,6 +1,6 @@
 {
  "id": "technology-insert-0010",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "qorvath_rook": "the Qorvath Rook",
   "ans_americanmadeconsole": "An American company",
@@ -13,7 +13,11 @@
    "Asia",
    "In Asia"
   ],
-  "tessmoor_kite": "the Tessmoor Kite"
+  "tessmoor_kite": "the Tessmoor Kite",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a console whose sole manufacturer is incorporated only in Japan",
+  "mt_four": "a console whose sole manufacturer is incorporated exclusively in the country whose capital is Tokyo"
  },
  "original": [],
  "edit": [
@@ -28,8 +32,18 @@
   ],
   "except": []
  },
- "background": {},
- "firm": [],
+ "background": {
+  "mt3_case": "mt_three : JapaneseMadeConsole",
+  "mt3_rule0": "JapaneseMadeConsole disjoint AmericanMadeConsole",
+  "mt4_case": "mt_four : MTTokyoCapitalMaker",
+  "mt4_rule0": "MTTokyoCapitalMaker ⊑ JapaneseMadeConsole"
+ },
+ "firm": [
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0"
+ ],
  "queries": [
   {
    "find": "qorvath_rook : ?",
@@ -48,20 +62,44 @@
    "q": 1
   },
   {
-   "find": "tessmoor_kite : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ans_americanmadeconsole": "AmericanMadeConsole",
-    "ans_japanesemadeconsole": "JapaneseMadeConsole"
+    "mt_required": "TarrowinConsole",
+    "mt_excluded": "not (TarrowinConsole)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "tessmoor_kite maker_based_on_continent ?",
-   "candidates": [
-    "asia",
-    "north_america"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "TarrowinConsole",
+    "mt_excluded": "not (TarrowinConsole)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "bridge_refs": {
+  "mt3_case": [
+   "In the given single-country classification, a company classified only as Japanese cannot also be an American company."
+  ],
+  "mt4_rule0": "Tokyo is the capital of Japan.",
+  "mt4_case": [
+   "With incorporation as the criterion, this company is Japanese and cannot also be American."
+  ]
+ },
+ "distinct": [
+  "qorvath_rook",
+  "ans_americanmadeconsole",
+  "north_america",
+  "asia",
+  "tessmoor_kite",
+  "mt_four",
+  "mt_three"
  ]
 }

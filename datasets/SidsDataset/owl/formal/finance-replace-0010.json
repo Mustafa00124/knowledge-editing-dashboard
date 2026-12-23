@@ -1,6 +1,6 @@
 {
  "id": "finance-replace-0010",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "ether": "ether",
   "state_issued": "State-issued money",
@@ -8,7 +8,11 @@
   "litecoin": "Litecoin",
   "paying_taxes": "Paying taxes",
   "voting": "Voting in elections",
-  "registering_birth": "Registering a birth"
+  "registering_birth": "Registering a birth",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a digital currency issued exclusively by independent private parties on their own behalf",
+  "mt_four": "a digital currency issued solely by individuals acting in a personal capacity"
  },
  "original": [
   "Cryptocurrency ⊑ DecentralizedDigitalMoney"
@@ -33,11 +37,19 @@
   "fact_q1": "not accepted_for(ether, paying_taxes)",
   "member_2": "litecoin : Cryptocurrency",
   "fact_q2": "litecoin : DecentralizedDigitalMoney",
-  "fact_q3": "not accepted_for(litecoin, paying_taxes)"
+  "fact_q3": "not accepted_for(litecoin, paying_taxes)",
+  "mt3_case": "mt_three : MTPrivateIssuanceOnly",
+  "mt3_rule0": "MTPrivateIssuanceOnly disjoint StateIssuedMoney",
+  "mt4_case": "mt_four : MTPersonalIssuanceOnly",
+  "mt4_rule0": "MTPersonalIssuanceOnly ⊑ MTPrivateIssuanceOnly"
  },
  "firm": [
   "member",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -47,7 +59,13 @@
  ],
  "bridge_refs": {
   "member": "Ether is a decentralized cryptocurrency.",
-  "member_2": "Litecoin is a decentralized cryptocurrency."
+  "mt3_case": [
+   "A currency issued entirely outside the state sector has no state issuer."
+  ],
+  "mt4_rule0": "Individuals acting solely in a personal capacity are private parties.",
+  "mt4_case": [
+   "A currency issued entirely outside the state sector has no state issuer."
+  ]
  },
  "queries": [
   {
@@ -71,27 +89,40 @@
    "q": 1
   },
   {
-   "find": "litecoin : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "state_issued": "StateIssuedMoney",
-    "decentralized": "DecentralizedDigitalMoney"
+    "mt_required": "Cryptocurrency",
+    "mt_excluded": "not (Cryptocurrency)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "litecoin accepted_for ?",
-   "candidates": [
-    "paying_taxes",
-    "voting",
-    "registering_birth"
-   ],
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "Cryptocurrency",
+    "mt_excluded": "not (Cryptocurrency)"
+   },
    "none": [
-    "None of them"
-   ],
-   "q": 3
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "Cryptocurrency ⊑ DecentralizedDigitalMoney"
- }
+ },
+ "distinct": [
+  "ether",
+  "state_issued",
+  "decentralized",
+  "litecoin",
+  "paying_taxes",
+  "voting",
+  "registering_birth",
+  "mt_four",
+  "mt_three"
+ ]
 }

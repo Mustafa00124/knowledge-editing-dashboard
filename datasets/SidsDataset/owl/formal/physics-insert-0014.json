@@ -1,6 +1,6 @@
 {
  "id": "physics-insert-0014",
- "notes": "Each case first applies the class rule to a named member. Wien’s displacement law makes a blackbody’s peak wavelength inversely proportional to its temperature.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "ans_cooler": "ans cooler",
   "ans_hotter": "Hotter than the Sun",
@@ -10,7 +10,11 @@
   "sun": "sun",
   "morvakel_9": "Morvakel-9",
   "result_value": "Shorter",
-  "alternative_value": "Longer"
+  "alternative_value": "Longer",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a star with a lower effective surface temperature than the Sun",
+  "mt_four": "a star with an effective surface temperature of 4,000 K"
  },
  "original": [],
  "edit": [
@@ -28,12 +32,18 @@
  "background": {
   "has_temperature": "ashkar_3 : has_surface_temperature some Thing",
   "has_temperature_second": "morvakel_9 : has_surface_temperature some Thing",
-  "second_step": "peak_wavelength_shift(hotter_than_the_sun, result_value)"
+  "second_step": "peak_wavelength_shift(hotter_than_the_sun, result_value)",
+  "mt3_case": "mt_three : has_surface_temperature value cooler_than_the_sun",
+  "mt4_case": "mt_four : MtPhysicsTwoExp",
+  "mt4_rule0": "MtPhysicsTwoExp ⊑ has_surface_temperature value cooler_than_the_sun"
  },
  "firm": [
   "has_temperature",
   "has_temperature_second",
-  "second_step"
+  "second_step",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "queries": [
   {
@@ -53,23 +63,49 @@
    ]
   },
   {
-   "find": "morvakel_9 : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ans_cooler": "has_surface_temperature some {cooler_than_the_sun}",
-    "ans_hotter": "has_surface_temperature some {hotter_than_the_sun}"
+    "mt_required": "DovrenGiant",
+    "mt_excluded": "not (DovrenGiant)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "morvakel_9 peak_vs_sun ?",
-   "candidates": [
-    "result_value",
-    "alternative_value"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "DovrenGiant",
+    "mt_excluded": "not (DovrenGiant)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "bridge_refs": {
-  "second_step": "For a blackbody hotter than the Sun, the peak of emission per unit wavelength occurs at a shorter wavelength than the Sun’s peak."
- }
+  "second_step": "For a blackbody hotter than the Sun, the peak of emission per unit wavelength occurs at a shorter wavelength than the Sun’s peak.",
+  "mt3_case": [
+   "A lower effective surface temperature excludes a higher temperature than the Sun’s at the same time."
+  ],
+  "mt4_rule0": "The Sun’s effective surface temperature is about 5,800 K, so a star at 4,000 K is cooler.",
+  "mt4_case": [
+   "A lower effective surface temperature excludes a higher temperature than the Sun’s at the same time."
+  ]
+ },
+ "distinct": [
+  "ans_cooler",
+  "ans_hotter",
+  "ashkar_3",
+  "cooler_than_the_sun",
+  "hotter_than_the_sun",
+  "sun",
+  "morvakel_9",
+  "result_value",
+  "alternative_value",
+  "mt_four",
+  "mt_three"
+ ]
 }

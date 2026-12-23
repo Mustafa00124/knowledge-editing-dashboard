@@ -1,13 +1,18 @@
 {
  "id": "mathematics-insert-0014",
- "notes": "Each case first applies the class rule to a named member. The measure of a polygon’s interior angle determines how many equal copies fill a complete turn.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "ninety_degrees": "90 degrees",
   "dorr_tile": "the Dorr tile",
   "one_hundred_thirty_five_degrees": "one hundred thirty-five degrees",
   "eldervane": "the Eldervane tile",
   "result_value": "Four",
-  "alternative_value": "Three"
+  "alternative_value": "Three",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a polygon with an interior angle of 120 degrees",
+  "mt_four": "a regular hexagon",
+  "one_hundred_twenty_degrees": "one hundred twenty degrees"
  },
  "original": [],
  "edit": [
@@ -22,12 +27,18 @@
  "background": {
   "has_has_interior_angle": "dorr_tile : has_interior_angle some Thing",
   "has_has_interior_angle_second": "eldervane : has_interior_angle some Thing",
-  "second_step": "copies_per_turn(ninety_degrees, result_value)"
+  "second_step": "copies_per_turn(ninety_degrees, result_value)",
+  "mt3_case": "mt_three : has_interior_angle value one_hundred_twenty_degrees",
+  "mt4_case": "mt_four : MtMathematicsTwoExp",
+  "mt4_rule0": "MtMathematicsTwoExp ⊑ has_interior_angle value one_hundred_twenty_degrees"
  },
  "firm": [
   "has_has_interior_angle",
   "has_has_interior_angle_second",
-  "second_step"
+  "second_step",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "queries": [
   {
@@ -47,23 +58,47 @@
    ]
   },
   {
-   "find": "eldervane : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ninety_degrees": "has_interior_angle some {ninety_degrees}",
-    "one_hundred_thirty_five_degrees": "has_interior_angle some {one_hundred_thirty_five_degrees}"
+    "mt_required": "PellamPolygon",
+    "mt_excluded": "not (PellamPolygon)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "eldervane corners_per_turn ?",
-   "candidates": [
-    "result_value",
-    "alternative_value"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "PellamPolygon",
+    "mt_excluded": "not (PellamPolygon)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "bridge_refs": {
-  "second_step": "Four angles of 90 degrees add up to one complete turn."
- }
+  "second_step": "Four angles of 90 degrees add up to one complete turn.",
+  "mt3_case": [
+   "An interior angle of 120 degrees differs from 90 degrees."
+  ],
+  "mt4_rule0": "Each interior angle of a regular hexagon measures 120 degrees.",
+  "mt4_case": [
+   "An interior angle of 120 degrees differs from 90 degrees."
+  ]
+ },
+ "distinct": [
+  "ninety_degrees",
+  "dorr_tile",
+  "one_hundred_thirty_five_degrees",
+  "eldervane",
+  "result_value",
+  "alternative_value",
+  "mt_four",
+  "mt_three",
+  "one_hundred_twenty_degrees"
+ ]
 }

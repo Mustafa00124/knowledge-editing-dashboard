@@ -1,12 +1,16 @@
 {
  "id": "technology-insert-0013",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "nintendo": "Nintendo",
   "corran_box": "the Corran Box",
   "microsoft": "Microsoft",
   "mario": "Mario",
-  "selkerwick": "the Selkerwick Box"
+  "selkerwick": "the Selkerwick Box",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a console with a first-party game published by Microsoft",
+  "mt_four": "a console with a first-party game published by the company that develops Windows"
  },
  "original": [],
  "edit": [
@@ -21,15 +25,28 @@
  "background": {
   "has_first_party_games_published_by": "corran_box : first_party_games_published_by some Thing",
   "bridge_q1": "company_mascot(nintendo, mario)",
-  "has_first_party_games_published_by_second": "selkerwick : first_party_games_published_by some Thing"
+  "has_first_party_games_published_by_second": "selkerwick : first_party_games_published_by some Thing",
+  "mt3_case": "mt_three : first_party_games_published_by value microsoft",
+  "mt4_case": "mt_four : MtTechnologyOneExp",
+  "mt4_rule0": "MtTechnologyOneExp ⊑ first_party_games_published_by value microsoft"
  },
  "firm": [
   "has_first_party_games_published_by",
   "bridge_q1",
-  "has_first_party_games_published_by_second"
+  "has_first_party_games_published_by_second",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "bridge_refs": {
-  "bridge_q1": "Mario is Nintendo's mascot."
+  "bridge_q1": "Mario is Nintendo's mascot.",
+  "mt3_case": [
+   "At least one first-party game has Microsoft as a publisher. Microsoft is distinct from Nintendo."
+  ],
+  "mt4_rule0": "Microsoft develops Windows, so Microsoft published the specified game.",
+  "mt4_case": [
+   "At least one first-party game has Microsoft as a publisher. Microsoft is distinct from Nintendo."
+  ]
  },
  "queries": [
   {
@@ -48,19 +65,35 @@
    "q": 1
   },
   {
-   "find": "selkerwick : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "nintendo": "first_party_games_published_by only {nintendo}",
-    "microsoft": "first_party_games_published_by only {microsoft}"
+    "mt_required": "AshveilConsole",
+    "mt_excluded": "not (AshveilConsole)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "selkerwick publisher_mascot ?",
-   "candidates": [
-    "mario"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "AshveilConsole",
+    "mt_excluded": "not (AshveilConsole)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "distinct": [
+  "nintendo",
+  "corran_box",
+  "microsoft",
+  "mario",
+  "selkerwick",
+  "mt_four",
+  "mt_three"
  ]
 }

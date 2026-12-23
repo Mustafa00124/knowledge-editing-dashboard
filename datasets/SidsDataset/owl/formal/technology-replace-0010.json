@@ -1,6 +1,6 @@
 {
  "id": "technology-replace-0010",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "gamecube": "The GameCube",
   "ans_americanmadeconsole": "An American company",
@@ -13,7 +13,11 @@
    "Asia",
    "In Asia"
   ],
-  "wii": "The Wii"
+  "wii": "The Wii",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a console whose sole manufacturer is incorporated only in Japan",
+  "mt_four": "a console whose sole manufacturer is incorporated exclusively in the country whose capital is Tokyo"
  },
  "original": [
   "NintendoConsole ⊑ JapaneseMadeConsole"
@@ -38,11 +42,19 @@
   "fact_q1": "maker_based_on_continent(gamecube, asia)",
   "wii_member": "wii : NintendoConsole",
   "fact_q2": "wii : JapaneseMadeConsole",
-  "fact_q3": "maker_based_on_continent(wii, asia)"
+  "fact_q3": "maker_based_on_continent(wii, asia)",
+  "mt3_case": "mt_three : JapaneseMadeConsole",
+  "mt3_rule0": "JapaneseMadeConsole disjoint AmericanMadeConsole",
+  "mt4_case": "mt_four : MTTokyoCapitalMaker",
+  "mt4_rule0": "MTTokyoCapitalMaker ⊑ JapaneseMadeConsole"
  },
  "firm": [
   "gamecube_member",
-  "wii_member"
+  "wii_member",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -52,7 +64,13 @@
  ],
  "bridge_refs": {
   "gamecube_member": "The GameCube is a Nintendo console.",
-  "wii_member": "The Wii is a Nintendo console."
+  "mt3_case": [
+   "In the given single-country classification, a company classified only as Japanese cannot also be an American company."
+  ],
+  "mt4_rule0": "Tokyo is the capital of Japan.",
+  "mt4_case": [
+   "With incorporation as the criterion, this company is Japanese and cannot also be American."
+  ]
  },
  "queries": [
   {
@@ -72,23 +90,39 @@
    "q": 1
   },
   {
-   "find": "wii : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ans_americanmadeconsole": "AmericanMadeConsole",
-    "ans_japanesemadeconsole": "JapaneseMadeConsole"
+    "mt_required": "NintendoConsole",
+    "mt_excluded": "not (NintendoConsole)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "wii maker_based_on_continent ?",
-   "candidates": [
-    "asia",
-    "north_america"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "NintendoConsole",
+    "mt_excluded": "not (NintendoConsole)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "NintendoConsole ⊑ JapaneseMadeConsole"
- }
+ },
+ "distinct": [
+  "gamecube",
+  "ans_americanmadeconsole",
+  "ans_japanesemadeconsole",
+  "north_america",
+  "asia",
+  "wii",
+  "mt_four",
+  "mt_three"
+ ]
 }

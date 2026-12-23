@@ -1,13 +1,17 @@
 {
  "id": "history-insert-0012",
- "notes": "Each case first applies the class rule to a named member. The region of a ruler’s seat is the region containing the city from which the ruler governed.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "merenkhet": "Merenkhet",
   "memphis": "Memphis",
   "thebes": "Thebes",
   "khentaramun": "Khentaramun",
   "result_value": "Upper Egypt",
-  "alternative_value": "Lower Egypt"
+  "alternative_value": "Lower Egypt",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a pharaoh whose only seat of government was Memphis in Egypt",
+  "mt_four": "a pharaoh whose sole seat of government was in Lower Egypt"
  },
  "original": [],
  "edit": [
@@ -24,10 +28,16 @@
   "except": []
  },
  "background": {
-  "second_step": "located_in(thebes, result_value)"
+  "second_step": "located_in(thebes, result_value)",
+  "mt3_case": "mt_three : ruled_from value memphis",
+  "mt4_case": "mt_four : SeatOnlyInLowerEgypt",
+  "mt4_rule0": "SeatOnlyInLowerEgypt ⊑ ruled_from only (not {thebes})"
  },
  "firm": [
-  "second_step"
+  "second_step",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "queries": [
   {
@@ -47,21 +57,45 @@
   },
   {
    "q": 2,
-   "find": "khentaramun ruled_from ?",
-   "candidates": [
-    "memphis"
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "SeshetKing",
+    "mt_excluded": "not (SeshetKing)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   },
   {
    "q": 3,
-   "find": "khentaramun ruled_from_region ?",
-   "candidates": [
-    "result_value",
-    "alternative_value"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "SeshetKing",
+    "mt_excluded": "not (SeshetKing)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "bridge_refs": {
-  "second_step": "Thebes was in Upper Egypt."
- }
+  "second_step": "Thebes was in Upper Egypt.",
+  "mt3_case": [
+   "Ruling solely from Memphis rules out governing from Thebes."
+  ],
+  "mt4_rule0": "Thebes was in Upper Egypt, outside Lower Egypt.",
+  "mt4_case": [
+   "A pharaoh ruling solely from Lower Egypt could not have ruled from Thebes."
+  ]
+ },
+ "distinct": [
+  "merenkhet",
+  "memphis",
+  "thebes",
+  "khentaramun",
+  "result_value",
+  "alternative_value",
+  "mt_four",
+  "mt_three"
+ ]
 }

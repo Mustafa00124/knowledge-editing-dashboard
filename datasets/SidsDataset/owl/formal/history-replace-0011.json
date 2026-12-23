@@ -1,6 +1,6 @@
 {
  "id": "history-replace-0011",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q1 chains signed o signed_in into signed_pact_in (the city where the pact was concluded). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). Redesigned 2026-12-17 (TBox revision review): the edit was 'Every Axis power signed the Declaration by United Nations', but signing is many-valued, so the Tripartite Pact answer was never given up. The edit now changes the one wartime alliance every Axis power belonged to (member_of_alliance is functional), named by the treaty that formalised it, so the old answer is retracted. All questions reworded to match. q1 chains member_of_alliance o alliance_formalised_in into wartime_alliance_formalised_in.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "germany": "Germany",
   "slovakia": "Slovakia",
@@ -20,7 +20,11 @@
   ],
   "berlin": "Berlin",
   "washington": "Washington",
-  "moscow": "Moscow"
+  "moscow": "Moscow",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a Second World War belligerent whose sole alliance throughout the war was the one formalised by the Tripartite Pact",
+  "mt_four": "a Second World War belligerent whose only wartime alliance was the one formalised by Germany, Italy and Japan in September 1940"
  },
  "original": [
   "AxisPower ⊑ member_of_alliance value alliance_formalised_by_the_tripartite_pact"
@@ -45,13 +49,19 @@
   "pre_q1": "alliance_formalised_in(alliance_formalised_by_the_tripartite_pact, berlin)",
   "member_2": "slovakia : AxisPower",
   "fact_q2": "member_of_alliance(slovakia, alliance_formalised_by_the_tripartite_pact)",
-  "fact_q3": "wartime_alliance_formalised_in(slovakia, berlin)"
+  "fact_q3": "wartime_alliance_formalised_in(slovakia, berlin)",
+  "mt3_case": "mt_three : member_of_alliance value alliance_formalised_by_the_tripartite_pact",
+  "mt4_case": "mt_four : SoleAllianceSeptember1940",
+  "mt4_rule0": "SoleAllianceSeptember1940 ⊑ member_of_alliance value alliance_formalised_by_the_tripartite_pact"
  },
  "firm": [
   "member",
   "bridge_q1",
   "pre_q1",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -62,7 +72,13 @@
  "bridge_refs": {
   "member": "Germany was an Axis power.",
   "bridge_q1": "The Declaration by United Nations was signed in Washington.",
-  "member_2": "Slovakia was an Axis power."
+  "mt3_case": [
+   "Exclusive membership in the Tripartite Pact alliance excludes membership in the alliance formalised by the Declaration by United Nations."
+  ],
+  "mt4_rule0": "The sole alliance is the alliance formalised by the Tripartite Pact.",
+  "mt4_case": [
+   "Exclusive membership in the Tripartite Pact alliance excludes membership in the alliance formalised by the Declaration by United Nations."
+  ]
  },
  "queries": [
   {
@@ -85,24 +101,40 @@
   },
   {
    "q": 2,
-   "find": "slovakia member_of_alliance ?",
-   "candidates": [
-    "alliance_formalised_by_the_tripartite_pact",
-    "alliance_formalised_by_the_declaration_by_united_nations",
-    "alliance_formalised_by_the_warsaw_pact"
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "AxisPower",
+    "mt_excluded": "not (AxisPower)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   },
   {
    "q": 3,
-   "find": "slovakia wartime_alliance_formalised_in ?",
-   "candidates": [
-    "berlin",
-    "washington",
-    "moscow"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "AxisPower",
+    "mt_excluded": "not (AxisPower)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "functional": {
   "ask": "AxisPower ⊑ member_of_alliance value alliance_formalised_by_the_tripartite_pact"
- }
+ },
+ "distinct": [
+  "germany",
+  "slovakia",
+  "alliance_formalised_by_the_tripartite_pact",
+  "alliance_formalised_by_the_declaration_by_united_nations",
+  "alliance_formalised_by_the_warsaw_pact",
+  "berlin",
+  "washington",
+  "moscow",
+  "mt_four",
+  "mt_three"
+ ]
 }
