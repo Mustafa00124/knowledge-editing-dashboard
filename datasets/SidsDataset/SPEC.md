@@ -867,7 +867,9 @@ from that table.
 Records carry only the relation's name; there is no causal or associative
 tag.
 
-### Contentious questions
+### Caveats
+
+The dashboard displays the existing `contentious` field as a clickable **Caveat** tag. Its dialog explains the assumption, possible exceptions and why the question or record was kept.
 
 A reasoning question, or a whole record, may carry `contentious` (added 2026-12-16): a note on a quirk kept on purpose. On a question it usually means the rule is the usual case but has real-world exceptions; on a record it means the quirk affects the edit as a whole (technology 0003: the name Windows XP gives away "a Windows operating system"). Such questions are kept on purpose rather than replaced: they test whether editing moves a default that models hold, as opposed to a strict rule. Analyses report them separately or note them. Every tag says which rule is meant, gives a counterexample, and says why the question was kept.
 

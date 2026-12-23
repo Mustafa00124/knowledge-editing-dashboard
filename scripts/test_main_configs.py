@@ -14,11 +14,18 @@ class MainProfiles(unittest.TestCase):
         for name, profile in generated.items():
             self.assertEqual(json.loads((main.OUT / f"{name}.json").read_text()), profile)
         plan = json.loads((main.STUDY / "step6/three_way/plan.json").read_text())
+        updates = {
+            "loco/qwen3-4b": ("7A-02", dict(layers=list(range(3, 21)))),
+            "lora/smollm3-3b": ("7A-11", dict(layers=list(range(18)), rank=16, lora_alpha=32)),
+            "lora/llama-3.1-8b-instruct": ("7A-15", dict(layers=list(range(14)))),
+            "rome/smollm3-3b": ("7C-29", dict(layers=[8])),
+        }
         for pair, arms in plan.items():
             arm = "specific" if pair == "alphaedit/qwen3-4b" else "mild"
             choice = generated["shared"]["configs"][pair.replace("/", "|")]
-            self.assertEqual(choice["arm"], arm)
-            self.assertEqual(choice["config"], arms[arm])
+            label, changes = updates.get(pair, (arm, {}))
+            self.assertEqual(choice["arm"], label)
+            self.assertEqual(choice["config"], dict(arms[arm], **changes))
 
     def test_dashboard_resolves_each_pair(self):
         for key, row in main.profiles()["shared"]["configs"].items():

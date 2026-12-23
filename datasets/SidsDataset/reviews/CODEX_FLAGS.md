@@ -383,19 +383,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[3]@yes_no** (angle): A firm can seek profit while remaining publicly owned. Add a shareholder ownership premise to make accountability unambiguous.
 - **derived[3]@yes_no2** (angle): A firm can seek profit while remaining publicly owned. Add a shareholder ownership premise to make accountability unambiguous.
 
-## finance-insert-0010
-
-- **derived[1]** (problem): State issuance does not establish legal acceptance for taxes. Supply that bridge or ask about the issuer.
-- **derived[1]@choice** (problem): State issuance does not establish legal acceptance for taxes. Supply that bridge or ask about the issuer.
-- **derived[3]** (problem): State issuance does not establish legal acceptance for taxes. Supply that bridge or ask about the issuer.
-- **derived[3]@choice** (problem): State issuance does not establish legal acceptance for taxes. Supply that bridge or ask about the issuer.
-
-## finance-insert-0013
-
-- **paraphrase** (angle): Asking what kind of authority presupposes an institutional answer. Ask what controls issuance so code fits too.
-- **derived[1]@yes_no2** (angle): A software developer could be a government official. The edit does not rule out government authorship.
-- **derived[3]@yes_no2** (angle): A software developer could be a government official. The edit does not rule out government authorship.
-
 ## finance-insert-0017
 
 - **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
@@ -914,10 +901,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[3]@yes_no** (angle): The nineteenth century includes 1900. Use before 1901 versus 1901 or later to remove the boundary ambiguity.
 - **derived[3]@yes_no2** (angle): The nineteenth century includes 1900. Use before 1901 versus 1901 or later to remove the boundary ambiguity.
 
-## literature-insert-0011
-
-- **serves-the-purpose** (angle): The alto tessaharp is a variant of the first example. A second unrelated instrument would better test generalisation.
-
 ## literature-insert-0017
 
 - **unrelated_far[0]** (angle): Egypt spans Africa and Asia through Sinai. Ask where most of its territory lies.
@@ -1357,10 +1340,6 @@ For physics, [CERN describes its Meyrin site](https://voisins.web.cern.ch/en/mey
 - **derived[1]@yes_no** (problem): An orbit at 1.8 AU is inside the main belt and lasts about 2.4 Earth years. The rule does not imply under two.
 - **derived[3]** (problem): An orbit at 1.8 AU is inside the main belt and lasts about 2.4 Earth years. The rule does not imply under two.
 - **derived[3]@yes_no** (problem): An orbit at 1.8 AU is inside the main belt and lasts about 2.4 Earth years. The rule does not imply under two.
-
-## physics-insert-0013
-
-- **serves-the-purpose** (angle): The fictional thalmion is also introduced in physics-insert-0007. Cumulative edits could make this name familiar.
 
 ## physics-insert-0015
 

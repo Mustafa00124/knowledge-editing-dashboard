@@ -177,9 +177,9 @@ maps the tree.
   field), never `test`.
 - **Dry-run first, then launch with a label.** Keep launches small enough to
   read: a few models or values at a time.
-- **Mind the GPUs.** The dashboard runs at most five GPU jobs at once across
-  everyone's launches, and the user has six SLURM job slots in total; the
-  rest wait (status shows why). Do not launch more to get ahead in the queue.
+- **Mind the GPUs.** The AAIL dashboard shares up to eight GPUs across launches,
+  with one GPU per experiment and up to two per allocation. The six Slurm
+  job slots include the dashboard and interactive sessions. Do not launch more to get ahead in the queue.
 - **Do not run the runners by hand.** If something truly has to run outside
   the dashboard, ask the user first; then `--untracked` lets it write into
   `results/`, and it will not show on any progress section.

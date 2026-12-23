@@ -68,9 +68,15 @@ def dash(pair, arm, cfg, dry, stage=6):
     extra = ["--split", SPLIT, "--final_only"]
     for k, v in sorted(cfg.items()):
         extra.extend(["--hparam", k + "=" + json.dumps(v, separators=(",", ":"))])
+    if stage == 8:
+        note = "Fixed layer ablation on 60 main ABox base revisions. Compare non-target, locality, DL and propositional reasoning."
+    elif stage == 7:
+        note = "Fixed Stage 7 HP sharing ablation on 60 main ABox base revisions, non-target scoring."
+    else:
+        note = "Fixed specific/mild/aggressive on 60 main ABox base revisions, non-target scoring."
     args = [sys.executable, "scripts/dash.py", "--json", "launch", "run_experiment",
             "--label", f"Stage {stage} ABox {arm} {pair}",
-            "--note", "Fixed Stage 7 HP sharing ablation on 60 main ABox base revisions, non-target scoring." if stage == 7 else "Fixed specific/mild/aggressive on 60 main ABox base revisions, non-target scoring.",
+            "--note", note,
             "--extra=" + shlex.join(extra)]
     if dry:
         args.append("--dry-run")

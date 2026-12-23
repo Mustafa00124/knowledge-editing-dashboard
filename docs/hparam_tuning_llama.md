@@ -5,7 +5,7 @@
 | Dev split HP tuning | 1–5, including 5A and 5B | 40 ABox revisions on `dev_abox_revision` | Screen methods, refine settings and freeze [specific configurations](hparam_tuning_llama/step5/winners.json). |
 | HP ablation | [6 · Parameter sharing](hparam_tuning_llama/step6/three_way/README.md) | 60 main ABox base revisions on `test_abox_base` | Compare specific, mild and aggressive sharing. Exclude the 20 premise revisions. |
 
-The [provisional main profile](main_configs/README.md) uses mild sharing except for AlphaEdit on Qwen3-4B.
+The [main profile](main_configs/README.md) incorporates four approved Stage 7 changes following the [Stage 7 and 8 review](main_configs/stage7_8_review.md).
 The Stage 6 comparison remains frozen. Record future ablations as separate stages, with their own split, plan and results.
 
 ## Dev split HP tuning · Stages 1–5

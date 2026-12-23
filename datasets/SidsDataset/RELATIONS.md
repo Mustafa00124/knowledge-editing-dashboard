@@ -337,7 +337,9 @@ Includes the textbook economic laws as causal TBox rules.
 | `new_units_created_by` | new units of currency a are created by method b; one method per currency | `functional`, `chain:requires->creation_requires` | New banknotes of the Swiss franc are created by its central bank. |
 | `requires` | method or process a requires b |  | Mining or staking requires computers that validate blocks of transactions. |
 | `creation_requires` | creating new units of currency a requires b |  | Creating new banknotes of the Swiss franc requires a decision by a central bank. |
-| `issued_under` | new units of currency a are issued under rules b | `chain:written_by->issuing_rules_written_by` | New banknotes of the Swiss franc are issued under the control of a government authority. |
+| `issued_under` | new units of currency a are issued under rules b | `chain:written_by->issuing_rules_written_by`, `chain:language_category->issuance_language_category` | New banknotes of the Swiss franc are issued under the control of a government authority. |
+| `language_category` | instructions a are expressed in language category b |  | Software code is written in a programming language. |
+| `issuance_language_category` | the rules directly controlling issuance of currency a are expressed in language category b (issued_under composed with language_category) |  | A currency issued solely under software control has issuance rules expressed in a programming language. |
 | `issuing_rules_written_by` | whatever controls the issuing of currency a (its rules or its code) was written by b; who wrote it, not who chose the policy |  | The rules under which the Swiss franc is issued were written by government officials. |
 | `trades_in` | stock exchange a trades in currency b; one currency per exchange | `functional` | The Frankfurt Stock Exchange trades in euros. |
 | `shares_traded_in` | company a's shares trade in currency b (on an exchange where it is listed) | `cardinality:many` | The shares of Siemens trade in euros. |

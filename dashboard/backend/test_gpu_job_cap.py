@@ -1,5 +1,10 @@
-"""The dashboard's SLURM submissions share one global five-GPU cap."""
+"""Shared dashboard workers and dedicated Slurm jobs."""
+import os
+import sys
+import time
 import subprocess
+import gpu_pool
+import gpu_status
 import tempfile
 import unittest
 from pathlib import Path
@@ -46,16 +51,86 @@ class GPUJobCapTests(unittest.TestCase):
             "resources": {"gres": gres},
         }
 
-    def test_sixth_and_later_gpu_jobs_wait_in_five_shared_lanes(self):
-        scripts = []
-        with patch.object(slurm.subprocess, "run", side_effect=self.fake_sbatch):
-            for index in range(7):
-                result = slurm._submit_one(self.config(), {}, f"run_{index}")
-                scripts.append(Path(result["sbatch_path"]).read_text())
+    def test_packing(self):
+        for n, expected in enumerate([[], [1], [2], [2, 1], [2, 2], [2, 2, 1],
+                                      [2, 2, 2], [2, 2, 2, 1], [2, 2, 2, 2]]):
+            self.assertEqual(list(gpu_pool.sizes(n, 5, 8)), expected)
+        self.assertEqual(list(gpu_pool.sizes(8, 2, 8)), [2, 2])
 
-        self.assertTrue(all("--dependency" not in script for script in scripts[:5]))
-        self.assertIn("#SBATCH --dependency=afterany:101", scripts[5])
-        self.assertIn("#SBATCH --dependency=afterany:102", scripts[6])
+    def test_interactive_cap_and_restart(self):
+        for index in range(12):
+            slurm._submit_one(self.config(), {}, f"run_{index}")
+        listing = "1 R cpu=2\n2 R cpu=4,gres/gpu=1"
+        node = "CfgTRES=cpu=128,gres/gpu=8 AllocTRES=cpu=40,gres/gpu=5"
+        with patch.object(subprocess, "check_output", side_effect=[listing, node, "3","4","5","6", listing,node]) as cmd:
+            gpu_pool.tick()
+            gpu_pool.tick()
+        scripts = [Path(call.args[0][-1]).read_text() for call in cmd.call_args_list if call.args[0][0]=="sbatch"]
+        self.assertEqual(len(scripts), 4)
+        self.assertEqual(sum("--gres=gpu:2" in script for script in scripts), 3)
+        self.assertTrue(all("--gpus-per-task=1" in script for script in scripts))
+
+    def test_two_workers_refill_and_cancel(self):
+        jobs = [slurm._submit_one(self.config(), {}, str(i)) for i in range(5)]
+        for job, command in zip(jobs, ["sleep 60", "exit 4", "echo third", "echo fourth", "exit 0"]):
+            Path(job["sbatch_path"]).write_text(command)
+        ids = [job["job_id"] for job in jobs]
+        slurm.cancel(ids[-1])
+        with gpu_pool.transaction(gpu_pool.database()) as c:
+            profile = c.execute("SELECT profile FROM tasks").fetchone()[0]
+        def start(rank):
+            env = dict(os.environ, SLURM_JOB_ID="42", SLURM_PROCID=str(rank),
+                       CUDA_VISIBLE_DEVICES=str(rank), SLURM_JOB_GPUS="2,5", SLURM_STEP_GPUS="2")
+            return subprocess.Popen([sys.executable, gpu_pool.__file__, str(gpu_pool.database()), profile], env=env)
+        first = start(0)
+        try:
+            for _ in range(200):
+                if slurm.sacct_status(ids[0])["state"] == "RUNNING":
+                    break
+                time.sleep(.05)
+            second = start(1)
+            self.assertEqual(second.wait(timeout=15), 0)
+        finally:
+            slurm.cancel_many(ids[:1])
+            self.assertEqual(first.wait(timeout=15), 0)
+        states = slurm.sacct_statuses(ids)
+        self.assertEqual([states[i]["state"] for i in ids],
+                         ["CANCELLED", "FAILED", "COMPLETED", "COMPLETED", "CANCELLED"])
+        self.assertEqual([states[i]["gpu"] for i in ids[:4]], ["2","5","5","5"])
+        self.assertIn("third", Path(jobs[2]["out_path"]).read_text())
+
+    def test_dead_parent_and_startup_failure(self):
+        jobs = [slurm._submit_one(self.config(), {}, str(i)) for i in range(3)]
+        with gpu_pool.transaction(gpu_pool.database(), True) as c:
+            profile = c.execute("SELECT profile FROM tasks").fetchone()[0]
+            for parent, size in [("40", 1), ("41", 2)]:
+                c.execute("INSERT INTO parents VALUES(?,?,?,?)", (parent, profile, size, time.time() + 1))
+        gpu_pool.claim(gpu_pool.database(), profile, "40", "3")
+        with patch.object(subprocess, "check_output", side_effect=["1 R cpu=2", "CfgTRES=gres/gpu=8", "FAILED"]), \
+             patch.object(time, "time", return_value=time.time() + 40):
+            gpu_pool.tick()
+        for job in jobs:
+            self.assertEqual(slurm.sacct_status(job["job_id"])["state"], "FAILED")
+        self.assertIn("pool_41.log", Path(jobs[1]["err_path"]).read_text())
+
+    def test_gpu_panel(self):
+        jobs = [slurm._submit_one(self.config(), {}, str(i)) for i in range(3)]
+        with gpu_pool.transaction(gpu_pool.database()) as c:
+            profile = c.execute("SELECT profile FROM tasks").fetchone()[0]
+        for device in (1, 3):
+            gpu_pool.claim(gpu_pool.database(), profile, "42", str(device))
+        node = dict(name="GPU57", state="MIXED", total=4, used={1, 3}, usage_known=True)
+        allocations = {("GPU57", i): {"job_id": "42"} for i in (1, 3)}
+        with patch.object(gpu_status, "_run", side_effect=["GPU57", "42|RUNNING|GPU57|None"]), \
+             patch.object(gpu_status, "_node", return_value=node), \
+             patch.object(gpu_status, "_allocations", return_value=allocations):
+            result = gpu_status.snapshot(jobs)
+        self.assertEqual(len(result["pending_jobs"]), 1)
+        self.assertEqual(result["running_jobs"], 2)
+        for index, device in enumerate((1, 3)):
+            tile = result["nodes"][0]["gpus"][device]["job"]
+            self.assertEqual(tile["job_id"], jobs[index]["job_id"])
+            self.assertEqual(tile["parent_id"], "42")
 
     def test_after_ok_jobs_are_waited_for_alongside_the_lane(self):
         with patch.object(slurm.subprocess, "run", side_effect=self.fake_sbatch):
@@ -72,7 +147,7 @@ class GPUJobCapTests(unittest.TestCase):
         self.assertNotIn("--dependency", Path(cpu["sbatch_path"]).read_text())
         self.assertNotIn("--dependency", Path(gpu["sbatch_path"]).read_text())
         lane, tail, _ = db.next_gpu_lane()
-        self.assertEqual((lane, tail), (1, None))
+        self.assertEqual((lane, tail), (0, None))
 
     def test_old_lane_tails_are_kept_only_while_slurm_still_has_them(self):
         old = "2000-01-01T00:00:00+00:00"
@@ -91,7 +166,7 @@ class GPUJobCapTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 slurm._live_lane_tail("999", old)
 
-    def test_multi_gpu_jobs_cannot_bypass_the_five_gpu_limit(self):
+    def test_experiment_never_gets_two_gpus(self):
         with self.assertRaisesRegex(RuntimeError, "only one GPU per job"):
             slurm._submit_one(self.config("gpu:2"), {}, "too_many")
 

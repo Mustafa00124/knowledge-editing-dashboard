@@ -728,12 +728,23 @@ as it needs, rather than being killed part-way with its `summary.json`
 (and so its manifest entry) never written. Add `"time": "HH:MM:SS"` back to
 a given experiment type's `resources` if you do want it capped. Note SLURM
 caps you at **6 concurrently running jobs** (QOS `normal`, `MaxJobsPU=6`,
-which includes the dashboard's own job). The dashboard additionally puts all
-GPU experiments -- main runs, hyperparameter sweeps, causal tracing and
-retries -- into five shared serial dependency lanes. Consequently it uses at
-most **5 GPUs at once** across every dashboard launch, leaving one QOS job slot
-for the dashboard or an interactive allocation. Larger sweeps remain submitted
-to SLURM but wait on `Dependency`.
+which includes the dashboard's own job). The AAIL dashboard queues ordinary single-GPU experiments in
+`backend/submitted/pool.sqlite`. Its dispatcher checks Slurm every five seconds
+while work is outstanding. It targets eight GPUs minus other GPUs requested
+by the user, within the six job slots including the dashboard and any shell.
+For seven experiments it requests 2+2+2+1 GPUs. Each allocation starts one
+Slurm task per GPU. A worker takes the oldest compatible experiment at each
+completion, including work that arrived after the allocation started. The
+queue is shared across launches and survives backend restarts.
+
+Each experiment has a stable `pool-…` ID, individual logs, and its own status.
+Cancel it through the dashboard. Cancelling the numeric parent in Slurm
+interrupts all its workers. A pair requires two available GPUs to start
+and returns them to Slurm together. Other workers can take pending work
+while that pair waits. Workers exit when no compatible work remains.
+Dedicated requests with explicit time limits, custom GRES, other partitions,
+or numeric after-ok dependencies retain the original Slurm submission path.
+Local execution is unchanged.
 
 Optional keys beyond the basics, all read by `slurm.py` / the drawer:
 
@@ -901,7 +912,7 @@ The launch freezes YAML configurations and a manifest under
 covers the configurations, prompt formats, seed list, dataset content/order
 and seed-policy version. Each trial has its own run directory. Repeat launch
 requests reuse the same experiment; explicit retries preserve earlier job ids.
-Jobs share the normal five GPU dependency lanes and appear in the
+Jobs share the GPU worker pool and appear in the
 investigation's Progress section. Agents may retry only agent-launched experiments; the user may retry either role.
 Normal launch cancellation through `dash.py cancel <experiment-id>` applies.
 

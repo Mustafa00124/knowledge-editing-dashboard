@@ -50,16 +50,16 @@ def plan():
     return rows
 
 
-def submit(rows, live):
-    log = OUT / "launches.jsonl"
+def submit(rows, live, *, stage=7, out=OUT):
+    log = out / "launches.jsonl"
     done = {json.loads(l)["name"] for l in log.read_text().splitlines()} if log.exists() else set()
 
     def request(row, dry=True):
-        return base.dash(row["pair"], row["arm"], row["config"], dry, stage=7)
+        return base.dash(row["pair"], row["arm"], row["config"], dry, stage=stage)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         names = list(pool.map(request, rows))
-    assert len(set(names)) == 40 and done <= set(names)
+    assert len(set(names)) == len(rows) and done <= set(names)
     for name in names:
         if name not in done and (base.RUNS / name).exists():
             raise ValueError(name)

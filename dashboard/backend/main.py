@@ -49,6 +49,8 @@ app = FastAPI(title="Knowledge-Editing Dashboard")
 def _start_periodic():
     # Only in a served backend (uvicorn imported it), never under the tests.
     if "uvicorn" in sys.modules:
+        if environment.scheduler() == "slurm":
+            threading.Thread(target=slurm.gpu_pool.dispatch, name="gpu-pool", daemon=True).start()
         periodic.start()
         threading.Thread(target=_warm_caches, name="warm-caches", daemon=True).start()
 
@@ -127,11 +129,12 @@ else:
     _AGENT_TOKEN_PATH.chmod(0o600)
 
 # Where this backend answers, for agents on other nodes (scripts/dash.py).
-try:
-    (config.DASHBOARD_DIR / "backend" / ".backend_url").write_text(
-        f"http://{socket.getfqdn()}:{os.environ.get('DASHBOARD_PORT', '8000')}\n")
-except OSError:
-    pass
+if "uvicorn" in sys.modules:  # Test imports must not redirect clients to the test host.
+    try:
+        (config.DASHBOARD_DIR / "backend" / ".backend_url").write_text(
+            f"http://{socket.getfqdn()}:{os.environ.get('DASHBOARD_PORT', '8000')}\n")
+    except OSError:
+        pass
 
 # Changes that are the user's call: promoting a setting into the main
 # configuration, deleting or archiving results, downloads, the hand-run
@@ -437,7 +440,7 @@ def get_experiment_types():
 
 # ---------------------------------------------------------------- experiments (jobs)
 # All launch surfaces below ultimately call slurm._submit_one(), where the
-# shared four-GPU dependency lanes are applied.  Do not add a direct sbatch
+# shared GPU pool handles ordinary AAIL runs.  Do not add a direct sbatch
 # path here or in the hyperparameter routes, or it would bypass that cap.
 
 def _output_target(exp_cfg, save_results):

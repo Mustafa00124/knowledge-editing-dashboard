@@ -1,15 +1,19 @@
-# Provisional main configuration
+# Main configuration
 
 Use [shared.json](shared.json) for the five methods and three models. The baseline in [specific.json](specific.json) contains the Stage 5 dev winners. The [previous v3 profiles](../hparam_tuning_v3/main_configs/) remain available for reproducing older experiments.
 
-Start from the mild arm for every pair. The one exception is **AlphaEdit on Qwen3-4B**, which uses its specific settings (layers 7–11, value LR 5, clamp 3). Ten pairs have identical mild and specific settings. The remaining four differences from specific are below.
+The profile uses mild sharing with specific settings for AlphaEdit on Qwen3-4B (layers 7–11, value LR 5, clamp 3) and four approved changes from the [Stage 7 and 8 review](stage7_8_review.md). The table shows every difference from the Stage 5 specific configurations.
 
-| Pair | Main settings that differ from specific |
-|---|---|
-| LoCo on Llama | Rank 16 and alpha 32, matching LoRA |
-| FT-M on Qwen3 | Norm constraint 0.005, matching SmolLM3 |
-| AlphaEdit on Llama | Layers 4–8, value LR 2.5 and clamp 2 |
-| ROME on Llama | Layer 8, matching Qwen3 |
+| Pair | Source | Main settings that differ from specific |
+|---|---|---|
+| LoCo on Llama | Mild | Rank 16 and alpha 32, matching LoRA |
+| FT-M on Qwen3 | Mild | Norm constraint 0.005, matching SmolLM3 |
+| AlphaEdit on Llama | Mild | Layers 4–8, value LR 2.5 and clamp 2 |
+| ROME on Llama | Mild | Layer 8 |
+| LoCo on Qwen3 | 7A-02 | Layers 3–20 |
+| LoRA on SmolLM3 | 7A-11 | Layers 0–17, rank 16 and alpha 32 |
+| LoRA on Llama | 7A-15 | Layers 0–13 |
+| ROME on SmolLM3 | 7C-29 | Layer 8 |
 
 ## Using the profile
 
@@ -21,10 +25,6 @@ python scripts/dash.py launch run_experiment --main-config --dry-run \
   --evaluation_modes sid --edit_mode single --data_path "$PWD/datasets/SidsDataset/records"
 ```
 
-## Interpretation and follow-up
+## Interpretation
 
-[Stages 1–5](../hparam_tuning_llama.md) were dev tuning. [Stage 6](../hparam_tuning_llama/step6/three_way/README.md) compared sharing on main. The provisional choice reflects a decision after seeing those results. Its reconstructed mean of 60.61% reuses the ablation runs and is not an independent test estimate.
-
-- ROME on SmolLM3 has identical specific and mild settings. Both missed the main rewrite gate at 89.83% against 90%.
-- Aggressive LoRA on SmolLM3 would align its layer band with LoCo. It gained 2.38 points on main but scored 68.75% specificity against the 70% gate in the [dev sweep](../hparam_tuning_llama/step3/non_target.json). A follow-up could test the shared layer band with dev-only regularization changes.
-- Aggressive LoRA on Llama missed the main specificity gate at 68.33%. Aggressive ROME on Llama gained 0.61 points over mild, but would break the value LR of 0.5 shared across the three ROME models.
+The [dev tuning](../hparam_tuning_llama.md) covered Stages 1–5. Stages 6–8 compared fixed alternatives on the same 60 main ABox base revisions. The 61.63% mean objective reuses those results and is exploratory. The previous profile scored 60.61%. The updated ROME setting on SmolLM3 improves direct rewrite from 89.8% to 94.9%, bringing all 15 pairs above the quality thresholds.

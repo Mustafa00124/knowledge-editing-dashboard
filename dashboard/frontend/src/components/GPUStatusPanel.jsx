@@ -15,6 +15,10 @@ const STATUS_LABEL = {
 // "Allocated elsewhere" hid the case that matters most in practice: our own
 // interactive sessions sitting on a GPU doing nothing.
 function tileDetail(gpu) {
+  if (gpu.job?.parent_id) {
+    const queue = gpu.job.slot_index == null ? '' : `Queue ${gpu.job.slot_index + 1} · `
+    return { main: `${queue}Slurm ${gpu.job.parent_id}`, sub: gpu.job.run_name }
+  }
   if (gpu.job?.slot_index != null) {
     return { main: `Queue ${gpu.job.slot_index + 1} · job ${gpu.job.job_id}`, sub: gpu.job.run_name }
   }

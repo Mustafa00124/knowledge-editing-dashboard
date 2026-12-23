@@ -175,7 +175,7 @@ def preview(exp_cfg, param_lists, extra_args, out_root=None):
     gpu = slurm._uses_gpu(exp_cfg.get("resources", {}))
     return {"dry_run": True, "runs": out, "skipped_combinations": skipped,
             "gpu_jobs": len(out) if gpu else 0,
-            "note": "GPU jobs run at most five at a time across the whole dashboard; the rest wait in order."}
+            "note": "AAIL pools up to two experiments per allocation, one GPU each, with up to eight GPUs across the account."}
 
 
 # ---------------------------------------------------------------- progress
@@ -441,6 +441,7 @@ def detail(launch_id):
         status = statuses.get(str(job["job_id"]), {"state": "UNKNOWN"})
         row = {"run": job["run_name"], "job_id": str(job["job_id"]), "state": status.get("state"),
                "elapsed": status.get("elapsed"), "exit_code": status.get("exit_code"),
+               "parent_id": status.get("parent_id"), "gpu": status.get("gpu"),
                "params": json.loads(job.get("params_json") or "{}"),
                "extra_args": json.loads(job["extra_args_json"]) if job.get("extra_args_json") else [],
                "out_root": job.get("out_root"), "out_path": job.get("out_path"), "err_path": job.get("err_path"),

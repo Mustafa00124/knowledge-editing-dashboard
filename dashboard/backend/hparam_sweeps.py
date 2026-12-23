@@ -612,7 +612,8 @@ def sweep_kind(sweep):
 # Latin hypercube screen, 1 the two-level factorial, 2 three values within
 # interacting groups, 3 one setting at a time on all 40 dev edits.
 STEP_LABELS = {0: "Step 0: Latin hypercube screen", 1: "Step 1: two-level factorial",
-               2: "Step 2: interacting groups", 3: "Step 3: one at a time"}
+               2: "Step 2: interacting groups", 3: "Step 3: one at a time",
+               9: "Step 9: learning-rate sharing"}
 
 
 def sweep_step(sweep):
@@ -894,7 +895,7 @@ PENDING_REASONS = {
 
 def _queue(job_ids):
     """Why each pending job is waiting, and SLURM's start estimate."""
-    ids = [str(j) for j in job_ids if not str(j).startswith(("local-", "download-"))]
+    ids = [str(j) for j in job_ids if not str(j).startswith(("local-", "download-", "pool-"))]
     out = {}
     if ids and shutil.which("squeue"):
         try:
@@ -909,6 +910,9 @@ def _queue(job_ids):
                 out[parts[0]] = {"reason": reason, "reason_text": PENDING_REASONS.get(reason, reason or "queued"),
                                  "start_estimate": None if parts[3] in ("N/A", "") else parts[3]}
     for job_id in job_ids:
+        if str(job_id).startswith("pool-"):
+            out[str(job_id)] = {"reason": "pool", "reason_text": "waiting for a GPU worker",
+                                "start_estimate": None}
         if str(job_id).startswith("local-") and str(job_id) not in out:
             out[str(job_id)] = {"reason": "local", "reason_text": "waiting for the running local job to finish",
                                 "start_estimate": None}
@@ -962,6 +966,8 @@ def _run_states(sweep_dir, sweep, statuses, queue, jobs):
         row = {"position": position, "run": run["run_name"], "method": run["method"], "model": run["model"],
                "data_path": run["data_path"], "dataset_short": subset or Path(run["data_path"]).stem, "overrides": run["overrides"], "fixed": run.get("fixed") or {},
                "job_id": job_id, "state": state, "elapsed_sec": _seconds(statuses.get(job_id, {}).get("elapsed"))}
+        if statuses.get(job_id, {}).get("parent_id"):
+            row.update(parent_id=statuses[job_id]["parent_id"], gpu=statuses[job_id].get("gpu"))
         if state == "PENDING":
             row["waiting"] = queue.get(job_id)
         elif state == "RUNNING":

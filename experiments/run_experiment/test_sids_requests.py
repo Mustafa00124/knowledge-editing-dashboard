@@ -88,6 +88,26 @@ class BuildRequestTests(unittest.TestCase):
             s.build_request(rec)
 
 
+class RuleRevisionTests(unittest.TestCase):
+    def test_main_revision_splits_and_subjects(self):
+        import splits
+        from pathlib import Path
+        data = Path(__file__).resolve().parents[2] / 'datasets/SidsDataset/records'
+        all_requests = s.load_sids_requests(data)
+        for box in ('tbox', 'rbox'):
+            records = splits.select(all_requests, str(data), f'test_{box}_revision')
+            self.assertEqual(len(records), 60)
+            self.assertEqual(len({r['sids']['id'] for r in records}), 60)
+            for r in records:
+                self.assertEqual(r['sids']['box'], box)
+                self.assertEqual(r['sids']['edit_operation'], 'replace')
+                for method in ('alphaedit', 'rome', 'loco', 'lora', 'ft'):
+                    s.check_request(r, method)
+                    if method in ('alphaedit', 'rome'):
+                        edit = s.edit_request(r, method)
+                        self.assertEqual(edit['prompt'].format(edit['subject']), r['prompt'])
+
+
 class DevSubjectSpanTests(unittest.TestCase):
     def test_every_tuning_record_has_a_valid_edit_span(self):
         import splits

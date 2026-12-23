@@ -11,6 +11,7 @@ import subprocess
 from datetime import datetime, timezone
 
 import environment
+import gpu_pool
 import local_jobs
 
 
@@ -154,12 +155,18 @@ def snapshot(jobs, partition="AAIL", metrics_for=None, gpu_memory_total_mb=None)
 
     allocations = _allocations({node["name"] for node in nodes})
 
+    pooled = gpu_pool.statuses([str(job["job_id"]) for job in jobs])
     dashboard_jobs = {}
     job_rows = {}
     pending = []
     running_count = 0
     for job in jobs:
+        task = pooled.get(str(job["job_id"]))
         current = active.get(str(job["job_id"]))
+        if task and task["state"] == "PENDING":
+            current = {"state": "PENDING", "reason": "Waiting for a GPU worker"}
+        elif task and task["state"] in ("RUNNING", "COMPLETING"):
+            current = active.get(task["parent_id"])
         if not current:
             continue
         item = {
@@ -171,13 +178,17 @@ def snapshot(jobs, partition="AAIL", metrics_for=None, gpu_memory_total_mb=None)
             pending.append({**item, "reason": current["reason"] or "Waiting for scheduling"})
         elif current["state"] in ("RUNNING", "COMPLETING"):
             running_count += 1
-            dashboard_jobs[item["job_id"]] = item
+            if task:
+                item["parent_id"] = task["parent_id"]
+                dashboard_jobs[(task["parent_id"], str(task["gpu"]))] = item
+            else:
+                dashboard_jobs[item["job_id"]] = item
             job_rows[item["job_id"]] = job
 
     owners = {
-        key: dashboard_jobs[owner["job_id"]]
+        key: item
         for key, owner in allocations.items()
-        if owner["job_id"] in dashboard_jobs
+        if (item := dashboard_jobs.get((owner["job_id"], str(key[1]))) or dashboard_jobs.get(owner["job_id"]))
     }
 
     # Attach each GPU-resident job's latest checkpoint metrics here rather

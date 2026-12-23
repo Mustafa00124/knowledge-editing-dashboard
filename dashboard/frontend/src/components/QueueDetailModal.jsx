@@ -115,7 +115,8 @@ export default function QueueDetailModal({ slotIndex, slot, label, onClose, onLa
                     {isOpen && (
                       <div className="job-row-detail">
                         <div className="job-row-meta">
-                          job {job.job_id}
+                          {job.status?.parent_id && <>Slurm {job.status.parent_id} · GPU {job.status.gpu} · </>}
+                          {String(job.job_id).startsWith('pool-') ? 'Task' : 'Job'} {job.job_id}
                           {job.retry_of && <> · retry of job {job.retry_of}</>}
                           {job.retried_by && <> · retried as job {job.retried_by}</>}
                           {job.status?.elapsed && <> · elapsed {job.status.elapsed}</>}

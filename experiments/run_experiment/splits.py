@@ -19,7 +19,9 @@ EXP_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(os.path.dirname(EXP_DIR))
 SPLITS_DIR = os.path.join(PROJECT_ROOT, "splits")
 DATASETS_DIR = os.path.join(PROJECT_ROOT, "datasets")
-CHOICES = ("test", "dev", "dev_step1", "dev_abox_revision", "test_abox_revision", "test_abox_base", "all")
+REVISION_BOX = {"test_abox_revision": "abox", "test_abox_base": "abox",
+                "test_tbox_revision": "tbox", "test_rbox_revision": "rbox"}
+CHOICES = ("test", "dev", "dev_step1", "dev_abox_revision", *REVISION_BOX, "all")
 NAMED_DEV = ("dev_step1", "dev_abox_revision")  # named subsets of dev, listed by id
 
 
@@ -77,7 +79,7 @@ def select(requests, data_path, split):
     if info is None:
         raise ValueError(f"no dev/test split for {data_path}; run scripts/make_splits.py, "
                          "or pass --split all to use every record (never for reported results)")
-    if split in ("test_abox_revision", "test_abox_base") and info.get("kind") != "ids":
+    if split in REVISION_BOX and info.get("kind") != "ids":
         raise ValueError(f"{split} requires Sid's Dataset")
     if info.get("kind") == "ids":
         return select_ids(requests, info, split)
@@ -112,13 +114,13 @@ def select_ids(requests, info, split):
             raise ValueError(f"this split file has no {split}; rerun scripts/make_sids_split.py")
         return [r for r, i in zip(requests, ids) if i in wanted]
     test = [r for r, i in zip(requests, ids) if i not in held_out]
-    if split in ("test_abox_revision", "test_abox_base"):
-        test = [r for r in test if r["sids"]["box"] == "abox"
+    if split in REVISION_BOX:
+        test = [r for r in test if r["sids"]["box"] == REVISION_BOX[split]
                 and r["sids"]["edit_operation"] == "replace"]
         if split == "test_abox_base":
             test = [r for r in test if r["sids"]["revision"] == "base"]
         if not test:
-            raise ValueError("No held-out ABox revisions found")
+            raise ValueError(f"No held-out {REVISION_BOX[split][0].upper()}Box revisions found")
     return test
 
 

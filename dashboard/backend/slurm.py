@@ -1,15 +1,5 @@
-"""Thin wrapper around sbatch/sacct/scancel. Builds one plain (non-array)
-sbatch script per combo from an experiment type's dashboard.json, mirroring
-the structure of the hand-written experiments/*/submit.sbatch files already
-in this project. submit_sweep() submits one job per combination in a
-Cartesian-product sweep (plain independent sbatch calls, not a SLURM job
-array - see dashboard/README.md for why).
-
-Without SLURM (environment.scheduler() == "local") the same script runs as
-a background process instead, via local_jobs.py; its #SBATCH lines are
-just comments to bash. Status and cancel calls route on the job id, so a
-database holding both kinds keeps working.
-"""
+"""Submit independent experiments to the AAIL worker pool, local scheduler,
+or dedicated Slurm jobs for dependencies and custom resources."""
 import itertools
 import re
 import shlex
@@ -23,6 +13,8 @@ from pathlib import Path
 
 import config
 import db
+import gpu_pool
+import uuid
 import environment
 import local_jobs
 import registry
@@ -257,8 +249,7 @@ def _submit_one(exp_cfg, params, run_name, out_root=None, extra_args=None, after
     gpu_count = _gpu_request_count(res)
     if gpu_count > 1:
         raise RuntimeError(
-            "dashboard experiments may request only one GPU per job; "
-            "the shared launch cap is five GPUs"
+            "dashboard experiments may request only one GPU per job (one per experiment)"
         )
     job_name = exp_cfg["name"]
     args_str = " ".join(command_args(exp_cfg, params, run_name, out_root, extra_args))
@@ -297,7 +288,7 @@ cd "{exp_dir}"
 """
 
     config.SUBMITTED_SBATCH_DIR.mkdir(parents=True, exist_ok=True)
-    ts = time.strftime("%Y%m%d_%H%M%S_%f")
+    ts = uuid.uuid4().hex[:12]
     sbatch_path = config.SUBMITTED_SBATCH_DIR / f"{job_name}_{run_name}_{ts}.sbatch"
 
     if environment.scheduler() == "local":
@@ -305,11 +296,13 @@ cd "{exp_dir}"
         job_id = local_jobs.new_job_id()
         local_jobs.submit(job_id, sbatch_path, logs_dir / f"{job_name}_{job_id}.out",
                           logs_dir / f"{job_name}_{job_id}.err")
+    elif (gpu_count and not after_ok and not res.get("time")
+          and res.get("partition", "AAIL") == "AAIL" and res.get("gres", "gpu:1") == "gpu:1"
+          and re.fullmatch(r"[1-9]\d*[KMGTP]", str(res.get("mem", "32G")))):
+        sbatch_path.write_text(make_sbatch_text())
+        job_id = gpu_pool.enqueue(sbatch_path, logs_dir, job_name, res)
     else:
-        # A persistent five-lane dependency chain is the actual GPU cap.
-        # This is global across all dashboard launch surfaces, unlike a
-        # per-sweep job-array %5 limit, which would allow two sweeps to use
-        # ten GPUs together.
+        # Dedicated jobs retain their native Slurm dependencies and resource limits.
         lane = None
         with _locked_gpu_lane() if _uses_gpu(res) else nullcontext():
             dependency_job_id = None
@@ -478,7 +471,8 @@ def sacct_statuses(job_ids):
     for job_id in ids:
         if _is_local(job_id):
             statuses[job_id] = local_jobs.status(job_id)
-    ids = [job_id for job_id in ids if not _is_local(job_id)]
+    statuses.update(gpu_pool.statuses(ids))
+    ids = [job_id for job_id in ids if not _is_local(job_id) and not job_id.startswith("pool-")]
     if not ids or not shutil.which("sacct"):
         return statuses
     proc = subprocess.run(
@@ -500,6 +494,8 @@ def sacct_statuses(job_ids):
 
 
 def sacct_status(job_id):
+    if str(job_id).startswith("pool-"):
+        return sacct_statuses([job_id])[str(job_id)]
     if _is_local(job_id):
         return local_jobs.status(job_id)
     if not shutil.which("sacct"):
@@ -526,6 +522,8 @@ def sacct_status(job_id):
 
 
 def cancel(job_id):
+    if str(job_id).startswith("pool-"):
+        return gpu_pool.cancel([job_id])
     if _is_local(job_id):
         local_jobs.cancel(job_id)
         return
@@ -541,7 +539,10 @@ def cancel_many(job_ids):
     if not job_ids:
         return ""
     errors = [err for job_id in job_ids if _is_local(job_id) and (err := local_jobs.cancel(job_id))]
-    remote = [job_id for job_id in job_ids if not _is_local(job_id)]
+    pooled = [job for job in job_ids if str(job).startswith("pool-")]
+    if pooled:
+        gpu_pool.cancel(pooled)
+    remote = [job_id for job_id in job_ids if not _is_local(job_id) and job_id not in pooled]
     if remote:
         proc = subprocess.run(["scancel", *remote], capture_output=True, text=True)
         errors.append(proc.stderr.strip())

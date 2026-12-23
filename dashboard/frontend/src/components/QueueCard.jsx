@@ -31,7 +31,7 @@ export default function QueueCard({ slotIndex, slot, label: shownLabel, fields, 
 
   function handleLaunch(e) {
     act(e, () => {
-      if (total > 20 && !window.confirm(`Launch ${total} separate SLURM jobs (one GPU each)?`)) return
+      if (total > 20 && !window.confirm(`Launch ${total} experiments (one GPU each, up to two per AAIL job)?`)) return
       onLaunch(slotIndex)
     })
   }
@@ -50,7 +50,7 @@ export default function QueueCard({ slotIndex, slot, label: shownLabel, fields, 
   function handlePause(e) {
     act(e, () => {
       const n = active.length
-      if (!window.confirm(`Pause ${n} running/queued experiment${n === 1 ? '' : 's'}? SLURM will cancel them to free their resources. Play will restart only these interrupted experiments from the beginning.`)) return
+      if (!window.confirm(`Pause ${n} running/queued experiment${n === 1 ? '' : 's'}? Their workers will stop and release the GPUs for other experiments. Play will restart only these interrupted experiments from the beginning.`)) return
       onPause(slotIndex)
     })
   }

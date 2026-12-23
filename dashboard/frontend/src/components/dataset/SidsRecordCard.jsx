@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   BOXES,
   axiomDetails,
@@ -625,6 +625,30 @@ function DotBox({ models, methods }) {
   return <div className="sids-dot-box">{models}{methods}</div>
 }
 
+function CaveatTag({ note, question, statement }) {
+  const dialog = useRef(null)
+  return (
+    <>
+      <button type="button" className={question ? 'sids-det-flag is-caveat' : 'sids-chip-caveat'}
+        aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>Caveat</button>
+      <dialog ref={dialog} className="sids-caveat-dialog" aria-label={question ? 'Question caveat' : 'Record caveat'}
+        onClick={(event) => { if (event.target === event.currentTarget) dialog.current.close() }}>
+        <div className="modal">
+          <div className="modal-header">
+            <div className="modal-title-group"><h2>{question ? 'Question caveat' : 'Record caveat'}</h2></div>
+            <button type="button" className="btn-plain" onClick={() => dialog.current.close()} aria-label="Close">✕</button>
+          </div>
+          <div className="modal-body">
+            <strong>{question?.prompt || statement}</strong>
+            {question?.new_answer != null && <div>Expected answer <span className="sids-new">{show(question.new_answer)}</span></div>}
+            {note.split(/\n\n+/).map((paragraph, index) => <div key={index}>{paragraph}</div>)}
+          </div>
+        </div>
+      </dialog>
+    </>
+  )
+}
+
 export default function RecordCard({ rec, relations, onChain, dots, modelDots, methodDots, formal, footer, review }) {
   const [open, setOpen] = useState(false)
   // The question whose every modality is open in VariantsModal (clicking its modality tag).
@@ -705,10 +729,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
             context: 'The tension depends on additional background assumptions.',
           }[rec.definitional_conflict]}>{rec.definitional_conflict}</Chip>
         )}
-        {/* A quirk of the whole edit kept on purpose (SPEC, Contentious questions); the note is the tooltip. Sits right of the Revision chip. */}
-        {rec.contentious && (
-          <span className="sids-chip-contentious" title={`Kept on purpose: ${rec.contentious}`}>Contentious</span>
-        )}
+        {rec.contentious && <CaveatTag note={rec.contentious} statement={e.statement || edited} />}
         {e.fixture && <Chip kind="fixture">Fixture</Chip>}
         {rec.fictional ? (
           <Chip kind="reality" label="Made up">
@@ -799,7 +820,7 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                               {DETERMINACY_LABEL[r.determinacy] || r.determinacy}
                             </span>
                           )}
-                          {r.contentious && <span className="sids-det-flag is-contentious" title={r.contentious}>contentious</span>}
+                          {r.contentious && <CaveatTag note={r.contentious} question={r} />}
                           {r.premise_route && <span className="sids-det-flag" title="Reaches the edited fact along its premises: only an inconsistent model gives the old answer">premise route</span>}
                           {r.logic && <span className="sids-det-flag" title="The weakest logic the inference needs">{LOGIC_LABEL[r.logic] || r.logic}</span>}
                           {r.theory && <span className="sids-det-flag" title="A theory the inference uses on top of first-order logic">{LOGIC_LABEL[r.theory] || r.theory}</span>}
