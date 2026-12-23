@@ -1,13 +1,17 @@
 {
  "id": "history-replace-0012",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q1 goes through the catalogued subproperty ruled_from to lived_in. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "khufu": "Khufu",
   "memphis": "Memphis",
   "thebes": "Thebes",
   "djoser": "Djoser",
   "upper_egypt": "Upper Egypt",
-  "lower_egypt": "Lower Egypt"
+  "lower_egypt": "Lower Egypt",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a pharaoh whose only seat of government was Memphis in Egypt",
+  "mt_four": "a pharaoh whose sole seat of government was in Lower Egypt"
  },
  "original": [
   "OldKingdomPharaoh ⊑ ruled_from value memphis"
@@ -32,13 +36,19 @@
   "fact_q2": "ruled_from(djoser, memphis)",
   "fact_q3": "ruled_from_region(djoser, lower_egypt)",
   "memphis_region": "located_in(memphis, lower_egypt)",
-  "thebes_region": "located_in(thebes, upper_egypt)"
+  "thebes_region": "located_in(thebes, upper_egypt)",
+  "mt3_case": "mt_three : ruled_from value memphis",
+  "mt4_case": "mt_four : SeatOnlyInLowerEgypt",
+  "mt4_rule0": "SeatOnlyInLowerEgypt ⊑ ruled_from only (not {thebes})"
  },
  "firm": [
   "member",
   "member_2",
   "memphis_region",
-  "thebes_region"
+  "thebes_region",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -48,8 +58,14 @@
  ],
  "bridge_refs": {
   "member": "Khufu was an Old Kingdom pharaoh.",
-  "member_2": "Djoser was an Old Kingdom pharaoh.",
-  "thebes_region": "Thebes is in Upper Egypt."
+  "thebes_region": "Thebes is in Upper Egypt.",
+  "mt3_case": [
+   "Ruling solely from Memphis rules out governing from Thebes."
+  ],
+  "mt4_rule0": "Thebes was in Upper Egypt, outside Lower Egypt.",
+  "mt4_case": [
+   "A pharaoh ruling solely from Lower Egypt could not have ruled from Thebes."
+  ]
  },
  "queries": [
   {
@@ -65,19 +81,39 @@
    ]
   },
   {
-   "find": "djoser ruled_from ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "OldKingdomPharaoh",
+    "mt_excluded": "not (OldKingdomPharaoh)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "djoser ruled_from_region ?",
-   "candidates": [
-    "upper_egypt",
-    "lower_egypt"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "OldKingdomPharaoh",
+    "mt_excluded": "not (OldKingdomPharaoh)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "functional": {
   "ask": "OldKingdomPharaoh ⊑ ruled_from value memphis"
- }
+ },
+ "distinct": [
+  "khufu",
+  "memphis",
+  "thebes",
+  "djoser",
+  "upper_egypt",
+  "lower_egypt",
+  "mt_four",
+  "mt_three"
+ ]
 }

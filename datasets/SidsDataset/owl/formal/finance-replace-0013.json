@@ -1,6 +1,6 @@
 {
  "id": "finance-replace-0013",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. The universal applies through the unnamed rulebook (firm presupposition has_rules). q1 chains issued_under o written_by into issuing_rules_written_by. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "indian_rupee": "the Indian rupee",
   "a_government_authority": "A government authority",
@@ -9,7 +9,11 @@
   "software_developers": "Software developers",
   "japanese_yen": "the Japanese yen",
   "a_stock_exchange": "A stock exchange",
-  "stock_exchange_officials": "Stock exchange officials"
+  "stock_exchange_officials": "Stock exchange officials",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a currency whose issuance is controlled directly by a government authority",
+  "mt_four": "a currency whose issuance requires direct approval from its national finance ministry for every new unit"
  },
  "original": [
   "FiatCurrency ⊑ issued_under only {a_government_authority}"
@@ -37,14 +41,20 @@
   "member_2": "japanese_yen : FiatCurrency",
   "has_rules_2": "japanese_yen : issued_under some Thing",
   "fact_q2": "japanese_yen : issued_under only {a_government_authority}",
-  "fact_q3": "issuing_rules_written_by(japanese_yen, government_officials)"
+  "fact_q3": "issuing_rules_written_by(japanese_yen, government_officials)",
+  "mt3_case": "mt_three : issued_under value a_government_authority",
+  "mt4_case": "mt_four : MtFinanceOneRev",
+  "mt4_rule0": "MtFinanceOneRev ⊑ issued_under value a_government_authority"
  },
  "firm": [
   "member",
   "has_rules",
   "bridge_q1",
   "member_2",
-  "has_rules_2"
+  "has_rules_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -55,7 +65,13 @@
  "bridge_refs": {
   "member": "The Indian rupee is a fiat currency.",
   "bridge_q1": "Software code is written by software developers.",
-  "member_2": "The Japanese yen is a fiat currency."
+  "mt3_case": [
+   "Government control over issuance places decision-making outside the currency’s own software code."
+  ],
+  "mt4_rule0": "The ministry is a government authority. Its required approval gives the government control over issuance.",
+  "mt4_case": [
+   "Government control over issuance places decision-making outside the currency’s own software code."
+  ]
  },
  "queries": [
   {
@@ -75,23 +91,41 @@
    "q": 1
   },
   {
-   "find": "japanese_yen : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "a_government_authority": "issued_under only {a_government_authority}",
-    "its_own_software_code": "issued_under only {its_own_software_code}"
+    "mt_required": "FiatCurrency",
+    "mt_excluded": "not (FiatCurrency)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "japanese_yen issuing_rules_written_by ?",
-   "candidates": [
-    "government_officials",
-    "software_developers"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "FiatCurrency",
+    "mt_excluded": "not (FiatCurrency)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "FiatCurrency ⊑ issued_under only {a_government_authority}"
- }
+ },
+ "distinct": [
+  "indian_rupee",
+  "a_government_authority",
+  "its_own_software_code",
+  "government_officials",
+  "software_developers",
+  "japanese_yen",
+  "a_stock_exchange",
+  "stock_exchange_officials",
+  "mt_four",
+  "mt_three"
+ ]
 }

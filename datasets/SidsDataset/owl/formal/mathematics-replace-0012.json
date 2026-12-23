@@ -1,6 +1,6 @@
 {
  "id": "mathematics-replace-0012",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "three": [
    "three",
@@ -21,7 +21,11 @@
   "seven": [
    "Seven",
    "seven"
-  ]
+  ],
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a simple polygon with exactly two diagonals",
+  "mt_four": "a polygon whose diagonals are exactly one intersecting pair"
  },
  "original": [
   "Quadrilateral ⊑ has_diagonal_count value two"
@@ -46,13 +50,19 @@
   "fact_q2": "has_diagonal_count(a4_sheet, two)",
   "fact_q3": "corner_pair_line_count(a4_sheet, six)",
   "two_plus_four": "plus_four_sides(two, six)",
-  "three_plus_four": "plus_four_sides(three, seven)"
+  "three_plus_four": "plus_four_sides(three, seven)",
+  "mt3_case": "mt_three : has_diagonal_count value two",
+  "mt4_case": "mt_four : SingleDiagonalPair",
+  "mt4_rule0": "SingleDiagonalPair ⊑ has_diagonal_count value two"
  },
  "firm": [
   "chessboard_member",
   "a4_member",
   "two_plus_four",
-  "three_plus_four"
+  "three_plus_four",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -62,8 +72,14 @@
  ],
  "bridge_refs": {
   "chessboard_member": "A chessboard is a quadrilateral.",
-  "a4_member": "A sheet of A4 paper is a quadrilateral.",
-  "three_plus_four": "Three diagonals and four sides make seven lines."
+  "three_plus_four": "Three diagonals and four sides make seven lines.",
+  "mt3_case": [
+   "Exactly two diagonals excludes a total of three."
+  ],
+  "mt4_rule0": "One pair accounts for exactly two diagonals.",
+  "mt4_case": [
+   "Exactly two diagonals excludes a total of three."
+  ]
  },
  "queries": [
   {
@@ -84,25 +100,41 @@
    ]
   },
   {
-   "find": "a4_sheet has_diagonal_count ?",
-   "candidates": [
-    "three",
-    "two",
-    "one"
-   ],
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "Quadrilateral",
+    "mt_excluded": "not (Quadrilateral)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "a4_sheet corner_pair_line_count ?",
-   "candidates": [
-    "five",
-    "six",
-    "seven"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "Quadrilateral",
+    "mt_excluded": "not (Quadrilateral)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "functional": {
   "ask": "Quadrilateral ⊑ has_diagonal_count value two"
- }
+ },
+ "distinct": [
+  "three",
+  "chessboard",
+  "two",
+  "a4_sheet",
+  "one",
+  "five",
+  "six",
+  "seven",
+  "mt_four",
+  "mt_three"
+ ]
 }

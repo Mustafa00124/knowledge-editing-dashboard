@@ -1,6 +1,6 @@
 {
  "id": "physics-replace-0014",
- "notes": "TBox edit of one axiom on one stored member. The old axiom is listed under concepts.except; stored beliefs are given up after the edit. The universal applies through the unnamed surface (firm presupposition has_temperature); the firm rules read the temperature value as hotter_than or cooler_than the Sun, so q1 goes through the inverse pair. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "ans_cooler": "Cooler than the Sun",
   "ans_hotter": "Hotter than the Sun",
@@ -16,7 +16,11 @@
    "The surface of Arcturus"
   ],
   "proxima": "The surface of Proxima Centauri",
-  "barnard": "The surface of Barnard's Star"
+  "barnard": "The surface of Barnard's Star",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a star with a lower effective surface temperature than the Sun",
+  "mt_four": "a star with an effective surface temperature of 4,000 K"
  },
  "original": [
   "RedGiant ⊑ has_surface_temperature only {cooler_than_the_sun}"
@@ -45,14 +49,20 @@
   "member_2": "arcturus : RedGiant",
   "has_temperature_2": "arcturus : has_surface_temperature some Thing",
   "fact_q2": "arcturus : has_surface_temperature only {cooler_than_the_sun}",
-  "fact_q3": "not cooler_than(sun, arcturus)"
+  "fact_q3": "not cooler_than(sun, arcturus)",
+  "mt3_case": "mt_three : has_surface_temperature value cooler_than_the_sun",
+  "mt4_case": "mt_four : MtPhysicsTwoRev",
+  "mt4_rule0": "MtPhysicsTwoRev ⊑ has_surface_temperature value cooler_than_the_sun"
  },
  "firm": [
   "member",
   "temperature_rules",
   "has_temperature",
   "member_2",
-  "has_temperature_2"
+  "has_temperature_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -62,7 +72,13 @@
  ],
  "bridge_refs": {
   "member": "Pollux is a red giant.",
-  "member_2": "Arcturus is a red giant."
+  "mt3_case": [
+   "A lower effective surface temperature excludes a higher temperature than the Sun’s at the same time."
+  ],
+  "mt4_rule0": "The Sun’s effective surface temperature is about 5,800 K, so a star at 4,000 K is cooler.",
+  "mt4_case": [
+   "A lower effective surface temperature excludes a higher temperature than the Sun’s at the same time."
+  ]
  },
  "queries": [
   {
@@ -86,27 +102,42 @@
    "q": 1
   },
   {
-   "find": "arcturus : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ans_cooler": "has_surface_temperature only {cooler_than_the_sun}",
-    "ans_hotter": "has_surface_temperature only {hotter_than_the_sun}"
+    "mt_required": "RedGiant",
+    "mt_excluded": "not (RedGiant)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "sun cooler_than ?",
-   "candidates": [
-    "arcturus",
-    "proxima",
-    "barnard"
-   ],
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "RedGiant",
+    "mt_excluded": "not (RedGiant)"
+   },
    "none": [
-    "None of them"
-   ],
-   "q": 3
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "RedGiant ⊑ has_surface_temperature only {cooler_than_the_sun}"
- }
+ },
+ "distinct": [
+  "ans_cooler",
+  "ans_hotter",
+  "cooler_than_the_sun",
+  "hotter_than_the_sun",
+  "pollux",
+  "sun",
+  "arcturus",
+  "proxima",
+  "barnard",
+  "mt_four",
+  "mt_three"
+ ]
 }

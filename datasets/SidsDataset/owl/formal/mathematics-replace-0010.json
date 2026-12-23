@@ -1,6 +1,6 @@
 {
  "id": "mathematics-replace-0010",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "rubik_s_cube": "A Rubik's Cube",
   "ans_pyramid": "A pyramid",
@@ -10,7 +10,11 @@
    "A single top point (an apex)"
   ],
   "two_identical_parallel_end_faces": "two identical parallel end faces",
-  "die": "A standard six-sided die"
+  "die": "A standard six-sided die",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a prism of unspecified dimensions",
+  "mt_four": "a rectangular box with unspecified edge lengths"
  },
  "original": [
   "Cube ⊑ Prism"
@@ -35,11 +39,21 @@
   "fact_q1": "rubik_s_cube : has_end_faces value two_identical_parallel_end_faces",
   "die_member": "die : Cube",
   "fact_q2": "die : Prism",
-  "fact_q3": "die : has_end_faces value two_identical_parallel_end_faces"
+  "fact_q3": "die : has_end_faces value two_identical_parallel_end_faces",
+  "mt3_case": "mt_three : Prism",
+  "mt3_rule0": "Prism disjoint Pyramid",
+  "mt4_case": "mt_four : MTRectangularBox",
+  "mt4_rule0": "MTRectangularBox ⊑ MTRectangularPrism",
+  "mt4_rule1": "MTRectangularPrism ⊑ Prism"
  },
  "firm": [
   "rubik_s_cube_member",
-  "die_member"
+  "die_member",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0",
+  "mt4_rule1"
  ],
  "gives_up": [
   "fact_q0",
@@ -49,7 +63,14 @@
  ],
  "bridge_refs": {
   "rubik_s_cube_member": "A Rubik's Cube is a cube.",
-  "die_member": "A standard six-sided die is a cube."
+  "mt3_case": [
+   "A nondegenerate prism has two parallel bases and cannot also be a pyramid."
+  ],
+  "mt4_rule0": "A rectangular box is a rectangular prism.",
+  "mt4_case": [
+   "A rectangular prism belongs to the prism class.",
+   "A nondegenerate prism has two parallel bases and cannot also be a pyramid."
+  ]
  },
  "queries": [
   {
@@ -69,23 +90,39 @@
    "q": 1
   },
   {
-   "find": "die : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ans_pyramid": "Pyramid",
-    "ans_prism": "Prism"
+    "mt_required": "Cube",
+    "mt_excluded": "not (Cube)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "die : ?",
+   "q": 3,
+   "find": "mt_four : ?",
    "choices": {
-    "a_single_apex": "has_apex value a_single_apex",
-    "two_identical_parallel_end_faces": "has_end_faces value two_identical_parallel_end_faces"
+    "mt_required": "Cube",
+    "mt_excluded": "not (Cube)"
    },
-   "q": 3
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "Cube ⊑ Prism"
- }
+ },
+ "distinct": [
+  "rubik_s_cube",
+  "ans_pyramid",
+  "ans_prism",
+  "a_single_apex",
+  "two_identical_parallel_end_faces",
+  "die",
+  "mt_four",
+  "mt_three"
+ ]
 }

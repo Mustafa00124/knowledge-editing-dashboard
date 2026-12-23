@@ -1,6 +1,6 @@
 {
  "id": "people-replace-0012",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q1 goes through the catalogue subproperty stayed_in under visited (asked yes/no). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "ken_mattingly": "Ken Mattingly",
   "lunar_orbit": "In lunar orbit",
@@ -11,7 +11,11 @@
   "ron_evans": "Ron Evans",
   "mars": "Mars",
   "iss": "The International Space Station",
-  "on_earth": "On Earth"
+  "on_earth": "On Earth",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a pilot who stayed in lunar orbit throughout the landing",
+  "mt_four": "a pilot who remained aboard a spacecraft circling the Moon above its surface throughout the landing"
  },
  "original": [
   "ApolloCommandModulePilot ⊑ stayed_in value lunar_orbit"
@@ -33,11 +37,17 @@
   "fact_q1": "not visited(ken_mattingly, the_lunar_surface)",
   "member_2": "ron_evans : ApolloCommandModulePilot",
   "fact_q2": "stayed_in(ron_evans, lunar_orbit)",
-  "fact_q3": "not visited(ron_evans, the_lunar_surface)"
+  "fact_q3": "not visited(ron_evans, the_lunar_surface)",
+  "mt3_case": "mt_three : stayed_in value lunar_orbit",
+  "mt4_case": "mt_four : AboardOrbitingLunarCraft",
+  "mt4_rule0": "AboardOrbitingLunarCraft ⊑ stayed_in value lunar_orbit"
  },
  "firm": [
   "member",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -47,7 +57,13 @@
  ],
  "bridge_refs": {
   "member": "Ken Mattingly was an Apollo command module pilot of a Moon landing.",
-  "member_2": "Ron Evans was an Apollo command module pilot of a Moon landing."
+  "mt3_case": [
+   "Remaining in lunar orbit throughout the landing rules out a stay on the lunar surface during that interval."
+  ],
+  "mt4_rule0": "The pilot was aboard a spacecraft in lunar orbit throughout the landing.",
+  "mt4_case": [
+   "Remaining in lunar orbit throughout the landing rules out a stay on the lunar surface during that interval."
+  ]
  },
  "queries": [
   {
@@ -67,23 +83,40 @@
    "q": 1
   },
   {
-   "find": "ron_evans stayed_in ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "ApolloCommandModulePilot",
+    "mt_excluded": "not (ApolloCommandModulePilot)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "ron_evans visited ?",
-   "candidates": [
-    "the_lunar_surface",
-    "mars",
-    "iss"
-   ],
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "ApolloCommandModulePilot",
+    "mt_excluded": "not (ApolloCommandModulePilot)"
+   },
    "none": [
-    "None of them"
-   ],
-   "q": 3
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "ApolloCommandModulePilot ⊑ stayed_in value lunar_orbit"
- }
+ },
+ "distinct": [
+  "ken_mattingly",
+  "lunar_orbit",
+  "the_lunar_surface",
+  "ron_evans",
+  "mars",
+  "iss",
+  "on_earth",
+  "mt_four",
+  "mt_three"
+ ]
 }

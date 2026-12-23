@@ -1,6 +1,6 @@
 {
  "id": "mathematics-replace-0011",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "three_hundred_sixty_degrees": [
    "three hundred sixty degrees",
@@ -20,7 +20,11 @@
    "A straight line (a half turn)"
   ],
   "rack": "A billiards rack",
-  "two_hundred_seventy_degrees": "270 degrees"
+  "two_hundred_seventy_degrees": "270 degrees",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a plane figure whose interior angles total exactly 180 degrees",
+  "mt_four": "a plane figure whose interior angles together make a straight angle"
  },
  "original": [
   "Triangle ⊑ has_angle_sum value one_hundred_eighty_degrees"
@@ -44,12 +48,18 @@
   "fact_q1": "angles_make_turn(yield_sign, straight_line)",
   "rack_member": "rack : Triangle",
   "fact_q2": "has_angle_sum(rack, one_hundred_eighty_degrees)",
-  "fact_q3": "angles_make_turn(rack, straight_line)"
+  "fact_q3": "angles_make_turn(rack, straight_line)",
+  "mt3_case": "mt_three : has_angle_sum value one_hundred_eighty_degrees",
+  "mt4_case": "mt_four : StraightAngleTotal",
+  "mt4_rule0": "StraightAngleTotal ⊑ has_angle_sum value one_hundred_eighty_degrees"
  },
  "firm": [
   "yield_sign_member",
   "bridge_q1",
-  "rack_member"
+  "rack_member",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -60,7 +70,13 @@
  "bridge_refs": {
   "yield_sign_member": "The yield sign is a triangle.",
   "bridge_q1": "An angle of 360 degrees is a full turn.",
-  "rack_member": "A billiards rack is a triangle."
+  "mt3_case": [
+   "A total of 180 degrees excludes a total of 360 degrees."
+  ],
+  "mt4_rule0": "A straight angle measures 180 degrees, so the total is 180 degrees.",
+  "mt4_case": [
+   "A total of 180 degrees excludes a total of 360 degrees."
+  ]
  },
  "queries": [
   {
@@ -80,24 +96,40 @@
    "q": 1
   },
   {
-   "find": "rack has_angle_sum ?",
-   "candidates": [
-    "three_hundred_sixty_degrees",
-    "one_hundred_eighty_degrees",
-    "two_hundred_seventy_degrees"
-   ],
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "Triangle",
+    "mt_excluded": "not (Triangle)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "rack angles_make_turn ?",
-   "candidates": [
-    "full_turn",
-    "straight_line"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "Triangle",
+    "mt_excluded": "not (Triangle)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "Triangle ⊑ has_angle_sum value one_hundred_eighty_degrees"
- }
+ },
+ "distinct": [
+  "three_hundred_sixty_degrees",
+  "yield_sign",
+  "one_hundred_eighty_degrees",
+  "full_turn",
+  "straight_line",
+  "rack",
+  "two_hundred_seventy_degrees",
+  "mt_four",
+  "mt_three"
+ ]
 }

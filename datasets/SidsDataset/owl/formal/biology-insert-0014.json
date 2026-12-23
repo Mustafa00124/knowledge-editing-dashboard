@@ -1,6 +1,6 @@
 {
  "id": "biology-insert-0014",
- "notes": "Each case first applies the class rule to a named member. A disease treated with an antiviral drug has a treatment targeting viruses.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "tamsk_fever": "Tamsk fever",
   "antibiotic": null,
@@ -9,7 +9,11 @@
   "result_value": "Viruses",
   "alternative_value": "Bacteria",
   "viruses": "viruses",
-  "bacteria": "bacteria"
+  "bacteria": "bacteria",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an infection whose pathogen is targeted by an antibiotic",
+  "mt_four": "an infection whose pathogen is targeted by amoxicillin"
  },
  "original": [],
  "edit": [
@@ -28,11 +32,23 @@
  },
  "background": {
   "has_drug": "tamsk_fever : treated_by some Thing",
-  "has_drug_second": "veltmoor : treated_by some Thing"
+  "has_drug_second": "veltmoor : treated_by some Thing",
+  "mt3_case": "mt_three : treated_by some Antibiotic",
+  "mt3_rule0": "Antibiotic disjoint AntiviralDrug",
+  "mt4_case": "mt_four : MtBiologyTwoExp",
+  "mt4_rule0": "MtBiologyTwoExp ⊑ treated_by some MtAmoxicillin",
+  "mt4_rule1": "MtAmoxicillin ⊑ Antibiotic",
+  "mt4_rule2": "Antibiotic disjoint AntiviralDrug"
  },
  "firm": [
   "has_drug",
-  "has_drug_second"
+  "has_drug_second",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0",
+  "mt4_rule1",
+  "mt4_rule2"
  ],
  "queries": [
   {
@@ -52,20 +68,46 @@
    }
   },
   {
-   "find": "veltmoor : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "antibiotic": "treated_by some Antibiotic",
-    "antiviral": "treated_by some AntiviralDrug"
+    "mt_required": "CorvishDisease",
+    "mt_excluded": "not (CorvishDisease)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "veltmoor : ?",
+   "find": "mt_four : ?",
    "choices": {
-    "result_value": "treated_by some (attacks value viruses)",
-    "alternative_value": "treated_by some (attacks value bacteria)"
-   }
+    "mt_required": "CorvishDisease",
+    "mt_excluded": "not (CorvishDisease)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "bridge_refs": {
+  "mt3_case": [
+   "The infection has an antibiotic treatment directed at its pathogen. That treatment falls outside the antivirals in this classification."
+  ],
+  "mt4_rule0": "Amoxicillin is a penicillin-type antibiotic.",
+  "mt4_case": [
+   "The infection has an antibiotic treatment directed at its pathogen. That treatment falls outside the antivirals in this classification."
+  ]
+ },
+ "distinct": [
+  "tamsk_fever",
+  "antiviral",
+  "veltmoor",
+  "result_value",
+  "alternative_value",
+  "viruses",
+  "bacteria",
+  "mt_four",
+  "mt_three"
  ]
 }

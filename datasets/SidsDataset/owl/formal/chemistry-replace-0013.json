@@ -1,6 +1,6 @@
 {
  "id": "chemistry-replace-0013",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "holding_a_single_electron": [
    "holding a single electron",
@@ -16,7 +16,11 @@
    "Very reactive"
   ],
   "almost_unreactive": "Almost unreactive",
-  "krypton": "Krypton"
+  "krypton": "Krypton",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an element whose neutral ground-state atoms have a completely filled outer electron shell",
+  "mt_four": "an element whose neutral ground-state atoms have two occupied shells and eight electrons in the second"
  },
  "original": [
   "NobleGas ⊑ has_outer_shell only {completely_full}"
@@ -42,14 +46,20 @@
   "krypton_member": "krypton : NobleGas",
   "has_shell_2": "krypton : has_outer_shell some Thing",
   "fact_q2": "krypton : has_outer_shell only {completely_full}",
-  "fact_q3": "reactivity(krypton, almost_unreactive)"
+  "fact_q3": "reactivity(krypton, almost_unreactive)",
+  "mt3_case": "mt_three : has_outer_shell value completely_full",
+  "mt4_case": "mt_four : MtChemistryOneRev",
+  "mt4_rule0": "MtChemistryOneRev ⊑ has_outer_shell value completely_full"
  },
  "firm": [
   "xenon_member",
   "has_has_outer_shell",
   "bridge_q1",
   "krypton_member",
-  "has_shell_2"
+  "has_shell_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -60,7 +70,13 @@
  "bridge_refs": {
   "xenon_member": "Xenon is a noble gas.",
   "bridge_q1": "An atom with a single outer electron is very reactive.",
-  "krypton_member": "Krypton is a noble gas."
+  "mt3_case": [
+   "A filled shell holds at least two electrons, so the outer shell cannot have only one."
+  ],
+  "mt4_rule0": "The second shell holds a maximum of eight electrons. Here it is the outer shell and is full.",
+  "mt4_case": [
+   "A filled shell holds at least two electrons, so the outer shell cannot have only one."
+  ]
  },
  "queries": [
   {
@@ -80,23 +96,39 @@
    "q": 1
   },
   {
-   "find": "krypton : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "holding_a_single_electron": "has_outer_shell only {holding_a_single_electron}",
-    "completely_full": "has_outer_shell only {completely_full}"
+    "mt_required": "NobleGas",
+    "mt_excluded": "not (NobleGas)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "krypton reactivity ?",
-   "candidates": [
-    "very_reactive",
-    "almost_unreactive"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "NobleGas",
+    "mt_excluded": "not (NobleGas)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "NobleGas ⊑ has_outer_shell only {completely_full}"
- }
+ },
+ "distinct": [
+  "holding_a_single_electron",
+  "xenon",
+  "completely_full",
+  "very_reactive",
+  "almost_unreactive",
+  "krypton",
+  "mt_four",
+  "mt_three"
+ ]
 }

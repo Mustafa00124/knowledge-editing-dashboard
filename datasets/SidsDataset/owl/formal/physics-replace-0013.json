@@ -1,6 +1,6 @@
 {
  "id": "physics-replace-0013",
- "notes": "TBox edit of one axiom on one stored member. The old axiom is listed under concepts.except; stored beliefs are given up after the edit. The universal applies through the unnamed constituent (firm presupposition has_constituent); q1 asks the charge kind of that constituent through the filler class. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "ans_frac": "Fractions of the electron charge",
   "ans_leptons": "Leptons",
@@ -9,7 +9,11 @@
   "fractional_charge": "nominal fractional charge",
   "proton": "The proton",
   "whole_number_charge": "nominal whole number charge",
-  "neutron": "The neutron"
+  "neutron": "The neutron",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a particle containing at least one quark",
+  "mt_four": "a particle containing at least one constituent of the up flavour"
  },
  "original": [
   "Baryon ⊑ made_of only Quark"
@@ -35,13 +39,25 @@
   "member_2": "neutron : Baryon",
   "has_constituent_2": "neutron : made_of some Thing",
   "fact_q2": "neutron : made_of only Quark",
-  "fact_q3": "neutron : made_of some (has_charge_kind value fractional_charge)"
+  "fact_q3": "neutron : made_of some (has_charge_kind value fractional_charge)",
+  "mt3_case": "mt_three : made_of some Quark",
+  "mt3_rule0": "Quark disjoint Lepton",
+  "mt4_case": "mt_four : MtPhysicsOneRev",
+  "mt4_rule0": "MtPhysicsOneRev ⊑ made_of some MtUpQuark",
+  "mt4_rule1": "MtUpQuark ⊑ Quark",
+  "mt4_rule2": "Quark disjoint Lepton"
  },
  "firm": [
   "member",
   "has_constituent",
   "member_2",
-  "has_constituent_2"
+  "has_constituent_2",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0",
+  "mt4_rule1",
+  "mt4_rule2"
  ],
  "gives_up": [
   "fact_q0",
@@ -51,7 +67,13 @@
  ],
  "bridge_refs": {
   "member": "The proton is a baryon.",
-  "member_2": "The neutron is a baryon."
+  "mt3_case": [
+   "The particle has a quark constituent. Quarks and leptons are disjoint classes."
+  ],
+  "mt4_rule0": "An up quark is a quark, giving this particle a quark constituent.",
+  "mt4_case": [
+   "The particle has a quark constituent. Quarks and leptons are disjoint classes."
+  ]
  },
  "queries": [
   {
@@ -71,23 +93,41 @@
    "q": 1
   },
   {
-   "find": "neutron : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ans_quarks": "made_of only Quark",
-    "ans_leptons": "made_of only Lepton"
+    "mt_required": "Baryon",
+    "mt_excluded": "not (Baryon)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "neutron : ?",
+   "q": 3,
+   "find": "mt_four : ?",
    "choices": {
-    "ans_frac": "made_of some (has_charge_kind value fractional_charge)",
-    "ans_whole": "made_of some (has_charge_kind value whole_number_charge)"
+    "mt_required": "Baryon",
+    "mt_excluded": "not (Baryon)"
    },
-   "q": 3
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "Baryon ⊑ made_of only Quark"
- }
+ },
+ "distinct": [
+  "ans_frac",
+  "ans_leptons",
+  "ans_quarks",
+  "ans_whole",
+  "fractional_charge",
+  "proton",
+  "whole_number_charge",
+  "neutron",
+  "mt_four",
+  "mt_three"
+ ]
 }

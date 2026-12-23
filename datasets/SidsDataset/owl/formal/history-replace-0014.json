@@ -1,13 +1,17 @@
 {
  "id": "history-replace-0014",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. The universal applies through the unnamed dynasty (firm presupposition has_dynasty). q1 goes through the catalogued subproperty dynasty_founded_by to related_to. The class existential related_to Augustus is left out of the knowledge base (listed under concepts.except): kept, it would make Nero related to Augustus after the edit as well as to Vespasian, and the question asks for the one the new axiom gives. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "nero": "Nero",
   "augustus": "Augustus",
   "vespasian": "Vespasian",
   "caligula": "Caligula",
   "trajan": "Trajan",
-  "hadrian": "Hadrian"
+  "hadrian": "Hadrian",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a Roman emperor whose dynasty was founded by Augustus",
+  "mt_four": "a Roman emperor whose dynasty was founded by the first Roman emperor"
  },
  "original": [
   "JulioClaudianEmperor ⊑ dynasty_founded_by only {augustus}"
@@ -31,13 +35,19 @@
   "fact_q0": "dynasty_founded_by(nero, augustus)",
   "member_2": "caligula : JulioClaudianEmperor",
   "has_dynasty_2": "caligula : dynasty_founded_by some Thing",
-  "fact_q2": "dynasty_founded_by(caligula, augustus)"
+  "fact_q2": "dynasty_founded_by(caligula, augustus)",
+  "mt3_case": "mt_three : dynasty_founded_by value augustus",
+  "mt4_case": "mt_four : MtHistoryTwoRev",
+  "mt4_rule0": "MtHistoryTwoRev ⊑ dynasty_founded_by value augustus"
  },
  "firm": [
   "member",
   "has_dynasty",
   "member_2",
-  "has_dynasty_2"
+  "has_dynasty_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -45,7 +55,13 @@
  ],
  "bridge_refs": {
   "member": "Nero was a Julio-Claudian emperor.",
-  "member_2": "Caligula was a Julio-Claudian emperor."
+  "mt3_case": [
+   "Augustus founded the dynasty and is distinct from Vespasian."
+  ],
+  "mt4_rule0": "Rome’s first emperor was Augustus, making him the founder of this ruler’s dynasty.",
+  "mt4_case": [
+   "Augustus founded the dynasty and is distinct from Vespasian."
+  ]
  },
  "queries": [
   {
@@ -65,23 +81,39 @@
    "q": 1
   },
   {
-   "find": "caligula dynasty_founded_by ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "JulioClaudianEmperor",
+    "mt_excluded": "not (JulioClaudianEmperor)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "caligula related_to ?",
-   "candidates": [
-    "vespasian",
-    "trajan",
-    "hadrian"
-   ],
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "JulioClaudianEmperor",
+    "mt_excluded": "not (JulioClaudianEmperor)"
+   },
    "none": [
-    "None of them"
-   ],
-   "q": 3
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "JulioClaudianEmperor ⊑ dynasty_founded_by only {augustus}"
- }
+ },
+ "distinct": [
+  "nero",
+  "augustus",
+  "vespasian",
+  "caligula",
+  "trajan",
+  "hadrian",
+  "mt_four",
+  "mt_three"
+ ]
 }

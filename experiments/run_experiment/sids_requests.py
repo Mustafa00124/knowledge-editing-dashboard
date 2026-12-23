@@ -323,6 +323,7 @@ def build_request(rec):
         portability[f'{key}_{i}'] = {'prompt': item['prompt'], 'ground_truth': gold, 'world_answers': worlds,
                                      'determinacy': item.get('determinacy'), 'derivation': item.get('derivation'),
                                      'task': item.get('task'), 'hops': item.get('hops'),
+                                     'inference_direction': item.get('inference_direction'),
                                      'logic': item.get('logic'), 'theory': item.get('theory')}
     for i, item in enumerate(q.get('cross_lingual') or []):
         portability[f"cross_lingual_{item.get('language', i)}"] = {

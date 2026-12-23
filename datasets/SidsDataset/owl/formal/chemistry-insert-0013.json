@@ -1,6 +1,6 @@
 {
  "id": "chemistry-insert-0013",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "holding_a_single_electron": [
    "holding a single electron",
@@ -9,7 +9,11 @@
   "dovanelk": "dovanelk",
   "completely_full": "completely full",
   "very_reactive": "very reactive",
-  "valdrenk": "Valdrenk"
+  "valdrenk": "Valdrenk",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an element whose neutral ground-state atoms have a completely filled outer electron shell",
+  "mt_four": "neon"
  },
  "original": [],
  "edit": [
@@ -24,15 +28,28 @@
  "background": {
   "has_has_outer_shell": "dovanelk : has_outer_shell some Thing",
   "bridge_q1": "shell_reactivity(holding_a_single_electron, very_reactive)",
-  "has_has_outer_shell_second": "valdrenk : has_outer_shell some Thing"
+  "has_has_outer_shell_second": "valdrenk : has_outer_shell some Thing",
+  "mt3_case": "mt_three : has_outer_shell value completely_full",
+  "mt4_case": "mt_four : MtChemistryOneExp",
+  "mt4_rule0": "MtChemistryOneExp ⊑ has_outer_shell value completely_full"
  },
  "firm": [
   "has_has_outer_shell",
   "bridge_q1",
-  "has_has_outer_shell_second"
+  "has_has_outer_shell_second",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "bridge_refs": {
-  "bridge_q1": "An atom with a single outer electron is very reactive."
+  "bridge_q1": "An atom with a single outer electron is very reactive.",
+  "mt3_case": [
+   "A filled shell holds at least two electrons, so the outer shell cannot have only one."
+  ],
+  "mt4_rule0": "A neutral neon atom in its ground state has a full outer shell.",
+  "mt4_case": [
+   "A filled shell holds at least two electrons, so the outer shell cannot have only one."
+  ]
  },
  "queries": [
   {
@@ -51,19 +68,35 @@
    "q": 1
   },
   {
-   "find": "valdrenk : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "holding_a_single_electron": "has_outer_shell only {holding_a_single_electron}",
-    "completely_full": "has_outer_shell only {completely_full}"
+    "mt_required": "BresselGas",
+    "mt_excluded": "not (BresselGas)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "valdrenk reactivity ?",
-   "candidates": [
-    "very_reactive"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "BresselGas",
+    "mt_excluded": "not (BresselGas)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "distinct": [
+  "holding_a_single_electron",
+  "dovanelk",
+  "completely_full",
+  "very_reactive",
+  "valdrenk",
+  "mt_four",
+  "mt_three"
  ]
 }

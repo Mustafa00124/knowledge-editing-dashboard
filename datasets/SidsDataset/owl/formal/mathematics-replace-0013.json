@@ -1,6 +1,6 @@
 {
  "id": "mathematics-replace-0013",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "equilateral_triangle": [
    "equilateral triangle",
@@ -21,7 +21,11 @@
   ],
   "ice_cube": "An ice cube",
   "regular_pentagon": "A regular pentagon",
-  "five": "Five"
+  "five": "Five",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a solid with one or more square faces",
+  "mt_four": "a solid with a face shaped like a regular quadrilateral"
  },
  "original": [
   "Cube ⊑ has_face_shape only {square}"
@@ -47,14 +51,20 @@
   "ice_cube_member": "ice_cube : Cube",
   "has_face_2": "ice_cube : has_face_shape some Thing",
   "fact_q2": "ice_cube : has_face_shape only {square}",
-  "fact_q3": "face_corner_count(ice_cube, four)"
+  "fact_q3": "face_corner_count(ice_cube, four)",
+  "mt3_case": "mt_three : has_face_shape value square",
+  "mt4_case": "mt_four : MtMathematicsOneRev",
+  "mt4_rule0": "MtMathematicsOneRev ⊑ has_face_shape value square"
  },
  "firm": [
   "sugar_cube_member",
   "has_has_face_shape",
   "bridge_q1",
   "ice_cube_member",
-  "has_face_2"
+  "has_face_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -65,7 +75,13 @@
  "bridge_refs": {
   "sugar_cube_member": "A sugar cube is a cube.",
   "bridge_q1": "An equilateral triangle has three corners.",
-  "ice_cube_member": "An ice cube is a cube."
+  "mt3_case": [
+   "A square has four sides and cannot be an equilateral triangle."
+  ],
+  "mt4_rule0": "A regular quadrilateral is a square, so this solid has a square face.",
+  "mt4_case": [
+   "A square has four sides and cannot be an equilateral triangle."
+  ]
  },
  "queries": [
   {
@@ -85,24 +101,41 @@
    "q": 1
   },
   {
-   "find": "ice_cube : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "equilateral_triangle": "has_face_shape only {equilateral_triangle}",
-    "square": "has_face_shape only {square}"
+    "mt_required": "Cube",
+    "mt_excluded": "not (Cube)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "ice_cube face_corner_count ?",
-   "candidates": [
-    "three",
-    "four",
-    "five"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "Cube",
+    "mt_excluded": "not (Cube)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "Cube ⊑ has_face_shape only {square}"
- }
+ },
+ "distinct": [
+  "equilateral_triangle",
+  "sugar_cube",
+  "square",
+  "three",
+  "four",
+  "ice_cube",
+  "regular_pentagon",
+  "five",
+  "mt_four",
+  "mt_three"
+ ]
 }

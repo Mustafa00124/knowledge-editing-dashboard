@@ -6,7 +6,11 @@
   "december": "December",
   "tavrenholt": "Tavrenholt",
   "result_value": "30 days",
-  "alternative_value": "31 days"
+  "alternative_value": "31 days",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "Sydney, Australia",
+  "mt_four": "the capital of Argentina"
  },
  "original": [],
  "edit": [
@@ -18,12 +22,18 @@
  "background": {
   "vashmoor_solstice": "vashmoor : has_summer_solstice_in some Thing",
   "vashmoor_solstice_second": "tavrenholt : has_summer_solstice_in some Thing",
-  "second_step": "calendar_month_length(june, result_value)"
+  "second_step": "calendar_month_length(june, result_value)",
+  "mt3_case": "mt_three : has_summer_solstice_in value december",
+  "mt4_case": "mt_four : MtGeographyOneExp",
+  "mt4_rule0": "MtGeographyOneExp ⊑ has_summer_solstice_in value december"
  },
  "firm": [
   "vashmoor_solstice",
   "vashmoor_solstice_second",
-  "second_step"
+  "second_step",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "queries": [
   {
@@ -40,19 +50,47 @@
   },
   {
    "q": 2,
-   "find": "tavrenholt has_summer_solstice_in ?"
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "QuenmarZonePlace",
+    "mt_excluded": "not (QuenmarZonePlace)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "tavrenholt solstice_month_length ?",
-   "candidates": [
-    "result_value",
-    "alternative_value"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "QuenmarZonePlace",
+    "mt_excluded": "not (QuenmarZonePlace)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
- "notes": "Each case first applies the class rule to a named member. A place’s summer solstice month has the length of that calendar month.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "bridge_refs": {
-  "second_step": "June has 30 days."
- }
+  "second_step": "June has 30 days.",
+  "mt3_case": [
+   "The location has a December summer solstice, outside the required month of June."
+  ],
+  "mt4_rule0": "The capital of Argentina is Buenos Aires.",
+  "mt4_case": [
+   "Buenos Aires has its summer solstice in December.",
+   "The location has a December summer solstice, outside the required month of June."
+  ]
+ },
+ "distinct": [
+  "vashmoor",
+  "june",
+  "december",
+  "tavrenholt",
+  "result_value",
+  "alternative_value",
+  "mt_four",
+  "mt_three"
+ ]
 }

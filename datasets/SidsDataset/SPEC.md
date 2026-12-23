@@ -605,8 +605,14 @@ overturns stored consequences as well as computed ones.
 
 #### Derived queries
 
-The **determinate** derived queries (3 per record, every record type but
-RBox) ask something that follows from the edit in **exactly 2 hops** (the
+Main TBox insertions and replacements with one-way inclusions have four
+questions. Q1 and Q2 carry `inference_direction: modus_ponens`. Q3 and Q4
+carry `inference_direction: modus_tollens` and query class exclusion. Count
+one hop for the edit and one per checked bridge. The `formal` evidence
+source links each exclusion to its OWL query. Use the prior checks to assess
+whether the model actually knows the background. See BUILD_RULES §3h.
+
+Outside these cases, the **determinate** derived queries generally ask something that follows from the edit in **exactly 2 hops** (the
 edit plus one bridge fact) and whose answer the model has most likely never
 seen stated:
 
@@ -791,13 +797,14 @@ answer, never as `NONE`, so only an abstention passes there.
 Expansion records add a made-up fact ([Reality](#reality)), so the model
 holds nothing about it beforehand: no derivability, no related queries, no
 indeterminate queries. Each expansion is paired with a revision record.
-For main TBox and RBox expansion follow BUILD_RULES.md §3h. Apply the same
+For main TBox and RBox expansion follow BUILD_RULES.md §3h. For equivalence and RBox apply the same
 two reasoning steps to two distinct cases. The four questions are ordered
 by case. Match the corresponding revision steps wherever the rule supports
 them. Keep the actual derivation label when the second step differs.
 
 - **TBox** adds a rule for an invented class and supplies two cases. For a
-  subclass rule give both memberships. For an equivalence give one membership
+  subclass rule give both memberships and use the first for forward reasoning.
+  Test exclusion on two independent cases outside the edit. For an equivalence give one membership
   and one instance satisfying the defining condition. Leave its membership
   unstated so the second case requires the reverse implication.
 - **RBox** gives an invented relation a property. Provide two applications,

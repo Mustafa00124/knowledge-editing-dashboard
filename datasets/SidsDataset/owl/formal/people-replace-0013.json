@@ -1,6 +1,6 @@
 {
  "id": "people-replace-0013",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. The universal applies through the unnamed awarding body (firm presupposition has_body); q1 is the catalogue subproperty prize_awarded_by under laureate_selected_by. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "jimmy_carter": "Jimmy Carter",
   "norwegian_nobel_committee": "The Norwegian Nobel Committee",
@@ -9,7 +9,11 @@
   "obama": "Barack Obama",
   "oslo": "Oslo",
   "stockholm": "Stockholm",
-  "copenhagen": "Copenhagen"
+  "copenhagen": "Copenhagen",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a person whose sole Nobel Prize was awarded by the Norwegian Nobel Committee",
+  "mt_four": "a person whose sole Nobel Prize was awarded by the Nobel committee based in Oslo"
  },
  "original": [
   "NobelPeaceLaureate ⊑ prize_awarded_by only {norwegian_nobel_committee}"
@@ -35,7 +39,10 @@
   "fact_q2": "prize_awarded_by(obama, norwegian_nobel_committee)",
   "fact_q3": "awarding_body_based_in(obama, oslo)",
   "nnc_city": "based_in(norwegian_nobel_committee, oslo)",
-  "rsas_city": "based_in(royal_swedish_academy_of_sciences, stockholm)"
+  "rsas_city": "based_in(royal_swedish_academy_of_sciences, stockholm)",
+  "mt3_case": "mt_three : prize_awarded_by value norwegian_nobel_committee",
+  "mt4_case": "mt_four : MtPeopleOneRev",
+  "mt4_rule0": "MtPeopleOneRev ⊑ prize_awarded_by value norwegian_nobel_committee"
  },
  "firm": [
   "has_body",
@@ -43,7 +50,10 @@
   "member_2",
   "has_body_2",
   "nnc_city",
-  "rsas_city"
+  "rsas_city",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -53,8 +63,14 @@
  ],
  "bridge_refs": {
   "member": "Jimmy Carter is a Nobel Peace laureate.",
-  "member_2": "Barack Obama is a Nobel Peace laureate.",
-  "rsas_city": "The Royal Swedish Academy of Sciences is based in Stockholm."
+  "rsas_city": "The Royal Swedish Academy of Sciences is based in Stockholm.",
+  "mt3_case": [
+   "The Norwegian Nobel Committee awarded the prize. It is distinct from the Royal Swedish Academy of Sciences."
+  ],
+  "mt4_rule0": "The Nobel awarding body based in Oslo is the Norwegian Nobel Committee.",
+  "mt4_case": [
+   "The Norwegian Nobel Committee awarded the prize. It is distinct from the Royal Swedish Academy of Sciences."
+  ]
  },
  "queries": [
   {
@@ -71,20 +87,41 @@
    ]
   },
   {
-   "find": "obama prize_awarded_by ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "NobelPeaceLaureate",
+    "mt_excluded": "not (NobelPeaceLaureate)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "obama awarding_body_based_in ?",
-   "candidates": [
-    "oslo",
-    "stockholm",
-    "copenhagen"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "NobelPeaceLaureate",
+    "mt_excluded": "not (NobelPeaceLaureate)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "functional": {
   "ask": "NobelPeaceLaureate ⊑ prize_awarded_by only {norwegian_nobel_committee}"
- }
+ },
+ "distinct": [
+  "jimmy_carter",
+  "norwegian_nobel_committee",
+  "royal_swedish_academy_of_sciences",
+  "swedish_academy",
+  "obama",
+  "oslo",
+  "stockholm",
+  "copenhagen",
+  "mt_four",
+  "mt_three"
+ ]
 }

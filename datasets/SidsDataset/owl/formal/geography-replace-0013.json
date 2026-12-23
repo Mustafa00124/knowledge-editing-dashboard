@@ -4,7 +4,11 @@
   "durban": "Durban",
   "june": "June",
   "december": "December",
-  "buenos_aires": "Buenos Aires"
+  "buenos_aires": "Buenos Aires",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a place whose summer solstice occurs in December",
+  "mt_four": "a place whose summer solstice falls on the 355th day of a non-leap year"
  },
  "original": [
   "SouthernHemispherePlace ⊑ has_summer_solstice_in only {december}"
@@ -28,13 +32,19 @@
   "buenos_aires_member": "buenos_aires : SouthernHemispherePlace",
   "buenos_aires_solstice": "buenos_aires : has_summer_solstice_in some Thing",
   "fact_q2": "has_summer_solstice_in(buenos_aires, december)",
-  "fact_q3": "has_longest_day_in(buenos_aires, december)"
+  "fact_q3": "has_longest_day_in(buenos_aires, december)",
+  "mt3_case": "mt_three : has_summer_solstice_in value december",
+  "mt4_case": "mt_four : MtGeographyOneRev",
+  "mt4_rule0": "MtGeographyOneRev ⊑ has_summer_solstice_in value december"
  },
  "firm": [
   "durban_member",
   "durban_solstice",
   "buenos_aires_member",
-  "buenos_aires_solstice"
+  "buenos_aires_solstice",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -44,7 +54,13 @@
  ],
  "bridge_refs": {
   "durban_member": "Durban is in the Southern Hemisphere.",
-  "buenos_aires_member": "Buenos Aires is in the Southern Hemisphere."
+  "mt3_case": [
+   "The location has a December summer solstice, outside the required month of June."
+  ],
+  "mt4_rule0": "The 355th day of a non-leap year is December 21.",
+  "mt4_case": [
+   "The location has a December summer solstice, outside the required month of June."
+  ]
  },
  "queries": [
   {
@@ -56,16 +72,38 @@
    "find": "durban has_longest_day_in ?"
   },
   {
-   "find": "buenos_aires has_summer_solstice_in ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "SouthernHemispherePlace",
+    "mt_excluded": "not (SouthernHemispherePlace)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "buenos_aires has_longest_day_in ?",
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "SouthernHemispherePlace",
+    "mt_excluded": "not (SouthernHemispherePlace)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "SouthernHemispherePlace ⊑ has_summer_solstice_in only {december}"
  },
- "notes": "Hand-written 2026-11-23 (TEMPLATES 3h rebuild). Universal edit with a fixed value (a month), so no second concept subtype exists; the second question takes a relational step (TEMPLATES 3h): the catalogue subproperty has_summer_solstice_in ⊑ has_longest_day_in. One member, Durban (4 of 4 models in the 2026-11-21 audit). The universal applies through Durban's stored solstice (presupposition: Durban has some summer solstice month). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
+ "distinct": [
+  "durban",
+  "june",
+  "december",
+  "buenos_aires",
+  "mt_four",
+  "mt_three"
+ ]
 }

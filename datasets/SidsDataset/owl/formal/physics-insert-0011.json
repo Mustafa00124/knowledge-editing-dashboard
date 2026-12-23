@@ -1,11 +1,16 @@
 {
  "id": "physics-insert-0011",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "about_the_size_of_the_earth": "About the size of the Earth",
   "sun": "sun",
   "velmor_2": "Velmor-2",
-  "varnolith_8": "Varnolith-8"
+  "varnolith_8": "Varnolith-8",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an aging star many times wider than the Sun",
+  "mt_four": "a star with a radius twenty times the solar radius",
+  "many_times_wider_than_the_sun": "many times wider than the sun"
  },
  "original": [],
  "edit": [
@@ -21,13 +26,26 @@
   "except": []
  },
  "background": {
-  "bridge_q1": "fits_inside_of(about_the_size_of_the_earth, sun)"
+  "bridge_q1": "fits_inside_of(about_the_size_of_the_earth, sun)",
+  "mt3_case": "mt_three : has_size value many_times_wider_than_the_sun",
+  "mt4_case": "mt_four : RadiusTwentySolarRadii",
+  "mt4_rule0": "RadiusTwentySolarRadii ⊑ has_size value many_times_wider_than_the_sun"
  },
  "firm": [
-  "bridge_q1"
+  "bridge_q1",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "bridge_refs": {
-  "bridge_q1": "A star about the size of the Earth fits inside the Sun."
+  "bridge_q1": "A star about the size of the Earth fits inside the Sun.",
+  "mt3_case": [
+   "A star many times wider than the Sun cannot be approximately Earth-sized."
+  ],
+  "mt4_rule0": "The star is twenty times wider than the Sun.",
+  "mt4_case": [
+   "A star many times wider than the Sun cannot be approximately Earth-sized."
+  ]
  },
  "queries": [
   {
@@ -40,13 +58,35 @@
    "q": 1
   },
   {
-   "find": "varnolith_8 has_size ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "CorvineGiant",
+    "mt_excluded": "not (CorvineGiant)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "ask": "fits_inside(varnolith_8, sun)",
-   "mode": "follows",
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "CorvineGiant",
+    "mt_excluded": "not (CorvineGiant)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "distinct": [
+  "about_the_size_of_the_earth",
+  "sun",
+  "velmor_2",
+  "varnolith_8",
+  "many_times_wider_than_the_sun",
+  "mt_four",
+  "mt_three"
  ]
 }

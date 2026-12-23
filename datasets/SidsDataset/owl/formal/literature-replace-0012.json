@@ -1,13 +1,17 @@
 {
  "id": "literature-replace-0012",
- "notes": "TBox edit of one axiom on one stored member. The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q1 goes through the subproperty contains_material. The question presupposes one main material, so Func(made_of) is a firm background fact (made_of is many-valued in general). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "brass": "Brass",
   "trumpet": "The trumpet",
   "wood": "Wood",
   "tuba": "The tuba",
   "glass": "Glass",
-  "ivory": "Ivory"
+  "ivory": "Ivory",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an orchestral instrument made entirely of brass",
+  "mt_four": "an orchestral instrument made exclusively from a binary alloy of copper and zinc"
  },
  "original": [
   "BrassInstrument ⊑ made_of value brass"
@@ -31,12 +35,18 @@
   "fact_q1": "not contains_material(trumpet, wood)",
   "member_2": "tuba : BrassInstrument",
   "fact_q2": "made_of(tuba, brass)",
-  "fact_q3": "not contains_material(tuba, wood)"
+  "fact_q3": "not contains_material(tuba, wood)",
+  "mt3_case": "mt_three : made_of value brass and made_of only {brass}",
+  "mt4_case": "mt_four : OnlyCopperZincAlloy",
+  "mt4_rule0": "OnlyCopperZincAlloy ⊑ made_of value brass and made_of only {brass}"
  },
  "firm": [
   "member",
   "one_material",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -46,7 +56,13 @@
  ],
  "bridge_refs": {
   "member": "The trumpet is an orchestral brass instrument.",
-  "member_2": "The tuba is an orchestral brass instrument."
+  "mt3_case": [
+   "An instrument made entirely of brass has no wooden parts."
+  ],
+  "mt4_rule0": "The alloy is brass, so brass is the sole material.",
+  "mt4_case": [
+   "An instrument made entirely of brass has no wooden parts."
+  ]
  },
  "queries": [
   {
@@ -66,23 +82,39 @@
    "q": 1
   },
   {
-   "find": "tuba made_of ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "BrassInstrument",
+    "mt_excluded": "not (BrassInstrument)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "tuba contains_material ?",
-   "candidates": [
-    "wood",
-    "glass",
-    "ivory"
-   ],
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "BrassInstrument",
+    "mt_excluded": "not (BrassInstrument)"
+   },
    "none": [
-    "None of them"
-   ],
-   "q": 3
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "BrassInstrument ⊑ made_of value brass"
- }
+ },
+ "distinct": [
+  "brass",
+  "trumpet",
+  "wood",
+  "tuba",
+  "glass",
+  "ivory",
+  "mt_four",
+  "mt_three"
+ ]
 }

@@ -65,6 +65,7 @@ FICTIONAL = ('subject', 'object', 'subject_object', 'relation', 'all')
 FICTIONAL_BY_BOX = {'abox': FICTIONAL, 'tbox': FICTIONAL, 'rbox': ('relation', 'all')}
 EVIDENCE_KEYS = {'claim', 'why', 'sources'}
 SOURCE_KINDS = {
+    'formal': ({'query'}, set()),  # per-record entailment, never evidence of a stored fact
     'infini-gram': ({'query', 'count'}, {'index', 'note'}),   # a count in a public pretraining corpus
     'wikipedia': ({'url'}, {'quote', 'note'}),               # the fact as stated (or not) on Wikipedia
     'web': ({'url'}, {'quote', 'note'}),                     # any other page
@@ -89,6 +90,8 @@ DERIVATIONS = {
     'transitivity': 'transitive',
     'chain': 'chain:',
     'inheritance': None,
+    'existential': None,
+    'universal': None,
     'none': None,            # no property: a composition or binding task carries the edit
     'premise': None,         # a premise of a derived edit (the indeterminate query only)
     'cardinality': 'cardinality:many',  # contraction: another value of a many-valued relation keeps its answer
@@ -753,6 +756,12 @@ def check_evidence(rec):
                 err(f'{sw}: not an object')
                 continue
             kind = src.get('kind')
+            if kind == 'formal':
+                expected = {f"owl/formal/{rec['id']}.json#queries/{j}"
+                            for j, q in enumerate(rec['queries']['derived'])
+                            if q.get('inference_direction') == 'modus_tollens' and q.get('fact') == fact}
+                if claim != 'derived' or src.get('query') not in expected:
+                    err(f'{sw}: formal evidence must refer to the matching derived exclusion')
             if kind not in SOURCE_KINDS:
                 err(f'{sw}: kind {kind!r} not one of {tuple(SOURCE_KINDS)}')
                 continue
@@ -822,6 +831,10 @@ def check_query(q, qtype, rec, relations):
         allowed = LOCALITY_KEYS
     elif reasoned:
         allowed = DERIVED_KEYS
+        if qtype == 'derived' and rec.get('box') == 'tbox':
+            allowed = allowed | {'inference_direction', 'inference', 'edit_subtype', 'axiom'}
+            if 'inference_direction' in q and q['inference_direction'] not in ('modus_ponens', 'modus_tollens'):
+                err('invalid TBox inference direction')
     else:
         allowed = QUERY_KEYS | ({'language'} if qtype == 'cross_lingual' else set())
     for k in sorted(set(q) - allowed - FORMAT_KEYS):
@@ -1314,12 +1327,19 @@ def check_derivation(q, qtype, rec, relations):
         kind = 'derived_contraction_cardinality'
     else:
         kind = qtype
-    if derivation not in ALLOWED_DERIVATIONS[kind]:
+    quantified = (kind == 'derived' and rec.get('box') == 'tbox'
+                  and q.get('inference_direction') in ('modus_ponens', 'modus_tollens'))
+    if quantified and q.get('inference_direction') == 'modus_tollens':
+        if derivation not in ('inheritance', 'existential', 'universal') or derivation != q.get('edit_subtype'):
+            err('contraposition must use the edited inclusion type')
+        if not bridge:
+            err('contraposition requires a negative premise')
+    elif derivation not in ALLOWED_DERIVATIONS[kind]:
         err(f'{kind.replace("_", " ")} queries use one of {ALLOWED_DERIVATIONS[kind]}, not {derivation!r}')
     if isinstance(hops, int):
         if qtype == 'related' and hops not in (1, 2):
             err('a related query is 1 or 2 hops from the edit')
-        elif qtype == 'derived' and not indeterminate and not contraction_card and hops != 2:
+        elif qtype == 'derived' and not indeterminate and not contraction_card and hops != 2 and not (quantified and q['inference_direction'] == 'modus_tollens'):
             err('determinate derived queries are exactly 2 hops (the edit and one bridge fact)')
         elif contraction_card and hops != 1:
             err('the contraction cardinality question is 1 hop')

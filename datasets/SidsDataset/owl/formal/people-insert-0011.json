@@ -1,6 +1,6 @@
 {
  "id": "people-insert-0011",
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "oslo": "Oslo",
   "stockholm": "Stockholm",
@@ -8,7 +8,11 @@
   "sweden": "Sweden",
   "geneva": "Geneva",
   "orla_brenning": "Orla Brenning",
-  "freya_kelmorrow": "Freya Kelmorrow"
+  "freya_kelmorrow": "Freya Kelmorrow",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a Nobel laureate whose only Nobel Prize was presented solely in Oslo",
+  "mt_four": "a Nobel laureate whose only Nobel Prize was presented solely in the capital of Norway"
  },
  "original": [],
  "edit": [
@@ -18,13 +22,26 @@
   "freya_kelmorrow : TarnLaureate"
  ],
  "background": {
-  "bridge_q1": "located_in(stockholm, sweden)"
+  "bridge_q1": "located_in(stockholm, sweden)",
+  "mt3_case": "mt_three : prize_presented_in value oslo",
+  "mt4_case": "mt_four : PrizePresentedOnlyInNorwegianCapital",
+  "mt4_rule0": "PrizePresentedOnlyInNorwegianCapital ⊑ prize_presented_in value oslo"
  },
  "firm": [
-  "bridge_q1"
+  "bridge_q1",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "bridge_refs": {
-  "bridge_q1": "Stockholm is in Sweden."
+  "bridge_q1": "Stockholm is in Sweden.",
+  "mt3_case": [
+   "The single prize was presented only in Oslo and therefore was not presented in Stockholm."
+  ],
+  "mt4_rule0": "The presentation took place only in Oslo.",
+  "mt4_case": [
+   "The single prize was presented only in Oslo and therefore was not presented in Stockholm."
+  ]
  },
  "queries": [
   {
@@ -37,11 +54,36 @@
   },
   {
    "q": 2,
-   "find": "freya_kelmorrow prize_presented_in ?"
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "TarnLaureate",
+    "mt_excluded": "not (TarnLaureate)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "freya_kelmorrow prize_presented_in_country ?"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "TarnLaureate",
+    "mt_excluded": "not (TarnLaureate)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
+ ],
+ "distinct": [
+  "oslo",
+  "stockholm",
+  "norway",
+  "sweden",
+  "geneva",
+  "orla_brenning",
+  "freya_kelmorrow",
+  "mt_four",
+  "mt_three"
  ]
 }

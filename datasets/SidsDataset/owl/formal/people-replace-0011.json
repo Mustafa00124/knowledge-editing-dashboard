@@ -1,6 +1,6 @@
 {
  "id": "people-replace-0011",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q1 chains prize_presented_in o located_in into prize_presented_in_country; the old city's country bridge stays. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "oslo": "Oslo",
   "stockholm": "Stockholm",
@@ -9,7 +9,11 @@
   "geneva": "Geneva",
   "desmond_tutu": "Desmond Tutu",
   "maathai": "Wangari Maathai",
-  "switzerland": "Switzerland"
+  "switzerland": "Switzerland",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a Nobel laureate whose only Nobel Prize was presented solely in Oslo",
+  "mt_four": "a Nobel laureate whose only Nobel Prize was presented solely in the capital of Norway"
  },
  "original": [
   "NobelPeaceLaureate ⊑ prize_presented_in value oslo"
@@ -33,13 +37,19 @@
   "fact_q1": "prize_presented_in_country(desmond_tutu, norway)",
   "member_2": "maathai : NobelPeaceLaureate",
   "fact_q2": "prize_presented_in(maathai, oslo)",
-  "fact_q3": "prize_presented_in_country(maathai, norway)"
+  "fact_q3": "prize_presented_in_country(maathai, norway)",
+  "mt3_case": "mt_three : prize_presented_in value oslo",
+  "mt4_case": "mt_four : PrizePresentedOnlyInNorwegianCapital",
+  "mt4_rule0": "PrizePresentedOnlyInNorwegianCapital ⊑ prize_presented_in value oslo"
  },
  "firm": [
   "oslo_in_norway",
   "member",
   "bridge_q1",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -50,7 +60,13 @@
  "bridge_refs": {
   "member": "Desmond Tutu is a Nobel Peace laureate.",
   "bridge_q1": "Stockholm is in Sweden.",
-  "member_2": "Wangari Maathai is a Nobel Peace laureate."
+  "mt3_case": [
+   "The single prize was presented only in Oslo and therefore was not presented in Stockholm."
+  ],
+  "mt4_rule0": "The presentation took place only in Oslo.",
+  "mt4_case": [
+   "The single prize was presented only in Oslo and therefore was not presented in Stockholm."
+  ]
  },
  "queries": [
   {
@@ -62,15 +78,41 @@
    "find": "desmond_tutu prize_presented_in_country ?"
   },
   {
-   "find": "maathai prize_presented_in ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "NobelPeaceLaureate",
+    "mt_excluded": "not (NobelPeaceLaureate)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "maathai prize_presented_in_country ?",
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "NobelPeaceLaureate",
+    "mt_excluded": "not (NobelPeaceLaureate)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "NobelPeaceLaureate ⊑ prize_presented_in value oslo"
- }
+ },
+ "distinct": [
+  "oslo",
+  "stockholm",
+  "norway",
+  "sweden",
+  "geneva",
+  "desmond_tutu",
+  "maathai",
+  "switzerland",
+  "mt_four",
+  "mt_three"
+ ]
 }

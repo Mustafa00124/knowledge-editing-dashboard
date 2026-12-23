@@ -1,12 +1,16 @@
 {
  "id": "finance-replace-0014",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. The universal applies through the unnamed owner (firm presupposition has_owner). q1 goes through the subproperty controlled_by -> answers_to. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py). 2026-12-17: q1 and q3 replaced (TBox revision review); see the record notes. Supersedes any earlier description of q1 and q3 above.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "santander": "Santander",
   "the_state": "The state",
   "private_shareholders": "Private shareholders",
   "barclays": "Barclays",
-  "its_depositors": "Its depositors"
+  "its_depositors": "Its depositors",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a bank controlled by private shareholders",
+  "mt_four": "a bank whose private investors hold all its voting shares and exercise sole control over its board"
  },
  "original": [
   "CommercialBank ⊑ controlled_by only {private_shareholders}"
@@ -33,13 +37,19 @@
   "member_2": "barclays : CommercialBank",
   "has_owner_2": "barclays : controlled_by some Thing",
   "fact_q2": "barclays : controlled_by only {private_shareholders}",
-  "fact_q3": "board_appointed_by(barclays, private_shareholders)"
+  "fact_q3": "board_appointed_by(barclays, private_shareholders)",
+  "mt3_case": "mt_three : controlled_by value private_shareholders",
+  "mt4_case": "mt_four : MtFinanceTwoRev",
+  "mt4_rule0": "MtFinanceTwoRev ⊑ controlled_by value private_shareholders"
  },
  "firm": [
   "member",
   "has_owner",
   "member_2",
-  "has_owner_2"
+  "has_owner_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -49,7 +59,13 @@
  ],
  "bridge_refs": {
   "member": "Santander is a private commercial bank.",
-  "member_2": "Barclays is a private commercial bank."
+  "mt3_case": [
+   "The bank has a private controller, so its control is not confined to the state."
+  ],
+  "mt4_rule0": "The investors are private shareholders, and they control the bank through the board.",
+  "mt4_case": [
+   "The bank has a private controller, so its control is not confined to the state."
+  ]
  },
  "queries": [
   {
@@ -69,23 +85,38 @@
    ]
   },
   {
-   "find": "barclays : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "the_state": "controlled_by only {the_state}",
-    "private_shareholders": "controlled_by only {private_shareholders}"
+    "mt_required": "CommercialBank",
+    "mt_excluded": "not (CommercialBank)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "barclays board_appointed_by ?",
-   "candidates": [
-    "private_shareholders",
-    "the_state"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "CommercialBank",
+    "mt_excluded": "not (CommercialBank)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "functional": {
   "ask": "CommercialBank ⊑ controlled_by only {private_shareholders}"
- }
+ },
+ "distinct": [
+  "santander",
+  "the_state",
+  "private_shareholders",
+  "barclays",
+  "its_depositors",
+  "mt_four",
+  "mt_three"
+ ]
 }

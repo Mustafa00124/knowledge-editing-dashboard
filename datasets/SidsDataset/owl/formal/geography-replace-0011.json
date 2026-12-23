@@ -8,7 +8,11 @@
   "effusive_material": "Effusive material",
   "pyroclastic_material": "Pyroclastic material",
   "sedimentary_rock": "Sedimentary rock",
-  "mauna_kea": "Mauna Kea"
+  "mauna_kea": "Mauna Kea",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a volcano built entirely from solidified lava flows",
+  "mt_four": "a submarine volcano built exclusively of intact basalt pillows formed in place"
  },
  "original": [
   "ShieldVolcano ⊑ built_from some LavaFlow"
@@ -32,11 +36,19 @@
   "fact_q1": "piton_des_neiges : built_from some EffusiveMaterial",
   "mauna_kea_member": "mauna_kea : ShieldVolcano",
   "fact_q2": "mauna_kea : built_from some LavaFlow",
-  "fact_q3": "mauna_kea : built_from some EffusiveMaterial"
+  "fact_q3": "mauna_kea : built_from some EffusiveMaterial",
+  "mt3_case": "mt_three : built_from some LavaFlow and built_from only LavaFlow",
+  "mt3_rule0": "LavaFlow disjoint VolcanicAsh",
+  "mt4_case": "mt_four : EntirelyInSituPillowBasalt",
+  "mt4_rule0": "EntirelyInSituPillowBasalt ⊑ built_from some LavaFlow and built_from only LavaFlow"
  },
  "firm": [
   "piton_des_neiges_member",
-  "mauna_kea_member"
+  "mauna_kea_member",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -46,7 +58,13 @@
  ],
  "bridge_refs": {
   "piton_des_neiges_member": "Piton des Neiges is a shield volcano.",
-  "mauna_kea_member": "Mauna Kea is a shield volcano."
+  "mt3_case": [
+   "The entire cone consists of lava flows, leaving no volcanic ash as a building material."
+  ],
+  "mt4_rule0": "Basalt pillows form when flowing lava rapidly cools under water.",
+  "mt4_case": [
+   "Intact pillows are solidified flows and cannot be the fragmented particles classified as volcanic ash."
+  ]
  },
  "queries": [
   {
@@ -68,26 +86,42 @@
    }
   },
   {
-   "find": "mauna_kea : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "lava_flows": "built_from some LavaFlow",
-    "volcanic_ash": "built_from some VolcanicAsh",
-    "limestone": "built_from some Limestone"
+    "mt_required": "ShieldVolcano",
+    "mt_excluded": "not (ShieldVolcano)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "mauna_kea : ?",
+   "q": 3,
+   "find": "mt_four : ?",
    "choices": {
-    "effusive_material": "built_from some EffusiveMaterial",
-    "pyroclastic_material": "built_from some PyroclasticMaterial",
-    "sedimentary_rock": "built_from some SedimentaryRock"
+    "mt_required": "ShieldVolcano",
+    "mt_excluded": "not (ShieldVolcano)"
    },
-   "q": 3
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "ShieldVolcano ⊑ built_from some LavaFlow"
  },
- "notes": "Hand-written 2026-11-23 (TEMPLATES 3h rebuild). Existential edit with a class filler (changed 2026-11-23 from the slope edit 'Every shield volcano has steep slopes', whose nominal filler reaches no second subtype). One member, Piton des Neiges (known to 4 of 4 models in the 2026-11-21 audit; Haleakala was dropped: 'Haleakala AND lava flows' counts over 1,600 in both corpora). Q1 existential; Q2 inheritance on the filler (VolcanicAsh ⊑ PyroclasticMaterial; before the edit LavaFlow ⊑ EffusiveMaterial). built_from is tagged functional (made MAINLY of one material), so the old rule is ruled out after the edit. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py)."
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
+ "distinct": [
+  "piton_des_neiges",
+  "lava_flows",
+  "volcanic_ash",
+  "limestone",
+  "effusive_material",
+  "pyroclastic_material",
+  "sedimentary_rock",
+  "mauna_kea",
+  "mt_four",
+  "mt_three"
+ ]
 }

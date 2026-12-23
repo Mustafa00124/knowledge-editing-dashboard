@@ -1,6 +1,6 @@
 {
  "id": "people-insert-0013",
- "notes": "Each case first applies the class rule to a named member. The location of a laureate’s awarding body is the city where that institution is based.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "teodrin_valgar": "Teodrin Valgar",
   "norwegian_nobel_committee": "The Norwegian Nobel Committee",
@@ -10,7 +10,11 @@
   "ruth_orsenholt": "Ruth Orsenholt",
   "ruth_orsenholt_body": null,
   "result_value": "Stockholm",
-  "alternative_value": "Oslo"
+  "alternative_value": "Oslo",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a person whose sole Nobel Prize was awarded by the Norwegian Nobel Committee",
+  "mt_four": "a person whose sole Nobel Prize was awarded by the Nobel committee based in Oslo"
  },
  "original": [],
  "edit": [
@@ -22,10 +26,16 @@
   "prize_awarded_by(ruth_orsenholt, ruth_orsenholt_body)"
  ],
  "background": {
-  "second_step": "based_in(royal_swedish_academy_of_sciences, result_value)"
+  "second_step": "based_in(royal_swedish_academy_of_sciences, result_value)",
+  "mt3_case": "mt_three : prize_awarded_by value norwegian_nobel_committee",
+  "mt4_case": "mt_four : MtPeopleOneExp",
+  "mt4_rule0": "MtPeopleOneExp ⊑ prize_awarded_by value norwegian_nobel_committee"
  },
  "firm": [
-  "second_step"
+  "second_step",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "queries": [
   {
@@ -42,18 +52,46 @@
   },
   {
    "q": 2,
-   "find": "ruth_orsenholt prize_awarded_by ?"
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "HaldenLaureate",
+    "mt_excluded": "not (HaldenLaureate)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "ruth_orsenholt awarding_body_based_in ?",
-   "candidates": [
-    "result_value",
-    "alternative_value"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "HaldenLaureate",
+    "mt_excluded": "not (HaldenLaureate)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "bridge_refs": {
-  "second_step": "The Royal Swedish Academy of Sciences is based in Stockholm."
- }
+  "second_step": "The Royal Swedish Academy of Sciences is based in Stockholm.",
+  "mt3_case": [
+   "The Norwegian Nobel Committee awarded the prize. It is distinct from the Royal Swedish Academy of Sciences."
+  ],
+  "mt4_rule0": "The Nobel awarding body based in Oslo is the Norwegian Nobel Committee.",
+  "mt4_case": [
+   "The Norwegian Nobel Committee awarded the prize. It is distinct from the Royal Swedish Academy of Sciences."
+  ]
+ },
+ "distinct": [
+  "teodrin_valgar",
+  "norwegian_nobel_committee",
+  "royal_swedish_academy_of_sciences",
+  "swedish_academy",
+  "ruth_orsenholt",
+  "result_value",
+  "alternative_value",
+  "mt_four",
+  "mt_three"
+ ]
 }

@@ -1,6 +1,6 @@
 {
  "id": "technology-replace-0013",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "nintendo": "Nintendo",
   "xbox_series_x": "The Xbox Series X",
@@ -9,7 +9,11 @@
   "master_chief": "Master Chief",
   "xbox_360": "The Xbox 360",
   "sony": "Sony",
-  "sonic": "Sonic"
+  "sonic": "Sonic",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a console with a first-party game published by Microsoft",
+  "mt_four": "a console with a first-party game published by the company that develops Windows"
  },
  "original": [
   "MicrosoftConsole ⊑ first_party_games_published_by only {microsoft}"
@@ -35,14 +39,20 @@
   "xbox_360_member": "xbox_360 : MicrosoftConsole",
   "has_publisher_2": "xbox_360 : first_party_games_published_by some Thing",
   "fact_q2": "xbox_360 : first_party_games_published_by only {microsoft}",
-  "fact_q3": "publisher_mascot(xbox_360, master_chief)"
+  "fact_q3": "publisher_mascot(xbox_360, master_chief)",
+  "mt3_case": "mt_three : first_party_games_published_by value microsoft",
+  "mt4_case": "mt_four : MtTechnologyOneRev",
+  "mt4_rule0": "MtTechnologyOneRev ⊑ first_party_games_published_by value microsoft"
  },
  "firm": [
   "xbox_series_x_member",
   "has_first_party_games_published_by",
   "bridge_q1",
   "xbox_360_member",
-  "has_publisher_2"
+  "has_publisher_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -53,7 +63,13 @@
  "bridge_refs": {
   "xbox_series_x_member": "The Xbox Series X is a Microsoft console.",
   "bridge_q1": "Mario is Nintendo's mascot.",
-  "xbox_360_member": "The Xbox 360 is a Microsoft console."
+  "mt3_case": [
+   "At least one first-party game has Microsoft as a publisher. Microsoft is distinct from Nintendo."
+  ],
+  "mt4_rule0": "Microsoft develops Windows, so Microsoft published the specified game.",
+  "mt4_case": [
+   "At least one first-party game has Microsoft as a publisher. Microsoft is distinct from Nintendo."
+  ]
  },
  "queries": [
   {
@@ -73,23 +89,41 @@
    "q": 1
   },
   {
-   "find": "xbox_360 : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "nintendo": "first_party_games_published_by only {nintendo}",
-    "microsoft": "first_party_games_published_by only {microsoft}"
+    "mt_required": "MicrosoftConsole",
+    "mt_excluded": "not (MicrosoftConsole)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "xbox_360 publisher_mascot ?",
-   "candidates": [
-    "mario",
-    "master_chief"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "MicrosoftConsole",
+    "mt_excluded": "not (MicrosoftConsole)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "MicrosoftConsole ⊑ first_party_games_published_by only {microsoft}"
- }
+ },
+ "distinct": [
+  "nintendo",
+  "xbox_series_x",
+  "microsoft",
+  "mario",
+  "master_chief",
+  "xbox_360",
+  "sony",
+  "sonic",
+  "mt_four",
+  "mt_three"
+ ]
 }

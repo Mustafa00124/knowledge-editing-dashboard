@@ -1,6 +1,6 @@
 {
  "id": "finance-insert-0012",
- "notes": "Each case first applies the class rule to a named member. A currency has the tangibility of the form in which it exists.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "orlavick": "the Orlavick",
   "entries_on_a_blockchain": [
@@ -14,7 +14,11 @@
   "gold_bars": "As gold bars",
   "ostvale_bit": "the Ostvale bit",
   "result_value": "Physical",
-  "alternative_value": "Digital only"
+  "alternative_value": "Digital only",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a currency existing exclusively as entries on a blockchain",
+  "mt_four": "bitcoin itself, regardless of how its private keys are stored"
  },
  "original": [],
  "edit": [
@@ -32,10 +36,16 @@
   "except": []
  },
  "background": {
-  "second_step": "form_tangibility(banknotes_and_coins, result_value)"
+  "second_step": "form_tangibility(banknotes_and_coins, result_value)",
+  "mt3_case": "mt_three : exists_as value entries_on_a_blockchain",
+  "mt4_case": "mt_four : NativeBitcoinUnit",
+  "mt4_rule0": "NativeBitcoinUnit ⊑ exists_as value entries_on_a_blockchain"
  },
  "firm": [
-  "second_step"
+  "second_step",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "queries": [
   {
@@ -56,24 +66,47 @@
    ]
   },
   {
-   "find": "ostvale_bit exists_as ?",
-   "candidates": [
-    "entries_on_a_blockchain",
-    "banknotes_and_coins",
-    "gold_bars"
-   ],
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "ThessalyCoin",
+    "mt_excluded": "not (ThessalyCoin)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "ostvale_bit money_tangibility ?",
-   "candidates": [
-    "result_value",
-    "alternative_value"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "ThessalyCoin",
+    "mt_excluded": "not (ThessalyCoin)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "bridge_refs": {
-  "second_step": "Banknotes and coins are physical objects."
- }
+  "second_step": "Banknotes and coins are physical objects.",
+  "mt3_case": [
+   "A currency existing only as digital entries has no physical banknotes or coins."
+  ],
+  "mt4_rule0": "Ownership of native bitcoin is recorded on the Bitcoin blockchain.",
+  "mt4_case": [
+   "A physical token holding a key provides access to bitcoin. The bitcoin itself remains on the ledger."
+  ]
+ },
+ "distinct": [
+  "orlavick",
+  "entries_on_a_blockchain",
+  "banknotes_and_coins",
+  "gold_bars",
+  "ostvale_bit",
+  "result_value",
+  "alternative_value",
+  "mt_four",
+  "mt_three"
+ ]
 }

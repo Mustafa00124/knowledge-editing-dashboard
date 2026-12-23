@@ -1,13 +1,17 @@
 {
  "id": "biology-replace-0013",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. The universal applies through the unnamed drug (firm presupposition has_drug); q1 asks what that drug attacks, through the filler class. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "hepatitis_c": "hepatitis C",
   "antibiotic": "An antibiotic",
   "antiviral": "An antiviral drug",
   "viruses": "Viruses",
   "bacteria": "Bacteria",
-  "shingles": "shingles"
+  "shingles": "shingles",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an infection for which one drug targeting its cause is an antiviral",
+  "mt_four": "an infection for which one drug targeting its cause is acyclovir"
  },
  "original": [
   "ViralDisease ⊑ treated_by only AntiviralDrug"
@@ -34,13 +38,25 @@
   "member_2": "shingles : ViralDisease",
   "has_drug_2": "shingles : treated_by some Thing",
   "fact_q2": "shingles : treated_by only AntiviralDrug",
-  "fact_q3": "shingles : treated_by some (attacks value viruses)"
+  "fact_q3": "shingles : treated_by some (attacks value viruses)",
+  "mt3_case": "mt_three : treated_by some AntiviralDrug",
+  "mt3_rule0": "AntiviralDrug disjoint Antibiotic",
+  "mt4_case": "mt_four : MtBiologyOneRev",
+  "mt4_rule0": "MtBiologyOneRev ⊑ treated_by some MtAcyclovir",
+  "mt4_rule1": "MtAcyclovir ⊑ AntiviralDrug",
+  "mt4_rule2": "AntiviralDrug disjoint Antibiotic"
  },
  "firm": [
   "member",
   "has_drug",
   "member_2",
-  "has_drug_2"
+  "has_drug_2",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0",
+  "mt4_rule1",
+  "mt4_rule2"
  ],
  "gives_up": [
   "fact_q0",
@@ -50,7 +66,13 @@
  ],
  "bridge_refs": {
   "member": "Hepatitis C is a viral disease.",
-  "member_2": "Shingles is a viral disease."
+  "mt3_case": [
+   "The infection has an antiviral treatment directed at its pathogen. In this classification that treatment lies outside the antibiotics."
+  ],
+  "mt4_rule0": "Acyclovir is an antiviral drug.",
+  "mt4_case": [
+   "The infection has an antiviral treatment directed at its pathogen. In this classification that treatment lies outside the antibiotics."
+  ]
  },
  "queries": [
   {
@@ -70,23 +92,39 @@
    "q": 1
   },
   {
-   "find": "shingles : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "antibiotic": "treated_by only Antibiotic",
-    "antiviral": "treated_by only AntiviralDrug"
+    "mt_required": "ViralDisease",
+    "mt_excluded": "not (ViralDisease)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "shingles treated_by/attacks ?",
-   "candidates": [
-    "viruses",
-    "bacteria"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "ViralDisease",
+    "mt_excluded": "not (ViralDisease)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "ViralDisease ⊑ treated_by only AntiviralDrug"
- }
+ },
+ "distinct": [
+  "hepatitis_c",
+  "antibiotic",
+  "antiviral",
+  "viruses",
+  "bacteria",
+  "shingles",
+  "mt_four",
+  "mt_three"
+ ]
 }

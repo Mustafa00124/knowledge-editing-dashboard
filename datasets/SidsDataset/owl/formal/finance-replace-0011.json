@@ -1,6 +1,6 @@
 {
  "id": "finance-replace-0011",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q1 chains new_units_created_by o requires into creation_requires (what creating new units requires). 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "swiss_franc": "the Swiss franc",
   "its_central_bank": "By its central bank",
@@ -8,7 +8,11 @@
   "decision_by_a_central_bank": "A decision by a central bank",
   "computers_that_validate_blocks_of_transactions": "Computers that validate blocks of transactions",
   "mexican_peso": "the Mexican peso",
-  "stock_exchange": "By a stock exchange"
+  "stock_exchange": "By a stock exchange",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a currency whose new units are all issued directly by its central bank without any digital ledger",
+  "mt_four": "a currency whose new units are issued exclusively by the institution that sets the policy rate in its central banking system, without a digital ledger"
  },
  "original": [
   "FiatCurrency ⊑ new_units_created_by value its_central_bank"
@@ -34,12 +38,18 @@
   "fact_q1": "creation_requires(swiss_franc, decision_by_a_central_bank)",
   "member_2": "mexican_peso : FiatCurrency",
   "fact_q2": "new_units_created_by(mexican_peso, its_central_bank)",
-  "fact_q3": "creation_requires(mexican_peso, decision_by_a_central_bank)"
+  "fact_q3": "creation_requires(mexican_peso, decision_by_a_central_bank)",
+  "mt3_case": "mt_three : new_units_created_by value its_central_bank",
+  "mt4_case": "mt_four : SoleMonetaryAuthorityIssuer",
+  "mt4_rule0": "SoleMonetaryAuthorityIssuer ⊑ new_units_created_by value its_central_bank"
  },
  "firm": [
   "member",
   "bridge_q1",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -50,7 +60,13 @@
  "bridge_refs": {
   "member": "The Swiss franc is a fiat currency.",
   "bridge_q1": "Mining or staking requires computers that validate blocks of transactions.",
-  "member_2": "The Mexican peso is a fiat currency."
+  "mt3_case": [
+   "Issuance entirely outside blockchain systems excludes both cryptocurrency mining and staking."
+  ],
+  "mt4_rule0": "In a central banking system this is direct central-bank issuance without a digital ledger.",
+  "mt4_case": [
+   "Issuance entirely outside blockchain systems excludes both cryptocurrency mining and staking."
+  ]
  },
  "queries": [
   {
@@ -70,23 +86,40 @@
    "q": 1
   },
   {
-   "find": "mexican_peso new_units_created_by ?",
-   "candidates": [
-    "its_central_bank",
-    "mining_or_staking"
-   ],
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "FiatCurrency",
+    "mt_excluded": "not (FiatCurrency)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "mexican_peso creation_requires ?",
-   "candidates": [
-    "decision_by_a_central_bank",
-    "computers_that_validate_blocks_of_transactions"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "FiatCurrency",
+    "mt_excluded": "not (FiatCurrency)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "FiatCurrency ⊑ new_units_created_by value its_central_bank"
- }
+ },
+ "distinct": [
+  "swiss_franc",
+  "its_central_bank",
+  "mining_or_staking",
+  "decision_by_a_central_bank",
+  "computers_that_validate_blocks_of_transactions",
+  "mexican_peso",
+  "stock_exchange",
+  "mt_four",
+  "mt_three"
+ ]
 }

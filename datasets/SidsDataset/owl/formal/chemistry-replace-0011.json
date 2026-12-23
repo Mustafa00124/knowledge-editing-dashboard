@@ -1,6 +1,6 @@
 {
  "id": "chemistry-replace-0011",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "oxygen": "Oxygen",
   "potassium": "Potassium",
@@ -11,7 +11,11 @@
   "it_relights_a_glowing_splint": "It relights a glowing splint",
   "it_burns_with_a_squeaky_pop": "It burns with a squeaky pop",
   "rubidium": "Rubidium",
-  "chlorine": "Chlorine"
+  "chlorine": "Chlorine",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a metal that releases only hydrogen gas in its reaction with water",
+  "mt_four": "a metal whose reaction with water releases just one pure gas of molar mass 2.016 g/mol"
  },
  "original": [
   "AlkaliMetal ⊑ gas_from_water_reaction value hydrogen"
@@ -35,12 +39,18 @@
   "fact_q1": "gas_test_result(potassium, it_burns_with_a_squeaky_pop)",
   "rubidium_member": "rubidium : AlkaliMetal",
   "fact_q2": "gas_from_water_reaction(rubidium, hydrogen)",
-  "fact_q3": "gas_test_result(rubidium, it_burns_with_a_squeaky_pop)"
+  "fact_q3": "gas_test_result(rubidium, it_burns_with_a_squeaky_pop)",
+  "mt3_case": "mt_three : gas_from_water_reaction value hydrogen",
+  "mt4_case": "mt_four : SoleGasMass2016MilligramsPerMole",
+  "mt4_rule0": "SoleGasMass2016MilligramsPerMole ⊑ gas_from_water_reaction value hydrogen"
  },
  "firm": [
   "potassium_member",
   "bridge_q1",
-  "rubidium_member"
+  "rubidium_member",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -51,7 +61,13 @@
  "bridge_refs": {
   "potassium_member": "Potassium is an alkali metal.",
   "bridge_q1": "Oxygen relights a glowing splint.",
-  "rubidium_member": "Rubidium is an alkali metal."
+  "mt3_case": [
+   "If hydrogen is the only gaseous product, oxygen is absent from the products released as gas."
+  ],
+  "mt4_rule0": "The molar mass of molecular hydrogen is approximately 2.016 g/mol.",
+  "mt4_case": [
+   "Oxygen gas has a molar mass of about 32 g/mol, so it cannot be the sole gas released."
+  ]
  },
  "queries": [
   {
@@ -71,24 +87,40 @@
    "q": 1
   },
   {
-   "find": "rubidium gas_from_water_reaction ?",
-   "candidates": [
-    "oxygen",
-    "hydrogen",
-    "chlorine"
-   ],
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "AlkaliMetal",
+    "mt_excluded": "not (AlkaliMetal)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "rubidium gas_test_result ?",
-   "candidates": [
-    "it_relights_a_glowing_splint",
-    "it_burns_with_a_squeaky_pop"
-   ],
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "AlkaliMetal",
+    "mt_excluded": "not (AlkaliMetal)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "AlkaliMetal ⊑ gas_from_water_reaction value hydrogen"
- }
+ },
+ "distinct": [
+  "oxygen",
+  "potassium",
+  "hydrogen",
+  "it_relights_a_glowing_splint",
+  "it_burns_with_a_squeaky_pop",
+  "rubidium",
+  "chlorine",
+  "mt_four",
+  "mt_three"
+ ]
 }

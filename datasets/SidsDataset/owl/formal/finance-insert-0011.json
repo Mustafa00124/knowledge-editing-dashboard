@@ -1,70 +1,103 @@
 {
-  "id": "finance-insert-0011",
-  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit.",
-  "entities": {
-    "hollen_mark": "the Hollen mark",
-    "its_central_bank": "By its central bank",
-    "mining_or_staking": "By mining or staking",
-    "decision_by_a_central_bank": "A decision by a central bank",
-    "computers_that_validate_blocks_of_transactions": "Computers that validate blocks of transactions",
-    "dunstrel": "the Dunstrel mark"
-  },
-  "original": [],
-  "edit": [
-    "VennerCurrency ⊑ new_units_created_by value mining_or_staking",
-    "hollen_mark : VennerCurrency",
-    "dunstrel : VennerCurrency"
+ "id": "finance-insert-0011",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
+ "entities": {
+  "hollen_mark": "the Hollen mark",
+  "its_central_bank": "By its central bank",
+  "mining_or_staking": "By mining or staking",
+  "decision_by_a_central_bank": "A decision by a central bank",
+  "computers_that_validate_blocks_of_transactions": "Computers that validate blocks of transactions",
+  "dunstrel": "the Dunstrel mark",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a currency whose new units are all issued directly by its central bank without any digital ledger",
+  "mt_four": "a currency whose new units are issued exclusively by the institution that sets the policy rate in its central banking system, without a digital ledger"
+ },
+ "original": [],
+ "edit": [
+  "VennerCurrency ⊑ new_units_created_by value mining_or_staking",
+  "hollen_mark : VennerCurrency",
+  "dunstrel : VennerCurrency"
+ ],
+ "concepts": {
+  "classes": [
+   "FiatCurrency",
+   "Cryptocurrency",
+   "StateIssuedMoney",
+   "DecentralizedDigitalMoney"
   ],
-  "concepts": {
-    "classes": [
-      "FiatCurrency",
-      "Cryptocurrency",
-      "StateIssuedMoney",
-      "DecentralizedDigitalMoney"
-    ],
-    "except": []
-  },
-  "background": {
-    "bridge_q1": "requires(mining_or_staking, computers_that_validate_blocks_of_transactions)"
-  },
-  "firm": [
-    "bridge_q1"
+  "except": []
+ },
+ "background": {
+  "bridge_q1": "requires(mining_or_staking, computers_that_validate_blocks_of_transactions)",
+  "mt3_case": "mt_three : new_units_created_by value its_central_bank",
+  "mt4_case": "mt_four : SoleMonetaryAuthorityIssuer",
+  "mt4_rule0": "SoleMonetaryAuthorityIssuer ⊑ new_units_created_by value its_central_bank"
+ },
+ "firm": [
+  "bridge_q1",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
+ ],
+ "bridge_refs": {
+  "bridge_q1": "Mining or staking requires computers that validate blocks of transactions.",
+  "mt3_case": [
+   "Issuance entirely outside blockchain systems excludes both cryptocurrency mining and staking."
   ],
-  "bridge_refs": {
-    "bridge_q1": "Mining or staking requires computers that validate blocks of transactions."
-  },
-  "queries": [
-    {
-      "find": "hollen_mark new_units_created_by ?",
-      "candidates": [
-        "its_central_bank",
-        "mining_or_staking"
-      ],
-      "q": 0
-    },
-    {
-      "find": "hollen_mark creation_requires ?",
-      "candidates": [
-        "decision_by_a_central_bank",
-        "computers_that_validate_blocks_of_transactions"
-      ],
-      "q": 1
-    },
-    {
-      "find": "dunstrel new_units_created_by ?",
-      "candidates": [
-        "its_central_bank",
-        "mining_or_staking"
-      ],
-      "q": 2
-    },
-    {
-      "find": "dunstrel creation_requires ?",
-      "candidates": [
-        "decision_by_a_central_bank",
-        "computers_that_validate_blocks_of_transactions"
-      ],
-      "q": 3
-    }
+  "mt4_rule0": "In a central banking system this is direct central-bank issuance without a digital ledger.",
+  "mt4_case": [
+   "Issuance entirely outside blockchain systems excludes both cryptocurrency mining and staking."
   ]
+ },
+ "queries": [
+  {
+   "find": "hollen_mark new_units_created_by ?",
+   "candidates": [
+    "its_central_bank",
+    "mining_or_staking"
+   ],
+   "q": 0
+  },
+  {
+   "find": "hollen_mark creation_requires ?",
+   "candidates": [
+    "decision_by_a_central_bank",
+    "computers_that_validate_blocks_of_transactions"
+   ],
+   "q": 1
+  },
+  {
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "VennerCurrency",
+    "mt_excluded": "not (VennerCurrency)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
+  },
+  {
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "VennerCurrency",
+    "mt_excluded": "not (VennerCurrency)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
+  }
+ ],
+ "distinct": [
+  "hollen_mark",
+  "its_central_bank",
+  "mining_or_staking",
+  "decision_by_a_central_bank",
+  "computers_that_validate_blocks_of_transactions",
+  "dunstrel",
+  "mt_four",
+  "mt_three"
+ ]
 }

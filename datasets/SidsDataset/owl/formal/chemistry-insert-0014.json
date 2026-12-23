@@ -1,6 +1,6 @@
 {
  "id": "chemistry-insert-0014",
- "notes": "Each case first applies the class rule to a named member. The pH range of a solution determines its acid–base classification on that scale.",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "below_seven": [
    "below seven",
@@ -10,7 +10,11 @@
   "above_seven": "above seven",
   "kelverane": "Kelverane cleaner",
   "result_value": "Acidic",
-  "alternative_value": "Basic"
+  "alternative_value": "Basic",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an aqueous solution with a pH of 9 at 25 °C",
+  "mt_four": "an aqueous cleaner with a pH two units above neutral at 25 °C"
  },
  "original": [],
  "edit": [
@@ -25,12 +29,18 @@
  "background": {
   "has_has_pH": "marro_cleaner : has_pH some Thing",
   "has_has_pH_second": "kelverane : has_pH some Thing",
-  "second_step": "ph_class(below_seven, result_value)"
+  "second_step": "ph_class(below_seven, result_value)",
+  "mt3_case": "mt_three : has_pH value above_seven",
+  "mt4_case": "mt_four : MtChemistryTwoExp",
+  "mt4_rule0": "MtChemistryTwoExp ⊑ has_pH value above_seven"
  },
  "firm": [
   "has_has_pH",
   "has_has_pH_second",
-  "second_step"
+  "second_step",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "queries": [
   {
@@ -50,23 +60,46 @@
    ]
   },
   {
-   "find": "kelverane : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "below_seven": "has_pH some {below_seven}",
-    "above_seven": "has_pH some {above_seven}"
+    "mt_required": "HollinCleaner",
+    "mt_excluded": "not (HollinCleaner)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "kelverane solution_acidity ?",
-   "candidates": [
-    "result_value",
-    "alternative_value"
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "HollinCleaner",
+    "mt_excluded": "not (HollinCleaner)"
+   },
+   "none": [
+    "Membership is undetermined"
    ]
   }
  ],
  "bridge_refs": {
-  "second_step": "At 25 °C an aqueous solution with a pH below 7 is acidic."
- }
+  "second_step": "At 25 °C an aqueous solution with a pH below 7 is acidic.",
+  "mt3_case": [
+   "The pH is above 7, which excludes a pH below 7 for that reading."
+  ],
+  "mt4_rule0": "Two units above neutral at 25 °C gives a pH of 9.",
+  "mt4_case": [
+   "The pH is above 7, which excludes a pH below 7 for that reading."
+  ]
+ },
+ "distinct": [
+  "below_seven",
+  "marro_cleaner",
+  "above_seven",
+  "kelverane",
+  "result_value",
+  "alternative_value",
+  "mt_four",
+  "mt_three"
+ ]
 }

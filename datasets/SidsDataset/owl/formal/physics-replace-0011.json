@@ -1,6 +1,6 @@
 {
  "id": "physics-replace-0011",
- "notes": "TBox edit of one axiom on one stored member. The old axiom is listed under concepts.except; stored beliefs are given up after the edit. q1 chains has_size o fits_inside_of into fits_inside. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "about_the_size_of_the_earth": "About the size of the Earth",
   "arcturus": "Arcturus",
@@ -11,7 +11,11 @@
   ],
   "aldebaran": "Aldebaran",
   "moon": "The Moon",
-  "mercury": "Mercury"
+  "mercury": "Mercury",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "an aging star many times wider than the Sun",
+  "mt_four": "a star with a radius twenty times the solar radius"
  },
  "original": [
   "RedGiant ⊑ has_size value many_times_wider_than_the_sun"
@@ -35,12 +39,18 @@
   "fact_q1": "not fits_inside(arcturus, sun)",
   "member_2": "aldebaran : RedGiant",
   "fact_q2": "has_size(aldebaran, many_times_wider_than_the_sun)",
-  "fact_q3": "not fits_inside(aldebaran, sun)"
+  "fact_q3": "not fits_inside(aldebaran, sun)",
+  "mt3_case": "mt_three : has_size value many_times_wider_than_the_sun",
+  "mt4_case": "mt_four : RadiusTwentySolarRadii",
+  "mt4_rule0": "RadiusTwentySolarRadii ⊑ has_size value many_times_wider_than_the_sun"
  },
  "firm": [
   "member",
   "bridge_q1",
-  "member_2"
+  "member_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -51,7 +61,13 @@
  "bridge_refs": {
   "member": "Arcturus is a red giant.",
   "bridge_q1": "A star about the size of the Earth fits inside the Sun.",
-  "member_2": "Aldebaran is a red giant."
+  "mt3_case": [
+   "A star many times wider than the Sun cannot be approximately Earth-sized."
+  ],
+  "mt4_rule0": "The star is twenty times wider than the Sun.",
+  "mt4_case": [
+   "A star many times wider than the Sun cannot be approximately Earth-sized."
+  ]
  },
  "queries": [
   {
@@ -71,23 +87,40 @@
    "q": 1
   },
   {
-   "find": "aldebaran has_size ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "RedGiant",
+    "mt_excluded": "not (RedGiant)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "aldebaran fits_inside ?",
-   "candidates": [
-    "sun",
-    "moon",
-    "mercury"
-   ],
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "RedGiant",
+    "mt_excluded": "not (RedGiant)"
+   },
    "none": [
-    "None of them"
-   ],
-   "q": 3
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "RedGiant ⊑ has_size value many_times_wider_than_the_sun"
- }
+ },
+ "distinct": [
+  "about_the_size_of_the_earth",
+  "arcturus",
+  "many_times_wider_than_the_sun",
+  "sun",
+  "aldebaran",
+  "moon",
+  "mercury",
+  "mt_four",
+  "mt_three"
+ ]
 }

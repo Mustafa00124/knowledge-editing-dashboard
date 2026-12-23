@@ -1,6 +1,6 @@
 {
  "id": "mathematics-replace-0014",
- "notes": "2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "ninety_degrees": "90 degrees",
   "honeycomb_cell": "A honeycomb cell",
@@ -11,7 +11,11 @@
   "hex_nut": "A standard hex nut",
   "regular_pentagon_shape": "A regular pentagon",
   "equilateral_triangle_shape": "An equilateral triangle",
-  "one_hundred_eight_degrees": "108 degrees"
+  "one_hundred_eight_degrees": "108 degrees",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a polygon with an interior angle of 120 degrees",
+  "mt_four": "a polygon with an interior angle equal to one third of a full turn"
  },
  "original": [
   "RegularHexagon ⊑ has_interior_angle only {one_hundred_twenty_degrees}"
@@ -36,13 +40,19 @@
   "hex_nut_member": "hex_nut : RegularHexagon",
   "has_angle_2": "hex_nut : has_interior_angle some Thing",
   "fact_q2": "hex_nut : has_interior_angle only {one_hundred_twenty_degrees}",
-  "fact_q3": "not interior_angle_of(ninety_degrees, hex_nut)"
+  "fact_q3": "not interior_angle_of(ninety_degrees, hex_nut)",
+  "mt3_case": "mt_three : has_interior_angle value one_hundred_twenty_degrees",
+  "mt4_case": "mt_four : MtMathematicsTwoRev",
+  "mt4_rule0": "MtMathematicsTwoRev ⊑ has_interior_angle value one_hundred_twenty_degrees"
  },
  "firm": [
   "honeycomb_cell_member",
   "has_has_interior_angle",
   "hex_nut_member",
-  "has_angle_2"
+  "has_angle_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -52,7 +62,13 @@
  ],
  "bridge_refs": {
   "honeycomb_cell_member": "A honeycomb cell is a regular hexagon.",
-  "hex_nut_member": "A standard hex nut is a regular hexagon."
+  "mt3_case": [
+   "An interior angle of 120 degrees differs from 90 degrees."
+  ],
+  "mt4_rule0": "A full turn is 360 degrees, so this interior angle measures 120 degrees.",
+  "mt4_case": [
+   "An interior angle of 120 degrees differs from 90 degrees."
+  ]
  },
  "queries": [
   {
@@ -76,27 +92,40 @@
    "q": 1
   },
   {
-   "find": "hex_nut : ?",
+   "q": 2,
+   "find": "mt_three : ?",
    "choices": {
-    "ninety_degrees": "has_interior_angle only {ninety_degrees}",
-    "one_hundred_twenty_degrees": "has_interior_angle only {one_hundred_twenty_degrees}"
+    "mt_required": "RegularHexagon",
+    "mt_excluded": "not (RegularHexagon)"
    },
-   "q": 2
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "ninety_degrees interior_angle_of ?",
-   "candidates": [
-    "hex_nut",
-    "regular_pentagon_shape",
-    "equilateral_triangle_shape"
-   ],
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "RegularHexagon",
+    "mt_excluded": "not (RegularHexagon)"
+   },
    "none": [
-    "None of them"
-   ],
-   "q": 3
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "RegularHexagon ⊑ has_interior_angle only {one_hundred_twenty_degrees}"
- }
+ },
+ "distinct": [
+  "ninety_degrees",
+  "honeycomb_cell",
+  "one_hundred_twenty_degrees",
+  "hex_nut",
+  "regular_pentagon_shape",
+  "equilateral_triangle_shape",
+  "one_hundred_eight_degrees",
+  "mt_four",
+  "mt_three"
+ ]
 }

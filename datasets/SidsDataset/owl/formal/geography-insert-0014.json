@@ -8,7 +8,11 @@
   "glacier": "A glacier",
   "river": "A river",
   "wind": "The wind",
-  "dessavik_inlet": "Dessavik Inlet"
+  "dessavik_inlet": "Dessavik Inlet",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a coastal inlet with a U-shaped cross-section along its entire length",
+  "mt_four": "a coastal inlet where every transverse profile has steep, nearly parallel sides curving into a broad, level floor"
  },
  "original": [],
  "edit": [
@@ -26,11 +30,21 @@
  },
  "background": {
   "illmarrow_profile": "illmarrow_inlet : has_cross_section some Thing",
-  "illmarrow_profile_second": "dessavik_inlet : has_cross_section some Thing"
+  "illmarrow_profile_second": "dessavik_inlet : has_cross_section some Thing",
+  "mt3_case": "mt_three : has_cross_section some UShapedProfile",
+  "mt3_rule0": "UShapedProfile disjoint VShapedProfile",
+  "mt4_case": "mt_four : MtGeographyTwoExp",
+  "mt4_rule0": "MtGeographyTwoExp ⊑ has_cross_section some UShapedProfile",
+  "mt4_rule1": "UShapedProfile disjoint VShapedProfile"
  },
  "firm": [
   "illmarrow_profile",
-  "illmarrow_profile_second"
+  "illmarrow_profile_second",
+  "mt3_case",
+  "mt3_rule0",
+  "mt4_case",
+  "mt4_rule0",
+  "mt4_rule1"
  ],
  "queries": [
   {
@@ -53,22 +67,47 @@
   },
   {
    "q": 2,
-   "find": "dessavik_inlet : ?",
+   "find": "mt_three : ?",
    "choices": {
-    "u_shaped": "has_cross_section some UShapedProfile",
-    "v_shaped": "has_cross_section some VShapedProfile",
-    "flat": "has_cross_section some FlatProfile"
-   }
+    "mt_required": "SkarrowInlet",
+    "mt_excluded": "not (SkarrowInlet)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
    "q": 3,
-   "find": "dessavik_inlet : ?",
+   "find": "mt_four : ?",
    "choices": {
-    "glacier": "has_cross_section some (carved_by some Glacier)",
-    "river": "has_cross_section some (carved_by some River)",
-    "wind": "has_cross_section some (carved_by some Wind)"
-   }
+    "mt_required": "SkarrowInlet",
+    "mt_excluded": "not (SkarrowInlet)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
- "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit."
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
+ "bridge_refs": {
+  "mt3_case": [
+   "The U-shaped cross-section is incompatible with a V-shaped profile in this classification."
+  ],
+  "mt4_rule0": "The steep sides curve into a broad floor, giving the inlet a U-shaped cross-section.",
+  "mt4_case": [
+   "The U-shaped cross-section is incompatible with a V-shaped profile in this classification."
+  ]
+ },
+ "distinct": [
+  "illmarrow_inlet",
+  "u_shaped",
+  "v_shaped",
+  "flat",
+  "glacier",
+  "river",
+  "wind",
+  "dessavik_inlet",
+  "mt_four",
+  "mt_three"
+ ]
 }

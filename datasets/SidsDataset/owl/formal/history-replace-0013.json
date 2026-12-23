@@ -1,6 +1,6 @@
 {
  "id": "history-replace-0013",
- "notes": "TBox edit of one axiom on one stored member (the edited class's member). The old axiom is listed under concepts.except; stored beliefs are given up after the edit. The universal applies through the unnamed tomb (firm presupposition has_tomb). q1 chains buried_in o near_city into buried_near. 2026-12-12: four reasoning questions (q2 and q3 apply q0 and q1 to a second stored case), each open where it has one answer and multiple choice otherwise, with variants in the other formats (staging/rule_reasoning.py).",
+ "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
  "entities": {
   "thutmose_iv": "Thutmose IV",
   "giza": "Giza",
@@ -11,7 +11,11 @@
    "A rock-cut tomb in the Valley of the Kings",
    "Valley of the Kings"
   ],
-  "seti_i": "Seti I"
+  "seti_i": "Seti I",
+  "mt_required": "Membership is required",
+  "mt_excluded": "Membership is ruled out",
+  "mt_three": "a pharaoh originally buried in the Valley of the Kings",
+  "mt_four": "a pharaoh originally buried in the same necropolis as tomb KV62"
  },
  "original": [
   "NewKingdomPharaoh ⊑ buried_in only {valley_of_the_kings}"
@@ -38,7 +42,10 @@
   "member_2": "seti_i : NewKingdomPharaoh",
   "has_tomb_2": "seti_i : buried_in some Thing",
   "fact_q2": "buried_in(seti_i, valley_of_the_kings)",
-  "fact_q3": "buried_near(seti_i, luxor)"
+  "fact_q3": "buried_near(seti_i, luxor)",
+  "mt3_case": "mt_three : buried_in value valley_of_the_kings",
+  "mt4_case": "mt_four : MtHistoryOneRev",
+  "mt4_rule0": "MtHistoryOneRev ⊑ buried_in value valley_of_the_kings"
  },
  "firm": [
   "member",
@@ -46,7 +53,10 @@
   "bridge_q1",
   "pre_q1",
   "member_2",
-  "has_tomb_2"
+  "has_tomb_2",
+  "mt3_case",
+  "mt4_case",
+  "mt4_rule0"
  ],
  "gives_up": [
   "fact_q0",
@@ -57,7 +67,13 @@
  "bridge_refs": {
   "member": "Thutmose IV was a New Kingdom pharaoh.",
   "bridge_q1": "Giza is near Cairo.",
-  "member_2": "Seti I was a New Kingdom pharaoh."
+  "mt3_case": [
+   "The burial took place in the Valley of the Kings, a site distinct from Giza."
+  ],
+  "mt4_rule0": "Tomb KV62 lies in the Valley of the Kings, so the pharaoh was buried there.",
+  "mt4_case": [
+   "The burial took place in the Valley of the Kings, a site distinct from Giza."
+  ]
  },
  "queries": [
   {
@@ -69,15 +85,39 @@
    "find": "thutmose_iv buried_near ?"
   },
   {
-   "find": "seti_i buried_in ?",
-   "q": 2
+   "q": 2,
+   "find": "mt_three : ?",
+   "choices": {
+    "mt_required": "NewKingdomPharaoh",
+    "mt_excluded": "not (NewKingdomPharaoh)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   },
   {
-   "find": "seti_i buried_near ?",
-   "q": 3
+   "q": 3,
+   "find": "mt_four : ?",
+   "choices": {
+    "mt_required": "NewKingdomPharaoh",
+    "mt_excluded": "not (NewKingdomPharaoh)"
+   },
+   "none": [
+    "Membership is undetermined"
+   ]
   }
  ],
  "functional": {
   "ask": "NewKingdomPharaoh ⊑ buried_in only {valley_of_the_kings}"
- }
+ },
+ "distinct": [
+  "thutmose_iv",
+  "giza",
+  "luxor",
+  "cairo",
+  "valley_of_the_kings",
+  "seti_i",
+  "mt_four",
+  "mt_three"
+ ]
 }
