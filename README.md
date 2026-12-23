@@ -1,40 +1,42 @@
 # Knowledge Editing
 
-Compares knowledge editing methods across language models and benchmarks.
-Main experiments and hyperparameter sweeps use a **core set of 10**
-(SADR added 2026-11-27), centred on editing the logical structure of knowledge
-rather than single associations: FT-M (fine-tuning on every answer token,
-`--method ft`), LoRA, ROME, SADR (ROME with selective attention drift restriction), AlphaEdit, FiDAL,
-FiNE, and three **portability editors** that write in what follows from an
-edit: IFMET, LTI and LoCo (`core: true` in
-`experiments/run_experiment/dashboard.json`; see
-`experiments/run_experiment/portability/`). MEMIT, PMET, WilKE, Knowledge
-Neurons, NMKE, CaKE, IKE and SCR stay implemented and their past results
-viewable, but are outside the core set, as is FT-L (`ft_l`, which scores
-the answer only at the last prompt token); SCR keeps its own In context
-experiment. SNKE and MCircKE are listed but not implemented: no public
-implementation was found. It records checkpointed metrics and generated answers, and ships
-a web dashboard for launching experiments and browsing results and datasets.
+This project tests whether editing a language model changes the answers
+that logically depend on the edit while preserving unrelated knowledge.
+[Sid's Dataset](datasets/SidsDataset/README.md) covers expansion, revision
+and contraction of facts, concepts and relations.
 
-The main experiments run on four model families (`main: True` in
-`dashboard/backend/models_reader.py`, each with its own group in the model
-pickers): Qwen3-4B (Base, Qwen3-4B, Instruct-2507, Thinking-2507), Olmo-3-7B
-(Base, Instruct, Think), Llama-3.1-8B (base and Instruct) and Mistral-7B
-(v0.1 and Instruct-v0.1). Both Mistral models have no LoRA, PMET, AlphaEdit
-or NMKE hparams yet. SmolLM3-3B and MAP-Neo-7B (the main set's open-data
-families from 2026-10-11 to 2026-10-17), DeepSeek-R1-Distill-Llama-8B,
-GPT-J-6B and the rest stay runnable under "Other".
+## Main study
 
-It was built on USF's gaivi SLURM cluster, but a clone runs anywhere. The
-repo holds code and configs only. Datasets, models and the experiment
-tooling are downloaded on request, choosing exactly which ones, from the
-dashboard's **Downloads** page or `scripts/setup.py`.
+The [approved profile](docs/main_configs/shared.json) defines 15 combinations.
+Each of the five editors runs on each of the three models.
+
+| Editors | Runner IDs |
+| --- | --- |
+| FT-M, LoRA | `ft`, `lora` |
+| ROME, AlphaEdit | `rome`, `alphaedit` |
+| LoCo | `loco` |
+
+| Model | Runner ID |
+| --- | --- |
+| Qwen3-4B | `qwen3-4b` |
+| SmolLM3-3B | `smollm3-3b` |
+| Llama-3.1-8B-Instruct | `llama-3.1-8b-instruct` |
+
+The dashboard also supports other experiments and historical results.
+Its model groups and the runner's `core` flags cover a broader catalog.
+Use [the approved settings](docs/main_configs/README.md) to reproduce the
+main study. The [launch example](#running-an-experiment-from-a-shell)
+shows how to apply them.
+
+The repository includes Sid's Dataset, the dashboard and experiment code.
+Download model weights, external benchmarks and experiment dependencies
+through the dashboard or `scripts/setup.py`.
 
 | You have | You can |
 | --- | --- |
-| Just the clone | Open the dashboard, see the Methods and Models pages, and pick what to download |
+| Just the clone | Browse Sid's Dataset and choose model and benchmark downloads in the dashboard |
 | + some datasets | Browse those benchmarks on the Datasets page |
-| + EasyEdit, the experiment environment, a model, and an NVIDIA GPU | Launch experiments; they run one at a time as local background jobs |
+| + EasyEdit, the experiment environment, a model, and an NVIDIA GPU | Launch experiments; the dashboard manages local GPU jobs |
 | + SLURM | Launch sweeps as SLURM jobs, the way gaivi does |
 
 Anything the machine lacks is greyed out in the dashboard, with the reason
@@ -69,21 +71,22 @@ The same from a terminal:
 python scripts/setup.py --status                     # what is present, with sizes
 python scripts/setup.py --datasets KnowEdit MQuAKE   # just these (no names = every dataset)
 python scripts/setup.py --external --venv            # EasyEdit + the experiment environment
-python scripts/setup.py --models Qwen3-4B            # or --models main for the main set (~137 GB)
+python scripts/setup.py --models Qwen3-4B SmolLM3-3B Llama-3.1-8B-Instruct
 ```
 
-A 4B model needs roughly a 24 GB GPU; the 7B models need more. Gated models
-(Llama, Gemma) need their license accepted on huggingface.co and
-`hf auth login` on the machine first.
+Use the explicit names above for the study. The `--models main` shortcut
+uses the dashboard catalog, which includes OLMo and Mistral and omits
+SmolLM3-3B. For Llama, accept the license on Hugging Face and run
+`hf auth login` before downloading.
 
 ## What gets downloaded
 
 | Piece | Size | Where it comes from |
 | --- | --- | --- |
-| Datasets, 15 benchmarks | 1 MB to 1.3 GB each (UniEdit's optional train split adds 2.5 GB) | Each benchmark's original release at a pinned version, listed with sha256s in `datasets/<name>/SOURCE.json` and checked on download |
+| External benchmarks | 1 MB to 1.3 GB each (UniEdit's optional train split adds 2.5 GB) | Each benchmark's original release at a pinned version, listed with sha256s in `datasets/<name>/SOURCE.json` and checked on download |
 | EasyEdit | 200 MB | GitHub at a pinned commit, plus this project's AlphaEdit fix from `patches/` |
 | Experiment environment (`venvs/easyedit_venv`) | about 6.5 GB | pip, from EasyEdit's requirements and `requirements-evaluation.txt` |
-| Models | 8 to 16 GB each for the main set | Hugging Face, skipping duplicate weight formats; MAP-Neo's custom-code tokenizer (not in the main set) is then converted to a stock one (`scripts/convert_neo_tokenizer.py`) |
+| Models | Varies by model | Hugging Face, skipping duplicate weight formats; MAP-Neo's custom-code tokenizer (not in the main set) is then converted to a stock one (`scripts/convert_neo_tokenizer.py`) |
 
 Not downloaded, but produced locally:
 
@@ -95,7 +98,10 @@ Not downloaded, but produced locally:
 
 ## Dev and test records
 
-Every runnable dataset subset is split once, for good, into dev and test
+Sid's Dataset includes 180 dev records and 600 main records. The
+[ABox tuning study](docs/hparam_tuning_llama.md) uses 40 dev revisions.
+
+For external benchmarks, each supported subset is split once, for good, into dev and test
 records (`splits/`, built by `scripts/make_splits.py`). Hyperparameter
 sweeps use only dev records (100 per subset, fewer for small ones); main
 experiments use only test records. Records are grouped by subject, and a
@@ -113,7 +119,7 @@ is scored on. `experiments/run_experiment/test_splits.py` checks all of it.
 | `experiments/run_experiment/` | The unified runner (`run_experiment.py`), per-method, per-model `hparams/`, and evaluation code. |
 | `experiments/causal_tracing/` | Causal tracing to locate where a model stores facts. |
 | `experiments/neuron_tracing/`, `experiments/circuit_tracing/` | Neuron attribution and circuit tracing: which MLP neurons, and which heads and paths, carry a fact. |
-| `datasets/` | One folder per benchmark. Git tracks only each one's `SOURCE.json` manifest; the data is downloaded into it. |
+| `datasets/` | One folder per benchmark. Sid's Dataset is tracked here. External downloads use `SOURCE.json` manifests. |
 | `scripts/setup.py` | Command-line version of the Downloads page. |
 | `splits/` | The fixed dev/test split, one file per dataset subset. |
 | `experiments/run_experiment/investigations.json` | The investigations (mechanistic, hyperparameter sweeps per method family, input and context) on the dashboard's Experiments → Investigations page. |
@@ -125,28 +131,17 @@ as `${PROJECT_ROOT}` (`dashboard.json`), so the checkout can live anywhere.
 
 ## Running an experiment from a shell
 
-Launch through the dashboard so the run shows on its investigation's
-progress section; `scripts/dash.py` does that from a shell (the guide is
-`dashboard/AGENTS.md`):
+With the dashboard running, preview one approved pair from the repository root.
 
 ```bash
-python scripts/dash.py launch run_experiment --label "ROME on Qwen3, 20 facts" --dry-run \
-    -- --method rome --model qwen3-4b --ds_size 20
+python scripts/dash.py launch run_experiment --main-config --dry-run \
+  --label "ROME on Qwen3" -- --method rome --model qwen3-4b \
+  --evaluation_modes sid --edit_mode single --data_path "$PWD/datasets/SidsDataset/records"
 ```
 
-The runners refuse to write into `results/` when the dashboard did not
-launch them. To run one by hand anyway, pass `--untracked` (it will not show
-on the dashboard), or point `--out_root` outside `results/`:
-
-```bash
-cd experiments/run_experiment
-../../venvs/easyedit_venv/bin/python run_experiment.py --method rome --model qwen3-4b --ds_size 20 --untracked
-```
-
-`--split test` is the default; pass `--split dev --final_only --hparam layers=[4]`
-to reproduce a hyperparameter sweep point by hand. Output lands in
-`results/main/run_experiment/runs/<run_name>/`. See
-`python run_experiment.py --help` for every option.
+Remove `--dry-run` to submit through the dashboard. With `--main-config`,
+choose exactly one editor and one model and omit manual hyperparameter
+overrides. See [the dashboard guide](dashboard/AGENTS.md) for run tracking.
 
 ## Tests
 

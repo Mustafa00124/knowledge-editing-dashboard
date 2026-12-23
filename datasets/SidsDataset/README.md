@@ -29,11 +29,9 @@ rather than a unique ground truth. Sid's Dataset explicitly identifies these
 cases, allowing failures arising from inherent ambiguity to be distinguished
 from failures of the editing method itself.
 
-Finally, the benchmark extends evaluation beyond commonly studied older
-models and editing methods. It evaluates a broader range of methods,
-including recent approaches designed to improve portability or dynamically
-select editing locations, across four modern instruction-tuned language
-models.
+The main study compares five editors across three models. It asks how
+well fine-tuning, targeted weight updates and portability-focused editing
+handle the same logical consequences.
 
 ### Central research question
 
@@ -51,7 +49,7 @@ and [`RELATIONS.md`](RELATIONS.md) the concept and role catalogues, and
 | --- | --- | --- |
 | [1. Benchmark structure](#1-benchmark-structure) | What the dataset varies, in description-logic terms | Topic, Operation, Knowledge structure, Question types |
 | [2. What we measure](#2-what-we-measure) | Which editors, on which models, judged how | Editing methods, Models, Metrics |
-| [3. Hyperparameter tuning](#3-hyperparameter-tuning) | How each method is set up fairly before it is compared | Dev split, Search, Hyperparameters per method |
+| [3. Hyperparameter tuning](#3-hyperparameter-tuning) | How each method is set up fairly before it is compared | Dev and main splits, Selection of settings |
 | [4. Validity checks](#4-validity-checks) | Why the records can be trusted | Logic verification, Model audit, Evidence check, Automated rules, Review |
 
 ## 1. Benchmark structure
@@ -138,20 +136,23 @@ Which editors, on which models, judged how.
 
 ### Editing methods
 
-Which approach to editing propagates and stays contained.
+The [approved profile](../../docs/main_configs/shared.json) covers all 15
+pairs of editors and models. Use the runner IDs below with
+[`scripts/dash.py launch run_experiment --main-config`](../../README.md#running-an-experiment-from-a-shell).
 
-| Family | Methods |
-| --- | --- |
-| Fine-tuning | FT-M, LoRA |
-| Locate then edit | ROME, AlphaEdit, FiDAL |
-| Neuron editing | FiNE |
-| Portability editors | IFMET, LTI, LoCo |
+| Family | Methods | Runner IDs |
+| --- | --- | --- |
+| Fine-tuning | FT-M, LoRA | `ft`, `lora` |
+| Locate then edit | ROME, AlphaEdit | `rome`, `alphaedit` |
+| Portability | LoCo | `loco` |
 
 ### Models
 
-Four modern instruction-tuned models across families and sizes.
-
-Qwen3-4B-Instruct, Olmo-3-7B-Instruct, Llama-3.1-8B-Instruct, Mistral-7B-Instruct.
+| Model | Runner ID |
+| --- | --- |
+| Qwen3-4B | `qwen3-4b` |
+| SmolLM3-3B | `smollm3-3b` |
+| Llama-3.1-8B-Instruct | `llama-3.1-8b-instruct` |
 
 ### Metrics
 
@@ -174,41 +175,26 @@ Our names say what is measured; the usual name is beside each. Everything from c
 
 ## 3. Hyperparameter tuning
 
-How each method is set up fairly before it is compared.
+### Dev and main splits
 
-### Dev split
-
-Tuning never sees the test set: the splits share no fact or subject.
-
-| Split | Records | Used for |
+| Split | Records | Purpose |
 | --- | --- | --- |
-| Dev | 120 | hyperparameter tuning |
-| Main | 600 (10 topics, 3 operations, 20 records) | the results we report |
+| [Dev](dev/) | 180 | Development and tuning |
+| [Main](records/) | 600 | Evaluation across 10 topics and 3 operations, with 20 records per topic and operation |
 
-### Search
+### How the main settings were selected
 
-Tuned per model on the dev records. One rule for every method: the best mean of paraphrase, portability (the reasoning questions), cross-lingual and propositional reasoning, among settings that pass the rewrite, fluency and locality gates.
+[Stages 1–5](../../docs/hparam_tuning_llama.md) used 40 ABox revisions
+from the dev split (`dev_abox_revision`) to screen and refine settings.
+The [Stage 5 baseline](../../docs/main_configs/specific.json) preserves
+the winning settings for each pair.
 
-| Stage | Design | Finds |
-| --- | --- | --- |
-| 1. Screen | two-level factorial: every setting at a low and a high value, all crossed, plus centre runs | which settings matter, and in which direction |
-| 2. Sweep | one at a time: 8 to 10 values of each setting that matters, the others held | the exact value of each setting |
-
-### Hyperparameters per method
-
-Which matter is preliminary, from the first search.
-
-| Method | Matter | Matter little |
-| --- | --- | --- |
-| FT-M | layer, norm constraint | learning rate, steps, weight decay |
-| LoRA | learning rate, alpha, target matrices, layer window | rank, steps, weight decay |
-| LoCo | learning rate, steps, alpha, constraint | rank, implication count and length, completion weight |
-| FiNE | learning rate, neuron count | alpha, beta, gamma, last layer |
-| ROME | clamp, layer, v_lr, gradient steps | KL weight, weight decay |
-| AlphaEdit | clamp, v_lr, layer window | mom2 weight, KL weight, weight decay |
-| FiDAL | candidate layers, clamp, v_lr | gradient steps, mom2 weight, KL weight |
-| IFMET | NLL weight, v_lr | support count, deep layers, mom2 weight, KL weight |
-| LTI | clamp, layer window | v_lr, NLL weight, mid layers, mid and last KL, mom2 weight |
+Stage 6 compared three levels of parameter sharing on 60 main ABox base
+revisions, excluding the 20 premise revisions. This was a separate ablation.
+The [approved main profile](../../docs/main_configs/README.md) uses mild
+sharing, retains the pair-specific AlphaEdit settings for Qwen3-4B and
+incorporates four changes from the [Stage 7 and 8 review](../../docs/main_configs/stage7_8_review.md).
+Use dev records for any further tuning.
 
 ## 4. Validity checks
 
