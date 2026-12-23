@@ -9,7 +9,7 @@ split (frozen, used for tuning) are out of scope. Expansion comes later.
 
 The forms differ in how their reasoning questions are asked, not only in what
 the edit's structure implies, so reasoning scores could not be compared across
-forms (see ISSUES.md, "Revision rule records" and "To fix before the next
+forms (see [the archived findings](ISSUES_ARCHIVE.md), "Revision rule records" and "To fix before the next
 run"). Measured on the main split, revision, concept and relational questions:
 
 | Form | Questions | Yes/no (yes) | Yes/no (no) | Choice, 2 | Choice, 3+ | Open |
