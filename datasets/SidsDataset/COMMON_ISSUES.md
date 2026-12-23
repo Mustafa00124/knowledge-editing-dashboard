@@ -13,6 +13,7 @@ Use this checklist when writing or reviewing records. Track unfinished work in [
 | A reasoning question repeats the direct, paraphrase or functional question | Replace it. Ask what **else** follows from the edit. Reversing the same pair or changing the wording does not suffice. |
 | Reasoning questions are too similar | Compare the steps and conclusions side by side. Aim for distinct inferences. A little overlap between two questions is acceptable if each adds something. Changing names alone is insufficient. |
 | The answer does not depend on the edit | Remove the edited fact or rule and try again. For an extended question, also remove the extra premise. If the same answer still follows, redesign the question or bridge. |
+| Common sense or prior knowledge bypasses the intended reasoning | Try to answer using everyday knowledge, word associations or elimination. Even when the edit is necessary, a model may skip a step. For example, after learning that a fictional museum is in Paris, a model may know Paris is in Europe without going through France. Rewrite the question if a shortcut defeats the intended test. Check pre-edit answers too, but a pre-edit miss cannot rule out a shortcut after editing. |
 | The displayed chain skips a step | Read the chain in the frontend. Include every necessary premise, the edited fact, the rule used, intermediate conclusions and the final answer. Check it against the formal proof. Keep unstated background facts in prior checks, outside the prompt. |
 
 ## Questions and gold answers
