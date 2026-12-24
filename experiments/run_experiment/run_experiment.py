@@ -473,6 +473,7 @@ def parse_args():
                         "instruction; fewshot: worked Question:/Answer: examples first; raw: the bare question "
                         "and untouched target (the behaviour before 2026-10-31). auto: chat for CHAT_MODELS, "
                         "fewshot for the rest, raw for SCR/IKE. Recorded in hparams.yaml and summary.json")
+    p.add_argument("--cue_bias_v1", action="store_true", help="Nine revision edits with paired cue probes")
     p.add_argument("--sids_edit_formats", default="default",
                    help="Sid's Dataset only: which version(s) of the direct question an edit is made on "
                         "(sids_requests.select_edit_versions). default: the question as written. Otherwise a "
@@ -702,6 +703,13 @@ def main():
         if not is_sids or not requests:
             raise SystemExit("Edit in context requires Sid's Dataset records")
         args.evaluation_modes = ["sid_main"]
+    if args.cue_bias_v1:
+        if not (is_sids and args.edit_mode == 'single' and args.split == 'test' and
+                not args.smoke and args.evaluation_modes == ['sid'] and
+                args.sids_edit_formats in [('yes_no',), ('choice',), ('open',)]):
+            raise SystemExit("Cue study requires single main SID edits in one explicit format")
+        import cue_bias
+        requests, cue_bank = cue_bias.prepare(requests)
     if is_sids:
         import sids_requests
 
@@ -1216,6 +1224,10 @@ def main():
                     scored_requests, sid_records, sids_prompt_format, tok,
                     lambda prompts: sid_evaluation.generate_answers(model, tok, prompts, device, sids_prompt_format),
                     step, group_start, formats=args.sids_eval_formats, context_control=context_control)
+            if args.cue_bias_v1:
+                cue_bias.collect(cue_bank, scored_requests, sids_prompt_format, tok,
+                                 lambda prompts: sid_evaluation.generate_answers(
+                                     model, tok, prompts, device, sids_prompt_format), run_dir, step)
             with open(sid_evaluation.sample_path(run_dir, step), "w") as f:
                 json.dump(payload, f, indent=1, ensure_ascii=False)
             # The main evaluation's hinted and reasoning probes: before the

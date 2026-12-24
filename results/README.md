@@ -17,7 +17,10 @@ The generated output otherwise has two trees:
     of `kb_size` facts), laid out like `run_experiment/`.
   - `trial_runs/`: launches made with "Save to main Results" turned off, one
     timestamped folder each.
-- `investigations/`: experiments that set up the main runs (sweeps on dev records only, causal tracing, fact sets).
+- `investigations/` contains auxiliary studies, including sweeps on dev records, causal tracing and diagnostic studies.
+  - `question_modality/revision/abox/` indexes the ABox modality runs. The original dashboard run directories stay in `main/run_experiment/runs/`. The old index location on the cluster is a compatibility link.
+  - `yes_bias/` holds the [Yes bias investigation](../docs/investigations/yes_bias/README.md), including response transitions from the modality runs.
+
   One folder per investigation (a method family such as `locate_edit/`),
   then by sweep. The earlier by-setting sweeps (`edit_layers/`,
   `value_optimisation/`, `adapter_placement/`) are in

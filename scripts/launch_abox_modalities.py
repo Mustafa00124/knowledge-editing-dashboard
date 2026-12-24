@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'results/main/question_modality/revision/abox'
+OUT = ROOT / 'results/investigations/question_modality/revision/abox'
 RUNS = ROOT / 'results/main/run_experiment/runs'
 DATA = ROOT / 'datasets/SidsDataset/records'
 PROFILE = ROOT / 'docs/main_configs/shared.json'
@@ -31,12 +31,16 @@ def preflight():
                 sr.check_request(v,method)
 
 
-def request(pair, dry):
+def request(pair, dry, cue=False):
+    label = 'Answer association v1 | Revision A/T/R' if cue else 'Question Modality v2 | Revision ABox'
+    note = ('Nine independent revisions, balanced binary probes and matched text controls.' if cue else
+            'Independent Open, MCQ and positive Yes/No edits on 80 revisions. Evaluate all variants including reverse Yes/No.')
+    split = 'test --cue_bias_v1' if cue else 'test_abox_revision'
     method,model = pair.split('|')
     args = [sys.executable,'scripts/dash.py','--json','launch','run_experiment','--main-config',
-            '--label',f'Question Modality v2 | Revision ABox | {method} {model}',
-            '--note','Independent Open, MCQ and positive Yes/No edits on 80 revisions. Evaluate all variants including reverse Yes/No.',
-            '--extra=--split test_abox_revision --final_only --sids_prompt_format auto']
+            '--label',f'{label} | {method} {model}',
+            '--note',note,
+            f'--extra=--split {split} --final_only --sids_prompt_format auto']
     if dry:
         args.append('--dry-run')
     args += ['--','--method',method,'--model',model,'--evaluation_modes','sid','--edit_mode','single',
@@ -46,16 +50,22 @@ def request(pair, dry):
     return json.loads(subprocess.check_output(args,cwd=ROOT))
 
 
-def main(live):
-    preflight()
+def main(live, cue=False):
+    if cue:
+        sys.path.insert(0,str(ROOT/'docs/investigations/yes_bias'))
+        from prepare import preflight as validate_cues
+        validate_cues()
+    else:
+        preflight()
+    out = ROOT/'results/investigations/yes_bias' if cue else OUT
     profile = json.loads(PROFILE.read_text())['configs']
     pairs = sorted(profile, key=lambda p: (p.split('|')[1]!='qwen3-4b',p.split('|')[1],p.split('|')[0]!='ft',p))
     assert len(pairs)==15
-    log = OUT/'launches.jsonl'
+    log = out/'launches.jsonl'
     done = {j['pair']:j for j in map(json.loads,log.read_text().splitlines())} if log.exists() else {}
     runs = {}
     with ThreadPoolExecutor(3) as pool:
-        for pair, response in zip(pairs,pool.map(lambda p:request(p,True),pairs)):
+        for pair, response in zip(pairs,pool.map(lambda p:request(p,True,cue),pairs)):
             rows = response['runs']
             assert len(rows)==3 and not response['skipped_combinations'],response
             assert {r['params']['sids_edit_formats'] for r in rows}==set(FORMATS)
@@ -63,7 +73,8 @@ def main(live):
                 p = row['params']
                 args = shlex.split(row['command'])
                 assert not row['blockers'] and p['edit_mode']=='single' and p['sids_eval_formats']=='all',row
-                assert p['ds_size']=='full' and p['seed']==0 and args[args.index('--split')+1]=='test_abox_revision'
+                assert p['ds_size']=='full' and p['seed']==0 and args[args.index('--split')+1]==('test' if cue else 'test_abox_revision')
+                assert ('--cue_bias_v1' in args)==cue
                 assert args[args.index('--sids_edit_formats')+1]==p['sids_edit_formats']
                 assert args[args.index('--sids_eval_formats')+1]=='all'
                 overrides = dict(args[i+1].split('=',1) for i,v in enumerate(args) if v=='--hparam')
@@ -75,15 +86,15 @@ def main(live):
     assert len(runs)==45
     if not live:
         return
-    OUT.mkdir(parents=True,exist_ok=True)
-    plan = OUT/'plan.json'
+    out.mkdir(parents=True,exist_ok=True)
+    plan = out/'plan.json'
     if plan.exists():
         assert json.loads(plan.read_text())==runs
     else:
         plan.write_text(json.dumps(runs,indent=2)+'\n')
     for pair in pairs:
         if pair not in done:
-            res = request(pair,False)
+            res = request(pair,False,cue)
             done[pair] = dict(pair=pair,launch_id=res['launch_id'],jobs=[dict(name=j['run_name'],id=j['job_id']) for j in res['jobs']])
             with log.open('a') as f:
                 print(json.dumps(done[pair]),file=f)
@@ -92,7 +103,7 @@ def main(live):
         assert {j['name'] for j in entry['jobs']}=={k for k,v in runs.items() if v['pair']==pair}
         for j in entry['jobs']:
             name=j['name']
-            dest=OUT/FORMATS[runs[name]['format']]
+            dest=out/FORMATS[runs[name]['format']]
             dest.mkdir(exist_ok=True)
             link=dest/name
             if not link.is_symlink():
@@ -100,4 +111,9 @@ def main(live):
 
 
 if __name__=='__main__':
-    main(sys.argv[1:]==['--launch'])
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--cue-bias',action='store_true')
+    parser.add_argument('--launch',action='store_true')
+    opts=parser.parse_args()
+    main(opts.launch,opts.cue_bias)
