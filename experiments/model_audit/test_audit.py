@@ -28,6 +28,14 @@ class CheckTests(unittest.TestCase):
     def rows(self):
         return audit.check_rows([RECORD], RELATION_CHECKS, RELATIONS)
 
+    def test_relation_checks_follow_actual_chain(self):
+        relations = {"p": ({"chain:a->b", "chain:y->z"}, False)}
+        rec = {"box": "abox", "relation": "other"}
+        q = {"derivation": "chain", "axiom": "p ∘ y ⊑ z"}
+        self.assertEqual(audit.SID.relation_property(rec, q, relations), ("p", "chain:y->z"))
+        q["axiom"] = "p ∘ custom ⊑ result"
+        self.assertEqual(audit.SID.relation_property(rec, q, relations), ("p", "chain:custom->result"))
+
     def test_rows_cover_fact_and_relation_checks_once(self):
         rows = self.rows()
         self.assertEqual([r["query_type"] for r in rows], ["check_fact", "check_fact", "check_relation"])

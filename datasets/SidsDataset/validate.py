@@ -364,6 +364,24 @@ def relation_property(rec, q, relations):
         return None
     name = q.get('via', rec.get('relation'))
     tags = relations.get(name, (frozenset(), False))[0]
+    if need == 'chain:' and q.get('axiom'):
+        # A later hop can start at a different relation from the edit.
+        # Do not substitute the alphabetically first chain for a custom rule.
+        axiom = q['axiom'].strip()
+        m = re.fullmatch(r'(\w+)\s*∘\s*(\w+)\s*⊑\s*(\w+)', axiom)
+        if m:
+            first, second, result = m.groups()
+            if first == second == result and 'transitive' in relations.get(first, ((), False))[0]:
+                return first, 'transitive'
+            return first, f'chain:{second}->{result}'
+        m = re.fullmatch(r'(\w+)\s*∘\s*(\w+)', axiom)
+        if m:
+            first, second = m.groups()
+            matches = [t for t in relations.get(first, ((), False))[0] if t.startswith(f'chain:{second}->')]
+            if len(matches) == 1:
+                return first, matches[0]
+        # Mark unregistered compound paths as unchecked in the audit.
+        return name, 'chain:' + axiom
     tag = next((t for t in sorted(tags) if t == need or (need.endswith(':') and t.startswith(need))), None)
     return (name, tag) if tag else None
 
