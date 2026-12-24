@@ -1,98 +1,138 @@
 {
- "id": "technology-delete-0007",
- "notes": "",
- "entities": {
-  "world_wide_web": "the World Wide Web",
-  "switzerland": "Switzerland",
-  "cern": "CERN's headquarters",
-  "bern": "Bern",
-  "world_wide_web_invented_at_other": null,
-  "cern_located_in_other": null,
-  "at_cern": "At CERN's headquarters"
- },
- "original": [
-  "invented_in_country(world_wide_web, switzerland)"
- ],
- "edit": [],
- "premises": [
-  "premise_1",
-  "premise_2"
- ],
- "background": {
-  "premise_1": "invented_at(world_wide_web, cern)",
-  "premise_2": "located_in(cern, switzerland)",
-  "countries": "switzerland : Country",
-  "one_country": "invented_in_country(?p, ?a), Country(?a), invented_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_capital": "has_capital(switzerland, bern)"
- },
- "firm": [
-  "countries",
-  "one_country",
-  "old_capital"
- ],
- "worlds": {
-  "w1": {
-   "note": "premise 1 gives way",
-   "gives_up": [
-    "premise_1"
-   ]
+  "id": "technology-delete-0007",
+  "notes": "Contraction of the original assertion. No replacement is added.",
+  "entities": {
+    "computer_chips": "computer chips",
+    "silicon": "Silicon",
+    "fourteen": "14",
+    "thirty_two": "32",
+    "not_old": "An element whose atomic number is not 14",
+    "computer_chips_other": null,
+    "silicon_other": null
   },
-  "w2": {
-   "note": "premise 2 gives way",
-   "gives_up": [
+  "original": [
+    "made_of_atomic_number(computer_chips, fourteen)"
+  ],
+  "edit": [],
+  "premises": [
+    "premise_1",
     "premise_2"
-   ]
+  ],
+  "background": {
+    "premise_1": "made_of(computer_chips, silicon)",
+    "premise_2": "atomic_number(silicon, fourteen)",
+    "one_value": "made_of_atomic_number(computer_chips, ?x), made_of_atomic_number(computer_chips, ?y) -> same(?x, ?y)"
+  },
+  "firm": [
+    "one_value"
+  ],
+  "worlds": {
+    "w1": {
+      "note": "premise 1 gives way",
+      "gives_up": [
+        "premise_1"
+      ]
+    },
+    "w2": {
+      "note": "premise 2 gives way",
+      "gives_up": [
+        "premise_2"
+      ]
+    }
+  },
+  "bridge_refs": {
+    "premise_1": "Computer chips are made mainly of silicon.",
+    "premise_2": "Silicon has atomic number 14.",
+    "q1.given.0": "Computer chips are made mainly of silicon.",
+    "q2.given.0": "Silicon has atomic number 14."
+  },
+  "queries": [
+    {
+      "q": 0,
+      "ask": [
+        "made_of(computer_chips, silicon)",
+        "atomic_number(silicon, fourteen)"
+      ]
+    },
+    {
+      "q": 1,
+      "given": [
+        "made_of(computer_chips, silicon)"
+      ],
+      "find": "silicon atomic_number ?",
+      "candidates": [
+        "fourteen",
+        "thirty_two"
+      ],
+      "worlds": [
+        "w2"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "computer_chips : ?",
+      "choices": {
+        "silicon": "made_of value silicon",
+        "not_old": "made_of some (not (atomic_number value fourteen))"
+      },
+      "given": [
+        "atomic_number(silicon, fourteen)"
+      ],
+      "worlds": [
+        "w1"
+      ]
+    },
+    {
+      "q": 3,
+      "not_checked": "fol (arithmetic): electron count"
+    }
+  ],
+  "functional": {
+    "ask": "made_of_atomic_number(computer_chips, fourteen)"
+  },
+  "fol": {
+    "notes": "Electron count only: the atomic number of the element the substance is made of is the model's belief (the edit changes it), so element_of and atomic_number are uninterpreted; the rule that a neutral atom has as many electrons as its atomic number is firm. Both worlds keep the edit, so both give the new number.",
+    "decl": {
+      "sorts": {
+        "Element": null,
+        "Substance": null
+      },
+      "consts": {
+        "computer_chips": "Substance"
+      },
+      "funcs": {
+        "made_of": "Substance -> Element",
+        "atomic_number": "Element -> Int",
+        "electron_count": "Element -> Int"
+      },
+      "vars": {
+        "e": "Element"
+      }
+    },
+    "facts": {
+      "electron_rule": {
+        "says": "A neutral atom has as many electrons as its atomic number.",
+        "z3": "ForAll(e, electron_count(e) == atomic_number(e))"
+      }
+    },
+    "firm": [
+      "electron_rule"
+    ],
+    "original": [
+      "atomic_number(made_of(computer_chips)) == 14"
+    ],
+    "edit": [
+      "atomic_number(made_of(computer_chips)) == 32"
+    ],
+    "worlds": {
+      "w1": {},
+      "w2": {}
+    },
+    "queries": [
+      {
+        "q": 3,
+        "find": "electron_count(made_of(computer_chips))"
+      }
+    ]
   }
- },
- "bridge_refs": {
-  "premise_1": "The World Wide Web was invented at CERN's headquarters.",
-  "premise_2": "CERN's headquarters is in Switzerland.",
-  "q1.given.0": "The World Wide Web was invented at CERN's headquarters.",
-  "q2.given.0": "CERN's headquarters is in Switzerland."
- },
- "queries": [
-  {
-   "ask": [
-    "invented_at(world_wide_web, cern)",
-    "located_in(cern, switzerland)"
-   ],
-   "q": 0
-  },
-  {
-   "given": [
-    "invented_at(world_wide_web, cern)"
-   ],
-   "find": "cern located_in ?",
-   "worlds": [
-    "w2"
-   ],
-   "candidates": [
-    "switzerland"
-   ],
-   "q": 1
-  },
-  {
-   "find": "world_wide_web : ?",
-   "choices": {
-    "at_cern": "invented_at value cern"
-   },
-   "given": [
-    "located_in(cern, switzerland)"
-   ],
-   "worlds": [
-    "w1"
-   ],
-   "q": 2
-  },
-  {
-   "find": "world_wide_web invented_in_country/has_capital ?",
-   "candidates": [
-    "bern"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "invented_in_country(world_wide_web, switzerland)"
- }
 }

@@ -54,7 +54,7 @@ the axiom the question uses together with the edit.
 | RBox role chain | **chain**, then **inverse** or **transitivity** | the same |
 | RBox role subsumption | **role subsumption**, then a step through the broader relation's axioms | the same |
 
-Main RBox expansion edits one axiom. Give the examples in the reasoning questions. Follow [section 3h](BUILD_RULES.md#tbox-equivalence-and-rbox-expansion) for case facts and exclusion probes.
+Main TBox and RBox expansion edits teach the rule. Give examples only in the reasoning questions, with the same case in each modality. Follow [section 3h](BUILD_RULES.md#tbox-equivalence-and-rbox-expansion) for case facts and exclusion probes.
 
 Rules of thumb:
 - **ABox records** ask four reasoning questions. Concept assertions mix all
@@ -140,7 +140,7 @@ Rules of thumb:
   questions about real entities with many answers (twin cities, wars,
   what mixes with water) were removed on 2026-12-13.
 - **Main TBox revision and expansion reasoning questions (2026-12-22).**
-  The [open question audit](reviews/TBOX_OPEN_VARIANTS.csv) covers the 261
+  The historical [open question audit](reviews/TBOX_OPEN_VARIANTS.csv) covers the 261
   derived questions that lacked open wording. Question numbers start at 1.
   Easy drops the options. Reword preserves the inference with a more specific
   prompt. Set asks for every matching member of the original domain and uses

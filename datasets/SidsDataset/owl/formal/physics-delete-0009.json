@@ -1,66 +1,80 @@
 {
- "id": "physics-delete-0009",
- "notes": "Contraction of the axiom on the same member: nothing replaces it, so the answers through it stop following. q0 inheritance through the distinguishing parents; q1 an existential of the parent. 2026-12-17 (review): the inner-planet rule now says a year shorter than four Earth years (was two; an orbit just inside the asteroid belt takes about three years).",
- "entities": {
-  "ans_inside": "ans inside",
-  "ans_outside": "Outside the asteroid belt",
-  "jupiter": "Jupiter",
-  "longer_than_ten_earth_years": "Longer than ten Earth years",
-  "shorter_than_four_earth_years": "Shorter than four Earth years",
-  "saturn": "Saturn"
- },
- "original": [
-  "GiantPlanet ⊑ OuterPlanet"
- ],
- "edit": [],
- "concepts": {
-  "classes": [
-   "TerrestrialPlanet",
-   "GiantPlanet"
+  "id": "physics-delete-0009",
+  "notes": "Remove the original equivalence and withdraw its dependent consequences.",
+  "entities": {
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "europa": "Europa",
+    "inside_main_belt": "inside the main asteroid belt",
+    "outside_main_belt": "outside the main asteroid belt",
+    "old_feature": "Earth",
+    "new_feature": "Saturn",
+    "before_2": "Jupiter is not an inner planet",
+    "after_2": "Jupiter is an inner planet",
+    "before_3": "Europa does not orbit an inner planet",
+    "after_3": "Europa orbits an inner planet"
+  },
+  "original": [
+    "InnerPlanet ≡ Planet and lies_in_region value inside_main_belt"
   ],
-  "except": [
-   "GiantPlanet ⊑ OuterPlanet"
-  ]
- },
- "background": {
-  "member": "jupiter : GiantPlanet",
-  "member_2": "saturn : GiantPlanet"
- },
- "firm": [
-  "member",
-  "member_2"
- ],
- "bridge_refs": {
-  "member": "Jupiter is a giant planet.",
-  "member_2": "Saturn is a giant planet."
- },
- "queries": [
-  {
-   "find": "jupiter : ?",
-   "choices": {
-    "ans_inside": "InnerPlanet",
-    "ans_outside": "OuterPlanet"
-   },
-   "q": 0
+  "edit": [],
+  "background": {
+    "member": "mars : InnerPlanet",
+    "reverse_case": "jupiter : Planet and lies_in_region value outside_main_belt",
+    "link": "europa : orbits value jupiter and orbits only {jupiter}",
+    "exclusive": "Planet ⊑ not (lies_in_region value inside_main_belt and lies_in_region value outside_main_belt)",
+    "old_feature": "inside_main_belt : RegionContainingEarth",
+    "new_feature": "outside_main_belt : RegionContainingSaturn"
   },
-  {
-   "find": "jupiter has_year_length ?",
-   "q": 1
+  "firm": [
+    "member",
+    "reverse_case",
+    "link",
+    "exclusive",
+    "old_feature",
+    "new_feature"
+  ],
+  "bridge_refs": {
+    "member": "Mars is an inner planet of the Solar System.",
+    "reverse_case": "Jupiter orbits outside the main asteroid belt.",
+    "link": "Europa orbits Jupiter.",
+    "old_feature": "Earth orbits inside the main asteroid belt."
   },
-  {
-   "find": "saturn : ?",
-   "choices": {
-    "ans_inside": "InnerPlanet",
-    "ans_outside": "OuterPlanet"
-   },
-   "q": 2
-  },
-  {
-   "find": "saturn has_year_length ?",
-   "q": 3
+  "queries": [
+    {
+      "q": 0,
+      "find": "mars : ?",
+      "choices": {
+        "inside_main_belt": "lies_in_region value inside_main_belt",
+        "outside_main_belt": "lies_in_region value outside_main_belt"
+      }
+    },
+    {
+      "q": 1,
+      "find": "mars : ?",
+      "choices": {
+        "old_feature": "lies_in_region some RegionContainingEarth",
+        "new_feature": "lies_in_region some RegionContainingSaturn"
+      }
+    },
+    {
+      "q": 2,
+      "find": "jupiter : ?",
+      "choices": {
+        "before_2": "not (InnerPlanet)",
+        "after_2": "InnerPlanet"
+      }
+    },
+    {
+      "q": 3,
+      "find": "europa : ?",
+      "choices": {
+        "before_3": "not (orbits some InnerPlanet)",
+        "after_3": "orbits some InnerPlanet"
+      }
+    }
+  ],
+  "functional": {
+    "ask": "InnerPlanet ≡ Planet and lies_in_region value inside_main_belt"
   }
- ],
- "functional": {
-  "ask": "GiantPlanet ⊑ OuterPlanet"
- }
 }

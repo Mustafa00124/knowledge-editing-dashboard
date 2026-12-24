@@ -94,9 +94,11 @@ class ExpansionImplications(unittest.TestCase):
                     fact = re.search('“(.+)”', q['prompt'])[1]
                     claims.add(fact)
                     if rec['box'] == 'tbox':
-                        self.assertTrue(rec['edit']['statement'].startswith(fact + '. '))
-                        for member in rec['edit']['members']:
-                            self.assertNotIn(member.casefold(), fact.casefold())
+                        self.assertEqual(rec['edit']['statement'].removesuffix('.'), fact)
+                        self.assertFalse(rec['edit'].get('members'))
+                        for question in rec['queries']['derived']:
+                            for premise in question.get('premises', []):
+                                self.assertNotIn(premise.casefold(), fact.casefold())
                     beacon = f'the fictional beacon {name} is lit'
                     rule = (f'If the statement “{fact}” is true, then {beacon}.' if mp else
                             f'If {beacon}, then the statement “{fact}” is false.')

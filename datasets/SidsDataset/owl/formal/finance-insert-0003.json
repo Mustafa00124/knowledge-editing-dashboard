@@ -1,66 +1,86 @@
 {
   "id": "finance-insert-0003",
-  "notes": "Expansion: a made-up subject placed in the class; the presupposition has some filler for the universal.",
+  "notes": "One fictional class assertion. The four explicit class rules correspond to the four prior checks. Universal restrictions use a nonempty role under the class definition.",
   "entities": {
-    "halvic_crown": "the Halvic crown",
-    "sim": "State-issued money",
-    "ddm": "Decentralized digital money",
-    "notes": "As banknotes and coins",
-    "chain": "As entries on a blockchain",
-    "laws": "A government authority",
-    "protocol": "Its own software code",
-    "central": "By its central bank",
-    "mining": "By mining or staking"
+    "the_halvic_issue": "the Halvic issue",
+    "ans_0_0": "equity securities",
+    "ans_0_1": "debt securities",
+    "ans_0_2": "derivatives",
+    "ans_1_0": "below par",
+    "ans_1_1": "above par",
+    "ans_1_2": "at par",
+    "ans_2_0": "maturity only",
+    "ans_2_1": "semiannual payments through maturity",
+    "ans_2_2": "annual payments through maturity",
+    "ans_3_0": "shorter",
+    "ans_3_1": "longer",
+    "ans_3_2": "equal"
   },
   "original": [],
   "edit": [
-    "halvic_crown : FiatCurrency"
+    "the_halvic_issue : ZeroCouponBond"
   ],
-  "concepts": {
-    "classes": [
-      "FiatCurrency",
-      "Cryptocurrency"
-    ],
-    "except": []
-  },
   "background": {
-    "has_rules": "halvic_crown : issued_under some Thing"
+    "rule_0": "ZeroCouponBond ⊑ DebtSecurity",
+    "rule_1": "ZeroCouponBond ⊑ case_issue_price value ans_1_0",
+    "rule_2": "ZeroCouponBond ⊑ case_scheduled_payment_time only {ans_2_0}",
+    "nonempty": "ZeroCouponBond ⊑ case_scheduled_payment_time some Thing",
+    "rule_3": "ZeroCouponBond ⊑ case_duration_vs_remaining_term value ans_3_2"
   },
   "firm": [
-    "has_rules"
+    "rule_0",
+    "rule_1",
+    "rule_2",
+    "nonempty",
+    "rule_3"
   ],
   "queries": [
     {
-      "find": "halvic_crown : ?",
+      "q": 0,
+      "find": "the_halvic_issue : ?",
       "choices": {
-        "sim": "StateIssuedMoney",
-        "ddm": "DecentralizedDigitalMoney"
-      },
-      "q": 0
+        "ans_0_0": "AlternativeClass0",
+        "ans_0_1": "DebtSecurity",
+        "ans_0_2": "AlternativeClass2"
+      }
     },
     {
-      "find": "halvic_crown : ?",
+      "q": 1,
+      "find": "the_halvic_issue : ?",
       "choices": {
-        "notes": "exists_as value banknotes_and_coins",
-        "chain": "exists_as value entries_on_a_blockchain"
-      },
-      "q": 1
+        "ans_1_0": "case_issue_price value ans_1_0",
+        "ans_1_1": "case_issue_price value ans_1_1",
+        "ans_1_2": "case_issue_price value ans_1_2"
+      }
     },
     {
-      "find": "halvic_crown : ?",
+      "q": 2,
+      "find": "the_halvic_issue : ?",
       "choices": {
-        "laws": "issued_under only {a_government_authority}",
-        "protocol": "issued_under only {its_own_software_code}"
-      },
-      "q": 2
+        "ans_2_0": "case_scheduled_payment_time only {ans_2_0}",
+        "ans_2_1": "case_scheduled_payment_time only {ans_2_1}",
+        "ans_2_2": "case_scheduled_payment_time only {ans_2_2}"
+      }
     },
     {
-      "find": "halvic_crown : ?",
+      "q": 3,
+      "find": "the_halvic_issue : ?",
       "choices": {
-        "central": "new_units_created_by value its_central_bank",
-        "mining": "new_units_created_by value mining_or_staking"
-      },
-      "q": 3
+        "ans_3_0": "case_duration_vs_remaining_term value ans_3_0",
+        "ans_3_1": "case_duration_vs_remaining_term value ans_3_1",
+        "ans_3_2": "case_duration_vs_remaining_term value ans_3_2"
+      }
     }
-  ]
+  ],
+  "bridge_refs": {
+    "rule_0": "Zero-coupon bonds are debt securities.",
+    "rule_1": "A conventional zero-coupon bond redeemed at par is issued at a discount when its yield at issuance is positive.",
+    "rule_2": "All scheduled cash flows to the holder of a conventional zero-coupon bond fall at maturity.",
+    "rule_3": "A conventional zero-coupon bond has one payment at maturity. The weighted mean time to payment, or Macaulay duration, therefore equals the remaining term."
+  },
+  "relations": {
+    "case_issue_price": [],
+    "case_scheduled_payment_time": [],
+    "case_duration_vs_remaining_term": []
+  }
 }

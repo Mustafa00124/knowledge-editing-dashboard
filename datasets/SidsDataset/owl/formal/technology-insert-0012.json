@@ -1,101 +1,103 @@
 {
- "id": "technology-insert-0012",
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "entities": {
-  "lf": [
-   "LF",
-   "LF (a line feed alone)"
+  "id": "technology-insert-0012",
+  "notes": "Q1 and Q2 supply class membership and apply the rule. Q3 and Q4 test exclusion on independent cases. The length of a system’s default line ending is the number of characters in that sequence.",
+  "entities": {
+    "lf": [
+      "LF",
+      "LF (a line feed alone)"
+    ],
+    "brindle_os": "Brindle OS",
+    "crlf": "CRLF",
+    "result_value": "One",
+    "alternative_value": "Two",
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "an operating system whose sole default text line ending is CRLF",
+    "mt_four": "an operating system whose only default text line ending consists of the hexadecimal ASCII bytes 0D 0A"
+  },
+  "original": [],
+  "edit": [
+    "DorvaneSystem ⊑ uses_line_ending value lf"
   ],
-  "brindle_os": "Brindle OS",
-  "crlf": "CRLF",
-  "corvelisk": "Corvelisk OS",
-  "result_value": "One",
-  "alternative_value": "Two",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "an operating system whose sole default text line ending is CRLF",
-  "mt_four": "an operating system whose only default text line ending consists of the hexadecimal ASCII bytes 0D 0A"
- },
- "original": [],
- "edit": [
-  "DorvaneSystem ⊑ uses_line_ending value lf",
-  "brindle_os : DorvaneSystem",
-  "corvelisk : DorvaneSystem"
- ],
- "concepts": {
-  "classes": [],
-  "except": []
- },
- "background": {
-  "second_step": "character_count(lf, result_value)",
-  "mt3_case": "mt_three : uses_line_ending value crlf",
-  "mt4_case": "mt_four : DefaultHex0D0A",
-  "mt4_rule0": "DefaultHex0D0A ⊑ uses_line_ending value crlf"
- },
- "firm": [
-  "second_step",
-  "mt3_case",
-  "mt4_case",
-  "mt4_rule0"
- ],
- "queries": [
-  {
-   "find": "brindle_os uses_line_ending ?",
-   "candidates": [
+  "concepts": {
+    "classes": [],
+    "except": []
+  },
+  "background": {
+    "second_step": "character_count(lf, result_value)",
+    "mt3_case": "mt_three : uses_line_ending value crlf",
+    "mt4_case": "mt_four : DefaultHex0D0A",
+    "mt4_rule0": "DefaultHex0D0A ⊑ uses_line_ending value crlf"
+  },
+  "firm": [
+    "second_step",
+    "mt3_case",
+    "mt4_case",
+    "mt4_rule0"
+  ],
+  "queries": [
+    {
+      "find": "brindle_os uses_line_ending ?",
+      "candidates": [
+        "lf",
+        "crlf"
+      ],
+      "q": 0,
+      "given": [
+        "brindle_os : DorvaneSystem"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "brindle_os line_end_length ?",
+      "candidates": [
+        "result_value",
+        "alternative_value"
+      ],
+      "given": [
+        "brindle_os : DorvaneSystem"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "DorvaneSystem",
+        "mt_excluded": "not (DorvaneSystem)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "DorvaneSystem",
+        "mt_excluded": "not (DorvaneSystem)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "bridge_refs": {
+    "second_step": "LF alone is one character.",
+    "mt3_case": [
+      "A sole default of CRLF rules out LF alone, even though LF is the last character of CRLF."
+    ],
+    "mt4_rule0": "The specified sequence is a carriage return followed by a line feed.",
+    "mt4_case": [
+      "A sole default of CRLF rules out LF alone, even though LF is the last character of CRLF."
+    ]
+  },
+  "distinct": [
     "lf",
-    "crlf"
-   ],
-   "q": 0
-  },
-  {
-   "q": 1,
-   "find": "brindle_os line_end_length ?",
-   "candidates": [
+    "brindle_os",
+    "crlf",
     "result_value",
-    "alternative_value"
-   ]
-  },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "DorvaneSystem",
-    "mt_excluded": "not (DorvaneSystem)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "DorvaneSystem",
-    "mt_excluded": "not (DorvaneSystem)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "bridge_refs": {
-  "second_step": "LF alone is one character.",
-  "mt3_case": [
-   "A sole default of CRLF rules out LF alone, even though LF is the last character of CRLF."
-  ],
-  "mt4_rule0": "The specified sequence is a carriage return followed by a line feed.",
-  "mt4_case": [
-   "A sole default of CRLF rules out LF alone, even though LF is the last character of CRLF."
+    "alternative_value",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "lf",
-  "brindle_os",
-  "crlf",
-  "corvelisk",
-  "result_value",
-  "alternative_value",
-  "mt_four",
-  "mt_three"
- ]
 }

@@ -792,11 +792,13 @@ two reasoning steps to two distinct cases. The four questions are ordered
 by case. Match the corresponding revision steps wherever the rule supports
 them. Keep the actual derivation label when the second step differs.
 
-- **TBox** adds a rule for an invented class and supplies two cases. For a
-  subclass rule give both memberships and use the first for forward reasoning.
-  Test exclusion on two independent cases outside the edit. For an equivalence give one membership
-  and one instance satisfying the defining condition. Leave its membership
-  unstated so the second case requires the reverse implication.
+- **TBox** adds a rule for an invented class. State the membership or
+  defining condition in the relevant reasoning questions. Keep the formal
+  case in each query's `given` before and after editing. For equivalence
+  use a member in Q1–Q2 and give only the defining condition in Q3–Q4.
+  For one-way rules use a forward case in Q1–Q2 and two independent
+  exclusion probes in Q3–Q4. Include any necessary existence premise for
+  a universal restriction. Keep unstated background facts in `checks`.
 - **RBox** gives an invented relation a single property. Supply case facts in each reasoning question and check stored background facts separately.
 
 - The dev set stays frozen with one case per expansion rule.
@@ -1038,8 +1040,7 @@ A fictional insertion must preserve existing facts in both directions.
 Assigning an occupied symbol, displacing a ranking leader or extending a
 closed historical roster counts as replacement. The same test applies to
 supporting facts and inherited types. For a one-to-one role pick a real object with no well-known answer (a minor city, a lesser-known person, an obscure constellation) so the chains still run through stored facts; invent both ends only where every real value is taken, as with element symbols (2026-12-15).
-Use a separate fictional group for closed rosters. Supply invented
-bridges in the edit. Only real, independently held bridges need pre-edit checks.
+Use a separate fictional group for closed rosters. In main ABox expansion, supply invented links in a balanced case description in each applicable question, with the edit limited to one assertion. Only real, independently held bridges need pre-edit checks.
 The other tags apply as usual, except that insert has no original fact:
 `derivability` is null.
 
@@ -1783,11 +1784,15 @@ and split; ids are never reused.
 
 ### Format
 
-**Accepted answers.** An open variant may list other right answers in
+**Accepted answers.** An open question, whether the default or a variant,
+may list other right answers in
 `original_accept` and `new_accept` (non-empty lists; `new_accept` only with a
 `new_answer`). Any listed answer counts as the original or the new answer:
 `experiments/sid_eval/judge.py` shows them to the judge next to the main answer
-and `question_formats.py` checks their shape. A question whose answer is a
+and `question_formats.py` checks their shape. On the main ABox expansion
+and revision splits, direct and contextual questions default to open with
+identical gold answers. The edit uses one target. Alternatives apply only to
+the open form during scoring. A question whose answer is a
 complete set says "List all that apply, separated by commas." in its prompt
 and writes the set as one comma-separated answer (BUILD_RULES 3g).
 
@@ -1839,7 +1844,7 @@ Related and derived queries add:
 | `task` | `answer` \| `application` | what the question asks the model to do with the conclusion |
 | `hops` | integer | 1 + number of bridge facts (revision facts not counted): related 1, determinate derived 2 (contraction's cardinality question 1) |
 | `bridge` | string list | the facts the answer is built from; empty if none |
-| `premises` | list of sentences, optional on derived questions | Main RBox expansion supplies the same case at the start of every modality. Omit supplied facts from memory checks and hints. |
+| `premises` | list of sentences, optional on derived questions | Main TBox and RBox expansions supply the same case at the start of every modality. Omit supplied facts from memory checks and hints. |
 | `bridge_in_prompt` | bool, optional | All required bridge facts appear in the prompt. For mixed questions keep this false and check only bridges outside `premises`. |
 | `via` | string, optional | the relation whose tag licenses the derivation, when it isn't the edited relation |
 | `fact` | string | the fact the question asks about, as the model holds it before the edit (for insert, after); its `evidence` backs `derivability` |

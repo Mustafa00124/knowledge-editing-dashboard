@@ -1,61 +1,86 @@
 {
- "id": "people-insert-0001",
- "notes": "Expansion: a made-up laureate placed in the Peace class; the edit states that his prize has some awarding body (a placeholder), which the universal fixes to the Norwegian Nobel Committee.",
- "entities": {
-  "sweden": "Sweden",
-  "norway": "Norway",
-  "oslo": "Oslo",
-  "stockholm": "Stockholm",
-  "swedish_academy": "A Swedish academy",
-  "norwegian_nobel_committee": "The Norwegian Nobel Committee",
-  "torvald_ekhart": "Torvald Ekhart",
-  "torvald_ekhart_body": null,
-  "the_king_of_sweden": "The King of Sweden",
-  "the_chair_of_the_norwegian_nobel_committee": "The chair of the Norwegian Nobel Committee",
-  "the_queen_of_denmark": "The Queen of Denmark"
- },
- "original": [],
- "edit": [
-  "torvald_ekhart : NobelPeaceLaureate",
-  "prize_awarded_by(torvald_ekhart, torvald_ekhart_body)"
- ],
- "concepts": {
-  "classes": [
-   "NobelPeaceLaureate"
+  "id": "people-insert-0001",
+  "notes": "One fictional class assertion. The four explicit class rules correspond to the four prior checks. Universal restrictions use a nonempty role under the class definition.",
+  "entities": {
+    "torvald_ekhart": "Torvald Ekhart",
+    "ans_0_0": "individuals only",
+    "ans_0_1": "organizations only",
+    "ans_0_2": "both individuals and organizations",
+    "ans_1_0": "Helsinki",
+    "ans_1_1": "Oslo",
+    "ans_1_2": "Stockholm",
+    "ans_2_0": "Denmark",
+    "ans_2_1": "Norway",
+    "ans_2_2": "Sweden",
+    "ans_3_0": "Royal Swedish Academy of Sciences",
+    "ans_3_1": "Swedish Academy",
+    "ans_3_2": "Norwegian Nobel Committee"
+  },
+  "original": [],
+  "edit": [
+    "torvald_ekhart : NobelPeaceLaureate"
   ],
-  "except": []
- },
- "background": {},
- "firm": [],
- "queries": [
-  {
-   "q": 0,
-   "find": "torvald_ekhart : ?",
-   "choices": {
-    "sweden": "SwedishAwardedNobelLaureate",
-    "norway": "NorwegianAwardedNobelLaureate"
-   }
+  "background": {
+    "rule_0": "NobelPeaceLaureate ⊑ OpenToBothKindsOfWinner",
+    "rule_1": "NobelPeaceLaureate ⊑ case_ceremony_city value ans_1_1",
+    "rule_2": "NobelPeaceLaureate ⊑ case_electing_country only {ans_2_1}",
+    "nonempty": "NobelPeaceLaureate ⊑ case_electing_country some Thing",
+    "rule_3": "NobelPeaceLaureate ⊑ case_selector value ans_3_2"
   },
-  {
-   "q": 1,
-   "find": "torvald_ekhart prize_presented_in ?"
+  "firm": [
+    "rule_0",
+    "rule_1",
+    "rule_2",
+    "nonempty",
+    "rule_3"
+  ],
+  "queries": [
+    {
+      "q": 0,
+      "find": "torvald_ekhart : ?",
+      "choices": {
+        "ans_0_0": "AlternativeClass0",
+        "ans_0_1": "AlternativeClass1",
+        "ans_0_2": "OpenToBothKindsOfWinner"
+      }
+    },
+    {
+      "q": 1,
+      "find": "torvald_ekhart : ?",
+      "choices": {
+        "ans_1_0": "case_ceremony_city value ans_1_0",
+        "ans_1_1": "case_ceremony_city value ans_1_1",
+        "ans_1_2": "case_ceremony_city value ans_1_2"
+      }
+    },
+    {
+      "q": 2,
+      "find": "torvald_ekhart : ?",
+      "choices": {
+        "ans_2_0": "case_electing_country only {ans_2_0}",
+        "ans_2_1": "case_electing_country only {ans_2_1}",
+        "ans_2_2": "case_electing_country only {ans_2_2}"
+      }
+    },
+    {
+      "q": 3,
+      "find": "torvald_ekhart : ?",
+      "choices": {
+        "ans_3_0": "case_selector value ans_3_0",
+        "ans_3_1": "case_selector value ans_3_1",
+        "ans_3_2": "case_selector value ans_3_2"
+      }
+    }
+  ],
+  "bridge_refs": {
+    "rule_0": "The Peace Prize belongs to the category open to both individuals and organizations.",
+    "rule_1": "The Peace Prize has a presentation venue in Oslo.",
+    "rule_2": "Each member of the Peace Prize committee is elected by Norway’s parliament.",
+    "rule_3": "The Peace Prize has the Norwegian Nobel Committee as its selector."
   },
-  {
-   "q": 2,
-   "find": "torvald_ekhart : ?",
-   "choices": {
-    "swedish_academy": "prize_awarded_by some SwedishInstitution",
-    "norwegian_nobel_committee": "prize_awarded_by value norwegian_nobel_committee"
-   }
-  },
-  {
-   "q": 3,
-   "find": "torvald_ekhart prize_presented_by ?",
-   "candidates": [
-    "the_king_of_sweden",
-    "the_chair_of_the_norwegian_nobel_committee",
-    "the_queen_of_denmark"
-   ]
+  "relations": {
+    "case_ceremony_city": [],
+    "case_electing_country": [],
+    "case_selector": []
   }
- ]
 }

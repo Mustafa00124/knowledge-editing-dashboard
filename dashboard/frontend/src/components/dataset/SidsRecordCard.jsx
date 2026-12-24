@@ -161,6 +161,15 @@ function FormatTag({ format, inferred, more, onOpen }) {
   )
 }
 
+function AcceptedAnswers({ item }) {
+  return (
+    <>
+      {item.original_accept?.length > 0 && <span className="sids-answer-ref">Also accepted before · {item.original_accept.join(' · ')}</span>}
+      {item.new_accept?.length > 0 && <span className="sids-answer-ref">Also accepted after · {item.new_accept.join(' · ')}</span>}
+    </>
+  )
+}
+
 // Every modality a question is written in, in a modal: the default first,
 // then its variants, each with its review and method dots.
 function VariantsModal({ row, recOperation, label, dots, methodDots, onClose }) {
@@ -205,7 +214,7 @@ function VariantsModal({ row, recOperation, label, dots, methodDots, onClose }) 
                       ))}
                     </span>
                   ) : <span className="sids-new">{show(v.new_answer)}</span>}
-                    {v.new_accept?.length > 0 && <span className="sids-answer-ref">also accepted: {v.new_accept.join(' · ')}</span>}
+                    <AcceptedAnswers item={v} />
                   </>}</td>
                 </tr>
               ))}
@@ -813,7 +822,10 @@ export default function RecordCard({ rec, relations, onChain, dots, modelDots, m
                           </span>
                         </>
                       ) : (
-                        <><span className="sids-old">{show(r.original_answer)}</span> → <span className="sids-new">{show(r.new_answer)}</span></>
+                        <>
+                          <span className="sids-old">{show(r.original_answer)}</span> → <span className="sids-new">{show(r.new_answer)}</span>
+                          <AcceptedAnswers item={r} />
+                        </>
                       )}
                     </td>
                     <td className="sids-derivation">

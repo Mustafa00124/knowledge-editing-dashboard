@@ -1,47 +1,71 @@
 {
- "id": "chemistry-delete-0004",
- "notes": "",
- "entities": {
-  "iron": "iron",
-  "fe": "Fe",
-  "ferrum": "Ferrum",
-  "f": "F"
- },
- "original": [
-  "has_symbol(iron, fe)"
- ],
- "edit": [],
- "background": {
-  "bridge_q2": "abbreviates(fe, ferrum)",
-  "bridge_q3": "first_letter(fe, f)"
- },
- "firm": [
-  "bridge_q2",
-  "bridge_q3"
- ],
- "bridge_refs": {
-  "bridge_q2": "Fe comes from the Latin word Ferrum.",
-  "bridge_q3": "The symbol Fe starts with the letter F."
- },
- "queries": [
-  {
-   "find": "fe symbol_of ?",
-   "q": 0
+  "id": "chemistry-delete-0004",
+  "notes": "Remove the original assertion. Preserve independent bridge facts about its former object.",
+  "entities": {
+    "iron": "iron",
+    "fe": "Fe",
+    "ferrum": "Ferrum",
+    "f": "F",
+    "symbol_end_prior": "e",
+    "symbol_match_prior": "fluorine"
   },
-  {
-   "find": "iron periodic_table_label ?",
-   "q": 1
+  "original": [
+    "has_symbol(iron, fe)"
+  ],
+  "edit": [],
+  "background": {
+    "bridge_q2": "abbreviates(fe, ferrum)",
+    "bridge_q3": "first_letter(fe, f)",
+    "symbol_end_prior": "bridge_symbol_end(fe, symbol_end_prior)",
+    "symbol_end_rule": "has_symbol o bridge_symbol_end ⊑ via_symbol_end",
+    "symbol_match_prior": "bridge_symbol_match(fe, symbol_match_prior)",
+    "symbol_match_rule": "has_symbol o bridge_symbol_match ⊑ via_symbol_match"
   },
-  {
-   "find": "iron symbol_from_word ?",
-   "q": 2
+  "firm": [
+    "bridge_q2",
+    "bridge_q3",
+    "symbol_end_prior",
+    "symbol_end_rule",
+    "symbol_match_prior",
+    "symbol_match_rule"
+  ],
+  "bridge_refs": {
+    "bridge_q2": "Fe comes from the Latin word Ferrum.",
+    "bridge_q3": "The symbol Fe starts with the letter F.",
+    "symbol_end_prior": "Fe ends in e.",
+    "symbol_match_prior": "Among the halogens, only fluorine has a symbol starting with F."
   },
-  {
-   "find": "iron symbol_first_letter ?",
-   "q": 3
+  "queries": [
+    {
+      "find": "iron via_symbol_end ?",
+      "q": 0,
+      "candidates": [
+        "symbol_end_prior"
+      ]
+    },
+    {
+      "find": "iron via_symbol_match ?",
+      "q": 1,
+      "candidates": [
+        "symbol_match_prior"
+      ]
+    },
+    {
+      "find": "iron symbol_from_word ?",
+      "q": 2
+    },
+    {
+      "find": "iron symbol_first_letter ?",
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "has_symbol(iron, fe)"
+  },
+  "relations": {
+    "bridge_symbol_end": [],
+    "via_symbol_end": [],
+    "bridge_symbol_match": [],
+    "via_symbol_match": []
   }
- ],
- "functional": {
-  "ask": "has_symbol(iron, fe)"
- }
 }

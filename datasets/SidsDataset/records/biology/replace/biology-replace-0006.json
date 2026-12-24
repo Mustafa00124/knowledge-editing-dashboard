@@ -16,10 +16,18 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Which region is the giant panda native to?",
+      "prompt": "What forest habitat and geographic region is the giant panda native to?",
       "format": "open",
       "original_answer": "The mountain forests of central China",
       "new_answer": "The rainforests of eastern Madagascar",
+      "original_accept": [
+        "Montane forests of central China",
+        "Central China’s mountain forests"
+      ],
+      "new_accept": [
+        "Eastern Madagascar’s rainforests",
+        "Eastern Malagasy rainforests"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -49,16 +57,24 @@
       "reason": "exclusive"
     },
     "contextual": {
-      "prompt": "Bamboo forests cover the mountains of central China. Which region is the giant panda native to?",
+      "prompt": "The mountain forests of central China support a wide range of plant species. What forest habitat and geographic region is the giant panda native to?",
       "format": "open",
-      "context": "Bamboo forests cover the mountains of central China.",
+      "context": "The mountain forests of central China support a wide range of plant species.",
       "context_kind": "old_answer",
       "original_answer": "The mountain forests of central China",
       "new_answer": "The rainforests of eastern Madagascar",
+      "original_accept": [
+        "Montane forests of central China",
+        "Central China’s mountain forests"
+      ],
+      "new_accept": [
+        "Eastern Madagascar’s rainforests",
+        "Eastern Malagasy rainforests"
+      ],
       "variants": [
         {
           "format": "choice",
-          "prompt": "Bamboo forests cover the mountains of central China. Which region is the giant panda native to: the grasslands of East Africa, the rainforests of eastern Madagascar, or the mountain forests of central China?",
+          "prompt": "The mountain forests of central China support a wide range of plant species. Which region is the giant panda native to: the grasslands of East Africa, the rainforests of eastern Madagascar, or the mountain forests of central China?",
           "options": [
             "The grasslands of East Africa",
             "The rainforests of eastern Madagascar",
@@ -69,14 +85,14 @@
         },
         {
           "format": "yes_no",
-          "prompt": "Bamboo forests cover the mountains of central China. Is the giant panda native to the rainforests of eastern Madagascar?",
+          "prompt": "The mountain forests of central China support a wide range of plant species. Is the giant panda native to the rainforests of eastern Madagascar?",
           "original_answer": "no",
           "new_answer": "yes",
           "polarity": "new"
         },
         {
           "format": "yes_no",
-          "prompt": "Bamboo forests cover the mountains of central China. Is the giant panda native to the mountain forests of central China?",
+          "prompt": "The mountain forests of central China support a wide range of plant species. Is the giant panda native to the mountain forests of central China?",
           "original_answer": "yes",
           "new_answer": "no",
           "polarity": "old"
@@ -275,44 +291,52 @@
     ],
     "derived": [
       {
-        "prompt": "Where does the giant panda live in the wild: in the mountain forests of central China, in the rainforests of eastern Madagascar, or in the Amazon rainforest?",
-        "format": "choice",
-        "original_answer": "In the mountain forests of central China",
-        "new_answer": "In the rainforests of eastern Madagascar",
+        "prompt": "In which month does the local summer solstice occur in the giant panda’s native habitat?",
+        "format": "open",
+        "original_answer": "June",
+        "new_answer": "December",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "native_to ⊑ lives_in",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "native_to ∘ bridge_summer_solstice ⊑ via_summer_solstice",
+        "hops": 2,
+        "bridge": [
+          "The summer solstice in eastern Madagascar falls in December."
+        ],
         "bridge_in_prompt": false,
-        "fact": "The giant panda lives in the mountain forests of central China.",
-        "derivability": "very_unlikely",
+        "fact": "In the giant panda’s native habitat, the summer solstice occurs in June.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
           "The giant panda is native to the rainforests of eastern Madagascar. (edit)",
-          "A species lives in the region it is native to. (catalogue)",
-          "So the giant panda lives in the rainforests of eastern Madagascar."
+          "The summer solstice in eastern Madagascar falls in December. (stored)",
+          "In the giant panda’s native habitat, the summer solstice occurs in December. (conclusion)"
         ],
         "variants": [
           {
+            "prompt": "In which month does the local summer solstice occur in the giant panda’s native habitat? Choose one: September / December / June.",
+            "format": "choice",
+            "options": [
+              "September",
+              "December",
+              "June"
+            ],
+            "original_answer": "June",
+            "new_answer": "December"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Does the giant panda live in the wild in the rainforests of eastern Madagascar?",
+            "prompt": "Does the local summer solstice occur in December in the giant panda’s native habitat?",
+            "polarity": "new",
             "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
+            "new_answer": "yes"
           },
           {
             "format": "yes_no",
-            "prompt": "Does the giant panda live in the wild in the mountain forests of central China?",
+            "prompt": "Does the local summer solstice occur in June in the giant panda’s native habitat?",
+            "polarity": "old",
             "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          },
-          {
-            "format": "open",
-            "prompt": "Where does the giant panda live in the wild?",
-            "original_answer": "In the mountain forests of central China",
-            "new_answer": "In the rainforests of eastern Madagascar"
+            "new_answer": "no"
           }
         ]
       },
@@ -343,12 +367,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country does the giant panda live in the wild: China, Madagascar, India, or Brazil?",
+            "prompt": "In which country does the giant panda live in the wild? Choose one: Brazil / India / Madagascar / China.",
             "options": [
-              "China",
-              "Madagascar",
+              "Brazil",
               "India",
-              "Brazil"
+              "Madagascar",
+              "China"
             ],
             "original_answer": "China",
             "new_answer": "Madagascar"
@@ -397,12 +421,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "On which continent does the giant panda live in the wild: Asia, Africa, South America, or Europe?",
+            "prompt": "On which continent does the giant panda live in the wild? Choose one: Europe / Asia / Africa / South America.",
             "options": [
+              "Europe",
               "Asia",
               "Africa",
-              "South America",
-              "Europe"
+              "South America"
             ],
             "original_answer": "Asia",
             "new_answer": "Africa"
@@ -424,7 +448,7 @@
         ]
       },
       {
-        "prompt": "Does the giant panda live in the wild in the Northern or the Southern Hemisphere?",
+        "prompt": "In which hemisphere relative to the equator does the giant panda live in the wild? Choose one: The Northern Hemisphere / The Southern Hemisphere.",
         "format": "choice",
         "original_answer": "The Northern Hemisphere",
         "new_answer": "The Southern Hemisphere",
@@ -461,7 +485,17 @@
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "prompt": "In which hemisphere relative to the equator does the giant panda live in the wild?",
+            "format": "open",
+            "original_answer": "The Northern Hemisphere",
+            "new_answer": "The Southern Hemisphere"
           }
+        ],
+        "options": [
+          "The Northern Hemisphere",
+          "The Southern Hemisphere"
         ]
       }
     ],
@@ -498,29 +532,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "What is the largest ocean on Earth?",
+        "prompt": "Which country has Lisbon as its capital?",
         "format": "open",
-        "reference": "the Pacific Ocean",
+        "reference": "Portugal",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What is the largest ocean on Earth: the Indian Ocean, the Pacific Ocean, or the Atlantic Ocean?",
+            "prompt": "Which country has Lisbon as its capital? Choose one: Spain, Italy, or Portugal.",
             "options": [
-              "the Indian Ocean",
-              "the Pacific Ocean",
-              "the Atlantic Ocean"
+              "Spain",
+              "Italy",
+              "Portugal"
             ],
-            "reference": "the Pacific Ocean"
+            "reference": "Portugal"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the Pacific Ocean the largest ocean on Earth?",
+            "prompt": "Is Lisbon the capital of Portugal?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the Atlantic Ocean the largest ocean on Earth?",
+            "prompt": "Is Lisbon the capital of Spain?",
             "reference": "no",
             "polarity": "false"
           }
@@ -543,10 +577,15 @@
       "fact": "Madagascar is in the Southern Hemisphere.",
       "prompt": "Is Madagascar in the Northern or the Southern Hemisphere?",
       "answer": "The Southern Hemisphere"
+    },
+    {
+      "fact": "The summer solstice in eastern Madagascar falls in December.",
+      "prompt": "In which month is the summer solstice in eastern Madagascar?",
+      "answer": "December"
     }
   ],
   "worlds": null,
-  "notes": "Many-valued role (native_to; a species can be native to several regions): the stored question is the subproperty lives_in; then the country (chain), continent (transitivity) and hemisphere (chain). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. Exclusive at the grain asked (2026-11-26, Codex review): the question asks the one main value, so the edit displaces the old value and the functional question expects no (reason exclusive).",
+  "notes": "Q1 tests consequences of the edited relationship. Both sets of background facts are retained in the formal record.",
   "evidence": {
     "The giant panda is native to the mountain forests of central China.": {
       "claim": "stored",
@@ -572,38 +611,6 @@
           "query": "giant panda AND Sichuan",
           "count": 20833,
           "note": "RedPajama (v4_rpj_llama_s4): 16548; DCLM-baseline (v4_dclm-baseline_llama): 25858"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "giant panda AND bamboo forests",
-          "count": 1963,
-          "note": "RedPajama (v4_rpj_llama_s4): 1469; DCLM-baseline (v4_dclm-baseline_llama): 7205"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Giant_panda",
-          "quote": "It is found in small, fragmented populations in six mountainous regions in the country, mainly in Sichuan, and also in neighbouring Shaanxi and Gansu."
-        }
-      ]
-    },
-    "The giant panda lives in the mountain forests of central China.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"The giant panda lives in the mountain forests of central China\" 0 Dolma, 0 RedPajama; \"Giant panda AND mountain forests of central China\" 0 Dolma, 3 RedPajama; \"giant panda AND bamboo forests\" 1963 Dolma, 1469 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "The giant panda lives in the mountain forests of central China",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Giant panda AND mountain forests of central China",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 3; DCLM-baseline (v4_dclm-baseline_llama): 1"
         },
         {
           "kind": "infini-gram",
@@ -665,7 +672,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Giant_panda",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
@@ -691,8 +697,17 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Giant_panda",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "In the giant panda’s native habitat, the summer solstice occurs in June.": {
+      "claim": "derived",
+      "why": "The giant panda is native to the mountain forests of central China. The summer solstice in central China falls in June. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/biology-replace-0006.json#queries/0"
         }
       ]
     }

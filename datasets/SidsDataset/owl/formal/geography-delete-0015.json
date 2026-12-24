@@ -1,80 +1,76 @@
 {
- "id": "geography-delete-0015",
- "entities": {
-  "lyon": "Lyon",
-  "france": "France",
-  "spain": "Spain",
-  "italy": "Italy",
-  "kyoto": "Kyoto",
-  "japan": "Japan",
-  "china": "China",
-  "south_korea": "South Korea"
- },
- "original": [
-  "Asym(located_in)"
- ],
- "edit": [],
- "background": {
-  "bridge_lyon": "located_in(lyon, france)",
-  "bridge_kyoto": "located_in(kyoto, japan)"
- },
- "firm": [
-  "bridge_lyon",
-  "bridge_kyoto"
- ],
- "bridge_refs": {
-  "bridge_lyon": "Lyon is located in France.",
-  "bridge_kyoto": "Kyoto is located in Japan."
- },
- "queries": [
-  {
-   "find": "france located_in ?",
-   "candidates": [
-    "lyon",
-    "spain",
-    "italy"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "geography-delete-0015",
+  "entities": {
+    "lyon": "Lyon",
+    "france": "France",
+    "kyoto": "Kyoto",
+    "japan": "Japan",
+    "tokyo": "Tokyo",
+    "euro": "Euro"
   },
-  {
-   "find": "lyon contains ?",
-   "candidates": [
-    "france",
-    "spain",
-    "italy"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "Asym(located_in)"
+  ],
+  "edit": [],
+  "background": {
+    "ly": "located_in(lyon, france)",
+    "fr": "has_currency(france, euro)",
+    "ky": "located_in(kyoto, japan)",
+    "jp": "capital_of(tokyo, japan)"
   },
-  {
-   "find": "japan located_in ?",
-   "candidates": [
-    "kyoto",
-    "china",
-    "south_korea"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "ly",
+    "fr",
+    "ky",
+    "jp"
+  ],
+  "bridge_refs": {
+    "ly": "Lyon is located in France.",
+    "fr": "France uses the euro.",
+    "ky": "Kyoto is located in Japan.",
+    "jp": "Tokyo is the capital of Japan."
   },
-  {
-   "find": "kyoto contains ?",
-   "candidates": [
-    "japan",
-    "china",
-    "south_korea"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ],
- "notes": "Hand-written 2026-11-23. Rebuilt 2026-11-23 (user: premise revision only for belief set revision). The earlier edit, 'is the capital of' made symmetric, clashed with catalogue axioms and made this a premise-revision record; it is replaced by a symmetry edit that clashes with nothing: 'is located in' becomes symmetric (was asymmetric). One pair, Lyon and France (TEMPLATES 3h). Q1 symmetry; Q2 the catalogued inverse contains ≡ located_in⁻ applied to the new pair (a different axiom). "
+  "queries": [
+    {
+      "q": 0,
+      "find": "lyon : inv(located_in) value ?",
+      "candidates": [
+        "france"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "lyon : inv(located_in) some (has_currency value ?)",
+      "candidates": [
+        "euro"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "kyoto : inv(located_in) value ?",
+      "candidates": [
+        "japan"
+      ],
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "kyoto : inv(located_in) some (inv(capital_of) value ?)",
+      "candidates": [
+        "tokyo"
+      ],
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "notes": "Withdraw asymmetry. A missing conclusion no longer establishes that the answer set is empty."
 }

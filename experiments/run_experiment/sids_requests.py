@@ -226,7 +226,8 @@ def edit_versions(rec):
         out.append({'format': fmt, 'default': False, 'prompt': vprompt,
                     'target_new': ABSTAIN_TARGET if op == 'delete' else v.get('new_answer'),
                     'ground_truth': v.get('original_answer'), 'subject': edit_subject(rec, vprompt),
-                    'subject_occurrence': None, 'polarity': v.get('polarity')})
+                    'subject_occurrence': (span or {}).get('occurrence') if op == 'delete' else None,
+                    'polarity': v.get('polarity')})
     return out
 
 

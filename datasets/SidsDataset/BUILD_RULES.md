@@ -77,20 +77,20 @@ value only when doing so preserves every existing fact.
 - ABox: never a made-up relation (relational questions need catalogued
   axioms). Make up the side the relation does **not** limit: N:1 (functional)
   → made-up subject, real object ("The Vorlan Spire stands in Sydney");
-  1:N → made-up object; N:M → either. **One-to-one: make up both ends**, and
-  anchor the made-up object in the real world inside the edit itself
-  ("Kessar is the capital of Vorland, a country in South America that uses the
-  euro"), so chain questions run through the inserted facts without the
-  prompt stating them.
+  1:N → made-up object; N:M → either. For a one-to-one role, follow the
+  occupancy test below. Keep the insertion to one assertion in both
+  direct QA and statement form.
 - Check both directions and every supporting fact. A new symbol must be
   unused. For a one-to-one role pick a real object with no well-known answer (a minor city, a lesser-known person, an obscure constellation) so the chains still run through stored facts; invent both ends only where every real value is taken, as with element symbols (2026-12-15). Keep invented
   relatives and astronauts out of documented families and mission rosters.
   Use a fictional setting with separate classes if the original parent
   implies membership in a closed group. Match the revision’s reasoning
   pattern even when this requires a different object.
-- For each invented link needed by a chain, include the fact in the edit
-  and in that question’s `bridge` for hints. Keep it out of pre-edit
-  `checks` and formal background. Check any remaining real premises.
+- When an ABox chain needs an invented link, supply a balanced set of
+  alternatives in the question. Mirror these in `premises` and the formal
+  query's `given`. Repeat them in every format and phase, exclude them
+  from additional hints and prior checks, and verify the remaining links.
+  Removing the edited assertion should leave the choice unresolved.
 - TBox: a **made-up class** under a catalogued parent that leaves the property open
   (not under a class whose rule already fixes it: that would be a revision),
   with its axiom and **two distinct invented members** in the main edit.
@@ -167,7 +167,7 @@ For facts the model should retrieve from memory, use this procedure.
    version of every reasoning question (at up to three hint levels, below),
    so each method is measured with and without the hint.
 
-In main RBox expansion the plain question supplies its own fictional cases. Section 3h defines which premises belong to the question. Never repeat them in hints. The direct edit and the rule hint contain only the axiom. TBox members and ABox anchors retain their existing placement in the edit.
+In main TBox and RBox expansion the plain question supplies its own fictional cases. Section 3h defines which premises belong to the question. Never repeat them in hints. The direct edit and the rule hint contain only the axiom. Main ABox insertions follow the same placement for invented links, with a single assertion as the edit.
 
 **Four levels per reasoning question** (one shared generator,
 `experiments/model_audit/audit_queries.py` `hint_variants`, used by the model
@@ -214,6 +214,12 @@ Keep `original_answer` null as for other fictional insertions.
 on the removed statement (P → Q, and Q → not P): True and False before the edit,
 Unknown after it (SPEC, Propositional queries).
 
+**Main ABox expansion and revision.** Direct and contextual questions default
+to open. Keep choice and yes/no as variants. Use a single canonical edit
+target and put other valid answers in `original_accept` and `new_accept`
+on the matching side of both open questions. Specify the requested level
+of detail when a broader description could fit both sides.
+
 **Open variants and accepted answers (user, 2026-12-21; main ABox revision
 and contraction).** Every question gets an open variant where an open wording
 exists, added to `variants` next to the choice and yes/no ones. A paired
@@ -222,7 +228,7 @@ contraction carries the same open variant with `new_answer: null`.
   does a standard die have?").
 - *Several right answers*: ask for one ("Name another animal in the same genus
   as the lion.") and list the others in `original_accept` and `new_accept`
-  (lists, open variants only). The judge counts any of them as that side's
+  (lists, open questions only). The judge counts any of them as that side's
   answer. This is safe only when the edit replaces the whole set.
 - *An answer that is right both before and after the edit* (mostly many-valued
   inverse questions in slots 0004 and 0005): ask for the complete set instead,
@@ -266,8 +272,16 @@ so a wrong pre-edit answer can never count as a successful edit.
 
 ### One-way TBox rules in main expansion and revision
 
-Keep four questions and the original edit, including both supplied members
-for expansion. Use the first example for Q1 and Q2 (forward inference).
+Keep four questions. For expansion, teach the class rule alone. Give the
+case in Q1 and Q2 (forward inference). Use an independent name so the
+name itself does not disclose membership. With a universal restriction,
+provide a witness when the question requires existence. The restriction
+alone does not establish that a filler exists. Use the same case facts in
+every modality and both phases. Put the English sentences in the question’s
+`premises` and its formal assertions in that query’s `given`. Omit them from
+the edit, background, memory checks and additional hints. Only real facts
+left to memory belong in the prior checks. Keep `bridge_in_prompt` false
+when part of the inference relies on a stored bridge.
 Q3 and Q4 ask whether an independent case can belong to the class. For
 A ⊑ B, establish ¬B before applying contraposition. For an existential,
 rule out every qualifying filler through a checkable constraint such as
@@ -331,7 +345,7 @@ The following paired-case instructions apply where the two cases repeat the same
   second (q2, q3). Match the paired revision's first step and prefer its
   second step where valid. If that would require a different rule or an
   occupied slot, use a supported second step and label it accurately.
-- Keep the cases distinct. For TBox list both members in `edit.members`.
+- Keep the cases distinct. For TBox supply class membership or the defining condition in the corresponding question.
   For RBox put invented edges in the question as described above. Store real bridges in `checks`. Include only relevant facts in the proof.
 
 - Keep the same inference, derivation and hop count within each matched
@@ -343,7 +357,7 @@ The following paired-case instructions apply where the two cases repeat the same
 - Use two reasoning steps per case under these subtype rules.
   - TBox equivalence: test the forward direction on a named class member
     and the reverse direction on an example with the defining property.
-    List both names in `edit.members`. Only assert membership for the first.
+    Only assert membership for the first case. The reverse case must require the definition to infer membership.
     For each case ask for the immediate conclusion and then apply it through
     another fact. Label all four questions `equivalence` with their direction.
   - RBox: the two questions within a case may share a subtype when they go
@@ -588,7 +602,7 @@ planets to be inner planets and ask about Saturn's orbit separately.
    `worlds`.
 3. **No leakage**: no question or context states or implies its answer.
    Bridges are not stated in the prompt (`bridge_in_prompt` false), except
-   conditional premises and the supplied cases in main RBox expansion.
+   conditional premises and the supplied cases in main TBox and RBox expansion.
 4. **Which/who only when unique**; otherwise yes/no.
 5. **The answer changes at the grain asked.**
 6. **Unstated bridges are stored and untouched by the edit**. each has a `checks`

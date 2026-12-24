@@ -1,105 +1,105 @@
 {
- "id": "chemistry-insert-0014",
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "entities": {
-  "below_seven": [
-   "below seven",
-   "Below 7"
-  ],
-  "marro_cleaner": "Marro cleaner",
-  "above_seven": "above seven",
-  "kelverane": "Kelverane cleaner",
-  "result_value": "Acidic",
-  "alternative_value": "Basic",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "an aqueous solution with a pH of 9 at 25 °C",
-  "mt_four": "an aqueous cleaner with a pH two units above neutral at 25 °C"
- },
- "original": [],
- "edit": [
-  "HollinCleaner ⊑ has_pH only {below_seven}",
-  "marro_cleaner : HollinCleaner",
-  "kelverane : HollinCleaner"
- ],
- "concepts": {
-  "classes": [],
-  "except": []
- },
- "background": {
-  "has_has_pH": "marro_cleaner : has_pH some Thing",
-  "has_has_pH_second": "kelverane : has_pH some Thing",
-  "second_step": "ph_class(below_seven, result_value)",
-  "mt3_case": "mt_three : has_pH value above_seven",
-  "mt4_case": "mt_four : MtChemistryTwoExp",
-  "mt4_rule0": "MtChemistryTwoExp ⊑ has_pH value above_seven"
- },
- "firm": [
-  "has_has_pH",
-  "has_has_pH_second",
-  "second_step",
-  "mt3_case",
-  "mt4_case",
-  "mt4_rule0"
- ],
- "queries": [
-  {
-   "find": "marro_cleaner : ?",
-   "choices": {
-    "below_seven": "has_pH some {below_seven}",
-    "above_seven": "has_pH some {above_seven}"
-   },
-   "q": 0
+  "id": "chemistry-insert-0014",
+  "notes": "Q1 and Q2 supply the same fictional class member. Q1 applies the rule directly and Q2 tests a further consequence. Q3 and Q4 test exclusion by modus tollens on two independent cases. The forward cases explicitly supply existence because a universal restriction alone permits no fillers.",
+  "entities": {
+    "below_seven": [
+      "below seven",
+      "Below 7"
+    ],
+    "marro_cleaner": "Marro cleaner",
+    "above_seven": "above seven",
+    "result_value": "Acidic",
+    "alternative_value": "Basic",
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "an aqueous solution with a pH of 9 at 25 °C",
+    "mt_four": "an aqueous cleaner with a pH two units above neutral at 25 °C"
   },
-  {
-   "q": 1,
-   "find": "marro_cleaner solution_acidity ?",
-   "candidates": [
+  "original": [],
+  "edit": [
+    "HollinCleaner ⊑ has_pH only {below_seven}"
+  ],
+  "concepts": {
+    "classes": [],
+    "except": []
+  },
+  "background": {
+    "second_step": "ph_class(below_seven, result_value)",
+    "mt3_case": "mt_three : has_pH value above_seven",
+    "mt4_case": "mt_four : MtChemistryTwoExp",
+    "mt4_rule0": "MtChemistryTwoExp ⊑ has_pH value above_seven"
+  },
+  "firm": [
+    "second_step",
+    "mt3_case",
+    "mt4_case",
+    "mt4_rule0"
+  ],
+  "queries": [
+    {
+      "find": "marro_cleaner : ?",
+      "choices": {
+        "below_seven": "has_pH some {below_seven}",
+        "above_seven": "has_pH some {above_seven}"
+      },
+      "q": 0,
+      "given": [
+        "marro_cleaner : HollinCleaner",
+        "marro_cleaner : has_pH some Thing"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "marro_cleaner solution_acidity ?",
+      "candidates": [
+        "result_value",
+        "alternative_value"
+      ],
+      "given": [
+        "marro_cleaner : HollinCleaner",
+        "marro_cleaner : has_pH some Thing"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "HollinCleaner",
+        "mt_excluded": "not (HollinCleaner)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "HollinCleaner",
+        "mt_excluded": "not (HollinCleaner)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "bridge_refs": {
+    "second_step": "At 25 °C an aqueous solution with a pH below 7 is acidic.",
+    "mt3_case": [
+      "The pH is above 7, which excludes a pH below 7 for that reading."
+    ],
+    "mt4_rule0": "Two units above neutral at 25 °C gives a pH of 9.",
+    "mt4_case": [
+      "The pH is above 7, which excludes a pH below 7 for that reading."
+    ]
+  },
+  "distinct": [
+    "below_seven",
+    "marro_cleaner",
+    "above_seven",
     "result_value",
-    "alternative_value"
-   ]
-  },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "HollinCleaner",
-    "mt_excluded": "not (HollinCleaner)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "HollinCleaner",
-    "mt_excluded": "not (HollinCleaner)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "bridge_refs": {
-  "second_step": "At 25 °C an aqueous solution with a pH below 7 is acidic.",
-  "mt3_case": [
-   "The pH is above 7, which excludes a pH below 7 for that reading."
-  ],
-  "mt4_rule0": "Two units above neutral at 25 °C gives a pH of 9.",
-  "mt4_case": [
-   "The pH is above 7, which excludes a pH below 7 for that reading."
+    "alternative_value",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "below_seven",
-  "marro_cleaner",
-  "above_seven",
-  "kelverane",
-  "result_value",
-  "alternative_value",
-  "mt_four",
-  "mt_three"
- ]
 }

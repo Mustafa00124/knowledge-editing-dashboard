@@ -223,6 +223,7 @@ LOCALITY_KEYS = {'prompt', 'reference'}
 # tag (open, choice, yes_no, true_false), a choice question's options, and
 # the question in other formats; checked by question_formats.check_variants.
 FORMAT_KEYS = {'format', 'options', 'variants'}
+ACCEPT_KEYS = {'original_accept', 'new_accept'}
 
 HEADING_TOPICS = {'Literature and arts': 'literature'}
 
@@ -764,6 +765,9 @@ def check_evidence(rec):
                             for j, q in enumerate(rec['queries']['derived'])
                             if q.get('fact') == fact and (
                                 q.get('inference_direction') == 'modus_tollens' or
+                                (rec.get('box') == 'abox' and rec.get('edit_operation') in ('insert', 'replace', 'delete')
+                                 and q.get('inference') in ('conceptual', 'relational')
+                                 and q.get('derivability') == 'very_likely') or
                                 (rec.get('box') == 'rbox' and rec.get('edit_operation') == 'insert'
                                  and q.get('logic') == 'dl' and q.get('derivation') in (
                                      'chain', 'symmetry', 'inverse', 'transitivity', 'subproperty')
@@ -824,6 +828,26 @@ def derivability_score(rec):
     return DERIVABILITY_SCORE.get(rec['derivability'])
 
 
+def check_accepted_answers(item):
+    """Alternative answers belong only to the open form and its specified side."""
+    errors = []
+    for key in sorted(ACCEPT_KEYS.intersection(item)):
+        main = key.replace('_accept', '_answer')
+        values = item[key]
+        if item.get('format') != 'open':
+            errors.append(f'{key} is for open questions only')
+        if not isinstance(values, list) or not values or not all(is_text(a) for a in values):
+            errors.append(f'{key} must be a non-empty list of answers')
+            continue
+        if not is_text(item.get(main)):
+            errors.append(f'{key} without {main}')
+        elif item[main] in values:
+            errors.append(f'{key} repeats {main}')
+        if len({a.strip().casefold() for a in values}) != len(values):
+            errors.append(f'{key} contains duplicate answers')
+    return errors
+
+
 def check_query(q, qtype, rec, relations):
     errors = []
     err = errors.append
@@ -845,6 +869,9 @@ def check_query(q, qtype, rec, relations):
                 err('invalid TBox inference direction')
     else:
         allowed = QUERY_KEYS | ({'language'} if qtype == 'cross_lingual' else set())
+    if not locality:
+        allowed = allowed | ACCEPT_KEYS
+        errors.extend(check_accepted_answers(q))
     for k in sorted(set(q) - allowed - FORMAT_KEYS):
         err(f'unknown field {k!r}')
     if not is_text(q.get('prompt')):
@@ -938,7 +965,8 @@ def check_contextual(q, rec):
     state, hint at or contain the edited answers."""
     errors = []
     err = errors.append
-    for k in sorted(set(q) - CONTEXTUAL_KEYS - FORMAT_KEYS):
+    errors.extend(check_accepted_answers(q))
+    for k in sorted(set(q) - CONTEXTUAL_KEYS - FORMAT_KEYS - ACCEPT_KEYS):
         err(f'unknown field {k!r}')
     for k in sorted(CONTEXTUAL_KEYS - set(q)):
         err(f'missing field {k!r}')
@@ -952,7 +980,7 @@ def check_contextual(q, rec):
         err(f'context_kind should be {context_kind_for(rec)!r} for this record')
     if is_text(direct.get('prompt')) and q.get('prompt') != f'{ctx} {direct["prompt"]}':
         err('prompt must be the context sentence, a space, then the direct question word for word')
-    for name in ('original_answer', 'new_answer'):
+    for name in ('original_answer', 'new_answer', 'original_accept', 'new_accept'):
         if q.get(name) != direct.get(name):
             err(f'{name} must be copied from the direct query')
     lo, hi = CONTEXT_WORDS
@@ -1112,6 +1140,9 @@ def check_propositional(rec, path=None):
     for i, q in enumerate(items):
         where = f'queries.propositional[{i}]'
         e_before, e_after = EDIT_TRUTH[op]
+        if op == 'delete' and q.get('polarity') == 'new':
+            # A competing value is excluded before removal, then unknown.
+            e_before = False
         if op == 'insert' and q.get('polarity') == 'old':
             # Expansion uses 'old' for the excluded alternative. Before
             # insertion the fictional subject has no known classification.
@@ -1131,12 +1162,15 @@ def check_propositional(rec, path=None):
                 continue
             if statement and fact.strip() == statement.strip():
                 errors.append(f'{where}: side_fact is the edited fact itself')
-            if op == 'insert' and is_text(q.get('prompt')):
-                # Some expansion conjunctions use the negated edit as their first part.
+            if op in ('insert', 'delete') and is_text(q.get('prompt')):
+                # The first conjunct can be the negation of the edited claim.
                 import propositional_chains
                 try:
                     if propositional_chains.negated_part(q, items):
-                        e_after = not e_after
+                        if e_before is not None:
+                            e_before = not e_before
+                        if e_after is not None:
+                            e_after = not e_after
                 except (ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
                     errors.append(f'{where}: invalid first proposition ({exc})')
                     continue

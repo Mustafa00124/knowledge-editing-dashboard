@@ -13,7 +13,9 @@
     "starry_night": "The Starry Night",
     "las_meninas": "Las Meninas",
     "moma": "The Museum of Modern Art",
-    "prado": "The Prado"
+    "prado": "The Prado",
+    "museum_peer_prior": "Primavera",
+    "museum_peer_new": "Mona Lisa"
   },
   "original": [
     "housed_in(birth_of_venus, uffizi)"
@@ -28,15 +30,17 @@
     "bridge_q2": "located_in(louvre, france)",
     "fact_q3": "on_display_by_river(birth_of_venus, arno)",
     "bridge_q3": "on_river(louvre, seine)",
-    "decoy_starry_night": "housed_in(starry_night, moma)",
-    "decoy_las_meninas": "housed_in(las_meninas, prado)"
+    "museum_peer_rule": "housed_in o bridge_museum_peer ⊑ via_museum_peer",
+    "museum_peer_prior": "bridge_museum_peer(uffizi, museum_peer_prior)",
+    "museum_peer_new": "bridge_museum_peer(louvre, museum_peer_new)"
   },
   "firm": [
     "bridge_q1",
     "bridge_q2",
     "bridge_q3",
-    "decoy_starry_night",
-    "decoy_las_meninas"
+    "museum_peer_rule",
+    "museum_peer_prior",
+    "museum_peer_new"
   ],
   "gives_up": [
     "fact_q1",
@@ -47,21 +51,16 @@
     "bridge_q1": "The Louvre is in Paris.",
     "bridge_q2": "The Louvre is in France.",
     "bridge_q3": "The Louvre stands on the Seine.",
-    "decoy_starry_night": "The Starry Night is displayed at the Museum of Modern Art.",
-    "decoy_las_meninas": "Las Meninas is displayed at the Prado."
+    "museum_peer_new": "The Louvre collection includes the Mona Lisa."
   },
   "queries": [
     {
-      "find": "louvre houses ?",
+      "find": "birth_of_venus via_museum_peer ?",
+      "q": 0,
       "candidates": [
-        "birth_of_venus",
-        "starry_night",
-        "las_meninas"
-      ],
-      "none": [
-        "None of them"
-      ],
-      "q": 0
+        "museum_peer_prior",
+        "museum_peer_new"
+      ]
     },
     {
       "find": "birth_of_venus on_display_in ?",
@@ -91,5 +90,9 @@
   "functional": {
     "ask": "housed_in(birth_of_venus, uffizi)"
   },
-  "notes": "Changed 2026-12-16 from most_famous_painting_in_city to housed_in (museum)."
+  "notes": "Q1 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
+  "relations": {
+    "bridge_museum_peer": [],
+    "via_museum_peer": []
+  }
 }

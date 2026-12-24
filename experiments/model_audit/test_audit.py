@@ -351,6 +351,26 @@ REPLACE = {
 
 
 class QueryRowTests(unittest.TestCase):
+    def test_accepted_answers_follow_audit_side_and_format(self):
+        direct = {"format": "open", "prompt": "Which animal class?", "original_answer": "Reptile",
+                  "original_accept": ["Reptilia"], "new_answer": "Mammal", "new_accept": ["Mammalia"],
+                  "variants": [{"format": "yes_no", "prompt": "Is it a mammal?",
+                                "original_answer": "no", "new_answer": "yes", "polarity": "new"}]}
+        rec = {**RECORD, "queries": {"direct": direct}}
+        old, binary = audit.query_rows([rec], variants=True)
+        self.assertEqual(old["original_accept"], ["Reptilia"])
+        self.assertNotIn("new_accept", old)
+        self.assertNotIn("original_accept", binary)
+        self.assertNotIn("new_accept", binary)
+        direct["new_accept"] = ["Mammalia", "Mammals"]
+        self.assertEqual(old["query_hash"], audit.query_rows([rec])[0]["query_hash"])
+        direct["original_accept"] = ["Reptilia", "Reptiles"]
+        self.assertNotEqual(old["query_hash"], audit.query_rows([rec])[0]["query_hash"])
+        rec["edit_operation"] = "insert"
+        new, = audit.query_rows([rec])
+        self.assertEqual(new["new_accept"], ["Mammalia", "Mammals"])
+        self.assertNotIn("original_accept", new)
+
     def test_related_query_is_keyed_related_0(self):
         rec = {**REPLACE, "queries": {**REPLACE["queries"], "related": [
             _q("In which state is the capital of Australia?", "the ACT", "New South Wales", derivation="none")]}}

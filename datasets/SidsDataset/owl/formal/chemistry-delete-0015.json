@@ -1,85 +1,104 @@
 {
- "id": "chemistry-delete-0015",
- "notes": "",
- "entities": {
-  "petrol": "petrol",
-  "crude_oil": "Crude oil",
-  "coal": "Coal",
-  "wood": "Wood",
-  "kerosene": "Kerosene",
-  "asphalt": "Asphalt",
-  "sugar": "Sugar",
-  "sugar_cane": "Sugar cane",
-  "salt": "Salt",
-  "flour": "Flour"
- },
- "original": [
-  "Asym(refined_from)"
- ],
- "edit": [],
- "background": {
-  "bridge_q0": "refined_from(petrol, crude_oil)",
-  "bridge_q1": "refined_from(petrol, crude_oil)",
-  "bridge_q2": "refined_from(sugar, sugar_cane)"
- },
- "firm": [
-  "bridge_q0",
-  "bridge_q1",
-  "bridge_q2"
- ],
- "bridge_refs": {
-  "bridge_q0": "Petrol is refined from crude oil.",
-  "bridge_q1": "Petrol is refined from crude oil.",
-  "bridge_q2": "Sugar is refined from sugar cane."
- },
- "queries": [
-  {
-   "find": "crude_oil refined_from ?",
-   "candidates": [
-    "petrol",
-    "coal",
-    "wood"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "chemistry-delete-0015",
+  "entities": {
+    "petrol": "Petrol",
+    "diesel": "Diesel",
+    "crude_oil": "Crude oil",
+    "spark": "Spark ignition",
+    "compression": "Compression ignition",
+    "sugar": "Table sugar",
+    "sugar_cane": "Sugar cane",
+    "beet": "Sugar beet",
+    "stalk": "Stalk",
+    "root": "Root"
   },
-  {
-   "find": "petrol refined_into ?",
-   "candidates": [
-    "crude_oil",
-    "kerosene",
-    "asphalt"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 1
+  "original": [
+    "Asym(refined_from)"
+  ],
+  "edit": [],
+  "background": {
+    "p": "refined_from(petrol, crude_oil)",
+    "d": "refined_from(diesel, crude_oil)",
+    "s": "ignition_mode(petrol, spark)",
+    "c": "ignition_mode(diesel, compression)",
+    "a": "refined_from(sugar, sugar_cane)",
+    "b": "refined_from(sugar, beet)",
+    "t": "stores_sugar_in(sugar_cane, stalk)",
+    "r": "stores_sugar_in(beet, root)"
   },
-  {
-   "find": "sugar_cane refined_from ?",
-   "candidates": [
-    "sugar",
-    "salt",
-    "flour"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 2
+  "firm": [
+    "p",
+    "d",
+    "s",
+    "c",
+    "a",
+    "b",
+    "t",
+    "r"
+  ],
+  "bridge_refs": {
+    "p": "Petrol is refined from crude oil.",
+    "d": "Conventional diesel fuel is refined from crude oil.",
+    "s": "Conventional petrol engines use spark ignition.",
+    "c": "Conventional diesel engines use compression ignition.",
+    "a": "Table sugar is refined from sugar cane.",
+    "b": "Table sugar is refined from sugar beet.",
+    "t": "Sugar cane stores sucrose in its stalk.",
+    "r": "Sugar beet stores sucrose in its root."
   },
-  {
-   "find": "sugar refined_into ?",
-   "candidates": [
-    "sugar_cane",
-    "salt",
-    "flour"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 3
-  }
- ]
+  "queries": [
+    {
+      "q": 0,
+      "find": "crude_oil refined_from ?",
+      "candidates": [
+        "petrol",
+        "diesel"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "crude_oil : refined_from some (ignition_mode value ?)",
+      "candidates": [
+        "spark",
+        "compression"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "sugar : inv(refined_from) value ?",
+      "candidates": [
+        "sugar_cane",
+        "beet"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "sugar : inv(refined_from) some (stores_sugar_in value ?)",
+      "candidates": [
+        "stalk",
+        "root"
+      ],
+      "answer_set": true,
+      "none": [
+        "None"
+      ]
+    }
+  ],
+  "relations": {
+    "ignition_mode": [],
+    "stores_sugar_in": []
+  },
+  "notes": "Withdraw asymmetry. A missing conclusion no longer establishes that the answer set is empty."
 }

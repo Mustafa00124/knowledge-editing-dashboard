@@ -23,6 +23,12 @@
       "format": "open",
       "original_answer": "The Southern Hemisphere",
       "new_answer": "The Northern Hemisphere",
+      "original_accept": [
+        "South of the equator"
+      ],
+      "new_accept": [
+        "North of the equator"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -57,6 +63,12 @@
       "context_kind": "old_answer",
       "original_answer": "The Southern Hemisphere",
       "new_answer": "The Northern Hemisphere",
+      "original_accept": [
+        "South of the equator"
+      ],
+      "new_accept": [
+        "North of the equator"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -103,6 +115,12 @@
           "original_answer": "yes",
           "new_answer": "no",
           "polarity": "old"
+        },
+        {
+          "format": "open",
+          "prompt": "In which hemisphere relative to the equator is the mining company BHP based?",
+          "original_answer": "The Southern Hemisphere",
+          "new_answer": "The Northern Hemisphere"
         }
       ]
     },
@@ -289,10 +307,10 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Take the company's sole headquarters as its base. Are both of these statements true, or is at least one of them false? (1) BHP is headquartered in Australia. (2) Australia is in the Southern Hemisphere.",
+            "prompt": "Take the company's sole headquarters as its base. Evaluate the following pair of statements. (1) BHP is headquartered in Australia. (2) Australia is in the Southern Hemisphere. Choose one: At least one of them is false / Both are true.",
             "options": [
-              "Both are true",
-              "At least one of them is false"
+              "At least one of them is false",
+              "Both are true"
             ],
             "original_answer": "Both are true",
             "new_answer": "At least one of them is false"
@@ -326,10 +344,10 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Take the company's sole headquarters as its base. Given that BHP is headquartered in Australia, is Australia in the Northern or the Southern Hemisphere?",
+            "prompt": "Take the company's sole headquarters as its base. Given that BHP is headquartered in Australia, which hemisphere is Australia in? Choose one: The Southern Hemisphere / The Northern Hemisphere.",
             "options": [
-              "The Northern Hemisphere",
-              "The Southern Hemisphere"
+              "The Southern Hemisphere",
+              "The Northern Hemisphere"
             ],
             "original_answer": "The Southern Hemisphere",
             "new_answer": "The Northern Hemisphere"
@@ -351,7 +369,7 @@
         ]
       },
       {
-        "prompt": "Take the company's sole headquarters as its base. Given that Australia is in the Southern Hemisphere, where is BHP headquartered: in Australia, elsewhere in the Southern Hemisphere, or outside the Southern Hemisphere?",
+        "prompt": "Take the company's sole headquarters as its base. Given that Australia is in the Southern Hemisphere, where is BHP headquartered? Choose one: elsewhere in the Southern Hemisphere / In Australia / Outside the Southern Hemisphere.",
         "format": "choice",
         "original_answer": "In Australia",
         "new_answer": "Outside the Southern Hemisphere",
@@ -392,6 +410,12 @@
             "new_answer": "no",
             "polarity": "old"
           }
+        ],
+        "contentious": "The retained premise identifies the excluded alternative. The edit alone may establish the broad exclusion. Score this as premise revision and keep it separate from portability.",
+        "options": [
+          "elsewhere in the Southern Hemisphere",
+          "In Australia",
+          "Outside the Southern Hemisphere"
         ]
       },
       {
@@ -419,12 +443,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Take the company's sole headquarters as its base. In which month does the summer solstice fall where BHP is based: March, June, September, or December?",
+            "prompt": "Take the company's sole headquarters as its base. In which month does the summer solstice fall where BHP is based? Choose one: December / September / June / March.",
             "options": [
-              "March",
-              "June",
+              "December",
               "September",
-              "December"
+              "June",
+              "March"
             ],
             "original_answer": "December",
             "new_answer": "June"
@@ -479,29 +503,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "How many minutes are there in an hour?",
+        "prompt": "What do koalas mainly eat?",
         "format": "open",
-        "reference": "60",
+        "reference": "Eucalyptus leaves",
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many minutes are there in an hour: 100, 60, or 30?",
+            "prompt": "What do koalas mainly eat: bamboo, eucalyptus leaves, or insects?",
             "options": [
-              "100",
-              "60",
-              "30"
+              "Bamboo",
+              "Eucalyptus leaves",
+              "Insects"
             ],
-            "reference": "60"
+            "reference": "Eucalyptus leaves"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there 60 minutes in an hour?",
+            "prompt": "Do koalas mainly eat eucalyptus leaves?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there 100 minutes in an hour?",
+            "prompt": "Do koalas mainly eat bamboo?",
             "reference": "no",
             "polarity": "false"
           }
@@ -555,24 +579,6 @@
         }
       ]
     },
-    "BHP is headquartered in Australia and Australia is in the Southern Hemisphere.": {
-      "claim": "derived",
-      "why": "The conjunction is not written; its premise pair is stored. General target (a hemisphere): co-occurrence with the hemisphere is meaningless, so the exact sentence is counted (BUILD_RULES 7). 0 in both corpora (the co-occurrence, 170 Dolma and 143 RedPajama, is mining and weather news naming both, not the claim).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "BHP is headquartered in the Southern Hemisphere",
-          "count": 0
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_rpj_llama_s4",
-          "query": "BHP is headquartered in the Southern Hemisphere",
-          "count": 0
-        }
-      ]
-    },
     "Australia is in the Southern Hemisphere.": {
       "claim": "stored",
       "why": "Premise P2, an exact sentence written often.",
@@ -599,7 +605,25 @@
     },
     "The summer solstice falls in December where BHP is based.": {
       "claim": "derived",
-      "why": "The solstice month at BHP's base is not written; it follows from the hemisphere.",
+      "why": "The solstice month at BHP's base is not written; it follows from the hemisphere. The linked premises support this conclusion through the reasoning steps recorded for this question.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "BHP is headquartered in the Southern Hemisphere",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "BHP is headquartered in the Southern Hemisphere",
+          "count": 0
+        }
+      ]
+    },
+    "BHP is headquartered in Australia and Australia is in the Southern Hemisphere": {
+      "claim": "derived",
+      "why": "The conjunction is not written; its premise pair is stored. General target (a hemisphere): co-occurrence with the hemisphere is meaningless, so the exact sentence is counted (BUILD_RULES 7). 0 in both corpora (the co-occurrence, 170 Dolma and 143 RedPajama, is mining and weather news naming both, not the claim).",
       "sources": [
         {
           "kind": "infini-gram",

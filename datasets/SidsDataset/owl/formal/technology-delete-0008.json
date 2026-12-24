@@ -1,17 +1,19 @@
 {
   "id": "technology-delete-0008",
-  "notes": "",
+  "notes": "Contraction of the original assertion. No replacement is added.",
   "entities": {
-    "bluetooth": "Bluetooth",
-    "sweden": "Sweden",
-    "ericsson": "Ericsson",
-    "stockholm": "Stockholm",
-    "bluetooth_invented_at_other": null,
-    "ericsson_located_in_other": null,
-    "at_ericsson": "At Ericsson"
+    "sqlite": "SQLite",
+    "c_language": "C",
+    "dennis_ritchie": "Dennis Ritchie",
+    "guido_van_rossum": "Guido van Rossum",
+    "not_ritchie": "A language not created by Dennis Ritchie",
+    "american": "American",
+    "dutch": "Dutch",
+    "sqlite_other": null,
+    "c_language_other": null
   },
   "original": [
-    "invented_in_country(bluetooth, sweden)"
+    "language_created_by(sqlite, dennis_ritchie)"
   ],
   "edit": [],
   "premises": [
@@ -19,16 +21,16 @@
     "premise_2"
   ],
   "background": {
-    "premise_1": "invented_at(bluetooth, ericsson)",
-    "premise_2": "located_in(ericsson, sweden)",
-    "countries": "sweden : Country",
-    "one_country": "invented_in_country(?p, ?a), Country(?a), invented_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-    "old_capital": "has_capital(sweden, stockholm)"
+    "premise_1": "written_in(sqlite, c_language)",
+    "premise_2": "created_by(c_language, dennis_ritchie)",
+    "one_value": "language_created_by(sqlite, ?x), language_created_by(sqlite, ?y) -> same(?x, ?y)",
+    "ritchie_nationality": "nationality(dennis_ritchie, american)",
+    "guido_nationality": "nationality(guido_van_rossum, dutch)"
   },
   "firm": [
-    "countries",
-    "one_country",
-    "old_capital"
+    "one_value",
+    "ritchie_nationality",
+    "guido_nationality"
   ],
   "worlds": {
     "w1": {
@@ -45,54 +47,57 @@
     }
   },
   "bridge_refs": {
-    "premise_1": "Bluetooth was invented at Ericsson's laboratory in Lund.",
-    "premise_2": "Ericsson's laboratory in Lund is in Sweden.",
-    "q1.given.0": "Bluetooth was invented at Ericsson's laboratory in Lund.",
-    "q2.given.0": "Ericsson's laboratory in Lund is in Sweden."
+    "premise_1": "SQLite is written in C.",
+    "premise_2": "C was created by Dennis Ritchie.",
+    "q1.given.0": "SQLite is written in C.",
+    "q2.given.0": "C was created by Dennis Ritchie."
   },
   "queries": [
     {
+      "q": 0,
       "ask": [
-        "invented_at(bluetooth, ericsson)",
-        "located_in(ericsson, sweden)"
-      ],
-      "q": 0
+        "written_in(sqlite, c_language)",
+        "created_by(c_language, dennis_ritchie)"
+      ]
     },
     {
+      "q": 1,
       "given": [
-        "invented_at(bluetooth, ericsson)"
+        "written_in(sqlite, c_language)"
       ],
-      "find": "ericsson located_in ?",
+      "find": "c_language created_by ?",
+      "candidates": [
+        "dennis_ritchie",
+        "guido_van_rossum"
+      ],
       "worlds": [
         "w2"
-      ],
-      "candidates": [
-        "sweden"
-      ],
-      "q": 1
+      ]
     },
     {
-      "find": "bluetooth : ?",
+      "q": 2,
+      "find": "sqlite : ?",
       "choices": {
-        "at_ericsson": "invented_at value ericsson"
+        "c_language": "written_in value c_language",
+        "not_ritchie": "written_in some (not (created_by value dennis_ritchie))"
       },
       "given": [
-        "located_in(ericsson, sweden)"
+        "created_by(c_language, dennis_ritchie)"
       ],
       "worlds": [
         "w1"
-      ],
-      "q": 2
+      ]
     },
     {
-      "find": "bluetooth invented_in_country/has_capital ?",
+      "q": 3,
+      "find": "sqlite language_created_by/nationality ?",
       "candidates": [
-        "stockholm"
-      ],
-      "q": 3
+        "american",
+        "dutch"
+      ]
     }
   ],
   "functional": {
-    "ask": "invented_in_country(bluetooth, sweden)"
+    "ask": "language_created_by(sqlite, dennis_ritchie)"
   }
 }

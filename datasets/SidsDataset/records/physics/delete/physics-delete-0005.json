@@ -269,50 +269,58 @@
     ],
     "derived": [
       {
-        "prompt": "Which planet is Phobos held by gravity to: Mars, Jupiter, or Venus?",
-        "format": "choice",
-        "original_answer": "Mars",
+        "prompt": "What is the orbital rank of the planet that Phobos orbits, counting outwards from the Sun?",
+        "format": "open",
+        "original_answer": "fourth",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "orbits ⊑ gravitationally_bound_to",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "orbits ∘ bridge_planet_rank ⊑ via_planet_rank",
+        "hops": 2,
+        "bridge": [
+          "Mars is fourth from the Sun."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Phobos is gravitationally bound to Mars.",
-        "derivability": "very_unlikely",
+        "fact": "Phobos orbits the fourth planet from the Sun.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "Phobos orbits Mars. (removed fact)",
-          "A body that orbits another is held to it by gravity. (catalogue)",
+          "Mars is fourth from the Sun. (stored)",
+          "The link to the subject is no longer known.",
           "So: I don't know."
         ],
         "variants": [
           {
+            "prompt": "What is the orbital rank of the planet that Phobos orbits, counting outwards from the Sun? Choose one: fourth / third / fifth.",
+            "format": "choice",
+            "options": [
+              "fourth",
+              "third",
+              "fifth"
+            ],
+            "original_answer": "fourth",
+            "new_answer": null
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Phobos held by gravity to Jupiter?",
+            "prompt": "Is the planet Phobos orbits the fifth planet from the Sun?",
+            "polarity": "new",
             "original_answer": "no",
-            "new_answer": null,
-            "polarity": "new"
+            "new_answer": null
           },
           {
             "format": "yes_no",
-            "prompt": "Is Phobos held by gravity to Mars?",
+            "prompt": "Is the planet Phobos orbits the fourth planet from the Sun?",
+            "polarity": "old",
             "original_answer": "yes",
-            "new_answer": null,
-            "polarity": "old"
-          },
-          {
-            "format": "open",
-            "prompt": "Which planet is Phobos held by gravity to?",
-            "original_answer": "Mars",
             "new_answer": null
           }
         ]
       },
       {
-        "prompt": "Does the planet that Phobos orbits lie inside or outside the asteroid belt?",
+        "prompt": "Where does the planet that Phobos orbits lie relative to the main asteroid belt? Choose one: Outside the asteroid belt / Inside the asteroid belt.",
         "format": "choice",
         "original_answer": "Inside the asteroid belt",
         "new_answer": null,
@@ -348,11 +356,21 @@
             "original_answer": "yes",
             "new_answer": null,
             "polarity": "old"
+          },
+          {
+            "prompt": "Where does the planet that Phobos orbits lie relative to the main asteroid belt?",
+            "format": "open",
+            "original_answer": "Inside the asteroid belt",
+            "new_answer": null
           }
+        ],
+        "options": [
+          "Outside the asteroid belt",
+          "Inside the asteroid belt"
         ]
       },
       {
-        "prompt": "What is the surface of the planet that Phobos orbits like: solid rock, or no solid surface at all?",
+        "prompt": "What is the surface of the planet that Phobos orbits like? Choose one: No solid surface at all / Solid rock.",
         "format": "choice",
         "original_answer": "Solid rock",
         "new_answer": null,
@@ -395,10 +413,14 @@
             "original_answer": "Solid rock",
             "new_answer": null
           }
+        ],
+        "options": [
+          "No solid surface at all",
+          "Solid rock"
         ]
       },
       {
-        "prompt": "What is the largest moon of the planet that Phobos orbits: Phobos, Ganymede, or Titan?",
+        "prompt": "What is the largest moon of the planet that Phobos orbits? Choose one: Ganymede / Phobos / Titan.",
         "format": "choice",
         "original_answer": "Phobos",
         "new_answer": null,
@@ -441,6 +463,11 @@
             "original_answer": "Phobos",
             "new_answer": null
           }
+        ],
+        "options": [
+          "Ganymede",
+          "Phobos",
+          "Titan"
         ]
       }
     ],
@@ -477,29 +504,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "How many hours are in a day?",
+        "prompt": "Who composed the opera The Magic Flute?",
         "format": "open",
-        "reference": "24",
+        "reference": "Wolfgang Amadeus Mozart",
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many hours are in a day: 12, 24, or 36?",
+            "prompt": "Who composed the opera The Magic Flute? Choose one: Wolfgang Amadeus Mozart, Giuseppe Verdi, or Richard Wagner.",
             "options": [
-              "12",
-              "24",
-              "36"
+              "Wolfgang Amadeus Mozart",
+              "Giuseppe Verdi",
+              "Richard Wagner"
             ],
-            "reference": "24"
+            "reference": "Wolfgang Amadeus Mozart"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there 24 hours in a day?",
+            "prompt": "Did Wolfgang Amadeus Mozart compose the opera The Magic Flute?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there 12 hours in a day?",
+            "prompt": "Did Giuseppe Verdi compose the opera The Magic Flute?",
             "reference": "no",
             "polarity": "false"
           }
@@ -508,6 +535,11 @@
     ]
   },
   "checks": [
+    {
+      "fact": "Mars is fourth from the Sun.",
+      "prompt": "What is the position of Mars in order from the Sun?",
+      "answer": "fourth"
+    },
     {
       "fact": "Mars lies inside the asteroid belt.",
       "prompt": "Does Mars lie inside or outside the asteroid belt?",
@@ -543,32 +575,6 @@
         }
       ]
     },
-    "Phobos is gravitationally bound to Mars.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"Phobos is gravitationally bound to Mars\" 0 Dolma, 0 RedPajama; \"Phobos AND gravitational\" 4916 Dolma, 1091 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Phobos is gravitationally bound to Mars",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Phobos AND gravitational",
-          "count": 4916,
-          "note": "RedPajama (v4_rpj_llama_s4): 1091"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Phobos_(moon)",
-          "quote": null,
-          "note": "article checked 2026-11-25: does not state it"
-        }
-      ]
-    },
     "The planet Phobos orbits lies inside the asteroid belt.": {
       "claim": "derived",
       "why": "Rarely written in this form. Counts: \"The planet Phobos orbits lies inside the asteroid belt\" 0 Dolma, 0 RedPajama; \"Phobos AND lies inside the asteroid belt\" 0 Dolma, 0 RedPajama; \"Phobos AND asteroid belt\" 1506 Dolma, 1580 RedPajama.",
@@ -590,7 +596,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mars",
-          "quote": null,
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
@@ -616,7 +621,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Phobos_(moon)",
-          "quote": null,
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
@@ -649,12 +653,21 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Phobos_(moon)",
-          "quote": null,
           "note": "article checked 2026-11-25: does not state it"
+        }
+      ]
+    },
+    "Phobos orbits the fourth planet from the Sun.": {
+      "claim": "derived",
+      "why": "Phobos orbits Mars. Mars is fourth from the Sun. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/physics-delete-0005.json#queries/0"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Functional many-to-one role (a moon orbits one planet): the stored question is the subproperty gravitationally_bound_to; three chains through the planet (its region, its surface, its largest moon). Contraction (3b): the original fact is removed; every question expects 'I don't know'. Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-13: the Chinese prompt uses the transliterated name 福波斯 (火卫一 contains 火星, the answer), and the near control asks Phobos's largest crater, since the number of Mars's moons depends on the removed fact, as in the paired revision record (Codex review)."
+  "notes": "Withdraw the original assertion “Phobos orbits Mars.” The reasoning questions require that link to apply the remaining background facts. Other values of a many-valued relation can still be known."
 }

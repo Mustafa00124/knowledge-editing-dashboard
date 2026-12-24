@@ -1,6 +1,6 @@
 {
   "id": "biology-replace-0006",
-  "notes": "Many-valued role (native_to; a species can be native to several regions): the old value stays (old_value_stays). q0 goes through the subproperty lives_in; q1 to q3 chain lives_in o located_in (country, continent, hemisphere). The stored old answers are given up. The hemisphere bridge of the old place is stated for the forests themselves (the record says \"Central China\"). Exclusive at the grain asked: the edit retracts the old value (not native_to(giant_panda, mountain_forests_of_central_china)).",
+  "notes": "Q1 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
   "entities": {
     "giant_panda": "the giant panda",
     "mountain_forests_of_central_china": [
@@ -20,7 +20,9 @@
     "asia": "Asia",
     "africa": "Africa",
     "northern_hemisphere": "The Northern Hemisphere",
-    "southern_hemisphere": "The Southern Hemisphere"
+    "southern_hemisphere": "The Southern Hemisphere",
+    "summer_solstice_prior": "June",
+    "summer_solstice_new": "December"
   },
   "original": [
     "native_to(giant_panda, mountain_forests_of_central_china)"
@@ -30,23 +32,27 @@
     "not native_to(giant_panda, mountain_forests_of_central_china)"
   ],
   "background": {
-    "fact_q0": "lives_in(giant_panda, mountain_forests_of_central_china)",
     "bridge_q1": "located_in(rainforests_of_eastern_madagascar, madagascar)",
     "fact_q1": "lives_in(giant_panda, china)",
     "bridge_q2": "located_in(rainforests_of_eastern_madagascar, madagascar)",
     "bridge_q2_2": "located_in(madagascar, africa)",
     "fact_q2": "lives_in(giant_panda, asia)",
     "bridge_q3": "located_in(madagascar, southern_hemisphere)",
-    "fact_q3": "lives_in(giant_panda, northern_hemisphere)"
+    "fact_q3": "lives_in(giant_panda, northern_hemisphere)",
+    "summer_solstice_rule": "native_to o bridge_summer_solstice ⊑ via_summer_solstice",
+    "summer_solstice_prior": "bridge_summer_solstice(mountain_forests_of_central_china, summer_solstice_prior)",
+    "summer_solstice_new": "bridge_summer_solstice(rainforests_of_eastern_madagascar, summer_solstice_new)"
   },
   "firm": [
     "bridge_q1",
     "bridge_q2",
     "bridge_q2_2",
-    "bridge_q3"
+    "bridge_q3",
+    "summer_solstice_rule",
+    "summer_solstice_prior",
+    "summer_solstice_new"
   ],
   "gives_up": [
-    "fact_q0",
     "fact_q1",
     "fact_q2",
     "fact_q3"
@@ -55,18 +61,17 @@
     "bridge_q1": "The rainforests of eastern Madagascar are in Madagascar.",
     "bridge_q2": "The rainforests of eastern Madagascar are in Madagascar.",
     "bridge_q2_2": "Madagascar is in Africa.",
-    "bridge_q3": "Madagascar is in the Southern Hemisphere."
+    "bridge_q3": "Madagascar is in the Southern Hemisphere.",
+    "summer_solstice_new": "The summer solstice in eastern Madagascar falls in December."
   },
   "queries": [
     {
-      "find": "giant_panda lives_in ?",
+      "find": "giant_panda via_summer_solstice ?",
+      "q": 0,
       "candidates": [
-        "mountain_forests_of_central_china",
-        "rainforests_of_eastern_madagascar",
-        "amazon_rainforest"
-      ],
-      "exclusive": false,
-      "q": 0
+        "summer_solstice_prior",
+        "summer_solstice_new"
+      ]
     },
     {
       "find": "giant_panda lives_in ?",
@@ -95,5 +100,9 @@
   ],
   "functional": {
     "ask": "native_to(giant_panda, mountain_forests_of_central_china)"
+  },
+  "relations": {
+    "bridge_summer_solstice": [],
+    "via_summer_solstice": []
   }
 }

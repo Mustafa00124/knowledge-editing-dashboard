@@ -1,68 +1,85 @@
 {
- "id": "history-replace-0005",
- "notes": "Functional many-to-one role (executed_in): q0 is the stored subproperty died_in; q1 to q3 chain through died_in o located_in. died_in is many-valued, so each find only tests the candidate answers; the stored old answers are given up after the edit.",
- "entities": {
-  "europe": "Europe",
-  "northern_hemisphere": [
-   "Northern Hemisphere",
-   "The Northern Hemisphere"
+  "id": "history-replace-0005",
+  "notes": "Q1 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
+  "entities": {
+    "europe": "Europe",
+    "northern_hemisphere": [
+      "Northern Hemisphere",
+      "The Northern Hemisphere"
+    ],
+    "southern_hemisphere": [
+      "Southern Hemisphere",
+      "The Southern Hemisphere"
+    ],
+    "anne_boleyn": "Anne Boleyn",
+    "london": "London",
+    "england": "England",
+    "lima": "Lima",
+    "peru": "Peru",
+    "south_america": "South America",
+    "local_currency_prior": "pound sterling",
+    "local_currency_new": "Peruvian sol"
+  },
+  "original": [
+    "executed_in(anne_boleyn, london)"
   ],
-  "southern_hemisphere": [
-   "Southern Hemisphere",
-   "The Southern Hemisphere"
+  "edit": [
+    "executed_in(anne_boleyn, lima)"
   ],
-  "anne_boleyn": "Anne Boleyn",
-  "london": "London",
-  "england": "England",
-  "lima": "Lima",
-  "peru": "Peru",
-  "south_america": "South America"
- },
- "original": [
-  "executed_in(anne_boleyn, london)"
- ],
- "edit": [
-  "executed_in(anne_boleyn, lima)"
- ],
- "background": {
-  "fact_q0": "died_in(anne_boleyn, london)",
-  "bridge_q1": "located_in(lima, peru)",
-  "fact_q1": "died_in(anne_boleyn, england)",
-  "bridge_q2": "located_in(lima, south_america)",
-  "fact_q2": "died_in(anne_boleyn, europe)",
-  "bridge_q3": "located_in(lima, southern_hemisphere)",
-  "fact_q3": "died_in(anne_boleyn, northern_hemisphere)"
- },
- "firm": [
-  "bridge_q1",
-  "bridge_q2",
-  "bridge_q3"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "queries": [
-  {
-   "q": 0,
-   "find": "anne_boleyn died_in ?"
+  "background": {
+    "bridge_q1": "located_in(lima, peru)",
+    "fact_q1": "died_in(anne_boleyn, england)",
+    "bridge_q2": "located_in(lima, south_america)",
+    "fact_q2": "died_in(anne_boleyn, europe)",
+    "bridge_q3": "located_in(lima, southern_hemisphere)",
+    "fact_q3": "died_in(anne_boleyn, northern_hemisphere)",
+    "local_currency_rule": "executed_in o bridge_local_currency ⊑ via_local_currency",
+    "local_currency_prior": "bridge_local_currency(london, local_currency_prior)",
+    "local_currency_new": "bridge_local_currency(lima, local_currency_new)"
   },
-  {
-   "q": 1,
-   "find": "anne_boleyn died_in ?"
+  "firm": [
+    "bridge_q1",
+    "bridge_q2",
+    "bridge_q3",
+    "local_currency_rule",
+    "local_currency_prior",
+    "local_currency_new"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "queries": [
+    {
+      "find": "anne_boleyn via_local_currency ?",
+      "q": 0,
+      "candidates": [
+        "local_currency_prior",
+        "local_currency_new"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "anne_boleyn died_in ?"
+    },
+    {
+      "q": 2,
+      "find": "anne_boleyn died_in ?"
+    },
+    {
+      "q": 3,
+      "find": "anne_boleyn died_in ?"
+    }
+  ],
+  "functional": {
+    "ask": "executed_in(anne_boleyn, london)"
   },
-  {
-   "q": 2,
-   "find": "anne_boleyn died_in ?"
+  "relations": {
+    "bridge_local_currency": [],
+    "via_local_currency": []
   },
-  {
-   "q": 3,
-   "find": "anne_boleyn died_in ?"
+  "bridge_refs": {
+    "local_currency_new": "Lima uses the Peruvian sol."
   }
- ],
- "functional": {
-  "ask": "executed_in(anne_boleyn, london)"
- }
 }

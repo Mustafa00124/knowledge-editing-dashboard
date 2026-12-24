@@ -1,6 +1,6 @@
 {
   "id": "geography-replace-0005",
-  "notes": "Drafted by owl/encode_record.py. q0 (country grain) is a yes/no ask whose original answer no is the stored belief fact_q0. Hand edit: q2 (\"Is the Space Needle in the Northern Hemisphere?\" yes to no) needs a place to lie in one hemisphere only; located_in is many-valued and transitive (no cardinality allowed), so it is the firm rule \"two hemispheres a place lies in are the same\", with the two hemispheres as the Hemisphere individuals. This is the exclusivity the question presupposes, not in RELATIONS.md or CONCEPTS.md.",
+  "notes": "Q4 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
   "entities": {
     "space_needle": "the Space Needle",
     "cape_town": "Cape Town",
@@ -13,7 +13,9 @@
     "united_states": [
       "the United States",
       "United States"
-    ]
+    ],
+    "january_offset_prior": "UTC−08:00",
+    "january_offset_new": "UTC+02:00"
   },
   "original": [
     "stands_in(space_needle, seattle)"
@@ -28,29 +30,34 @@
     "fact_q1": "located_in(space_needle, north_america)",
     "bridge_q2": "located_in(cape_town, southern_hemisphere)",
     "fact_q2": "located_in(space_needle, northern_hemisphere)",
-    "fact_q3": "located_in(space_needle, seattle)",
     "hemispheres": [
       "northern_hemisphere : Hemisphere",
       "southern_hemisphere : Hemisphere",
       "located_in(?x, ?a), Hemisphere(?a), located_in(?x, ?b), Hemisphere(?b) -> same(?a, ?b)"
-    ]
+    ],
+    "january_offset_rule": "stands_in o bridge_january_offset ⊑ via_january_offset",
+    "january_offset_prior": "bridge_january_offset(seattle, january_offset_prior)",
+    "january_offset_new": "bridge_january_offset(cape_town, january_offset_new)"
   },
   "firm": [
     "bridge_q0",
     "bridge_q1",
     "bridge_q2",
-    "hemispheres"
+    "hemispheres",
+    "january_offset_rule",
+    "january_offset_prior",
+    "january_offset_new"
   ],
   "gives_up": [
     "fact_q0",
     "fact_q1",
-    "fact_q2",
-    "fact_q3"
+    "fact_q2"
   ],
   "bridge_refs": {
     "bridge_q0": "Cape Town is located in South Africa.",
     "bridge_q1": "Cape Town is located in Africa.",
-    "bridge_q2": "Cape Town is located in the Southern Hemisphere."
+    "bridge_q2": "Cape Town is located in the Southern Hemisphere.",
+    "january_offset_new": "Cape Town observes UTC+02:00 in January."
   },
   "queries": [
     {
@@ -66,11 +73,19 @@
       "find": "space_needle located_in ?"
     },
     {
+      "find": "space_needle via_january_offset ?",
       "q": 3,
-      "find": "space_needle located_in ?"
+      "candidates": [
+        "january_offset_prior",
+        "january_offset_new"
+      ]
     }
   ],
   "functional": {
     "ask": "stands_in(space_needle, seattle)"
+  },
+  "relations": {
+    "bridge_january_offset": [],
+    "via_january_offset": []
   }
 }

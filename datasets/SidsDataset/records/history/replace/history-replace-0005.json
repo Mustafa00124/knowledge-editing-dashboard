@@ -272,51 +272,52 @@
     ],
     "derived": [
       {
-        "prompt": "In which city did Anne Boleyn die?",
+        "prompt": "Which currency is used today in the city where Anne Boleyn was executed?",
         "format": "open",
-        "original_answer": "London",
-        "new_answer": "Lima",
+        "original_answer": "pound sterling",
+        "new_answer": "Peruvian sol",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "executed_in ⊑ died_in",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "executed_in ∘ bridge_local_currency ⊑ via_local_currency",
+        "hops": 2,
+        "bridge": [
+          "Lima uses the Peruvian sol."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Anne Boleyn died in London.",
-        "derivability": "very_unlikely",
+        "fact": "The city where Anne Boleyn was executed now uses the pound sterling.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "Anne Boleyn was executed in Lima. (edit)",
-          "Someone executed in a place died there. (catalogue)",
-          "So Anne Boleyn died in Lima."
+          "Lima uses the Peruvian sol. (stored)",
+          "The city where Anne Boleyn was executed now uses the Peruvian sol. (conclusion)"
         ],
         "variants": [
           {
+            "prompt": "Which currency is used today in the city where Anne Boleyn was executed? Choose one: euro / Peruvian sol / pound sterling.",
             "format": "choice",
-            "prompt": "In which city did Anne Boleyn die: London, Lima, Paris, or Madrid?",
             "options": [
-              "London",
-              "Lima",
-              "Paris",
-              "Madrid"
+              "euro",
+              "Peruvian sol",
+              "pound sterling"
             ],
-            "original_answer": "London",
-            "new_answer": "Lima"
+            "original_answer": "pound sterling",
+            "new_answer": "Peruvian sol"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Anne Boleyn die in Lima?",
+            "prompt": "Is the Peruvian sol the currency used today in the city where Anne Boleyn was executed?",
+            "polarity": "new",
             "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
+            "new_answer": "yes"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Anne Boleyn die in London?",
+            "prompt": "Is the pound sterling the currency used today in the city where Anne Boleyn was executed?",
+            "polarity": "old",
             "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
+            "new_answer": "no"
           }
         ]
       },
@@ -347,11 +348,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country did Anne Boleyn die: England, Peru, France, or Spain?",
+            "prompt": "In which country did Anne Boleyn die? Choose one: France / Peru / England / Spain.",
             "options": [
-              "England",
-              "Peru",
               "France",
+              "Peru",
+              "England",
               "Spain"
             ],
             "original_answer": "England",
@@ -400,12 +401,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "On which continent did Anne Boleyn die: Europe, South America, North America, or Africa?",
+            "prompt": "On which continent did Anne Boleyn die? Choose one: North America / Africa / Europe / South America.",
             "options": [
-              "Europe",
-              "South America",
               "North America",
-              "Africa"
+              "Africa",
+              "Europe",
+              "South America"
             ],
             "original_answer": "Europe",
             "new_answer": "South America"
@@ -427,7 +428,7 @@
         ]
       },
       {
-        "prompt": "Did Anne Boleyn die in the Northern or the Southern Hemisphere?",
+        "prompt": "In which hemisphere relative to the equator did Anne Boleyn die? Choose one: Southern Hemisphere / Northern Hemisphere.",
         "format": "choice",
         "original_answer": "Northern Hemisphere",
         "new_answer": "Southern Hemisphere",
@@ -464,7 +465,17 @@
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "prompt": "In which hemisphere relative to the equator did Anne Boleyn die?",
+            "format": "open",
+            "original_answer": "Northern Hemisphere",
+            "new_answer": "Southern Hemisphere"
           }
+        ],
+        "options": [
+          "Southern Hemisphere",
+          "Northern Hemisphere"
         ]
       }
     ],
@@ -501,29 +512,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "How many hours are in a day?",
+        "prompt": "What colour is the pigment chlorophyll usually associated with?",
         "format": "open",
-        "reference": "24",
+        "reference": "Green",
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many hours are in a day: 12, 24, or 36?",
+            "prompt": "What colour is the pigment chlorophyll usually associated with? Choose one: Green, Red, or Blue.",
             "options": [
-              "12",
-              "24",
-              "36"
+              "Green",
+              "Red",
+              "Blue"
             ],
-            "reference": "24"
+            "reference": "Green"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there 24 hours in a day?",
+            "prompt": "Is chlorophyll usually green?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there 12 hours in a day?",
+            "prompt": "Is chlorophyll usually red?",
             "reference": "no",
             "polarity": "false"
           }
@@ -546,6 +557,11 @@
       "fact": "Lima is in the Southern Hemisphere.",
       "prompt": "Is Lima in the Northern or the Southern Hemisphere?",
       "answer": "The Southern Hemisphere"
+    },
+    {
+      "fact": "Lima uses the Peruvian sol.",
+      "prompt": "Which currency is used in Lima today?",
+      "answer": "Peruvian sol"
     }
   ],
   "evidence": {
@@ -564,31 +580,6 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Anne_Boleyn",
           "quote": "She was convicted on 15 May 1536 and beheaded four days later."
-        }
-      ]
-    },
-    "Anne Boleyn died in London.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"Anne Boleyn AND Tower of London\" 13843 Dolma, 23300 RedPajama; \"Anne Boleyn AND beheaded\" 17938 Dolma, 20339 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Anne Boleyn AND Tower of London",
-          "count": 13843,
-          "note": "RedPajama (v4_rpj_llama_s4): 23300; DCLM-baseline (v4_dclm-baseline_llama): 44015"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Anne Boleyn AND beheaded",
-          "count": 17938,
-          "note": "RedPajama (v4_rpj_llama_s4): 20339; DCLM-baseline (v4_dclm-baseline_llama): 68860"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Anne_Boleyn",
-          "quote": "On 2 May 1536, she was arrested and sent to the Tower of London, where she was put on trial before a jury, including Henry Percy, her former betrothed, and her uncle Thomas Howard, 3rd Duke of Norfolk."
         }
       ]
     },
@@ -613,7 +604,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Anne_Boleyn",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
@@ -632,7 +622,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Anne_Boleyn",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
@@ -651,12 +640,21 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Anne_Boleyn",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "The city where Anne Boleyn was executed now uses the pound sterling.": {
+      "claim": "derived",
+      "why": "Anne Boleyn was executed in London. London uses the pound sterling. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/history-replace-0005.json#queries/0"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Functional many-to-one role (executed_in): stored question through the subproperty died_in; three chains through died_in ∘ located_in (executed_in's own located_in chain is removed, so each answer has one derivation). History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Q1 tests consequences of the edited relationship. Both sets of background facts are retained in the formal record."
 }

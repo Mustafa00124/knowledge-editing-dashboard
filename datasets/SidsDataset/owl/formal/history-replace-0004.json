@@ -1,6 +1,6 @@
 {
   "id": "history-replace-0004",
-  "notes": "One-to-one superlative: q0 asks the place the subject is the largest of (the stored inverse fact is given up); q1 to q3 go through the subproperty located_in and the transitivity of located_in (country, continent, hemisphere); the stored old answers are given up after the edit.",
+  "notes": "Q1 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
   "entities": {
     "colosseum": "The Colosseum",
     "rome": "Rome",
@@ -13,7 +13,9 @@
     ],
     "mexico_city": "Mexico City",
     "mexico": "Mexico",
-    "north_america": "North America"
+    "north_america": "North America",
+    "local_language_prior": "Italian",
+    "local_language_new": "Spanish"
   },
   "original": [
     "largest_amphitheatre_of(colosseum, rome)"
@@ -22,30 +24,37 @@
     "largest_amphitheatre_of(colosseum, mexico_city)"
   ],
   "background": {
-    "fact_q0": "has_largest_amphitheatre(rome, colosseum)",
     "bridge_q1": "located_in(mexico_city, mexico)",
     "fact_q1": "located_in(colosseum, italy)",
     "bridge_q2": "located_in(mexico_city, north_america)",
     "fact_q2": "located_in(colosseum, europe)",
     "bridge_q3": "located_in(mexico_city, western_hemisphere)",
-    "fact_q3": "located_in(colosseum, eastern_hemisphere)"
+    "fact_q3": "located_in(colosseum, eastern_hemisphere)",
+    "local_language_rule": "largest_amphitheatre_of o bridge_local_language ⊑ via_local_language",
+    "local_language_prior": "bridge_local_language(rome, local_language_prior)",
+    "local_language_new": "bridge_local_language(mexico_city, local_language_new)"
   },
   "firm": [
     "bridge_q1",
     "bridge_q2",
-    "bridge_q3"
+    "bridge_q3",
+    "local_language_rule",
+    "local_language_prior",
+    "local_language_new"
   ],
   "gives_up": [
-    "fact_q0",
     "fact_q1",
     "fact_q2",
     "fact_q3"
   ],
   "queries": [
     {
+      "find": "colosseum via_local_language ?",
       "q": 0,
-      "ask": "has_largest_amphitheatre(mexico_city, colosseum)",
-      "mode": "follows"
+      "candidates": [
+        "local_language_prior",
+        "local_language_new"
+      ]
     },
     {
       "q": 1,
@@ -62,5 +71,12 @@
   ],
   "functional": {
     "ask": "largest_amphitheatre_of(colosseum, rome)"
+  },
+  "relations": {
+    "bridge_local_language": [],
+    "via_local_language": []
+  },
+  "bridge_refs": {
+    "local_language_new": "Spanish is the main language spoken in Mexico City."
   }
 }

@@ -1,113 +1,113 @@
 {
- "id": "biology-insert-0014",
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "entities": {
-  "tamsk_fever": "Tamsk fever",
-  "antibiotic": null,
-  "antiviral": "An antiviral drug",
-  "veltmoor": "Veltmoor fever",
-  "result_value": "Viruses",
-  "alternative_value": "Bacteria",
-  "viruses": "viruses",
-  "bacteria": "bacteria",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "an infection whose pathogen is targeted by an antibiotic",
-  "mt_four": "an infection whose pathogen is targeted by amoxicillin"
- },
- "original": [],
- "edit": [
-  "CorvishDisease ⊑ treated_by only AntiviralDrug",
-  "tamsk_fever : CorvishDisease",
-  "veltmoor : CorvishDisease"
- ],
- "concepts": {
-  "classes": [
-   "ViralDisease",
-   "BacterialDisease",
-   "AntiviralDrug",
-   "Antibiotic"
+  "id": "biology-insert-0014",
+  "notes": "Q1 and Q2 supply the same fictional class member. Q1 applies the rule directly and Q2 tests a further consequence. Q3 and Q4 test exclusion by modus tollens on two independent cases. The forward cases explicitly supply existence because a universal restriction alone permits no fillers.",
+  "entities": {
+    "tamsk_fever": "Tamsk fever",
+    "antibiotic": null,
+    "antiviral": "An antiviral drug",
+    "result_value": "Viruses",
+    "alternative_value": "Bacteria",
+    "viruses": "viruses",
+    "bacteria": "bacteria",
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "an infection whose pathogen is targeted by an antibiotic",
+    "mt_four": "an infection whose pathogen is targeted by amoxicillin"
+  },
+  "original": [],
+  "edit": [
+    "CorvishDisease ⊑ treated_by only AntiviralDrug"
   ],
-  "except": []
- },
- "background": {
-  "has_drug": "tamsk_fever : treated_by some Thing",
-  "has_drug_second": "veltmoor : treated_by some Thing",
-  "mt3_case": "mt_three : treated_by some Antibiotic",
-  "mt3_rule0": "Antibiotic disjoint AntiviralDrug",
-  "mt4_case": "mt_four : MtBiologyTwoExp",
-  "mt4_rule0": "MtBiologyTwoExp ⊑ treated_by some MtAmoxicillin",
-  "mt4_rule1": "MtAmoxicillin ⊑ Antibiotic",
-  "mt4_rule2": "Antibiotic disjoint AntiviralDrug"
- },
- "firm": [
-  "has_drug",
-  "has_drug_second",
-  "mt3_case",
-  "mt3_rule0",
-  "mt4_case",
-  "mt4_rule0",
-  "mt4_rule1",
-  "mt4_rule2"
- ],
- "queries": [
-  {
-   "find": "tamsk_fever : ?",
-   "choices": {
-    "antibiotic": "treated_by some Antibiotic",
-    "antiviral": "treated_by some AntiviralDrug"
-   },
-   "q": 0
+  "concepts": {
+    "classes": [
+      "ViralDisease",
+      "BacterialDisease",
+      "AntiviralDrug",
+      "Antibiotic"
+    ],
+    "except": []
   },
-  {
-   "q": 1,
-   "find": "tamsk_fever : ?",
-   "choices": {
-    "result_value": "treated_by some (attacks value viruses)",
-    "alternative_value": "treated_by some (attacks value bacteria)"
-   }
+  "background": {
+    "mt3_case": "mt_three : treated_by some Antibiotic",
+    "mt3_rule0": "Antibiotic disjoint AntiviralDrug",
+    "mt4_case": "mt_four : MtBiologyTwoExp",
+    "mt4_rule0": "MtBiologyTwoExp ⊑ treated_by some MtAmoxicillin",
+    "mt4_rule1": "MtAmoxicillin ⊑ Antibiotic",
+    "mt4_rule2": "Antibiotic disjoint AntiviralDrug"
   },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "CorvishDisease",
-    "mt_excluded": "not (CorvishDisease)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "CorvishDisease",
-    "mt_excluded": "not (CorvishDisease)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "bridge_refs": {
-  "mt3_case": [
-   "The infection has an antibiotic treatment directed at its pathogen. That treatment falls outside the antivirals in this classification."
+  "firm": [
+    "mt3_case",
+    "mt3_rule0",
+    "mt4_case",
+    "mt4_rule0",
+    "mt4_rule1",
+    "mt4_rule2"
   ],
-  "mt4_rule0": "Amoxicillin is a penicillin-type antibiotic.",
-  "mt4_case": [
-   "The infection has an antibiotic treatment directed at its pathogen. That treatment falls outside the antivirals in this classification."
+  "queries": [
+    {
+      "find": "tamsk_fever : ?",
+      "choices": {
+        "antibiotic": "treated_by some Antibiotic",
+        "antiviral": "treated_by some AntiviralDrug"
+      },
+      "q": 0,
+      "given": [
+        "tamsk_fever : CorvishDisease",
+        "tamsk_fever : treated_by some Thing"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "tamsk_fever : ?",
+      "choices": {
+        "result_value": "treated_by some (attacks value viruses)",
+        "alternative_value": "treated_by some (attacks value bacteria)"
+      },
+      "given": [
+        "tamsk_fever : CorvishDisease",
+        "tamsk_fever : treated_by some Thing"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "CorvishDisease",
+        "mt_excluded": "not (CorvishDisease)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "CorvishDisease",
+        "mt_excluded": "not (CorvishDisease)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "bridge_refs": {
+    "mt3_case": [
+      "The infection has an antibiotic treatment directed at its pathogen. That treatment falls outside the antivirals in this classification."
+    ],
+    "mt4_rule0": "Amoxicillin is a penicillin-type antibiotic.",
+    "mt4_case": [
+      "The infection has an antibiotic treatment directed at its pathogen. That treatment falls outside the antivirals in this classification."
+    ]
+  },
+  "distinct": [
+    "tamsk_fever",
+    "antiviral",
+    "result_value",
+    "alternative_value",
+    "viruses",
+    "bacteria",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "tamsk_fever",
-  "antiviral",
-  "veltmoor",
-  "result_value",
-  "alternative_value",
-  "viruses",
-  "bacteria",
-  "mt_four",
-  "mt_three"
- ]
 }

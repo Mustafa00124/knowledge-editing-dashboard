@@ -1,77 +1,80 @@
 {
- "id": "finance-delete-0009",
- "notes": "Contraction of the axiom on the same member: nothing replaces it, so the answers through it stop following.",
- "entities": {
-  "bank_of_canada": "the Bank of Canada",
-  "public_authority": "A public authority",
-  "profit_seeking_firm": null,
-  "the_government": "The government",
-  "private_shareholders": "Its shareholders",
-  "rba": "The Reserve Bank of Australia",
-  "foreign_court": "A foreign court"
- },
- "original": [
-  "CentralBank ⊑ PublicAuthority"
- ],
- "edit": [],
- "concepts": {
-  "classes": [
-   "CentralBank",
-   "CommercialBank",
-   "PublicAuthority",
-   "ProfitSeekingFirm"
+  "id": "finance-delete-0009",
+  "notes": "Remove the original equivalence and withdraw its dependent consequences.",
+  "entities": {
+    "us_treasury_bill": "A US Treasury bill",
+    "standard_us_treasury_note": "A standard US Treasury note",
+    "us_10_year_treasury_issue": "US 10-year Treasury issue",
+    "zero_rate": "a zero rate",
+    "positive_rate": "a positive rate",
+    "old_feature": "none",
+    "new_feature": "positive payments",
+    "before_2": "A standard US Treasury note is not a zero-coupon bond",
+    "after_2": "A standard US Treasury note is a zero-coupon bond",
+    "before_3": "A standard ten-year US Treasury issue is not a zero-coupon bond",
+    "after_3": "A standard ten-year US Treasury issue is a zero-coupon bond"
+  },
+  "original": [
+    "ZeroCouponBond ≡ Bond and has_coupon_rate value zero_rate"
   ],
-  "except": [
-   "CentralBank ⊑ PublicAuthority"
-  ]
- },
- "background": {
-  "member": "bank_of_canada : CentralBank",
-  "member_2": "rba : CentralBank"
- },
- "firm": [
-  "member",
-  "member_2"
- ],
- "bridge_refs": {
-  "member": "The Bank of Canada is a central bank.",
-  "member_2": "The Reserve Bank of Australia is a central bank."
- },
- "queries": [
-  {
-   "find": "bank_of_canada : ?",
-   "choices": {
-    "public_authority": "PublicAuthority",
-    "profit_seeking_firm": "ProfitSeekingFirm"
-   },
-   "q": 0
+  "edit": [],
+  "background": {
+    "member": "us_treasury_bill : ZeroCouponBond",
+    "reverse_case": "standard_us_treasury_note : Bond and has_coupon_rate value positive_rate",
+    "link": "us_10_year_treasury_issue : has_security_type value standard_us_treasury_note and has_security_type only {standard_us_treasury_note}",
+    "exclusive": "Bond ⊑ not (has_coupon_rate value zero_rate and has_coupon_rate value positive_rate)",
+    "old_feature": "zero_rate : NoPeriodicPaymentRate",
+    "new_feature": "positive_rate : PeriodicPaymentRate"
   },
-  {
-   "find": "bank_of_canada accountable_to ?",
-   "candidates": [
-    "the_government",
-    "private_shareholders"
-   ],
-   "q": 1
+  "firm": [
+    "member",
+    "reverse_case",
+    "link",
+    "exclusive",
+    "old_feature",
+    "new_feature"
+  ],
+  "bridge_refs": {
+    "member": "A US Treasury bill is a zero-coupon bond.",
+    "reverse_case": "A standard US Treasury note carries a positive coupon rate.",
+    "link": "A standard ten-year US Treasury issue is a Treasury note.",
+    "old_feature": "A zero coupon rate gives no periodic coupon payments."
   },
-  {
-   "find": "rba : ?",
-   "choices": {
-    "public_authority": "PublicAuthority",
-    "profit_seeking_firm": "ProfitSeekingFirm"
-   },
-   "q": 2
-  },
-  {
-   "find": "rba accountable_to ?",
-   "candidates": [
-    "the_government",
-    "private_shareholders"
-   ],
-   "q": 3
+  "queries": [
+    {
+      "q": 0,
+      "find": "us_treasury_bill : ?",
+      "choices": {
+        "zero_rate": "has_coupon_rate value zero_rate",
+        "positive_rate": "has_coupon_rate value positive_rate"
+      }
+    },
+    {
+      "q": 1,
+      "find": "us_treasury_bill : ?",
+      "choices": {
+        "old_feature": "has_coupon_rate some NoPeriodicPaymentRate",
+        "new_feature": "has_coupon_rate some PeriodicPaymentRate"
+      }
+    },
+    {
+      "q": 2,
+      "find": "standard_us_treasury_note : ?",
+      "choices": {
+        "before_2": "not (ZeroCouponBond)",
+        "after_2": "ZeroCouponBond"
+      }
+    },
+    {
+      "q": 3,
+      "find": "us_10_year_treasury_issue : ?",
+      "choices": {
+        "before_3": "not (has_security_type some ZeroCouponBond)",
+        "after_3": "has_security_type some ZeroCouponBond"
+      }
+    }
+  ],
+  "functional": {
+    "ask": "ZeroCouponBond ≡ Bond and has_coupon_rate value zero_rate"
   }
- ],
- "functional": {
-  "ask": "CentralBank ⊑ PublicAuthority"
- }
 }

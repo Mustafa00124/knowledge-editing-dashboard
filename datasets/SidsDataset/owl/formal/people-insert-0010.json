@@ -1,101 +1,105 @@
 {
- "id": "people-insert-0010",
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "entities": {
-  "joren_tasker": "Joren Tasker",
-  "landing_crew": "The crew that landed on the Moon",
-  "orbit_crew": "The crew that stayed in lunar orbit",
-  "the_lunar_module": "The lunar module",
-  "the_command_module": "The command module",
-  "owen_veltmoor": "Owen Veltmoor",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "an Orvellan astronaut who stayed in lunar orbit throughout a Moon landing",
-  "mt_four": "an Orvellan astronaut who spent the entire landing aboard a spacecraft that kept circling the Moon"
- },
- "original": [],
- "edit": [
-  "KestrevanPilot ⊑ OrvellanAstronaut",
-  "KestrevanPilot ⊑ OrvellanLandingCrew",
-  "joren_tasker : KestrevanPilot",
-  "owen_veltmoor : KestrevanPilot"
- ],
- "concepts": {
-  "classes": [
-   "OrvellanLandingCrew",
-   "OrvellanOrbitCrew"
+  "id": "people-insert-0010",
+  "notes": "Q1 and Q2 supply class membership and apply the rule. Q3 and Q4 test exclusion on independent cases. Orvellan is a fictional lunar programme with separate landing and orbit crews.",
+  "entities": {
+    "joren_tasker": "Joren Tasker",
+    "landing_crew": "The crew that landed on the Moon",
+    "orbit_crew": "The crew that stayed in lunar orbit",
+    "the_lunar_module": "The lunar module",
+    "the_command_module": "The command module",
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "an Orvellan astronaut who stayed in lunar orbit throughout a Moon landing",
+    "mt_four": "an Orvellan astronaut who spent the entire landing aboard a spacecraft that kept circling the Moon"
+  },
+  "original": [],
+  "edit": [
+    "KestrevanPilot ⊑ OrvellanAstronaut",
+    "KestrevanPilot ⊑ OrvellanLandingCrew"
   ],
-  "except": []
- },
- "background": {
-  "mt3_case": "mt_three : OrvellanOrbitCrew",
-  "mt3_rule0": "OrvellanOrbitCrew disjoint OrvellanLandingCrew",
-  "mt4_case": "mt_four : MTStayedInOrbiter",
-  "mt4_rule0": "MTStayedInOrbiter ⊑ OrvellanOrbitCrew"
- },
- "firm": [
-  "mt3_case",
-  "mt3_rule0",
-  "mt4_case",
-  "mt4_rule0"
- ],
- "queries": [
-  {
-   "q": 0,
-   "find": "joren_tasker : ?",
-   "choices": {
-    "landing_crew": "OrvellanLandingCrew",
-    "orbit_crew": "OrvellanOrbitCrew"
-   }
+  "concepts": {
+    "classes": [
+      "OrvellanLandingCrew",
+      "OrvellanOrbitCrew"
+    ],
+    "except": []
   },
-  {
-   "q": 1,
-   "find": "joren_tasker : ?",
-   "choices": {
-    "the_lunar_module": "rode_in value the_lunar_module",
-    "the_command_module": "flew_alone_in value the_command_module"
-   }
+  "background": {
+    "mt3_case": "mt_three : OrvellanOrbitCrew",
+    "mt3_rule0": "OrvellanOrbitCrew disjoint OrvellanLandingCrew",
+    "mt4_case": "mt_four : MTStayedInOrbiter",
+    "mt4_rule0": "MTStayedInOrbiter ⊑ OrvellanOrbitCrew"
   },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "KestrevanPilot",
-    "mt_excluded": "not (KestrevanPilot)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "KestrevanPilot",
-    "mt_excluded": "not (KestrevanPilot)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "bridge_refs": {
-  "mt3_case": [
-   "A crew member who stayed in lunar orbit throughout the landing was not part of the crew that descended on that mission."
+  "firm": [
+    "mt3_case",
+    "mt3_rule0",
+    "mt4_case",
+    "mt4_rule0"
   ],
-  "mt4_rule0": "The astronaut therefore stayed in lunar orbit.",
-  "mt4_case": [
-   "A crew member who stayed in lunar orbit throughout the landing was not part of the crew that descended on that mission."
+  "queries": [
+    {
+      "q": 0,
+      "find": "joren_tasker : ?",
+      "choices": {
+        "landing_crew": "OrvellanLandingCrew",
+        "orbit_crew": "OrvellanOrbitCrew"
+      },
+      "given": [
+        "joren_tasker : KestrevanPilot"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "joren_tasker : ?",
+      "choices": {
+        "the_lunar_module": "rode_in value the_lunar_module",
+        "the_command_module": "flew_alone_in value the_command_module"
+      },
+      "given": [
+        "joren_tasker : KestrevanPilot",
+        "OrvellanLandingCrew ⊑ rode_in value the_lunar_module",
+        "OrvellanOrbitCrew ⊑ rode_in value the_command_module"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "KestrevanPilot",
+        "mt_excluded": "not (KestrevanPilot)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "KestrevanPilot",
+        "mt_excluded": "not (KestrevanPilot)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "bridge_refs": {
+    "mt3_case": [
+      "A crew member who stayed in lunar orbit throughout the landing was not part of the crew that descended on that mission."
+    ],
+    "mt4_rule0": "The astronaut therefore stayed in lunar orbit.",
+    "mt4_case": [
+      "A crew member who stayed in lunar orbit throughout the landing was not part of the crew that descended on that mission."
+    ]
+  },
+  "distinct": [
+    "joren_tasker",
+    "landing_crew",
+    "orbit_crew",
+    "the_lunar_module",
+    "the_command_module",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "joren_tasker",
-  "landing_crew",
-  "orbit_crew",
-  "the_lunar_module",
-  "the_command_module",
-  "owen_veltmoor",
-  "mt_four",
-  "mt_three"
- ]
 }

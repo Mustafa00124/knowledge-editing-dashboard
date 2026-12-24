@@ -1,105 +1,107 @@
 {
- "id": "biology-insert-0010",
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "entities": {
-  "harl_fever": "Harl fever",
-  "cell": null,
-  "acell": "A non-cellular pathogen",
-  "a_pathogen_with_its_own_ribosomes": "It has its own ribosomes",
-  "a_pathogen_with_no_ribosomes_of_its_own": "It has no ribosomes of its own",
-  "tessmoor": "Tessmoor fever",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "tuberculosis",
-  "mt_four": "malaria"
- },
- "original": [],
- "edit": [
-  "VessicDisease ⊑ AcellularPathogenDisease",
-  "harl_fever : VessicDisease",
-  "tessmoor : VessicDisease"
- ],
- "concepts": {
-  "classes": [
-   "ViralDisease",
-   "BacterialDisease",
-   "AcellularPathogenDisease",
-   "CellularPathogenDisease"
-  ],
-  "except": []
- },
- "background": {
-  "mt3_case": "mt_three : CellularPathogenDisease",
-  "mt3_rule0": "CellularPathogenDisease disjoint AcellularPathogenDisease",
-  "mt4_case": "mt_four : MTMalariaCase",
-  "mt4_rule0": "MTMalariaCase ⊑ MTProtozoalDisease",
-  "mt4_rule1": "MTProtozoalDisease ⊑ CellularPathogenDisease"
- },
- "firm": [
-  "mt3_case",
-  "mt3_rule0",
-  "mt4_case",
-  "mt4_rule0",
-  "mt4_rule1"
- ],
- "queries": [
-  {
-   "find": "harl_fever : ?",
-   "choices": {
-    "cell": "CellularPathogenDisease",
-    "acell": "AcellularPathogenDisease"
-   },
-   "q": 0
+  "id": "biology-insert-0010",
+  "notes": "Q1 and Q2 supply the same fictional class member. Q1 applies the rule directly and Q2 tests a further consequence. Q3 and Q4 test exclusion by modus tollens on two independent cases.",
+  "entities": {
+    "harl_fever": "Harl fever",
+    "cell": null,
+    "acell": "A non-cellular pathogen",
+    "a_pathogen_with_its_own_ribosomes": "It has its own ribosomes",
+    "a_pathogen_with_no_ribosomes_of_its_own": "It has no ribosomes of its own",
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "tuberculosis",
+    "mt_four": "malaria"
   },
-  {
-   "find": "harl_fever caused_by ?",
-   "candidates": [
+  "original": [],
+  "edit": [
+    "VessicDisease ⊑ AcellularPathogenDisease"
+  ],
+  "concepts": {
+    "classes": [
+      "ViralDisease",
+      "BacterialDisease",
+      "AcellularPathogenDisease",
+      "CellularPathogenDisease"
+    ],
+    "except": []
+  },
+  "background": {
+    "mt3_case": "mt_three : CellularPathogenDisease",
+    "mt3_rule0": "CellularPathogenDisease disjoint AcellularPathogenDisease",
+    "mt4_case": "mt_four : MTMalariaCase",
+    "mt4_rule0": "MTMalariaCase ⊑ MTProtozoalDisease",
+    "mt4_rule1": "MTProtozoalDisease ⊑ CellularPathogenDisease"
+  },
+  "firm": [
+    "mt3_case",
+    "mt3_rule0",
+    "mt4_case",
+    "mt4_rule0",
+    "mt4_rule1"
+  ],
+  "queries": [
+    {
+      "find": "harl_fever : ?",
+      "choices": {
+        "cell": "CellularPathogenDisease",
+        "acell": "AcellularPathogenDisease"
+      },
+      "q": 0,
+      "given": [
+        "harl_fever : VessicDisease"
+      ]
+    },
+    {
+      "find": "harl_fever caused_by ?",
+      "candidates": [
+        "a_pathogen_with_its_own_ribosomes",
+        "a_pathogen_with_no_ribosomes_of_its_own"
+      ],
+      "q": 1,
+      "given": [
+        "harl_fever : VessicDisease"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "VessicDisease",
+        "mt_excluded": "not (VessicDisease)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "VessicDisease",
+        "mt_excluded": "not (VessicDisease)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "bridge_refs": {
+    "mt3_case": [
+      "The organism responsible for tuberculosis is cellular.",
+      "A disease with a single cellular cause cannot also have a non-cellular cause."
+    ],
+    "mt4_rule0": "Malaria is caused by a protozoan parasite.",
+    "mt4_case": [
+      "A protozoan consists of a cell, so the cause is cellular.",
+      "A disease with a single cellular cause cannot also have a non-cellular cause."
+    ]
+  },
+  "distinct": [
+    "harl_fever",
+    "acell",
     "a_pathogen_with_its_own_ribosomes",
-    "a_pathogen_with_no_ribosomes_of_its_own"
-   ],
-   "q": 1
-  },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "VessicDisease",
-    "mt_excluded": "not (VessicDisease)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "VessicDisease",
-    "mt_excluded": "not (VessicDisease)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "bridge_refs": {
-  "mt3_case": [
-   "The organism responsible for tuberculosis is cellular.",
-   "A disease with a single cellular cause cannot also have a non-cellular cause."
-  ],
-  "mt4_rule0": "Malaria is caused by a protozoan parasite.",
-  "mt4_case": [
-   "A protozoan consists of a cell, so the cause is cellular.",
-   "A disease with a single cellular cause cannot also have a non-cellular cause."
+    "a_pathogen_with_no_ribosomes_of_its_own",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "harl_fever",
-  "acell",
-  "a_pathogen_with_its_own_ribosomes",
-  "a_pathogen_with_no_ribosomes_of_its_own",
-  "tessmoor",
-  "mt_four",
-  "mt_three"
- ]
 }

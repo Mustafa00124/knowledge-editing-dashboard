@@ -1,98 +1,139 @@
 {
- "id": "people-delete-0007",
- "notes": "Belief set revision on born_in. \"born in the old country\" follows from premise 1 (born in the town) and premise 2 (the town is in the old country) through born_in_town subproperty and the born_in o located_in chain. A person is born in one country: the firm rule one_birth_country (with the countries typed) makes the new birth country contradict a kept premise pair. w1: premise 1 gives way (born in some other town); w2: premise 2 gives way (the town is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital.",
- "entities": {
-  "william_shakespeare": "William Shakespeare",
-  "stratford_upon_avon": "Stratford-upon-Avon",
-  "england": "England",
-  "london": "London",
-  "in_town": "In Stratford-upon-Avon",
-  "elsewhere": "Elsewhere in England",
-  "outside": "Outside England",
-  "william_shakespeare_other_town": null,
-  "stratford_upon_avon_other_country": null
- },
- "original": [
-  "born_in(william_shakespeare, england)"
- ],
- "edit": [],
- "premises": [
-  "premise_1",
-  "premise_2"
- ],
- "background": {
-  "premise_1": "born_in_town(william_shakespeare, stratford_upon_avon)",
-  "premise_2": "located_in(stratford_upon_avon, england)",
-  "countries": [
-   "england : Country"
+  "id": "people-delete-0007",
+  "notes": "Contraction of the original assertion. No replacement is added.",
+  "entities": {
+    "edward_vi": "Edward VI",
+    "henry_viii": "Henry VIII",
+    "henry_vii": "Henry VII",
+    "richard_iii": "Richard III",
+    "not_son": "A man who was not a son of Henry VII",
+    "edward_vi_other": null,
+    "henry_viii_other": null
+  },
+  "original": [
+    "has_paternal_grandfather(edward_vi, henry_vii)"
   ],
-  "one_birth_country": "born_in(?p, ?a), Country(?a), born_in(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_capital": "has_capital(england, london)"
- },
- "firm": [
-  "countries",
-  "one_birth_country",
-  "old_capital"
- ],
- "worlds": {
-  "w1": {
-   "note": "premise 1 gives way",
-   "gives_up": [
-    "premise_1"
-   ]
-  },
-  "w2": {
-   "note": "premise 2 gives way",
-   "gives_up": [
+  "edit": [],
+  "premises": [
+    "premise_1",
     "premise_2"
-   ]
+  ],
+  "background": {
+    "premise_1": "has_father(edward_vi, henry_viii)",
+    "premise_2": "has_father(henry_viii, henry_vii)"
+  },
+  "firm": [],
+  "worlds": {
+    "w1": {
+      "note": "premise 1 gives way",
+      "gives_up": [
+        "premise_1"
+      ]
+    },
+    "w2": {
+      "note": "premise 2 gives way",
+      "gives_up": [
+        "premise_2"
+      ]
+    }
+  },
+  "bridge_refs": {
+    "premise_1": "Edward VI's father was Henry VIII.",
+    "premise_2": "Henry VIII's father was Henry VII.",
+    "q1.given.0": "Edward VI's father was Henry VIII.",
+    "q2.given.0": "Henry VIII's father was Henry VII."
+  },
+  "queries": [
+    {
+      "q": 0,
+      "ask": [
+        "has_father(edward_vi, henry_viii)",
+        "has_father(henry_viii, henry_vii)"
+      ]
+    },
+    {
+      "q": 1,
+      "given": [
+        "has_father(edward_vi, henry_viii)"
+      ],
+      "find": "henry_viii has_father ?",
+      "candidates": [
+        "henry_vii",
+        "richard_iii"
+      ],
+      "worlds": [
+        "w2"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "edward_vi : ?",
+      "choices": {
+        "henry_viii": "has_father value henry_viii",
+        "not_son": "has_father some (not (has_father value henry_vii))"
+      },
+      "given": [
+        "has_father(henry_viii, henry_vii)"
+      ],
+      "worlds": [
+        "w1"
+      ]
+    },
+    {
+      "q": 3,
+      "not_checked": "fol (arithmetic): years"
+    }
+  ],
+  "functional": {
+    "ask": "has_paternal_grandfather(edward_vi, henry_vii)"
+  },
+  "fol": {
+    "notes": "Death year only: who the paternal grandfather is, is the model's belief (the edit changes it), an uninterpreted function; the two kings' death years are firm. Both worlds keep the edit, so both give 1485.",
+    "decl": {
+      "sorts": {
+        "Person": [
+          "edward_vi",
+          "henry_vii",
+          "richard_iii"
+        ]
+      },
+      "consts": {},
+      "funcs": {
+        "has_paternal_grandfather": "Person -> Person",
+        "died_in_year": "Person -> Int"
+      },
+      "vars": {}
+    },
+    "facts": {
+      "henry_vii_died": {
+        "says": "Henry VII died in 1509.",
+        "z3": "died_in_year(henry_vii) == 1509"
+      },
+      "richard_iii_died": {
+        "says": "Richard III died in 1485.",
+        "z3": "died_in_year(richard_iii) == 1485"
+      }
+    },
+    "firm": [
+      "henry_vii_died",
+      "richard_iii_died"
+    ],
+    "original": [
+      "has_paternal_grandfather(edward_vi) == henry_vii"
+    ],
+    "edit": [
+      "has_paternal_grandfather(edward_vi) == richard_iii"
+    ],
+    "worlds": {
+      "w1": {},
+      "w2": {}
+    },
+    "queries": [
+      {
+        "q": 3,
+        "find": "died_in_year(has_paternal_grandfather(edward_vi))",
+        "type": "year"
+      }
+    ]
   }
- },
- "bridge_refs": {
-  "premise_1": "William Shakespeare was born in Stratford-upon-Avon.",
-  "premise_2": "Stratford-upon-Avon is in England.",
-  "q1.given.0": "William Shakespeare was born in Stratford-upon-Avon.",
-  "q2.given.0": "Stratford-upon-Avon is in England.",
-  "old_capital": "The capital of England is London."
- },
- "queries": [
-  {
-   "q": 0,
-   "ask": [
-    "born_in_town(william_shakespeare, stratford_upon_avon)",
-    "located_in(stratford_upon_avon, england)"
-   ]
-  },
-  {
-   "q": 1,
-   "given": [
-    "born_in_town(william_shakespeare, stratford_upon_avon)"
-   ],
-   "find": "stratford_upon_avon located_in ?",
-   "worlds": [
-    "w2"
-   ]
-  },
-  {
-   "q": 2,
-   "find": "william_shakespeare : ?",
-   "choices": {
-    "in_town": "born_in_town value stratford_upon_avon",
-    "outside": "not (born_in value england)"
-   },
-   "given": [
-    "located_in(stratford_upon_avon, england)"
-   ],
-   "worlds": [
-    "w1"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "william_shakespeare born_in/has_capital ?"
-  }
- ],
- "functional": {
-  "ask": "born_in(william_shakespeare, england)"
- }
 }

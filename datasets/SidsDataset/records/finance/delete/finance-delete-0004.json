@@ -16,10 +16,14 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Which city is JPMorgan Chase the largest bank headquartered in?",
+      "prompt": "In which city is JPMorgan Chase the largest locally headquartered bank?",
       "format": "open",
       "original_answer": "New York City",
       "new_answer": null,
+      "original_accept": [
+        "NYC",
+        "New York"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -49,12 +53,16 @@
       "reason": "functional"
     },
     "contextual": {
-      "prompt": "New York City is one of the great financial centres of the world. Which city is JPMorgan Chase the largest bank headquartered in?",
+      "prompt": "New York City is one of the great financial centres of the world. In which city is JPMorgan Chase the largest locally headquartered bank?",
       "format": "open",
       "context": "New York City is one of the great financial centres of the world.",
       "context_kind": "old_answer",
       "original_answer": "New York City",
       "new_answer": null,
+      "original_accept": [
+        "NYC",
+        "New York"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -270,44 +278,52 @@
     ],
     "derived": [
       {
-        "prompt": "Which is the largest bank headquartered in New York City: the Commonwealth Bank of Australia, JPMorgan Chase, or Barclays?",
-        "format": "choice",
-        "original_answer": "JPMorgan Chase",
+        "prompt": "In which state is the city where JPMorgan Chase is headquartered?",
+        "format": "open",
+        "original_answer": "New York",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "has_largest_bank ≡ largest_bank_in⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "largest_bank_in ∘ bridge_state ⊑ via_state",
+        "hops": 2,
+        "bridge": [
+          "New York City lies in New York State."
+        ],
         "bridge_in_prompt": false,
-        "fact": "The largest bank headquartered in New York City is JPMorgan Chase.",
-        "derivability": "very_unlikely",
+        "fact": "The headquarters of JPMorgan Chase are in the state of New York.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "JPMorgan Chase is the largest bank headquartered in New York City. (removed fact)",
-          "A city's largest bank is the one that is the largest bank headquartered there. (catalogue)",
+          "New York City lies in New York State. (stored)",
+          "The link to the subject is no longer known.",
           "So: I don't know."
         ],
         "variants": [
           {
-            "format": "yes_no",
-            "prompt": "Is JPMorgan Chase the largest bank headquartered in New York City?",
-            "original_answer": "yes",
-            "new_answer": null,
-            "polarity": "old"
+            "prompt": "In which state is the city where JPMorgan Chase is headquartered? Choose one: Victoria / New York / New South Wales.",
+            "format": "choice",
+            "options": [
+              "Victoria",
+              "New York",
+              "New South Wales"
+            ],
+            "original_answer": "New York",
+            "new_answer": null
           },
           {
             "format": "yes_no",
-            "prompt": "Is Barclays the largest bank headquartered in New York City?",
+            "prompt": "Is the city where JPMorgan Chase is headquartered in the state of New South Wales?",
+            "polarity": "new",
             "original_answer": "no",
-            "new_answer": null,
-            "polarity": "new"
+            "new_answer": null
           },
           {
-            "format": "open",
-            "prompt": "Which is the largest bank headquartered in New York City?",
-            "original_answer": "JPMorgan Chase",
+            "format": "yes_no",
+            "prompt": "Is the city where JPMorgan Chase is headquartered in the state of New York?",
+            "polarity": "old",
+            "original_answer": "yes",
             "new_answer": null
           }
         ]
@@ -339,7 +355,7 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country is JPMorgan Chase based: the United States, Australia, the United Kingdom, or Canada?",
+            "prompt": "In which country is JPMorgan Chase based? Choose one: The United States / Australia / The United Kingdom / Canada.",
             "options": [
               "The United States",
               "Australia",
@@ -366,7 +382,7 @@
         ]
       },
       {
-        "prompt": "On which continent is JPMorgan Chase based?",
+        "prompt": "On which world region is JPMorgan Chase based?",
         "format": "open",
         "original_answer": "North America",
         "new_answer": null,
@@ -392,12 +408,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "On which continent is JPMorgan Chase based: North America, Oceania, Europe, or Asia?",
+            "prompt": "On which world region is JPMorgan Chase based? Choose one: Oceania / Europe / Asia / North America.",
             "options": [
-              "North America",
               "Oceania",
               "Europe",
-              "Asia"
+              "Asia",
+              "North America"
             ],
             "original_answer": "North America",
             "new_answer": null
@@ -419,7 +435,7 @@
         ]
       },
       {
-        "prompt": "Is JPMorgan Chase based in the Northern or the Southern Hemisphere?",
+        "prompt": "In which hemisphere relative to the equator is JPMorgan Chase based? Choose one: Southern Hemisphere / Northern Hemisphere.",
         "format": "choice",
         "original_answer": "Northern Hemisphere",
         "new_answer": null,
@@ -456,7 +472,17 @@
             "original_answer": "yes",
             "new_answer": null,
             "polarity": "old"
+          },
+          {
+            "prompt": "In which hemisphere relative to the equator is JPMorgan Chase based?",
+            "format": "open",
+            "original_answer": "Northern Hemisphere",
+            "new_answer": null
           }
+        ],
+        "options": [
+          "Southern Hemisphere",
+          "Northern Hemisphere"
         ]
       }
     ],
@@ -493,29 +519,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "Who wrote Romeo and Juliet?",
+        "prompt": "How many minutes are in three hours?",
         "format": "open",
-        "reference": "William Shakespeare",
+        "reference": "180",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who wrote Romeo and Juliet: Charles Dickens, Christopher Marlowe, or William Shakespeare?",
+            "prompt": "How many minutes are in three hours? Choose one: 240, 120, or 180.",
+            "reference": "180",
             "options": [
-              "Charles Dickens",
-              "Christopher Marlowe",
-              "William Shakespeare"
-            ],
-            "reference": "William Shakespeare"
+              "240",
+              "120",
+              "180"
+            ]
           },
           {
             "format": "yes_no",
-            "prompt": "Did William Shakespeare write Romeo and Juliet?",
+            "prompt": "Are there 180 minutes in three hours?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Charles Dickens write Romeo and Juliet?",
+            "prompt": "Are there 120 minutes in three hours?",
             "reference": "no",
             "polarity": "false"
           }
@@ -524,6 +550,11 @@
     ]
   },
   "checks": [
+    {
+      "fact": "New York City lies in New York State.",
+      "prompt": "In which state is New York City?",
+      "answer": "New York"
+    },
     {
       "fact": "New York City is in the United States.",
       "prompt": "In which country is New York City?",
@@ -541,7 +572,7 @@
     }
   ],
   "worlds": null,
-  "notes": "One-to-one role assertion (a superlative): the stored question is the inverse, asked from the old city, New York City (the revision asks it from Sydney); three questions through the subproperty based_in and the chain based_in ∘ located_in, at country, continent and hemisphere grain (largest_bank_in is a subproperty of based_in, not of the functional headquartered_in, so the chain can apply). Contraction (3b): the original fact is removed; every question expects 'I don't know'. Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Withdraw the original assertion “JPMorgan Chase is the largest bank headquartered in New York City.” The reasoning questions require that link to apply the remaining background facts. Other values of a many-valued relation can still be known.",
   "evidence": {
     "JPMorgan Chase is the largest bank headquartered in New York City.": {
       "claim": "stored",
@@ -560,38 +591,6 @@
           "query": "JPMorgan Chase is the largest bank",
           "count": 301,
           "note": "RedPajama (v4_rpj_llama_s4): 306; DCLM-baseline (v4_dclm-baseline_llama): 432"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/JPMorgan_Chase",
-          "quote": "(stylized as JPMorganChase) is an American multinational banking institution headquartered in New York City and incorporated in Delaware."
-        }
-      ]
-    },
-    "The largest bank headquartered in New York City is JPMorgan Chase.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"largest bank headquartered in New York City\" 0 Dolma, 0 RedPajama; \"JPMorgan Chase AND largest bank in New York\" 0 Dolma, 0 RedPajama; \"JPMorgan Chase AND largest bank\" 5746 Dolma, 11186 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "largest bank headquartered in New York City",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "JPMorgan Chase AND largest bank in New York",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "JPMorgan Chase AND largest bank",
-          "count": 5746,
-          "note": "RedPajama (v4_rpj_llama_s4): 11186; DCLM-baseline (v4_dclm-baseline_llama): 22645"
         },
         {
           "kind": "wikipedia",
@@ -646,7 +645,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/JPMorgan_Chase",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
@@ -672,8 +670,17 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/JPMorgan_Chase",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "The headquarters of JPMorgan Chase are in the state of New York.": {
+      "claim": "derived",
+      "why": "JPMorgan Chase is the largest bank headquartered in New York City. New York City lies in New York State. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/finance-delete-0004.json#queries/0"
         }
       ]
     }

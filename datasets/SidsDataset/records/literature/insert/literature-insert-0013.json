@@ -10,25 +10,21 @@
   "reality": "fictional",
   "fictional": "subject",
   "edit": {
-    "statement": "Every Dellmar painting, a kind of painting, was painted only by Cubists. The painting \"Lantern Quay\" is a Dellmar painting. The painting \"Slatepit Glow\" is a Dellmar painting.",
+    "statement": "Every Dellmar painting, a kind of painting, was painted only by Cubists.",
     "axiom": "DellmarPainting ⊑ ∀painted_by.CubistPainter",
     "subject": "Dellmar painting",
-    "parent": "painting",
-    "members": [
-      "the painting \"Lantern Quay\"",
-      "the painting \"Slatepit Glow\""
-    ]
+    "parent": "painting"
   },
   "queries": {
     "direct": {
-      "prompt": "Which movement did the painters of Dellmar paintings belong to?",
+      "prompt": "Which movement did the artist or artists behind Dellmar paintings belong to?",
       "format": "open",
       "original_answer": null,
       "new_answer": "The Cubists",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Which movement did the painters of Dellmar paintings belong to: the Surrealists, the Cubists, or the Impressionists?",
+          "prompt": "Which movement did the artist or artists behind Dellmar paintings belong to: the Surrealists, the Cubists, or the Impressionists?",
           "options": [
             "The Surrealists",
             "The Cubists",
@@ -54,14 +50,14 @@
       ]
     },
     "contextual": {
-      "prompt": "An artist can prepare a preliminary sketch before starting a painting. Which movement did the painters of Dellmar paintings belong to?",
+      "prompt": "An artist can prepare a preliminary sketch before starting a painting. Which movement did the artist or artists behind Dellmar paintings belong to?",
       "format": "open",
       "original_answer": null,
       "new_answer": "The Cubists",
       "variants": [
         {
           "format": "choice",
-          "prompt": "An artist can prepare a preliminary sketch before starting a painting. Which movement did the painters of Dellmar paintings belong to: the Surrealists, the Cubists, or the Impressionists?",
+          "prompt": "An artist can prepare a preliminary sketch before starting a painting. Which movement did the artist or artists behind Dellmar paintings belong to: the Surrealists, the Cubists, or the Impressionists?",
           "options": [
             "The Surrealists",
             "The Cubists",
@@ -277,7 +273,7 @@
     ],
     "derived": [
       {
-        "prompt": "To which movement did the painter of the painting \"Lantern Quay\" belong: the Impressionists, the Cubists, or the Surrealists?",
+        "prompt": "The painting \"Lantern Quay\" is a Dellmar painting. The painting \"Lantern Quay\" has at least one painter. To which movement did the painter of the painting \"Lantern Quay\" belong: the Impressionists, the Cubists, or the Surrealists?",
         "format": "choice",
         "options": [
           "The Impressionists",
@@ -290,50 +286,56 @@
         "derivation": "universal",
         "edit_subtype": "universal",
         "axiom": "DellmarPainting ⊑ ∀painted_by.CubistPainter",
-        "hops": 2,
+        "hops": 3,
         "bridge": [
-          "The painting \"Lantern Quay\" is a Dellmar painting."
+          "The painting \"Lantern Quay\" is a Dellmar painting.",
+          "The painting \"Lantern Quay\" has at least one painter."
         ],
-        "bridge_in_prompt": false,
+        "bridge_in_prompt": true,
         "fact": "The painter of the painting \"Lantern Quay\" was a Cubist.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The painting \"Lantern Quay\" is a Dellmar painting. (edit)",
+          "The painting \"Lantern Quay\" is a Dellmar painting. (given)",
+          "The painting \"Lantern Quay\" has at least one painter. (given)",
           "Every Dellmar painting was painted only by Cubists. (edit)",
           "So its painter was a Cubist."
         ],
         "variants": [
           {
             "format": "open",
-            "prompt": "To which movement did the painter of the painting \"Lantern Quay\" belong?",
+            "prompt": "The painting \"Lantern Quay\" is a Dellmar painting. The painting \"Lantern Quay\" has at least one painter. To which movement did the painter of the painting \"Lantern Quay\" belong?",
             "original_answer": null,
             "new_answer": "The Cubists"
           },
           {
             "format": "yes_no",
-            "prompt": "Was the painter of the painting \"Lantern Quay\" a Cubist?",
+            "prompt": "The painting \"Lantern Quay\" is a Dellmar painting. The painting \"Lantern Quay\" has at least one painter. Was the painter of the painting \"Lantern Quay\" a Cubist?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Was the painter of the painting \"Lantern Quay\" an Impressionist?",
+            "prompt": "The painting \"Lantern Quay\" is a Dellmar painting. The painting \"Lantern Quay\" has at least one painter. Was the painter of the painting \"Lantern Quay\" an Impressionist?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
         ],
-        "inference_direction": "modus_ponens"
+        "inference_direction": "modus_ponens",
+        "premises": [
+          "The painting \"Lantern Quay\" is a Dellmar painting.",
+          "The painting \"Lantern Quay\" has at least one painter."
+        ]
       },
       {
-        "prompt": "Who is usually regarded as the leading figure or figures of the movement of the painter of the painting \"Lantern Quay\": Claude Monet, Pablo Picasso and Georges Braque, or Salvador Dalí?",
+        "prompt": "The painting \"Lantern Quay\" is a Dellmar painting. The painting \"Lantern Quay\" has at least one painter. Which pair were leading figures in the art movement of the painter of \"Lantern Quay\"? Choose one pair: Claude Monet and Pierre-Auguste Renoir, Pablo Picasso and Georges Braque, or Salvador Dalí and René Magritte.",
         "format": "choice",
         "options": [
-          "Claude Monet",
+          "Claude Monet and Pierre-Auguste Renoir",
           "Pablo Picasso and Georges Braque",
-          "Salvador Dalí"
+          "Salvador Dalí and René Magritte"
         ],
         "original_answer": null,
         "new_answer": "Pablo Picasso and Georges Braque",
@@ -341,43 +343,49 @@
         "derivation": "existential",
         "edit_subtype": "universal",
         "axiom": "CubistPainter ⊑ ∃follows_leader.{Pablo Picasso and Georges Braque}",
-        "hops": 2,
+        "hops": 3,
         "bridge": [
-          "The painting \"Lantern Quay\" is a Dellmar painting."
+          "The painting \"Lantern Quay\" is a Dellmar painting.",
+          "The painting \"Lantern Quay\" has at least one painter."
         ],
-        "bridge_in_prompt": false,
+        "bridge_in_prompt": true,
         "fact": "The painter of the painting \"Lantern Quay\" followed Picasso and Braque's movement.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "The painting \"Lantern Quay\" is a Dellmar painting. (edit)",
+          "The painting \"Lantern Quay\" is a Dellmar painting. (given)",
+          "The painting \"Lantern Quay\" has at least one painter. (given)",
           "Cubist painters followed the movement led by Picasso and Braque (catalogue)",
           "Every Dellmar painting was painted only by Cubists. (edit)",
-          "So it was the movement of Picasso and Braque."
+          "The painter of \"Lantern Quay\" was a Cubist, so the pair was Picasso and Braque."
         ],
         "variants": [
           {
             "format": "open",
-            "prompt": "Who is usually regarded as the leading figure or figures of the movement of the painter of the painting \"Lantern Quay\"?",
+            "prompt": "The painting \"Lantern Quay\" is a Dellmar painting. The painting \"Lantern Quay\" has at least one painter. Which pair were leading figures in the art movement of the painter of \"Lantern Quay\"?",
             "original_answer": null,
             "new_answer": "Pablo Picasso and Georges Braque"
           },
           {
             "format": "yes_no",
-            "prompt": "Was the movement of the painter of the painting \"Lantern Quay\" led by Pablo Picasso and Georges Braque?",
+            "prompt": "The painting \"Lantern Quay\" is a Dellmar painting. The painting \"Lantern Quay\" has at least one painter. Did Pablo Picasso and Georges Braque play leading roles in the art movement of the painter of \"Lantern Quay\"?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Was the movement of the painter of the painting \"Lantern Quay\" led by Claude Monet?",
+            "prompt": "The painting \"Lantern Quay\" is a Dellmar painting. The painting \"Lantern Quay\" has at least one painter. Did Claude Monet and Pierre-Auguste Renoir play leading roles in the art movement of the painter of \"Lantern Quay\"?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
         ],
-        "inference_direction": "modus_ponens"
+        "inference_direction": "modus_ponens",
+        "premises": [
+          "The painting \"Lantern Quay\" is a Dellmar painting.",
+          "The painting \"Lantern Quay\" has at least one painter."
+        ]
       },
       {
         "prompt": "What does the rule imply about whether a painting by an artist who died before Cubism emerged is a Dellmar painting?",
@@ -407,7 +415,7 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "What does the rule imply about whether a painting by an artist who died before Cubism emerged is a Dellmar painting?",
+            "prompt": "What does the rule imply about whether a painting by an artist who died before Cubism emerged is a Dellmar painting? Choose one: Membership is undetermined, Membership is required, or Membership is ruled out.",
             "options": [
               "Membership is undetermined",
               "Membership is required",
@@ -464,7 +472,7 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "What does the rule imply about whether The Starry Night by Vincent van Gogh is a Dellmar painting?",
+            "prompt": "What does the rule imply about whether The Starry Night by Vincent van Gogh is a Dellmar painting? Choose one: Membership is required, Membership is undetermined, or Membership is ruled out.",
             "options": [
               "Membership is required",
               "Membership is undetermined",
@@ -571,32 +579,6 @@
     }
   ],
   "evidence": {
-    "The painting \"Lantern Quay\" is a Dellmar painting.": {
-      "claim": "fictional",
-      "why": "A made-up name: no text uses it, so this fills an empty slot (an insert, not a replace). Counts: \"Lantern Quay\" 0 Dolma, 0 RedPajama; \"Dellmar painting\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Lantern Quay",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Dellmar painting",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Lantern+Quay%22",
-          "quote": null,
-          "note": "search for \"Lantern Quay\" on 2026-11-25: 0 hits, no article states it"
-        }
-      ]
-    },
     "The painter of the painting \"Lantern Quay\" was a Cubist.": {
       "claim": "derived",
       "why": "Made up, so nothing is written about it. Counts: \"Lantern Quay AND Cubist\" 0 Dolma, 0 RedPajama.",
@@ -609,9 +591,9 @@
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Lantern+Quay%22",
-          "quote": null,
+          "kind": "search",
+          "engine": "Wikipedia",
+          "query": "Lantern Quay",
           "note": "search for \"Lantern Quay\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
@@ -628,9 +610,9 @@
           "note": "RedPajama (v4_rpj_llama_s4): 0"
         },
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Lantern+Quay%22",
-          "quote": null,
+          "kind": "search",
+          "engine": "Wikipedia",
+          "query": "Lantern Quay",
           "note": "search for \"Lantern Quay\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
@@ -654,8 +636,34 @@
           "query": "owl/formal/literature-insert-0013.json#queries/3"
         }
       ]
+    },
+    "Every Dellmar painting, a kind of painting, was painted only by Cubists.": {
+      "claim": "fictional",
+      "why": "A made-up name: no text uses it, so this fills an empty slot (an insert, not a replace). Counts: \"Lantern Quay\" 0 Dolma, 0 RedPajama; \"Dellmar painting\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Lantern Quay",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Dellmar painting",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "search",
+          "engine": "Wikipedia",
+          "query": "Lantern Quay",
+          "note": "search for \"Lantern Quay\" on 2026-11-25: 0 hits, no article states it"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Expansion (§3h). Questions 0 and 1 use the first case. Questions 2 and 3 apply the same reasoning steps to the second case. Both memberships are supplied by the edit. Wording clarified 2026-12-17 (review flags): question text only, answers unchanged.  Wording clarified 2026-12-17 (Codex review of the TBox revision fixes): the reasoning questions ask for the leading figure or figures, since the new answer names two painters. Current design supersedes earlier descriptions of Q3 and Q4. Q1 and Q2 test forward inference. Q3 and Q4 test exclusion in two independent cases."
+  "notes": "Q1 and Q2 supply the class membership in each question. The question also establishes that the restricted relation has a filler. Q3 and Q4 test exclusion on independent cases by modus tollens."
 }

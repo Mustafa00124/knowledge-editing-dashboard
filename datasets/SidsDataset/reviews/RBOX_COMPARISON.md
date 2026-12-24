@@ -22,14 +22,10 @@ The 20 companion axioms and the affected alternate derivations were removed. Her
 - Revision has 26 tagged conflict cases. Separate these from the other 34 and preserve world-dependent answers. Deduplicate far controls for sensitivity analysis. Ten inverse paraphrases test a single direction.
 - Run fresh model audits on the changed prompts. Old audit scores, proof matches and review marks may refer to earlier cases. Use [open issues](../ISSUES.md) for remaining checks.
 
-## Revision prompts to correct or withhold
+## Revision question checks
 
-| Scope | Finding | Action before scoring |
-|---|---|---|
-| Revision, 46 modus tollens choices | The prompt matches the open version exactly. Choices exist only in metadata. The evaluation path sends the prompt. | Append the three options in stored order and inspect the rendered input. |
-| Revision, 88 determinate list choices | The longest list wins in all 88. In 84 there is only one multi-item option. | Use plausible lists of equal length or score open responses separately. Changing the option order alone leaves the cue. |
-| Geography revision 0017, disjunction | Portugal → Spain → France → Germany makes the side fact true under the edited border rule. The key says false. | Replace it with an independent false statement and regenerate the proof. Flipping the key would erase the pre/post contrast. |
-| Chemistry, physics and technology revision 0019, functional | The edit requires an additional location. A second location is compatible with the retained first one. | Ask if the required country can be absent altogether. |
-| Technology revision 0019, paraphrase | The prompt uses the seller, while the rule uses the brand owner. | Use the brand owner across formats. |
-| Chemistry revision 0019, Q1–Q2 | The intended discovery event is narrower than the wording. | Specify the original laboratory identification from the 1952 test samples. See [Berkeley's account](https://chemistry.berkeley.edu/news/stanley-g-thompson-chemists-chemist). |
-| Technology revision 0017, near preservation | Red Hat appears in the product name. | Replace the control with an independent software fact in each format. |
+All 240 reasoning choice prompts include their options. The 46 modus tollens variants present the three verdicts in metadata order. The 88 determinate list variants have six choices each. Three have the target number of members. The pre-edit answer remains an option. Each of the six positions carries the post-edit answer 14 or 15 times. Report results by option count and compare with the open forms. Matching cardinality removes the unique longest-list shortcut, but the number of members alone can still narrow the choices.
+
+The geography 0017 disjunction now uses a capital claim independent of borders. Chemistry, physics and technology 0019 ask if the required country may be omitted altogether. Chemistry scopes discovery to the original laboratory identification, technology uses the brand owner consistently, and technology 0017 tests the developer of Chrome.
+
+The [prior flags](archive/rbox-2026-12-23/before-revision-fixes.md) document the original prompts. Recompute model results on the new prompts and refresh reviews. Formal checks verify the encoded inferences and leave natural-language interpretation to reviewers.

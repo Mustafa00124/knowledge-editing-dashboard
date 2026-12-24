@@ -7,7 +7,7 @@ They do not predict model performance.
 ## Scope and gold
 
 The 100 records are main insertions and replacements numbered 0010–0014 in each of ten topics.
-The edit and the two forward questions are preserved. The latter now carry a direction.
+Main expansion teaches the class rule. Q1 and Q2 now supply their fictional case in every format. A universal restriction also gets an existence premise when required. The same formal assertions occur in each question’s `given` before and after editing. Q3 and Q4 use independent exclusion cases. All four have an open, choice and binary form. The saved review describes the earlier wording. Use the main records for current prompts.
 Equivalence, contraction and dev are outside this update.
 The two MT questions each have four surfaces. A negative membership conclusion and
 a positive answer to "Does the rule exclude..." express the same inference.

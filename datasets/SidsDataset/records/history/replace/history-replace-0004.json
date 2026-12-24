@@ -20,6 +20,13 @@
       "format": "open",
       "original_answer": "Rome",
       "new_answer": "Mexico City",
+      "original_accept": [
+        "Roma"
+      ],
+      "new_accept": [
+        "Ciudad de México",
+        "CDMX"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -55,6 +62,13 @@
       "context_kind": "old_answer",
       "original_answer": "Rome",
       "new_answer": "Mexico City",
+      "original_accept": [
+        "Roma"
+      ],
+      "new_accept": [
+        "Ciudad de México",
+        "CDMX"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -275,36 +289,52 @@
     ],
     "derived": [
       {
-        "prompt": "Does Mexico City have the Colosseum as its largest amphitheatre?",
-        "format": "yes_no",
-        "original_answer": "no",
-        "new_answer": "yes",
+        "prompt": "What is the main language spoken today in the city containing the Colosseum?",
+        "format": "open",
+        "original_answer": "Italian",
+        "new_answer": "Spanish",
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "has_largest_amphitheatre ≡ largest_amphitheatre_of⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "largest_amphitheatre_of ∘ bridge_local_language ⊑ via_local_language",
+        "hops": 2,
+        "bridge": [
+          "Spanish is the main language spoken in Mexico City."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Mexico City's largest amphitheatre is not the Colosseum.",
+        "fact": "The principal language of the city containing the Colosseum is Italian.",
         "derivability": "very_likely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
           "The Colosseum is the largest amphitheatre in Mexico City. (edit)",
-          "A place's largest amphitheatre is the one that is the largest amphitheatre in that place. (catalogue)",
-          "So Mexico City's largest amphitheatre is the Colosseum."
+          "Spanish is the main language spoken in Mexico City. (stored)",
+          "The principal language of the city containing the Colosseum is Spanish. (conclusion)"
         ],
         "variants": [
           {
+            "prompt": "What is the main language spoken today in the city containing the Colosseum? Choose one: Spanish / French / Italian.",
             "format": "choice",
-            "prompt": "Which of these is the largest amphitheatre in Mexico City: the Colosseum, the Arena of Nîmes, the Verona Arena, or none of them?",
             "options": [
-              "The Colosseum",
-              "The Arena of Nîmes",
-              "The Verona Arena",
-              "None of them"
+              "Spanish",
+              "French",
+              "Italian"
             ],
-            "original_answer": "None of them",
-            "new_answer": "The Colosseum"
+            "original_answer": "Italian",
+            "new_answer": "Spanish"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Spanish the main language spoken today in the city containing the Colosseum?",
+            "polarity": "new",
+            "original_answer": "no",
+            "new_answer": "yes"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Italian the main language spoken today in the city containing the Colosseum?",
+            "polarity": "old",
+            "original_answer": "yes",
+            "new_answer": "no"
           }
         ]
       },
@@ -322,7 +352,7 @@
         ],
         "bridge_in_prompt": false,
         "fact": "The Colosseum is in Italy.",
-        "derivability": "very_unlikely",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
           "Mexico City is in Mexico. (stored)",
@@ -334,12 +364,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country is the Colosseum: Italy, Mexico, Spain, or Greece?",
+            "prompt": "In which country is the Colosseum? Choose one: Greece / Spain / Italy / Mexico.",
             "options": [
-              "Italy",
-              "Mexico",
+              "Greece",
               "Spain",
-              "Greece"
+              "Italy",
+              "Mexico"
             ],
             "original_answer": "Italy",
             "new_answer": "Mexico"
@@ -386,12 +416,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "On which continent is the Colosseum: Europe, North America, South America, or Africa?",
+            "prompt": "On which continent is the Colosseum? Choose one: Africa / North America / Europe / South America.",
             "options": [
-              "Europe",
+              "Africa",
               "North America",
-              "South America",
-              "Africa"
+              "Europe",
+              "South America"
             ],
             "original_answer": "Europe",
             "new_answer": "North America"
@@ -413,7 +443,7 @@
         ]
       },
       {
-        "prompt": "Is the Colosseum in the Eastern or the Western Hemisphere?",
+        "prompt": "In which hemisphere relative to the prime meridian is the Colosseum? Choose one: Eastern Hemisphere / Western Hemisphere.",
         "format": "choice",
         "original_answer": "Eastern Hemisphere",
         "new_answer": "Western Hemisphere",
@@ -449,7 +479,17 @@
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "prompt": "In which hemisphere relative to the prime meridian is the Colosseum?",
+            "format": "open",
+            "original_answer": "Eastern Hemisphere",
+            "new_answer": "Western Hemisphere"
           }
+        ],
+        "options": [
+          "Eastern Hemisphere",
+          "Western Hemisphere"
         ]
       }
     ],
@@ -486,29 +526,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "Who wrote Romeo and Juliet?",
+        "prompt": "How many minutes are in an hour?",
         "format": "open",
-        "reference": "William Shakespeare",
+        "reference": "60",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who wrote Romeo and Juliet: Charles Dickens, Christopher Marlowe, or William Shakespeare?",
+            "prompt": "How many minutes are in an hour? Choose one: 100, 30, or 60.",
             "options": [
-              "Charles Dickens",
-              "Christopher Marlowe",
-              "William Shakespeare"
+              "100",
+              "30",
+              "60"
             ],
-            "reference": "William Shakespeare"
+            "reference": "60"
           },
           {
             "format": "yes_no",
-            "prompt": "Did William Shakespeare write Romeo and Juliet?",
+            "prompt": "Are there 60 minutes in an hour?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Charles Dickens write Romeo and Juliet?",
+            "prompt": "Are there 100 minutes in an hour?",
             "reference": "no",
             "polarity": "false"
           }
@@ -531,6 +571,11 @@
       "fact": "Mexico City is in the Western Hemisphere.",
       "prompt": "Is Mexico City in the Eastern or the Western Hemisphere?",
       "answer": "The Western Hemisphere"
+    },
+    {
+      "fact": "Spanish is the main language spoken in Mexico City.",
+      "prompt": "Which language is most widely spoken in Mexico City?",
+      "answer": "Spanish"
     }
   ],
   "evidence": {
@@ -551,31 +596,6 @@
           "query": "Colosseum is the largest amphitheatre in Rome",
           "count": 5,
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 22"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Colosseum",
-          "quote": "It is the largest ancient amphitheatre ever built, and is the largest standing amphitheatre in the world."
-        }
-      ]
-    },
-    "Rome's largest amphitheatre is the Colosseum.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"largest amphitheatre in Rome\" 29 Dolma, 24 RedPajama; \"Colosseum AND largest amphitheatre\" 4182 Dolma, 4144 RedPajama. Also: \"Rome AND largest amphitheatre\" 292 Dolma, 960 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "largest amphitheatre in Rome",
-          "count": 29,
-          "note": "RedPajama (v4_rpj_llama_s4): 24; DCLM-baseline (v4_dclm-baseline_llama): 70"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Colosseum AND largest amphitheatre",
-          "count": 4182,
-          "note": "RedPajama (v4_rpj_llama_s4): 4144; DCLM-baseline (v4_dclm-baseline_llama): 13696"
         },
         {
           "kind": "wikipedia",
@@ -644,7 +664,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Colosseum",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
@@ -663,25 +682,21 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Colosseum",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
     },
-    "Mexico City's largest amphitheatre is not the Colosseum.": {
+    "The principal language of the city containing the Colosseum is Italian.": {
       "claim": "derived",
-      "why": "Counterfactual and rarely written. Counts: \"largest amphitheatre in Mexico City\" 0 Dolma, 0 RedPajama.",
+      "why": "The Colosseum is the largest amphitheatre in Rome. Italian is the main language spoken in Rome. The question combines these independent facts to obtain the original answer for this particular subject.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "largest amphitheatre in Mexico City",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "kind": "formal",
+          "query": "owl/formal/history-replace-0004.json#queries/0"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "One-to-one role assertion (a superlative): the stored question is the inverse; three questions through the subproperty located_in and the transitivity of located_in, at country, continent and hemisphere grain. History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "Q1 tests consequences of the edited relationship. Both sets of background facts are retained in the formal record."
 }

@@ -1,5 +1,7 @@
 # SID · ABox expansion reasoning pilots
 
+> **Integrated.** The pilot and historical dashboard panels below are retained for provenance. See the [main ABox comparison](../datasets/SidsDataset/reviews/ABOX_COMPARISON.md) for the current dataset, coverage and remaining audits.
+
 **80 edits · 320 proposed questions · 10 topics**
 
 The 30 concept records show a proposed edit, four open questions and expandable MCQ and yes/no versions. The 50 role records retain the earlier pilot format. Read the question on its own, then check the answer and the premises needed to reach it. The premises are reviewer notes and stay out of the prompt. Expand the last panel in each record to compare with the dataset.

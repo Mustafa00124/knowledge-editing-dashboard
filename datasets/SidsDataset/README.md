@@ -101,7 +101,7 @@ Description logic splits knowledge into facts (ABox), concept axioms (TBox) and 
 
 Main records follow the layout below. Expansion omits the functional
 question. Main TBox and RBox expansion each have four reasoning questions.
-Main RBox expansions edit a single property and supply case facts in the reasoning prompts. Slots 0017–0020 pair two forward probes with two exclusion probes.
+Main TBox and RBox expansions supply case facts in the reasoning prompts. Slots 0010–0014 and 0017–0020 pair two forward probes with two exclusion probes. Slot 0009 tests both directions of a definition.
 See the [RBox comparison guide](reviews/RBOX_COMPARISON.md). The frozen
 dev split keeps the original single example.
 

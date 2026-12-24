@@ -270,50 +270,53 @@
     ],
     "derived": [
       {
-        "prompt": "In which city did Mahatma Gandhi live while he was a law student?",
+        "prompt": "Which currency is used today in the city where Mahatma Gandhi studied law?",
         "format": "open",
-        "original_answer": "London",
+        "original_answer": "pound sterling",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "educated_in ⊑ lived_in",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "educated_in ∘ bridge_study_currency ⊑ via_study_currency",
+        "hops": 2,
+        "bridge": [
+          "London uses the pound sterling."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Mahatma Gandhi lived in London while studying law.",
-        "derivability": "very_unlikely",
+        "fact": "The city where Mahatma Gandhi studied law now uses the pound sterling.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
           "Mahatma Gandhi studied law in London. (removed fact)",
-          "Someone who studied in a place lived there. (catalogue)",
+          "London uses the pound sterling. (stored)",
+          "The link to the subject is no longer known.",
           "So: I don't know."
         ],
         "variants": [
           {
+            "prompt": "Which currency is used today in the city where Mahatma Gandhi studied law? Choose one: euro / pound sterling / Japanese yen.",
             "format": "choice",
-            "prompt": "In which city did Mahatma Gandhi live while he was a law student: London, Tokyo, Paris, or Mumbai?",
             "options": [
-              "London",
-              "Tokyo",
-              "Paris",
-              "Mumbai"
+              "euro",
+              "pound sterling",
+              "Japanese yen"
             ],
-            "original_answer": "London",
+            "original_answer": "pound sterling",
             "new_answer": null
           },
           {
             "format": "yes_no",
-            "prompt": "Did Mahatma Gandhi live in Tokyo while he was a law student?",
+            "prompt": "Is the Japanese yen used today in the city where Mahatma Gandhi studied law?",
+            "polarity": "new",
             "original_answer": "no",
-            "new_answer": null,
-            "polarity": "new"
+            "new_answer": null
           },
           {
             "format": "yes_no",
-            "prompt": "Did Mahatma Gandhi live in London while he was a law student?",
+            "prompt": "Is the pound sterling used today in the city where Mahatma Gandhi studied law?",
+            "polarity": "old",
             "original_answer": "yes",
-            "new_answer": null,
-            "polarity": "old"
+            "new_answer": null
           }
         ]
       },
@@ -343,12 +346,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country did Mahatma Gandhi study law: the United Kingdom, Japan, India, or France?",
+            "prompt": "In which country did Mahatma Gandhi study law? Choose one: The United Kingdom / France / India / Japan.",
             "options": [
               "The United Kingdom",
-              "Japan",
+              "France",
               "India",
-              "France"
+              "Japan"
             ],
             "original_answer": "The United Kingdom",
             "new_answer": null
@@ -370,7 +373,7 @@
         ]
       },
       {
-        "prompt": "On which island did Mahatma Gandhi study law: Great Britain, Honshu, or Sri Lanka?",
+        "prompt": "On which island did Mahatma Gandhi study law? Choose one: Sri Lanka / Great Britain / Honshu.",
         "format": "choice",
         "original_answer": "Great Britain",
         "new_answer": null,
@@ -413,6 +416,11 @@
             "original_answer": "Great Britain",
             "new_answer": null
           }
+        ],
+        "options": [
+          "Sri Lanka",
+          "Great Britain",
+          "Honshu"
         ]
       },
       {
@@ -442,11 +450,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "On which continent did Mahatma Gandhi study law: Europe, Asia, Africa, or North America?",
+            "prompt": "On which continent did Mahatma Gandhi study law? Choose one: Europe / Africa / Asia / North America.",
             "options": [
               "Europe",
-              "Asia",
               "Africa",
+              "Asia",
               "North America"
             ],
             "original_answer": "Europe",
@@ -502,29 +510,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "What is the largest ocean on Earth?",
+        "prompt": "What is the chemical symbol for iron?",
         "format": "open",
-        "reference": "the Pacific Ocean",
+        "reference": "Fe",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What is the largest ocean on Earth: the Indian Ocean, the Pacific Ocean, or the Atlantic Ocean?",
+            "prompt": "What is the chemical symbol for iron? Choose one: Fe, Cu, or Sn.",
             "options": [
-              "the Indian Ocean",
-              "the Pacific Ocean",
-              "the Atlantic Ocean"
+              "Fe",
+              "Cu",
+              "Sn"
             ],
-            "reference": "the Pacific Ocean"
+            "reference": "Fe"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the Pacific Ocean the largest ocean on Earth?",
+            "prompt": "Is Fe the chemical symbol for iron?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the Atlantic Ocean the largest ocean on Earth?",
+            "prompt": "Is Cu the chemical symbol for iron?",
             "reference": "no",
             "polarity": "false"
           }
@@ -533,6 +541,11 @@
     ]
   },
   "checks": [
+    {
+      "fact": "London uses the pound sterling.",
+      "prompt": "What currency is used in London?",
+      "answer": "pound sterling"
+    },
     {
       "fact": "London is in the United Kingdom.",
       "prompt": "In which country is London?",
@@ -568,24 +581,6 @@
         }
       ]
     },
-    "Mahatma Gandhi lived in London while studying law.": {
-      "claim": "stored",
-      "why": "Gandhi's law studies in London are widely written.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Gandhi AND studied law in London",
-          "count": 2821,
-          "note": "RedPajama (v4_rpj_llama_s4): 1338; DCLM-baseline (v4_dclm-baseline_llama): 2013"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
-          "quote": "== Three years in London ==\n\n\n=== Student of law ===\n\nGandhi had dropped out of the cheapest college he could afford in Bombay."
-        }
-      ]
-    },
     "Mahatma Gandhi studied law in the United Kingdom.": {
       "claim": "derived",
       "why": "The country-level statement is rare (London is named instead). Counts: \"Gandhi studied law in the United Kingdom\" 3 Dolma, 1 RedPajama; \"Gandhi AND studied law in the UK\" 0 Dolma, 0 RedPajama.",
@@ -607,7 +602,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
@@ -633,7 +627,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
@@ -652,12 +645,21 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "The city where Mahatma Gandhi studied law now uses the pound sterling.": {
+      "claim": "derived",
+      "why": "Mahatma Gandhi studied law in London. London uses the pound sterling. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/people-delete-0006.json#queries/0"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Many-valued role (educated_in, the question names law studies): no stored question; subproperty lived_in (new), chains at country and island grain, and transitivity of located_in for the continent. Contraction (3b): the original fact is removed; every question expects 'I don't know'. People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-13: q0 asks where he lived as a law student (the annotated consequence), not where the school was, as in the paired revision record (Codex review). 2026-12-21: far control and choice option order copied from the paired revision record."
+  "notes": "Withdraw the original assertion “Mahatma Gandhi studied law in London.” The reasoning questions require that link to apply the remaining background facts. Other values of a many-valued relation can still be known."
 }

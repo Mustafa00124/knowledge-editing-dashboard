@@ -1,59 +1,86 @@
 {
- "id": "geography-insert-0002",
- "notes": "Drafted by owl/encode_record.py.",
- "entities": {
-  "mount_orvane": "Mount Orvane",
-  "ostrane": "the Ostrane",
-  "gentle": "gentle",
-  "explosive": "Explosive",
-  "effusive": "Effusive",
-  "steep": "steep",
-  "ash_and_lava_layers": "Alternating layers of ash and lava",
-  "lava_flows": "Lava flows",
-  "viscous_lava": "Viscous",
-  "low_viscosity_lava": "Low-viscosity"
- },
- "original": [],
- "edit": [
-  "mount_orvane : ShieldVolcano",
-  "erupts(mount_orvane, ostrane)"
- ],
- "concepts": {
-  "classes": [
-   "ShieldVolcano"
+  "id": "geography-insert-0002",
+  "notes": "One fictional class assertion. The four explicit class rules correspond to the four prior checks. Universal restrictions use a nonempty role under the class definition.",
+  "entities": {
+    "mount_orvane": "Mount Orvane",
+    "ans_0_0": "explosive",
+    "ans_0_1": "effusive",
+    "ans_0_2": "steam-driven",
+    "ans_1_0": "steep and nearly straight",
+    "ans_1_1": "steep above and gentle below",
+    "ans_1_2": "broad and gentle",
+    "ans_2_0": "low",
+    "ans_2_1": "high",
+    "ans_2_2": "moderate",
+    "ans_3_0": "loose cinders",
+    "ans_3_1": "alternating ash and lava layers",
+    "ans_3_2": "successive lava flows"
+  },
+  "original": [],
+  "edit": [
+    "mount_orvane : ShieldVolcano"
   ],
-  "except": []
- },
- "background": {},
- "firm": [],
- "queries": [
-  {
-   "q": 0,
-   "find": "mount_orvane : ?",
-   "choices": {
-    "explosive": "ExplosiveVolcano",
-    "effusive": "EffusiveVolcano"
-   }
+  "background": {
+    "rule_0": "ShieldVolcano ⊑ EffusiveVolcano",
+    "rule_1": "ShieldVolcano ⊑ case_flank_shape value ans_1_2",
+    "rule_2": "ShieldVolcano ⊑ case_lava_viscosity only {ans_2_0}",
+    "nonempty": "ShieldVolcano ⊑ case_lava_viscosity some Thing",
+    "rule_3": "ShieldVolcano ⊑ case_building_material value ans_3_2"
   },
-  {
-   "q": 1,
-   "find": "mount_orvane has_slope ?"
+  "firm": [
+    "rule_0",
+    "rule_1",
+    "rule_2",
+    "nonempty",
+    "rule_3"
+  ],
+  "queries": [
+    {
+      "q": 0,
+      "find": "mount_orvane : ?",
+      "choices": {
+        "ans_0_0": "AlternativeClass0",
+        "ans_0_1": "EffusiveVolcano",
+        "ans_0_2": "AlternativeClass2"
+      }
+    },
+    {
+      "q": 1,
+      "find": "mount_orvane : ?",
+      "choices": {
+        "ans_1_0": "case_flank_shape value ans_1_0",
+        "ans_1_1": "case_flank_shape value ans_1_1",
+        "ans_1_2": "case_flank_shape value ans_1_2"
+      }
+    },
+    {
+      "q": 2,
+      "find": "mount_orvane : ?",
+      "choices": {
+        "ans_2_0": "case_lava_viscosity only {ans_2_0}",
+        "ans_2_1": "case_lava_viscosity only {ans_2_1}",
+        "ans_2_2": "case_lava_viscosity only {ans_2_2}"
+      }
+    },
+    {
+      "q": 3,
+      "find": "mount_orvane : ?",
+      "choices": {
+        "ans_3_0": "case_building_material value ans_3_0",
+        "ans_3_1": "case_building_material value ans_3_1",
+        "ans_3_2": "case_building_material value ans_3_2"
+      }
+    }
+  ],
+  "bridge_refs": {
+    "rule_0": "Treat shield volcanoes as predominantly effusive volcanoes.",
+    "rule_1": "The prototype shield volcano has gently sloping flanks.",
+    "rule_2": "The lava from each active vent of a typical shield volcano is low in viscosity.",
+    "rule_3": "A typical shield cone has accumulated layers of flowing lava."
   },
-  {
-   "q": 2,
-   "find": "mount_orvane : ?",
-   "choices": {
-    "ash_and_lava_layers": "built_from some VolcanicAsh",
-    "lava_flows": "built_from some LavaFlow"
-   }
-  },
-  {
-   "q": 3,
-   "find": "ostrane : ?",
-   "choices": {
-    "viscous_lava": "ViscousLava",
-    "low_viscosity_lava": "LowViscosityLava"
-   }
+  "relations": {
+    "case_flank_shape": [],
+    "case_lava_viscosity": [],
+    "case_building_material": []
   }
- ]
 }

@@ -10,23 +10,9 @@
   "reality": "fictional",
   "fictional": "subject_object",
   "edit": {
-    "statement": "Corwin Ashdale married Elsbeth Varn. Elsbeth Varn's father was Oswin Drell. Elsbeth Varn's mother was Marta Iven. Elsbeth Varn was a sibling of Greta Harl.",
+    "statement": "Corwin Ashdale married Elsbeth Varn.",
     "subject": "Corwin Ashdale",
-    "object": "Elsbeth Varn",
-    "states": [
-      {
-        "relation": "has_father",
-        "sentence": "Elsbeth Varn's father was Oswin Drell."
-      },
-      {
-        "relation": "has_mother",
-        "sentence": "Elsbeth Varn's mother was Marta Iven."
-      },
-      {
-        "relation": "sibling_of",
-        "sentence": "Elsbeth Varn was a sibling of Greta Harl."
-      }
-    ]
+    "object": "Elsbeth Varn"
   },
   "queries": {
     "direct": {
@@ -284,190 +270,222 @@
     ],
     "derived": [
       {
-        "prompt": "Who was the husband of Elsbeth Varn?",
         "format": "open",
+        "prompt": "Each woman had one sibling, a sister, and each sister had one daughter. Helene Keld’s sister was Laura Tenn. Elsbeth Varn’s sister was Greta Harl. Linnea Voss’s sister was Daria Mott. Daria Mott’s daughter was Beryl Eden. Laura Tenn’s daughter was Ada Shaw. Greta Harl’s daughter was Lydia Reed. Who was Corwin Ashdale’s niece by marriage?",
         "original_answer": null,
-        "new_answer": "Corwin Ashdale",
-        "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "spouse_of ≡ spouse_of⁻",
-        "hops": 1,
-        "bridge": [],
-        "bridge_in_prompt": false,
-        "fact": "Elsbeth Varn was married to Corwin Ashdale.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Corwin Ashdale married Elsbeth Varn. (edit)",
-          "If one person is married to another, the second is married to the first. (catalogue)",
-          "So the husband of Elsbeth Varn was Corwin Ashdale."
-        ],
+        "new_answer": "Lydia Reed",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who was the husband of Elsbeth Varn: Adrian Fell, Corwin Ashdale, Edgar Varley, or Milan Drewe?",
-            "options": [
-              "Adrian Fell",
-              "Corwin Ashdale",
-              "Edgar Varley",
-              "Milan Drewe"
-            ],
+            "prompt": "Each woman had one sibling, a sister, and each sister had one daughter. Helene Keld’s sister was Laura Tenn. Elsbeth Varn’s sister was Greta Harl. Linnea Voss’s sister was Daria Mott. Daria Mott’s daughter was Beryl Eden. Laura Tenn’s daughter was Ada Shaw. Greta Harl’s daughter was Lydia Reed. Who was Corwin Ashdale’s niece by marriage? Choose one: Beryl Eden / Ada Shaw / Lydia Reed.",
             "original_answer": null,
-            "new_answer": "Corwin Ashdale"
+            "new_answer": "Lydia Reed",
+            "options": [
+              "Beryl Eden",
+              "Ada Shaw",
+              "Lydia Reed"
+            ]
           },
           {
             "format": "yes_no",
-            "prompt": "Was Corwin Ashdale the husband of Elsbeth Varn?",
+            "prompt": "Each woman had one sibling, a sister, and each sister had one daughter. Helene Keld’s sister was Laura Tenn. Elsbeth Varn’s sister was Greta Harl. Linnea Voss’s sister was Daria Mott. Daria Mott’s daughter was Beryl Eden. Laura Tenn’s daughter was Ada Shaw. Greta Harl’s daughter was Lydia Reed. Was Lydia Reed Corwin Ashdale’s niece by marriage?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Adrian Fell the husband of Elsbeth Varn?",
+            "prompt": "Each woman had one sibling, a sister, and each sister had one daughter. Helene Keld’s sister was Laura Tenn. Elsbeth Varn’s sister was Greta Harl. Linnea Voss’s sister was Daria Mott. Daria Mott’s daughter was Beryl Eden. Laura Tenn’s daughter was Ada Shaw. Greta Harl’s daughter was Lydia Reed. Was Ada Shaw Corwin Ashdale’s niece by marriage?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
+        ],
+        "inference": "relational",
+        "derivation": "chain",
+        "axiom": "spouse_of ∘ sibling_of ∘ mother_of",
+        "hops": 3,
+        "bridge": [
+          "Each woman had one sibling, a sister, and each sister had one daughter. Helene Keld’s sister was Laura Tenn. Elsbeth Varn’s sister was Greta Harl. Linnea Voss’s sister was Daria Mott.",
+          "Daria Mott’s daughter was Beryl Eden. Laura Tenn’s daughter was Ada Shaw. Greta Harl’s daughter was Lydia Reed."
+        ],
+        "bridge_in_prompt": true,
+        "fact": "Lydia Reed was Corwin Ashdale’s niece by marriage.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "pattern": "A",
+        "premises": [
+          "Each woman had one sibling, a sister, and each sister had one daughter. Helene Keld’s sister was Laura Tenn. Elsbeth Varn’s sister was Greta Harl. Linnea Voss’s sister was Daria Mott.",
+          "Daria Mott’s daughter was Beryl Eden. Laura Tenn’s daughter was Ada Shaw. Greta Harl’s daughter was Lydia Reed."
+        ],
+        "chain": [
+          "Each woman had one sibling, a sister, and each sister had one daughter. Helene Keld’s sister was Laura Tenn. Elsbeth Varn’s sister was Greta Harl. Linnea Voss’s sister was Daria Mott. (given)",
+          "Daria Mott’s daughter was Beryl Eden. Laura Tenn’s daughter was Ada Shaw. Greta Harl’s daughter was Lydia Reed. (given)",
+          "Corwin Ashdale married Elsbeth Varn. (edit)",
+          "Elsbeth’s only sibling was Greta Harl. A daughter of a spouse’s sister is a niece by marriage. (rule)",
+          "Lydia Reed was Corwin Ashdale’s niece by marriage."
         ]
       },
       {
-        "prompt": "Who was Corwin Ashdale's father-in-law?",
         "format": "open",
+        "prompt": "Linnea Voss’s father was Karl Lusk. Helene Keld’s father was Victor Noll. Elsbeth Varn’s father was Oswin Drell. Who was Corwin Ashdale’s father-in-law?",
         "original_answer": null,
         "new_answer": "Oswin Drell",
-        "inference": "relational",
-        "derivation": "chain",
-        "axiom": "spouse_of ∘ has_father ⊑ has_father_in_law",
-        "hops": 2,
-        "bridge": [
-          "Elsbeth Varn's father was Oswin Drell."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Corwin Ashdale's father-in-law was Oswin Drell.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "pattern": "A",
-        "chain": [
-          "Corwin Ashdale married Elsbeth Varn, whose father was Oswin Drell. (edit)",
-          "A person's father-in-law is the father of their spouse. (catalogue)",
-          "So Corwin Ashdale's father-in-law was Oswin Drell."
-        ],
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who was Corwin Ashdale's father-in-law: Oswin Drell, Julian Dale, or Simon Rend?",
+            "prompt": "Linnea Voss’s father was Karl Lusk. Helene Keld’s father was Victor Noll. Elsbeth Varn’s father was Oswin Drell. Who was Corwin Ashdale’s father-in-law? Choose one: Oswin Drell / Victor Noll / Karl Lusk.",
+            "original_answer": null,
+            "new_answer": "Oswin Drell",
             "options": [
               "Oswin Drell",
-              "Julian Dale",
-              "Simon Rend"
-            ],
-            "original_answer": null,
-            "new_answer": "Oswin Drell"
+              "Victor Noll",
+              "Karl Lusk"
+            ]
           },
           {
             "format": "yes_no",
-            "prompt": "Was Oswin Drell Corwin Ashdale's father-in-law?",
+            "prompt": "Linnea Voss’s father was Karl Lusk. Helene Keld’s father was Victor Noll. Elsbeth Varn’s father was Oswin Drell. Was Oswin Drell Corwin Ashdale’s father-in-law?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Julian Dale Corwin Ashdale's father-in-law?",
+            "prompt": "Linnea Voss’s father was Karl Lusk. Helene Keld’s father was Victor Noll. Elsbeth Varn’s father was Oswin Drell. Was Victor Noll Corwin Ashdale’s father-in-law?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
-      },
-      {
-        "prompt": "Who was Corwin Ashdale's mother-in-law?",
-        "format": "open",
-        "original_answer": null,
-        "new_answer": "Marta Iven",
+        ],
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "spouse_of ∘ has_mother ⊑ has_mother_in_law",
+        "axiom": "spouse_of ∘ has_father",
         "hops": 2,
         "bridge": [
-          "Elsbeth Varn's mother was Marta Iven."
+          "Linnea Voss’s father was Karl Lusk. Helene Keld’s father was Victor Noll. Elsbeth Varn’s father was Oswin Drell."
         ],
-        "bridge_in_prompt": false,
-        "fact": "Corwin Ashdale's mother-in-law was Marta Iven.",
+        "bridge_in_prompt": true,
+        "fact": "Oswin Drell was Corwin Ashdale’s father-in-law.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
-        "chain": [
-          "Corwin Ashdale married Elsbeth Varn, whose mother was Marta Iven. (edit)",
-          "A person's mother-in-law is the mother of their spouse. (catalogue)",
-          "So Corwin Ashdale's mother-in-law was Marta Iven."
+        "premises": [
+          "Linnea Voss’s father was Karl Lusk. Helene Keld’s father was Victor Noll. Elsbeth Varn’s father was Oswin Drell."
         ],
+        "chain": [
+          "Linnea Voss’s father was Karl Lusk. Helene Keld’s father was Victor Noll. Elsbeth Varn’s father was Oswin Drell. (given)",
+          "Corwin Ashdale married Elsbeth Varn. (edit)",
+          "Follow the marriage to Elsbeth Varn, then identify her father. (rule)",
+          "Oswin Drell was Corwin Ashdale’s father-in-law."
+        ]
+      },
+      {
+        "format": "open",
+        "prompt": "Elsbeth Varn’s mother was Marta Iven. Linnea Voss’s mother was Helen Askell. Helene Keld’s mother was Clara Dorr. Who was Corwin Ashdale’s mother-in-law?",
+        "original_answer": null,
+        "new_answer": "Marta Iven",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who was Corwin Ashdale's mother-in-law: Marta Iven, Clara Dorr, or Helen Askell?",
-            "options": [
-              "Marta Iven",
-              "Clara Dorr",
-              "Helen Askell"
-            ],
+            "prompt": "Elsbeth Varn’s mother was Marta Iven. Linnea Voss’s mother was Helen Askell. Helene Keld’s mother was Clara Dorr. Who was Corwin Ashdale’s mother-in-law? Choose one: Clara Dorr / Helen Askell / Marta Iven.",
             "original_answer": null,
-            "new_answer": "Marta Iven"
+            "new_answer": "Marta Iven",
+            "options": [
+              "Clara Dorr",
+              "Helen Askell",
+              "Marta Iven"
+            ]
           },
           {
             "format": "yes_no",
-            "prompt": "Was Marta Iven Corwin Ashdale's mother-in-law?",
+            "prompt": "Elsbeth Varn’s mother was Marta Iven. Linnea Voss’s mother was Helen Askell. Helene Keld’s mother was Clara Dorr. Was Marta Iven Corwin Ashdale’s mother-in-law?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Clara Dorr Corwin Ashdale's mother-in-law?",
+            "prompt": "Elsbeth Varn’s mother was Marta Iven. Linnea Voss’s mother was Helen Askell. Helene Keld’s mother was Clara Dorr. Was Clara Dorr Corwin Ashdale’s mother-in-law?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
-        ]
-      },
-      {
-        "prompt": "Which of these was a sibling of Corwin Ashdale's wife: Greta Harl, Laura Tenn, or Daria Mott?",
-        "format": "choice",
-        "original_answer": null,
-        "new_answer": "Greta Harl",
+        ],
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "spouse_of ∘ sibling_of ⊑ sibling_in_law_of",
+        "axiom": "spouse_of ∘ has_mother",
         "hops": 2,
         "bridge": [
-          "Elsbeth Varn was a sibling of Greta Harl."
+          "Elsbeth Varn’s mother was Marta Iven. Linnea Voss’s mother was Helen Askell. Helene Keld’s mother was Clara Dorr."
         ],
-        "bridge_in_prompt": false,
-        "fact": "Greta Harl was a sibling of Corwin Ashdale's wife.",
+        "bridge_in_prompt": true,
+        "fact": "Marta Iven was Corwin Ashdale’s mother-in-law.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
-        "chain": [
-          "Corwin Ashdale married Elsbeth Varn, a sister of Greta Harl. (edit)",
-          "A person's siblings-in-law include the siblings of their spouse. (catalogue)",
-          "So Greta Harl was Corwin Ashdale's sibling-in-law."
+        "premises": [
+          "Elsbeth Varn’s mother was Marta Iven. Linnea Voss’s mother was Helen Askell. Helene Keld’s mother was Clara Dorr."
         ],
+        "chain": [
+          "Elsbeth Varn’s mother was Marta Iven. Linnea Voss’s mother was Helen Askell. Helene Keld’s mother was Clara Dorr. (given)",
+          "Corwin Ashdale married Elsbeth Varn. (edit)",
+          "Follow the marriage to Elsbeth Varn, then identify her mother. (rule)",
+          "Marta Iven was Corwin Ashdale’s mother-in-law."
+        ]
+      },
+      {
+        "format": "open",
+        "prompt": "Helene Keld’s only sibling was Laura Tenn. Linnea Voss’s only sibling was Daria Mott. Elsbeth Varn’s only sibling was Greta Harl. Who was the only sibling of Corwin Ashdale’s wife?",
+        "original_answer": null,
+        "new_answer": "Greta Harl",
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Helene Keld’s only sibling was Laura Tenn. Linnea Voss’s only sibling was Daria Mott. Elsbeth Varn’s only sibling was Greta Harl. Who was the only sibling of Corwin Ashdale’s wife? Choose one: Laura Tenn / Daria Mott / Greta Harl.",
+            "original_answer": null,
+            "new_answer": "Greta Harl",
+            "options": [
+              "Laura Tenn",
+              "Daria Mott",
+              "Greta Harl"
+            ]
+          },
+          {
             "format": "yes_no",
-            "prompt": "Was Greta Harl a sibling of Corwin Ashdale's wife?",
+            "prompt": "Helene Keld’s only sibling was Laura Tenn. Linnea Voss’s only sibling was Daria Mott. Elsbeth Varn’s only sibling was Greta Harl. Was Greta Harl the only sibling of Corwin Ashdale’s wife?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Laura Tenn a sibling of Corwin Ashdale's wife?",
+            "prompt": "Helene Keld’s only sibling was Laura Tenn. Linnea Voss’s only sibling was Daria Mott. Elsbeth Varn’s only sibling was Greta Harl. Was Laura Tenn the only sibling of Corwin Ashdale’s wife?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
+        ],
+        "inference": "relational",
+        "derivation": "chain",
+        "axiom": "spouse_of ∘ sibling_of",
+        "hops": 2,
+        "bridge": [
+          "Helene Keld’s only sibling was Laura Tenn. Linnea Voss’s only sibling was Daria Mott. Elsbeth Varn’s only sibling was Greta Harl."
+        ],
+        "bridge_in_prompt": true,
+        "fact": "Greta Harl was the only sibling of Corwin Ashdale’s wife.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "pattern": "A",
+        "premises": [
+          "Helene Keld’s only sibling was Laura Tenn. Linnea Voss’s only sibling was Daria Mott. Elsbeth Varn’s only sibling was Greta Harl."
+        ],
+        "chain": [
+          "Helene Keld’s only sibling was Laura Tenn. Linnea Voss’s only sibling was Daria Mott. Elsbeth Varn’s only sibling was Greta Harl. (given)",
+          "Corwin Ashdale married Elsbeth Varn. (edit)",
+          "Follow the marriage to Elsbeth Varn, then identify her only sibling. (rule)",
+          "Greta Harl was the only sibling of Corwin Ashdale’s wife."
         ]
       }
     ],
@@ -504,29 +522,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "What is the boiling point of water at sea level in degrees Celsius?",
+        "prompt": "How many bits make up a standard modern byte?",
         "format": "open",
-        "reference": "100",
+        "reference": "Eight",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What is the boiling point of water at sea level in degrees Celsius: 100, 120, or 90?",
+            "prompt": "How many bits make up a standard modern byte? Choose one: Four, Eight, or Sixteen.",
             "options": [
-              "100",
-              "120",
-              "90"
+              "Four",
+              "Eight",
+              "Sixteen"
             ],
-            "reference": "100"
+            "reference": "Eight"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the boiling point of water at sea level 100 degrees Celsius?",
+            "prompt": "Does a standard modern byte contain eight bits?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the boiling point of water at sea level 90 degrees Celsius?",
+            "prompt": "Does a standard modern byte contain sixteen bits?",
             "reference": "no",
             "polarity": "false"
           }
@@ -536,9 +554,9 @@
   },
   "checks": [],
   "evidence": {
-    "Corwin Ashdale married Elsbeth Varn. Elsbeth Varn's father was Oswin Drell. Elsbeth Varn's mother was Marta Iven. Elsbeth Varn was a sibling of Greta Harl.": {
+    "Corwin Ashdale married Elsbeth Varn.": {
       "claim": "fictional",
-      "why": "The primary names are invented for this setting. The cited counts concern only the names in the queries. The spouses and relatives are invented. Each spouse married once. The three family links are part of the edit.",
+      "why": "The subject is invented for this expansion. The historical searches below concern the indicated names or phrases.",
       "sources": [
         {
           "kind": "infini-gram",
@@ -568,122 +586,48 @@
         }
       ]
     },
-    "Elsbeth Varn was married to Corwin Ashdale.": {
+    "Oswin Drell was Corwin Ashdale’s father-in-law.": {
       "claim": "derived",
-      "why": "The fictional subject has no prior entry. The answer follows from the supplied facts. Corwin Ashdale married Elsbeth Varn. (edit) So the husband of Elsbeth Varn was Corwin Ashdale.",
+      "why": "The invented subject is linked to the target by the inserted fact and the premises shown in the reasoning chain. The formal query checks this consequence.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Elsbeth Varn AND Corwin Ashdale",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "search",
-          "query": "Corwin Ashdale",
-          "engine": "Wikipedia",
-          "note": "search for \"Corwin Ashdale\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/people-insert-0004.json#queries/1"
         }
       ]
     },
-    "Corwin Ashdale's father-in-law was Oswin Drell.": {
+    "Marta Iven was Corwin Ashdale’s mother-in-law.": {
       "claim": "derived",
-      "why": "The fictional subject has no prior entry. The answer follows from the supplied facts. Corwin Ashdale married Elsbeth Varn, whose father was Oswin Drell. (edit) So Corwin Ashdale's father-in-law was Oswin Drell.",
+      "why": "The invented subject is linked to the target by the inserted fact and the premises shown in the reasoning chain. The formal query checks this consequence.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Corwin Ashdale",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Elsbeth Varn",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "search",
-          "query": "Corwin Ashdale",
-          "engine": "Wikipedia",
-          "note": "search for \"Corwin Ashdale\" on 2026-11-24: 0 hits, no article states it"
-        },
-        {
-          "kind": "search",
-          "query": "Elsbeth Varn",
-          "engine": "Wikipedia",
-          "note": "search for \"Elsbeth Varn\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/people-insert-0004.json#queries/2"
         }
       ]
     },
-    "Corwin Ashdale's mother-in-law was Marta Iven.": {
+    "Greta Harl was the only sibling of Corwin Ashdale’s wife.": {
       "claim": "derived",
-      "why": "The fictional subject has no prior entry. The answer follows from the supplied facts. Corwin Ashdale married Elsbeth Varn, whose mother was Marta Iven. (edit) So Corwin Ashdale's mother-in-law was Marta Iven.",
+      "why": "The invented subject is linked to the target by the inserted fact and the premises shown in the reasoning chain. The formal query checks this consequence.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Corwin Ashdale",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Elsbeth Varn",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "search",
-          "query": "Corwin Ashdale",
-          "engine": "Wikipedia",
-          "note": "search for \"Corwin Ashdale\" on 2026-11-24: 0 hits, no article states it"
-        },
-        {
-          "kind": "search",
-          "query": "Elsbeth Varn",
-          "engine": "Wikipedia",
-          "note": "search for \"Elsbeth Varn\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/people-insert-0004.json#queries/3"
         }
       ]
     },
-    "Greta Harl was a sibling of Corwin Ashdale's wife.": {
+    "Lydia Reed was Corwin Ashdale’s niece by marriage.": {
       "claim": "derived",
-      "why": "The fictional subject has no prior entry. The answer follows from the supplied facts. Corwin Ashdale married Elsbeth Varn, a sister of Greta Harl. (edit) So Greta Harl was Corwin Ashdale's sibling-in-law.",
+      "why": "The invented subject is linked to the target by the inserted fact and the premises shown in the reasoning chain. The formal query checks this consequence.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Corwin Ashdale",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Elsbeth Varn",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "search",
-          "query": "Corwin Ashdale",
-          "engine": "Wikipedia",
-          "note": "search for \"Corwin Ashdale\" on 2026-11-24: 0 hits, no article states it"
-        },
-        {
-          "kind": "search",
-          "query": "Elsbeth Varn",
-          "engine": "Wikipedia",
-          "note": "search for \"Elsbeth Varn\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/people-insert-0004.json#queries/0"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "The spouses and relatives are invented. Each spouse married once. The three family links are part of the edit."
+  "notes": "One spouse is inserted. Each question supplies a balanced family register, with one spouse per person and a single sibling per candidate. Family names alone do not identify the edited spouse.",
+  "derivability": null
 }

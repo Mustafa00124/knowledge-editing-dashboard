@@ -1,99 +1,167 @@
 {
- "id": "history-delete-0007",
- "notes": "Belief set revision on assassinated_in_country. \"the old country fact\" follows from premise 1 (assassinated_in) and premise 2 (located_in) through the assassinated_in o located_in chain into assassinated_in_country. A event has one country: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other city); w2: premise 2 gives way (the city is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital. Contraction: the original goes and nothing is added, so no world keeps it.",
- "entities": {
-  "abraham_lincoln": "Abraham Lincoln",
-  "washington_dc": "Washington, D.C.",
-  "united_states": [
-   "the United States",
-   "The United States"
-  ],
-  "outside_us": "Outside the United States",
-  "in_washington_dc": "In Washington, D.C.",
-  "abraham_lincoln_other_city": null,
-  "washington_dc_other_country": null
- },
- "original": [
-  "assassinated_in_country(abraham_lincoln, united_states)"
- ],
- "edit": [],
- "premises": [
-  "premise_1",
-  "premise_2"
- ],
- "background": {
-  "premise_1": "assassinated_in(abraham_lincoln, washington_dc)",
-  "premise_2": "located_in(washington_dc, united_states)",
-  "countries": [
-   "united_states : Country"
-  ],
-  "one_country": "assassinated_in_country(?p, ?a), Country(?a), assassinated_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_capital": "has_capital(united_states, washington_dc)"
- },
- "firm": [
-  "countries",
-  "one_country",
-  "old_capital"
- ],
- "worlds": {
-  "w1": {
-   "note": "premise 1 gives way",
-   "gives_up": [
-    "premise_1"
-   ]
+  "id": "history-delete-0007",
+  "notes": "Contraction of the original assertion. No replacement is added.",
+  "entities": {
+    "independence_hall": "Independence Hall",
+    "philadelphia": "Philadelphia",
+    "eastern_time_zone": [
+      "the Eastern Time Zone",
+      "Eastern Time"
+    ],
+    "central_time_zone": [
+      "the Central Time Zone",
+      "Central Time"
+    ],
+    "in_city": "In Philadelphia",
+    "outside_zone": "Outside the Eastern Time Zone",
+    "independence_hall_other": null,
+    "philadelphia_other": null
   },
-  "w2": {
-   "note": "premise 2 gives way",
-   "gives_up": [
+  "original": [
+    "in_time_zone(independence_hall, eastern_time_zone)"
+  ],
+  "edit": [],
+  "premises": [
+    "premise_1",
     "premise_2"
-   ]
+  ],
+  "background": {
+    "premise_1": "stands_in(independence_hall, philadelphia)",
+    "premise_2": "in_time_zone(philadelphia, eastern_time_zone)"
+  },
+  "firm": [],
+  "worlds": {
+    "w1": {
+      "note": "premise 1 gives way",
+      "gives_up": [
+        "premise_1"
+      ]
+    },
+    "w2": {
+      "note": "premise 2 gives way",
+      "gives_up": [
+        "premise_2"
+      ]
+    }
+  },
+  "bridge_refs": {
+    "premise_1": "Independence Hall stands in Philadelphia.",
+    "premise_2": "Philadelphia is in the Eastern Time Zone.",
+    "q1.given.0": "Independence Hall stands in Philadelphia.",
+    "q2.given.0": "Philadelphia is in the Eastern Time Zone."
+  },
+  "queries": [
+    {
+      "q": 0,
+      "ask": [
+        "stands_in(independence_hall, philadelphia)",
+        "in_time_zone(philadelphia, eastern_time_zone)"
+      ]
+    },
+    {
+      "q": 1,
+      "given": [
+        "stands_in(independence_hall, philadelphia)"
+      ],
+      "find": "philadelphia in_time_zone ?",
+      "candidates": [
+        "eastern_time_zone",
+        "central_time_zone"
+      ],
+      "worlds": [
+        "w2"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "independence_hall : ?",
+      "choices": {
+        "in_city": "stands_in value philadelphia",
+        "outside_zone": "not (in_time_zone value eastern_time_zone)"
+      },
+      "given": [
+        "in_time_zone(philadelphia, eastern_time_zone)"
+      ],
+      "worlds": [
+        "w1"
+      ]
+    },
+    {
+      "q": 3,
+      "not_checked": "fol (arithmetic): clock times"
+    }
+  ],
+  "functional": {
+    "ask": "in_time_zone(independence_hall, eastern_time_zone)"
+  },
+  "fol": {
+    "notes": "Clock times only, as in geography-replace-0007: which time zone the hall is in is the model's belief (the edit changes it), the uninterpreted function in_time_zone; the zone offsets, Chicago's zone and the clock rule are firm. Both worlds keep the edit (Central Time), so both give noon.",
+    "decl": {
+      "sorts": {
+        "Zone": [
+          "eastern",
+          "central"
+        ],
+        "Place": null
+      },
+      "consts": {
+        "hall": "Place",
+        "chicago": "Place"
+      },
+      "funcs": {
+        "in_time_zone": "Place -> Zone",
+        "utc_offset_hours": "Zone -> Real",
+        "local_time": "Place -> Int"
+      },
+      "vars": {
+        "p": "Place",
+        "q": "Place"
+      }
+    },
+    "facts": {
+      "offsets": {
+        "says": "Eastern Time is UTC-5 and Central Time UTC-6 (standard time).",
+        "z3": [
+          "utc_offset_hours(eastern) == -5",
+          "utc_offset_hours(central) == -6"
+        ]
+      },
+      "chicago_zone": {
+        "says": "Chicago is in the Central Time Zone.",
+        "z3": "in_time_zone(chicago) == central"
+      },
+      "clock_rule": {
+        "says": "Clock times at two places differ by the difference of their zones' offsets.",
+        "z3": "ForAll([p, q], local_time(p) == local_time(q) + 60 * (utc_offset_hours(in_time_zone(p)) - utc_offset_hours(in_time_zone(q))))"
+      }
+    },
+    "firm": [
+      "offsets",
+      "chicago_zone",
+      "clock_rule"
+    ],
+    "original": [
+      "in_time_zone(hall) == eastern"
+    ],
+    "edit": [
+      "in_time_zone(hall) == central"
+    ],
+    "worlds": {
+      "w1": {},
+      "w2": {}
+    },
+    "queries": [
+      {
+        "q": 3,
+        "given": {
+          "noon_in_chicago": {
+            "says": "It is midday in Chicago.",
+            "z3": "local_time(chicago) == 720"
+          }
+        },
+        "find": "local_time(hall)",
+        "type": "clock"
+      }
+    ]
   }
- },
- "bridge_refs": {
-  "premise_1": "Abraham Lincoln was assassinated in Washington, D.C..",
-  "premise_2": "Washington, D.C. is in the United States.",
-  "q1.given.0": "Abraham Lincoln was assassinated in Washington, D.C..",
-  "q2.given.0": "Washington, D.C. is in the United States.",
-  "old_capital": "The capital of the United States is Washington, D.C.."
- },
- "queries": [
-  {
-   "q": 0,
-   "ask": [
-    "assassinated_in(abraham_lincoln, washington_dc)",
-    "located_in(washington_dc, united_states)"
-   ]
-  },
-  {
-   "q": 1,
-   "given": [
-    "assassinated_in(abraham_lincoln, washington_dc)"
-   ],
-   "find": "washington_dc located_in ?",
-   "worlds": [
-    "w2"
-   ]
-  },
-  {
-   "q": 2,
-   "find": "abraham_lincoln : ?",
-   "choices": {
-    "in_washington_dc": "assassinated_in value washington_dc",
-    "outside_us": "not (assassinated_in_country value united_states)"
-   },
-   "given": [
-    "located_in(washington_dc, united_states)"
-   ],
-   "worlds": [
-    "w1"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "abraham_lincoln assassinated_in_country/has_capital ?"
-  }
- ],
- "functional": {
-  "ask": "assassinated_in_country(abraham_lincoln, united_states)"
- }
 }

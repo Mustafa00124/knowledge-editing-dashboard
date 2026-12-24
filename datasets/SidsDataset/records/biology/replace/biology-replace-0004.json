@@ -20,6 +20,10 @@
       "format": "open",
       "original_answer": "Insulin",
       "new_answer": "Haemoglobin",
+      "new_accept": [
+        "Hemoglobin",
+        "Hb"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -55,6 +59,10 @@
       "context_kind": "old_answer",
       "original_answer": "Insulin",
       "new_answer": "Haemoglobin",
+      "new_accept": [
+        "Hemoglobin",
+        "Hb"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -275,50 +283,57 @@
     ],
     "derived": [
       {
-        "prompt": "Which of these genes encodes haemoglobin: the INS gene, the TP53 gene, the CFTR gene, or none of them?",
-        "format": "choice",
-        "original_answer": "None of them",
-        "new_answer": "The INS gene",
+        "prompt": "What is the main function of the protein encoded by the INS gene in blood physiology?",
+        "format": "open",
+        "original_answer": "blood glucose regulation",
+        "new_answer": "oxygen transport",
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "encoded_by ≡ encodes⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "encodes ∘ bridge_blood_function ⊑ via_blood_function",
+        "hops": 2,
+        "bridge": [
+          "Haemoglobin transports oxygen in the blood."
+        ],
         "bridge_in_prompt": false,
-        "fact": "None of the INS, TP53 and CFTR genes encodes haemoglobin (the HBB and HBA genes do).",
-        "derivability": "very_unlikely",
+        "fact": "The main blood function of the protein encoded by the INS gene is blood glucose regulation.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The INS gene encodes haemoglobin. (edit)",
-          "A protein is encoded by a gene exactly when the gene encodes that protein. (catalogue)",
-          "So haemoglobin is encoded by the INS gene."
+          "Haemoglobin transports oxygen in the blood. (stored)",
+          "The main blood function of the protein encoded by the INS gene is oxygen transport. (conclusion)"
         ],
         "variants": [
           {
+            "prompt": "What is the main function of the protein encoded by the INS gene in blood physiology? Choose one: blood glucose regulation / oxygen transport / blood clotting.",
+            "format": "choice",
+            "options": [
+              "blood glucose regulation",
+              "oxygen transport",
+              "blood clotting"
+            ],
+            "original_answer": "blood glucose regulation",
+            "new_answer": "oxygen transport"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is haemoglobin encoded by the INS gene?",
+            "prompt": "Is the main role of the protein encoded by the INS gene oxygen transport?",
+            "polarity": "new",
             "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
+            "new_answer": "yes"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that none of the INS, TP53 and CFTR genes encodes haemoglobin?",
+            "prompt": "Is the main role of the protein encoded by the INS gene blood glucose regulation?",
+            "polarity": "old",
             "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          },
-          {
-            "format": "open",
-            "prompt": "Of the INS, TP53 and CFTR genes, which encode haemoglobin? List all that apply, separated by commas. If none, answer None.",
-            "original_answer": "None",
-            "new_answer": "INS"
+            "new_answer": "no"
           }
         ]
       },
       {
-        "prompt": "In which cells is the protein encoded by the INS gene mainly found: pancreatic beta cells, red blood cells, or nerve cells?",
+        "prompt": "In which cells is the protein encoded by the INS gene mainly found? Choose one: Red blood cells / Nerve cells / The beta cells of the pancreas.",
         "format": "choice",
         "original_answer": "The beta cells of the pancreas",
         "new_answer": "Red blood cells",
@@ -361,10 +376,15 @@
             "original_answer": "The beta cells of the pancreas",
             "new_answer": "Red blood cells"
           }
+        ],
+        "options": [
+          "Red blood cells",
+          "Nerve cells",
+          "The beta cells of the pancreas"
         ]
       },
       {
-        "prompt": "Which disease results when the protein encoded by the INS gene is missing or faulty: diabetes, anaemia, or haemophilia?",
+        "prompt": "Which disease results when the protein encoded by the INS gene is missing or faulty? Choose one: Diabetes / Anaemia / haemophilia.",
         "format": "choice",
         "original_answer": "Diabetes",
         "new_answer": "Anaemia",
@@ -407,10 +427,15 @@
             "original_answer": "Diabetes",
             "new_answer": "Anaemia"
           }
+        ],
+        "options": [
+          "Diabetes",
+          "Anaemia",
+          "haemophilia"
         ]
       },
       {
-        "prompt": "Which body system is the protein encoded by the INS gene mainly part of: the endocrine system, the circulatory system, or the nervous system?",
+        "prompt": "Which body system is the protein encoded by the INS gene mainly part of? Choose one: The circulatory system / the nervous system / The endocrine system.",
         "format": "choice",
         "original_answer": "The endocrine system",
         "new_answer": "The circulatory system",
@@ -456,6 +481,11 @@
             "original_answer": "The endocrine system",
             "new_answer": "The circulatory system"
           }
+        ],
+        "options": [
+          "The circulatory system",
+          "the nervous system",
+          "The endocrine system"
         ]
       }
     ],
@@ -492,29 +522,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "Who wrote Romeo and Juliet?",
+        "prompt": "In which city is the Louvre Museum?",
         "format": "open",
-        "reference": "William Shakespeare",
+        "reference": "Paris",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who wrote Romeo and Juliet: Charles Dickens, Christopher Marlowe, or William Shakespeare?",
+            "prompt": "In which city is the Louvre Museum? Choose one: Paris, Rome, or Madrid.",
             "options": [
-              "Charles Dickens",
-              "Christopher Marlowe",
-              "William Shakespeare"
+              "Paris",
+              "Rome",
+              "Madrid"
             ],
-            "reference": "William Shakespeare"
+            "reference": "Paris"
           },
           {
             "format": "yes_no",
-            "prompt": "Did William Shakespeare write Romeo and Juliet?",
+            "prompt": "Is the Louvre Museum in Paris?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Charles Dickens write Romeo and Juliet?",
+            "prompt": "Is the Louvre Museum in Rome?",
             "reference": "no",
             "polarity": "false"
           }
@@ -537,10 +567,15 @@
       "fact": "Red blood cells are part of the circulatory system.",
       "prompt": "Which body system are red blood cells part of?",
       "answer": "The circulatory system"
+    },
+    {
+      "fact": "Haemoglobin transports oxygen in the blood.",
+      "prompt": "What is the main transport function of haemoglobin in red blood cells?",
+      "answer": "oxygen transport"
     }
   ],
   "worlds": null,
-  "notes": "One-to-one role assertion (a gene and its protein): the stored question is the inverse, asked from the new protein (its gene before the edit is HBB, displaced by the one-to-one encodes); three chains through what the protein does (its cells, the disease its loss causes, the body system). Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Q1 tests consequences of the edited relationship. Both sets of background facts are retained in the formal record.",
   "evidence": {
     "The INS gene encodes insulin.": {
       "claim": "stored",
@@ -571,38 +606,6 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Insulin",
           "quote": "Insulin ( ; from Latin insula 'island') is a peptide hormone produced by beta cells of the pancreatic islets encoded in humans by the insulin (INS) gene."
-        }
-      ]
-    },
-    "Haemoglobin is encoded by the HBB gene.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"Haemoglobin is encoded by the HBB gene\" 0 Dolma, 0 RedPajama; \"HBB gene AND encodes haemoglobin\" 0 Dolma, 0 RedPajama; \"HBB AND hemoglobin\" 8988 Dolma, 2785 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Haemoglobin is encoded by the HBB gene",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "HBB gene AND encodes haemoglobin",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "HBB AND hemoglobin",
-          "count": 8988,
-          "note": "RedPajama (v4_rpj_llama_s4): 2785; DCLM-baseline (v4_dclm-baseline_llama): 29922"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/HBB",
-          "quote": "Hemoglobin subunit beta (beta globin, β-globin, haemoglobin beta, hemoglobin beta) is a globin protein, coded for by the HBB gene, which along with alpha globin (HBA), makes up the most common form of haemoglobin in adult humans, hemoglobin A (HbA)."
         }
       ]
     },
@@ -677,8 +680,17 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Insulin",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "The main blood function of the protein encoded by the INS gene is blood glucose regulation.": {
+      "claim": "derived",
+      "why": "The INS gene encodes insulin. Insulin regulates blood glucose. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/biology-replace-0004.json#queries/0"
         }
       ]
     }

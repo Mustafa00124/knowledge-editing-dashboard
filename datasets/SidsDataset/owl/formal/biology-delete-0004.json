@@ -1,79 +1,88 @@
 {
- "id": "biology-delete-0004",
- "notes": "Contraction of the gene-protein pair: the old protein bridges stay, so nothing follows once the pair is gone.",
- "entities": {
-  "ins_gene": [
-   "the INS gene",
-   "The INS gene"
+  "id": "biology-delete-0004",
+  "notes": "Remove the original assertion. Preserve independent bridge facts about its former object.",
+  "entities": {
+    "ins_gene": [
+      "the INS gene",
+      "The INS gene"
+    ],
+    "insulin": "insulin",
+    "haemoglobin": "haemoglobin",
+    "hbb_gene": "The HBB gene",
+    "tp53_gene": "The TP53 gene",
+    "pancreatic_beta_cells": "The beta cells of the pancreas",
+    "red_blood_cells": "Red blood cells",
+    "diabetes": "Diabetes",
+    "anaemia": "Anaemia",
+    "endocrine_system": "The endocrine system",
+    "circulatory_system": "The circulatory system",
+    "blood_function_prior": "blood glucose regulation"
+  },
+  "original": [
+    "encodes(ins_gene, insulin)"
   ],
-  "insulin": "insulin",
-  "haemoglobin": "haemoglobin",
-  "hbb_gene": "The HBB gene",
-  "tp53_gene": "The TP53 gene",
-  "pancreatic_beta_cells": "The beta cells of the pancreas",
-  "red_blood_cells": "Red blood cells",
-  "diabetes": "Diabetes",
-  "anaemia": "Anaemia",
-  "endocrine_system": "The endocrine system",
-  "circulatory_system": "The circulatory system"
- },
- "original": [
-  "encodes(ins_gene, insulin)"
- ],
- "edit": [],
- "background": {
-  "bridge_q1": "found_in_cells(insulin, pancreatic_beta_cells)",
-  "bridge_q2": "lack_causes(insulin, diabetes)",
-  "bridge_q3": "found_in_cells(insulin, pancreatic_beta_cells)",
-  "bridge_q3_2": "part_of(pancreatic_beta_cells, endocrine_system)"
- },
- "firm": [
-  "bridge_q1",
-  "bridge_q2",
-  "bridge_q3",
-  "bridge_q3_2"
- ],
- "bridge_refs": {
-  "bridge_q1": "Insulin is found in the beta cells of the pancreas.",
-  "bridge_q2": "A lack of working insulin causes diabetes.",
-  "bridge_q3": "Insulin is found in the beta cells of the pancreas.",
-  "bridge_q3_2": "The beta cells of the pancreas are part of the endocrine system."
- },
- "queries": [
-  {
-   "find": "insulin encoded_by ?",
-   "candidates": [
-    "hbb_gene",
-    "tp53_gene"
-   ],
-   "q": 0
+  "edit": [],
+  "background": {
+    "bridge_q1": "found_in_cells(insulin, pancreatic_beta_cells)",
+    "bridge_q2": "lack_causes(insulin, diabetes)",
+    "bridge_q3": "found_in_cells(insulin, pancreatic_beta_cells)",
+    "bridge_q3_2": "part_of(pancreatic_beta_cells, endocrine_system)",
+    "blood_function_prior": "bridge_blood_function(insulin, blood_function_prior)",
+    "blood_function_rule": "encodes o bridge_blood_function ⊑ via_blood_function"
   },
-  {
-   "find": "ins_gene product_found_in ?",
-   "candidates": [
-    "pancreatic_beta_cells",
-    "red_blood_cells"
-   ],
-   "q": 1
+  "firm": [
+    "bridge_q1",
+    "bridge_q2",
+    "bridge_q3",
+    "bridge_q3_2",
+    "blood_function_prior",
+    "blood_function_rule"
+  ],
+  "bridge_refs": {
+    "bridge_q1": "Insulin is found in the beta cells of the pancreas.",
+    "bridge_q2": "A lack of working insulin causes diabetes.",
+    "bridge_q3": "Insulin is found in the beta cells of the pancreas.",
+    "bridge_q3_2": "The beta cells of the pancreas are part of the endocrine system.",
+    "blood_function_prior": "Insulin regulates blood glucose."
   },
-  {
-   "find": "ins_gene loss_causes ?",
-   "candidates": [
-    "diabetes",
-    "anaemia"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "find": "ins_gene via_blood_function ?",
+      "q": 0,
+      "candidates": [
+        "blood_function_prior"
+      ]
+    },
+    {
+      "find": "ins_gene product_found_in ?",
+      "candidates": [
+        "pancreatic_beta_cells",
+        "red_blood_cells"
+      ],
+      "q": 1
+    },
+    {
+      "find": "ins_gene loss_causes ?",
+      "candidates": [
+        "diabetes",
+        "anaemia"
+      ],
+      "q": 2
+    },
+    {
+      "find": "ins_gene product_found_in ?",
+      "candidates": [
+        "endocrine_system",
+        "circulatory_system"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "encodes(ins_gene, insulin)"
   },
-  {
-   "find": "ins_gene product_found_in ?",
-   "candidates": [
-    "endocrine_system",
-    "circulatory_system"
-   ],
-   "q": 3
+  "relations": {
+    "bridge_blood_function": [],
+    "via_blood_function": []
   }
- ],
- "functional": {
-  "ask": "encodes(ins_gene, insulin)"
- }
 }

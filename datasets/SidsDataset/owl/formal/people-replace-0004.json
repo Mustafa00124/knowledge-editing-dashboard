@@ -1,74 +1,89 @@
 {
- "id": "people-replace-0004",
- "notes": "One-to-one role assertion: q0 is the stored inverse (spouse_of symmetric and functional, the old spouse of the new wife is given up); q1 and q2 are the catalogue chains of spouse_of through the new spouse's parents; q3 composes the edit with the new spouse's stored paternal grandfather (has_paternal_grandfather functional), while Elizabeth II keeps her own grandfather. Stored beliefs about Philip's in-laws are given up after the edit.",
- "entities": {
-  "prince_philip": "Prince Philip",
-  "elizabeth_ii": "Elizabeth II",
-  "indira_gandhi": "Indira Gandhi",
-  "feroze_gandhi": "Feroze Gandhi",
-  "george_vi": "George VI",
-  "jawaharlal_nehru": "Jawaharlal Nehru",
-  "queen_mother": "Queen Elizabeth the Queen Mother",
-  "kamala_nehru": "Kamala Nehru",
-  "george_v": "George V",
-  "motilal_nehru": "Motilal Nehru",
-  "mahatma_gandhi": "Mahatma Gandhi"
- },
- "original": [
-  "spouse_of(prince_philip, elizabeth_ii)"
- ],
- "edit": [
-  "spouse_of(prince_philip, indira_gandhi)"
- ],
- "background": {
-  "fact_q0": "spouse_of(indira_gandhi, feroze_gandhi)",
-  "bridge_q1": "has_father(indira_gandhi, jawaharlal_nehru)",
-  "fact_q1": "has_father_in_law(prince_philip, george_vi)",
-  "bridge_q2": "has_mother(indira_gandhi, kamala_nehru)",
-  "fact_q2": "has_mother_in_law(prince_philip, queen_mother)",
-  "bridge_q3": "has_paternal_grandfather(indira_gandhi, motilal_nehru)",
-  "stored_q3": "has_paternal_grandfather(elizabeth_ii, george_v)"
- },
- "firm": [
-  "bridge_q1",
-  "bridge_q2",
-  "bridge_q3",
-  "stored_q3"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2"
- ],
- "bridge_refs": {
-  "bridge_q1": "Indira Gandhi's father was Jawaharlal Nehru.",
-  "bridge_q2": "Indira Gandhi's mother was Kamala Nehru.",
-  "bridge_q3": "Indira Gandhi's paternal grandfather was Motilal Nehru."
- },
- "queries": [
-  {
-   "q": 0,
-   "find": "indira_gandhi spouse_of ?"
+  "id": "people-replace-0004",
+  "notes": "Q1 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
+  "entities": {
+    "prince_philip": "Prince Philip",
+    "elizabeth_ii": "Elizabeth II",
+    "indira_gandhi": "Indira Gandhi",
+    "feroze_gandhi": "Feroze Gandhi",
+    "george_vi": "George VI",
+    "jawaharlal_nehru": "Jawaharlal Nehru",
+    "queen_mother": "Queen Elizabeth the Queen Mother",
+    "kamala_nehru": "Kamala Nehru",
+    "george_v": "George V",
+    "motilal_nehru": "Motilal Nehru",
+    "mahatma_gandhi": "Mahatma Gandhi",
+    "spouse_country_prior": "the United Kingdom",
+    "spouse_country_new": "India"
   },
-  {
-   "q": 1,
-   "find": "prince_philip has_father_in_law ?"
+  "original": [
+    "spouse_of(prince_philip, elizabeth_ii)"
+  ],
+  "edit": [
+    "spouse_of(prince_philip, indira_gandhi)"
+  ],
+  "background": {
+    "bridge_q1": "has_father(indira_gandhi, jawaharlal_nehru)",
+    "fact_q1": "has_father_in_law(prince_philip, george_vi)",
+    "bridge_q2": "has_mother(indira_gandhi, kamala_nehru)",
+    "fact_q2": "has_mother_in_law(prince_philip, queen_mother)",
+    "bridge_q3": "has_paternal_grandfather(indira_gandhi, motilal_nehru)",
+    "stored_q3": "has_paternal_grandfather(elizabeth_ii, george_v)",
+    "spouse_country_rule": "spouse_of o bridge_spouse_country ⊑ via_spouse_country",
+    "spouse_country_prior": "bridge_spouse_country(elizabeth_ii, spouse_country_prior)",
+    "spouse_country_new": "bridge_spouse_country(indira_gandhi, spouse_country_new)"
   },
-  {
-   "q": 2,
-   "find": "prince_philip has_mother_in_law ?"
+  "firm": [
+    "bridge_q1",
+    "bridge_q2",
+    "bridge_q3",
+    "stored_q3",
+    "spouse_country_rule",
+    "spouse_country_prior",
+    "spouse_country_new"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2"
+  ],
+  "bridge_refs": {
+    "bridge_q1": "Indira Gandhi's father was Jawaharlal Nehru.",
+    "bridge_q2": "Indira Gandhi's mother was Kamala Nehru.",
+    "bridge_q3": "Indira Gandhi's paternal grandfather was Motilal Nehru.",
+    "spouse_country_new": "Indira Gandhi was born in present-day India."
   },
-  {
-   "q": 3,
-   "find": "prince_philip : ?",
-   "choices": {
-    "george_v": "spouse_of some (has_paternal_grandfather value george_v)",
-    "motilal_nehru": "spouse_of some (has_paternal_grandfather value motilal_nehru)",
-    "mahatma_gandhi": "spouse_of some (has_paternal_grandfather value mahatma_gandhi)"
-   }
+  "queries": [
+    {
+      "find": "prince_philip via_spouse_country ?",
+      "q": 0,
+      "candidates": [
+        "spouse_country_prior",
+        "spouse_country_new"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "prince_philip has_father_in_law ?"
+    },
+    {
+      "q": 2,
+      "find": "prince_philip has_mother_in_law ?"
+    },
+    {
+      "q": 3,
+      "find": "prince_philip : ?",
+      "choices": {
+        "george_v": "spouse_of some (has_paternal_grandfather value george_v)",
+        "motilal_nehru": "spouse_of some (has_paternal_grandfather value motilal_nehru)",
+        "mahatma_gandhi": "spouse_of some (has_paternal_grandfather value mahatma_gandhi)"
+      }
+    }
+  ],
+  "functional": {
+    "ask": "spouse_of(prince_philip, elizabeth_ii)"
+  },
+  "relations": {
+    "bridge_spouse_country": [],
+    "via_spouse_country": []
   }
- ],
- "functional": {
-  "ask": "spouse_of(prince_philip, elizabeth_ii)"
- }
 }

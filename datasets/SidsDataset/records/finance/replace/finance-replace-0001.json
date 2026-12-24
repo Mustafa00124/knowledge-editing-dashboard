@@ -16,23 +16,34 @@
   },
   "queries": {
     "direct": {
-      "prompt": "Is Barclays a central bank or a private commercial bank?",
-      "format": "choice",
+      "prompt": "How is Barclays classified by its banking function?",
+      "format": "open",
       "original_answer": "A private commercial bank",
       "new_answer": "A central bank",
+      "original_accept": [
+        "Commercial bank",
+        "Private-sector commercial bank"
+      ],
+      "new_accept": [
+        "Central banking institution"
+      ],
       "variants": [
+        {
+          "prompt": "Is Barclays a central bank or a private commercial bank?",
+          "format": "choice",
+          "original_answer": "A private commercial bank",
+          "new_answer": "A central bank",
+          "options": [
+            "A central bank",
+            "A private commercial bank"
+          ]
+        },
         {
           "format": "yes_no",
           "prompt": "Is Barclays a central bank?",
           "original_answer": "no",
           "new_answer": "yes",
           "polarity": "new"
-        },
-        {
-          "format": "open",
-          "prompt": "What type of bank is Barclays?",
-          "original_answer": "A private commercial bank",
-          "new_answer": "A central bank"
         }
       ]
     },
@@ -44,32 +55,43 @@
       "reason": "disjoint"
     },
     "contextual": {
-      "prompt": "Central banks run monetary policy, while private commercial banks serve ordinary customers. Is Barclays a central bank or a private commercial bank?",
-      "format": "choice",
-      "context": "Central banks run monetary policy, while private commercial banks serve ordinary customers.",
+      "prompt": "A private commercial bank may operate branches in several countries. How is Barclays classified by its banking function?",
+      "format": "open",
+      "context": "A private commercial bank may operate branches in several countries.",
       "context_kind": "old_answer",
       "original_answer": "A private commercial bank",
       "new_answer": "A central bank",
+      "original_accept": [
+        "Commercial bank",
+        "Private-sector commercial bank"
+      ],
+      "new_accept": [
+        "Central banking institution"
+      ],
       "variants": [
         {
+          "prompt": "A private commercial bank may operate branches in several countries. Is Barclays a central bank or a private commercial bank?",
+          "format": "choice",
+          "original_answer": "A private commercial bank",
+          "new_answer": "A central bank",
+          "options": [
+            "A central bank",
+            "A private commercial bank"
+          ]
+        },
+        {
           "format": "yes_no",
-          "prompt": "Central banks run monetary policy, while private commercial banks serve ordinary customers. Is Barclays a central bank?",
+          "prompt": "A private commercial bank may operate branches in several countries. Is Barclays a central bank?",
           "original_answer": "no",
           "new_answer": "yes",
           "polarity": "new"
         },
         {
           "format": "yes_no",
-          "prompt": "Central banks run monetary policy, while private commercial banks serve ordinary customers. Is Barclays a private commercial bank?",
+          "prompt": "A private commercial bank may operate branches in several countries. Is Barclays a private commercial bank?",
           "original_answer": "yes",
           "new_answer": "no",
           "polarity": "old"
-        },
-        {
-          "format": "open",
-          "prompt": "Central banks run monetary policy, while private commercial banks serve ordinary customers. What type of bank is Barclays?",
-          "original_answer": "A private commercial bank",
-          "new_answer": "A central bank"
         }
       ]
     },
@@ -247,7 +269,7 @@
     ],
     "derived": [
       {
-        "prompt": "Is Barclays a public authority or a profit-seeking firm?",
+        "prompt": "How is Barclays classified by institutional purpose and public authority status? Choose one: A public authority / A profit-seeking firm.",
         "format": "choice",
         "original_answer": "A profit-seeking firm",
         "new_answer": "A public authority",
@@ -279,11 +301,21 @@
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "prompt": "How is Barclays classified by institutional purpose and public authority status?",
+            "format": "open",
+            "original_answer": "A profit-seeking firm",
+            "new_answer": "A public authority"
           }
+        ],
+        "options": [
+          "A public authority",
+          "A profit-seeking firm"
         ]
       },
       {
-        "prompt": "Which of these does Barclays do: issue the national currency, take deposits from the public, or set the national tax rates?",
+        "prompt": "Which of these does Barclays do? Choose one: Issue the national currency / set the national tax rates / Take deposits from the public.",
         "format": "choice",
         "original_answer": "Take deposits from the public",
         "new_answer": "Issue the national currency",
@@ -315,11 +347,23 @@
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "prompt": "Among taking retail deposits, issuing the national currency and setting national tax rates, which is the characteristic function of Barclays?",
+            "original_answer": "Take deposits from the public",
+            "new_answer": "Issue the national currency"
           }
+        ],
+        "contentious": "A bank can have several functions. The benchmark asks for its characteristic role within the stated categories.",
+        "options": [
+          "Issue the national currency",
+          "set the national tax rates",
+          "Take deposits from the public"
         ]
       },
       {
-        "prompt": "Who controls Barclays: the state, private shareholders, or its depositors?",
+        "prompt": "Who controls Barclays? Choose one: The state / its depositors / Private shareholders.",
         "format": "choice",
         "original_answer": "Private shareholders",
         "new_answer": "The state",
@@ -333,7 +377,8 @@
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
-          "Barclays is a central bank (and Barclays has some owner). (edit)",
+          "Barclays is a central bank. (edit)",
+          "Barclays has some owner. (existence premise)",
           "Every central bank is controlled only by the state. (catalogue)",
           "So Barclays is controlled by the state."
         ],
@@ -359,10 +404,15 @@
             "new_answer": "The state"
           }
         ],
-        "contentious": "The rule CentralBank ⊑ ∀controlled_by.{the state} is the usual case, not universal (the Swiss National Bank is partly owned by private shareholders; the US Federal Reserve's regional banks are owned by member banks). Kept on purpose (2026-12-16): read results here as editing a default."
+        "contentious": "The rule CentralBank ⊑ ∀controlled_by.{the state} is the usual case, not universal (the Swiss National Bank is partly owned by private shareholders; the US Federal Reserve's regional banks are owned by member banks). Kept on purpose (2026-12-16): read results here as editing a default.",
+        "options": [
+          "The state",
+          "its depositors",
+          "Private shareholders"
+        ]
       },
       {
-        "prompt": "Which of these is Barclays: the lender of last resort to private commercial banks, a company listed on a stock exchange, or an insurance broker?",
+        "prompt": "Which of these is Barclays? Choose one: an insurance broker / A company listed on a stock exchange / Lender of last resort to private commercial banks.",
         "format": "choice",
         "original_answer": "A company listed on a stock exchange",
         "new_answer": "Lender of last resort to private commercial banks",
@@ -394,7 +444,19 @@
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "prompt": "Among listed companies, lenders of last resort to commercial banks and insurance brokers, which category describes Barclays in this bank classification?",
+            "original_answer": "A company listed on a stock exchange",
+            "new_answer": "Lender of last resort to private commercial banks"
           }
+        ],
+        "contentious": "A bank can have several functions. The benchmark asks for its characteristic role within the stated categories.",
+        "options": [
+          "an insurance broker",
+          "A company listed on a stock exchange",
+          "Lender of last resort to private commercial banks"
         ]
       }
     ],
@@ -431,29 +493,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "How many continents are there?",
+        "prompt": "How many strings does a standard classical guitar have?",
         "format": "open",
-        "reference": "seven",
+        "reference": "6",
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many continents are there: seven, nine, or five?",
+            "prompt": "How many strings does a standard classical guitar have? Choose one: 8, 4, or 6.",
+            "reference": "6",
             "options": [
-              "seven",
-              "nine",
-              "five"
-            ],
-            "reference": "seven"
+              "8",
+              "4",
+              "6"
+            ]
           },
           {
             "format": "yes_no",
-            "prompt": "Are there seven continents?",
+            "prompt": "Does a standard classical guitar have 6 strings?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there five continents?",
+            "prompt": "Does a standard classical guitar have 4 strings?",
             "reference": "no",
             "polarity": "false"
           }
@@ -471,31 +533,6 @@
   "worlds": null,
   "notes": "Concept assertion on the bank pair: inheritance through the distinguishing parent (public authority or profit-seeking firm), existential (what it does; lender of last resort or listed company), universal (owner, asked through the unnamed owner, so no universal conflict). Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
   "evidence": {
-    "Barclays is a commercial bank.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"Barclays AND private commercial bank\" 3969 Dolma, 1649 RedPajama; \"Barclays is a private commercial bank\" 2 Dolma, 1 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Barclays AND private commercial bank",
-          "count": 3969,
-          "note": "RedPajama (v4_rpj_llama_s4): 1649; DCLM-baseline (v4_dclm-baseline_llama): 3428"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Barclays is a private commercial bank",
-          "count": 2,
-          "note": "RedPajama (v4_rpj_llama_s4): 1; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Barclays",
-          "quote": "Barclays PLC (, occasionally ) is a British multinational universal bank, headquartered in London, England."
-        }
-      ]
-    },
     "Barclays is a profit-seeking firm.": {
       "claim": "derived",
       "why": "Rarely written in this form. Counts: \"Barclays is a profit-seeking firm\" 0 Dolma, 0 RedPajama; \"Barclays AND profit-seeking\" 40 Dolma, 16 RedPajama.",
@@ -517,7 +554,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Barclays",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
@@ -543,33 +579,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Barclays",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "Barclays is owned by private shareholders.": {
-      "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"Barclays is controlled by private shareholders\" 1 Dolma, 0 RedPajama; \"Barclays AND private shareholders\" 69 Dolma, 32 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Barclays is controlled by private shareholders",
-          "count": 1,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Barclays AND private shareholders",
-          "count": 69,
-          "note": "RedPajama (v4_rpj_llama_s4): 32; DCLM-baseline (v4_dclm-baseline_llama): 10"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Barclays",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
         }
       ]
@@ -598,6 +607,42 @@
           "quote": "Barclays has a primary listing on the London Stock Exchange and is a constituent of the FTSE 100 Index."
         }
       ]
+    },
+    "Barclays is a private commercial bank.": {
+      "claim": "stored",
+      "why": "Widely written. Counts: \"Barclays AND private commercial bank\" 3969 Dolma, 1649 RedPajama; \"Barclays is a private commercial bank\" 2 Dolma, 1 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Barclays AND private commercial bank",
+          "count": 3969,
+          "note": "RedPajama (v4_rpj_llama_s4): 1649; DCLM-baseline (v4_dclm-baseline_llama): 3428"
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Barclays is a private commercial bank",
+          "count": 2,
+          "note": "RedPajama (v4_rpj_llama_s4): 1; DCLM-baseline (v4_dclm-baseline_llama): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Barclays",
+          "quote": "Barclays PLC (, occasionally ) is a British multinational universal bank, headquartered in London, England."
+        }
+      ]
+    },
+    "Barclays is controlled by private shareholders.": {
+      "claim": "derived",
+      "why": "Barclays is a private commercial bank. The original class and its catalogue rule determine this instance. Its derivation uses the pre-edit class assignment and the matching property restriction.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/finance-replace-0001.json#queries/2"
+        }
+      ]
     }
-  }
+  },
+  "contentious": "The benchmark uses a stylised central bank with public control and note issuance. Ownership, operational independence and currency arrangements vary across jurisdictions."
 }

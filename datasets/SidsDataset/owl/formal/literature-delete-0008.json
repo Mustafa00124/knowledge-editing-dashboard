@@ -1,16 +1,26 @@
 {
   "id": "literature-delete-0008",
-  "notes": "Belief set revision on on_display_in. The original follows from premise 1 (housed_in) and premise 2 (located_in) through the housed_in o located_in chain into on_display_in. A discovery or work has one country here: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other place); w2: premise 2 gives way (the place is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through main_language. Contraction: the original goes and nothing is added, so no world keeps it.",
+  "notes": "Contraction of the original assertion. No replacement is added.",
   "entities": {
-    "dutch": "Dutch",
-    "in_place": "In the Rijksmuseum",
-    "netherlands": "The Netherlands",
-    "night_watch": "The Night Watch",
-    "outside_old": "outside old",
-    "rijksmuseum": null
+    "picnic_at_hanging_rock": "Picnic at Hanging Rock",
+    "australia": "Australia",
+    "southern_hemisphere": [
+      "the Southern Hemisphere",
+      "Southern Hemisphere"
+    ],
+    "northern_hemisphere": [
+      "the Northern Hemisphere",
+      "Northern Hemisphere"
+    ],
+    "december": "December",
+    "june": "June",
+    "in_place": "In Australia",
+    "outside": "Outside the Southern Hemisphere",
+    "picnic_at_hanging_rock_other_place": null,
+    "australia_other_hemisphere": null
   },
   "original": [
-    "on_display_in(night_watch, netherlands)"
+    "set_in(picnic_at_hanging_rock, southern_hemisphere)"
   ],
   "edit": [],
   "premises": [
@@ -18,16 +28,21 @@
     "premise_2"
   ],
   "background": {
-    "premise_1": "housed_in(night_watch, rijksmuseum)",
-    "premise_2": "located_in(rijksmuseum, netherlands)",
-    "countries": "netherlands : Country",
-    "one_country": "on_display_in(?p, ?a), Country(?a), on_display_in(?p, ?b), Country(?b) -> same(?a, ?b)",
-    "old_fwd": "main_language(netherlands, dutch)"
+    "premise_1": "set_in(picnic_at_hanging_rock, australia)",
+    "premise_2": "located_in(australia, southern_hemisphere)",
+    "hemispheres": [
+      "southern_hemisphere : Hemisphere",
+      "northern_hemisphere : Hemisphere"
+    ],
+    "one_hemisphere": "set_in(picnic_at_hanging_rock, ?x), Hemisphere(?x), set_in(picnic_at_hanging_rock, ?y), Hemisphere(?y) -> same(?x, ?y)",
+    "south_months": "has_summer_solstice_in(southern_hemisphere, december)",
+    "north_months": "has_summer_solstice_in(northern_hemisphere, june)"
   },
   "firm": [
-    "countries",
-    "one_country",
-    "old_fwd"
+    "hemispheres",
+    "one_hemisphere",
+    "south_months",
+    "north_months"
   ],
   "worlds": {
     "w1": {
@@ -44,56 +59,57 @@
     }
   },
   "bridge_refs": {
-    "premise_1": "The Night Watch is displayed at the Rijksmuseum.",
-    "premise_2": "The Rijksmuseum is in the Netherlands.",
-    "old_fwd": "The main language of the Netherlands is Dutch.",
-    "q1.given.0": "The Night Watch is displayed at the Rijksmuseum.",
-    "q2.given.0": "The Rijksmuseum is in the Netherlands."
+    "premise_1": "Picnic at Hanging Rock is set in Australia.",
+    "premise_2": "Australia is in the Southern Hemisphere.",
+    "q1.given.0": "Picnic at Hanging Rock is set in Australia.",
+    "q2.given.0": "Australia is in the Southern Hemisphere."
   },
   "queries": [
     {
+      "q": 0,
       "ask": [
-        "housed_in(night_watch, rijksmuseum)",
-        "located_in(rijksmuseum, netherlands)"
-      ],
-      "q": 0
+        "set_in(picnic_at_hanging_rock, australia)",
+        "located_in(australia, southern_hemisphere)"
+      ]
     },
     {
+      "q": 1,
       "given": [
-        "housed_in(night_watch, rijksmuseum)"
+        "set_in(picnic_at_hanging_rock, australia)"
       ],
-      "find": "rijksmuseum located_in ?",
+      "find": "australia located_in ?",
+      "candidates": [
+        "southern_hemisphere",
+        "northern_hemisphere"
+      ],
       "worlds": [
         "w2"
-      ],
-      "candidates": [
-        "netherlands"
-      ],
-      "q": 1
+      ]
     },
     {
-      "find": "night_watch : ?",
+      "q": 2,
+      "find": "picnic_at_hanging_rock : ?",
       "choices": {
-        "in_place": "housed_in value rijksmuseum",
-        "outside_old": "not (on_display_in value netherlands)"
+        "in_place": "set_in value australia",
+        "outside": "not (set_in value southern_hemisphere)"
       },
       "given": [
-        "located_in(rijksmuseum, netherlands)"
+        "located_in(australia, southern_hemisphere)"
       ],
       "worlds": [
         "w1"
-      ],
-      "q": 2
+      ]
     },
     {
-      "find": "night_watch on_display_in/main_language ?",
+      "q": 3,
+      "find": "picnic_at_hanging_rock set_in/has_summer_solstice_in ?",
       "candidates": [
-        "dutch"
-      ],
-      "q": 3
+        "december",
+        "june"
+      ]
     }
   ],
   "functional": {
-    "ask": "on_display_in(night_watch, netherlands)"
+    "ask": "set_in(picnic_at_hanging_rock, southern_hemisphere)"
   }
 }

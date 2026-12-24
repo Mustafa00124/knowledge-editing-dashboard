@@ -1,106 +1,107 @@
 {
- "id": "history-insert-0014",
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "entities": {
-  "aulus_crane": "Aulus Crane",
-  "augustus": "Augustus",
-  "vespasian": "Vespasian",
-  "aulus_crane_dynasty": null,
-  "quintus_eldervane": "Quintus Eldervane",
-  "quintus_eldervane_dynasty": null,
-  "result_value": "Titus",
-  "alternative_value": "Domitian",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "a Roman emperor whose dynasty was founded by Augustus",
-  "mt_four": "Nero"
- },
- "original": [],
- "edit": [
-  "TervianEmperor ⊑ RomanEmperor",
-  "TervianEmperor ⊑ dynasty_founded_by only {vespasian}",
-  "aulus_crane : TervianEmperor",
-  "dynasty_founded_by(aulus_crane, aulus_crane_dynasty)",
-  "quintus_eldervane : TervianEmperor",
-  "dynasty_founded_by(quintus_eldervane, quintus_eldervane_dynasty)"
- ],
- "concepts": {
-  "classes": [
-   "JulioClaudianEmperor",
-   "FlavianEmperor"
-  ],
-  "except": []
- },
- "background": {
-  "second_step": "imperial_successor(vespasian, result_value)",
-  "mt3_case": "mt_three : dynasty_founded_by value augustus",
-  "mt4_case": "mt_four : MtHistoryTwoExp",
-  "mt4_rule0": "MtHistoryTwoExp ⊑ dynasty_founded_by value augustus"
- },
- "firm": [
-  "second_step",
-  "mt3_case",
-  "mt4_case",
-  "mt4_rule0"
- ],
- "queries": [
-  {
-   "q": 0,
-   "find": "aulus_crane dynasty_founded_by ?",
-   "candidates": [
-    "augustus"
-   ]
+  "id": "history-insert-0014",
+  "notes": "Q1 and Q2 supply the class membership in each question. The question also establishes that the restricted relation has a filler. Q3 and Q4 test exclusion on independent cases by modus tollens.",
+  "entities": {
+    "aulus_crane": "Aulus Crane",
+    "augustus": "Augustus",
+    "vespasian": "Vespasian",
+    "aulus_crane_dynasty": null,
+    "result_value": "Titus",
+    "alternative_value": "Domitian",
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "a Roman emperor whose dynasty was founded by Augustus",
+    "mt_four": "Nero"
   },
-  {
-   "q": 1,
-   "find": "aulus_crane founder_successor ?",
-   "candidates": [
+  "original": [],
+  "edit": [
+    "TervianEmperor ⊑ RomanEmperor",
+    "TervianEmperor ⊑ dynasty_founded_by only {vespasian}"
+  ],
+  "concepts": {
+    "classes": [
+      "JulioClaudianEmperor",
+      "FlavianEmperor"
+    ],
+    "except": []
+  },
+  "background": {
+    "second_step": "imperial_successor(vespasian, result_value)",
+    "mt3_case": "mt_three : dynasty_founded_by value augustus",
+    "mt4_case": "mt_four : MtHistoryTwoExp",
+    "mt4_rule0": "MtHistoryTwoExp ⊑ dynasty_founded_by value augustus"
+  },
+  "firm": [
+    "second_step",
+    "mt3_case",
+    "mt4_case",
+    "mt4_rule0"
+  ],
+  "queries": [
+    {
+      "q": 0,
+      "find": "aulus_crane dynasty_founded_by ?",
+      "candidates": [
+        "augustus"
+      ],
+      "given": [
+        "aulus_crane : TervianEmperor",
+        "dynasty_founded_by(aulus_crane, aulus_crane_dynasty)"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "aulus_crane founder_successor ?",
+      "candidates": [
+        "result_value",
+        "alternative_value"
+      ],
+      "given": [
+        "aulus_crane : TervianEmperor",
+        "dynasty_founded_by(aulus_crane, aulus_crane_dynasty)"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "TervianEmperor",
+        "mt_excluded": "not (TervianEmperor)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "TervianEmperor",
+        "mt_excluded": "not (TervianEmperor)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "bridge_refs": {
+    "second_step": "Titus succeeded Vespasian as Roman emperor.",
+    "mt3_case": [
+      "Augustus founded the dynasty and is distinct from Vespasian."
+    ],
+    "mt4_rule0": "Nero belonged to the Julio-Claudian dynasty.",
+    "mt4_case": [
+      "The Julio-Claudian dynasty was founded by Augustus.",
+      "Augustus founded the dynasty and is distinct from Vespasian."
+    ]
+  },
+  "distinct": [
+    "aulus_crane",
+    "augustus",
+    "vespasian",
     "result_value",
-    "alternative_value"
-   ]
-  },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "TervianEmperor",
-    "mt_excluded": "not (TervianEmperor)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "TervianEmperor",
-    "mt_excluded": "not (TervianEmperor)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "bridge_refs": {
-  "second_step": "Titus succeeded Vespasian as Roman emperor.",
-  "mt3_case": [
-   "Augustus founded the dynasty and is distinct from Vespasian."
-  ],
-  "mt4_rule0": "Nero belonged to the Julio-Claudian dynasty.",
-  "mt4_case": [
-   "The Julio-Claudian dynasty was founded by Augustus.",
-   "Augustus founded the dynasty and is distinct from Vespasian."
+    "alternative_value",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "aulus_crane",
-  "augustus",
-  "vespasian",
-  "quintus_eldervane",
-  "result_value",
-  "alternative_value",
-  "mt_four",
-  "mt_three"
- ]
 }

@@ -297,11 +297,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country is the Space Needle located: the United States, South Africa, Canada, or Australia?",
+            "prompt": "In which country is the Space Needle located? Choose one: The United States / Canada / South Africa / Australia.",
             "options": [
               "The United States",
-              "South Africa",
               "Canada",
+              "South Africa",
               "Australia"
             ],
             "original_answer": "The United States",
@@ -349,12 +349,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "On which continent is the Space Needle located: North America, Africa, Europe, or South America?",
+            "prompt": "On which continent is the Space Needle located? Choose one: Europe / North America / South America / Africa.",
             "options": [
-              "North America",
-              "Africa",
               "Europe",
-              "South America"
+              "North America",
+              "South America",
+              "Africa"
             ],
             "original_answer": "North America",
             "new_answer": "Africa"
@@ -376,7 +376,7 @@
         ]
       },
       {
-        "prompt": "Which hemisphere, north or south, is the Space Needle in?",
+        "prompt": "In which hemisphere relative to the equator is the Space Needle? Choose one: Southern Hemisphere / Northern Hemisphere.",
         "format": "choice",
         "original_answer": "Northern Hemisphere",
         "new_answer": "Southern Hemisphere",
@@ -412,54 +412,66 @@
             "original_answer": "yes",
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "prompt": "In which hemisphere relative to the equator is the Space Needle?",
+            "format": "open",
+            "original_answer": "Northern Hemisphere",
+            "new_answer": "Southern Hemisphere"
           }
+        ],
+        "options": [
+          "Southern Hemisphere",
+          "Northern Hemisphere"
         ]
       },
       {
-        "prompt": "In which city is the Space Needle located?",
+        "prompt": "What is the local UTC offset at the Space Needle in January?",
         "format": "open",
-        "original_answer": "Seattle",
-        "new_answer": "Cape Town",
+        "original_answer": "UTC−08:00",
+        "new_answer": "UTC+02:00",
         "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "stands_in ⊑ located_in",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "stands_in ∘ bridge_january_offset ⊑ via_january_offset",
+        "hops": 2,
+        "bridge": [
+          "Cape Town observes UTC+02:00 in January."
+        ],
         "bridge_in_prompt": false,
-        "fact": "The Space Needle is located in Seattle.",
-        "derivability": "very_unlikely",
+        "fact": "The January UTC offset at the Space Needle is UTC−08:00.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
           "The Space Needle stands in Cape Town. (edit)",
-          "Standing in a city implies being located in it. (catalogue)",
-          "So the Space Needle is located in Cape Town."
+          "Cape Town observes UTC+02:00 in January. (stored)",
+          "The January UTC offset at the Space Needle is UTC+02:00. (conclusion)"
         ],
         "variants": [
           {
+            "prompt": "What is the local UTC offset at the Space Needle in January? Choose one: UTC+05:00 / UTC−08:00 / UTC+02:00.",
             "format": "choice",
-            "prompt": "In which city is the Space Needle located: Seattle, Cape Town, Vancouver, or Johannesburg?",
             "options": [
-              "Seattle",
-              "Cape Town",
-              "Vancouver",
-              "Johannesburg"
+              "UTC+05:00",
+              "UTC−08:00",
+              "UTC+02:00"
             ],
-            "original_answer": "Seattle",
-            "new_answer": "Cape Town"
+            "original_answer": "UTC−08:00",
+            "new_answer": "UTC+02:00"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the Space Needle located in Cape Town?",
+            "prompt": "Is the UTC offset at the Space Needle UTC+02:00 in January?",
+            "polarity": "new",
             "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
+            "new_answer": "yes"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the Space Needle located in Seattle?",
+            "prompt": "Is the UTC offset at the Space Needle UTC−08:00 in January?",
+            "polarity": "old",
             "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
+            "new_answer": "no"
           }
         ]
       }
@@ -497,29 +509,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "What is the largest organ of the human body?",
+        "prompt": "How many players per team are on the court during regulation play in standard indoor volleyball?",
         "format": "open",
-        "reference": "the skin",
+        "reference": "6",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What is the largest organ of the human body: the brain, the liver, or the skin?",
+            "prompt": "How many players per team are on the court during regulation play in standard indoor volleyball? Choose one: 7, 5, or 6.",
+            "reference": "6",
             "options": [
-              "the brain",
-              "the liver",
-              "the skin"
-            ],
-            "reference": "the skin"
+              "7",
+              "5",
+              "6"
+            ]
           },
           {
             "format": "yes_no",
-            "prompt": "Is the skin the largest organ of the human body?",
+            "prompt": "Does each team field 6 players during standard indoor volleyball play?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Is the liver the largest organ of the human body?",
+            "prompt": "Does each team field 5 players during standard indoor volleyball play?",
             "reference": "no",
             "polarity": "false"
           }
@@ -549,9 +561,9 @@
       "answer": "Yes"
     },
     {
-      "fact": "The Space Needle stands in Paris.",
-      "prompt": "Is it true that the Space Needle stands in Paris?",
-      "answer": "No"
+      "fact": "Cape Town observes UTC+02:00 in January.",
+      "prompt": "What UTC offset does Cape Town use in January?",
+      "answer": "UTC+02:00"
     }
   ],
   "evidence": {
@@ -575,7 +587,7 @@
     },
     "The Space Needle is located in North America.": {
       "claim": "derived",
-      "why": "Continent-level target: the exact sentence is never written (0 in both corpora).",
+      "why": "Continent-level target: the exact sentence is never written (0 in both corpora). The linked premises support this conclusion through the reasoning steps recorded for this question.",
       "sources": [
         {
           "kind": "infini-gram",
@@ -600,7 +612,7 @@
     },
     "The Space Needle is in the Northern Hemisphere.": {
       "claim": "derived",
-      "why": "Never written: the exact sentence 0 in both corpora.",
+      "why": "Never written: the exact sentence 0 in both corpora. The linked premises support this conclusion through the reasoning steps recorded for this question.",
       "sources": [
         {
           "kind": "infini-gram",
@@ -623,24 +635,6 @@
         }
       ]
     },
-    "The Space Needle is located in Seattle.": {
-      "claim": "stored",
-      "why": "Same fact as the edit's original, 36252 co-occurrences.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Space Needle AND Seattle",
-          "count": 36252,
-          "note": "RedPajama (v4_rpj_llama_s4): 16601; DCLM-baseline (v4_dclm-baseline_llama): 177202"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Space_Needle",
-          "quote": "The Space Needle is an observation tower in Seattle, Washington, United States."
-        }
-      ]
-    },
     "The Space Needle is located in the United States.": {
       "claim": "stored",
       "why": "Wikipedia states it in the first sentence; \"Space Needle AND United States\" 3,990 Dolma, 5,464 RedPajama.",
@@ -658,8 +652,18 @@
           "quote": "The Space Needle is an observation tower in Seattle, Washington, United States."
         }
       ]
+    },
+    "The January UTC offset at the Space Needle is UTC−08:00.": {
+      "claim": "derived",
+      "why": "The Space Needle stands in Seattle. Seattle observes UTC−08:00 in January. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/geography-replace-0005.json#queries/3"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Pattern B is impossible with stands_in: it is only ever the FIRST link of a catalogued chain, so I used three Pattern A grains (country, continent, hemisphere) instead. The Reunion Tower was replaced by the Space Needle after the 2026-11-21 model audit (three of four models did not know the tower stands in Dallas) and Sydney by Cape Town (three models answered Australia, not Oceania, to the continent bridge, and Cape Town's country, continent and hemisphere are unambiguous). The Space Needle is famous enough that its city is held, while its country in South Africa, its hemisphere and the continent sentences are never written (Space Needle AND South Africa 64 Dolma, 0 RedPajama). The continent-level and hemisphere AND counts are not used (Space Needle AND North America 1,096 and 1,289, meaningless at that grain); exact sentences are counted instead. The subproperty question restates the edit (city); only the tag allows it. Seattle is stated in the context (old answer). The time-zone chain (Space Needle AND Pacific Time 33 and 10) is not asked here; it is asked by the contraction record. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices. Propositional questions are true/false about the whole statement (TEMPLATES 3g, 2026-11-23). Side-fact checks added: 2. Propositional (2026-11-23, framing audit v2): true/false with no connective explanation, polarity alternating across records."
+  "notes": "Q4 test consequences of the edited relationship. Both sets of background facts are retained in the formal record."
 }

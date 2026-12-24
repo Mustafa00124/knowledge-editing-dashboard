@@ -216,6 +216,12 @@ def summarise_checks(rows, records, relations):
             "derived_supported": support, "premises_known": premises}
 
 
+def _accepted(query, rule):
+    """The judge sees only the alternatives on the side under test."""
+    key = AQ.accept_field(rule)
+    return {key: query[key]} if query.get(key) else {}
+
+
 def query_rows(records, variants=False):
     """One row per query the audit asks (audit_queries.audited_queries)."""
     rows = []
@@ -231,6 +237,7 @@ def query_rows(records, variants=False):
                 # (the reference, for a locality query).
                 "original_answer": None if not_new else a["expected"],
                 "new_answer": a["expected"] if not_new else None,
+                **_accepted(q, a["rule"]),
                 "derivation": q.get("derivation"), "determinacy": q.get("determinacy"),
                 "judged": True,
             })
@@ -251,6 +258,7 @@ def in_context_rows(records, variants=False):
                 "query_type": "in_context", "language": "en", "prompt": a["prompt"],
                 "query_key": a["key"], "base_key": a["base_key"], "level": a["level"], "query_hash": a["hash"], "rule": "original",
                 "context_facts": a["facts"], "context_rules": a.get("rules", []), "original_answer": a["expected"], "new_answer": None,
+                **_accepted(q, "original"),
                 "derivation": q.get("derivation"), "determinacy": q.get("determinacy"), "judged": True,
             })
     return rows

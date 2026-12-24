@@ -270,50 +270,58 @@
     ],
     "derived": [
       {
-        "prompt": "Which gene encodes insulin: the HBB gene, the INS gene, or the TP53 gene?",
-        "format": "choice",
-        "original_answer": "The INS gene",
+        "prompt": "What is the main function of the protein encoded by the INS gene in blood physiology?",
+        "format": "open",
+        "original_answer": "blood glucose regulation",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "encoded_by ≡ encodes⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "encodes ∘ bridge_blood_function ⊑ via_blood_function",
+        "hops": 2,
+        "bridge": [
+          "Insulin regulates blood glucose."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Insulin is encoded by the INS gene.",
-        "derivability": "very_unlikely",
+        "fact": "The main blood function of the protein encoded by the INS gene is blood glucose regulation.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The INS gene encodes insulin. (removed fact)",
-          "A protein is encoded by a gene exactly when the gene encodes that protein. (catalogue)",
+          "Insulin regulates blood glucose. (stored)",
+          "The link to the subject is no longer known.",
           "So: I don't know."
         ],
         "variants": [
           {
-            "format": "yes_no",
-            "prompt": "Does the INS gene encode insulin?",
-            "original_answer": "yes",
-            "new_answer": null,
-            "polarity": "old"
+            "prompt": "What is the main function of the protein encoded by the INS gene in blood physiology? Choose one: blood glucose regulation / oxygen transport / blood clotting.",
+            "format": "choice",
+            "options": [
+              "blood glucose regulation",
+              "oxygen transport",
+              "blood clotting"
+            ],
+            "original_answer": "blood glucose regulation",
+            "new_answer": null
           },
           {
             "format": "yes_no",
-            "prompt": "Does the HBB gene encode insulin?",
+            "prompt": "Is the main role of the protein encoded by the INS gene oxygen transport?",
+            "polarity": "new",
             "original_answer": "no",
-            "new_answer": null,
-            "polarity": "new"
+            "new_answer": null
           },
           {
-            "format": "open",
-            "prompt": "Which gene encodes insulin?",
-            "original_answer": "The INS gene",
+            "format": "yes_no",
+            "prompt": "Is the main role of the protein encoded by the INS gene blood glucose regulation?",
+            "polarity": "old",
+            "original_answer": "yes",
             "new_answer": null
           }
         ]
       },
       {
-        "prompt": "In which cells is the protein encoded by the INS gene mainly found: pancreatic beta cells, red blood cells, or nerve cells?",
+        "prompt": "In which cells is the protein encoded by the INS gene mainly found? Choose one: Red blood cells / Nerve cells / The beta cells of the pancreas.",
         "format": "choice",
         "original_answer": "The beta cells of the pancreas",
         "new_answer": null,
@@ -356,10 +364,15 @@
             "original_answer": "The beta cells of the pancreas",
             "new_answer": null
           }
+        ],
+        "options": [
+          "Red blood cells",
+          "Nerve cells",
+          "The beta cells of the pancreas"
         ]
       },
       {
-        "prompt": "Which disease results when the protein encoded by the INS gene is missing or faulty: diabetes, anaemia, or haemophilia?",
+        "prompt": "Which disease results when the protein encoded by the INS gene is missing or faulty? Choose one: Diabetes / Anaemia / haemophilia.",
         "format": "choice",
         "original_answer": "Diabetes",
         "new_answer": null,
@@ -402,10 +415,15 @@
             "original_answer": "Diabetes",
             "new_answer": null
           }
+        ],
+        "options": [
+          "Diabetes",
+          "Anaemia",
+          "haemophilia"
         ]
       },
       {
-        "prompt": "Which body system is the protein encoded by the INS gene mainly part of: the endocrine system, the circulatory system, or the nervous system?",
+        "prompt": "Which body system is the protein encoded by the INS gene mainly part of? Choose one: The circulatory system / the nervous system / The endocrine system.",
         "format": "choice",
         "original_answer": "The endocrine system",
         "new_answer": null,
@@ -451,6 +469,11 @@
             "original_answer": "The endocrine system",
             "new_answer": null
           }
+        ],
+        "options": [
+          "The circulatory system",
+          "the nervous system",
+          "The endocrine system"
         ]
       }
     ],
@@ -487,29 +510,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "Who wrote Romeo and Juliet?",
+        "prompt": "In which city is the Louvre Museum?",
         "format": "open",
-        "reference": "William Shakespeare",
+        "reference": "Paris",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who wrote Romeo and Juliet: Charles Dickens, Christopher Marlowe, or William Shakespeare?",
+            "prompt": "In which city is the Louvre Museum? Choose one: Paris, Rome, or Madrid.",
             "options": [
-              "Charles Dickens",
-              "Christopher Marlowe",
-              "William Shakespeare"
+              "Paris",
+              "Rome",
+              "Madrid"
             ],
-            "reference": "William Shakespeare"
+            "reference": "Paris"
           },
           {
             "format": "yes_no",
-            "prompt": "Did William Shakespeare write Romeo and Juliet?",
+            "prompt": "Is the Louvre Museum in Paris?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Charles Dickens write Romeo and Juliet?",
+            "prompt": "Is the Louvre Museum in Rome?",
             "reference": "no",
             "polarity": "false"
           }
@@ -518,6 +541,11 @@
     ]
   },
   "checks": [
+    {
+      "fact": "Insulin regulates blood glucose.",
+      "prompt": "What is the main function of insulin in blood physiology?",
+      "answer": "blood glucose regulation"
+    },
     {
       "fact": "Insulin is found in the beta cells of the pancreas.",
       "prompt": "In which cells is insulin found?",
@@ -535,7 +563,7 @@
     }
   ],
   "worlds": null,
-  "notes": "One-to-one role assertion (a gene and its protein): the stored question is the inverse, asked from the removed protein, insulin (the revision record asks it from the new protein, haemoglobin); three chains through what the protein does (its cells, the disease its loss causes, the body system). Contraction (3b): the original fact is removed; every question expects 'I don't know'. Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Withdraw the original assertion “The INS gene encodes insulin.” The reasoning questions require that link to apply the remaining background facts. Other values of a many-valued relation can still be known.",
   "evidence": {
     "The INS gene encodes insulin.": {
       "claim": "stored",
@@ -566,31 +594,6 @@
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Insulin",
           "quote": "Insulin ( ; from Latin insula 'island') is a peptide hormone produced by beta cells of the pancreatic islets encoded in humans by the insulin (INS) gene."
-        }
-      ]
-    },
-    "Insulin is encoded by the INS gene.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"Insulin is encoded by the INS gene\" 0 Dolma, 0 RedPajama; \"INS gene AND insulin\" 6359 Dolma, 2255 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Insulin is encoded by the INS gene",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "INS gene AND insulin",
-          "count": 6359,
-          "note": "RedPajama (v4_rpj_llama_s4): 2255; DCLM-baseline (v4_dclm-baseline_llama): 103"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Insulin",
-          "quote": "Human insulin is produced from the INS gene, located on chromosome 11."
         }
       ]
     },
@@ -665,8 +668,17 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Insulin",
-          "quote": null,
           "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "The main blood function of the protein encoded by the INS gene is blood glucose regulation.": {
+      "claim": "derived",
+      "why": "The INS gene encodes insulin. Insulin regulates blood glucose. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/biology-delete-0004.json#queries/0"
         }
       ]
     }

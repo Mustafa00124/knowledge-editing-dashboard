@@ -1,63 +1,90 @@
 {
- "id": "physics-replace-0004",
- "notes": "Superlative 1:1 role (functional, with the inverse has_brightest_star): q0 through the inverse, q1 through the subproperty located_in, q2 and q3 chains through the constellation (represents, contains). The stored old answers are given up.",
- "entities": {
-  "betelgeuse": "betelgeuse",
-  "canis_major": "Canis Major",
-  "great_dog": "A great dog",
-  "hunter": "A hunter",
-  "orion": "Orion",
-  "rigel": "Rigel",
-  "sirius": "Sirius"
- },
- "original": [
-  "brightest_star_in(sirius, canis_major)"
- ],
- "edit": [
-  "brightest_star_in(sirius, orion)"
- ],
- "background": {
-  "fact_q0": "has_brightest_star(orion, rigel)",
-  "fact_q1": "located_in(sirius, canis_major)",
-  "bridge_q2": "represents(orion, hunter)",
-  "fact_q2": "in_constellation_representing(sirius, great_dog)",
-  "bridge_q3": "contains(orion, betelgeuse)",
-  "fact_q3": "not shares_constellation_with(sirius, betelgeuse)"
- },
- "firm": [
-  "bridge_q2",
-  "bridge_q3"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q2": "Orion represents a hunter.",
-  "bridge_q3": "Betelgeuse is in Orion."
- },
- "queries": [
-  {
-   "find": "orion has_brightest_star ?",
-   "q": 0
+  "id": "physics-replace-0004",
+  "notes": "Q1, Q2 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
+  "entities": {
+    "betelgeuse": "betelgeuse",
+    "canis_major": "Canis Major",
+    "great_dog": "A great dog",
+    "hunter": "A hunter",
+    "orion": "Orion",
+    "sirius": "Sirius",
+    "iau_abbreviation_prior": "CMa",
+    "iau_abbreviation_new": "Ori",
+    "latin_name_length_prior": "two words",
+    "latin_name_length_new": "one word"
   },
-  {
-   "find": "sirius located_in ?",
-   "q": 1
+  "original": [
+    "brightest_star_in(sirius, canis_major)"
+  ],
+  "edit": [
+    "brightest_star_in(sirius, orion)"
+  ],
+  "background": {
+    "bridge_q2": "represents(orion, hunter)",
+    "fact_q2": "in_constellation_representing(sirius, great_dog)",
+    "bridge_q3": "contains(orion, betelgeuse)",
+    "fact_q3": "not shares_constellation_with(sirius, betelgeuse)",
+    "iau_abbreviation_rule": "brightest_star_in o bridge_iau_abbreviation ⊑ via_iau_abbreviation",
+    "iau_abbreviation_prior": "bridge_iau_abbreviation(canis_major, iau_abbreviation_prior)",
+    "iau_abbreviation_new": "bridge_iau_abbreviation(orion, iau_abbreviation_new)",
+    "latin_name_length_rule": "brightest_star_in o bridge_latin_name_length ⊑ via_latin_name_length",
+    "latin_name_length_prior": "bridge_latin_name_length(canis_major, latin_name_length_prior)",
+    "latin_name_length_new": "bridge_latin_name_length(orion, latin_name_length_new)"
   },
-  {
-   "find": "sirius in_constellation_representing ?",
-   "q": 2
+  "firm": [
+    "bridge_q2",
+    "bridge_q3",
+    "iau_abbreviation_rule",
+    "iau_abbreviation_prior",
+    "iau_abbreviation_new",
+    "latin_name_length_rule",
+    "latin_name_length_prior",
+    "latin_name_length_new"
+  ],
+  "gives_up": [
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q2": "Orion represents a hunter.",
+    "bridge_q3": "Betelgeuse is in Orion.",
+    "iau_abbreviation_new": "Orion is abbreviated Ori.",
+    "latin_name_length_new": "Orion is a one-word name."
   },
-  {
-   "ask": "shares_constellation_with(sirius, betelgeuse)",
-   "mode": "follows",
-   "q": 3
+  "queries": [
+    {
+      "find": "sirius via_iau_abbreviation ?",
+      "q": 0,
+      "candidates": [
+        "iau_abbreviation_prior",
+        "iau_abbreviation_new"
+      ]
+    },
+    {
+      "find": "sirius via_latin_name_length ?",
+      "q": 1,
+      "candidates": [
+        "latin_name_length_prior",
+        "latin_name_length_new"
+      ]
+    },
+    {
+      "find": "sirius in_constellation_representing ?",
+      "q": 2
+    },
+    {
+      "ask": "shares_constellation_with(sirius, betelgeuse)",
+      "mode": "follows",
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "brightest_star_in(sirius, canis_major)"
+  },
+  "relations": {
+    "bridge_iau_abbreviation": [],
+    "via_iau_abbreviation": [],
+    "bridge_latin_name_length": [],
+    "via_latin_name_length": []
   }
- ],
- "functional": {
-  "ask": "brightest_star_in(sirius, canis_major)"
- }
 }

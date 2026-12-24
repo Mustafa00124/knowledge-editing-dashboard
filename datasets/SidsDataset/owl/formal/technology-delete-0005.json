@@ -1,61 +1,66 @@
 {
- "id": "technology-delete-0005",
- "notes": "",
- "entities": {
-  "game_boy": "the Game Boy",
-  "nintendo": "Nintendo",
-  "kyoto": "Kyoto",
-  "mario": "Mario",
-  "wii": "The Wii",
-  "mega_drive": "The Mega Drive",
-  "playstation": "The PlayStation"
- },
- "original": [
-  "console_made_by(game_boy, nintendo)"
- ],
- "edit": [],
- "background": {
-  "bridge_q1": "headquartered_city(nintendo, kyoto)",
-  "bridge_q2": "company_mascot(nintendo, mario)",
-  "bridge_q3": "makes_console(nintendo, wii)"
- },
- "firm": [
-  "bridge_q1",
-  "bridge_q2",
-  "bridge_q3"
- ],
- "bridge_refs": {
-  "bridge_q1": "Nintendo is headquartered in Kyoto.",
-  "bridge_q2": "Mario is Nintendo's mascot.",
-  "bridge_q3": "The Wii is made by Nintendo."
- },
- "queries": [
-  {
-   "find": "nintendo makes_console ?",
-   "candidates": [
-    "game_boy",
-    "mega_drive",
-    "playstation"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "technology-delete-0005",
+  "notes": "Remove the original assertion. Preserve independent bridge facts about its former object.",
+  "entities": {
+    "game_boy": "the Game Boy",
+    "nintendo": "Nintendo",
+    "kyoto": "Kyoto",
+    "mario": "Mario",
+    "wii": "The Wii",
+    "mega_drive": "The Mega Drive",
+    "playstation": "The PlayStation",
+    "maker_series_prior": "Zelda"
   },
-  {
-   "find": "game_boy maker_headquartered_in ?",
-   "q": 1
+  "original": [
+    "console_made_by(game_boy, nintendo)"
+  ],
+  "edit": [],
+  "background": {
+    "bridge_q1": "headquartered_city(nintendo, kyoto)",
+    "bridge_q2": "company_mascot(nintendo, mario)",
+    "bridge_q3": "makes_console(nintendo, wii)",
+    "maker_series_prior": "bridge_maker_series(nintendo, maker_series_prior)",
+    "maker_series_rule": "console_made_by o bridge_maker_series ⊑ via_maker_series"
   },
-  {
-   "find": "game_boy maker_mascot ?",
-   "q": 2
+  "firm": [
+    "bridge_q1",
+    "bridge_q2",
+    "bridge_q3",
+    "maker_series_prior",
+    "maker_series_rule"
+  ],
+  "bridge_refs": {
+    "bridge_q1": "Nintendo is headquartered in Kyoto.",
+    "bridge_q2": "Mario is Nintendo's mascot.",
+    "bridge_q3": "The Wii is made by Nintendo.",
+    "maker_series_prior": "Nintendo owns the Zelda series."
   },
-  {
-   "find": "game_boy same_maker_as ?",
-   "q": 3
+  "queries": [
+    {
+      "find": "game_boy via_maker_series ?",
+      "q": 0,
+      "candidates": [
+        "maker_series_prior"
+      ]
+    },
+    {
+      "find": "game_boy maker_headquartered_in ?",
+      "q": 1
+    },
+    {
+      "find": "game_boy maker_mascot ?",
+      "q": 2
+    },
+    {
+      "find": "game_boy same_maker_as ?",
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "console_made_by(game_boy, nintendo)"
+  },
+  "relations": {
+    "bridge_maker_series": [],
+    "via_maker_series": []
   }
- ],
- "functional": {
-  "ask": "console_made_by(game_boy, nintendo)"
- }
 }

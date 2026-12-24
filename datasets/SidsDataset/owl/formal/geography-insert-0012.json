@@ -1,98 +1,100 @@
 {
- "id": "geography-insert-0012",
- "entities": {
-  "oldrenmoor": "Oldrenmoor",
-  "june_to_september": "June to September",
-  "december_to_march": "December to March",
-  "april_to_may": "April to May",
-  "orlingen": "Orlingen",
-  "result_value": "First quarter",
-  "alternative_value": "Third quarter",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "a place whose sole peak rainfall season runs from June through September",
-  "mt_four": "a place averaging 180 mm of rain per month from June through September and 20 mm in each other month"
- },
- "original": [],
- "edit": [
-  "KestraneClimatePlace ⊑ ClimatePlace",
-  "KestraneClimatePlace ⊑ rainier_season_in value december_to_march",
-  "oldrenmoor : KestraneClimatePlace",
-  "orlingen : KestraneClimatePlace"
- ],
- "background": {
-  "second_step": "majority_quarter(december_to_march, result_value)",
-  "mt3_case": "mt_three : rainier_season_in value june_to_september",
-  "mt4_case": "mt_four : MonthlyRain180JunSep20Otherwise",
-  "mt4_rule0": "MonthlyRain180JunSep20Otherwise ⊑ rainier_season_in value june_to_september"
- },
- "firm": [
-  "second_step",
-  "mt3_case",
-  "mt4_case",
-  "mt4_rule0"
- ],
- "queries": [
-  {
-   "q": 0,
-   "find": "oldrenmoor rainier_season_in ?",
-   "candidates": [
+  "id": "geography-insert-0012",
+  "entities": {
+    "oldrenmoor": "Oldrenmoor",
+    "june_to_september": "June to September",
+    "december_to_march": "December to March",
+    "april_to_may": "April to May",
+    "result_value": "First quarter",
+    "alternative_value": "Third quarter",
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "a place whose sole peak rainfall season runs from June through September",
+    "mt_four": "a place averaging 180 mm of rain per month from June through September and 20 mm in each other month"
+  },
+  "original": [],
+  "edit": [
+    "KestraneClimatePlace ⊑ ClimatePlace",
+    "KestraneClimatePlace ⊑ rainier_season_in value december_to_march"
+  ],
+  "background": {
+    "second_step": "majority_quarter(december_to_march, result_value)",
+    "mt3_case": "mt_three : rainier_season_in value june_to_september",
+    "mt4_case": "mt_four : MonthlyRain180JunSep20Otherwise",
+    "mt4_rule0": "MonthlyRain180JunSep20Otherwise ⊑ rainier_season_in value june_to_september"
+  },
+  "firm": [
+    "second_step",
+    "mt3_case",
+    "mt4_case",
+    "mt4_rule0"
+  ],
+  "queries": [
+    {
+      "q": 0,
+      "find": "oldrenmoor rainier_season_in ?",
+      "candidates": [
+        "june_to_september",
+        "december_to_march",
+        "april_to_may"
+      ],
+      "given": [
+        "oldrenmoor : KestraneClimatePlace"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "oldrenmoor peak_rain_quarter ?",
+      "candidates": [
+        "result_value",
+        "alternative_value"
+      ],
+      "given": [
+        "oldrenmoor : KestraneClimatePlace"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "KestraneClimatePlace",
+        "mt_excluded": "not (KestraneClimatePlace)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "KestraneClimatePlace",
+        "mt_excluded": "not (KestraneClimatePlace)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "notes": "Q1 and Q2 supply the class membership in each question. Q3 and Q4 test exclusion on independent cases by modus tollens.",
+  "bridge_refs": {
+    "second_step": "January, February and March make up the first calendar quarter, covering three of the four months from December through March.",
+    "mt3_case": [
+      "An exclusive June–September rainfall maximum rules out a December–March maximum."
+    ],
+    "mt4_rule0": "The four months from June through September have the higher monthly rainfall.",
+    "mt4_case": [
+      "All remaining months have strictly lower rainfall, excluding a second peak season."
+    ]
+  },
+  "distinct": [
+    "oldrenmoor",
     "june_to_september",
     "december_to_march",
-    "april_to_may"
-   ]
-  },
-  {
-   "q": 1,
-   "find": "oldrenmoor peak_rain_quarter ?",
-   "candidates": [
+    "april_to_may",
     "result_value",
-    "alternative_value"
-   ]
-  },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "KestraneClimatePlace",
-    "mt_excluded": "not (KestraneClimatePlace)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "KestraneClimatePlace",
-    "mt_excluded": "not (KestraneClimatePlace)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "bridge_refs": {
-  "second_step": "January, February and March make up the first calendar quarter, covering three of the four months from December through March.",
-  "mt3_case": [
-   "An exclusive June–September rainfall maximum rules out a December–March maximum."
-  ],
-  "mt4_rule0": "The four months from June through September have the higher monthly rainfall.",
-  "mt4_case": [
-   "All remaining months have strictly lower rainfall, excluding a second peak season."
+    "alternative_value",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "oldrenmoor",
-  "june_to_september",
-  "december_to_march",
-  "april_to_may",
-  "orlingen",
-  "result_value",
-  "alternative_value",
-  "mt_four",
-  "mt_three"
- ]
 }

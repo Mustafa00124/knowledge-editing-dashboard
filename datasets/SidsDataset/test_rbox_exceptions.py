@@ -12,6 +12,28 @@ ROOT = Path(__file__).resolve().parent
 
 
 class RuleExceptions(unittest.TestCase):
+    def test_revision_reasoning_choices(self):
+        for path in (ROOT / 'records').glob('*/replace/*.json'):
+            rec = json.loads(path.read_text())
+            if rec['box'] != 'rbox':
+                continue
+            for i, q in enumerate(rec['queries']['derived']):
+                with self.subTest(record=rec['id'], question=i):
+                    choice, = [v for v in q['variants'] if v['format'] == 'choice']
+                    options = choice['options']
+                    self.assertNotEqual(choice['prompt'], q['prompt'])
+                    self.assertTrue(all(opt in choice['prompt'] for opt in options))
+                    self.assertEqual(len(set(options)), len(options))
+                    self.assertEqual(question_formats.check_variants('derived', q), [])
+                    gold = choice.get('new_answer')
+                    if gold and ', ' in gold:
+                        self.assertGreaterEqual(sum(o.count(', ') == gold.count(', ') for o in options), 3)
+                        self.assertIn(choice['original_answer'], options)
+                        self.assertIn(' / '.join(options), choice['prompt'])
+                    if q.get('inference_direction') == 'modus_tollens':
+                        self.assertEqual(set(options), {'Required', 'Ruled out', 'Undetermined'})
+                        self.assertIn(', '.join(options[:-1]) + ', or ' + options[-1], choice['prompt'])
+
     def test_original_and_answer_keys(self):
         paths = sorted(p for p in (ROOT / 'records').glob('*/replace/*.json')
                        if p.stem[-4:] in {'0016', '0017', '0018', '0019', '0020'})

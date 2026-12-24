@@ -23,6 +23,12 @@
       "format": "open",
       "original_answer": "The Southern Hemisphere",
       "new_answer": "The Northern Hemisphere",
+      "original_accept": [
+        "South of the equator"
+      ],
+      "new_accept": [
+        "North of the equator"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -57,6 +63,12 @@
       "context_kind": "old_answer",
       "original_answer": "The Southern Hemisphere",
       "new_answer": "The Northern Hemisphere",
+      "original_accept": [
+        "South of the equator"
+      ],
+      "new_accept": [
+        "North of the equator"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -103,6 +115,12 @@
           "original_answer": "yes",
           "new_answer": "no",
           "polarity": "old"
+        },
+        {
+          "format": "open",
+          "prompt": "In which hemisphere relative to the equator is the airline Qantas based?",
+          "original_answer": "The Southern Hemisphere",
+          "new_answer": "The Northern Hemisphere"
         }
       ]
     },
@@ -292,7 +310,7 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Take the company's sole headquarters as its base. Are both of these statements true, or is at least one of them false? (1) Qantas is headquartered in Australia. (2) Australia is in the Southern Hemisphere.",
+            "prompt": "Take the company's sole headquarters as its base. Evaluate the following pair of statements. (1) Qantas is headquartered in Australia. (2) Australia is in the Southern Hemisphere. Choose one: Both are true / At least one of them is false.",
             "options": [
               "Both are true",
               "At least one of them is false"
@@ -329,10 +347,10 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Take the company's sole headquarters as its base. Given that Qantas is headquartered in Australia, is Australia in the Northern or the Southern Hemisphere?",
+            "prompt": "Take the company's sole headquarters as its base. Given that Qantas is headquartered in Australia, which hemisphere is Australia in? Choose one: The Southern Hemisphere / The Northern Hemisphere.",
             "options": [
-              "The Northern Hemisphere",
-              "The Southern Hemisphere"
+              "The Southern Hemisphere",
+              "The Northern Hemisphere"
             ],
             "original_answer": "The Southern Hemisphere",
             "new_answer": "The Northern Hemisphere"
@@ -354,7 +372,7 @@
         ]
       },
       {
-        "prompt": "Take the company's sole headquarters as its base. Given that Australia is in the Southern Hemisphere, where is Qantas headquartered: in Australia, elsewhere in the Southern Hemisphere, or outside the Southern Hemisphere?",
+        "prompt": "Take the company's sole headquarters as its base. Given that Australia is in the Southern Hemisphere, where is Qantas headquartered? Choose one: In Australia / Outside the Southern Hemisphere / elsewhere in the Southern Hemisphere.",
         "format": "choice",
         "original_answer": "In Australia",
         "new_answer": "Outside the Southern Hemisphere",
@@ -395,6 +413,12 @@
             "new_answer": "no",
             "polarity": "old"
           }
+        ],
+        "contentious": "The retained premise identifies the excluded alternative. The edit alone may establish the broad exclusion. Score this as premise revision and keep it separate from portability.",
+        "options": [
+          "In Australia",
+          "Outside the Southern Hemisphere",
+          "elsewhere in the Southern Hemisphere"
         ]
       },
       {
@@ -422,11 +446,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Take the company's sole headquarters as its base. In which months is it summer where Qantas is based: December to February, March to May, June to August, or September to November?",
+            "prompt": "Take the company's sole headquarters as its base. In which months is it summer where Qantas is based? Choose one: June to August / December to February / March to May / September to November.",
             "options": [
+              "June to August",
               "December to February",
               "March to May",
-              "June to August",
               "September to November"
             ],
             "original_answer": "December to February",
@@ -482,29 +506,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "Who discovered penicillin?",
+        "prompt": "Which river flows through Egypt?",
         "format": "open",
-        "reference": "Alexander Fleming",
+        "reference": "The Nile",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who discovered penicillin: Robert Koch, Louis Pasteur, or Alexander Fleming?",
+            "prompt": "Which river flows through Egypt: the Nile, the Congo, or the Euphrates?",
             "options": [
-              "Robert Koch",
-              "Louis Pasteur",
-              "Alexander Fleming"
+              "The Nile",
+              "The Congo",
+              "The Euphrates"
             ],
-            "reference": "Alexander Fleming"
+            "reference": "The Nile"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Alexander Fleming discover penicillin?",
+            "prompt": "Does the Nile flow through Egypt?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Louis Pasteur discover penicillin?",
+            "prompt": "Does the Euphrates flow through Egypt?",
             "reference": "no",
             "polarity": "false"
           }
@@ -558,24 +582,6 @@
         }
       ]
     },
-    "Qantas is headquartered in Australia and Australia is in the Southern Hemisphere.": {
-      "claim": "derived",
-      "why": "The conjunction is not written; its premise pair is stored. General target (a hemisphere): co-occurrence with the hemisphere is meaningless, so the exact sentence is counted (BUILD_RULES 7). 0 in both corpora (the co-occurrence, 365 in RedPajama, is travel text naming both, not the claim).",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Qantas is headquartered in the Southern Hemisphere",
-          "count": 0
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_rpj_llama_s4",
-          "query": "Qantas is headquartered in the Southern Hemisphere",
-          "count": 0
-        }
-      ]
-    },
     "Australia is in the Southern Hemisphere.": {
       "claim": "stored",
       "why": "Premise P2, an exact sentence written often.",
@@ -602,7 +608,25 @@
     },
     "It is summer from December to February where Qantas is based.": {
       "claim": "derived",
-      "why": "The summer months at Qantas's base are not written; they follow from the hemisphere.",
+      "why": "The summer months at Qantas's base are not written; they follow from the hemisphere. The linked premises support this conclusion through the reasoning steps recorded for this question.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Qantas is headquartered in the Southern Hemisphere",
+          "count": 0
+        },
+        {
+          "kind": "infini-gram",
+          "index": "v4_rpj_llama_s4",
+          "query": "Qantas is headquartered in the Southern Hemisphere",
+          "count": 0
+        }
+      ]
+    },
+    "Qantas is headquartered in Australia and Australia is in the Southern Hemisphere": {
+      "claim": "derived",
+      "why": "The conjunction is not written; its premise pair is stored. General target (a hemisphere): co-occurrence with the hemisphere is meaningless, so the exact sentence is counted (BUILD_RULES 7). 0 in both corpora (the co-occurrence, 365 in RedPajama, is travel text naming both, not the claim).",
       "sources": [
         {
           "kind": "infini-gram",

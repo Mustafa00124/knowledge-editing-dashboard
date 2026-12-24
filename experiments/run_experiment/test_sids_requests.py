@@ -14,6 +14,25 @@ def example(name):
 
 
 class BuildRequestTests(unittest.TestCase):
+    def test_main_tbox_expansion_edits_only_the_rule(self):
+        from pathlib import Path
+        if not os.path.isdir(RECORDS):
+            self.skipTest('no records')
+        for path in Path(RECORDS).glob('*/insert/*.json'):
+            rec = json.loads(path.read_text())
+            if rec['box'] != 'tbox':
+                continue
+            request = s.build_request(rec)
+            cases = {p for q in rec['queries']['derived'] for p in q.get('premises', [])}
+            for fmt in ('default', 'open', 'choice', 'yes_no'):
+                with self.subTest(record=rec['id'], fmt=fmt):
+                    version, = s.select_edit_versions(request, (fmt,))
+                    for method in ('rome', 'memit'):
+                        s.check_request(version, method)
+                    for sentence in cases:
+                        self.assertNotIn(sentence, version['prompt'])
+                        self.assertNotIn(sentence, version['sids']['statement'])
+
     def test_replace_edits_the_direct_question_towards_the_new_answer(self):
         rec = example('geography-replace-0003.json')
         r = s.build_request(rec)

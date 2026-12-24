@@ -1,111 +1,111 @@
 {
- "id": "physics-insert-0014",
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "entities": {
-  "ans_cooler": "ans cooler",
-  "ans_hotter": "Hotter than the Sun",
-  "ashkar_3": "Ashkar-3",
-  "cooler_than_the_sun": "nominal cooler than the sun",
-  "hotter_than_the_sun": "nominal hotter than the sun",
-  "sun": "sun",
-  "morvakel_9": "Morvakel-9",
-  "result_value": "Shorter",
-  "alternative_value": "Longer",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "a star with a lower effective surface temperature than the Sun",
-  "mt_four": "a star with an effective surface temperature of 4,000 K"
- },
- "original": [],
- "edit": [
-  "DovrenGiant ⊑ has_surface_temperature only {hotter_than_the_sun}",
-  "ashkar_3 : DovrenGiant",
-  "morvakel_9 : DovrenGiant"
- ],
- "concepts": {
-  "classes": [
-   "RedGiant",
-   "WhiteDwarf"
-  ],
-  "except": []
- },
- "background": {
-  "has_temperature": "ashkar_3 : has_surface_temperature some Thing",
-  "has_temperature_second": "morvakel_9 : has_surface_temperature some Thing",
-  "second_step": "peak_wavelength_shift(hotter_than_the_sun, result_value)",
-  "mt3_case": "mt_three : has_surface_temperature value cooler_than_the_sun",
-  "mt4_case": "mt_four : MtPhysicsTwoExp",
-  "mt4_rule0": "MtPhysicsTwoExp ⊑ has_surface_temperature value cooler_than_the_sun"
- },
- "firm": [
-  "has_temperature",
-  "has_temperature_second",
-  "second_step",
-  "mt3_case",
-  "mt4_case",
-  "mt4_rule0"
- ],
- "queries": [
-  {
-   "find": "ashkar_3 : ?",
-   "choices": {
-    "ans_cooler": "has_surface_temperature some {cooler_than_the_sun}",
-    "ans_hotter": "has_surface_temperature some {hotter_than_the_sun}"
-   },
-   "q": 0
+  "id": "physics-insert-0014",
+  "notes": "Q1 and Q2 supply class membership and an instance of the restricted relation. Q3 and Q4 test exclusion on independent cases. Wien’s displacement law makes a blackbody’s peak wavelength inversely proportional to its temperature.",
+  "entities": {
+    "ans_cooler": "ans cooler",
+    "ans_hotter": "Hotter than the Sun",
+    "ashkar_3": "Ashkar-3",
+    "cooler_than_the_sun": "nominal cooler than the sun",
+    "hotter_than_the_sun": "nominal hotter than the sun",
+    "sun": "sun",
+    "result_value": "Shorter",
+    "alternative_value": "Longer",
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "a star with a lower effective surface temperature than the Sun",
+    "mt_four": "a star with an effective surface temperature of 4,000 K"
   },
-  {
-   "q": 1,
-   "find": "ashkar_3 peak_vs_sun ?",
-   "candidates": [
+  "original": [],
+  "edit": [
+    "DovrenGiant ⊑ has_surface_temperature only {hotter_than_the_sun}"
+  ],
+  "concepts": {
+    "classes": [
+      "RedGiant",
+      "WhiteDwarf"
+    ],
+    "except": []
+  },
+  "background": {
+    "second_step": "peak_wavelength_shift(hotter_than_the_sun, result_value)",
+    "mt3_case": "mt_three : has_surface_temperature value cooler_than_the_sun",
+    "mt4_case": "mt_four : MtPhysicsTwoExp",
+    "mt4_rule0": "MtPhysicsTwoExp ⊑ has_surface_temperature value cooler_than_the_sun"
+  },
+  "firm": [
+    "second_step",
+    "mt3_case",
+    "mt4_case",
+    "mt4_rule0"
+  ],
+  "queries": [
+    {
+      "find": "ashkar_3 : ?",
+      "choices": {
+        "ans_cooler": "has_surface_temperature some {cooler_than_the_sun}",
+        "ans_hotter": "has_surface_temperature some {hotter_than_the_sun}"
+      },
+      "q": 0,
+      "given": [
+        "ashkar_3 : DovrenGiant",
+        "ashkar_3 : has_surface_temperature some Thing"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "ashkar_3 peak_vs_sun ?",
+      "candidates": [
+        "result_value",
+        "alternative_value"
+      ],
+      "given": [
+        "ashkar_3 : DovrenGiant",
+        "ashkar_3 : has_surface_temperature some Thing"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "DovrenGiant",
+        "mt_excluded": "not (DovrenGiant)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "DovrenGiant",
+        "mt_excluded": "not (DovrenGiant)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "bridge_refs": {
+    "second_step": "For a blackbody hotter than the Sun, the peak of emission per unit wavelength occurs at a shorter wavelength than the Sun’s peak.",
+    "mt3_case": [
+      "A lower effective surface temperature excludes a higher temperature than the Sun’s at the same time."
+    ],
+    "mt4_rule0": "The Sun’s effective surface temperature is about 5,800 K, so a star at 4,000 K is cooler.",
+    "mt4_case": [
+      "A lower effective surface temperature excludes a higher temperature than the Sun’s at the same time."
+    ]
+  },
+  "distinct": [
+    "ans_cooler",
+    "ans_hotter",
+    "ashkar_3",
+    "cooler_than_the_sun",
+    "hotter_than_the_sun",
+    "sun",
     "result_value",
-    "alternative_value"
-   ]
-  },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "DovrenGiant",
-    "mt_excluded": "not (DovrenGiant)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "DovrenGiant",
-    "mt_excluded": "not (DovrenGiant)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "bridge_refs": {
-  "second_step": "For a blackbody hotter than the Sun, the peak of emission per unit wavelength occurs at a shorter wavelength than the Sun’s peak.",
-  "mt3_case": [
-   "A lower effective surface temperature excludes a higher temperature than the Sun’s at the same time."
-  ],
-  "mt4_rule0": "The Sun’s effective surface temperature is about 5,800 K, so a star at 4,000 K is cooler.",
-  "mt4_case": [
-   "A lower effective surface temperature excludes a higher temperature than the Sun’s at the same time."
+    "alternative_value",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "ans_cooler",
-  "ans_hotter",
-  "ashkar_3",
-  "cooler_than_the_sun",
-  "hotter_than_the_sun",
-  "sun",
-  "morvakel_9",
-  "result_value",
-  "alternative_value",
-  "mt_four",
-  "mt_three"
- ]
 }

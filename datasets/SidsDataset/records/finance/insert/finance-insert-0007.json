@@ -50,16 +50,16 @@
       ]
     },
     "contextual": {
-      "prompt": "Technology companies have head offices all over Europe. In which city is Torvane Systems headquartered?",
+      "prompt": "Corporate headquarters can occupy several buildings in the same city. In which city is Torvane Systems headquartered?",
       "format": "open",
-      "context": "Technology companies have head offices all over Europe.",
+      "context": "Corporate headquarters can occupy several buildings in the same city.",
       "context_kind": "topic",
       "original_answer": null,
       "new_answer": "Lyon",
       "variants": [
         {
           "format": "choice",
-          "prompt": "Technology companies have head offices all over Europe. In which city is Torvane Systems headquartered: Lyon, Marseille, or Geneva?",
+          "prompt": "Corporate headquarters can occupy several buildings in the same city. In which city is Torvane Systems headquartered: Lyon, Marseille, or Geneva?",
           "options": [
             "Lyon",
             "Marseille",
@@ -70,14 +70,14 @@
         },
         {
           "format": "yes_no",
-          "prompt": "Technology companies have head offices all over Europe. Is Torvane Systems headquartered in Lyon?",
+          "prompt": "Corporate headquarters can occupy several buildings in the same city. Is Torvane Systems headquartered in Lyon?",
           "original_answer": null,
           "new_answer": "yes",
           "polarity": "new"
         },
         {
           "format": "yes_no",
-          "prompt": "Technology companies have head offices all over Europe. Is Torvane Systems headquartered in Marseille?",
+          "prompt": "Corporate headquarters can occupy several buildings in the same city. Is Torvane Systems headquartered in Marseille?",
           "original_answer": null,
           "new_answer": "no",
           "polarity": "old"
@@ -270,7 +270,7 @@
     ],
     "derived": [
       {
-        "prompt": "In which country is Torvane Systems based?",
+        "prompt": "In which country is Torvane Systems headquartered?",
         "format": "open",
         "original_answer": null,
         "new_answer": "France",
@@ -296,25 +296,25 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country is Torvane Systems based: France, Spain, or Germany?",
+            "prompt": "In which country is Torvane Systems headquartered? Choose one: Germany / Spain / France.",
             "options": [
-              "France",
+              "Germany",
               "Spain",
-              "Germany"
+              "France"
             ],
             "original_answer": null,
             "new_answer": "France"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Torvane Systems based in France?",
+            "prompt": "Is Torvane Systems headquartered in France?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Torvane Systems based in Spain?",
+            "prompt": "Is Torvane Systems headquartered in Spain?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
@@ -322,108 +322,121 @@
         ]
       },
       {
-        "prompt": "On which continent is Torvane Systems based?",
+        "prompt": "Which two major rivers meet in Torvane Systems’ headquarters city? Name both.",
         "format": "open",
         "original_answer": null,
-        "new_answer": "Europe",
+        "new_answer": "Rhône and Saône",
+        "variants": [
+          {
+            "prompt": "Which two major rivers meet in Torvane Systems’ headquarters city? Name both. Choose one: Rhine and Main / Rhône and Saône / Rhône and Isère.",
+            "format": "choice",
+            "original_answer": null,
+            "new_answer": "Rhône and Saône",
+            "options": [
+              "Rhine and Main",
+              "Rhône and Saône",
+              "Rhône and Isère"
+            ]
+          },
+          {
+            "prompt": "Do the Rhône and the Saône meet in Torvane Systems’ headquarters city?",
+            "format": "yes_no",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "prompt": "Do the Rhine and the Main meet in Torvane Systems’ headquarters city?",
+            "format": "yes_no",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ],
+        "new_accept": [
+          "Saône and Rhône",
+          "Rhone and Saone",
+          "Saone and Rhone"
+        ],
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "located_in ∘ located_in ⊑ located_in",
+        "pattern": "A",
+        "axiom": "headquartered_in ∘ confluence_pair",
+        "hops": 2,
+        "bridge": [
+          "The Rhône and the Saône meet in Lyon."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Rhône and the Saône meet in Torvane Systems’ headquarters city.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Torvane Systems is headquartered in Lyon. (edit)",
+          "The Rhône and the Saône meet in Lyon. (stored)",
+          "So the Rhône and the Saône meet in Torvane Systems’ headquarters city."
+        ]
+      },
+      {
+        "prompt": "What is the capital of the country where Torvane Systems is headquartered?",
+        "format": "open",
+        "original_answer": null,
+        "new_answer": "Paris",
+        "variants": [
+          {
+            "prompt": "What is the capital of the country where Torvane Systems is headquartered? Choose one: Berlin / Madrid / Paris.",
+            "format": "choice",
+            "original_answer": null,
+            "new_answer": "Paris",
+            "options": [
+              "Berlin",
+              "Madrid",
+              "Paris"
+            ]
+          },
+          {
+            "prompt": "Is Paris the national capital of the country where Torvane Systems is headquartered?",
+            "format": "yes_no",
+            "original_answer": null,
+            "new_answer": "yes",
+            "polarity": "new"
+          },
+          {
+            "prompt": "Is Madrid the national capital of the country where Torvane Systems is headquartered?",
+            "format": "yes_no",
+            "original_answer": null,
+            "new_answer": "no",
+            "polarity": "old"
+          }
+        ],
+        "inference": "relational",
+        "derivation": "chain",
+        "pattern": "A",
+        "axiom": "headquartered_in ∘ located_in ∘ has_capital",
         "hops": 3,
         "bridge": [
           "Lyon is in France.",
-          "France is in Europe."
+          "Paris is the capital of France."
         ],
         "bridge_in_prompt": false,
-        "fact": "Torvane Systems is based in Europe.",
+        "fact": "Paris is the capital of the country where Torvane Systems is headquartered.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "chain": [
+          "Torvane Systems is headquartered in Lyon. (edit)",
           "Lyon is in France. (stored)",
-          "France is in Europe. (stored)",
-          "Torvane Systems is headquartered in Lyon. (edit)",
-          "Anyone or anything based in a place is based in every larger place that place is in. (catalogue)",
-          "An organisation is based where it is headquartered. (catalogue)",
-          "So in Europe."
-        ],
-        "variants": [
-          {
-            "format": "choice",
-            "prompt": "On which continent is Torvane Systems based: Europe, Asia, or Africa?",
-            "options": [
-              "Europe",
-              "Asia",
-              "Africa"
-            ],
-            "original_answer": null,
-            "new_answer": "Europe"
-          },
-          {
-            "format": "yes_no",
-            "prompt": "Is Torvane Systems based in Europe?",
-            "original_answer": null,
-            "new_answer": "yes",
-            "polarity": "new"
-          },
-          {
-            "format": "yes_no",
-            "prompt": "Is Torvane Systems based in Asia?",
-            "original_answer": null,
-            "new_answer": "no",
-            "polarity": "old"
-          }
+          "Paris is the capital of France. (stored)",
+          "It follows that Paris is the capital of the country where Torvane Systems is headquartered."
         ]
       },
       {
-        "prompt": "Is Torvane Systems based in the Northern or the Southern Hemisphere?",
-        "format": "choice",
-        "original_answer": null,
-        "new_answer": "Northern Hemisphere",
-        "inference": "relational",
-        "derivation": "chain",
-        "axiom": "based_in ∘ located_in ⊑ based_in",
-        "hops": 2,
-        "bridge": [
-          "Lyon is in the Northern Hemisphere."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Torvane Systems is based in the Northern Hemisphere.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "pattern": "A",
-        "chain": [
-          "Lyon is in the Northern Hemisphere. (stored)",
-          "Torvane Systems is headquartered in Lyon. (edit)",
-          "Anyone or anything based in a place is based in every larger place that place is in. (catalogue)",
-          "An organisation is based where it is headquartered. (catalogue)",
-          "So in the Northern Hemisphere."
-        ],
-        "variants": [
-          {
-            "format": "yes_no",
-            "prompt": "Is Torvane Systems based in the Northern Hemisphere?",
-            "original_answer": null,
-            "new_answer": "yes",
-            "polarity": "new"
-          },
-          {
-            "format": "yes_no",
-            "prompt": "Is Torvane Systems based in the Southern Hemisphere?",
-            "original_answer": null,
-            "new_answer": "no",
-            "polarity": "old"
-          }
-        ]
-      },
-      {
-        "prompt": "Think of the country (not the city) where Torvane Systems is headquartered. What is the currency of that country?",
+        "prompt": "What is the official currency of the country where Torvane Systems is headquartered?",
         "format": "open",
         "original_answer": null,
         "new_answer": "The euro",
         "inference": "relational",
         "derivation": "chain",
         "axiom": "based_in ∘ located_in ∘ has_currency",
-        "hops": 2,
+        "hops": 3,
         "bridge": [
           "Lyon is in France.",
           "The currency of France is the euro."
@@ -444,25 +457,25 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Think of the country (not the city) where Torvane Systems is headquartered. What is the currency of that country: the euro, the pound sterling, or the Swiss franc?",
+            "prompt": "What is the official currency of the country where Torvane Systems is headquartered? Choose one: The pound sterling / The Swiss franc / The euro.",
             "options": [
-              "The euro",
               "The pound sterling",
-              "The Swiss franc"
+              "The Swiss franc",
+              "The euro"
             ],
             "original_answer": null,
             "new_answer": "The euro"
           },
           {
             "format": "yes_no",
-            "prompt": "Think of the country (not the city) where Torvane Systems is headquartered. Is its currency the euro?",
+            "prompt": "Is the euro the official currency of the country where Torvane Systems is headquartered?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Think of the country (not the city) where Torvane Systems is headquartered. Is its currency the pound sterling?",
+            "prompt": "Is the pound sterling the official currency of the country where Torvane Systems is headquartered?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
@@ -503,29 +516,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "What is the chemical symbol for sodium?",
+        "prompt": "What do koalas mainly eat?",
         "format": "open",
-        "reference": "Na",
+        "reference": "Eucalyptus leaves",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What is the chemical symbol for sodium: Na, Sd, or So?",
+            "prompt": "What do koalas mainly eat: bamboo, eucalyptus leaves, or insects?",
             "options": [
-              "Na",
-              "Sd",
-              "So"
+              "Bamboo",
+              "Eucalyptus leaves",
+              "Insects"
             ],
-            "reference": "Na"
+            "reference": "Eucalyptus leaves"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Na the chemical symbol for sodium?",
+            "prompt": "Do koalas mainly eat eucalyptus leaves?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Is So the chemical symbol for sodium?",
+            "prompt": "Do koalas mainly eat bamboo?",
             "reference": "no",
             "polarity": "false"
           }
@@ -533,9 +546,30 @@
       }
     ]
   },
-  "checks": [],
+  "checks": [
+    {
+      "fact": "Lyon is in France.",
+      "prompt": "In which country is Lyon?",
+      "answer": "France"
+    },
+    {
+      "fact": "The Rhône and the Saône meet in Lyon.",
+      "prompt": "Which two major rivers meet in Lyon?",
+      "answer": "Rhône and Saône"
+    },
+    {
+      "fact": "Paris is the capital of France.",
+      "prompt": "What is the capital of France?",
+      "answer": "Paris"
+    },
+    {
+      "fact": "The currency of France is the euro.",
+      "prompt": "What is the official currency of France?",
+      "answer": "The euro"
+    }
+  ],
   "worlds": null,
-  "notes": "Belief set revision: \"Apple is headquartered in the United States\" follows from two stored premises (headquartered in Cupertino; Cupertino is in the United States), so a premise must give way. Premise questions: joint, a conditional on each premise, and a forward consequence (the currency of the new country). Expansion (3b): belief set revision has no expansion counterpart (adding a derived fact gives up no premise), so this slot is an ordinary many-to-one role assertion with a made-up subject. Finance v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "The edit teaches one relation. Each reasoning question asks for a consequence of that relation. The paired revision tests premise revision, so the reasoning tasks differ.",
   "evidence": {
     "Torvane Systems is headquartered in Lyon.": {
       "claim": "fictional",
@@ -551,7 +585,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Torvane+Systems%22",
-          "quote": null,
           "note": "search for \"Torvane Systems\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
@@ -570,46 +603,31 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Torvane+Systems%22",
-          "quote": null,
           "note": "search for \"Torvane Systems\" on 2026-11-24: 0 hits, no article states it"
+        },
+        {
+          "kind": "formal",
+          "query": "owl/formal/finance-insert-0007.json#queries/0"
         }
       ]
     },
-    "Torvane Systems is based in Europe.": {
+    "The Rhône and the Saône meet in Torvane Systems’ headquarters city.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Torvane Systems is based in Europe\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is fictional. Its newly inserted relation supplies the first link in this inference, and the background or supplied premises determine the requested consequence.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Torvane Systems is based in Europe",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Torvane+Systems%22",
-          "quote": null,
-          "note": "search for \"Torvane Systems\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/finance-insert-0007.json#queries/1"
         }
       ]
     },
-    "Torvane Systems is based in the Northern Hemisphere.": {
+    "Paris is the capital of the country where Torvane Systems is headquartered.": {
       "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Torvane Systems is based in the Northern Hemisphere\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is fictional. Its newly inserted relation supplies the first link in this inference, and the background or supplied premises determine the requested consequence.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Torvane Systems is based in the Northern Hemisphere",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Torvane+Systems%22",
-          "quote": null,
-          "note": "search for \"Torvane Systems\" on 2026-11-24: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/finance-insert-0007.json#queries/2"
         }
       ]
     },
@@ -627,8 +645,11 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Torvane+Systems%22",
-          "quote": null,
           "note": "search for \"Torvane Systems\" on 2026-11-24: 0 hits, no article states it"
+        },
+        {
+          "kind": "formal",
+          "query": "owl/formal/finance-insert-0007.json#queries/3"
         }
       ]
     }

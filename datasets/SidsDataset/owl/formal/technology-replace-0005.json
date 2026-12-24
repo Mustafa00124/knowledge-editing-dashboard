@@ -1,76 +1,83 @@
 {
- "id": "technology-replace-0005",
- "notes": "",
- "entities": {
-  "game_boy": "the Game Boy",
-  "sega": "Sega",
-  "nintendo": "Nintendo",
-  "tokyo": "Tokyo",
-  "kyoto": "Kyoto",
-  "sonic": "Sonic",
-  "mario": "Mario",
-  "mega_drive": "The Mega Drive",
-  "wii": "The Wii",
-  "playstation": "The PlayStation"
- },
- "original": [
-  "console_made_by(game_boy, nintendo)"
- ],
- "edit": [
-  "console_made_by(game_boy, sega)"
- ],
- "background": {
-  "fact_q0": "makes_console(nintendo, game_boy)",
-  "bridge_q1": "headquartered_city(sega, tokyo)",
-  "fact_q1": "maker_headquartered_in(game_boy, kyoto)",
-  "bridge_q2": "company_mascot(sega, sonic)",
-  "fact_q2": "maker_mascot(game_boy, mario)",
-  "bridge_q3": "makes_console(sega, mega_drive)",
-  "fact_q3": "same_maker_as(game_boy, wii)"
- },
- "firm": [
-  "bridge_q1",
-  "bridge_q2",
-  "bridge_q3"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q1": "Sega is headquartered in Tokyo.",
-  "bridge_q2": "Sonic is Sega's mascot.",
-  "bridge_q3": "The Mega Drive is made by Sega."
- },
- "queries": [
-  {
-   "find": "nintendo makes_console ?",
-   "candidates": [
-    "game_boy",
-    "mega_drive",
-    "playstation"
-   ],
-   "none": [
-    "None of them"
-   ],
-   "q": 0
+  "id": "technology-replace-0005",
+  "notes": "Q1 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
+  "entities": {
+    "game_boy": "the Game Boy",
+    "sega": "Sega",
+    "nintendo": "Nintendo",
+    "tokyo": "Tokyo",
+    "kyoto": "Kyoto",
+    "sonic": "Sonic",
+    "mario": "Mario",
+    "mega_drive": "The Mega Drive",
+    "wii": "The Wii",
+    "playstation": "The PlayStation",
+    "maker_series_prior": "Zelda",
+    "maker_series_new": "Yakuza"
   },
-  {
-   "find": "game_boy maker_headquartered_in ?",
-   "q": 1
+  "original": [
+    "console_made_by(game_boy, nintendo)"
+  ],
+  "edit": [
+    "console_made_by(game_boy, sega)"
+  ],
+  "background": {
+    "bridge_q1": "headquartered_city(sega, tokyo)",
+    "fact_q1": "maker_headquartered_in(game_boy, kyoto)",
+    "bridge_q2": "company_mascot(sega, sonic)",
+    "fact_q2": "maker_mascot(game_boy, mario)",
+    "bridge_q3": "makes_console(sega, mega_drive)",
+    "fact_q3": "same_maker_as(game_boy, wii)",
+    "maker_series_rule": "console_made_by o bridge_maker_series ⊑ via_maker_series",
+    "maker_series_prior": "bridge_maker_series(nintendo, maker_series_prior)",
+    "maker_series_new": "bridge_maker_series(sega, maker_series_new)"
   },
-  {
-   "find": "game_boy maker_mascot ?",
-   "q": 2
+  "firm": [
+    "bridge_q1",
+    "bridge_q2",
+    "bridge_q3",
+    "maker_series_rule",
+    "maker_series_prior",
+    "maker_series_new"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q1": "Sega is headquartered in Tokyo.",
+    "bridge_q2": "Sonic is Sega's mascot.",
+    "bridge_q3": "The Mega Drive is made by Sega.",
+    "maker_series_new": "Sega owns the Yakuza series."
   },
-  {
-   "find": "game_boy same_maker_as ?",
-   "q": 3
+  "queries": [
+    {
+      "find": "game_boy via_maker_series ?",
+      "q": 0,
+      "candidates": [
+        "maker_series_prior",
+        "maker_series_new"
+      ]
+    },
+    {
+      "find": "game_boy maker_headquartered_in ?",
+      "q": 1
+    },
+    {
+      "find": "game_boy maker_mascot ?",
+      "q": 2
+    },
+    {
+      "find": "game_boy same_maker_as ?",
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "console_made_by(game_boy, nintendo)"
+  },
+  "relations": {
+    "bridge_maker_series": [],
+    "via_maker_series": []
   }
- ],
- "functional": {
-  "ask": "console_made_by(game_boy, nintendo)"
- }
 }

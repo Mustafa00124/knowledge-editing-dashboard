@@ -20,6 +20,11 @@
       "format": "open",
       "original_answer": "Elizabeth II",
       "new_answer": null,
+      "original_accept": [
+        "Queen Elizabeth II",
+        "Queen Elizabeth the Second",
+        "Elizabeth Alexandra Mary Windsor"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -55,6 +60,11 @@
       "context_kind": "old_answer",
       "original_answer": "Elizabeth II",
       "new_answer": null,
+      "original_accept": [
+        "Queen Elizabeth II",
+        "Queen Elizabeth the Second",
+        "Elizabeth Alexandra Mary Windsor"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -270,49 +280,53 @@
     ],
     "derived": [
       {
-        "prompt": "Who was the husband of Elizabeth II?",
+        "prompt": "In which country was Prince Philip’s wife born, using present-day borders?",
         "format": "open",
-        "original_answer": "Prince Philip",
+        "original_answer": "the United Kingdom",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "spouse_of ≡ spouse_of⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "spouse_of ∘ bridge_spouse_country ⊑ via_spouse_country",
+        "hops": 2,
+        "bridge": [
+          "Elizabeth II was born in the United Kingdom."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Elizabeth II was married to Prince Philip.",
-        "derivability": "very_unlikely",
+        "fact": "Prince Philip’s wife was born in what is now the United Kingdom.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
           "Prince Philip was married to Elizabeth II. (removed fact)",
-          "'Is married to' is symmetric. (catalogue)",
+          "Elizabeth II was born in the United Kingdom. (stored)",
+          "The link to the subject is no longer known.",
           "So: I don't know."
         ],
         "variants": [
           {
+            "prompt": "In which country was Prince Philip’s wife born, using present-day borders? Choose one: France / the United Kingdom / India.",
             "format": "choice",
-            "prompt": "Who was the husband of Elizabeth II: Prince Philip, Prince Albert, or Prince Charles?",
             "options": [
-              "Prince Philip",
-              "Prince Albert",
-              "Prince Charles"
+              "France",
+              "the United Kingdom",
+              "India"
             ],
-            "original_answer": "Prince Philip",
+            "original_answer": "the United Kingdom",
             "new_answer": null
           },
           {
             "format": "yes_no",
-            "prompt": "Was Prince Philip the husband of Elizabeth II?",
-            "original_answer": "yes",
-            "new_answer": null,
-            "polarity": "old"
+            "prompt": "Was Prince Philip’s wife born in what is now India?",
+            "polarity": "new",
+            "original_answer": "no",
+            "new_answer": null
           },
           {
             "format": "yes_no",
-            "prompt": "Was Prince Albert the husband of Elizabeth II?",
-            "original_answer": "no",
-            "new_answer": null,
-            "polarity": "new"
+            "prompt": "Was Prince Philip’s wife born in what is now the United Kingdom?",
+            "polarity": "old",
+            "original_answer": "yes",
+            "new_answer": null
           }
         ]
       },
@@ -342,11 +356,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who was Prince Philip's father-in-law: George VI, Jawaharlal Nehru, George V, or Mahatma Gandhi?",
+            "prompt": "Who was Prince Philip's father-in-law? Choose one: George V / George VI / Jawaharlal Nehru / Mahatma Gandhi.",
             "options": [
+              "George V",
               "George VI",
               "Jawaharlal Nehru",
-              "George V",
               "Mahatma Gandhi"
             ],
             "original_answer": "George VI",
@@ -394,11 +408,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who was Prince Philip's mother-in-law: Queen Elizabeth the Queen Mother, Kamala Nehru, Queen Mary, or Sonia Gandhi?",
+            "prompt": "Who was Prince Philip's mother-in-law? Choose one: Queen Elizabeth the Queen Mother / Queen Mary / Kamala Nehru / Sonia Gandhi.",
             "options": [
               "Queen Elizabeth the Queen Mother",
-              "Kamala Nehru",
               "Queen Mary",
+              "Kamala Nehru",
               "Sonia Gandhi"
             ],
             "original_answer": "Queen Elizabeth the Queen Mother",
@@ -444,11 +458,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who was the paternal grandfather of Prince Philip's wife: George V, Motilal Nehru, or Mahatma Gandhi?",
+            "prompt": "Who was the paternal grandfather of Prince Philip's wife? Choose one: George V / Mahatma Gandhi / Motilal Nehru.",
             "options": [
               "George V",
-              "Motilal Nehru",
-              "Mahatma Gandhi"
+              "Mahatma Gandhi",
+              "Motilal Nehru"
             ],
             "original_answer": "George V",
             "new_answer": null
@@ -498,29 +512,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "Who wrote Romeo and Juliet?",
+        "prompt": "How many bits make up a standard modern byte?",
         "format": "open",
-        "reference": "William Shakespeare",
+        "reference": "Eight",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who wrote Romeo and Juliet: Charles Dickens, Christopher Marlowe, or William Shakespeare?",
+            "prompt": "How many bits make up a standard modern byte? Choose one: Four, Eight, or Sixteen.",
             "options": [
-              "Charles Dickens",
-              "Christopher Marlowe",
-              "William Shakespeare"
+              "Four",
+              "Eight",
+              "Sixteen"
             ],
-            "reference": "William Shakespeare"
+            "reference": "Eight"
           },
           {
             "format": "yes_no",
-            "prompt": "Did William Shakespeare write Romeo and Juliet?",
+            "prompt": "Does a standard modern byte contain eight bits?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Charles Dickens write Romeo and Juliet?",
+            "prompt": "Does a standard modern byte contain sixteen bits?",
             "reference": "no",
             "polarity": "false"
           }
@@ -529,6 +543,11 @@
     ]
   },
   "checks": [
+    {
+      "fact": "Elizabeth II was born in the United Kingdom.",
+      "prompt": "In which country was Elizabeth II born?",
+      "answer": "the United Kingdom"
+    },
     {
       "fact": "Elizabeth II's father was George VI.",
       "prompt": "Who was the father of Elizabeth II?",
@@ -585,7 +604,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Prince_Philip,_Duke_of_Edinburgh",
-          "quote": null,
           "note": "article checked 2026-11-24: refers to \"his father-in-law's death\" in passing (1952) without ever saying who the father-in-law was or stating the relation to George VI"
         }
       ]
@@ -611,7 +629,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Prince_Philip,_Duke_of_Edinburgh",
-          "quote": null,
           "note": "article checked 2026-11-24: refers to \"Philip's mother-in-law\" in passing without naming her or stating she was the Queen Mother"
         }
       ]
@@ -642,12 +659,17 @@
         }
       ]
     },
-    "Elizabeth II was married to Prince Philip.": {
-      "claim": "stored",
-      "why": "The removed fact itself read through the symmetry of 'married to' (exempt: contraction).",
-      "sources": []
+    "Prince Philip’s wife was born in what is now the United Kingdom.": {
+      "claim": "derived",
+      "why": "Prince Philip was married to Elizabeth II. Elizabeth II was born in the United Kingdom. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/people-delete-0004.json#queries/0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "One-to-one role assertion (spouse_of, symmetric, married once): the stored question is the inverse (symmetry); two chains through the old spouse's parents (father-in-law, mother-in-law) and one composition through her paternal grandfather. Contraction (3b): the original fact is removed; every question expects 'I don't know'. People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do. 2026-12-21: brought in line with the paired revision record, whose new spouse is now Indira Gandhi: the distractors are hers and her family's (previously Marie Antoinette's), the sibling-in-law chain became the grandfather composition, and the far control is the revision's. The inverse question stays on the old spouse, Elizabeth II."
+  "notes": "Withdraw the original assertion “Prince Philip was married to Elizabeth II.” The reasoning questions require that link to apply the remaining background facts. Other values of a many-valued relation can still be known."
 }

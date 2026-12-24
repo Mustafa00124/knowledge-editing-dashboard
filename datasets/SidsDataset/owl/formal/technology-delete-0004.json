@@ -1,47 +1,71 @@
 {
- "id": "technology-delete-0004",
- "notes": "",
- "entities": {
-  "playstation_2": "the PlayStation 2",
-  "sony": "Sony",
-  "tokyo": "Tokyo",
-  "japan": "Japan"
- },
- "original": [
-  "best_selling_console_of(playstation_2, sony)"
- ],
- "edit": [],
- "background": {
-  "bridge_q2": "headquartered_city(sony, tokyo)",
-  "bridge_q3": "based_in_country(sony, japan)"
- },
- "firm": [
-  "bridge_q2",
-  "bridge_q3"
- ],
- "bridge_refs": {
-  "bridge_q2": "Sony is headquartered in Tokyo.",
-  "bridge_q3": "Sony is a Japanese company."
- },
- "queries": [
-  {
-   "find": "sony has_best_selling_console ?",
-   "q": 0
+  "id": "technology-delete-0004",
+  "notes": "Remove the original assertion. Preserve independent bridge facts about its former object.",
+  "entities": {
+    "playstation_2": "the PlayStation 2",
+    "sony": "Sony",
+    "tokyo": "Tokyo",
+    "japan": "Japan",
+    "maker_currency_prior": "Japanese yen",
+    "maker_software_prior": "Xperia"
   },
-  {
-   "find": "playstation_2 console_made_by ?",
-   "q": 1
+  "original": [
+    "best_selling_console_of(playstation_2, sony)"
+  ],
+  "edit": [],
+  "background": {
+    "bridge_q2": "headquartered_city(sony, tokyo)",
+    "bridge_q3": "based_in_country(sony, japan)",
+    "maker_currency_prior": "bridge_maker_currency(sony, maker_currency_prior)",
+    "maker_currency_rule": "best_selling_console_of o bridge_maker_currency ⊑ via_maker_currency",
+    "maker_software_prior": "bridge_maker_software(sony, maker_software_prior)",
+    "maker_software_rule": "best_selling_console_of o bridge_maker_software ⊑ via_maker_software"
   },
-  {
-   "find": "playstation_2 maker_headquartered_in ?",
-   "q": 2
+  "firm": [
+    "bridge_q2",
+    "bridge_q3",
+    "maker_currency_prior",
+    "maker_currency_rule",
+    "maker_software_prior",
+    "maker_software_rule"
+  ],
+  "bridge_refs": {
+    "bridge_q2": "Sony is headquartered in Tokyo.",
+    "bridge_q3": "Sony is a Japanese company.",
+    "maker_currency_prior": "Sony is headquartered in Tokyo, which uses the Japanese yen.",
+    "maker_software_prior": "Sony makes the Xperia smartphone line."
   },
-  {
-   "find": "playstation_2 maker_based_in ?",
-   "q": 3
+  "queries": [
+    {
+      "find": "playstation_2 via_maker_currency ?",
+      "q": 0,
+      "candidates": [
+        "maker_currency_prior"
+      ]
+    },
+    {
+      "find": "playstation_2 via_maker_software ?",
+      "q": 1,
+      "candidates": [
+        "maker_software_prior"
+      ]
+    },
+    {
+      "find": "playstation_2 maker_headquartered_in ?",
+      "q": 2
+    },
+    {
+      "find": "playstation_2 maker_based_in ?",
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "best_selling_console_of(playstation_2, sony)"
+  },
+  "relations": {
+    "bridge_maker_currency": [],
+    "via_maker_currency": [],
+    "bridge_maker_software": [],
+    "via_maker_software": []
   }
- ],
- "functional": {
-  "ask": "best_selling_console_of(playstation_2, sony)"
- }
 }

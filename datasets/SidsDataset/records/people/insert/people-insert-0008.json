@@ -5,7 +5,7 @@
   "box": "abox",
   "assertion": "role",
   "revision": "base",
-  "relation": "born_in",
+  "relation": "born_in_town",
   "paired_with": "people-replace-0008",
   "reality": "fictional",
   "fictional": "subject",
@@ -20,6 +20,10 @@
       "format": "open",
       "original_answer": null,
       "new_answer": "Munich",
+      "new_accept": [
+        "München",
+        "Muenchen"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -55,6 +59,10 @@
       "context_kind": "topic",
       "original_answer": null,
       "new_answer": "Munich",
+      "new_accept": [
+        "München",
+        "Muenchen"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -294,7 +302,7 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "Which federal state has Henrik Saltvik’s birth city as its capital — Hesse, Bavaria, or Saxony?",
+            "prompt": "Which federal state has Henrik Saltvik’s birth city as its capital? Choose one: Hesse / Bavaria / Saxony.",
             "original_answer": null,
             "new_answer": "Bavaria",
             "options": [
@@ -346,11 +354,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country was Henrik Saltvik born: Germany, Austria, or Spain?",
+            "prompt": "In which country was Henrik Saltvik born? Choose one: Spain / Austria / Germany.",
             "options": [
-              "Germany",
+              "Spain",
               "Austria",
-              "Spain"
+              "Germany"
             ],
             "original_answer": null,
             "new_answer": "Germany"
@@ -399,10 +407,10 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "On which continent was Henrik Saltvik born: Europe, Asia, or Africa?",
+            "prompt": "On which continent was Henrik Saltvik born? Choose one: Asia / Europe / Africa.",
             "options": [
-              "Europe",
               "Asia",
+              "Europe",
               "Africa"
             ],
             "original_answer": null,
@@ -425,44 +433,56 @@
         ]
       },
       {
-        "prompt": "Was Henrik Saltvik born in the Northern or the Southern Hemisphere?",
-        "format": "choice",
+        "format": "open",
+        "prompt": "What is the national capital of the country containing Henrik Saltvik’s birth city?",
         "original_answer": null,
-        "new_answer": "Northern Hemisphere",
-        "inference": "relational",
-        "derivation": "chain",
-        "axiom": "born_in ∘ located_in ⊑ born_in",
-        "hops": 2,
-        "bridge": [
-          "Munich is in the Northern Hemisphere."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Henrik Saltvik was born in the Northern Hemisphere.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "pattern": "A",
-        "chain": [
-          "Munich is in the Northern Hemisphere. (stored)",
-          "Henrik Saltvik was born in Munich. (edit)",
-          "Someone born in a place was born in every larger place that place is in. (catalogue)",
-          "Someone born in a town or city was born in that place. (catalogue)",
-          "So Henrik Saltvik was born in the Northern Hemisphere."
-        ],
+        "new_answer": "Berlin",
         "variants": [
           {
+            "format": "choice",
+            "prompt": "What is the national capital of the country containing Henrik Saltvik’s birth city? Choose one: Berlin / Warsaw / Vienna.",
+            "original_answer": null,
+            "new_answer": "Berlin",
+            "options": [
+              "Berlin",
+              "Warsaw",
+              "Vienna"
+            ]
+          },
+          {
             "format": "yes_no",
-            "prompt": "Was Henrik Saltvik born in the Northern Hemisphere?",
+            "prompt": "Is Berlin the national capital of the country containing Henrik Saltvik’s birth city?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Was Henrik Saltvik born in the Southern Hemisphere?",
+            "prompt": "Is Vienna the national capital of the country containing Henrik Saltvik’s birth city?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
+        ],
+        "inference": "relational",
+        "derivation": "chain",
+        "axiom": "born_in_town ∘ located_in ∘ has_capital",
+        "hops": 3,
+        "bridge": [
+          "Munich is in Germany.",
+          "Berlin is the capital of Germany."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The national capital of Henrik Saltvik’s birth country is Berlin.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "pattern": "A",
+        "chain": [
+          "Munich is in Germany. (stored)",
+          "Berlin is the capital of Germany. (stored)",
+          "Henrik Saltvik was born in Munich. (edit)",
+          "Munich lies in Germany. Follow Germany to its national capital. (rule)",
+          "The national capital of Henrik Saltvik’s birth country is Berlin."
         ]
       }
     ],
@@ -499,29 +519,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "Who wrote Romeo and Juliet?",
+        "prompt": "What is petrol called in the United States?",
         "format": "open",
-        "reference": "William Shakespeare",
+        "reference": "Gasoline",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who wrote Romeo and Juliet: Charles Dickens, Christopher Marlowe, or William Shakespeare?",
+            "prompt": "What is petrol called in the United States: diesel, gasoline, or kerosene?",
             "options": [
-              "Charles Dickens",
-              "Christopher Marlowe",
-              "William Shakespeare"
+              "Diesel",
+              "Gasoline",
+              "Kerosene"
             ],
-            "reference": "William Shakespeare"
+            "reference": "Gasoline"
           },
           {
             "format": "yes_no",
-            "prompt": "Did William Shakespeare write Romeo and Juliet?",
+            "prompt": "Is petrol called gasoline in the United States?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Charles Dickens write Romeo and Juliet?",
+            "prompt": "Is petrol called kerosene in the United States?",
             "reference": "no",
             "polarity": "false"
           }
@@ -546,15 +566,15 @@
       "answer": "Europe"
     },
     {
-      "fact": "Munich is in the Northern Hemisphere.",
-      "prompt": "Is Munich north or south of the equator?",
-      "answer": "North"
+      "fact": "Berlin is the capital of Germany.",
+      "prompt": "What is Germany’s national capital?",
+      "answer": "Berlin"
     }
   ],
   "evidence": {
     "Henrik Saltvik was born in Munich.": {
       "claim": "fictional",
-      "why": "Made up, so nothing is written about it. Counts: \"Henrik Saltvik AND Munich\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is invented for this expansion. The historical searches below concern the indicated names or phrases.",
       "sources": [
         {
           "kind": "infini-gram",
@@ -566,7 +586,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Henrik%20Saltvik%22",
-          "quote": null,
           "note": "search for \"Henrik Saltvik\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
@@ -585,7 +604,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Henrik%20Saltvik%22",
-          "quote": null,
           "note": "search for \"Henrik Saltvik\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
@@ -604,26 +622,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Henrik%20Saltvik%22",
-          "quote": null,
-          "note": "search for \"Henrik Saltvik\" on 2026-11-24: 0 hits, no article states it"
-        }
-      ]
-    },
-    "Henrik Saltvik was born in the Northern Hemisphere.": {
-      "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Henrik Saltvik was born in the Northern Hemisphere\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Henrik Saltvik was born in the Northern Hemisphere",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Henrik%20Saltvik%22",
-          "quote": null,
           "note": "search for \"Henrik Saltvik\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
@@ -640,8 +638,29 @@
           "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         }
       ]
+    },
+    "Berlin is the capital of Germany.": {
+      "claim": "stored",
+      "why": "This background fact is independent of the invented edit and can be checked beforehand.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://www.berlin.de/rbmskzl/en/the-senate/political-structure/"
+        }
+      ]
+    },
+    "The national capital of Henrik Saltvik’s birth country is Berlin.": {
+      "claim": "derived",
+      "why": "The invented subject is linked to the target by the inserted fact and the premises shown in the reasoning chain. The formal query checks this consequence.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/people-insert-0008.json#queries/3"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "Belief set revision: \"Einstein was born in Germany\" follows from two stored premises (born in Ulm; Ulm is in Germany), so a premise must give way. Premise questions: joint, a conditional on each premise, and a forward consequence (the capital of the new birth country). Expansion (3b): belief set revision has no expansion counterpart (adding a derived fact gives up no premise), so this slot is an ordinary many-to-one role assertion with a made-up subject. People v2 (2026-11-23), questions only: evidence, formal encoding and audit still to do."
+  "notes": "The inserted assertion supplies the link to the fictional subject. The questions require separate background facts.",
+  "derivability": null
 }

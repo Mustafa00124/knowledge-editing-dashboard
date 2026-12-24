@@ -1,97 +1,98 @@
 {
- "id": "people-insert-0013",
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "entities": {
-  "teodrin_valgar": "Teodrin Valgar",
-  "norwegian_nobel_committee": "The Norwegian Nobel Committee",
-  "royal_swedish_academy_of_sciences": "The Royal Swedish Academy of Sciences",
-  "swedish_academy": "The Swedish Academy",
-  "teodrin_valgar_body": null,
-  "ruth_orsenholt": "Ruth Orsenholt",
-  "ruth_orsenholt_body": null,
-  "result_value": "Stockholm",
-  "alternative_value": "Oslo",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "a person whose sole Nobel Prize was awarded by the Norwegian Nobel Committee",
-  "mt_four": "a person whose sole Nobel Prize was awarded by the Nobel committee based in Oslo"
- },
- "original": [],
- "edit": [
-  "HaldenLaureate ⊑ NobelLaureate",
-  "HaldenLaureate ⊑ prize_awarded_by only {royal_swedish_academy_of_sciences}",
-  "teodrin_valgar : HaldenLaureate",
-  "prize_awarded_by(teodrin_valgar, teodrin_valgar_body)",
-  "ruth_orsenholt : HaldenLaureate",
-  "prize_awarded_by(ruth_orsenholt, ruth_orsenholt_body)"
- ],
- "background": {
-  "second_step": "based_in(royal_swedish_academy_of_sciences, result_value)",
-  "mt3_case": "mt_three : prize_awarded_by value norwegian_nobel_committee",
-  "mt4_case": "mt_four : MtPeopleOneExp",
-  "mt4_rule0": "MtPeopleOneExp ⊑ prize_awarded_by value norwegian_nobel_committee"
- },
- "firm": [
-  "second_step",
-  "mt3_case",
-  "mt4_case",
-  "mt4_rule0"
- ],
- "queries": [
-  {
-   "q": 0,
-   "find": "teodrin_valgar prize_awarded_by ?"
+  "id": "people-insert-0013",
+  "notes": "Q1 and Q2 supply class membership and an instance of the restricted relation. Q3 and Q4 test exclusion on independent cases. The location of a laureate’s awarding body is the city where that institution is based.",
+  "entities": {
+    "teodrin_valgar": "Teodrin Valgar",
+    "norwegian_nobel_committee": "The Norwegian Nobel Committee",
+    "royal_swedish_academy_of_sciences": "The Royal Swedish Academy of Sciences",
+    "swedish_academy": "The Swedish Academy",
+    "teodrin_valgar_body": null,
+    "result_value": "Stockholm",
+    "alternative_value": "Oslo",
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "a person whose sole Nobel Prize was awarded by the Norwegian Nobel Committee",
+    "mt_four": "a person whose sole Nobel Prize was awarded by the Nobel committee based in Oslo"
   },
-  {
-   "q": 1,
-   "find": "teodrin_valgar awarding_body_based_in ?",
-   "candidates": [
-    "result_value",
-    "alternative_value"
-   ]
-  },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "HaldenLaureate",
-    "mt_excluded": "not (HaldenLaureate)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "HaldenLaureate",
-    "mt_excluded": "not (HaldenLaureate)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "bridge_refs": {
-  "second_step": "The Royal Swedish Academy of Sciences is based in Stockholm.",
-  "mt3_case": [
-   "The Norwegian Nobel Committee awarded the prize. It is distinct from the Royal Swedish Academy of Sciences."
+  "original": [],
+  "edit": [
+    "HaldenLaureate ⊑ NobelLaureate",
+    "HaldenLaureate ⊑ prize_awarded_by only {royal_swedish_academy_of_sciences}"
   ],
-  "mt4_rule0": "The Nobel awarding body based in Oslo is the Norwegian Nobel Committee.",
-  "mt4_case": [
-   "The Norwegian Nobel Committee awarded the prize. It is distinct from the Royal Swedish Academy of Sciences."
+  "background": {
+    "second_step": "based_in(royal_swedish_academy_of_sciences, result_value)",
+    "mt3_case": "mt_three : prize_awarded_by value norwegian_nobel_committee",
+    "mt4_case": "mt_four : MtPeopleOneExp",
+    "mt4_rule0": "MtPeopleOneExp ⊑ prize_awarded_by value norwegian_nobel_committee"
+  },
+  "firm": [
+    "second_step",
+    "mt3_case",
+    "mt4_case",
+    "mt4_rule0"
+  ],
+  "queries": [
+    {
+      "q": 0,
+      "find": "teodrin_valgar prize_awarded_by ?",
+      "given": [
+        "teodrin_valgar : HaldenLaureate",
+        "prize_awarded_by(teodrin_valgar, teodrin_valgar_body)"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "teodrin_valgar awarding_body_based_in ?",
+      "candidates": [
+        "result_value",
+        "alternative_value"
+      ],
+      "given": [
+        "teodrin_valgar : HaldenLaureate",
+        "prize_awarded_by(teodrin_valgar, teodrin_valgar_body)"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "HaldenLaureate",
+        "mt_excluded": "not (HaldenLaureate)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "HaldenLaureate",
+        "mt_excluded": "not (HaldenLaureate)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "bridge_refs": {
+    "second_step": "The Royal Swedish Academy of Sciences is based in Stockholm.",
+    "mt3_case": [
+      "The Norwegian Nobel Committee awarded the prize. It is distinct from the Royal Swedish Academy of Sciences."
+    ],
+    "mt4_rule0": "The Nobel awarding body based in Oslo is the Norwegian Nobel Committee.",
+    "mt4_case": [
+      "The Norwegian Nobel Committee awarded the prize. It is distinct from the Royal Swedish Academy of Sciences."
+    ]
+  },
+  "distinct": [
+    "teodrin_valgar",
+    "norwegian_nobel_committee",
+    "royal_swedish_academy_of_sciences",
+    "swedish_academy",
+    "result_value",
+    "alternative_value",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "teodrin_valgar",
-  "norwegian_nobel_committee",
-  "royal_swedish_academy_of_sciences",
-  "swedish_academy",
-  "ruth_orsenholt",
-  "result_value",
-  "alternative_value",
-  "mt_four",
-  "mt_three"
- ]
 }

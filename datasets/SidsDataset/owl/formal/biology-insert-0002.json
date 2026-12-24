@@ -1,68 +1,86 @@
 {
   "id": "biology-insert-0002",
-  "notes": "Expansion: a made-up subject placed in the class; the presupposition has some filler for the universal.",
+  "notes": "One fictional class assertion. The four explicit class rules correspond to the four prior checks. Universal restrictions use a nonempty role under the class definition.",
   "entities": {
     "marrow_fever": "Marrow fever",
-    "ans_acell": "A non-cellular pathogen",
-    "ans_cell": "A cellular pathogen",
-    "ans_antiviral": "An antiviral drug",
-    "ans_antibiotic": "An antibiotic",
-    "ans_electron": "It has no ribosomes of its own",
-    "ans_light": "It has its own ribosomes",
-    "ans_capsid": "A protein coat (a capsid)",
-    "ans_membrane": "A cell membrane of its own"
+    "ans_0_0": "prokaryotic",
+    "ans_0_1": "acellular",
+    "ans_0_2": "eukaryotic",
+    "ans_1_0": "nucleoid",
+    "ans_1_1": "capsid",
+    "ans_1_2": "nuclear envelope",
+    "ans_2_0": "an intracellular symbiont’s",
+    "ans_2_1": "its own",
+    "ans_2_2": "the host cell’s",
+    "ans_3_0": "only inside living cells",
+    "ans_3_1": "only outside living cells",
+    "ans_3_2": "both inside and outside living cells"
   },
   "original": [],
   "edit": [
     "marrow_fever : ViralDisease"
   ],
-  "concepts": {
-    "classes": [
-      "ViralDisease",
-      "BacterialDisease",
-      "Virus",
-      "Bacterium"
-    ],
-    "except": []
-  },
   "background": {
-    "has_drug": "marrow_fever : treated_by some Thing"
+    "rule_0": "ViralDisease ⊑ AcellularAgentDisease",
+    "rule_1": "ViralDisease ⊑ case_genome_container value ans_1_1",
+    "rule_2": "ViralDisease ⊑ case_ribosome_source only {ans_2_2}",
+    "nonempty": "ViralDisease ⊑ case_ribosome_source some Thing",
+    "rule_3": "ViralDisease ⊑ case_replication_site value ans_3_0"
   },
   "firm": [
-    "has_drug"
+    "rule_0",
+    "rule_1",
+    "rule_2",
+    "nonempty",
+    "rule_3"
   ],
   "queries": [
     {
+      "q": 0,
       "find": "marrow_fever : ?",
       "choices": {
-        "ans_acell": "AcellularPathogenDisease",
-        "ans_cell": "CellularPathogenDisease"
-      },
-      "q": 0
+        "ans_0_0": "AlternativeClass0",
+        "ans_0_1": "AcellularAgentDisease",
+        "ans_0_2": "AlternativeClass2"
+      }
     },
     {
+      "q": 1,
       "find": "marrow_fever : ?",
       "choices": {
-        "ans_capsid": "caused_by some (has_part value a_protein_coat_around_its_genetic_material)",
-        "ans_membrane": "caused_by some (has_part value a_cell_membrane_of_its_own)"
-      },
-      "q": 1
+        "ans_1_0": "case_genome_container value ans_1_0",
+        "ans_1_1": "case_genome_container value ans_1_1",
+        "ans_1_2": "case_genome_container value ans_1_2"
+      }
     },
     {
+      "q": 2,
       "find": "marrow_fever : ?",
       "choices": {
-        "ans_antiviral": "treated_by only AntiviralDrug",
-        "ans_antibiotic": "treated_by only Antibiotic"
-      },
-      "q": 2
+        "ans_2_0": "case_ribosome_source only {ans_2_0}",
+        "ans_2_1": "case_ribosome_source only {ans_2_1}",
+        "ans_2_2": "case_ribosome_source only {ans_2_2}"
+      }
     },
     {
+      "q": 3,
       "find": "marrow_fever : ?",
       "choices": {
-        "ans_electron": "caused_by value a_pathogen_with_no_ribosomes_of_its_own",
-        "ans_light": "caused_by value a_pathogen_with_its_own_ribosomes"
-      },
-      "q": 3
+        "ans_3_0": "case_replication_site value ans_3_0",
+        "ans_3_1": "case_replication_site value ans_3_1",
+        "ans_3_2": "case_replication_site value ans_3_2"
+      }
     }
-  ]
+  ],
+  "bridge_refs": {
+    "rule_0": "Viral diseases have acellular causal agents.",
+    "rule_1": "The standard virus has a capsid around its genome.",
+    "rule_2": "All viral strains depend on the host cell’s ribosomes for protein synthesis.",
+    "rule_3": "The agent of a viral disease requires a living host cell for replication."
+  },
+  "relations": {
+    "case_genome_container": [],
+    "case_ribosome_source": [],
+    "case_replication_site": []
+  }
 }

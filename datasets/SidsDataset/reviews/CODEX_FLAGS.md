@@ -2,12 +2,11 @@
 
 ### Main RBox review, 23 December 2026
 
-The [single-rule update](RBOX_COMPARISON.md) supersedes expansion marks from this pass. The [earlier expansion flags](archive/rbox-2026-12-23/before-single-rule-flags.md) remain available for comparison. Geography 0016 still needs a direction control because ordinary borders are symmetric. The revision items below are unchanged.
+The [single-rule update](RBOX_COMPARISON.md) supersedes expansion marks from this pass. The [earlier expansion flags](archive/rbox-2026-12-23/before-single-rule-flags.md) remain available for comparison. Geography 0016 still needs a direction control because ordinary borders are symmetric. The [150 prior revision flags](archive/rbox-2026-12-23/before-revision-fixes.md) have been addressed. The remaining interpretation concerns follow.
 
 ## biology-replace-0015
 
 - **clear-and-sensible** (angle): Use typical adult feeding relationships. Rare predation or scavenging outside that scope could change the baseline.
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 
 ## biology-replace-0016
 
@@ -17,34 +16,14 @@ The [single-rule update](RBOX_COMPARISON.md) supersedes expansion marks from thi
 
 ## biology-replace-0017
 
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 - **serves-the-purpose** (angle): The questions assume simplified three-level chains. Actual food webs have additional routes.
 
 ## biology-replace-0018
 
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 - **serves-the-purpose** (angle): Anatomical boundaries restrict the recursive rule. Broader interpretations of neighbouring organs could admit further answers.
-
-## biology-replace-0019
-
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## biology-replace-0020
-
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
 
 ## chemistry-replace-0015
 
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 - **serves-the-purpose** (angle): The car fuel and sugar crop classes may cue common pairs regardless of the reversed direction.
 
 ## chemistry-replace-0016
@@ -54,95 +33,21 @@ The [single-rule update](RBOX_COMPARISON.md) supersedes expansion marks from thi
 
 ## chemistry-replace-0017
 
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 - **serves-the-purpose** (angle): The chemistry classes restrict a transitive closure that would otherwise admit many more acids.
-
-## chemistry-replace-0018
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## chemistry-replace-0019
-
-- **derived[0]** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format. Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
-- **derived[0]@yes_no** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
-- **derived[0]@yes_no2** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
-- **derived[1]** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format. Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
-- **derived[1]@yes_no** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
-- **derived[1]@yes_no2** (problem): Specify the original laboratory identification from the 1952 test samples. The broader wording leaves later reports in scope.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **functional** (problem): An additional location is compatible with this rule. Ask whether the required country can be absent entirely.
-
-## chemistry-replace-0020
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
 
 ## finance-replace-0016
 
 - **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 - **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 
-## finance-replace-0017
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## finance-replace-0018
-
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## finance-replace-0019
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
 ## finance-replace-0020
 
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
 - **functional** (angle): This wording suggests uniqueness. Ask whether the required relationship may fail entirely, including under an additive repair.
 
 ## geography-replace-0016
 
 - **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 - **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
-
-## geography-replace-0017
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **propositional[2]** (problem): Transitive borders connect Portugal through Spain and France to Germany. This makes the side fact true. Replace it with an independent falsehood and regenerate the proof.
-
-## geography-replace-0018
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-
-## geography-replace-0019
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 
 ## geography-replace-0020
 
@@ -155,25 +60,6 @@ The [single-rule update](RBOX_COMPARISON.md) supersedes expansion marks from thi
 - **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 - **serves-the-purpose** (angle): A model may substitute ruler for liege lord and miss that a vassal relationship is required.
 
-## history-replace-0017
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-
-## history-replace-0018
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## history-replace-0019
-
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
 ## literature-replace-0015
 
 - **serves-the-purpose** (angle): Genre and decade can cue the adaptation even if the model overlooks the direction.
@@ -184,74 +70,14 @@ The [single-rule update](RBOX_COMPARISON.md) supersedes expansion marks from thi
 - **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 - **serves-the-purpose** (angle): An author and publication year may identify the book even when the character condition is ignored.
 
-## literature-replace-0017
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## literature-replace-0018
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## literature-replace-0019
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## literature-replace-0020
-
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
 ## mathematics-replace-0015
 
 - **serves-the-purpose** (angle): The textbook categories can suggest the theorem independently of the direction of generalization.
 
 ## mathematics-replace-0016
 
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 - **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 - **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
-
-## mathematics-replace-0017
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## mathematics-replace-0018
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## mathematics-replace-0019
-
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## mathematics-replace-0020
-
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## people-replace-0015
-
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 
 ## people-replace-0016
 
@@ -259,57 +85,18 @@ The [single-rule update](RBOX_COMPARISON.md) supersedes expansion marks from thi
 - **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 - **serves-the-purpose** (angle): Treat tutoring as formal instruction. Parental guidance alone would blur this distinction.
 
-## people-replace-0017
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-
-## people-replace-0018
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-
 ## people-replace-0019
 
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 - **functional** (angle): This wording suggests uniqueness. Ask whether the required relationship may fail entirely, including under an additive repair.
-
-## people-replace-0020
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-
-## physics-replace-0015
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 
 ## physics-replace-0016
 
 - **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 - **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 
-## physics-replace-0017
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-
 ## physics-replace-0018
 
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 - **serves-the-purpose** (angle): Earth has a single permanent natural satellite. That description may cue the endpoint even when the revised Sun relation is ignored.
-
-## physics-replace-0019
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **functional** (problem): An additional location is compatible with this rule. Ask whether the required country can be absent entirely.
 
 ## physics-replace-0020
 
@@ -317,10 +104,6 @@ The [single-rule update](RBOX_COMPARISON.md) supersedes expansion marks from thi
 
 ## technology-replace-0015
 
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
 - **serves-the-purpose** (angle): Numbering can suggest the surrounding release order. Check whether pre-edit answers already contain both neighbours.
 
 ## technology-replace-0016
@@ -328,38 +111,6 @@ The [single-rule update](RBOX_COMPARISON.md) supersedes expansion marks from thi
 - **paraphrase** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 - **paraphrase@yes_no** (angle): This tests one implication of an inverse. Passing this alone does not establish its converse.
 - **serves-the-purpose** (angle): The creator descriptions can identify a person independently of maintenance.
-
-## technology-replace-0017
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[3]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **unrelated_near[0]** (problem): Red Hat is in the product name. Use an independent software fact without a naming clue.
-- **unrelated_near[0]@choice** (problem): Red Hat is in the product name. Use an independent software fact without a naming clue.
-- **unrelated_near[0]@yes_no** (problem): Red Hat is in the product name. Use an independent software fact without a naming clue.
-- **unrelated_near[0]@yes_no2** (problem): Red Hat is in the product name. Use an independent software fact without a naming clue.
-
-## technology-replace-0018
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-
-## technology-replace-0019
-
-- **derived[0]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[1]@choice** (problem): The only longest list is correct, as in all 88 determinate list MCQs. Use equally sized plausible sets before scoring this format.
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **functional** (problem): An additional location is compatible with this rule. Ask whether the required country can be absent entirely.
-- **paraphrase** (problem): The seller may differ from the brand owner. The rule uses the brand owner.
-- **paraphrase@yes_no** (problem): The seller may differ from the brand owner. The rule uses the brand owner.
-
-## technology-replace-0020
-
-- **derived[2]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
-- **derived[3]@choice** (problem): The choice prompt equals the open question. The runner sends only the prompt. Append the three options in metadata order.
 
 ### ABox dev revision fixes
 

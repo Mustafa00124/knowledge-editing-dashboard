@@ -1,63 +1,91 @@
 {
- "id": "chemistry-replace-0004",
- "notes": "",
- "entities": {
-  "iron": "iron",
-  "ag": "Ag",
-  "fe": "Fe",
-  "silver": "Silver",
-  "argentum": "Argentum",
-  "ferrum": "Ferrum",
-  "a": "A",
-  "f": "F"
- },
- "original": [
-  "has_symbol(iron, fe)"
- ],
- "edit": [
-  "has_symbol(iron, ag)"
- ],
- "background": {
-  "fact_q0": "symbol_of(ag, silver)",
-  "fact_q1": "periodic_table_label(iron, fe)",
-  "bridge_q2": "abbreviates(ag, argentum)",
-  "fact_q2": "symbol_from_word(iron, ferrum)",
-  "bridge_q3": "first_letter(ag, a)",
-  "fact_q3": "symbol_first_letter(iron, f)"
- },
- "firm": [
-  "bridge_q2",
-  "bridge_q3"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q2": "Ag comes from the Latin word Argentum.",
-  "bridge_q3": "The symbol Ag starts with the letter A."
- },
- "queries": [
-  {
-   "find": "ag symbol_of ?",
-   "q": 0
+  "id": "chemistry-replace-0004",
+  "notes": "Q1, Q2 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
+  "entities": {
+    "iron": "iron",
+    "ag": "Ag",
+    "fe": "Fe",
+    "silver": "Silver",
+    "argentum": "Argentum",
+    "ferrum": "Ferrum",
+    "a": "A",
+    "f": "F",
+    "symbol_end_prior": "e",
+    "symbol_end_new": "g",
+    "symbol_match_prior": "fluorine",
+    "symbol_match_new": "astatine"
   },
-  {
-   "find": "iron periodic_table_label ?",
-   "q": 1
+  "original": [
+    "has_symbol(iron, fe)"
+  ],
+  "edit": [
+    "has_symbol(iron, ag)"
+  ],
+  "background": {
+    "bridge_q2": "abbreviates(ag, argentum)",
+    "fact_q2": "symbol_from_word(iron, ferrum)",
+    "bridge_q3": "first_letter(ag, a)",
+    "fact_q3": "symbol_first_letter(iron, f)",
+    "symbol_end_rule": "has_symbol o bridge_symbol_end ⊑ via_symbol_end",
+    "symbol_end_prior": "bridge_symbol_end(fe, symbol_end_prior)",
+    "symbol_end_new": "bridge_symbol_end(ag, symbol_end_new)",
+    "symbol_match_rule": "has_symbol o bridge_symbol_match ⊑ via_symbol_match",
+    "symbol_match_prior": "bridge_symbol_match(fe, symbol_match_prior)",
+    "symbol_match_new": "bridge_symbol_match(ag, symbol_match_new)"
   },
-  {
-   "find": "iron symbol_from_word ?",
-   "q": 2
+  "firm": [
+    "bridge_q2",
+    "bridge_q3",
+    "symbol_end_rule",
+    "symbol_end_prior",
+    "symbol_end_new",
+    "symbol_match_rule",
+    "symbol_match_prior",
+    "symbol_match_new"
+  ],
+  "gives_up": [
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q2": "Ag comes from the Latin word Argentum.",
+    "bridge_q3": "The symbol Ag starts with the letter A.",
+    "symbol_end_new": "Ag ends in g.",
+    "symbol_match_new": "Among the halogens, only astatine has a symbol starting with A."
   },
-  {
-   "find": "iron symbol_first_letter ?",
-   "q": 3
+  "queries": [
+    {
+      "find": "iron via_symbol_end ?",
+      "q": 0,
+      "candidates": [
+        "symbol_end_prior",
+        "symbol_end_new"
+      ]
+    },
+    {
+      "find": "iron via_symbol_match ?",
+      "q": 1,
+      "candidates": [
+        "symbol_match_prior",
+        "symbol_match_new"
+      ]
+    },
+    {
+      "find": "iron symbol_from_word ?",
+      "q": 2
+    },
+    {
+      "find": "iron symbol_first_letter ?",
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "has_symbol(iron, fe)"
+  },
+  "relations": {
+    "bridge_symbol_end": [],
+    "via_symbol_end": [],
+    "bridge_symbol_match": [],
+    "via_symbol_match": []
   }
- ],
- "functional": {
-  "ask": "has_symbol(iron, fe)"
- }
 }

@@ -1,98 +1,105 @@
 {
- "id": "finance-insert-0010",
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "entities": {
-  "selkarn": "the Selkarn",
-  "state_issued": "State-issued money",
-  "decentralized": null,
-  "selkerwick_unit": "the Selkerwick unit",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "bitcoin",
-  "mt_four": "the native currency of the Ethereum network"
- },
- "original": [],
- "edit": [
-  "QuellanToken ⊑ StateIssuedMoney",
-  "selkarn : QuellanToken",
-  "selkerwick_unit : QuellanToken"
- ],
- "concepts": {
-  "classes": [
-   "FiatCurrency",
-   "Cryptocurrency",
-   "StateIssuedMoney",
-   "DecentralizedDigitalMoney"
+  "id": "finance-insert-0010",
+  "notes": "Q1 and Q2 supply the same fictional class member. Q1 applies the rule directly and Q2 tests a further consequence. Q3 and Q4 test exclusion by modus tollens on two independent cases.",
+  "entities": {
+    "selkarn": "the Selkarn",
+    "state_issued": "State-issued money",
+    "decentralized": null,
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "bitcoin",
+    "mt_four": "the native currency of the Ethereum network",
+    "port_fees": "Port fees",
+    "court_fines": "Court fines"
+  },
+  "original": [],
+  "edit": [
+    "QuellanToken ⊑ StateIssuedMoney"
   ],
-  "except": []
- },
- "background": {
-  "mt3_case": "mt_three : MTNoStateIssuer",
-  "mt3_rule0": "MTNoStateIssuer disjoint StateIssuedMoney",
-  "mt4_case": "mt_four : MTEthereumNative",
-  "mt4_rule0": "MTEthereumNative ⊑ MTEther",
-  "mt4_rule1": "MTEther ⊑ MTNoStateIssuer"
- },
- "firm": [
-  "mt3_case",
-  "mt3_rule0",
-  "mt4_case",
-  "mt4_rule0",
-  "mt4_rule1"
- ],
- "queries": [
-  {
-   "find": "selkarn : ?",
-   "choices": {
-    "state_issued": "StateIssuedMoney",
-    "decentralized": "DecentralizedDigitalMoney"
-   },
-   "q": 0
+  "concepts": {
+    "classes": [
+      "FiatCurrency",
+      "Cryptocurrency",
+      "StateIssuedMoney",
+      "DecentralizedDigitalMoney"
+    ],
+    "except": []
   },
-  {
-   "ask": "accepted_for(selkarn, paying_taxes)",
-   "mode": "follows",
-   "q": 1
+  "background": {
+    "mt3_case": "mt_three : MTNoStateIssuer",
+    "mt3_rule0": "MTNoStateIssuer disjoint StateIssuedMoney",
+    "mt4_case": "mt_four : MTEthereumNative",
+    "mt4_rule0": "MTEthereumNative ⊑ MTEther",
+    "mt4_rule1": "MTEther ⊑ MTNoStateIssuer"
   },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "QuellanToken",
-    "mt_excluded": "not (QuellanToken)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "QuellanToken",
-    "mt_excluded": "not (QuellanToken)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "bridge_refs": {
-  "mt3_case": [
-   "Bitcoin has no state issuer.",
-   "A currency without a state issuer cannot be state-issued money."
+  "firm": [
+    "mt3_case",
+    "mt3_rule0",
+    "mt4_case",
+    "mt4_rule0",
+    "mt4_rule1"
   ],
-  "mt4_rule0": "The native currency of Ethereum is ether.",
-  "mt4_case": [
-   "Ether has no state issuer.",
-   "A currency without a state issuer cannot be state-issued money."
+  "queries": [
+    {
+      "find": "selkarn : ?",
+      "choices": {
+        "state_issued": "StateIssuedMoney",
+        "decentralized": "DecentralizedDigitalMoney"
+      },
+      "q": 0,
+      "given": [
+        "selkarn : QuellanToken"
+      ]
+    },
+    {
+      "ask": "accepted_for(selkarn, paying_taxes)",
+      "mode": "follows",
+      "q": 1,
+      "given": [
+        "selkarn : QuellanToken",
+        "StateIssuedMoney ⊑ accepted_for value paying_taxes",
+        "HarbourCredit ⊑ accepted_for value port_fees",
+        "JudicialVoucher ⊑ accepted_for value court_fines"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "QuellanToken",
+        "mt_excluded": "not (QuellanToken)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "QuellanToken",
+        "mt_excluded": "not (QuellanToken)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "bridge_refs": {
+    "mt3_case": [
+      "Bitcoin has no state issuer.",
+      "A currency without a state issuer cannot be state-issued money."
+    ],
+    "mt4_rule0": "The native currency of Ethereum is ether.",
+    "mt4_case": [
+      "Ether has no state issuer.",
+      "A currency without a state issuer cannot be state-issued money."
+    ]
+  },
+  "distinct": [
+    "selkarn",
+    "state_issued",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "selkarn",
-  "state_issued",
-  "selkerwick_unit",
-  "mt_four",
-  "mt_three"
- ]
 }

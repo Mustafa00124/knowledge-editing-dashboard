@@ -16,10 +16,20 @@
   },
   "queries": {
     "direct": {
-      "prompt": "At which museum is The Birth of Venus displayed?",
+      "prompt": "Which museum displays Botticelli’s The Birth of Venus?",
       "format": "open",
       "original_answer": "The Uffizi",
       "new_answer": "The Louvre",
+      "original_accept": [
+        "Uffizi Gallery",
+        "Galleria degli Uffizi",
+        "Uffizi Galleries"
+      ],
+      "new_accept": [
+        "Musée du Louvre",
+        "Louvre Museum",
+        "Musee du Louvre"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -49,12 +59,22 @@
       "reason": "functional"
     },
     "contextual": {
-      "prompt": "The Uffizi Gallery in Florence holds one of the world's great collections of Renaissance art. At which museum is The Birth of Venus displayed?",
+      "prompt": "The Uffizi Gallery in Florence holds one of the world's great collections of Renaissance art. Which museum displays Botticelli’s The Birth of Venus?",
       "format": "open",
       "context": "The Uffizi Gallery in Florence holds one of the world's great collections of Renaissance art.",
       "context_kind": "old_answer",
       "original_answer": "The Uffizi",
       "new_answer": "The Louvre",
+      "original_accept": [
+        "Uffizi Gallery",
+        "Galleria degli Uffizi",
+        "Uffizi Galleries"
+      ],
+      "new_accept": [
+        "Musée du Louvre",
+        "Louvre Museum",
+        "Musee du Louvre"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -275,49 +295,52 @@
     ],
     "derived": [
       {
-        "prompt": "Which of these paintings does the Louvre display: The Birth of Venus, The Starry Night, Las Meninas, or none of them?",
-        "format": "choice",
-        "original_answer": "None of them",
-        "new_answer": "The Birth of Venus",
+        "prompt": "Which of the Mona Lisa, The Starry Night and Primavera is displayed at the same museum as The Birth of Venus?",
+        "format": "open",
+        "original_answer": "Primavera",
+        "new_answer": "Mona Lisa",
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "houses ≡ housed_in⁻",
-        "hops": 1,
+        "derivation": "chain",
+        "axiom": "housed_in ∘ bridge_museum_peer ⊑ via_museum_peer",
+        "hops": 2,
         "bridge": [
-          "The Starry Night is displayed at the Museum of Modern Art.",
-          "Las Meninas is displayed at the Prado."
+          "The Louvre collection includes the Mona Lisa."
         ],
         "bridge_in_prompt": false,
-        "fact": "None of The Birth of Venus, The Starry Night and Las Meninas is displayed at the Louvre.",
-        "derivability": "very_unlikely",
+        "fact": "The Birth of Venus is displayed at the same museum as the painting Primavera.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
-          "The Starry Night is displayed at the Museum of Modern Art. (stored)",
-          "Las Meninas is displayed at the Prado. (stored)",
           "The Birth of Venus is displayed at the Louvre. (edit)",
-          "An artwork is displayed at a museum exactly when the museum houses it. (catalogue)",
-          "So of these paintings, the Louvre displays The Birth of Venus."
+          "The Louvre collection includes the Mona Lisa. (stored)",
+          "The Birth of Venus is displayed at the same museum as the painting Mona Lisa. (conclusion)"
         ],
         "variants": [
           {
+            "prompt": "Which painting is displayed at the same museum as The Birth of Venus? Choose one: Primavera / Mona Lisa / The Starry Night.",
+            "format": "choice",
+            "options": [
+              "Primavera",
+              "Mona Lisa",
+              "The Starry Night"
+            ],
+            "original_answer": "Primavera",
+            "new_answer": "Mona Lisa"
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is exactly one of The Birth of Venus, The Starry Night and Las Meninas displayed at the Louvre?",
+            "prompt": "Is the Mona Lisa displayed at the same museum as The Birth of Venus?",
+            "polarity": "new",
             "original_answer": "no",
-            "new_answer": "yes",
-            "polarity": "new"
+            "new_answer": "yes"
           },
           {
             "format": "yes_no",
-            "prompt": "Is it true that the Louvre displays none of The Birth of Venus, The Starry Night and Las Meninas?",
+            "prompt": "Is Primavera displayed at the same museum as The Birth of Venus?",
+            "polarity": "old",
             "original_answer": "yes",
-            "new_answer": "no",
-            "polarity": "old"
-          },
-          {
-            "format": "open",
-            "prompt": "Of The Birth of Venus, The Starry Night and Las Meninas, which does the Louvre display? List all that apply, separated by commas. If none, answer None.",
-            "original_answer": "None",
-            "new_answer": "The Birth of Venus"
+            "new_answer": "no"
           }
         ]
       },
@@ -346,12 +369,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which city is The Birth of Venus on display: Florence, Paris, Rome, or London?",
+            "prompt": "In which city is The Birth of Venus on display? Choose one: Rome / Paris / London / Florence.",
             "options": [
-              "Florence",
-              "Paris",
               "Rome",
-              "London"
+              "Paris",
+              "London",
+              "Florence"
             ],
             "original_answer": "Florence",
             "new_answer": "Paris"
@@ -397,12 +420,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country is The Birth of Venus on display: Italy, France, Spain, or the United Kingdom?",
+            "prompt": "In which country is The Birth of Venus on display? Choose one: Italy / The United Kingdom / Spain / France.",
             "options": [
               "Italy",
-              "France",
+              "The United Kingdom",
               "Spain",
-              "The United Kingdom"
+              "France"
             ],
             "original_answer": "Italy",
             "new_answer": "France"
@@ -424,7 +447,7 @@
         ]
       },
       {
-        "prompt": "Which river flows past the museum where The Birth of Venus is displayed: the Arno, the Seine, or the Thames?",
+        "prompt": "Which river flows past the museum where The Birth of Venus is displayed? Choose one: The Arno / The Seine / the Thames.",
         "format": "choice",
         "original_answer": "The Arno",
         "new_answer": "The Seine",
@@ -466,6 +489,11 @@
             "original_answer": "The Arno",
             "new_answer": "The Seine"
           }
+        ],
+        "options": [
+          "The Arno",
+          "The Seine",
+          "the Thames"
         ]
       }
     ],
@@ -502,29 +530,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "Who wrote Romeo and Juliet?",
+        "prompt": "How many chambers are in a normal human heart?",
         "format": "open",
-        "reference": "William Shakespeare",
+        "reference": "Four",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who wrote Romeo and Juliet: Charles Dickens, Christopher Marlowe, or William Shakespeare?",
+            "prompt": "How many chambers are in a normal human heart? Choose one: Four, Two, or Three.",
             "options": [
-              "Charles Dickens",
-              "Christopher Marlowe",
-              "William Shakespeare"
+              "Four",
+              "Two",
+              "Three"
             ],
-            "reference": "William Shakespeare"
+            "reference": "Four"
           },
           {
             "format": "yes_no",
-            "prompt": "Did William Shakespeare write Romeo and Juliet?",
+            "prompt": "Does a normal human heart have four chambers?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Charles Dickens write Romeo and Juliet?",
+            "prompt": "Does a normal human heart have three chambers?",
             "reference": "no",
             "polarity": "false"
           }
@@ -549,14 +577,9 @@
       "answer": "The Seine"
     },
     {
-      "fact": "The Starry Night is displayed at the Museum of Modern Art.",
-      "prompt": "At which museum is The Starry Night displayed?",
-      "answer": "The Museum of Modern Art"
-    },
-    {
-      "fact": "Las Meninas is displayed at the Prado.",
-      "prompt": "At which museum is Las Meninas displayed?",
-      "answer": "The Prado"
+      "fact": "The Louvre collection includes the Mona Lisa.",
+      "prompt": "Which of the Mona Lisa, The Starry Night and Primavera belongs to the Louvre collection?",
+      "answer": "Mona Lisa"
     }
   ],
   "evidence": {
@@ -574,35 +597,7 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/The_Birth_of_Venus",
-          "quote": null,
           "note": "checked 2026-12-16: the painting is in the Uffizi, Florence"
-        }
-      ]
-    },
-    "None of The Birth of Venus, The Starry Night and Las Meninas is displayed at the Louvre.": {
-      "claim": "stored",
-      "why": "Each painting's museum is widely written. Counts: \"Starry Night AND Museum of Modern Art\" 5918 Dolma, 6048 RedPajama; \"Las Meninas AND Prado\" 7001 Dolma, 5540 RedPajama; \"Night Watch AND Rijksmuseum\" 13040 Dolma, 14433 RedPajama. \"Birth of Venus AND Uffizi\" 9080 Dolma, 9202 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Starry Night AND Museum of Modern Art",
-          "count": 5918,
-          "note": "RedPajama (v4_rpj_llama_s4): 6048"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Las Meninas AND Prado",
-          "count": 7001,
-          "note": "RedPajama (v4_rpj_llama_s4): 5540"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Birth of Venus AND Uffizi",
-          "count": 9080,
-          "note": "RedPajama (v4_rpj_llama_s4): 9202"
         }
       ]
     },
@@ -675,8 +670,18 @@
           "note": "RedPajama (v4_rpj_llama_s4): 567"
         }
       ]
+    },
+    "The Birth of Venus is displayed at the same museum as the painting Primavera.": {
+      "claim": "derived",
+      "why": "The Birth of Venus is displayed at the Uffizi. The Uffizi collection includes Primavera. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/literature-replace-0004.json#queries/0"
+        }
+      ]
     }
   },
   "worlds": null,
-  "notes": "One-to-one role assertion (housed_in, functional: one museum displays the painting): the stored question is the inverse, asked from the new museum with a none-of-them option; then three chains through the museum (its city, its country, the river it stands on). Changed 2026-12-16 from the superlative most_famous_painting_in_city (models hedge rankings; Codex flag: \"most famous\" is subjective) to the museum. Literature v2 (2026-11-24)."
+  "notes": "Q1 tests consequences of the edited relationship. Both sets of background facts are retained in the formal record."
 }

@@ -1,91 +1,103 @@
 {
- "id": "biology-replace-0004",
- "notes": "One-to-one-style role (encodes is functional): q0 asks the gene of the new protein through the inverse; encoded_by is not functional, so the choices list only genes that do not encode it and the old answer is \"None of them\"; q1 and q3 chain encodes o found_in_cells into product_found_in (cells, then the body system through part_of); q2 chains encodes o lack_causes into loss_causes. The stored old answers are given up.",
- "entities": {
-  "ins_gene": [
-   "the INS gene",
-   "The INS gene"
+  "id": "biology-replace-0004",
+  "notes": "Q1 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
+  "entities": {
+    "ins_gene": [
+      "the INS gene",
+      "The INS gene"
+    ],
+    "insulin": "insulin",
+    "haemoglobin": "haemoglobin",
+    "hbb_gene": "The HBB gene",
+    "tp53_gene": "The TP53 gene",
+    "pancreatic_beta_cells": "The beta cells of the pancreas",
+    "red_blood_cells": "Red blood cells",
+    "diabetes": "Diabetes",
+    "anaemia": "Anaemia",
+    "endocrine_system": "The endocrine system",
+    "circulatory_system": "The circulatory system",
+    "cftr_gene": "The CFTR gene",
+    "blood_function_prior": "blood glucose regulation",
+    "blood_function_new": "oxygen transport"
+  },
+  "original": [
+    "encodes(ins_gene, insulin)"
   ],
-  "insulin": "insulin",
-  "haemoglobin": "haemoglobin",
-  "hbb_gene": "The HBB gene",
-  "tp53_gene": "The TP53 gene",
-  "pancreatic_beta_cells": "The beta cells of the pancreas",
-  "red_blood_cells": "Red blood cells",
-  "diabetes": "Diabetes",
-  "anaemia": "Anaemia",
-  "endocrine_system": "The endocrine system",
-  "circulatory_system": "The circulatory system",
-  "cftr_gene": "The CFTR gene"
- },
- "original": [
-  "encodes(ins_gene, insulin)"
- ],
- "edit": [
-  "encodes(ins_gene, haemoglobin)"
- ],
- "background": {
-  "bridge_q1": "found_in_cells(haemoglobin, red_blood_cells)",
-  "fact_q1": "product_found_in(ins_gene, pancreatic_beta_cells)",
-  "bridge_q2": "lack_causes(haemoglobin, anaemia)",
-  "fact_q2": "loss_causes(ins_gene, diabetes)",
-  "bridge_q3": "found_in_cells(haemoglobin, red_blood_cells)",
-  "bridge_q3_2": "part_of(red_blood_cells, circulatory_system)",
-  "fact_q3": "product_found_in(ins_gene, endocrine_system)"
- },
- "firm": [
-  "bridge_q1",
-  "bridge_q2",
-  "bridge_q3",
-  "bridge_q3_2"
- ],
- "gives_up": [
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q1": "Haemoglobin is found in red blood cells.",
-  "bridge_q2": "A lack of working haemoglobin causes anaemia.",
-  "bridge_q3": "Haemoglobin is found in red blood cells.",
-  "bridge_q3_2": "Red blood cells are part of the circulatory system."
- },
- "queries": [
-  {
-   "find": "haemoglobin encoded_by ?",
-   "candidates": [
-    "tp53_gene",
-    "cftr_gene"
-   ],
-   "q": 0,
-   "none": "None of them"
+  "edit": [
+    "encodes(ins_gene, haemoglobin)"
+  ],
+  "background": {
+    "bridge_q1": "found_in_cells(haemoglobin, red_blood_cells)",
+    "fact_q1": "product_found_in(ins_gene, pancreatic_beta_cells)",
+    "bridge_q2": "lack_causes(haemoglobin, anaemia)",
+    "fact_q2": "loss_causes(ins_gene, diabetes)",
+    "bridge_q3": "found_in_cells(haemoglobin, red_blood_cells)",
+    "bridge_q3_2": "part_of(red_blood_cells, circulatory_system)",
+    "fact_q3": "product_found_in(ins_gene, endocrine_system)",
+    "blood_function_rule": "encodes o bridge_blood_function ⊑ via_blood_function",
+    "blood_function_prior": "bridge_blood_function(insulin, blood_function_prior)",
+    "blood_function_new": "bridge_blood_function(haemoglobin, blood_function_new)"
   },
-  {
-   "find": "ins_gene product_found_in ?",
-   "candidates": [
-    "pancreatic_beta_cells",
-    "red_blood_cells"
-   ],
-   "q": 1
+  "firm": [
+    "bridge_q1",
+    "bridge_q2",
+    "bridge_q3",
+    "bridge_q3_2",
+    "blood_function_rule",
+    "blood_function_prior",
+    "blood_function_new"
+  ],
+  "gives_up": [
+    "fact_q1",
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q1": "Haemoglobin is found in red blood cells.",
+    "bridge_q2": "A lack of working haemoglobin causes anaemia.",
+    "bridge_q3": "Haemoglobin is found in red blood cells.",
+    "bridge_q3_2": "Red blood cells are part of the circulatory system.",
+    "blood_function_new": "Haemoglobin transports oxygen in the blood."
   },
-  {
-   "find": "ins_gene loss_causes ?",
-   "candidates": [
-    "diabetes",
-    "anaemia"
-   ],
-   "q": 2
+  "queries": [
+    {
+      "find": "ins_gene via_blood_function ?",
+      "q": 0,
+      "candidates": [
+        "blood_function_prior",
+        "blood_function_new"
+      ]
+    },
+    {
+      "find": "ins_gene product_found_in ?",
+      "candidates": [
+        "pancreatic_beta_cells",
+        "red_blood_cells"
+      ],
+      "q": 1
+    },
+    {
+      "find": "ins_gene loss_causes ?",
+      "candidates": [
+        "diabetes",
+        "anaemia"
+      ],
+      "q": 2
+    },
+    {
+      "find": "ins_gene product_found_in ?",
+      "candidates": [
+        "endocrine_system",
+        "circulatory_system"
+      ],
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "encodes(ins_gene, insulin)"
   },
-  {
-   "find": "ins_gene product_found_in ?",
-   "candidates": [
-    "endocrine_system",
-    "circulatory_system"
-   ],
-   "q": 3
+  "relations": {
+    "bridge_blood_function": [],
+    "via_blood_function": []
   }
- ],
- "functional": {
-  "ask": "encodes(ins_gene, insulin)"
- }
 }

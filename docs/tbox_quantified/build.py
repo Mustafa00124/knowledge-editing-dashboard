@@ -43,7 +43,8 @@ def build(rid, pair, base):
         context = x['context']+' ' if x.get('context') else ''
         prompt = context + f'What does the rule imply about whether {case} is {target}?'
         gold = dict(original_answer=UNK if is_rev else None,new_answer=NO)
-        variants = [dict(format='choice',prompt=prompt,options=options,**gold),
+        choice_prompt = prompt + ' Choose one: ' + ' / '.join(options) + '.'
+        variants = [dict(format='choice',prompt=choice_prompt,options=options,**gold),
                     dict(format='yes_no',prompt=context+f'Does the rule exclude the possibility that {case} is {target}?',polarity='new',original_answer='no' if is_rev else None,new_answer='yes'),
                     dict(format='yes_no',prompt=context+f'Is it consistent with the rule for {case} to be {target}?',polarity='old',original_answer='yes' if is_rev else None,new_answer='no')]
         if i==4:

@@ -1,63 +1,91 @@
 {
- "id": "technology-replace-0004",
- "notes": "",
- "entities": {
-  "playstation_2": "the PlayStation 2",
-  "microsoft": "Microsoft",
-  "sony": "Sony",
-  "xbox_360": "The Xbox 360",
-  "redmond": "Redmond",
-  "tokyo": "Tokyo",
-  "united_states": "The United States",
-  "japan": "Japan"
- },
- "original": [
-  "best_selling_console_of(playstation_2, sony)"
- ],
- "edit": [
-  "best_selling_console_of(playstation_2, microsoft)"
- ],
- "background": {
-  "fact_q0": "has_best_selling_console(microsoft, xbox_360)",
-  "fact_q1": "console_made_by(playstation_2, sony)",
-  "bridge_q2": "headquartered_city(microsoft, redmond)",
-  "fact_q2": "maker_headquartered_in(playstation_2, tokyo)",
-  "bridge_q3": "based_in_country(microsoft, united_states)",
-  "fact_q3": "maker_based_in(playstation_2, japan)"
- },
- "firm": [
-  "bridge_q2",
-  "bridge_q3"
- ],
- "gives_up": [
-  "fact_q0",
-  "fact_q1",
-  "fact_q2",
-  "fact_q3"
- ],
- "bridge_refs": {
-  "bridge_q2": "Microsoft is headquartered in Redmond.",
-  "bridge_q3": "Microsoft is an American company."
- },
- "queries": [
-  {
-   "find": "microsoft has_best_selling_console ?",
-   "q": 0
+  "id": "technology-replace-0004",
+  "notes": "Q1, Q2 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
+  "entities": {
+    "playstation_2": "the PlayStation 2",
+    "microsoft": "Microsoft",
+    "sony": "Sony",
+    "xbox_360": "The Xbox 360",
+    "redmond": "Redmond",
+    "tokyo": "Tokyo",
+    "united_states": "The United States",
+    "japan": "Japan",
+    "maker_currency_prior": "Japanese yen",
+    "maker_currency_new": "US dollar",
+    "maker_software_prior": "Xperia",
+    "maker_software_new": "Surface"
   },
-  {
-   "find": "playstation_2 console_made_by ?",
-   "q": 1
+  "original": [
+    "best_selling_console_of(playstation_2, sony)"
+  ],
+  "edit": [
+    "best_selling_console_of(playstation_2, microsoft)"
+  ],
+  "background": {
+    "bridge_q2": "headquartered_city(microsoft, redmond)",
+    "fact_q2": "maker_headquartered_in(playstation_2, tokyo)",
+    "bridge_q3": "based_in_country(microsoft, united_states)",
+    "fact_q3": "maker_based_in(playstation_2, japan)",
+    "maker_currency_rule": "best_selling_console_of o bridge_maker_currency ⊑ via_maker_currency",
+    "maker_currency_prior": "bridge_maker_currency(sony, maker_currency_prior)",
+    "maker_currency_new": "bridge_maker_currency(microsoft, maker_currency_new)",
+    "maker_software_rule": "best_selling_console_of o bridge_maker_software ⊑ via_maker_software",
+    "maker_software_prior": "bridge_maker_software(sony, maker_software_prior)",
+    "maker_software_new": "bridge_maker_software(microsoft, maker_software_new)"
   },
-  {
-   "find": "playstation_2 maker_headquartered_in ?",
-   "q": 2
+  "firm": [
+    "bridge_q2",
+    "bridge_q3",
+    "maker_currency_rule",
+    "maker_currency_prior",
+    "maker_currency_new",
+    "maker_software_rule",
+    "maker_software_prior",
+    "maker_software_new"
+  ],
+  "gives_up": [
+    "fact_q2",
+    "fact_q3"
+  ],
+  "bridge_refs": {
+    "bridge_q2": "Microsoft is headquartered in Redmond.",
+    "bridge_q3": "Microsoft is an American company.",
+    "maker_currency_new": "Microsoft is headquartered in Redmond, which uses the US dollar.",
+    "maker_software_new": "Microsoft makes the Surface line."
   },
-  {
-   "find": "playstation_2 maker_based_in ?",
-   "q": 3
+  "queries": [
+    {
+      "find": "playstation_2 via_maker_currency ?",
+      "q": 0,
+      "candidates": [
+        "maker_currency_prior",
+        "maker_currency_new"
+      ]
+    },
+    {
+      "find": "playstation_2 via_maker_software ?",
+      "q": 1,
+      "candidates": [
+        "maker_software_prior",
+        "maker_software_new"
+      ]
+    },
+    {
+      "find": "playstation_2 maker_headquartered_in ?",
+      "q": 2
+    },
+    {
+      "find": "playstation_2 maker_based_in ?",
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "best_selling_console_of(playstation_2, sony)"
+  },
+  "relations": {
+    "bridge_maker_currency": [],
+    "via_maker_currency": [],
+    "bridge_maker_software": [],
+    "via_maker_software": []
   }
- ],
- "functional": {
-  "ask": "best_selling_console_of(playstation_2, sony)"
- }
 }

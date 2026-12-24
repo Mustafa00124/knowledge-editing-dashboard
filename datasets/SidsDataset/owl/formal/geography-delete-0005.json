@@ -1,5 +1,5 @@
 {
-  "notes": "Delete: the stands_in fact goes and nothing is added. q0 is the time zone grain (stands_in o in_time_zone), through Seattle. q2 needs a place to lie in one hemisphere only; located_in is many-valued, so it is the firm rule \"two hemispheres a place lies in are the same\", as in the revision record (not in RELATIONS.md or CONCEPTS.md).",
+  "notes": "Remove the original assertion. Preserve independent bridge facts about its former object.",
   "entities": {
     "space_needle": "the Space Needle",
     "seattle": "Seattle",
@@ -9,7 +9,9 @@
     "pacific_time_zone": [
       "the Pacific Time Zone",
       "Pacific Time"
-    ]
+    ],
+    "united_states": "United States",
+    "january_offset_prior": "UTC−08:00"
   },
   "original": [
     "stands_in(space_needle, seattle)"
@@ -23,23 +25,28 @@
       "southern_hemisphere : Hemisphere",
       "located_in(?x, ?a), Hemisphere(?a), located_in(?x, ?b), Hemisphere(?b) -> same(?a, ?b)"
     ],
-    "bridge_q0": "in_time_zone(seattle, pacific_time_zone)"
+    "bridge_q0": "located_in(seattle, united_states)",
+    "january_offset_prior": "bridge_january_offset(seattle, january_offset_prior)",
+    "january_offset_rule": "stands_in o bridge_january_offset ⊑ via_january_offset"
   },
   "firm": [
     "bridge_q0",
     "bridge_q1",
     "bridge_q2",
-    "hemispheres"
+    "hemispheres",
+    "january_offset_prior",
+    "january_offset_rule"
   ],
   "bridge_refs": {
-    "bridge_q0": "Seattle is in the Pacific Time Zone.",
+    "bridge_q0": "Seattle is in the United States.",
     "bridge_q1": "Seattle is located in North America.",
-    "bridge_q2": "Seattle is located in the Northern Hemisphere."
+    "bridge_q2": "Seattle is located in the Northern Hemisphere.",
+    "january_offset_prior": "Seattle observes UTC−08:00 in January."
   },
   "queries": [
     {
       "q": 0,
-      "find": "space_needle in_time_zone ?"
+      "find": "space_needle located_in ?"
     },
     {
       "q": 1,
@@ -50,12 +57,19 @@
       "find": "space_needle located_in ?"
     },
     {
+      "find": "space_needle via_january_offset ?",
       "q": 3,
-      "find": "space_needle located_in ?"
+      "candidates": [
+        "january_offset_prior"
+      ]
     }
   ],
   "functional": {
     "ask": "stands_in(space_needle, seattle)"
   },
-  "id": "geography-delete-0005"
+  "id": "geography-delete-0005",
+  "relations": {
+    "bridge_january_offset": [],
+    "via_january_offset": []
+  }
 }

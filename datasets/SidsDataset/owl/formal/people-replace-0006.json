@@ -1,6 +1,6 @@
 {
   "id": "people-replace-0006",
-  "notes": "Many-valued role: the record's functional question says the old study place still holds, so the old value stays as a firm fact (old_value_stays) with its place bridges. The record asks \"in which city / country / island / continent\" with the old place as the original answer and the new place as the new answer; after the edit both are true, so the finds are not exclusive (the new answer follows, the old one follows too). See report. Exclusive at the grain asked: the edit retracts the old value (not educated_in(mahatma_gandhi, london)).",
+  "notes": "Q1 use role chains with both original and revised bridges. The first link changes with the edit. The other links are fixed.",
   "entities": {
     "mahatma_gandhi": "Mahatma Gandhi",
     "tokyo": "Tokyo",
@@ -10,7 +10,9 @@
     "great_britain": "Great Britain",
     "honshu": "Honshu",
     "europe": "Europe",
-    "asia": "Asia"
+    "asia": "Asia",
+    "study_currency_prior": "pound sterling",
+    "study_currency_new": "Japanese yen"
   },
   "original": [
     "educated_in(mahatma_gandhi, london)"
@@ -26,7 +28,10 @@
     "bridge_q1": "located_in(tokyo, japan)",
     "bridge_q2": "located_in(tokyo, honshu)",
     "bridge_q3": "located_in(tokyo, japan)",
-    "bridge_q3_1": "located_in(japan, asia)"
+    "bridge_q3_1": "located_in(japan, asia)",
+    "study_currency_rule": "educated_in o bridge_study_currency ⊑ via_study_currency",
+    "study_currency_prior": "bridge_study_currency(london, study_currency_prior)",
+    "study_currency_new": "bridge_study_currency(tokyo, study_currency_new)"
   },
   "firm": [
     "pre_q1",
@@ -35,19 +40,26 @@
     "bridge_q1",
     "bridge_q2",
     "bridge_q3",
-    "bridge_q3_1"
+    "bridge_q3_1",
+    "study_currency_rule",
+    "study_currency_prior",
+    "study_currency_new"
   ],
   "bridge_refs": {
     "bridge_q1": "Tokyo is in Japan.",
     "bridge_q2": "Tokyo is on the island of Honshu.",
     "bridge_q3": "Tokyo is in Japan.",
-    "bridge_q3_1": "Japan is in Asia."
+    "bridge_q3_1": "Japan is in Asia.",
+    "study_currency_new": "Tokyo uses the Japanese yen."
   },
   "queries": [
     {
+      "find": "mahatma_gandhi via_study_currency ?",
       "q": 0,
-      "find": "mahatma_gandhi lived_in ?",
-      "exclusive": false
+      "candidates": [
+        "study_currency_prior",
+        "study_currency_new"
+      ]
     },
     {
       "q": 1,
@@ -67,5 +79,9 @@
   ],
   "functional": {
     "ask": "educated_in(mahatma_gandhi, london)"
+  },
+  "relations": {
+    "bridge_study_currency": [],
+    "via_study_currency": []
   }
 }

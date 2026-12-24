@@ -1,48 +1,72 @@
 {
- "id": "physics-delete-0004",
- "notes": "Superlative 1:1 role (functional, with the inverse has_brightest_star): q0 through the inverse, q1 through the subproperty located_in, q2 and q3 chains through the constellation (represents, contains). Contraction: the old bridges stay, so nothing follows once the fact is gone.",
- "entities": {
-  "adhara": "adhara",
-  "canis_major": "Canis Major",
-  "great_dog": "A great dog",
-  "sirius": "Sirius"
- },
- "original": [
-  "brightest_star_in(sirius, canis_major)"
- ],
- "edit": [],
- "background": {
-  "bridge_q2": "represents(canis_major, great_dog)",
-  "bridge_q3": "contains(canis_major, adhara)"
- },
- "firm": [
-  "bridge_q2",
-  "bridge_q3"
- ],
- "bridge_refs": {
-  "bridge_q2": "Canis Major represents a great dog.",
-  "bridge_q3": "Adhara is in Canis Major."
- },
- "queries": [
-  {
-   "find": "canis_major has_brightest_star ?",
-   "q": 0
+  "id": "physics-delete-0004",
+  "notes": "Remove the original assertion. Preserve independent bridge facts about its former object.",
+  "entities": {
+    "adhara": "adhara",
+    "canis_major": "Canis Major",
+    "great_dog": "A great dog",
+    "sirius": "Sirius",
+    "iau_abbreviation_prior": "CMa",
+    "latin_name_length_prior": "two words"
   },
-  {
-   "find": "sirius located_in ?",
-   "q": 1
+  "original": [
+    "brightest_star_in(sirius, canis_major)"
+  ],
+  "edit": [],
+  "background": {
+    "bridge_q2": "represents(canis_major, great_dog)",
+    "bridge_q3": "contains(canis_major, adhara)",
+    "iau_abbreviation_prior": "bridge_iau_abbreviation(canis_major, iau_abbreviation_prior)",
+    "iau_abbreviation_rule": "brightest_star_in o bridge_iau_abbreviation ⊑ via_iau_abbreviation",
+    "latin_name_length_prior": "bridge_latin_name_length(canis_major, latin_name_length_prior)",
+    "latin_name_length_rule": "brightest_star_in o bridge_latin_name_length ⊑ via_latin_name_length"
   },
-  {
-   "find": "sirius in_constellation_representing ?",
-   "q": 2
+  "firm": [
+    "bridge_q2",
+    "bridge_q3",
+    "iau_abbreviation_prior",
+    "iau_abbreviation_rule",
+    "latin_name_length_prior",
+    "latin_name_length_rule"
+  ],
+  "bridge_refs": {
+    "bridge_q2": "Canis Major represents a great dog.",
+    "bridge_q3": "Adhara is in Canis Major.",
+    "iau_abbreviation_prior": "Canis Major is abbreviated CMa.",
+    "latin_name_length_prior": "The Latin name Canis Major contains two words."
   },
-  {
-   "ask": "shares_constellation_with(sirius, adhara)",
-   "mode": "follows",
-   "q": 3
+  "queries": [
+    {
+      "find": "sirius via_iau_abbreviation ?",
+      "q": 0,
+      "candidates": [
+        "iau_abbreviation_prior"
+      ]
+    },
+    {
+      "find": "sirius via_latin_name_length ?",
+      "q": 1,
+      "candidates": [
+        "latin_name_length_prior"
+      ]
+    },
+    {
+      "find": "sirius in_constellation_representing ?",
+      "q": 2
+    },
+    {
+      "ask": "shares_constellation_with(sirius, adhara)",
+      "mode": "follows",
+      "q": 3
+    }
+  ],
+  "functional": {
+    "ask": "brightest_star_in(sirius, canis_major)"
+  },
+  "relations": {
+    "bridge_iau_abbreviation": [],
+    "via_iau_abbreviation": [],
+    "bridge_latin_name_length": [],
+    "via_latin_name_length": []
   }
- ],
- "functional": {
-  "ask": "brightest_star_in(sirius, canis_major)"
- }
 }

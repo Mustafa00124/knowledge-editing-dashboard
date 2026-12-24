@@ -1,17 +1,17 @@
 {
   "id": "chemistry-delete-0007",
-  "notes": "",
+  "notes": "Contraction of the original assertion. No replacement is added.",
   "entities": {
-    "nylon": "nylon",
-    "united_states": "the United States",
-    "dupont": "DuPont",
-    "washington_d_c": "Washington, D.C.",
-    "nylon_invented_at_other": null,
-    "dupont_located_in_other": null,
-    "at_dupont": "At DuPont"
+    "ozone": "ozone",
+    "oxygen": "Oxygen",
+    "eight": "8",
+    "sixteen": "16",
+    "not_old": "An element whose atomic number is not 8",
+    "ozone_other": null,
+    "oxygen_other": null
   },
   "original": [
-    "invented_in_country(nylon, united_states)"
+    "made_of_atomic_number(ozone, eight)"
   ],
   "edit": [],
   "premises": [
@@ -19,16 +19,12 @@
     "premise_2"
   ],
   "background": {
-    "premise_1": "invented_at(nylon, dupont)",
-    "premise_2": "located_in(dupont, united_states)",
-    "countries": "united_states : Country",
-    "one_country": "invented_in_country(?p, ?a), Country(?a), invented_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-    "old_capital": "has_capital(united_states, washington_d_c)"
+    "premise_1": "made_of(ozone, oxygen)",
+    "premise_2": "atomic_number(oxygen, eight)",
+    "one_value": "made_of_atomic_number(ozone, ?x), made_of_atomic_number(ozone, ?y) -> same(?x, ?y)"
   },
   "firm": [
-    "countries",
-    "one_country",
-    "old_capital"
+    "one_value"
   ],
   "worlds": {
     "w1": {
@@ -45,54 +41,98 @@
     }
   },
   "bridge_refs": {
-    "premise_1": "Nylon was invented at DuPont's Experimental Station.",
-    "premise_2": "DuPont's Experimental Station is in the United States.",
-    "q1.given.0": "Nylon was invented at DuPont's Experimental Station.",
-    "q2.given.0": "DuPont's Experimental Station is in the United States."
+    "premise_1": "Ozone is made of oxygen.",
+    "premise_2": "Oxygen has atomic number 8.",
+    "q1.given.0": "Ozone is made of oxygen.",
+    "q2.given.0": "Oxygen has atomic number 8."
   },
   "queries": [
     {
+      "q": 0,
       "ask": [
-        "invented_at(nylon, dupont)",
-        "located_in(dupont, united_states)"
-      ],
-      "q": 0
+        "made_of(ozone, oxygen)",
+        "atomic_number(oxygen, eight)"
+      ]
     },
     {
+      "q": 1,
       "given": [
-        "invented_at(nylon, dupont)"
+        "made_of(ozone, oxygen)"
       ],
-      "find": "dupont located_in ?",
+      "find": "oxygen atomic_number ?",
+      "candidates": [
+        "eight",
+        "sixteen"
+      ],
       "worlds": [
         "w2"
-      ],
-      "candidates": [
-        "united_states"
-      ],
-      "q": 1
+      ]
     },
     {
-      "find": "nylon : ?",
+      "q": 2,
+      "find": "ozone : ?",
       "choices": {
-        "at_dupont": "invented_at value dupont"
+        "oxygen": "made_of value oxygen",
+        "not_old": "made_of some (not (atomic_number value eight))"
       },
       "given": [
-        "located_in(dupont, united_states)"
+        "atomic_number(oxygen, eight)"
       ],
       "worlds": [
         "w1"
-      ],
-      "q": 2
+      ]
     },
     {
-      "find": "nylon invented_in_country/has_capital ?",
-      "candidates": [
-        "washington_d_c"
-      ],
-      "q": 3
+      "q": 3,
+      "not_checked": "fol (arithmetic): electron count"
     }
   ],
   "functional": {
-    "ask": "invented_in_country(nylon, united_states)"
+    "ask": "made_of_atomic_number(ozone, eight)"
+  },
+  "fol": {
+    "notes": "Electron count only: the atomic number of the element the substance is made of is the model's belief (the edit changes it), so element_of and atomic_number are uninterpreted; the rule that a neutral atom has as many electrons as its atomic number is firm. Both worlds keep the edit, so both give the new number.",
+    "decl": {
+      "sorts": {
+        "Element": null,
+        "Substance": null
+      },
+      "consts": {
+        "ozone": "Substance"
+      },
+      "funcs": {
+        "made_of": "Substance -> Element",
+        "atomic_number": "Element -> Int",
+        "electron_count": "Element -> Int"
+      },
+      "vars": {
+        "e": "Element"
+      }
+    },
+    "facts": {
+      "electron_rule": {
+        "says": "A neutral atom has as many electrons as its atomic number.",
+        "z3": "ForAll(e, electron_count(e) == atomic_number(e))"
+      }
+    },
+    "firm": [
+      "electron_rule"
+    ],
+    "original": [
+      "atomic_number(made_of(ozone)) == 8"
+    ],
+    "edit": [
+      "atomic_number(made_of(ozone)) == 16"
+    ],
+    "worlds": {
+      "w1": {},
+      "w2": {}
+    },
+    "queries": [
+      {
+        "q": 3,
+        "find": "electron_count(made_of(ozone))"
+      }
+    ]
   }
 }

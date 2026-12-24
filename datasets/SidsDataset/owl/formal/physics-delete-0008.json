@@ -1,99 +1,109 @@
 {
- "id": "physics-delete-0008",
- "notes": "Belief set revision on discovered_in_nation. The original follows from premise 1 (discovered_at) and premise 2 (located_in) through the discovered_at o located_in chain into discovered_in_nation. A discovery or work has one country here: the firm rule one_country (with the countries typed) makes the new country contradict a kept premise pair. w1: premise 1 gives way (some other place); w2: premise 2 gives way (the place is in some other country). q0 joint, q1 conditional on premise 1 (w2), q2 conditional on premise 2 (w1), q3 forward through has_capital. Contraction: the original goes and nothing is added, so no world keeps it.",
- "entities": {
-  "bath": null,
-  "england": "England",
-  "in_place": "At Bath",
-  "london": "London",
-  "outside_old": "outside old",
-  "uranus": "Uranus"
- },
- "original": [
-  "discovered_in_nation(uranus, england)"
- ],
- "edit": [],
- "premises": [
-  "premise_1",
-  "premise_2"
- ],
- "background": {
-  "premise_1": "discovered_at(uranus, bath)",
-  "premise_2": "located_in(bath, england)",
-  "countries": "england : Country",
-  "one_country": "discovered_in_nation(?p, ?a), Country(?a), discovered_in_nation(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_fwd": "has_capital(england, london)"
- },
- "firm": [
-  "countries",
-  "one_country",
-  "old_fwd"
- ],
- "worlds": {
-  "w1": {
-   "note": "premise 1 gives way",
-   "gives_up": [
-    "premise_1"
-   ]
+  "id": "physics-delete-0008",
+  "notes": "Contraction of the original assertion. No replacement is added.",
+  "entities": {
+    "moon": "the Moon",
+    "earth": "The Earth",
+    "solid_rock": "A solid rocky surface",
+    "no_solid_surface": "No solid surface",
+    "other_kind": "A planet with no solid surface",
+    "giant": "A giant planet",
+    "terrestrial": "A terrestrial planet",
+    "moon_other": null,
+    "earth_other": null
   },
-  "w2": {
-   "note": "premise 2 gives way",
-   "gives_up": [
+  "original": [
+    "orbits_planet_with_surface(moon, solid_rock)"
+  ],
+  "edit": [],
+  "premises": [
+    "premise_1",
     "premise_2"
-   ]
+  ],
+  "background": {
+    "premise_1": "orbits(moon, earth)",
+    "premise_2": "has_surface_kind(earth, solid_rock)",
+    "one_value": "orbits_planet_with_surface(moon, ?x), orbits_planet_with_surface(moon, ?y) -> same(?x, ?y)",
+    "one_surface": "has_surface_kind(?p, ?x), has_surface_kind(?p, ?y) -> same(?x, ?y)",
+    "back_rule": "orbits(?m, ?p), orbits_planet_with_surface(?m, ?s) -> has_surface_kind(?p, ?s)",
+    "rocky_kind": "has_surface_kind(?p, solid_rock) -> TerrestrialPlanet(?p)",
+    "gas_kind": "has_surface_kind(?p, no_solid_surface) -> GiantPlanet(?p)",
+    "kinds_disjoint": "GiantPlanet disjoint TerrestrialPlanet"
+  },
+  "firm": [
+    "one_value",
+    "one_surface",
+    "back_rule",
+    "rocky_kind",
+    "gas_kind",
+    "kinds_disjoint"
+  ],
+  "worlds": {
+    "w1": {
+      "note": "premise 1 gives way",
+      "gives_up": [
+        "premise_1"
+      ]
+    },
+    "w2": {
+      "note": "premise 2 gives way",
+      "gives_up": [
+        "premise_2"
+      ]
+    }
+  },
+  "bridge_refs": {
+    "premise_1": "The Moon orbits the Earth.",
+    "premise_2": "The Earth has a solid rocky surface.",
+    "q1.given.0": "The Moon orbits the Earth.",
+    "q2.given.0": "The Earth has a solid rocky surface."
+  },
+  "queries": [
+    {
+      "q": 0,
+      "ask": [
+        "orbits(moon, earth)",
+        "has_surface_kind(earth, solid_rock)"
+      ]
+    },
+    {
+      "q": 1,
+      "given": [
+        "orbits(moon, earth)"
+      ],
+      "find": "earth has_surface_kind ?",
+      "candidates": [
+        "solid_rock",
+        "no_solid_surface"
+      ],
+      "worlds": [
+        "w2"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "moon : ?",
+      "choices": {
+        "earth": "orbits value earth",
+        "other_kind": "orbits some (has_surface_kind value no_solid_surface)"
+      },
+      "given": [
+        "has_surface_kind(earth, solid_rock)"
+      ],
+      "worlds": [
+        "w1"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "moon : ?",
+      "choices": {
+        "giant": "orbits some GiantPlanet",
+        "terrestrial": "orbits some TerrestrialPlanet"
+      }
+    }
+  ],
+  "functional": {
+    "ask": "orbits_planet_with_surface(moon, solid_rock)"
   }
- },
- "bridge_refs": {
-  "premise_1": "Uranus was discovered at Bath.",
-  "premise_2": "Bath is in England.",
-  "old_fwd": "The capital of England is London.",
-  "q1.given.0": "Uranus was discovered at Bath.",
-  "q2.given.0": "Bath is in England."
- },
- "queries": [
-  {
-   "ask": [
-    "discovered_at(uranus, bath)",
-    "located_in(bath, england)"
-   ],
-   "q": 0
-  },
-  {
-   "given": [
-    "discovered_at(uranus, bath)"
-   ],
-   "find": "bath located_in ?",
-   "worlds": [
-    "w2"
-   ],
-   "candidates": [
-    "england"
-   ],
-   "q": 1
-  },
-  {
-   "find": "uranus : ?",
-   "choices": {
-    "in_place": "discovered_at value bath",
-    "outside_old": "not (discovered_in_nation value england)"
-   },
-   "given": [
-    "located_in(bath, england)"
-   ],
-   "worlds": [
-    "w1"
-   ],
-   "q": 2
-  },
-  {
-   "find": "uranus discovered_in_nation/has_capital ?",
-   "candidates": [
-    "london"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "discovered_in_nation(uranus, england)"
- }
 }

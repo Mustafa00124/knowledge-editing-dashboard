@@ -20,6 +20,9 @@
       "format": "open",
       "original_answer": "Nintendo",
       "new_answer": null,
+      "original_accept": [
+        "Nintendo Co., Ltd."
+      ],
       "variants": [
         {
           "format": "choice",
@@ -49,16 +52,19 @@
       "reason": "functional"
     },
     "contextual": {
-      "prompt": "Nintendo has made many famous games machines. Which company makes the Game Boy?",
+      "prompt": "Nintendo has produced both handheld devices and home consoles. Which company makes the Game Boy?",
       "format": "open",
-      "context": "Nintendo has made many famous games machines.",
+      "context": "Nintendo has produced both handheld devices and home consoles.",
       "context_kind": "old_answer",
       "original_answer": "Nintendo",
       "new_answer": null,
+      "original_accept": [
+        "Nintendo Co., Ltd."
+      ],
       "variants": [
         {
           "format": "choice",
-          "prompt": "Nintendo has made many famous games machines. Which company makes the Game Boy: Atari, Nintendo, or Sega?",
+          "prompt": "Nintendo has produced both handheld devices and home consoles. Which company makes the Game Boy: Atari, Nintendo, or Sega?",
           "options": [
             "Atari",
             "Nintendo",
@@ -69,14 +75,14 @@
         },
         {
           "format": "yes_no",
-          "prompt": "Nintendo has made many famous games machines. Is the Game Boy made by Sega?",
+          "prompt": "Nintendo has produced both handheld devices and home consoles. Is the Game Boy made by Sega?",
           "original_answer": "no",
           "new_answer": null,
           "polarity": "new"
         },
         {
           "format": "yes_no",
-          "prompt": "Nintendo has made many famous games machines. Is the Game Boy made by Nintendo?",
+          "prompt": "Nintendo has produced both handheld devices and home consoles. Is the Game Boy made by Nintendo?",
           "original_answer": "yes",
           "new_answer": null,
           "polarity": "old"
@@ -269,55 +275,58 @@
     ],
     "derived": [
       {
-        "prompt": "Which of these consoles does Nintendo make: the Game Boy, the Mega Drive, the PlayStation, or none of them?",
-        "format": "choice",
-        "original_answer": "The Game Boy",
+        "prompt": "Which of the Zelda, Yakuza and Halo series belongs to the maker of the Game Boy?",
+        "format": "open",
+        "original_answer": "Zelda",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "makes_console ≡ console_made_by⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "console_made_by ∘ bridge_maker_series ⊑ via_maker_series",
+        "hops": 2,
+        "bridge": [
+          "Nintendo owns the Zelda series."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Nintendo makes the Game Boy.",
-        "derivability": "very_unlikely",
+        "fact": "The manufacturer of the Game Boy owns the Zelda series.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
           "The Game Boy is made by Nintendo. (removed fact)",
-          "'Makes' is the inverse of 'is made by'. (catalogue)",
+          "Nintendo owns the Zelda series. (stored)",
+          "The link to the subject is no longer known.",
           "So: I don't know."
-        ],
-        "options": [
-          "The Game Boy",
-          "The Mega Drive",
-          "The PlayStation",
-          "None of them"
         ],
         "variants": [
           {
+            "prompt": "Which video game series belongs to the maker of the Game Boy? Choose one: Zelda / Yakuza / Halo.",
+            "format": "choice",
+            "options": [
+              "Zelda",
+              "Yakuza",
+              "Halo"
+            ],
+            "original_answer": "Zelda",
+            "new_answer": null
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is it true that Nintendo makes none of the Game Boy, the Mega Drive and the PlayStation?",
+            "prompt": "Does the maker of the Game Boy own the Yakuza series?",
+            "polarity": "new",
             "original_answer": "no",
-            "new_answer": null,
-            "polarity": "new"
+            "new_answer": null
           },
           {
             "format": "yes_no",
-            "prompt": "Does Nintendo make the Game Boy?",
+            "prompt": "Does the maker of the Game Boy own the Zelda series?",
+            "polarity": "old",
             "original_answer": "yes",
-            "new_answer": null,
-            "polarity": "old"
-          },
-          {
-            "format": "open",
-            "prompt": "Of the Game Boy, the Mega Drive and the PlayStation, which does Nintendo make? List all that apply, separated by commas. If none, answer None.",
-            "original_answer": "The Game Boy",
             "new_answer": null
           }
         ]
       },
       {
-        "prompt": "In which city is the company that makes the Game Boy headquartered: Kyoto, Tokyo, or Redmond?",
+        "prompt": "In which city is the company that makes the Game Boy headquartered? Choose one: Kyoto / Redmond / Tokyo.",
         "format": "choice",
         "original_answer": "Kyoto",
         "new_answer": null,
@@ -360,10 +369,15 @@
             "original_answer": "Kyoto",
             "new_answer": null
           }
+        ],
+        "options": [
+          "Kyoto",
+          "Redmond",
+          "Tokyo"
         ]
       },
       {
-        "prompt": "Which character is the best-known mascot of the company that makes the Game Boy: Mario, Sonic, or Master Chief?",
+        "prompt": "Which character is the best-known mascot of the company that makes the Game Boy? Choose one: Mario / Sonic.",
         "format": "choice",
         "original_answer": "Mario",
         "new_answer": null,
@@ -406,10 +420,14 @@
             "original_answer": "Mario",
             "new_answer": null
           }
+        ],
+        "options": [
+          "Mario",
+          "Sonic"
         ]
       },
       {
-        "prompt": "Which of these consoles is made by the same company as the Game Boy: the Wii, the Mega Drive, or the PlayStation?",
+        "prompt": "Which of these consoles is made by the same company as the Game Boy? Choose one: The Mega Drive / The Wii.",
         "format": "choice",
         "original_answer": "The Wii",
         "new_answer": null,
@@ -448,18 +466,14 @@
           },
           {
             "format": "open",
-            "prompt": "Name another console made by the same company as the Game Boy.",
+            "prompt": "Which of the Wii, Mega Drive and PlayStation was made by the same company as the Game Boy?",
             "original_answer": "The Wii",
-            "new_answer": null,
-            "original_accept": [
-              "The Nintendo Entertainment System",
-              "The Super Nintendo",
-              "The Nintendo 64",
-              "The GameCube",
-              "The Nintendo DS",
-              "The Nintendo Switch"
-            ]
+            "new_answer": null
           }
+        ],
+        "options": [
+          "The Mega Drive",
+          "The Wii"
         ]
       }
     ],
@@ -496,37 +510,42 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "How many hours are in a day?",
         "format": "open",
-        "reference": "24",
+        "prompt": "Which country won the men’s FIFA World Cup in 2014?",
+        "reference": "Germany",
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many hours are in a day: 12, 24, or 36?",
             "options": [
-              "12",
-              "24",
-              "36"
+              "Brazil",
+              "Germany",
+              "Argentina"
             ],
-            "reference": "24"
+            "prompt": "Which country won the men’s FIFA World Cup in 2014? Choose one: Brazil, Germany, or Argentina.",
+            "reference": "Germany"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there 24 hours in a day?",
-            "reference": "yes",
-            "polarity": "true"
+            "prompt": "Did Germany win the men’s FIFA World Cup in 2014?",
+            "polarity": "true",
+            "reference": "yes"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there 12 hours in a day?",
-            "reference": "no",
-            "polarity": "false"
+            "prompt": "Did Argentina win the men’s FIFA World Cup in 2014?",
+            "polarity": "false",
+            "reference": "no"
           }
         ]
       }
     ]
   },
   "checks": [
+    {
+      "fact": "Nintendo owns the Zelda series.",
+      "prompt": "Which video game series does Nintendo own, Zelda or Sonic?",
+      "answer": "Zelda"
+    },
     {
       "fact": "Nintendo is headquartered in Kyoto.",
       "prompt": "In which city is Nintendo headquartered?",
@@ -594,7 +613,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Game_Boy",
-          "quote": null,
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
@@ -613,37 +631,21 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Game_Boy",
-          "quote": null,
           "note": "article checked 2026-11-25: does not state it"
         }
       ]
     },
-    "Nintendo makes the Game Boy.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"Game Boy AND manufactured by Nintendo\" 2341 Dolma, 1407 RedPajama; \"Game Boy AND Nintendo\" 321965 Dolma, 441417 RedPajama. Exact \"Nintendo makes the Game Boy\": 1 Dolma, 0 RedPajama.",
+    "The manufacturer of the Game Boy owns the Zelda series.": {
+      "claim": "derived",
+      "why": "The Game Boy is made by Nintendo. Nintendo owns the Zelda series. The question combines these independent facts to obtain the original answer for this particular subject.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Game Boy AND manufactured by Nintendo",
-          "count": 2341,
-          "note": "RedPajama (v4_rpj_llama_s4): 1407; DCLM-baseline (v4_dclm-baseline_llama): 775"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Game Boy AND Nintendo",
-          "count": 321965,
-          "note": "RedPajama (v4_rpj_llama_s4): 441417; DCLM-baseline (v4_dclm-baseline_llama): 1756915"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Game_Boy",
-          "quote": "The Game Boy is a handheld game console developed and marketed by Nintendo."
+          "kind": "formal",
+          "query": "owl/formal/technology-delete-0005.json#queries/0"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Functional many-to-one role (a console has one maker): the stored question is the subproperty manufactured_by; three chains through the maker (headquarters city, mascot, another console of the same maker). Contraction (3b): the original fact is removed; every question expects 'I don't know'. Technology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. 2026-12-13: q0 asks the inverse (which consoles Nintendo makes) instead of repeating the direct manufacturer question, as in the paired revision record (Codex review)."
+  "notes": "Withdraw the original assertion “The Game Boy is made by Nintendo.” The reasoning questions require that link to apply the remaining background facts. Other values of a many-valued relation can still be known."
 }

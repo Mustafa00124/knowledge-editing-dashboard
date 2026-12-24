@@ -295,12 +295,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "In which country is the Vorlan Spire located: the United States, South Africa, Canada, or Australia?",
+            "prompt": "In which country is the Vorlan Spire located? Choose one: Canada / Australia / South Africa / The United States.",
             "options": [
-              "The United States",
-              "South Africa",
               "Canada",
-              "Australia"
+              "Australia",
+              "South Africa",
+              "The United States"
             ],
             "original_answer": null,
             "new_answer": "South Africa"
@@ -347,11 +347,11 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "On which continent is the Vorlan Spire located: North America, Africa, Europe, or South America?",
+            "prompt": "On which continent is the Vorlan Spire located? Choose one: Europe / Africa / North America / South America.",
             "options": [
-              "North America",
-              "Africa",
               "Europe",
+              "Africa",
+              "North America",
               "South America"
             ],
             "original_answer": null,
@@ -374,7 +374,7 @@
         ]
       },
       {
-        "prompt": "Which hemisphere, north or south, is the Vorlan Spire in?",
+        "prompt": "In which hemisphere relative to the equator is the Vorlan Spire? Choose one: Northern Hemisphere / Southern Hemisphere.",
         "format": "choice",
         "original_answer": null,
         "new_answer": "Southern Hemisphere",
@@ -410,55 +410,73 @@
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "original_answer": null,
+            "prompt": "In which hemisphere relative to the equator is the Vorlan Spire?",
+            "new_answer": "Southern Hemisphere"
           }
+        ],
+        "options": [
+          "Northern Hemisphere",
+          "Southern Hemisphere"
         ]
       },
       {
-        "prompt": "In which city is the Vorlan Spire located?",
+        "prompt": "What is the official currency of the country containing the Vorlan Spire?",
         "format": "open",
         "original_answer": null,
-        "new_answer": "Cape Town",
-        "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "stands_in ⊑ located_in",
-        "hops": 1,
-        "bridge": [],
-        "bridge_in_prompt": false,
-        "fact": "The Vorlan Spire is located in Cape Town.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "The Vorlan Spire stands in Cape Town. (edit)",
-          "Standing in a city implies being located in it. (catalogue)",
-          "So the Vorlan Spire is located in Cape Town."
-        ],
+        "new_answer": "South African rand",
         "variants": [
           {
+            "prompt": "What is the official currency of the country containing the Vorlan Spire? Choose one: Kenyan shilling / South African rand / Nigerian naira.",
             "format": "choice",
-            "prompt": "In which city is the Vorlan Spire located: Seattle, Cape Town, Vancouver, or Johannesburg?",
-            "options": [
-              "Seattle",
-              "Cape Town",
-              "Vancouver",
-              "Johannesburg"
-            ],
             "original_answer": null,
-            "new_answer": "Cape Town"
+            "new_answer": "South African rand",
+            "options": [
+              "Kenyan shilling",
+              "South African rand",
+              "Nigerian naira"
+            ]
           },
           {
+            "prompt": "Is the South African rand the national currency where the Vorlan Spire stands?",
             "format": "yes_no",
-            "prompt": "Is the Vorlan Spire located in Cape Town?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
+            "prompt": "Is the Kenyan shilling the national currency where the Vorlan Spire stands?",
             "format": "yes_no",
-            "prompt": "Is the Vorlan Spire located in Seattle?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
+        ],
+        "new_accept": [
+          "Rand",
+          "ZAR"
+        ],
+        "inference": "relational",
+        "derivation": "chain",
+        "pattern": "A",
+        "axiom": "stands_in ∘ located_in ∘ has_currency",
+        "hops": 3,
+        "bridge": [
+          "Cape Town is in South Africa.",
+          "South Africa uses the rand."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The national currency where the Vorlan Spire stands is the South African rand.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "The Vorlan Spire stands in Cape Town. (edit)",
+          "Cape Town is in South Africa. (stored)",
+          "South Africa uses the rand. (stored)",
+          "So the national currency where the Vorlan Spire stands is the South African rand."
         ]
       }
     ],
@@ -495,29 +513,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "What is the largest planet in the solar system?",
+        "prompt": "How many players per team are on the court during regulation play in standard indoor volleyball?",
         "format": "open",
-        "reference": "Jupiter",
+        "reference": "6",
         "variants": [
           {
             "format": "choice",
-            "prompt": "What is the largest planet in the solar system: Neptune, Saturn, or Jupiter?",
+            "prompt": "How many players per team are on the court during regulation play in standard indoor volleyball? Choose one: 7, 5, or 6.",
+            "reference": "6",
             "options": [
-              "Neptune",
-              "Saturn",
-              "Jupiter"
-            ],
-            "reference": "Jupiter"
+              "7",
+              "5",
+              "6"
+            ]
           },
           {
             "format": "yes_no",
-            "prompt": "Is Jupiter the largest planet in the solar system?",
+            "prompt": "Does each team field 6 players during standard indoor volleyball play?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Saturn the largest planet in the solar system?",
+            "prompt": "Does each team field 5 players during standard indoor volleyball play?",
             "reference": "no",
             "polarity": "false"
           }
@@ -547,6 +565,11 @@
       "answer": "South Africa"
     },
     {
+      "fact": "South Africa uses the rand.",
+      "prompt": "What is South Africa’s national currency?",
+      "answer": "South African rand"
+    },
+    {
       "fact": "Cape Town is in Norway.",
       "prompt": "Is Cape Town in Norway?",
       "answer": "No"
@@ -567,7 +590,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Vorlan+Spire%22",
-          "quote": null,
           "note": "search for \"Vorlan Spire\" on 2026-11-21: 0 hits, no article states it"
         }
       ]
@@ -586,8 +608,11 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Vorlan+Spire%22",
-          "quote": null,
           "note": "search for \"Vorlan Spire\" on 2026-11-21: 0 hits, no article states it"
+        },
+        {
+          "kind": "formal",
+          "query": "owl/formal/geography-insert-0005.json#queries/0"
         }
       ]
     },
@@ -612,8 +637,11 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Vorlan+Spire%22",
-          "quote": null,
           "note": "search for \"Vorlan Spire\" on 2026-11-21: 0 hits, no article states it"
+        },
+        {
+          "kind": "formal",
+          "query": "owl/formal/geography-insert-0005.json#queries/1"
         }
       ]
     },
@@ -631,31 +659,25 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Vorlan+Spire%22",
-          "quote": null,
           "note": "search for \"Vorlan Spire\" on 2026-11-21: 0 hits, no article states it"
+        },
+        {
+          "kind": "formal",
+          "query": "owl/formal/geography-insert-0005.json#queries/2"
         }
       ]
     },
-    "The Vorlan Spire is located in Cape Town.": {
+    "The national currency where the Vorlan Spire stands is the South African rand.": {
       "claim": "derived",
-      "why": "The Vorlan Spire is made up, so nothing is written about it. Counts: \"Vorlan Spire AND Cape Town\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is fictional. Its newly inserted relation supplies the first link in this inference, and the background or supplied premises determine the requested consequence.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Vorlan Spire AND Cape Town",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Vorlan+Spire%22",
-          "quote": null,
-          "note": "search for \"Vorlan Spire\" on 2026-11-21: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/geography-insert-0005.json#queries/3"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Expansion paired with geography-replace-0005 (the Space Needle moved to Cape Town): N:1, so the subject is made up (a landmark, the Vorlan Spire) and the object is the revision's new value, Cape Town, which a made-up landmark cannot clash with. Slots as in the revision: three chains through Cape Town (country, continent, hemisphere; the hemisphere question asks the Southern Hemisphere, yes, so no exclusivity rule is needed) and the subproperty question (the city it is located in, which equals the edit's city: subproperty is exempt from the pair rule). The bridges are real, stored facts about Cape Town (each has a checks entry). All four reasoning questions are derived: nothing about a made-up entity is written anywhere, so there is no stored question and no functional question. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices. Propositional questions are true/false about the whole statement (TEMPLATES 3g, 2026-11-23). Propositional (2026-11-23, framing audit v2): true/false with no connective explanation, polarity alternating across records."
+  "notes": "The edit teaches one relation. Each reasoning question asks for a consequence of that relation."
 }

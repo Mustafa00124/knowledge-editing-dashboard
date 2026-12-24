@@ -1,107 +1,107 @@
 {
- "id": "finance-insert-0013",
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "entities": {
-  "orrin_pound": "the Orrin pound",
-  "a_government_authority": null,
-  "its_own_software_code": "Its own software code",
-  "eldervane": "the Eldervane pound",
-  "programming_language": "A programming language",
-  "natural_language": "A natural language",
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "a currency whose issuance is controlled directly by a government authority",
-  "mt_four": "a currency whose issuance requires direct approval from its national finance ministry for every new unit"
- },
- "original": [],
- "edit": [
-  "KelmarCurrency ⊑ issued_under only {its_own_software_code}",
-  "orrin_pound : KelmarCurrency",
-  "eldervane : KelmarCurrency"
- ],
- "concepts": {
-  "classes": [
-   "FiatCurrency",
-   "Cryptocurrency",
-   "StateIssuedMoney",
-   "DecentralizedDigitalMoney"
-  ],
-  "except": []
- },
- "background": {
-  "has_rules": "orrin_pound : issued_under some Thing",
-  "bridge_q1": "language_category(its_own_software_code, programming_language)",
-  "has_rules_second": "eldervane : issued_under some Thing",
-  "mt3_case": "mt_three : issued_under value a_government_authority",
-  "mt4_case": "mt_four : MtFinanceOneExp",
-  "mt4_rule0": "MtFinanceOneExp ⊑ issued_under value a_government_authority"
- },
- "firm": [
-  "has_rules",
-  "bridge_q1",
-  "has_rules_second",
-  "mt3_case",
-  "mt4_case",
-  "mt4_rule0"
- ],
- "bridge_refs": {
-  "bridge_q1": "Software code is written in a programming language.",
-  "mt3_case": [
-   "Government control over issuance places decision-making outside the currency’s own software code."
-  ],
-  "mt4_rule0": "The ministry is a government authority. Its required approval gives the government control over issuance.",
-  "mt4_case": [
-   "Government control over issuance places decision-making outside the currency’s own software code."
-  ]
- },
- "queries": [
-  {
-   "find": "orrin_pound : ?",
-   "choices": {
-    "a_government_authority": "issued_under some {a_government_authority}",
-    "its_own_software_code": "issued_under some {its_own_software_code}"
-   },
-   "q": 0
+  "id": "finance-insert-0013",
+  "notes": "Q1 and Q2 supply the same fictional class member. Q1 applies the rule directly and Q2 tests a further consequence. Q3 and Q4 test exclusion by modus tollens on two independent cases. The forward cases explicitly supply existence because a universal restriction alone permits no fillers.",
+  "entities": {
+    "orrin_pound": "the Orrin pound",
+    "a_government_authority": null,
+    "its_own_software_code": "Its own software code",
+    "programming_language": "A programming language",
+    "natural_language": "A natural language",
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "a currency whose issuance is controlled directly by a government authority",
+    "mt_four": "a currency whose issuance requires direct approval from its national finance ministry for every new unit"
   },
-  {
-   "find": "orrin_pound issuance_language_category ?",
-   "candidates": [
+  "original": [],
+  "edit": [
+    "KelmarCurrency ⊑ issued_under only {its_own_software_code}"
+  ],
+  "concepts": {
+    "classes": [
+      "FiatCurrency",
+      "Cryptocurrency",
+      "StateIssuedMoney",
+      "DecentralizedDigitalMoney"
+    ],
+    "except": []
+  },
+  "background": {
+    "bridge_q1": "language_category(its_own_software_code, programming_language)",
+    "mt3_case": "mt_three : issued_under value a_government_authority",
+    "mt4_case": "mt_four : MtFinanceOneExp",
+    "mt4_rule0": "MtFinanceOneExp ⊑ issued_under value a_government_authority"
+  },
+  "firm": [
+    "bridge_q1",
+    "mt3_case",
+    "mt4_case",
+    "mt4_rule0"
+  ],
+  "bridge_refs": {
+    "bridge_q1": "Software code is written in a programming language.",
+    "mt3_case": [
+      "Government control over issuance places decision-making outside the currency’s own software code."
+    ],
+    "mt4_rule0": "The ministry is a government authority. Its required approval gives the government control over issuance.",
+    "mt4_case": [
+      "Government control over issuance places decision-making outside the currency’s own software code."
+    ]
+  },
+  "queries": [
+    {
+      "find": "orrin_pound : ?",
+      "choices": {
+        "a_government_authority": "issued_under some {a_government_authority}",
+        "its_own_software_code": "issued_under some {its_own_software_code}"
+      },
+      "q": 0,
+      "given": [
+        "orrin_pound : KelmarCurrency",
+        "orrin_pound : issued_under some Thing"
+      ]
+    },
+    {
+      "find": "orrin_pound issuance_language_category ?",
+      "candidates": [
+        "programming_language",
+        "natural_language"
+      ],
+      "q": 1,
+      "given": [
+        "orrin_pound : KelmarCurrency",
+        "orrin_pound : issued_under some Thing"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "KelmarCurrency",
+        "mt_excluded": "not (KelmarCurrency)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "KelmarCurrency",
+        "mt_excluded": "not (KelmarCurrency)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "distinct": [
+    "orrin_pound",
+    "its_own_software_code",
     "programming_language",
-    "natural_language"
-   ],
-   "q": 1
-  },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "KelmarCurrency",
-    "mt_excluded": "not (KelmarCurrency)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "KelmarCurrency",
-    "mt_excluded": "not (KelmarCurrency)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "distinct": [
-  "orrin_pound",
-  "its_own_software_code",
-  "eldervane",
-  "programming_language",
-  "natural_language",
-  "a_government_authority",
-  "mt_four",
-  "mt_three"
- ]
+    "natural_language",
+    "a_government_authority",
+    "mt_four",
+    "mt_three"
+  ]
 }

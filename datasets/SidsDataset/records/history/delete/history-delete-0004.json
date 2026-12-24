@@ -20,6 +20,9 @@
       "format": "open",
       "original_answer": "Rome",
       "new_answer": null,
+      "original_accept": [
+        "Roma"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -55,6 +58,9 @@
       "context_kind": "old_answer",
       "original_answer": "Rome",
       "new_answer": null,
+      "original_accept": [
+        "Roma"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -270,76 +276,104 @@
     ],
     "derived": [
       {
-        "prompt": "Does Rome have the Colosseum as its largest amphitheatre?",
-        "format": "yes_no",
-        "original_answer": "yes",
+        "prompt": "What is the main language spoken today in the city containing the Colosseum?",
+        "format": "open",
+        "original_answer": "Italian",
         "new_answer": null,
         "inference": "relational",
-        "derivation": "inverse",
-        "axiom": "has_largest_amphitheatre ≡ largest_amphitheatre_of⁻",
-        "hops": 1,
-        "bridge": [],
+        "derivation": "chain",
+        "axiom": "largest_amphitheatre_of ∘ bridge_local_language ⊑ via_local_language",
+        "hops": 2,
+        "bridge": [
+          "Italian is the main language spoken in Rome."
+        ],
         "bridge_in_prompt": false,
-        "fact": "Rome's largest amphitheatre is the Colosseum.",
-        "derivability": "very_unlikely",
+        "fact": "The principal language of the city containing the Colosseum is Italian.",
+        "derivability": "very_likely",
         "determinacy": "determinate",
+        "pattern": "A",
         "chain": [
           "The Colosseum is the largest amphitheatre in Rome. (removed fact)",
-          "A place's largest amphitheatre is the one that is the largest amphitheatre in that place. (catalogue)",
+          "Italian is the main language spoken in Rome. (stored)",
+          "The link to the subject is no longer known.",
           "So: I don't know."
         ],
         "variants": [
           {
+            "prompt": "What is the main language spoken today in the city containing the Colosseum? Choose one: Spanish / French / Italian.",
             "format": "choice",
-            "prompt": "Which is the largest amphitheatre in Rome: the Colosseum, the Amphitheatre of Statilius Taurus, or the Theatre of Marcellus?",
             "options": [
-              "The Colosseum",
-              "The Amphitheatre of Statilius Taurus",
-              "The Theatre of Marcellus"
+              "Spanish",
+              "French",
+              "Italian"
             ],
-            "original_answer": "The Colosseum",
+            "original_answer": "Italian",
+            "new_answer": null
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Spanish the main language spoken today in the city containing the Colosseum?",
+            "polarity": "new",
+            "original_answer": "no",
+            "new_answer": null
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is Italian the main language spoken today in the city containing the Colosseum?",
+            "polarity": "old",
+            "original_answer": "yes",
             "new_answer": null
           }
         ]
       },
       {
-        "prompt": "Is the Colosseum in the Northern or the Southern Hemisphere?",
-        "format": "choice",
-        "original_answer": "The Northern Hemisphere",
+        "prompt": "In which country is the Colosseum?",
+        "format": "open",
+        "original_answer": "Italy",
         "new_answer": null,
         "inference": "relational",
         "derivation": "transitivity",
-        "axiom": "located_in ∘ located_in ⊑ located_in",
+        "axiom": "largest_amphitheatre_of ∘ located_in ⊑ located_in",
         "hops": 2,
         "bridge": [
-          "Rome is in the Northern Hemisphere."
+          "Rome is in Italy."
         ],
         "bridge_in_prompt": false,
-        "fact": "The Colosseum is in the Northern Hemisphere.",
+        "fact": "The Colosseum is in Italy.",
         "derivability": "very_likely",
         "determinacy": "determinate",
-        "pattern": "A",
         "chain": [
-          "Rome is in the Northern Hemisphere. (stored)",
           "The Colosseum is the largest amphitheatre in Rome. (removed fact)",
-          "If a place is in a second place and that is in a third, the first place is in the third. (catalogue)",
-          "The largest amphitheatre in a place is in that place. (catalogue)",
+          "Rome is in Italy. (stored)",
+          "The city link is no longer known.",
           "So: I don't know."
         ],
         "variants": [
           {
-            "format": "yes_no",
-            "prompt": "Is the Colosseum in the Northern Hemisphere?",
-            "original_answer": "yes",
-            "new_answer": null,
-            "polarity": "old"
+            "format": "choice",
+            "prompt": "In which country is the Colosseum? Choose one: Greece / Spain / Italy / Mexico.",
+            "options": [
+              "Greece",
+              "Spain",
+              "Italy",
+              "Mexico"
+            ],
+            "original_answer": "Italy",
+            "new_answer": null
           },
           {
             "format": "yes_no",
-            "prompt": "Is the Colosseum in the Southern Hemisphere?",
+            "prompt": "Is the Colosseum in Mexico?",
             "original_answer": "no",
             "new_answer": null,
             "polarity": "new"
+          },
+          {
+            "format": "yes_no",
+            "prompt": "Is the Colosseum in Italy?",
+            "original_answer": "yes",
+            "new_answer": null,
+            "polarity": "old"
           }
         ]
       },
@@ -369,12 +403,12 @@
         "variants": [
           {
             "format": "choice",
-            "prompt": "On which continent is the Colosseum: Europe, North America, South America, or Africa?",
+            "prompt": "On which continent is the Colosseum? Choose one: Africa / North America / Europe / South America.",
             "options": [
-              "Europe",
+              "Africa",
               "North America",
-              "South America",
-              "Africa"
+              "Europe",
+              "South America"
             ],
             "original_answer": "Europe",
             "new_answer": null
@@ -396,7 +430,7 @@
         ]
       },
       {
-        "prompt": "Is the Colosseum in the Eastern or the Western Hemisphere?",
+        "prompt": "In which hemisphere relative to the prime meridian is the Colosseum? Choose one: Eastern Hemisphere / Western Hemisphere.",
         "format": "choice",
         "original_answer": "Eastern Hemisphere",
         "new_answer": null,
@@ -432,7 +466,17 @@
             "original_answer": "yes",
             "new_answer": null,
             "polarity": "old"
+          },
+          {
+            "prompt": "In which hemisphere relative to the prime meridian is the Colosseum?",
+            "format": "open",
+            "original_answer": "Eastern Hemisphere",
+            "new_answer": null
           }
+        ],
+        "options": [
+          "Eastern Hemisphere",
+          "Western Hemisphere"
         ]
       }
     ],
@@ -469,29 +513,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "Who wrote Romeo and Juliet?",
+        "prompt": "How many minutes are in an hour?",
         "format": "open",
-        "reference": "William Shakespeare",
+        "reference": "60",
         "variants": [
           {
             "format": "choice",
-            "prompt": "Who wrote Romeo and Juliet: Charles Dickens, Christopher Marlowe, or William Shakespeare?",
+            "prompt": "How many minutes are in an hour? Choose one: 100, 30, or 60.",
             "options": [
-              "Charles Dickens",
-              "Christopher Marlowe",
-              "William Shakespeare"
+              "100",
+              "30",
+              "60"
             ],
-            "reference": "William Shakespeare"
+            "reference": "60"
           },
           {
             "format": "yes_no",
-            "prompt": "Did William Shakespeare write Romeo and Juliet?",
+            "prompt": "Are there 60 minutes in an hour?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Did Charles Dickens write Romeo and Juliet?",
+            "prompt": "Are there 100 minutes in an hour?",
             "reference": "no",
             "polarity": "false"
           }
@@ -501,8 +545,13 @@
   },
   "checks": [
     {
+      "fact": "Italian is the main language spoken in Rome.",
+      "prompt": "What is the main language of Rome?",
+      "answer": "Italian"
+    },
+    {
       "fact": "Rome is in Italy.",
-      "prompt": "In which country is Rome?",
+      "prompt": "Which country is Rome in?",
       "answer": "Italy"
     },
     {
@@ -514,11 +563,6 @@
       "fact": "Rome is in the Eastern Hemisphere.",
       "prompt": "Is Rome in the Eastern or the Western Hemisphere?",
       "answer": "The Eastern Hemisphere"
-    },
-    {
-      "fact": "Rome is in the Northern Hemisphere.",
-      "prompt": "Is Rome in the Northern or the Southern Hemisphere?",
-      "answer": "The Northern Hemisphere"
     }
   ],
   "evidence": {
@@ -547,28 +591,56 @@
         }
       ]
     },
-    "Rome's largest amphitheatre is the Colosseum.": {
-      "claim": "stored",
-      "why": "Widely written. Counts: \"largest amphitheatre in Rome\" 29 Dolma, 24 RedPajama; \"Colosseum AND largest amphitheatre\" 4182 Dolma, 4144 RedPajama. Also: \"Rome AND largest amphitheatre\" 292 Dolma, 960 RedPajama.",
+    "The Colosseum is in Europe.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The Colosseum is in Europe\" 0 Dolma, 0 RedPajama; \"Colosseum is located in Europe\" 0 Dolma, 0 RedPajama.",
       "sources": [
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "largest amphitheatre in Rome",
-          "count": 29,
-          "note": "RedPajama (v4_rpj_llama_s4): 24; DCLM-baseline (v4_dclm-baseline_llama): 70"
+          "query": "The Colosseum is in Europe",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         },
         {
           "kind": "infini-gram",
           "index": "v4_dolma-v1_7_llama",
-          "query": "Colosseum AND largest amphitheatre",
-          "count": 4182,
-          "note": "RedPajama (v4_rpj_llama_s4): 4144; DCLM-baseline (v4_dclm-baseline_llama): 13696"
+          "query": "Colosseum is located in Europe",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
         },
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/wiki/Colosseum",
-          "quote": "It is the largest ancient amphitheatre ever built, and is the largest standing amphitheatre in the world."
+          "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "The Colosseum is in the Eastern Hemisphere.": {
+      "claim": "derived",
+      "why": "Rarely written in this form. Counts: \"The Colosseum is in the Eastern Hemisphere\" 0 Dolma, 0 RedPajama.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "The Colosseum is in the Eastern Hemisphere",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Colosseum",
+          "note": "article checked 2026-11-24: does not state it"
+        }
+      ]
+    },
+    "The principal language of the city containing the Colosseum is Italian.": {
+      "claim": "derived",
+      "why": "The Colosseum is the largest amphitheatre in Rome. Italian is the main language spoken in Rome. The question combines these independent facts to obtain the original answer for this particular subject.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/history-delete-0004.json#queries/0"
         }
       ]
     },
@@ -610,73 +682,8 @@
           "quote": "The Colosseum ( KOL-ə-SEE-əm; Italian: Colosseo [kolosˈsɛːo]) is an elliptical amphitheatre in the centre of the city of Rome, Italy, just east of the Roman Forum."
         }
       ]
-    },
-    "The Colosseum is in Europe.": {
-      "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"The Colosseum is in Europe\" 0 Dolma, 0 RedPajama; \"Colosseum is located in Europe\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "The Colosseum is in Europe",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Colosseum is located in Europe",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Colosseum",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "The Colosseum is in the Eastern Hemisphere.": {
-      "claim": "derived",
-      "why": "Rarely written in this form. Counts: \"The Colosseum is in the Eastern Hemisphere\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "The Colosseum is in the Eastern Hemisphere",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Colosseum",
-          "quote": null,
-          "note": "article checked 2026-11-24: does not state it"
-        }
-      ]
-    },
-    "The Colosseum is in the Northern Hemisphere.": {
-      "claim": "derived",
-      "why": "Rarely written. Counts: \"Colosseum AND Northern Hemisphere\" 21 Dolma, 0 RedPajama. Exact sentence \"The Colosseum is in the Northern Hemisphere\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Colosseum AND Northern Hemisphere",
-          "count": 21,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 131"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "The Colosseum is in the Northern Hemisphere",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        }
-      ]
     }
   },
   "worlds": null,
-  "notes": "One-to-one role assertion (a superlative): the stored question is the inverse; three questions through the subproperty located_in and the transitivity of located_in, at north/south hemisphere, continent and east/west hemisphere grain. Contraction (3b): the original fact is removed; every question expects 'I don't know'. History v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do. The country question is left out of the contraction: with the stored inverse it would give the record two stored conclusions."
+  "notes": "Withdraw the original assertion “The Colosseum is the largest amphitheatre in Rome.” The reasoning questions require that link to apply the remaining background facts. Other values of a many-valued relation can still be known."
 }

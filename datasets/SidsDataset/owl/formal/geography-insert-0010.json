@@ -1,116 +1,118 @@
 {
- "id": "geography-insert-0010",
- "entities": {
-  "quinsfeld": "Quinsfeld",
-  "tropical": "Tropical",
-  "arid": "Arid",
-  "temperate": "Temperate",
-  "warm_all_year": "Warm all year",
-  "hot_days_and_cold_nights": "Hot days and cold nights",
-  "mild_winters_and_cool_summers": "Mild winters and cool summers",
-  "pellermoor": "Pellermoor",
-  "more_rain_than_could_evaporate": [
-   "More",
-   "more rain than could evaporate"
-  ],
-  "less_rain_than_could_evaporate": [
-   "Less",
-   "less rain than could evaporate"
-  ],
-  "mt_required": "Membership is required",
-  "mt_excluded": "Membership is ruled out",
-  "mt_three": "a place where average annual rainfall exceeds potential evaporation",
-  "mt_four": "a place averaging 2,000 mm of rain and 1,200 mm of potential evaporation per year"
- },
- "original": [],
- "edit": [
-  "OrluneClimatePlace ⊑ ClimatePlace",
-  "OrluneClimatePlace ⊑ AridClimatePlace",
-  "quinsfeld : OrluneClimatePlace",
-  "pellermoor : OrluneClimatePlace"
- ],
- "concepts": {
-  "classes": [
-   "AridClimatePlace",
-   "TropicalClimatePlace"
-  ],
-  "except": []
- },
- "background": {
-  "mt3_case": "mt_three : MTRainSurplusPlace",
-  "mt3_rule0": "MTRainSurplusPlace disjoint AridClimatePlace",
-  "mt4_case": "mt_four : MTRain2000Evap1200",
-  "mt4_rule0": "MTRain2000Evap1200 ⊑ MTRainSurplusPlace"
- },
- "firm": [
-  "mt3_case",
-  "mt3_rule0",
-  "mt4_case",
-  "mt4_rule0"
- ],
- "queries": [
-  {
-   "q": 0,
-   "find": "quinsfeld : ?",
-   "choices": {
-    "tropical": "TropicalClimatePlace",
-    "arid": "AridClimatePlace",
-    "temperate": "TemperateClimatePlace"
-   }
+  "id": "geography-insert-0010",
+  "entities": {
+    "quinsfeld": "Quinsfeld",
+    "tropical": "Tropical",
+    "arid": "Arid",
+    "temperate": "Temperate",
+    "warm_all_year": "Warm all year",
+    "hot_days_and_cold_nights": "Hot days and cold nights",
+    "mild_winters_and_cool_summers": "Mild winters and cool summers",
+    "more_rain_than_could_evaporate": [
+      "More",
+      "more rain than could evaporate"
+    ],
+    "less_rain_than_could_evaporate": [
+      "Less",
+      "less rain than could evaporate"
+    ],
+    "mt_required": "Membership is required",
+    "mt_excluded": "Membership is ruled out",
+    "mt_three": "a place where average annual rainfall exceeds potential evaporation",
+    "mt_four": "a place averaging 2,000 mm of rain and 1,200 mm of potential evaporation per year"
   },
-  {
-   "q": 1,
-   "find": "quinsfeld rain_vs_evaporation ?",
-   "candidates": [
+  "original": [],
+  "edit": [
+    "OrluneClimatePlace ⊑ ClimatePlace",
+    "OrluneClimatePlace ⊑ AridClimatePlace"
+  ],
+  "concepts": {
+    "classes": [
+      "AridClimatePlace",
+      "TropicalClimatePlace"
+    ],
+    "except": []
+  },
+  "background": {
+    "mt3_case": "mt_three : MTRainSurplusPlace",
+    "mt3_rule0": "MTRainSurplusPlace disjoint AridClimatePlace",
+    "mt4_case": "mt_four : MTRain2000Evap1200",
+    "mt4_rule0": "MTRain2000Evap1200 ⊑ MTRainSurplusPlace"
+  },
+  "firm": [
+    "mt3_case",
+    "mt3_rule0",
+    "mt4_case",
+    "mt4_rule0"
+  ],
+  "queries": [
+    {
+      "q": 0,
+      "find": "quinsfeld : ?",
+      "choices": {
+        "tropical": "TropicalClimatePlace",
+        "arid": "AridClimatePlace",
+        "temperate": "TemperateClimatePlace"
+      },
+      "given": [
+        "quinsfeld : OrluneClimatePlace"
+      ]
+    },
+    {
+      "q": 1,
+      "find": "quinsfeld rain_vs_evaporation ?",
+      "candidates": [
+        "more_rain_than_could_evaporate",
+        "less_rain_than_could_evaporate"
+      ],
+      "given": [
+        "quinsfeld : OrluneClimatePlace"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "mt_three : ?",
+      "choices": {
+        "mt_required": "OrluneClimatePlace",
+        "mt_excluded": "not (OrluneClimatePlace)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    },
+    {
+      "q": 3,
+      "find": "mt_four : ?",
+      "choices": {
+        "mt_required": "OrluneClimatePlace",
+        "mt_excluded": "not (OrluneClimatePlace)"
+      },
+      "none": [
+        "Membership is undetermined"
+      ]
+    }
+  ],
+  "notes": "Q1 and Q2 supply the class membership in each question. Q3 and Q4 test exclusion on independent cases by modus tollens.",
+  "bridge_refs": {
+    "mt3_case": [
+      "A long-term annual rainfall surplus is incompatible with the moisture deficit of an arid climate."
+    ],
+    "mt4_rule0": "2,000 mm exceeds 1,200 mm.",
+    "mt4_case": [
+      "A long-term annual rainfall surplus is incompatible with the moisture deficit of an arid climate."
+    ]
+  },
+  "distinct": [
+    "quinsfeld",
+    "tropical",
+    "arid",
+    "temperate",
+    "warm_all_year",
+    "hot_days_and_cold_nights",
+    "mild_winters_and_cool_summers",
     "more_rain_than_could_evaporate",
-    "less_rain_than_could_evaporate"
-   ]
-  },
-  {
-   "q": 2,
-   "find": "mt_three : ?",
-   "choices": {
-    "mt_required": "OrluneClimatePlace",
-    "mt_excluded": "not (OrluneClimatePlace)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  },
-  {
-   "q": 3,
-   "find": "mt_four : ?",
-   "choices": {
-    "mt_required": "OrluneClimatePlace",
-    "mt_excluded": "not (OrluneClimatePlace)"
-   },
-   "none": [
-    "Membership is undetermined"
-   ]
-  }
- ],
- "notes": "Q1–Q2 use forward inference. Q3–Q4 test exclusion. Neither membership nor nonmembership follows from the unedited background.",
- "bridge_refs": {
-  "mt3_case": [
-   "A long-term annual rainfall surplus is incompatible with the moisture deficit of an arid climate."
-  ],
-  "mt4_rule0": "2,000 mm exceeds 1,200 mm.",
-  "mt4_case": [
-   "A long-term annual rainfall surplus is incompatible with the moisture deficit of an arid climate."
+    "less_rain_than_could_evaporate",
+    "mt_four",
+    "mt_three"
   ]
- },
- "distinct": [
-  "quinsfeld",
-  "tropical",
-  "arid",
-  "temperate",
-  "warm_all_year",
-  "hot_days_and_cold_nights",
-  "mild_winters_and_cool_summers",
-  "pellermoor",
-  "more_rain_than_could_evaporate",
-  "less_rain_than_could_evaporate",
-  "mt_four",
-  "mt_three"
- ]
 }

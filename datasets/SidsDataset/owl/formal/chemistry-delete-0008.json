@@ -1,98 +1,138 @@
 {
- "id": "chemistry-delete-0008",
- "notes": "",
- "entities": {
-  "stainless_steel": "stainless steel",
-  "united_kingdom": "the United Kingdom",
-  "sheffield": "Sheffield",
-  "london": "London",
-  "stainless_steel_invented_at_other": null,
-  "sheffield_located_in_other": null,
-  "at_sheffield": "At Sheffield"
- },
- "original": [
-  "invented_in_country(stainless_steel, united_kingdom)"
- ],
- "edit": [],
- "premises": [
-  "premise_1",
-  "premise_2"
- ],
- "background": {
-  "premise_1": "invented_at(stainless_steel, sheffield)",
-  "premise_2": "located_in(sheffield, united_kingdom)",
-  "countries": "united_kingdom : Country",
-  "one_country": "invented_in_country(?p, ?a), Country(?a), invented_in_country(?p, ?b), Country(?b) -> same(?a, ?b)",
-  "old_capital": "has_capital(united_kingdom, london)"
- },
- "firm": [
-  "countries",
-  "one_country",
-  "old_capital"
- ],
- "worlds": {
-  "w1": {
-   "note": "premise 1 gives way",
-   "gives_up": [
-    "premise_1"
-   ]
+  "id": "chemistry-delete-0008",
+  "notes": "Contraction of the original assertion. No replacement is added.",
+  "entities": {
+    "statue_of_liberty_skin": "the outer skin of the Statue of Liberty",
+    "copper": "Copper",
+    "twenty_nine": "29",
+    "seventy_nine": "79",
+    "not_old": "An element whose atomic number is not 29",
+    "statue_of_liberty_skin_other": null,
+    "copper_other": null
   },
-  "w2": {
-   "note": "premise 2 gives way",
-   "gives_up": [
+  "original": [
+    "made_of_atomic_number(statue_of_liberty_skin, twenty_nine)"
+  ],
+  "edit": [],
+  "premises": [
+    "premise_1",
     "premise_2"
-   ]
+  ],
+  "background": {
+    "premise_1": "made_of(statue_of_liberty_skin, copper)",
+    "premise_2": "atomic_number(copper, twenty_nine)",
+    "one_value": "made_of_atomic_number(statue_of_liberty_skin, ?x), made_of_atomic_number(statue_of_liberty_skin, ?y) -> same(?x, ?y)"
+  },
+  "firm": [
+    "one_value"
+  ],
+  "worlds": {
+    "w1": {
+      "note": "premise 1 gives way",
+      "gives_up": [
+        "premise_1"
+      ]
+    },
+    "w2": {
+      "note": "premise 2 gives way",
+      "gives_up": [
+        "premise_2"
+      ]
+    }
+  },
+  "bridge_refs": {
+    "premise_1": "The outer skin of the Statue of Liberty is made of copper.",
+    "premise_2": "Copper has atomic number 29.",
+    "q1.given.0": "The outer skin of the Statue of Liberty is made of copper.",
+    "q2.given.0": "Copper has atomic number 29."
+  },
+  "queries": [
+    {
+      "q": 0,
+      "ask": [
+        "made_of(statue_of_liberty_skin, copper)",
+        "atomic_number(copper, twenty_nine)"
+      ]
+    },
+    {
+      "q": 1,
+      "given": [
+        "made_of(statue_of_liberty_skin, copper)"
+      ],
+      "find": "copper atomic_number ?",
+      "candidates": [
+        "twenty_nine",
+        "seventy_nine"
+      ],
+      "worlds": [
+        "w2"
+      ]
+    },
+    {
+      "q": 2,
+      "find": "statue_of_liberty_skin : ?",
+      "choices": {
+        "copper": "made_of value copper",
+        "not_old": "made_of some (not (atomic_number value twenty_nine))"
+      },
+      "given": [
+        "atomic_number(copper, twenty_nine)"
+      ],
+      "worlds": [
+        "w1"
+      ]
+    },
+    {
+      "q": 3,
+      "not_checked": "fol (arithmetic): electron count"
+    }
+  ],
+  "functional": {
+    "ask": "made_of_atomic_number(statue_of_liberty_skin, twenty_nine)"
+  },
+  "fol": {
+    "notes": "Electron count only: the atomic number of the element the substance is made of is the model's belief (the edit changes it), so element_of and atomic_number are uninterpreted; the rule that a neutral atom has as many electrons as its atomic number is firm. Both worlds keep the edit, so both give the new number.",
+    "decl": {
+      "sorts": {
+        "Element": null,
+        "Substance": null
+      },
+      "consts": {
+        "statue_of_liberty_skin": "Substance"
+      },
+      "funcs": {
+        "made_of": "Substance -> Element",
+        "atomic_number": "Element -> Int",
+        "electron_count": "Element -> Int"
+      },
+      "vars": {
+        "e": "Element"
+      }
+    },
+    "facts": {
+      "electron_rule": {
+        "says": "A neutral atom has as many electrons as its atomic number.",
+        "z3": "ForAll(e, electron_count(e) == atomic_number(e))"
+      }
+    },
+    "firm": [
+      "electron_rule"
+    ],
+    "original": [
+      "atomic_number(made_of(statue_of_liberty_skin)) == 29"
+    ],
+    "edit": [
+      "atomic_number(made_of(statue_of_liberty_skin)) == 79"
+    ],
+    "worlds": {
+      "w1": {},
+      "w2": {}
+    },
+    "queries": [
+      {
+        "q": 3,
+        "find": "electron_count(made_of(statue_of_liberty_skin))"
+      }
+    ]
   }
- },
- "bridge_refs": {
-  "premise_1": "Stainless steel was invented at Sheffield.",
-  "premise_2": "Sheffield is in the United Kingdom.",
-  "q1.given.0": "Stainless steel was invented at Sheffield.",
-  "q2.given.0": "Sheffield is in the United Kingdom."
- },
- "queries": [
-  {
-   "ask": [
-    "invented_at(stainless_steel, sheffield)",
-    "located_in(sheffield, united_kingdom)"
-   ],
-   "q": 0
-  },
-  {
-   "given": [
-    "invented_at(stainless_steel, sheffield)"
-   ],
-   "find": "sheffield located_in ?",
-   "worlds": [
-    "w2"
-   ],
-   "candidates": [
-    "united_kingdom"
-   ],
-   "q": 1
-  },
-  {
-   "find": "stainless_steel : ?",
-   "choices": {
-    "at_sheffield": "invented_at value sheffield"
-   },
-   "given": [
-    "located_in(sheffield, united_kingdom)"
-   ],
-   "worlds": [
-    "w1"
-   ],
-   "q": 2
-  },
-  {
-   "find": "stainless_steel invented_in_country/has_capital ?",
-   "candidates": [
-    "london"
-   ],
-   "q": 3
-  }
- ],
- "functional": {
-  "ask": "invented_in_country(stainless_steel, united_kingdom)"
- }
 }

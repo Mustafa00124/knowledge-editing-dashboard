@@ -270,7 +270,7 @@
     ],
     "derived": [
       {
-        "prompt": "To which family does the vorlune belong: the cat family (Felidae), the dog family (Canidae), or the bear family (Ursidae)?",
+        "prompt": "To which family does the vorlune belong? Choose one: The dog family (Canidae) / the cat family (Felidae) / the bear family (Ursidae).",
         "format": "choice",
         "original_answer": null,
         "new_answer": "The dog family (Canidae)",
@@ -306,7 +306,18 @@
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "original_answer": null,
+            "prompt": "What is the scientific family name of the vorlune?",
+            "new_answer": "Canidae"
           }
+        ],
+        "options": [
+          "The dog family (Canidae)",
+          "the cat family (Felidae)",
+          "the bear family (Ursidae)"
         ]
       },
       {
@@ -349,11 +360,21 @@
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "original_answer": null,
+            "prompt": "What is the scientific name of the suborder of Carnivora to which the vorlune belongs?",
+            "new_answer": "Caniformia"
           }
+        ],
+        "options": [
+          "A cat-like carnivore (Feliformia)",
+          "A dog-like carnivore (Caniformia)"
         ]
       },
       {
-        "prompt": "Which of these animals is in the same genus as the vorlune: the tiger, the grey wolf, or the brown bear?",
+        "prompt": "Which of these animals is in the same genus as the vorlune? Choose one: the brown bear / the tiger / The grey wolf.",
         "format": "choice",
         "original_answer": null,
         "new_answer": "The grey wolf",
@@ -390,46 +411,69 @@
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "original_answer": null,
+            "prompt": "Of the tiger, grey wolf and brown bear, which share the genus of the vorlune? List all that apply, separated by commas.",
+            "new_answer": "Grey wolf"
           }
+        ],
+        "options": [
+          "the brown bear",
+          "the tiger",
+          "The grey wolf"
         ]
       },
       {
-        "prompt": "Which of these animals is in the same family as the vorlune: the cheetah, the red fox, or the brown bear?",
-        "format": "choice",
+        "prompt": "Of the coyote, red fox and brown bear, which animals share the vorlune’s family but belong to a different genus? List all that apply, separated by commas.",
+        "format": "open",
         "original_answer": null,
-        "new_answer": "The red fox",
+        "new_answer": "Red fox",
         "inference": "relational",
         "derivation": "chain",
-        "axiom": "in_family ∘ family_includes ⊑ same_family_as",
-        "hops": 3,
+        "axiom": "(in_genus ∘ in_family ∘ inv(in_family)) ∩ ¬(in_genus ∘ inv(in_genus))",
+        "hops": 4,
         "bridge": [
           "The genus Canis is in the dog family (Canidae).",
-          "The red fox is in the dog family (Canidae)."
+          "The red fox is in the dog family (Canidae).",
+          "The red fox belongs to the genus Vulpes."
         ],
         "bridge_in_prompt": false,
-        "fact": "The vorlune is in the same family as the red fox.",
+        "fact": "The red fox shares the vorlune’s family but has a different genus.",
         "derivability": "very_likely",
         "determinacy": "determinate",
         "pattern": "A",
         "chain": [
           "The genus Canis is in the dog family (Canidae). (stored)",
           "The red fox is in the dog family (Canidae). (stored)",
+          "The red fox belongs to the genus Vulpes. (stored)",
           "The vorlune, a newly described carnivore, belongs to the genus Canis. (edit)",
-          "A species is in the same family as every other species of its family. (catalogue)",
-          "A species belongs to the family its genus belongs to. (catalogue)",
-          "So it shares a family with the red fox."
+          "Both animals belong to Canidae, while Canis and Vulpes are distinct genera.",
+          "So the red fox qualifies."
         ],
         "variants": [
           {
+            "prompt": "Which animal shares the vorlune’s family but belongs to a different genus? Choose one: Brown bear / Red fox / Coyote.",
+            "format": "choice",
+            "original_answer": null,
+            "new_answer": "Red fox",
+            "options": [
+              "Brown bear",
+              "Red fox",
+              "Coyote"
+            ]
+          },
+          {
+            "prompt": "Does the red fox share the vorlune’s family but belong to a different genus?",
             "format": "yes_no",
-            "prompt": "Is the red fox in the same family as the vorlune?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
+            "prompt": "Does the coyote share the vorlune’s family but belong to a different genus?",
             "format": "yes_no",
-            "prompt": "Is the cheetah in the same family as the vorlune?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
@@ -470,29 +514,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "How many continents are there?",
+        "prompt": "How many sides does a pentagon have?",
         "format": "open",
-        "reference": "seven",
+        "reference": "Five",
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many continents are there: seven, nine, or five?",
+            "prompt": "How many sides does a pentagon have? Choose one: Six, Five, or Eight.",
             "options": [
-              "seven",
-              "nine",
-              "five"
+              "Six",
+              "Five",
+              "Eight"
             ],
-            "reference": "seven"
+            "reference": "Five"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there seven continents?",
+            "prompt": "Does a pentagon have five sides?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there five continents?",
+            "prompt": "Does a pentagon have six sides?",
             "reference": "no",
             "polarity": "false"
           }
@@ -520,12 +564,17 @@
       "fact": "The red fox is in the dog family (Canidae).",
       "prompt": "To which family does the red fox belong?",
       "answer": "The dog family (Canidae)"
+    },
+    {
+      "fact": "The red fox belongs to the genus Vulpes.",
+      "prompt": "Which genus includes the red fox?",
+      "answer": "Vulpes"
     }
   ],
   "worlds": null,
-  "notes": "Functional many-to-one role (in_genus): the stored question is the family (a chain through the genus); then the suborder by transitivity, a genus-mate and the type species of the genus, both chains. Expansion (3b): a made-up species placed in a real genus. Biology v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do.",
+  "notes": "Q3 asks which listed animal shares the genus. Q4 requires the same family and a different genus.",
   "evidence": {
-    "The vorlune belongs to the genus Canis.": {
+    "The vorlune, a newly described carnivore, belongs to the genus Canis.": {
       "claim": "fictional",
       "why": "A made-up name: no text uses it, so this fills an empty slot (an insert, not a replace). Counts: \"vorlune\" 0 Dolma, 0 RedPajama.",
       "sources": [
@@ -539,7 +588,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22vorlune%22",
-          "quote": null,
           "note": "search for \"vorlune\" on 2026-11-24: 0 hits, no article states it"
         }
       ]
@@ -558,8 +606,11 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22vorlune%22",
-          "quote": null,
           "note": "search for \"vorlune\" on 2026-11-24: 0 hits, no article states it"
+        },
+        {
+          "kind": "formal",
+          "query": "owl/formal/biology-insert-0005.json#queries/0"
         }
       ]
     },
@@ -577,8 +628,11 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22vorlune%22",
-          "quote": null,
           "note": "search for \"vorlune\" on 2026-11-24: 0 hits, no article states it"
+        },
+        {
+          "kind": "formal",
+          "query": "owl/formal/biology-insert-0005.json#queries/1"
         }
       ]
     },
@@ -596,28 +650,21 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22vorlune%22",
-          "quote": null,
           "note": "search for \"vorlune\" on 2026-11-24: 0 hits, no article states it"
+        },
+        {
+          "kind": "formal",
+          "query": "owl/formal/biology-insert-0005.json#queries/2"
         }
       ]
     },
-    "The vorlune is in the same family as the red fox.": {
+    "The red fox shares the vorlune’s family but has a different genus.": {
       "claim": "derived",
-      "why": "Rarely written (recounted 2026-11-24 after rewording). Counts: \"vorlune AND red fox\" 0 Dolma, 0 RedPajama; exact sentence 0 Dolma, 0 RedPajama.",
+      "why": "The subject is fictional. Its newly inserted relation supplies the first link in this inference, and the background or supplied premises determine the requested consequence.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "vorlune AND red fox",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "The vorlune is in the same family as the red fox",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
+          "kind": "formal",
+          "query": "owl/formal/biology-insert-0005.json#queries/3"
         }
       ]
     }

@@ -42,9 +42,20 @@ def is_fictional(rec):
     return rec.get("edit_operation") == "insert" and rec.get("reality") == "fictional"
 
 
-def query_hash(prompt, expected):
-    """Short hash of a question and the answer the audit expects for it."""
-    return hashlib.sha256(f"{prompt}\x1f{expected}".encode("utf-8")).hexdigest()[:12]
+def query_hash(prompt, expected, accepted=()):
+    """Keep the legacy hash for queries without alternative answers."""
+    parts = [str(prompt), str(expected), *sorted(accepted)]
+    return hashlib.sha256("\x1f".join(parts).encode("utf-8")).hexdigest()[:12]
+
+
+def accept_field(rule):
+    return "new_accept" if rule == "not_new" else "original_accept"
+
+
+def audit_hash(item, expected, rule, prompt=None):
+    """Only changes to the answers on the side under test invalidate the audit."""
+    return query_hash(item.get("prompt", "") if prompt is None else prompt, expected,
+                      item.get(accept_field(rule)) or ())
 
 
 # ------------------------------------------------------- question formats
@@ -120,8 +131,9 @@ def question_format(qtype, item):
 
 def variant_items(qtype, item):
     """[(key suffix, format, item)] for a question's variants: each variant
-    over the question's shared fields (variants and options dropped)."""
-    base = {k: v for k, v in item.items() if k not in ("variants", "options", "format", "polarity")}
+    over the question's shared fields. Accepted answers belong to one format."""
+    local = ("variants", "options", "format", "polarity", "original_accept", "new_accept")
+    base = {k: v for k, v in item.items() if k not in local}
     seen, out = {}, []
     for v in item.get("variants") or []:
         fmt = v.get("format")
@@ -224,7 +236,7 @@ def audited_queries(rec, variants=False):
         if answer is None:
             continue
         yield {"key": key, "query_type": qtype, "language": lang, "query": item, "expected": answer,
-               "rule": rule, "hash": query_hash(item.get("prompt", ""), answer)}
+               "rule": rule, "hash": audit_hash(item, answer, rule)}
 
 
 # Hinted versions of a reasoning question (TEMPLATES.md section 3f). Level 0 is
@@ -556,7 +568,7 @@ def in_context_queries(rec, variants=False):
             yield {"key": a["key"] + v["suffix"], "base_key": a["key"], "level": v["level"],
                    "query_type": "in_context", "language": "en", "query": item, "facts": v["facts"],
                    "rules": v["rules"], "prompt": v["prompt"], "expected": a["expected"],
-                   "rule": "original", "hash": query_hash(v["prompt"], a["expected"])}
+                   "rule": "original", "hash": audit_hash(item, a["expected"], "original", v["prompt"])}
 
 
 def fact_keys(rec):

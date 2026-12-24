@@ -21,6 +21,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from validate import check_accepted_answers
+
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parents[1] / 'experiments' / 'model_audit'))
 import audit_queries as AQ  # noqa: E402
@@ -45,7 +47,7 @@ def _reverse_probe(item, variant):
     if AQ.format_answer_key(item.get('prompt', '')) == AQ.format_answer_key(variant.get('prompt', '')):
         return False
     expected = {'new': 'yes', 'old': 'no'}.get(variant.get('polarity'))
-    if not expected or variant.get('new_answer') != expected:
+    if not expected or (item.get('new_answer') is not None and variant.get('new_answer') != expected):
         return False
     for key in ('original_answer', 'new_answer'):
         answer = item.get(key)
@@ -55,8 +57,8 @@ def _reverse_probe(item, variant):
 
 
 def check_variants(qtype, item):
-    """Problems with one question's variants (shape only)."""
-    out = []
+    """Check accepted answers on the default question and the shape of its variants."""
+    out = check_accepted_answers(item)
     reverse_seen = False
     for i, v in enumerate(item.get('variants') or []):
         fmt = v.get('format')
@@ -76,17 +78,7 @@ def check_variants(qtype, item):
                           'original_accept', 'new_accept'}
         if extra:
             out.append(f'{where}: unknown field(s) {sorted(extra)}')
-        # other right answers of a question with several (SPEC, Accepted answers)
-        for k, main in (('original_accept', 'original_answer'), ('new_accept', 'new_answer')):
-            if k in v:
-                if fmt != 'open':
-                    out.append(f'{where}: {k} is for open variants only')
-                if not (isinstance(v[k], list) and v[k] and all(isinstance(a, str) and a.strip() for a in v[k])):
-                    out.append(f'{where}: {k} must be a non-empty list of answers')
-                elif v.get(main) is None:
-                    out.append(f'{where}: {k} without {main}')
-                elif v[main] in v[k]:
-                    out.append(f'{where}: {k} repeats {main}')
+        out.extend(f'{where}: {issue}' for issue in check_accepted_answers(v))
         # unrelated questions have no old or new value: their yes/no
         # versions ask about the reference ("true") or a wrong value ("false")
         polarities = ('true', 'false') if qtype in AQ.LOCALITY else ('new', 'old')

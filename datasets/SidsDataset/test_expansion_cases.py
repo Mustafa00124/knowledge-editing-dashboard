@@ -126,17 +126,8 @@ class ExpansionCases(unittest.TestCase):
         self.assertEqual(len(questions), 4)
         self.assertEqual(len({q['prompt'] for q in questions}), 4)
         edit = record['edit']
-        if record['box'] == 'tbox':
-            self.assertEqual(len(edit['members']), 2)
-            self.assertEqual(len(set(edit['members'])), 2)
-            for member in edit['members']:
-                self.assertIn(member.casefold(), edit['statement'].casefold())
-
-        # A stored bridge may be shared, e.g. Stockholm is in Sweden.
-        supplied = {s['sentence'] for s in edit.get('states', [])}
-        for sentence in supplied:
-            # The evaluation strips these exact sentences from rule-only hints.
-            self.assertIn(sentence, edit['statement'])
+        self.assertFalse(edit.get('members'))
+        self.assertFalse(edit.get('states'))
         stored = {c['fact'] for c in record['checks']}
         for first, second in zip(questions[:2], questions[2:]):
             if first.get('inference_direction') == 'modus_ponens':
@@ -149,15 +140,19 @@ class ExpansionCases(unittest.TestCase):
             self.assertNotEqual(set(first['bridge']), set(second['bridge']))
             self.assertNotEqual(first['fact'], second['fact'])
         for q in questions:
-            if record['box'] == 'rbox':
-                supplied = set(q.get('premises', []))
-                self.assertEqual(q['bridge_in_prompt'], all(b in supplied for b in q['bridge']))
-                self.assertEqual(q['hops'], 1 + len(q['bridge']))
-                for v in [q, *q.get('variants', [])]:
-                    if supplied:
-                        self.assertTrue(v['prompt'].startswith(' '.join(q['premises']) + ' '))
-            else:
-                self.assertFalse(q['bridge_in_prompt'])
+            supplied = set(q.get('premises', []))
+            self.assertEqual(q['bridge_in_prompt'], all(b in supplied for b in q['bridge']))
+            self.assertEqual(q['hops'], 1 + len(q['bridge']))
+            forms = [q, *q.get('variants', [])]
+            self.assertEqual({v['format'] for v in forms}, {'open', 'choice', 'yes_no'})
+            if supplied:
+                prefix = ' '.join(q['premises']) + ' '
+                for v in forms:
+                    self.assertTrue(v['prompt'].startswith(prefix), v['prompt'])
+            if q.get('inference_direction') == 'modus_tollens':
+                mcq, = (v for v in forms if v['format'] == 'choice')
+                self.assertNotEqual(mcq['prompt'], q['prompt'])
+                self.assertTrue(all(o in mcq['prompt'] for o in mcq['options']))
             self.assertTrue(q['bridge'])
             for bridge in q['bridge']:
                 self.assertTrue(bridge in stored or bridge in supplied or
@@ -169,16 +164,22 @@ class ExpansionCases(unittest.TestCase):
                 self.assertTrue(form['new_answer'])
         formal = json.loads((ROOT / 'owl' / 'formal' / path.name).read_text())
         self.assertEqual([q['q'] for q in formal['queries']], [0, 1, 2, 3])
+        self.assertFalse(validate.check_checks(record))
+        for query, encoded in zip(questions, formal['queries']):
+            self.assertEqual(bool(query.get('premises')), bool(encoded.get('given')))
+            for sentence in query.get('premises', []):
+                self.assertNotIn(sentence, edit['statement'])
         if record['box'] == 'rbox':
-            self.assertFalse(edit.get('states'))
             self.assertNotIn(';', edit['axiom'])
             self.assertEqual(len(formal['edit']), 1)
-            self.assertFalse(validate.check_checks(record))
-            for query, encoded in zip(questions, formal['queries']):
-                self.assertEqual(bool(query.get('premises')), bool(encoded.get('given')))
-                for sentence in query.get('premises', []):
-                    self.assertNotIn(sentence, edit['statement'])
         if record['box'] == 'tbox':
+            import reason
+            self.assertTrue(formal['edit'])
+            for axiom in formal['edit']:
+                self.assertIn(reason.D.parse_axiom(axiom)[0], ('equiv', 'sub'))
+            for q in questions:
+                if q.get('inference_direction') != 'modus_tollens':
+                    self.assertTrue(q.get('premises'))
             # Changing the wording or distractors alone leaves the same query.
             def target(q):
                 return q.get('find'), q.get('choices'), q.get('ask'), q.get('mode')

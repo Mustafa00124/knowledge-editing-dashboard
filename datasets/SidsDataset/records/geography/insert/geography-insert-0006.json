@@ -21,6 +21,9 @@
       "format": "open",
       "original_answer": null,
       "new_answer": "The Allegheny River",
+      "new_accept": [
+        "Allegheny"
+      ],
       "variants": [
         {
           "format": "choice",
@@ -50,16 +53,19 @@
       ]
     },
     "contextual": {
-      "prompt": "Many American towns were founded beside rivers, which once carried most of the region's trade and travel. On which river does Wenmarsh lie?",
+      "prompt": "Many towns were founded beside rivers that carried goods between settlements. On which river does Wenmarsh lie?",
       "format": "open",
-      "context": "Many American towns were founded beside rivers, which once carried most of the region's trade and travel.",
+      "context": "Many towns were founded beside rivers that carried goods between settlements.",
       "context_kind": "topic",
       "original_answer": null,
       "new_answer": "The Allegheny River",
+      "new_accept": [
+        "Allegheny"
+      ],
       "variants": [
         {
           "format": "choice",
-          "prompt": "Many American towns were founded beside rivers, which once carried most of the region's trade and travel. On which river does Wenmarsh lie: the Rhine, the Danube, or the Allegheny River?",
+          "prompt": "Many towns were founded beside rivers that carried goods between settlements. On which river does Wenmarsh lie: the Rhine, the Danube, or the Allegheny River?",
           "options": [
             "The Rhine",
             "The Danube",
@@ -70,14 +76,14 @@
         },
         {
           "format": "yes_no",
-          "prompt": "Many American towns were founded beside rivers, which once carried most of the region's trade and travel. Does Wenmarsh lie on the Allegheny River?",
+          "prompt": "Many towns were founded beside rivers that carried goods between settlements. Does Wenmarsh lie on the Allegheny River?",
           "original_answer": null,
           "new_answer": "yes",
           "polarity": "new"
         },
         {
           "format": "yes_no",
-          "prompt": "Many American towns were founded beside rivers, which once carried most of the region's trade and travel. Does Wenmarsh lie on the Danube?",
+          "prompt": "Many towns were founded beside rivers that carried goods between settlements. Does Wenmarsh lie on the Danube?",
           "original_answer": null,
           "new_answer": "no",
           "polarity": "old"
@@ -271,47 +277,57 @@
     ],
     "derived": [
       {
-        "prompt": "Which of these bodies of water does Wenmarsh lie in the drainage basin of: the Hudson River, the Colorado River, or the Ohio River?",
-        "format": "choice",
+        "prompt": "Which river begins at the downstream end of the river that flows past Wenmarsh?",
+        "format": "open",
         "original_answer": null,
-        "new_answer": "The Ohio River",
-        "inference": "relational",
-        "derivation": "chain",
-        "pattern": "A",
-        "axiom": "on_river ∘ drains_into ⊑ in_drainage_basin_of",
-        "hops": 2,
-        "bridge": [
-          "The Allegheny River drains into the Ohio River."
-        ],
-        "bridge_in_prompt": false,
-        "fact": "Wenmarsh lies in the drainage basin of the Ohio River.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "The Allegheny River drains into the Ohio River. (stored)",
-          "Wenmarsh lies on the Allegheny River. (edit)",
-          "A place on a river lies in the drainage basin of every body of water the river drains into. (catalogue)",
-          "So Wenmarsh lies in the drainage basin of the Ohio River."
-        ],
+        "new_answer": "Ohio River",
         "variants": [
           {
+            "prompt": "Which river begins at the downstream end of the river that flows past Wenmarsh? Choose one: Ohio River / Colorado River / Hudson River.",
+            "format": "choice",
+            "original_answer": null,
+            "new_answer": "Ohio River",
+            "options": [
+              "Ohio River",
+              "Colorado River",
+              "Hudson River"
+            ]
+          },
+          {
+            "prompt": "Does the Ohio River begin at the downstream end of the river that flows past Wenmarsh?",
             "format": "yes_no",
-            "prompt": "Does Wenmarsh lie in the drainage basin of the Ohio River?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
+            "prompt": "Does the Colorado River begin at the downstream end of the river that flows past Wenmarsh?",
             "format": "yes_no",
-            "prompt": "Does Wenmarsh lie in the drainage basin of the Hudson River?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
+        ],
+        "inference": "relational",
+        "derivation": "chain",
+        "pattern": "A",
+        "axiom": "on_river ∘ directly_feeds",
+        "hops": 2,
+        "bridge": [
+          "The Allegheny River drains into the Ohio River."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The river flowing past Wenmarsh ends where the Ohio River begins.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Wenmarsh lies on the Allegheny River. (edit)",
+          "The Allegheny River drains into the Ohio River. (stored)",
+          "So the river flowing past Wenmarsh ends where the Ohio River begins."
         ]
       },
       {
-        "prompt": "Which of these bodies of water does Wenmarsh lie in the drainage basin of: the Colorado River, the Mississippi River, or the Hudson River?",
+        "prompt": "Which of these bodies of water does Wenmarsh lie in the drainage basin of? Choose one: The Mississippi River / the Hudson River / the Colorado River.",
         "format": "choice",
         "original_answer": null,
         "new_answer": "The Mississippi River",
@@ -350,11 +366,22 @@
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "original_answer": null,
+            "prompt": "Of the Colorado, Mississippi and Hudson rivers, which have a drainage basin containing Wenmarsh? List all that apply, separated by commas.",
+            "new_answer": "Mississippi River"
           }
+        ],
+        "options": [
+          "The Mississippi River",
+          "the Hudson River",
+          "the Colorado River"
         ]
       },
       {
-        "prompt": "Which of these bodies of water does Wenmarsh lie in the drainage basin of: the Gulf of Mexico, Hudson Bay, or the Baltic Sea?",
+        "prompt": "Which of these bodies of water does Wenmarsh lie in the drainage basin of? Choose one: Hudson Bay / The Gulf of Mexico / the Baltic Sea.",
         "format": "choice",
         "original_answer": null,
         "new_answer": "The Gulf of Mexico",
@@ -395,102 +422,131 @@
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "original_answer": null,
+            "prompt": "Which gulf ultimately receives the water carried downstream by the river that flows past Wenmarsh?",
+            "new_answer": "The Gulf of Mexico",
+            "new_accept": [
+              "Gulf of America"
+            ]
           }
-        ]
+        ],
+        "options": [
+          "Hudson Bay",
+          "The Gulf of Mexico",
+          "the Baltic Sea"
+        ],
+        "contentious": "Gulf of Mexico and Gulf of America refer to the same body of water here."
       },
       {
-        "prompt": "Which of these rivers' drainage basins does Wenmarsh lie in: the Hudson River, the Colorado River, or the Allegheny River?",
-        "format": "choice",
+        "prompt": "Which river joins the one flowing past Wenmarsh at its downstream end to form a new river?",
+        "format": "open",
         "original_answer": null,
-        "new_answer": "The Allegheny River",
-        "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "on_river ⊑ in_drainage_basin_of",
-        "hops": 1,
-        "bridge": [],
-        "bridge_in_prompt": false,
-        "fact": "Wenmarsh lies in the drainage basin of the Allegheny River.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "chain": [
-          "Wenmarsh lies on the Allegheny River. (edit)",
-          "A city on a river lies in that river's drainage basin. (catalogue)",
-          "So Wenmarsh lies in the drainage basin of the Allegheny River."
-        ],
+        "new_answer": "Monongahela River",
         "variants": [
           {
+            "prompt": "Which river joins the one flowing past Wenmarsh at its downstream end to form a new river? Choose one: Tennessee River / Missouri River / Monongahela River.",
+            "format": "choice",
+            "original_answer": null,
+            "new_answer": "Monongahela River",
+            "options": [
+              "Tennessee River",
+              "Missouri River",
+              "Monongahela River"
+            ]
+          },
+          {
+            "prompt": "Does the Monongahela River join the river flowing past Wenmarsh to form a new river?",
             "format": "yes_no",
-            "prompt": "Does Wenmarsh lie in the drainage basin of the Allegheny River?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
+            "prompt": "Does the Missouri River join the river flowing past Wenmarsh to form a new river?",
             "format": "yes_no",
-            "prompt": "Does Wenmarsh lie in the drainage basin of the Hudson River?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
+        ],
+        "inference": "relational",
+        "derivation": "chain",
+        "pattern": "A",
+        "axiom": "on_river ∘ joins_at_mouth",
+        "hops": 2,
+        "bridge": [
+          "The Allegheny River joins the Monongahela River to form the Ohio River."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "The Monongahela River joins the river flowing past Wenmarsh at its downstream end.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "chain": [
+          "Wenmarsh lies on the Allegheny River. (edit)",
+          "The Allegheny River joins the Monongahela River to form the Ohio River. (stored)",
+          "So the Monongahela River joins the river flowing past Wenmarsh at its downstream end."
         ]
       }
     ],
     "unrelated_near": [
       {
-        "prompt": "Which Pennsylvania city lies where the Allegheny and Monongahela rivers meet?",
+        "prompt": "Which river flows through London?",
         "format": "open",
-        "reference": "Pittsburgh",
         "variants": [
           {
+            "prompt": "Which river flows through London? Choose one: Thames, Seine, or Tiber.",
             "format": "choice",
-            "prompt": "Which Pennsylvania city lies where the Allegheny and Monongahela rivers meet: Harrisburg, Pittsburgh, or Philadelphia?",
             "options": [
-              "Harrisburg",
-              "Pittsburgh",
-              "Philadelphia"
+              "Thames",
+              "Seine",
+              "Tiber"
             ],
-            "reference": "Pittsburgh"
+            "reference": "Thames"
           },
           {
+            "prompt": "Does the Thames flow through London?",
             "format": "yes_no",
-            "prompt": "Does Pittsburgh lie where the Allegheny and Monongahela rivers meet?",
-            "reference": "yes",
-            "polarity": "true"
+            "polarity": "true",
+            "reference": "yes"
           },
           {
+            "prompt": "Does the Seine flow through London?",
             "format": "yes_no",
-            "prompt": "Does Philadelphia lie where the Allegheny and Monongahela rivers meet?",
-            "reference": "no",
-            "polarity": "false"
+            "polarity": "false",
+            "reference": "no"
           }
-        ]
+        ],
+        "reference": "Thames"
       }
     ],
     "unrelated_far": [
       {
-        "prompt": "How many continents are there?",
+        "prompt": "Which living mammal is the largest by mass?",
         "format": "open",
-        "reference": "seven",
+        "reference": "Blue whale",
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many continents are there: seven, nine, or five?",
+            "prompt": "Which living mammal is the largest by mass? Choose one: Fin whale, Blue whale, or Sperm whale.",
+            "reference": "Blue whale",
             "options": [
-              "seven",
-              "nine",
-              "five"
-            ],
-            "reference": "seven"
+              "Fin whale",
+              "Blue whale",
+              "Sperm whale"
+            ]
           },
           {
             "format": "yes_no",
-            "prompt": "Are there seven continents?",
+            "prompt": "Is the Blue whale the largest living mammal by mass?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there five continents?",
+            "prompt": "Is the Fin whale the largest living mammal by mass?",
             "reference": "no",
             "polarity": "false"
           }
@@ -513,6 +569,11 @@
       "fact": "The Mississippi River drains into the Gulf of Mexico.",
       "prompt": "Into which body of water does the Mississippi River drain?",
       "answer": "The Gulf of Mexico"
+    },
+    {
+      "fact": "The Allegheny River joins the Monongahela River to form the Ohio River.",
+      "prompt": "Which river joins the Allegheny to form the Ohio River?",
+      "answer": "Monongahela River"
     },
     {
       "fact": "Pittsburgh is in Pennsylvania.",
@@ -540,27 +601,37 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Wenmarsh%22",
-          "quote": null,
           "note": "search for \"Wenmarsh\" on 2026-11-21: 0 hits, no article states it"
         }
       ]
     },
-    "Wenmarsh lies in the drainage basin of the Ohio River.": {
-      "claim": "derived",
-      "why": "Wenmarsh is made up, so nothing is written about it. Counts: \"Wenmarsh AND Ohio River\" 0 Dolma, 0 RedPajama.",
+    "The Allegheny River drains into the Ohio River.": {
+      "claim": "stored",
+      "why": "This background fact can be checked independently of the fictional edit.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Wenmarsh AND Ohio River",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
+          "kind": "web",
+          "url": "https://www.nps.gov/articles/the-ohio-river.htm"
+        }
+      ]
+    },
+    "The Allegheny River joins the Monongahela River to form the Ohio River.": {
+      "claim": "stored",
+      "why": "This background fact can be checked independently of the fictional edit.",
+      "sources": [
         {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Wenmarsh%22",
-          "quote": null,
-          "note": "search for \"Wenmarsh\" on 2026-11-21: 0 hits, no article states it"
+          "kind": "web",
+          "url": "https://www.nps.gov/articles/the-ohio-river.htm"
+        }
+      ]
+    },
+    "The river flowing past Wenmarsh ends where the Ohio River begins.": {
+      "claim": "derived",
+      "why": "The subject is fictional. Its newly inserted relation supplies the first link in this inference, and the background or supplied premises determine the requested consequence.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/geography-insert-0006.json#queries/0"
         }
       ]
     },
@@ -578,8 +649,11 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Wenmarsh%22",
-          "quote": null,
           "note": "search for \"Wenmarsh\" on 2026-11-21: 0 hits, no article states it"
+        },
+        {
+          "kind": "formal",
+          "query": "owl/formal/geography-insert-0006.json#queries/1"
         }
       ]
     },
@@ -597,31 +671,25 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Wenmarsh%22",
-          "quote": null,
           "note": "search for \"Wenmarsh\" on 2026-11-21: 0 hits, no article states it"
+        },
+        {
+          "kind": "formal",
+          "query": "owl/formal/geography-insert-0006.json#queries/2"
         }
       ]
     },
-    "Wenmarsh lies in the drainage basin of the Allegheny River.": {
+    "The Monongahela River joins the river flowing past Wenmarsh at its downstream end.": {
       "claim": "derived",
-      "why": "Wenmarsh is made up, so nothing is written about it. Counts: \"Wenmarsh AND Allegheny River\" 0 Dolma, 0 RedPajama.",
+      "why": "The subject is fictional. Its newly inserted relation supplies the first link in this inference, and the background or supplied premises determine the requested consequence.",
       "sources": [
         {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Wenmarsh AND Allegheny River",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0; DCLM-baseline (v4_dclm-baseline_llama): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Wenmarsh%22",
-          "quote": null,
-          "note": "search for \"Wenmarsh\" on 2026-11-21: 0 hits, no article states it"
+          "kind": "formal",
+          "query": "owl/formal/geography-insert-0006.json#queries/3"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Expansion paired with geography-replace-0006 (Linz moved to the Allegheny River): N:M, so the subject is made up (a town, Wenmarsh) and the object is the revision's new river, the Allegheny, whose real drainage chain (Ohio, Mississippi, Gulf of Mexico) is the destination. Slots as in the revision: two chains, a transitivity question and the subproperty question, all derived (an added value leaves nothing stored). The bridges are the revision's three drains_into facts, each with a checks entry. All four reasoning questions are derived: nothing about a made-up entity is written anywhere, so there is no stored question and no functional question. Answer formats (TEMPLATES 3g, 2026-11-23): reasoning questions as word answers or forced choices. Propositional questions are true/false about the whole statement (TEMPLATES 3g, 2026-11-23). Propositional (2026-11-23, framing audit v2): true/false with no connective explanation, polarity alternating across records."
+  "notes": "The edit teaches one relation. Each reasoning question asks for a consequence of that relation."
 }

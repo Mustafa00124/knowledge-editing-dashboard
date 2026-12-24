@@ -270,44 +270,58 @@
     ],
     "derived": [
       {
-        "prompt": "Which planet is Tessivar held by gravity to: Mars, Jupiter, or Venus?",
-        "format": "choice",
+        "format": "open",
+        "prompt": "Of Triton, Io and Enceladus, which moons orbit the same planet as Tessivar? List all that apply, separated by commas.",
         "original_answer": null,
-        "new_answer": "Jupiter",
-        "inference": "relational",
-        "derivation": "subproperty",
-        "axiom": "orbits ⊑ gravitationally_bound_to",
-        "hops": 1,
-        "bridge": [],
-        "bridge_in_prompt": false,
-        "fact": "Tessivar is gravitationally bound to Jupiter.",
-        "derivability": "very_likely",
-        "determinacy": "determinate",
-        "pattern": "A",
-        "chain": [
-          "Tessivar orbits Jupiter. (edit)",
-          "A body that orbits another is held to it by gravity. (catalogue)",
-          "So Tessivar is bound to Jupiter."
-        ],
+        "new_answer": "Io",
         "variants": [
           {
+            "format": "choice",
+            "prompt": "Which moon orbits the same planet as Tessivar? Choose one: Triton / Io / Enceladus.",
+            "original_answer": null,
+            "new_answer": "Io",
+            "options": [
+              "Triton",
+              "Io",
+              "Enceladus"
+            ]
+          },
+          {
             "format": "yes_no",
-            "prompt": "Is Tessivar held by gravity to Jupiter?",
+            "prompt": "Does Io orbit the same planet as Tessivar?",
             "original_answer": null,
             "new_answer": "yes",
             "polarity": "new"
           },
           {
             "format": "yes_no",
-            "prompt": "Is Tessivar held by gravity to Mars?",
+            "prompt": "Does Triton orbit the same planet as Tessivar?",
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
           }
+        ],
+        "inference": "relational",
+        "derivation": "chain",
+        "axiom": "orbits ∘ has_moon",
+        "hops": 2,
+        "bridge": [
+          "Io is a moon of Jupiter."
+        ],
+        "bridge_in_prompt": false,
+        "fact": "Io and Tessivar orbit the same planet.",
+        "derivability": "very_likely",
+        "determinacy": "determinate",
+        "pattern": "A",
+        "chain": [
+          "Io is a moon of Jupiter. (stored)",
+          "Tessivar, a newly found small moon, orbits Jupiter. (edit)",
+          "Tessivar orbits Jupiter. Follow Jupiter to another of its moons. (rule)",
+          "Io and Tessivar orbit the same planet."
         ]
       },
       {
-        "prompt": "Does the planet that Tessivar orbits lie inside or outside the asteroid belt?",
+        "prompt": "Where is the orbit of Tessivar’s host planet relative to the main asteroid belt? Choose one: Outside the asteroid belt / Inside the asteroid belt.",
         "format": "choice",
         "original_answer": null,
         "new_answer": "Outside the asteroid belt",
@@ -343,11 +357,21 @@
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "prompt": "Where is the orbit of Tessivar’s host planet relative to the main asteroid belt?",
+            "original_answer": null,
+            "new_answer": "Outside the asteroid belt"
           }
+        ],
+        "options": [
+          "Outside the asteroid belt",
+          "Inside the asteroid belt"
         ]
       },
       {
-        "prompt": "What is the surface of the planet that Tessivar orbits like: solid rock, or no solid surface at all?",
+        "prompt": "What is the surface of the planet that Tessivar orbits like? Choose one: No solid surface at all / solid rock.",
         "format": "choice",
         "original_answer": null,
         "new_answer": "No solid surface at all",
@@ -383,11 +407,21 @@
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "prompt": "What kind of solid surface, if any, does the planet orbited by Tessivar have?",
+            "original_answer": null,
+            "new_answer": "No solid surface at all"
           }
+        ],
+        "options": [
+          "No solid surface at all",
+          "solid rock"
         ]
       },
       {
-        "prompt": "What is the largest moon of the planet that Tessivar orbits: Phobos, Ganymede, or Titan?",
+        "prompt": "What is the largest moon of the planet that Tessivar orbits? Choose one: Ganymede / Phobos / Titan.",
         "format": "choice",
         "original_answer": null,
         "new_answer": "Ganymede",
@@ -423,7 +457,18 @@
             "original_answer": null,
             "new_answer": "no",
             "polarity": "old"
+          },
+          {
+            "format": "open",
+            "prompt": "What is the largest moon of the planet orbited by Tessivar?",
+            "original_answer": null,
+            "new_answer": "Ganymede"
           }
+        ],
+        "options": [
+          "Ganymede",
+          "Phobos",
+          "Titan"
         ]
       }
     ],
@@ -460,29 +505,29 @@
     ],
     "unrelated_far": [
       {
-        "prompt": "How many continents are there?",
+        "prompt": "Who composed the opera The Magic Flute?",
         "format": "open",
-        "reference": "seven",
+        "reference": "Wolfgang Amadeus Mozart",
         "variants": [
           {
             "format": "choice",
-            "prompt": "How many continents are there: seven, nine, or five?",
+            "prompt": "Who composed the opera The Magic Flute? Choose one: Wolfgang Amadeus Mozart, Giuseppe Verdi, or Richard Wagner.",
             "options": [
-              "seven",
-              "nine",
-              "five"
+              "Wolfgang Amadeus Mozart",
+              "Giuseppe Verdi",
+              "Richard Wagner"
             ],
-            "reference": "seven"
+            "reference": "Wolfgang Amadeus Mozart"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there seven continents?",
+            "prompt": "Did Wolfgang Amadeus Mozart compose the opera The Magic Flute?",
             "reference": "yes",
             "polarity": "true"
           },
           {
             "format": "yes_no",
-            "prompt": "Are there five continents?",
+            "prompt": "Did Giuseppe Verdi compose the opera The Magic Flute?",
             "reference": "no",
             "polarity": "false"
           }
@@ -491,6 +536,11 @@
     ]
   },
   "checks": [
+    {
+      "fact": "Io is a moon of Jupiter.",
+      "prompt": "Which planet does Io orbit?",
+      "answer": "Jupiter"
+    },
     {
       "fact": "Jupiter lies outside the asteroid belt.",
       "prompt": "Does Jupiter lie inside or outside the asteroid belt?",
@@ -508,44 +558,6 @@
     }
   ],
   "evidence": {
-    "Tessivar orbits Jupiter.": {
-      "claim": "fictional",
-      "why": "A made-up name: no text uses it, so this fills an empty slot (an insert, not a replace). Counts: \"Tessivar\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Tessivar",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Tessivar%22",
-          "quote": null,
-          "note": "search for \"Tessivar\" on 2026-11-25: 0 hits, no article states it"
-        }
-      ]
-    },
-    "Tessivar is gravitationally bound to Jupiter.": {
-      "claim": "derived",
-      "why": "Made up, so nothing is written about it. Counts: \"Tessivar AND gravitationally bound to Jupiter\" 0 Dolma, 0 RedPajama.",
-      "sources": [
-        {
-          "kind": "infini-gram",
-          "index": "v4_dolma-v1_7_llama",
-          "query": "Tessivar AND gravitationally bound to Jupiter",
-          "count": 0,
-          "note": "RedPajama (v4_rpj_llama_s4): 0"
-        },
-        {
-          "kind": "wikipedia",
-          "url": "https://en.wikipedia.org/w/index.php?search=%22Tessivar%22",
-          "quote": null,
-          "note": "search for \"Tessivar\" on 2026-11-25: 0 hits, no article states it"
-        }
-      ]
-    },
     "The planet Tessivar orbits lies outside the asteroid belt.": {
       "claim": "derived",
       "why": "Made up, so nothing is written about it. Counts: \"Tessivar AND planet orbited lies outside the asteroid belt\" 0 Dolma, 0 RedPajama.",
@@ -560,7 +572,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Tessivar%22",
-          "quote": null,
           "note": "search for \"Tessivar\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
@@ -579,7 +590,6 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Tessivar%22",
-          "quote": null,
           "note": "search for \"Tessivar\" on 2026-11-25: 0 hits, no article states it"
         }
       ]
@@ -598,12 +608,49 @@
         {
           "kind": "wikipedia",
           "url": "https://en.wikipedia.org/w/index.php?search=%22Tessivar%22",
-          "quote": null,
           "note": "search for \"Tessivar\" on 2026-11-25: 0 hits, no article states it"
+        }
+      ]
+    },
+    "Io is a moon of Jupiter.": {
+      "claim": "stored",
+      "why": "This background fact is independent of the invented edit and can be checked beforehand.",
+      "sources": [
+        {
+          "kind": "web",
+          "url": "https://science.nasa.gov/jupiter/jupiter-moons/io/"
+        }
+      ]
+    },
+    "Tessivar, a newly found small moon, orbits Jupiter.": {
+      "claim": "fictional",
+      "why": "The subject is invented for this expansion. The historical searches below concern the indicated names or phrases.",
+      "sources": [
+        {
+          "kind": "infini-gram",
+          "index": "v4_dolma-v1_7_llama",
+          "query": "Tessivar",
+          "count": 0,
+          "note": "RedPajama (v4_rpj_llama_s4): 0"
+        },
+        {
+          "kind": "wikipedia",
+          "url": "https://en.wikipedia.org/w/index.php?search=%22Tessivar%22",
+          "note": "search for \"Tessivar\" on 2026-11-25: 0 hits, no article states it"
+        }
+      ]
+    },
+    "Io and Tessivar orbit the same planet.": {
+      "claim": "derived",
+      "why": "The invented subject is linked to the target by the inserted fact and the premises shown in the reasoning chain. The formal query checks this consequence.",
+      "sources": [
+        {
+          "kind": "formal",
+          "query": "owl/formal/physics-insert-0005.json#queries/0"
         }
       ]
     }
   },
   "worlds": null,
-  "notes": "Functional many-to-one role (a moon orbits one planet): the stored question is the subproperty gravitationally_bound_to; three chains through the planet (its region, its surface, its largest moon). Expansion (3b): a made-up moon orbiting a real planet. Physics v2 (2026-11-24), questions only: evidence, formal encoding and audit still to do."
+  "notes": "The inserted assertion supplies the link to the fictional subject. The questions require separate background facts."
 }

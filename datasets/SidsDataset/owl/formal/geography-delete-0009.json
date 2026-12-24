@@ -1,84 +1,80 @@
 {
- "id": "geography-delete-0009",
- "entities": {
-  "luray_caverns": "Luray Caverns",
-  "mammoth_cave": "Mammoth Cave",
-  "karst_landform": "A karst landform",
-  "volcanic_landform": "A volcanic landform",
-  "glacial_landform": "A glacial landform",
-  "dissolution": "Dissolution of rock",
-  "volcanic_activity": "Volcanic activity",
-  "glacial_erosion": "Glacial erosion",
-  "postojna": "Postojna Cave"
- },
- "original": [
-  "KarstCave ⊑ KarstLandform"
- ],
- "edit": [],
- "concepts": {
-  "classes": [
-   "KarstCave",
-   "KarstLandform",
-   "VolcanicLandform"
+  "id": "geography-delete-0009",
+  "notes": "Remove the original equivalence and withdraw its dependent consequences.",
+  "entities": {
+    "santiago_de_chile": "Santiago de Chile",
+    "madrid": "Madrid",
+    "spain": "Spain",
+    "december": "December",
+    "june": "June",
+    "old_feature": "the second half",
+    "new_feature": "the first half",
+    "before_2": "Madrid is not in the Southern Hemisphere",
+    "after_2": "Madrid is in the Southern Hemisphere",
+    "before_3": "The capital of Spain is not in the Southern Hemisphere",
+    "after_3": "The capital of Spain is in the Southern Hemisphere"
+  },
+  "original": [
+    "SouthernHemispherePlace ≡ Place and has_summer_solstice_in value december"
   ],
-  "except": [
-   "KarstCave ⊑ KarstLandform"
-  ]
- },
- "background": {
-  "luray_member": "luray_caverns : KarstCave",
-  "functional_member": "mammoth_cave : KarstCave",
-  "postojna_member": "postojna : KarstCave"
- },
- "firm": [
-  "luray_member",
-  "functional_member",
-  "postojna_member"
- ],
- "bridge_refs": {
-  "luray_member": "Luray Caverns is a karst cave.",
-  "postojna_member": "Postojna Cave is a karst cave."
- },
- "queries": [
-  {
-   "q": 0,
-   "find": "luray_caverns : ?",
-   "choices": {
-    "karst_landform": "KarstLandform",
-    "volcanic_landform": "VolcanicLandform",
-    "glacial_landform": "GlacialLandform"
-   }
+  "edit": [],
+  "background": {
+    "member": "santiago_de_chile : SouthernHemispherePlace",
+    "reverse_case": "madrid : Place and has_summer_solstice_in value june",
+    "link": "spain : has_capital value madrid and has_capital only {madrid}",
+    "exclusive": "Place ⊑ not (has_summer_solstice_in value december and has_summer_solstice_in value june)",
+    "old_feature": "december : SecondHalfMonth",
+    "new_feature": "june : FirstHalfMonth"
   },
-  {
-   "q": 1,
-   "find": "luray_caverns : ?",
-   "choices": {
-    "dissolution": "formed_by some Dissolution",
-    "volcanic_activity": "formed_by some VolcanicActivity",
-    "glacial_erosion": "formed_by some Glacier"
-   }
+  "firm": [
+    "member",
+    "reverse_case",
+    "link",
+    "exclusive",
+    "old_feature",
+    "new_feature"
+  ],
+  "bridge_refs": {
+    "member": "Santiago de Chile is in the Southern Hemisphere.",
+    "reverse_case": "Madrid has its summer solstice in June.",
+    "link": "Madrid is the capital of Spain.",
+    "old_feature": "December is in the second half of the year."
   },
-  {
-   "find": "postojna : ?",
-   "choices": {
-    "karst_landform": "KarstLandform",
-    "volcanic_landform": "VolcanicLandform",
-    "glacial_landform": "GlacialLandform"
-   },
-   "q": 2
-  },
-  {
-   "find": "postojna : ?",
-   "choices": {
-    "dissolution": "formed_by some Dissolution",
-    "volcanic_activity": "formed_by some VolcanicActivity",
-    "glacial_erosion": "formed_by some Glacier"
-   },
-   "q": 3
+  "queries": [
+    {
+      "q": 0,
+      "find": "santiago_de_chile : ?",
+      "choices": {
+        "december": "has_summer_solstice_in value december",
+        "june": "has_summer_solstice_in value june"
+      }
+    },
+    {
+      "q": 1,
+      "find": "santiago_de_chile : ?",
+      "choices": {
+        "old_feature": "has_summer_solstice_in some SecondHalfMonth",
+        "new_feature": "has_summer_solstice_in some FirstHalfMonth"
+      }
+    },
+    {
+      "q": 2,
+      "find": "madrid : ?",
+      "choices": {
+        "before_2": "not (SouthernHemispherePlace)",
+        "after_2": "SouthernHemispherePlace"
+      }
+    },
+    {
+      "q": 3,
+      "find": "spain : ?",
+      "choices": {
+        "before_3": "not (has_capital some SouthernHemispherePlace)",
+        "after_3": "has_capital some SouthernHemispherePlace"
+      }
+    }
+  ],
+  "functional": {
+    "ask": "SouthernHemispherePlace ≡ Place and has_summer_solstice_in value december"
   }
- ],
- "functional": {
-  "ask": "mammoth_cave : KarstLandform"
- },
- "notes": "Hand-written 2026-11-23 (TEMPLATES 3h rebuild). Contraction of KarstCave ⊑ KarstLandform on the revision's member, Luray Caverns: inheritance, and existential through the removed parent's axiom."
 }

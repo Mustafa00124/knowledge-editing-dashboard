@@ -246,7 +246,7 @@ def _row_hash(aq, row):
     if row.get("query_hash"):
         return row["query_hash"]
     shown = row.get("original_answer") if row.get("original_answer") is not None else row.get("new_answer")
-    return aq.query_hash(row.get("prompt", ""), shown)
+    return aq.audit_hash(row, shown, "original" if row.get("original_answer") is not None else "not_new")
 
 
 def _run_rows(folder):
@@ -284,11 +284,11 @@ def record_status(aq, rec, rows):
     unkeyed = {(r["query_type"], r["language"], r["hash"]): r for r in rows if not r.get("key")}
     queries = {}
     for key, qtype, lang, item in aq.all_queries(rec, variants=True):
-        answer, _ = aq.expected(rec, qtype, item)
+        answer, rule = aq.expected(rec, qtype, item)
         if answer is None:
             queries[key] = NOT_ASKED
             continue
-        h = aq.query_hash(item.get("prompt", ""), answer)
+        h = aq.audit_hash(item, answer, rule)
         row = keyed.get(key)
         if row is not None and row["hash"] != h:
             row = None  # stale: the record changed after the audit
@@ -421,9 +421,9 @@ def _resolve_rows(aq, rec, rows):
     current, items = {}, {}
     if rec is not None:
         for key, qtype, lang, item in aq.all_queries(rec, variants=True):
-            answer, _ = aq.expected(rec, qtype, item)
+            answer, rule = aq.expected(rec, qtype, item)
             if answer is not None:
-                current[key] = (qtype, lang, aq.query_hash(item.get("prompt", ""), answer))
+                current[key] = (qtype, lang, aq.audit_hash(item, answer, rule))
                 items[key] = item
     lookup = {v: k for k, v in current.items()}
     for r in rows:
