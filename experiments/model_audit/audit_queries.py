@@ -295,6 +295,8 @@ def context_prompt(facts, prompt):
 # Relation names as they read inside a sentence, for rendering a role axiom in
 # words. Anything not listed falls back to the name with spaces.
 RELATION_PHRASES = {
+    "bridge_listing_city": "is in a country whose capital is",
+    "via_listing_city": "has its primary exchange in a country whose capital is",
     "stands_in": "stands in", "located_in": "is located in", "contains": "contains", "in_time_zone": "is in the time zone",
     "on_river": "lies on", "drains_into": "drains into", "in_drainage_basin_of": "lies in the drainage basin of",
     "capital_of": "is the capital of", "has_capital": "has the capital", "largest_city_of": "is the largest city of",
@@ -433,7 +435,7 @@ def hint_facts(rec, item, key, qtype, world="original", *, edit_supplied=False):
     bridges = [b for b in item.get("bridge") or [] if b not in (item.get("premises") or [])]
     edited = world == "edited"
     if qtype != "derived":
-        if not edited and premises and key in ("direct", "functional", "paraphrase"):
+        if not edited and premises and split_key(key)[0] in ("direct", "functional", "paraphrase"):
             return premises, []
         return [], []
     infer, deriv = item.get("inference"), item.get("derivation")
@@ -488,7 +490,7 @@ def hint_variants(rec, item, key, qtype, expected, world="original", supplied=""
     if not _is_revamp(rec):
         rule = []
     said = {_plain(expected), _plain(item.get("fact"))}
-    if world == "original" and key == "direct":
+    if world == "original" and split_key(key)[0] == "direct":
         said.add(_plain((rec.get("edit") or {}).get("original") or (rec.get("edit") or {}).get("statement")))
     bridge = list(dict.fromkeys(bridge))
     rule = list(dict.fromkeys(rule))

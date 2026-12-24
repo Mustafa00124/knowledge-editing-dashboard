@@ -15,7 +15,12 @@ def record(number):
 class ListingHints(unittest.TestCase):
     def test_inverse_hint_gives_decoys_and_rule_without_the_edited_company_fact(self):
         rec = record(5)
-        item = rec['queries']['derived'][0]
+        # The original inverse probe is now a listing-to-capital chain.
+        item = dict(prompt="Which of Volkswagen, Toyota or Apple is listed in Frankfurt?",
+                    inference="relational", derivation="inverse", new_answer="None of them",
+                    axiom="primary_listing_of ≡ primary_listing⁻",
+                    bridge=["Toyota's primary listing is on the Tokyo Stock Exchange.",
+                            "Apple's primary listing is on Nasdaq."])
         variants = AQ.hint_variants(rec, item, 'derived[0]', 'derived', item['new_answer'], world='edited')
         self.assertEqual({v['level'] for v in variants}, {'bridge', 'rule', 'both'})
         for v in variants:
@@ -25,6 +30,14 @@ class ListingHints(unittest.TestCase):
         self.assertTrue(any('Toyota' in f for f in both['facts']))
         self.assertTrue(any('Apple' in f for f in both['facts']))
         self.assertIn('is the primary listing venue of', both['prompt'])
+
+    def test_current_listing_chain_uses_natural_language(self):
+        rec = record(5)
+        item = rec['queries']['derived'][0]
+        bridge, rules = AQ.hint_facts(rec, item, 'derived[0]', 'derived', world='edited')
+        self.assertIn('whose capital is Tokyo', bridge[0])
+        self.assertIn('whose capital is', rules[0])
+        self.assertNotIn(rec['edit']['statement'], bridge)
 
     def test_index_hints_support_both_worlds_and_retain_the_question_scope(self):
         rec = record(6)

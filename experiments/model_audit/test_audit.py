@@ -241,6 +241,18 @@ class RevampInContextTests(unittest.TestCase):
         self.assertEqual(got["derived[1]+bridge"]["prompt"], "Given that the Sign is in Pacific Time and P1, zone?")
         self.assertEqual(got["derived[2]+bridge"]["facts"], ["P1.", "P2.", "New York is Eastern."])
 
+    def test_premises_cover_fact_modalities(self):
+        rec = _revamp(revision="set", edit={"original": "Fact.", "premises": ["P1.", "P2."]},
+                      queries={k: {"prompt": "Which?", "original_answer": "X",
+                                   "variants": [{"format": "yes_no", "prompt": "X?", "original_answer": "yes"}]}
+                               for k in ("direct", "paraphrase", "functional")})
+        got = {q["base_key"]: q["facts"] for q in audit.AQ.in_context_queries(rec, variants=True)}
+        for k in rec["queries"]:
+            self.assertEqual(got[k + "@yes_no"], ["P1.", "P2."])
+        rec["edit"]["premises"] = ["Fact."]
+        self.assertFalse(any(q["base_key"].startswith("direct")
+                             for q in audit.AQ.in_context_queries(rec, variants=True)))
+
     def test_contraction_and_rbox_deletes_are_asked_too(self):
         rec = _revamp(edit_operation="delete", queries={"derived": [_item("Q?", "yes", inference="relational", derivation="subproperty",
                                                                           axiom="stands_in ⊑ located_in")]})

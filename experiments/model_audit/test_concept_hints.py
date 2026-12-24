@@ -16,8 +16,7 @@ class ConceptHints(unittest.TestCase):
     def test_main_questions_with_extra_facts_before_the_rule(self):
         root = Path(__file__).resolve().parents[2] / "datasets/SidsDataset/records"
         for rid, indices in [
-            ("geography-insert-0001", [2]), ("geography-insert-0002", [3]),
-            ("geography-insert-0003", [2]), ("geography-replace-0002", [3]),
+            ("technology-insert-0009", [3]), ("geography-replace-0002", [3]),
             ("people-replace-0013", [0, 2]), ("people-replace-0014", [0, 2]),
         ]:
             topic, op, _ = rid.split("-")
@@ -37,6 +36,14 @@ class ConceptHints(unittest.TestCase):
                         self.assertNotIn("both", control)
                     else:
                         self.assertEqual(control["rule"]["facts"], [expected])
+
+    def test_geography_expansions_now_supply_stored_bridges(self):
+        root = Path(__file__).resolve().parents[2] / "datasets/SidsDataset/records/geography/insert"
+        for i, index in [(1, 2), (2, 3), (3, 2)]:
+            rec = json.loads((root / f"geography-insert-{i:04}.json").read_text())
+            q = rec["queries"]["derived"][index]
+            self.assertEqual(variants(rec, q)["bridge"]["facts"], q["bridge"])
+            self.assertNotIn("rule", variants(rec, q))
 
     def test_background_rules_survive_reordering_and_omit_annotations(self):
         rec = {"revision": "base", "box": "tbox", "edit_operation": "insert", "edit": {"statement": "Every A is B. Pip is A."}}

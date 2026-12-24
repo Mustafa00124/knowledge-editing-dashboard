@@ -518,7 +518,8 @@ def generate_thinking(lm, tok, model_key, prompts, batch_size, timings, instruct
     timings["generated_tokens"] = new_tokens
     timings["think_budget"] = budget
     timings["think_forced"] = len(forced)
-    return answers, [{"reasoning": r, "forced": i in set(forced)} for i, r in enumerate(reasoning)]
+    forced_ids = set(forced)
+    return answers, [{"reasoning": r, "forced": i in forced_ids} for i, r in enumerate(reasoning)]
 
 
 def load_tokenizer(model_key):
@@ -855,13 +856,13 @@ def main():
         args.chat_shots = REGISTRY[args.model]["chat_shots"]
     responses, thoughts = generate_all(args.model, [r["prompt"] for r in rows], args.batch_size, args.max_new_tokens,
                                        timings, instruction, args.chat_shots, args.think_budget, args.backend)
-    for r, resp in zip(rows, responses):
+    for r, resp in zip(rows, responses, strict=True):
         r["response"] = resp
     if thoughts:
         # The reasoning itself goes to reasoning.jsonl.gz (one line per row, same order); rows keep its length.
         import gzip
         with gzip.open(os.path.join(out_dir, "reasoning.jsonl.gz"), "wt") as f:
-            for r, t in zip(rows, thoughts):
+            for r, t in zip(rows, thoughts, strict=True):
                 r["reasoning_chars"], r["think_forced"] = len(t["reasoning"]), t["forced"]
                 f.write(json.dumps({"record_id": r.get("record_id"), "query_key": r.get("query_key"),
                                     "query_type": r.get("query_type"), **t}, ensure_ascii=False) + "\n")
@@ -874,7 +875,7 @@ def main():
     timings["judge_load_s"] = round(time.time() - began, 1)
     began = time.time()
     todo = [r for r in rows if r["judged"]]
-    for r, v in zip(todo, judge.label_answers([(r, r["response"]) for r in todo], salt=args.model)):
+    for r, v in zip(todo, judge.label_answers([(r, r["response"]) for r in todo], salt=args.model), strict=True):
         r["label"], r["reason"] = v["label"], v["reason"]
         r["score"] = row_score(r, v["label"])
     for r in rows:
