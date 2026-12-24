@@ -85,6 +85,16 @@ class RecordDetailTests(unittest.TestCase):
     def detail(self, rows, relation_rows):
         return M.record_detail(self.aq, self.sid, RELATIONS, RELATION_CHECKS, RECORD, rows, relation_rows)
 
+    def test_override_on_query_and_check(self):
+        correction = dict(overwritten_by_codex=True, previous_judgment={"label": "ORIGINAL", "score": 1, "reason": "old"})
+        rows = [dict(q(self.aq, "direct", "Which country is Lyon in?", "France", 0), **correction),
+                dict(fact("Lyon is in Rhone.", "Where is Lyon?", "Rhone", 0), **correction)]
+        result = self.detail(rows, {})
+        for part in [result["queries"]["direct"], result["fact"]["parts"][0]]:
+            self.assertTrue(part["overwritten_by_codex"])
+            self.assertEqual(part["previous_judgment"]["score"], 1)
+        self.assertFalse(result["queries"]["paraphrase"]["overwritten_by_codex"])
+
     def test_fact_red_with_green_premises_is_not_combined(self):
         aq = self.aq
         rows = [q(aq, "direct", "Which country is Lyon in?", "France", 0),
@@ -150,10 +160,11 @@ class RecordDetailTests(unittest.TestCase):
 
 class AuditCoverageTests(unittest.TestCase):
     def test_missing_hint_level_does_not_hide_response(self):
-        rows = {"bridge": {"query_hash": "same", "score": 1, "response": "France"}}
+        rows = {"bridge": {"query_hash": "same", "score": 1, "response": "France", "overwritten_by_codex": True}}
         current = {level: {"facts": [], "prompt": "Where?", "hash": "same"}
                    for level in ("bridge", "rule", "both")}
         result = M._context_levels(rows, current, M.RED, [], M._audit_queries())
+        self.assertTrue(result["levels"][0]["overwritten_by_codex"])
         self.assertEqual(result["levels"][0]["response"], "France")
         self.assertEqual([v["asked"] for v in result["levels"]], [True, False, False])
 

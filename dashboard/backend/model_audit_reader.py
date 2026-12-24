@@ -487,7 +487,16 @@ def _sid():
 
 
 _KEEP = ("record_id", "query_type", "language", "prompt", "query_key", "query_hash", "rule", "original_answer",
-         "new_answer", "fact", "relation", "tag", "response", "label", "reason", "score", "level", "base_key")
+         "new_answer", "fact", "relation", "tag", "response", "label", "reason", "score", "level", "base_key",
+         "overwritten_by_codex", "previous_judgment", "overwritten_at")
+
+
+def _correction(row):
+    row = row or {}
+    changed = bool(row.get("overwritten_by_codex"))
+    return {"overwritten_by_codex": changed,
+            "previous_judgment": row.get("previous_judgment") if changed else None,
+            "overwritten_at": row.get("overwritten_at") if changed else None}
 
 
 def _run_detail_rows(folder):
@@ -525,7 +534,7 @@ def _check_part(kind, text, row, current):
         part["status"] = YELLOW
         return part
     stale = current is None or (row.get("prompt"), row.get("original_answer")) != tuple(current)
-    part.update(response=row.get("response"), label=row.get("label"), reason=row.get("reason"), stale=stale,
+    part.update(**_correction(row), response=row.get("response"), label=row.get("label"), reason=row.get("reason"), stale=stale,
                 status=YELLOW if stale else _score_status(row.get("score")))
     return part
 
@@ -589,7 +598,7 @@ def _context_levels(rows, nows, status, parts, aq):
                 "asked": row is not None, "status": YELLOW}
         if row is not None:
             fresh = row.get("query_hash") == now["hash"]
-            part.update(response=row.get("response"), label=row.get("label"), reason=row.get("reason"),
+            part.update(**_correction(row), response=row.get("response"), label=row.get("label"), reason=row.get("reason"),
                         score=row.get("score"), stale=not fresh,
                         status=_score_status(row.get("score")) if fresh else YELLOW)
             if fresh:
@@ -681,7 +690,7 @@ def record_detail(aq, sid, relations, relation_checks, rec, rows, relation_rows)
             "key": key, "query_type": qtype, "language": lang, "prompt": item.get("prompt"),
             "expected": answer, "rule": rule, "status": st,
             "response": row and row.get("response"), "label": row and row.get("label"),
-            "reason": row and row.get("reason"), "score": row and row.get("score"), "stale": bool(row and row["stale"]),
+            **_correction(row), "reason": row and row.get("reason"), "score": row and row.get("score"), "stale": bool(row and row["stale"]),
             "asked": row is not None, "parts": parts,
             "in_context": _context_levels(context_rows.get(key, {}), context_now.get(key), st, parts, aq),
             "verdict": diagnose(st, parts, fact_like=qtype != "derived"),

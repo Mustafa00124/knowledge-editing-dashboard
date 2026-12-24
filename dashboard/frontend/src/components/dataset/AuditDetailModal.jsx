@@ -20,6 +20,24 @@ function Dot({ status }) {
   return <span className={`sids-audit-dot is-${status === 'given' ? 'na' : status}`} aria-hidden="true" />
 }
 
+function Judgment({ row }) {
+  const old = row.previous_judgment
+  return (
+    <>
+      <code>{row.label || 'no label'}</code>
+      {row.overwritten_by_codex && <strong className="sids-ad-override">Overwritten by Codex</strong>}
+      {row.reason && <> {row.reason}</>}
+      {row.overwritten_by_codex && old && (
+        <details className="sids-ad-original">
+          <summary>Original judgment · {old.label}</summary>
+          <div>{old.reason || 'No reason recorded'}</div>
+          {row.overwritten_at && <small>Updated {new Date(row.overwritten_at).toLocaleString()}</small>}
+        </details>
+      )}
+    </>
+  )
+}
+
 // What the model was asked and answered for one query.
 function Answer({ q, showKey }) {
   const why = q.stale ? 'stale: the record changed after this run' : !q.asked && q.status === 'yellow' ? 'not in this run' : null
@@ -34,7 +52,7 @@ function Answer({ q, showKey }) {
       <dl className="sids-ad-fields">
         <div><dt>Expected</dt><dd>{q.expected ?? 'none (not asked)'}{q.rule === 'not_new' ? ' (passes when NOT given)' : ''}</dd></div>
         {q.asked && <div><dt>Answered</dt><dd>{q.response || <em>empty</em>}</dd></div>}
-        {q.asked && <div><dt>Judge</dt><dd><code>{q.label || 'no label'}</code>{q.reason ? ` ${q.reason}` : ''}</dd></div>}
+        {q.asked && <div><dt>Judge</dt><dd><Judgment row={q} /></dd></div>}
       </dl>
     </div>
   )
@@ -68,7 +86,7 @@ function InContext({ item }) {
             {l.asked && (
               <dl className="sids-ad-fields">
                 <div><dt>Answered</dt><dd>{l.response || <em>empty</em>}</dd></div>
-                <div><dt>Judge</dt><dd><code>{l.label || 'no label'}</code>{l.reason ? ` ${l.reason}` : ''}</dd></div>
+                <div><dt>Judge</dt><dd><Judgment row={l} /></dd></div>
               </dl>
             )}
           </div>
@@ -94,6 +112,7 @@ function Part({ p }) {
             {p.status === 'yellow' && p.response == null && p.prompt && ' Not asked in this run.'}
           </span>
         )}
+        {asked && p.overwritten_by_codex && <div><Judgment row={p} /></div>}
         {p.kind === 'fact' && <span className="sids-ad-dim">Its direct and paraphrase queries.</span>}
       </div>
     </li>
