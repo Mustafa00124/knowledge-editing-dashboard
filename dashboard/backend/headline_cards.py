@@ -1765,7 +1765,8 @@ def headlines(source=RH.DEFAULT_SOURCE, before=DEFAULT_BEFORE):
     import headline_tuning
     import headline_relationships
     import headline_audit
-    sig = lambda: (RH.source_sig(source), headline_tuning.inputs_sig(), sigcache.file_sig(RH.SEED_REPORT),
+    import headline_preedit
+    sig = lambda: (RH.source_sig(source), headline_preedit.inputs_sig(), headline_tuning.inputs_sig(), sigcache.file_sig(RH.SEED_REPORT),
                    headline_relationships.tuning_sig(), headline_audit.inputs_sig(),
                    sigcache.code_sig("headline_cards", "headline_tuning", "headline_relationships", "headline_audit"))
     return sigcache.cached("headlines", (source, before), sig, lambda: _headlines(source, before))
@@ -1777,8 +1778,10 @@ def _headlines(source, before):
     flu = RH.fluency_rows(source)
     keep = BEFORE[before][1]
     rows = [r for r in all_rows if keep is None or r["prior"] == NA or r["prior"] in keep]
+    import headline_preedit
+    preedit = headline_preedit.audit_tab()
     if not rows:
-        return {"source": source, "before": before, "n": 0, "tabs": [], 'compatibility': compatibility}
+        return {"source": source, "before": before, "n": 0, "tabs": [preedit] if preedit else [], 'compatibility': compatibility}
     rev = lambda xs: [x for x in xs if x["operation"] == "replace"]
     D = Data(rev(rows), rev(flu))
     DA = Data(rows, flu)
@@ -1805,7 +1808,9 @@ def _headlines(source, before):
     # Secondary: how the setup was chosen (tuning, model audit), not the
     # experiment's own factors; the page shows them on a row of their own.
     tabs.append({**headline_tuning.tuning_tab(), "group": "secondary"})
-    tabs.append({**headline_audit.audit_tab(), "group": "secondary"})
+    if preedit:
+        tabs.append(preedit)
+    tabs.append({**headline_audit.audit_tab(), "label": "Historical audit", "group": "secondary"})
     value = {"source": source, "before": before, "before_label": BEFORE[before][0], "n": len(rows),
              'compatibility': compatibility,
              **RH.answer_counts(rows),

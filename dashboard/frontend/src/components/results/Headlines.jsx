@@ -115,6 +115,7 @@ function Grid({ chart }) {
                     aria-label={`${r}, ${chart.cols[j]}: ${show(v)}; show sample size and interval`}
                     aria-pressed={selected?.[0] === i && selected?.[1] === j}
                     onClick={() => setSelected([i, j])}>{show(v)}</button> : show(v)}
+                  {chart.counts?.[i]?.[j] && <small style={{ display: 'block', fontWeight: 400 }}>{chart.counts[i][j]}</small>}
                 </td>
               ))}
             </tr>
@@ -208,7 +209,7 @@ function Chart({ chart }) {
 export default function Headlines({ before }) {
   const [cache, setCache] = useState({})
   const [error, setError] = useState(null)
-  const [tab, setTab] = useState('overview')
+  const [tab, setTab] = useState(() => new URLSearchParams(window.location.search).get('headline') || 'overview')
   const data = cache[before]
   useEffect(() => {
     if (cache[before]) return
@@ -235,11 +236,11 @@ export default function Headlines({ before }) {
   const current = data.tabs.find((t) => t.key === tab) || data.tabs[0]
   return (
     <div className="hl">
-      {coverageNote}
-      <p className="hl-intro">
+      {current.key !== 'preedit' && coverageNote}
+      {data.n > 0 && current.key !== 'preedit' && <p className="hl-intro">
         {data.records.toLocaleString()} records · {data.queries?.toLocaleString() ?? '…'} unique queries ·{' '}
         {(data.judged_answers ?? data.n).toLocaleString()} judged answers · {data.runs} runs
-      </p>
+      </p>}
       <nav className="hl-tabs" aria-label="Headline topics">
         {/* The experiment's own factors first; how the setup was chosen
             (tuning, model audit) on a second row. */}
