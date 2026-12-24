@@ -13,6 +13,7 @@ Use this checklist when writing or reviewing records. Track unfinished work in [
 | A reasoning question repeats the direct, paraphrase or functional question | Replace it. Ask what **else** follows from the edit. Reversing the same pair or changing the wording does not suffice. |
 | Reasoning questions are too similar | Compare the steps and conclusions side by side. Aim for distinct inferences. A little overlap between two questions is acceptable if each adds something. Changing names alone is insufficient. |
 | The answer does not depend on the edit | Remove the edited fact or rule and try again. For an extended question, also remove the extra premise. If the same answer still follows, redesign the question or bridge. |
+| Common sense or prior knowledge bypasses the intended reasoning | Try to answer using everyday knowledge, word associations or elimination. Even when the edit is necessary, a model may skip a step. For example, after learning that a fictional museum is in Paris, a model may know Paris is in Europe without going through France. Rewrite the question if a shortcut defeats the intended test. Check pre-edit answers too, but a pre-edit miss cannot rule out a shortcut after editing. |
 | The displayed chain skips a step | Read the chain in the frontend. Include every necessary premise, the edited fact, the rule used, intermediate conclusions and the final answer. Check it against the formal proof. Keep unstated background facts in prior checks, outside the prompt. |
 
 ## Questions and gold answers
@@ -26,10 +27,16 @@ Use this checklist when writing or reviewing records. Track unfinished work in [
 | Gold answers are incomplete | Include every defensible answer under the stated scope. Distinguish alternatives where any one is enough from a list where **all** are required. Accept equivalent names and list orders. Narrow an unwieldy set. |
 | The old answer still passes | For a question meant to change, test the original response against the new gold and aliases. If it can still earn full credit, redesign the question. For example, if a list grows from A to A and B, require both. A alone must fail. Do not delete a valid member to force a change. |
 
+## Yes/no answer bias
+
+- **One answer always wins.** Count Yes and No golds separately by operation, box, question type and language. Check canonical prompts and variants separately. Report how well always answering Yes or always answering No would score.
+- **A model defaults to Yes or No.** Compare its Yes rate before and after editing, split by expected answer. Report accuracy on each polarity and the share of pairs answered correctly on both. A rise in Yes responses alone can look like successful editing.
+- **Write matched pairs.** Where possible, ask two natural questions about the same inference with opposite golds. Verify both against the same facts. A missing fact is not enough to justify No. Avoid making negation or awkward wording a clue. Evaluate both forms and keep reverse yes/no forms out of edit training.
+
 ## Fair comparisons
 
 - **Missing modalities.** Aim for open, MCQ and yes/no on every eligible question. Try a bounded list of up to three answers before dropping open. Keep fewer formats only when an open question cannot preserve the inference and a clear gold. Record the reason. Check equivalent meaning and correct polarity across variants.
-- **Predictable answers.** Count yes and no separately. Check choice positions and whether the same semantic answer always wins even when wording is reversed. Include cases where the shortcut fails.
+- **Other answer shortcuts.** Check choice positions and whether the same semantic answer always wins even when wording is reversed. Include cases where the shortcut fails.
 - **Uneven question mix.** Compare proportions by operation and box for axiom type, inference rule, depth, modality and polarity. Aim for comparable coverage. Exact matching is unnecessary. Explain material differences and compare matched subsets when the mix could drive the result.
 
 ## Model audits

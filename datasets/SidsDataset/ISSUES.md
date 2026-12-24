@@ -16,6 +16,7 @@ Keep this list for outstanding work. Record the scope, status, remaining action 
 | Main RBox expansion, modalities | Pending model audit | All 240 reasoning items have open, choice and binary formats. Check pre-edit guesses by format. Direct and translated binary probes are affirmative and exclusion probes share a target. |
 | Main RBox expansion, preservation | Open | The geography 0015 piano control shares its answer with a few-shot example. Exclude that control in the few-shot condition until the example or question changes. |
 | Main RBox formal checks | Pending verification | All 480 pre-edit and 480 post-edit reasoning checks pass across both operations, including two world-dependent items. Refresh the separate proof matching report before interpreting its annotations. The legacy record validator rejects the revision field before checking expanded RBox metadata. |
+| Main RBox yes/no bias | Open | Direct and contextual binary probes each have 60 yes and 0 no in both expansion and revision. Both translations are affirmative. Paraphrases have 30 yes and 30 no in expansion and 50 yes and 0 no in revision. Reasoning has 184 yes and 180 no in expansion and 240 of each in revision. Add matched pairs where valid and check model response rates by polarity. |
 | Mathematics revision 0012 | Partial | Q3 and Q4 now use parity and a triangle bound in `.claude/worktrees/tbox-quantified` on branch `merge-quantified-tbox`. Local checks passed. Integrate the pending changes and verify the record, review and proof reports on main. |
 
 ## Evaluation and maintenance
